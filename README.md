@@ -23,6 +23,14 @@ Elke taak in Airtable verwijst naar het bestand of het pull request in GitHub wa
 | `BESLUITEN.md` | Logboek van ontwerpbesluiten: wat, wanneer, waarom. |
 | `WERKAFSPRAKEN.md` | Hoe Martijn, Claude, ChatGPT en Gemini samenwerken. **Lees dit eerst.** |
 
+## Eenmalige instelling na clonen
+
+Deze repository bevat een pre-push-hook (`.githooks/pre-push`) die elke push naar `main` weigert. Git gebruikt die hook pas nadat je dit eenmalig in de map van de clone uitvoert:
+
+```
+git config core.hooksPath .githooks
+```
+
 ## Status
 
 - Basis: leidend document v22 (9 september 2026), omgezet naar deze repository op 4 oktober 2026.

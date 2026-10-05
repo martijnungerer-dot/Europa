@@ -1,0 +1,27 @@
+# Besturingssysteem
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Tijdelijke bestanden van Office (bijv. bij het openen van het Word-archief)
+~$*
+*.tmp
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Lokale instellingen van Claude Code (gedeelde instellingen in .claude/settings.json blijven wel in git)
+.claude/settings.local.json
+
+# Omgevingsbestanden met mogelijke geheimen
+.env
+.env.*
+
+# Voor de digitale versie (later)
+node_modules/
+__pycache__/
+*.pyc
+dist/
+build/
