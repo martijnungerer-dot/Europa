@@ -1,0 +1,20 @@
+#!/bin/sh
+# Weigert elke push naar main. Wijzigingen lopen via een branch en een pull request.
+# Zie WERKAFSPRAKEN.md, "De gouden regel".
+
+beschermd="refs/heads/main"
+
+while read lokale_ref lokale_sha externe_ref externe_sha; do
+	if [ "$externe_ref" = "$beschermd" ]; then
+		echo "" >&2
+		echo "GEWEIGERD: pushen naar main is niet toegestaan." >&2
+		echo "" >&2
+		echo "Niemand schrijft rechtstreeks op main (zie WERKAFSPRAKEN.md)." >&2
+		echo "Push naar een eigen branch, bijvoorbeeld claude/<onderwerp>," >&2
+		echo "en open daarna een pull request. Alleen Martijn merget." >&2
+		echo "" >&2
+		exit 1
+	fi
+done
+
+exit 0
