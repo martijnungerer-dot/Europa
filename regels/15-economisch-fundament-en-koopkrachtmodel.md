@@ -1,0 +1,77 @@
+# 15. Economisch fundament en koopkrachtmodel
+
+Het koopkrachtmodel van 6 juli 2026 is een historische betaalbaarheidstoets. Startkapitaal en prijsreferenties blijven bruikbare baselines, maar de uitkomsten zijn niet opnieuw doorgerekend voor v21. De oude zevenvelds-G-curve is vervangen; T-compressie, D1–D10, Incentives en Publieke Werken veranderen de vergelijking.
+
+**Startkapitaal en startposities**
+
+Start: 18 geld + 2 materialen, vaste en beschikbare P 2; G/I op 0, T/D op 1. De 22 geldwaarde aan geld en materiaal dekt een ambitieus openingsplan met ongeveer één wens te weinig. P komt daar als activeringsmiddel bij. De drie ankertegels liggen vanaf de opzet op het bord.
+
+**Het geldontwikkelingsspoor (cumulatief)**
+
+GEWIJZIGD — Elk G-ontwikkelingstoken verhoogt het spoor één stap. Inkomen wordt rechtstreeks uit deze tabel gelezen; de oude formule voor de waarde van het zoveelste token vervalt.
+
+| **G-niveau** | **0** | **1** | **2** | **3** | **4** | **5** | **6** | **7** | **8** | **9** |
+|--------------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|
+| Inkomen      | 0     | 1     | 2     | 4     | 6     | 9     | 12    | 14    | 16    | 18    |
+
+G6 aan het einde van generatie 3 is een moeilijk maar realistisch doel: inkomen 12 is dan inzetbaar in generatie 4 en 5. G9 geeft maximaal 18 (2 × 9). De top vlakt af met stappen van 2. Geld geeft geen extra hoofdacties en omzeilt de limiet van twee persoonlijke infrastructuuraankopen niet.
+
+**Hemellichaam-opbrengsten (ordegrootte, aan de winnende speler)**
+
+| **Laag**   | **Opbrengst speler** | **Extra**                                   |
+|------------|----------------------|---------------------------------------------|
+| **Laag 1** | ≈ 3–4 geldwaarde     | —                                           |
+| **Laag 2** | ≈ 6–8 geldwaarde     | +2 geld naar de pot                         |
+| **Laag 3** | ≈ 10–14 geldwaarde   | +2 geld naar de pot, plus unieke actiebonus |
+
+Eén schip (8 geldwaarde) verdient zich daarmee terug in 2–3 laag-1-claims of één laag-2-claim plus een restje; laag 3 is de enige plek waar Deep Space écht rijk maakt.
+
+**Prijsreferentie**
+
+| **Investering**                        | **Kosten**            | **Geldwaarde** |
+|----------------------------------------|-----------------------|----------------|
+| **Winnende factiebieding (richtpunt)** | ± 4–5 geld            | 4–5            |
+| **Infrastructuur L1 / L2 / L3 / L4**   | 4 / 8 / 12 / 16 gw    | 4–16           |
+| **Technologiefiche L1–L4**             | 4 / 8 / 12 / 16 geld  | 4–16           |
+| **Upgrade L1–L4**                      | 9 / 16 / 20 / 28      | 9–28           |
+| **Enginekaart L1–L4**                  | 8 / 16 / 20 / 28      | 8–28           |
+| **Schip**                              | 4 geld + 2 materialen | 8              |
+| **Ontwikkelingskaart**                 | 3–10 geld             | 3–10           |
+| **Missiebijdrage links (1e/2e/3e)**    | 12 / 8 / 4 geld       | 4 geld per VP  |
+| **Populatie (referentiewaarde)**       | —                     | 9              |
+| **1 VP (zuivere ankerwaarde)**         | —                     | 9              |
+
+Historische routebudgetten — alleen vergelijkingsbron, niet gevalideerd voor v21
+
+| **Route**                                                | **Gen 1** | **Gen 2** | **Gen 3** | **Motor**                                                                                                           |
+|----------------------------------------------------------|-----------|-----------|-----------|---------------------------------------------------------------------------------------------------------------------|
+| **Econoom (geldspoor, Corporatie, economische kaarten)** | 22        | ±16       | ±22       | Spoor naar 5–6 tokens → 9–12 inkomen per statusfase; vanaf gen 3 stabiel rijk                                       |
+| **Expansionist (schepen, claims)**                       | 22        | ±13       | ±16       | Gen 1–2 is een bewust investeringsdal; vanaf Reach 2 kantelt het: 2 schepen × laag-2-claims = 12–16 per generatie   |
+| **Institutionalist (missie links, facties)**             | 22        | ±7        | ±8        | Geen geldmotor — de motor is legitimiteit (§8): structurele invloed, stemmingsdominantie en exclusieve kaarttoegang |
+
+Eerdere modelbevindingen — opnieuw toetsen
+
+- De oude Institutionalist-begroting gebruikte legitimiteit als hoofdopbrengst. Het nieuwe I-incentivesysteem is hierin nog niet geprijsd; gebruik deze routebudgetten niet als bewijs dat I, G en D nu in balans zijn.
+
+- **De top van de markt is verlaagd naar 20 / 28** (was 24 / 32), zodat L3/L4-upgrades en -engines binnen vijf generaties realistisch bereikbaar zijn voor een sterke econoom — elitair, niet onhaalbaar.
+
+- **Het Deep Space-investeringsdal (gen 1–2) is bedoeld ontwerp:** twee generaties bouwen, daarna het hoogste variabele inkomen van het spel.
+
+- **Eventdeck-specificatie:** start ±13–15 geld per generatie (80–90% van 16 geld onderhoud), meegroeiend met elke gekochte tegel (§14).
+
+**Dekkingsrekensom (4 spelers, eerste generatie)**
+
+Onderhoud: 5 (facties) + 8 (populatie) + 3 (drie ankertegels L1) = **16 geld**. Eventdeck-doel: ±13–15 geld. Het bewuste tekort van ±1–3 geld dwingt spelersbijdragen af — via de missiekaart, afkoop van ontwikkelingskaarten, hemellichaam-claims of directe ruil. Dit tekort is een kernmechaniek, geen balansfout.
+
+OPEN — Herbereken pas gericht na de inhoudelijke afronding en enkele proefrondes. Meet totale ontwikkeling per bron, betaalbaarheid op het relevante moment, actiegebruik, claims, Incentive-investeringen en P-bestedingen. Een generalist moet bruikbare keuzes behouden zonder iedere specialist op zijn eigen piek te evenaren.
+
+## Streefprofielen voor de audit
+| **Spoor**  | **Gewenst verloop voor een duidelijke specialist**                                                                  |
+|------------|---------------------------------------------------------------------------------------------------------------------|
+| G          | G6 einde generatie 3; inkomen 12 nog circa twee generaties bruikbaar; maximum G9/18.                                |
+| T          | T3 einde generatie 1; T5 einde 2; T8 einde 3 of vroeg 4; T9 normaal einde 4.                                        |
+| D          | D2 einde generatie 1; D4 einde 2; D7 einde 3; D10 normaal einde 4.                                                  |
+| I          | Vanaf vroege specialisatie bruikbaar; kwaliteit en plaatsingen groeien met I, geen kalenderpoort vanaf generatie 3. |
+| Generalist | Rond generatie 3 als testprofiel G3–4, T3–5 en D2–4. Kwaliteit, timing en handinzet moeten lokale kansen geven.     |
+
+Deze profielen zijn meetdoelen, geen automatische kalendergroei. Solari blijft voorlopig 7 geld, T≥3 en +3 G, zonder P-kost. Vergelijk zijn werkelijke investering en opbrengst met de andere routes voordat de kaart wordt herprijsd. Vier of vijf gelijktijdige claims zijn een economisch auditpunt; een kunstmatige claimlimiet is niet ingevoerd.

@@ -1,0 +1,64 @@
+# 9. Infrastructuur
+
+Infrastructuur is de motor achter technologische en ruimtelijke ontwikkeling en is **altijd eigendom van de gemeenschap**. Aanschaf gebeurt uitsluitend in de **statusfase** (uitzondering: Versnelde Bouw van het Technisch Gilde). Gebruik gebeurt in de **biedfase**.
+
+**Levels, plekken en aanschaf**
+
+| **Level**   | **Plekken (N spelers)** | **Koopvoorwaarde** | **Aanschafkosten**    | **Geldwaarde** |
+|-------------|-------------------------|--------------------|-----------------------|----------------|
+| **Level 1** | N + 4                   | T ≥ 1              | 2 geld + 1 materiaal  | 4              |
+| **Level 2** | N + 1                   | T ≥ 3              | 4 geld + 2 materialen | 8              |
+| **Level 3** | N − 1                   | T ≥ 6              | 6 geld + 3 materialen | 12             |
+| **Level 4** | N − 2                   | T ≥ 9              | 8 geld + 4 materialen | 16             |
+
+Specifieke tegels kunnen aanvullende voorwaarden hebben (bijv. D ≥ 1). Betaling kan met gemeenschapsgeld (invloed bepaalt dan wie de ontwikkelingstokens ontvangt) of met persoonlijk geld (de koper ontvangt de tokens).
+
+**GEWIJZIGD:** *De koper van infrastructuur ontvangt ontwikkelingstokens. Dit bevestigt de A3-lijn; de Systeemduiding (juni 2026) stelde het tegenovergestelde en is hierbij gecorrigeerd (zie §16).*
+
+**Wat een infrastructuurtegel biedt**
+
+- **Toegang tot upgrades, technologiefiches en/of enginekaarten** — de op de tegel vermelde items zijn daar te koop als open actie (§10).
+
+- **Eventueel een actie** — activeerbaar met geld/materialen (baseline: 2/4/6/8 geld per level) of, bij specifieke tegels, met populatie of andere resources zoals invloed.
+
+- **Ontwikkelingstokens** voor de koper bij aanschaf. Tegels die zonder koper op het bord komen (de drie ankertegels bij de opzet, kaarteffecten) geven niemand tokens.
+
+- **Eventueel inkomen voor de gemeenschapspot** — maximaal 20% van alle infrastructuur; een deel van de activatiekosten vloeit dan door naar de pot.
+
+**Activeringsregels**
+
+- **Standaardregel:** elke tegel kan **één keer per biedfase** worden geactiveerd — wie het eerst activeert, sluit de tegel voor de rest van de biedfase (first-come). Dit geldt ook voor de aankoop van upgrades en enginekaarten.
+
+- **Uitzondering — technologiefiches:** tech-aankopen zijn niet gebonden aan de standaardregel. Meerdere spelers kunnen dezelfde tech in dezelfde biedfase kopen; de enige grens is de fysieke voorraad fiches.
+
+- **Uitzondering — Scheepswerf:** per speler één activering per biedfase, in plaats van first-come.
+
+**Scheepswerf (standaardtegel)**
+
+De **Scheepswerf** is een standaard Level 1-tegel die in elk spel aanwezig is. Enige actie: **koop 1 schip voor 4 geld + 2 materialen**. Elke speler mag deze tegel één keer per biedfase activeren. Schepen verkrijgen via eventkaarten, ontwikkelingskaarten of hemellichamen zijn regelbrekende uitzonderingen op dit kanaal.
+
+**Populatie-acties op infrastructuur**
+
+Een beperkt aantal tegels heeft een actie die met **1 populatie** wordt geactiveerd. Ontwerpprincipe: een populatie-activatie levert altijd **dubbele waarde** — een systeembreed effect (op tijdlijn, pot, grid of infrastructuurnetwerk) én directe persoonlijke winst. De impact ligt bewust hoger dan bij geldacties (1 populatie = 9 geldwaarde plus een actie), en de spoorvoorwaarden liggen bewust iets lager.
+
+| **Tegel**               | **Level** | **Voorwaarde** | **Systeembreed effect**                                                                                                            | **Persoonlijke winst**                                                                                             |
+|-------------------------|-----------|----------------|------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|
+| **Pompstation**         | 1         | T ≥ 1          | Kies 1 infrastructuurtegel; deze kan deze generatie niet onderlopen.                                                               | Voer direct gratis de actie van die tegel uit.                                                                     |
+| **Diepteboorstation**   | 1         | T ≥ 1, D ≥ 1   | Kies een laagdeck (laag ≤ jouw Reach), trek de bovenste kaart en plaats het hemellichaam op een leeg vakje naar keuze in die laag. | Plaats direct 1 schip uit je voorraad op dit hemellichaam — buiten de normale beweging om, niet blokkeerbaar.      |
+| **Onderhoudscorps**     | 2         | T ≥ 2          | Verlaag de onderhoudskosten van de gemeenschapspot deze generatie met 4 geld.                                                      | Ontvang 2 non-populatietokens naar keuze. Geeft géén bijdragescore of missiepositie.                               |
+| **Rekruteringscentrum** | 2         | T ≥ 2          | Verwijder tot 3 ontwikkelingskaarten uit de rij en vul aan vanuit de stapel.                                                       | Reserveer 1 kaart uit de nieuwe rij: alleen jij mag deze kopen tot het einde van de generatie, met 2 geld korting. |
+
+## Publieke Werken — vaste P-bestemming
+TESTBASELINE — Betaal 1 P en besteed één hoofdactie: ontvang 1 VP en 3 materialen en verlaag het onderhoud van de gemeenschapspot deze generatie met 3 geld. Deze bordactie is altijd beschikbaar, herhaalbaar en niet geblokkeerd na gebruik door een familie.
+
+Publieke Werken geeft geen missiepositie, legitimiteit of missiebijdrage. Onderhoud daalt nooit onder nul. De persoonlijke opbrengst blijft geldig als verdere onderhoudsverlaging niets oplevert; onbenutte verlaging wordt geen geld. Vergelijk de waarde in tests met de bijzondere P-plaatsen en P-personen (Bijlage D).
+
+**Onderloop**
+
+Wanneer de gemeenschapspot het onderhoud niet dekt, loopt infrastructuur onder (§13). Ondergelopen tegels zijn onbruikbaar: acties, aankopen en toegang vervallen tot herstel.
+
+Het volledige huidige infrastructuuroverzicht staat in Bijlage A. Alle gewone L3/L4-koopvoorwaarden zijn aangepast naar T6/T9. De bestaande lagere voorwaarden voor P-acties blijven expliciete uitzonderingen. Thematische D-voorwaarden en ketentriggers worden apart geaudit; zij worden niet automatisch verdubbeld.
+
+**Variabele opstelling (vastgesteld):** er zijn per level meer ontworpen tegels dan plekken; per spel wordt een selectie gebruikt, zodat geen twee spellen hetzelfde zijn. Drie tegels liggen als **anker** standaard in elk spel op Level 1: de **Scheepswerf** (toegang tot Deep Space), het **Pompstation** (bescherming tegen het Noodprotocol) en de **Engineering Bay** (startpunt van de wapenwedloop). Vaste ankers geven spelers zekerheid om tactieken op te bouwen; de wisselende rest zorgt voor variatie.
+
+**OPEN:** *De keuze van de twee extra ankertegels (Pompstation en Engineering Bay) is een voorstel — eenvoudig om te wisselen voor bijv. het Extractieplatform als een economisch anker gewenst is.*

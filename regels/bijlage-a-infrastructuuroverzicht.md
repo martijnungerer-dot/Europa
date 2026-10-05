@@ -1,0 +1,394 @@
+# Bijlage A — Infrastructuuroverzicht
+
+Categoriekleuren: **Combat** **Economisch** **Manipulatie (concepten)** **Populatie-actie**
+
+*Baselines: upgrade L1 = 9 geldwaarde (9 geld, 1 populatie of equivalent), richtwaarden L2–L4: 16/20/28 \| technologiefiche: 4/8/12/16 \| enginekaart: 8/16/20/28. Voorraad upgrades en enginekaarten: N − level (min. 1). Aankoop: first-come, max 1 verkoop per item per biedfase; technologiefiches onbeperkt (voorraad-begrensd).*
+
+**LEVEL 1 — Basis (8 plekken bij 4 spelers; ankers: Scheepswerf, Pompstation, Engineering Bay — overige plekken wisselen per spel)**
+
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 4%" />
+<col style="width: 8%" />
+<col style="width: 11%" />
+<col style="width: 8%" />
+<col style="width: 19%" />
+<col style="width: 19%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Naam</strong></th>
+<th><strong>Level</strong></th>
+<th><strong>Aanschaf</strong></th>
+<th><strong>Koopvoorwaarde</strong></th>
+<th><strong>Ontw.token</strong></th>
+<th><strong>Upgrade</strong></th>
+<th><strong>Technologiefiche</strong></th>
+<th><strong>Enginekaart</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Engineering Bay</strong></td>
+<td>1</td>
+<td>2 geld + 1 mat.</td>
+<td><p>T ≥ 1</p>
+<p>D ≥ 1</p></td>
+<td>1 Tech</td>
+<td><p>Railgun-sloten</p>
+<p>+1 slagkracht vlootbreed</p>
+<p><em>9 geld</em></p></td>
+<td><p>RCS Stuwers</p>
+<p>Win gelijkspel als aanvaller</p>
+<p><em>4 geld</em></p></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><strong>InterJovian Motion Systems</strong></td>
+<td>1</td>
+<td>2 geld + 1 mat.</td>
+<td><p>T ≥ 1</p>
+<p>D ≥ 1</p></td>
+<td>1 Deep Space</td>
+<td><p>Snelle Reactieprotocollen</p>
+<p>Elke bewegingsactie krijgt +1 stap (vlootbreed)</p>
+<p><em>9 geld</em></p></td>
+<td><p>Phase Navigator L1</p>
+<p>Beweeg via 1 niet-bestaande hyperlane-verbinding (eenmalig)</p>
+<p><em>4 geld</em></p></td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><strong>Sensorpost</strong></td>
+<td>1</td>
+<td>2 geld + 1 mat.</td>
+<td><p>T ≥ 1</p>
+<p>D ≥ 1</p></td>
+<td>1 Tech</td>
+<td><p>Gevechtscoördinatie AI</p>
+<p>+1 gezamenlijke slagkracht bij 2+ eigen schepen</p>
+<p><em>9 geld</em></p></td>
+<td><p>Decoy Suite</p>
+<p>+2 slagkracht bij solo-verdediging</p>
+<p><em>4 geld</em></p></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><strong>Constructiewerf</strong></td>
+<td>1</td>
+<td>2 geld + 1 mat.</td>
+<td>T ≥ 1</td>
+<td>1 Deep Space</td>
+<td>—</td>
+<td>—</td>
+<td><p>Efficiënte Aandrijving</p>
+<p>Schepen bouwen kost 1 geld minder (permanent)</p>
+<p><em>8 geld</em></p></td>
+</tr>
+<tr class="odd">
+<td><strong>Extractieplatform</strong></td>
+<td>1</td>
+<td>2 geld + 1 mat.</td>
+<td>T ≥ 1</td>
+<td>1 Deep Space</td>
+<td>—</td>
+<td><p>Mijnbouwlaser</p>
+<p>+1 materiaal op het hemellichaam van dit schip</p>
+<p><em>4 geld</em></p></td>
+<td><p>Industriële Extractie</p>
+<p>Eerste claim per generatie geeft +1 materiaal extra</p>
+<p><em>8 geld</em></p></td>
+</tr>
+<tr class="even">
+<td><strong>Datacentrum</strong></td>
+<td>1</td>
+<td>2 geld + 1 mat.</td>
+<td>T ≥ 1</td>
+<td>1 Tech</td>
+<td>—</td>
+<td>—</td>
+<td><p>Predictive Analysis</p>
+<p>Bekijk de bovenste ontwikkelingskaart vóór aankoop</p>
+<p><em>8 geld</em></p></td>
+</tr>
+<tr class="odd">
+<td><strong>Diplomatiek Kantoor</strong></td>
+<td>1</td>
+<td>2 geld + 1 mat.</td>
+<td>T ≥ 1</td>
+<td>1 Invloed</td>
+<td>—</td>
+<td>—</td>
+<td><p>Onderhandelingsmandaat</p>
+<p>+1 invloed bij gelijke stand op 1 factie naar keuze per biedfase</p>
+<p><em>8 geld</em></p></td>
+</tr>
+<tr class="even">
+<td><strong>Mediastation</strong></td>
+<td>1</td>
+<td>2 geld + 1 mat.</td>
+<td>T ≥ 1</td>
+<td>1 Invloed</td>
+<td>—</td>
+<td>—</td>
+<td><p>Propaganda-array</p>
+<p>Betaal 1 geld minder bij afkopen ontwikkelingskaart</p>
+<p><em>8 geld</em></p></td>
+</tr>
+</tbody>
+</table>
+
+**Populatie-infrastructuur Level 1 (actie met 1 populatie — systeembreed effect + persoonlijke winst)**
+
+| **Naam**              | **Voorwaarde** | **Systeembreed effect**                                                                                                            | **Persoonlijke winst**                                                                                        |
+|-----------------------|----------------|------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|
+| **Pompstation**       | T ≥ 1          | Kies 1 infrastructuurtegel; kan deze generatie niet onderlopen.                                                                    | Voer direct gratis de actie van die tegel uit.                                                                |
+| **Diepteboorstation** | T ≥ 1, D ≥ 1   | Kies een laagdeck (laag ≤ jouw Reach), trek de bovenste kaart en plaats het hemellichaam op een leeg vakje naar keuze in die laag. | Plaats direct 1 schip uit je voorraad op dit hemellichaam — buiten de normale beweging om, niet blokkeerbaar. |
+
+**Standaard actietegel Level 1 (altijd in het spel)**
+
+| **Naam**        | **Aanschaf & voorwaarde** | **Ontw.token** | **Actie**                                                                                                                                      |
+|-----------------|---------------------------|----------------|------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Scheepswerf** | 2 geld + 1 mat. \| T ≥ 1  | 1 Deep Space   | Koop 1 schip (4 geld + 2 materialen). Elke speler mag deze tegel één keer per biedfase activeren — per-speler-limiet in plaats van first-come. |
+
+**LEVEL 2 — Verbeterd (5 plekken bij 4 spelers; 7 ontwerpen — selectie per spel)**
+
+<table style="width:100%;">
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 4%" />
+<col style="width: 8%" />
+<col style="width: 11%" />
+<col style="width: 8%" />
+<col style="width: 19%" />
+<col style="width: 19%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Naam</strong></th>
+<th><strong>Level</strong></th>
+<th><strong>Aanschaf</strong></th>
+<th><strong>Koopvoorwaarde</strong></th>
+<th><strong>Ontw.token</strong></th>
+<th><strong>Upgrade</strong></th>
+<th><strong>Technologiefiche</strong></th>
+<th><strong>Enginekaart</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Wapendepot</strong></td>
+<td>2</td>
+<td>4 geld + 2 mat.</td>
+<td><p>T ≥ 3</p>
+<p>D ≥ 2</p></td>
+<td>1 Tech</td>
+<td><p>Verstevigde Romp</p>
+<p>+1 slagkracht vlootbreed (stapelt met L1)</p>
+<p><em>16 geld</em></p></td>
+<td><p>Whisperdrive</p>
+<p>Wordt niet tegengehouden door blokkades (eenmalig)</p>
+<p><em>8 geld</em></p></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><strong>InterJovian Motion Systems</strong></td>
+<td>2</td>
+<td>4 geld + 2 mat.</td>
+<td><p>T ≥ 3</p>
+<p>D ≥ 2</p></td>
+<td>1 Deep Space</td>
+<td><p>Snelle Reactieprotocollen</p>
+<p>Elke bewegingsactie krijgt +1 stap (vlootbreed)</p>
+<p><em>16 geld</em></p></td>
+<td><p>Phase Navigator L2</p>
+<p>Beweeg via 2 niet-bestaande hyperlane-verbindingen (eenmalig)</p>
+<p><em>8 geld</em></p></td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><strong>Schildfaciliteit</strong></td>
+<td>2</td>
+<td>4 geld + 2 mat.</td>
+<td><p>T ≥ 3</p>
+<p>D ≥ 2</p></td>
+<td>1 Tech</td>
+<td><p>Reactive Armor</p>
+<p>Negeert eerste +2 vijandelijke bonus-slagkracht (vlootbreed)</p>
+<p><em>16 geld</em></p></td>
+<td><p>Schildgenerator</p>
+<p>Telt als 2 schepen bij gelijkspel-verdediging</p>
+<p><em>8 geld</em></p></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><strong>Raffinaderij</strong></td>
+<td>2</td>
+<td>4 geld + 2 mat.</td>
+<td>T ≥ 3</td>
+<td>1 Deep Space</td>
+<td>—</td>
+<td>—</td>
+<td><p>Deep Space Raffinage</p>
+<p>Hemellichamen in laag 2 geven jou +1 extra opbrengst</p>
+<p><em>16 geld</em></p></td>
+</tr>
+<tr class="odd">
+<td><strong>Inlichtingendienst</strong></td>
+<td>2</td>
+<td>4 geld + 2 mat.</td>
+<td>T ≥ 3</td>
+<td>1 Invloed</td>
+<td>—</td>
+<td>—</td>
+<td><p>Signaalonderschepping</p>
+<p>Bekijk de gesloten biedingen van 1 tegenstander op 1 factie (einde biedfase)</p>
+<p><em>16 geld</em></p></td>
+</tr>
+</tbody>
+</table>
+
+**Populatie-infrastructuur Level 2 (voorwaarden bewust onder de levelnorm)**
+
+| **Naam**                | **Voorwaarde** | **Systeembreed effect**                                                       | **Persoonlijke winst**                                                                                  |
+|-------------------------|----------------|-------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------|
+| **Onderhoudscorps**     | T ≥ 2          | Verlaag de onderhoudskosten van de gemeenschapspot deze generatie met 4 geld. | Ontvang 2 non-populatietokens naar keuze. Geeft géén bijdragescore of missiepositie.                    |
+| **Rekruteringscentrum** | T ≥ 2          | Verwijder tot 3 ontwikkelingskaarten uit de rij en vul aan vanuit de stapel.  | Reserveer 1 kaart uit de nieuwe rij: alleen jij mag deze kopen tot einde generatie, met 2 geld korting. |
+
+V21-AUDIT — T-toegang hieronder volgt de nieuwe levels. De D≥3-voorwaarden op L3/L4 zijn bestaande kaartwaarden die nog inhoudelijk moeten worden herijkt; de algemene Reach-3-eis is al T6 én D4. Dit verschil is zichtbaar gehouden en niet als afgeronde D-kaartbalans gepresenteerd.
+
+**LEVEL 3 — Geavanceerd (3 plekken bij 4 spelers)**
+
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 4%" />
+<col style="width: 8%" />
+<col style="width: 11%" />
+<col style="width: 8%" />
+<col style="width: 19%" />
+<col style="width: 19%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Naam</strong></th>
+<th><strong>Level</strong></th>
+<th><strong>Aanschaf</strong></th>
+<th><strong>Koopvoorwaarde</strong></th>
+<th><strong>Ontw.token</strong></th>
+<th><strong>Upgrade</strong></th>
+<th><strong>Technologiefiche</strong></th>
+<th><strong>Enginekaart</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>InterJovian Motion Systems</strong></td>
+<td>3</td>
+<td>6 geld + 3 mat.</td>
+<td>T ≥ 6<br />
+D ≥ 3</td>
+<td>1 Deep Space</td>
+<td><p>Snelle Reactieprotocollen</p>
+<p>Elke bewegingsactie krijgt +1 stap (vlootbreed)</p>
+<p><em>20 geld</em></p></td>
+<td><p>Phase Navigator L3</p>
+<p>Beweeg via 3 niet-bestaande hyperlane-verbindingen (eenmalig)</p>
+<p><em>12 geld</em></p></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><strong>Wapenarsenaal</strong></td>
+<td>3</td>
+<td>6 geld + 3 mat.</td>
+<td>T ≥ 6<br />
+D ≥ 3</td>
+<td>1 Tech</td>
+<td><p>Verstevigde Romp</p>
+<p>+1 slagkracht vlootbreed (3e stapellaag)</p>
+<p><em>20 geld</em></p></td>
+<td><p>Torpedobay</p>
+<p>+3 slagkracht tijdens deze combat (eenmalig)</p>
+<p><em>12 geld</em></p></td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><strong>Hooggerechtshof</strong></td>
+<td>3</td>
+<td>6 geld + 3 mat.</td>
+<td>T ≥ 6</td>
+<td>1 Invloed</td>
+<td>—</td>
+<td>—</td>
+<td><p>Juridisch Vetorecht</p>
+<p>Blokkeer of forceer 1× per generatie een permanente wet (Kolonistenraad)</p>
+<p><em>20 geld</em></p></td>
+</tr>
+</tbody>
+</table>
+
+**LEVEL 4 — High-end (2 plekken bij 4 spelers; meerdere kolommen tegelijk gevuld)**
+
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 4%" />
+<col style="width: 8%" />
+<col style="width: 11%" />
+<col style="width: 8%" />
+<col style="width: 19%" />
+<col style="width: 18%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Naam</strong></th>
+<th><strong>Level</strong></th>
+<th><strong>Aanschaf</strong></th>
+<th><strong>Koopvoorwaarde</strong></th>
+<th><strong>Ontw.token</strong></th>
+<th><strong>Upgrade</strong></th>
+<th><strong>Technologiefiche</strong></th>
+<th><strong>Enginekaart</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Commandocentrum</strong></td>
+<td>4</td>
+<td>8 geld + 4 mat.</td>
+<td>T ≥ 9<br />
+D ≥ 3</td>
+<td>1 Tech + 1 Deep Space</td>
+<td><p>Gevechtscoördinatie AI II</p>
+<p>+2 gezamenlijke slagkracht bij 2+ eigen schepen</p>
+<p><em>28 geld</em></p></td>
+<td><p>EMP Burst</p>
+<p>Annuleer alle technologiefiches van 1 vijandelijk schip (eenmalig)</p>
+<p><em>16 geld</em></p></td>
+<td><p>Strategisch Commando</p>
+<p>Bij elke activatie mag 1 extra schip gratis mee</p>
+<p><em>16 geld</em></p></td>
+</tr>
+<tr class="even">
+<td><strong>Het Conglomeraat</strong></td>
+<td>4</td>
+<td>8 geld + 4 mat.</td>
+<td>T ≥ 9</td>
+<td>1 Invloed + 1 Tech</td>
+<td>—</td>
+<td><p>Fabricator Unit</p>
+<p>Ontvang 2 geld bij succesvolle claim (eenmalig)</p>
+<p><em>16 geld</em></p></td>
+<td><p>Monopolie-positie</p>
+<p>Schepen −1 geld, hemellichamen +1 opbrengst, afkopen ontwikkelingskaart −2 geld</p>
+<p><em>28 geld</em></p></td>
+</tr>
+</tbody>
+</table>
+
+*Progressief principe: hetzelfde infrastructuurtype op L1–L3 houdt dezelfde vlootbrede upgrade; het technologiefiche schaalt per level. Stapelen van gelijksoortige upgrades kan uitsluitend via verschillende levels (Railgun-sloten L1 + Verstevigde Romp L2 + L3 = maximaal +3 slagkracht vlootbreed).*

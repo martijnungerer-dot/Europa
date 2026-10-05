@@ -1,0 +1,52 @@
+id,categorie,naam,prijs,voorwaarde,effect,tokens,status,bron
+OK-contractarbeiders,Kolonisten,Contractarbeiders,8,—,"+1 tijdelijke populatie, direct",+1 geldontwikkeling,concept-v22,Bijlage C
+OK-verstekelingen,Kolonisten,Verstekelingen,8,—,+1 tijdelijke P. Het oude veilige-grenseffect vervalt zolang overbevolkingsstraffen geparkeerd zijn; herontwerp nodig. VERVAL: de pot betaalt 2 geld opsporingskosten.,—,concept-v22,Bijlage C
+OK-pioniersfamilie,Kolonisten,Pioniersfamilie,9,—,"Verhoog je vaste P-voorraad met 1, tot maximaal 3. Geen extra verhoging als de basis al 3 is.",—,concept-v22,Bijlage C
+OK-cryo-transport-aurora,Kolonisten,Cryo-transport 'Aurora',10,—,"+2 tijdelijke P, direct. Geen overbevolkingsstraf. VERVAL (positief): de pot ontvangt 3 geld.",—,concept-v22,Bijlage C
+OK-raadsdelegatie,Kolonisten,Raadsdelegatie,10,—,"Verhoog je vaste P-voorraad met 1, tot maximaal 3.",+1 invloedontwikkeling,concept-v22,Bijlage C
+OK-gouverneur-van-de-instroom,Kolonisten,Gouverneur van de Instroom,10,Legitimiteit ≥ 2,Direct +1 tijdelijke P. Het oude veilige-grenseffect is geparkeerd; prijs/extra effect opnieuw ontwerpen.,—,concept-v22,Bijlage C
+OK-werktuigkundige,Ingenieurs,Werktuigkundige,6,—,Plaats direct 1 L1-technologiefiche gratis op een schip naar keuze — ook als dat schip al op de grid staat,—,concept-v22,Bijlage C
+OK-wapensmid,Ingenieurs,Wapensmid,7,—,"Plaats direct 2 L1-technologiefiches gratis op je schepen, binnen de normale limieten",—,concept-v22,Bijlage C
+OK-chef-werktuigbouw,Ingenieurs,Chef-Werktuigbouw,9 of 1 pop,—,Ontvang direct 1 Level 1-upgrade naar keuze — buiten de voorraad en de first-come blokkering om; telt mee voor je maximum van 3,—,concept-v22,Bijlage C
+OK-systeemarchitect,Ingenieurs,Systeemarchitect,8,T ≥ 3,Ontvang direct 1 Level 2-upgrade naar keuze voor 8 geld (i.p.v. 16) — buiten voorraad en blokkering om,—,concept-v22,Bijlage C
+OK-hoofd-onderhoud,Ingenieurs,Hoofd Onderhoud,6,—,Deze generatie kosten jouw infrastructuuractivaties 2 geld minder (minimum 0). VERVAL (positief): routineonderhoud — het potonderhoud daalt deze statusfase met 2,+1 techontwikkeling,concept-v22,Bijlage C
+OK-prototype-navigator,Ingenieurs,Prototype-Navigator,9,T ≥ 3,Jouw Reach geldt deze generatie als +1 (maximum 3),—,concept-v22,Bijlage C
+OK-de-tinkerer,Ingenieurs,De Tinkerer,8,T ≥ 3,"Kies 1 bestaande L1/L2-tegel; leg de Tinkerwerkplaats ernaast (buiten de plekkenformule): zelfde actie, activering 1 goedkoper, voor iedereen — maar elke activering door een ander levert jou 1 geld op (permanent; markeer met factietoken). VERVAL: de Tinkerer gaat freelancen — volgende generatie kost Noodreparatie van het Technisch Gilde 2 geld extra",—,concept-v22,Bijlage C
+OK-kapitein-voss,Kapiteins & Piraten,Kapitein Voss,8,D ≥ 2,,,concept-v22,Bijlage C
+OK-commodore-rhea,Kapiteins & Piraten,Commodore Rhea,7,—,,,concept-v22,Bijlage C
+OK-smokkelaarsloods,Kapiteins & Piraten,Smokkelaarsloods,7,—,,,concept-v22,Bijlage C
+OK-bergingskapitein,Kapiteins & Piraten,Bergingskapitein,5,—,,,concept-v22,Bijlage C
+OK-de-zwarte-kaper,Kapiteins & Piraten,De Zwarte Kaper,7,—,,,concept-v22,Bijlage C
+OK-premiejager-onyx,Kapiteins & Piraten,Premiejager Onyx,6,—,,,concept-v22,Bijlage C
+OK-senator-voran,Kapiteins & Piraten,Senator Voran,6,—,,,concept-v22,Bijlage C
+OK-gezant-mira,Diplomaten,Gezant Mira,6,—,,,concept-v22,Bijlage C
+OK-protocolchef,Diplomaten,Protocolchef,6,—,,,concept-v22,Bijlage C
+OK-consul-baret,Diplomaten,Consul Baret,6,—,,,concept-v22,Bijlage C
+OK-dubbelagent,Diplomaten,Dubbelagent,7,—,,,concept-v22,Bijlage C
+OK-ceremoniemeester,Diplomaten,Ceremoniemeester,5,—,,,concept-v22,Bijlage C
+OK-ambassadeur-van-ganymedes,Diplomaten,Ambassadeur van Ganymedes,7,Legitimiteit ≥ 2,,,concept-v22,Bijlage C
+OK-handelsmagnaat-kesh,Magnaten,Handelsmagnaat Kesh,7,,,,concept-v22,Bijlage C
+OK-marktspeculant,Magnaten,Marktspeculant,4,,,,concept-v22,Bijlage C
+OK-investeerder-solari,Magnaten,Investeerder Solari,7,,,,concept-v22,Bijlage C
+OK-monopolist-vance,Magnaten,Monopolist Vance,7,,,,concept-v22,Bijlage C
+OK-tycoon-vashti,Magnaten,Tycoon Vashti,9,,,,concept-v22,Bijlage C
+OK-handelsraad-lid,Magnaten,Handelsraad-lid,6,,,,concept-v22,Bijlage C
+OK-koerier-renn,Magnaten,Koerier Renn,9,,,,concept-v22,Bijlage C
+OK-dr-yuen,Wetenschappers,Dr. Yuen,5,,,,concept-v22,Bijlage C
+OK-kwantumfysicus-aldric,Wetenschappers,Kwantumfysicus Aldric,5,,,,concept-v22,Bijlage C
+OK-xenobioloog-petra,Wetenschappers,Xenobioloog Petra,4,,,,concept-v22,Bijlage C
+OK-onderzoeksdirecteur-holm,Wetenschappers,Onderzoeksdirecteur Holm,6,,,,concept-v22,Bijlage C
+OK-astrofysica-chen,Wetenschappers,Astrofysica Chen,5,,,,concept-v22,Bijlage C
+OK-laboratoriumhoofd-dietz,Wetenschappers,Laboratoriumhoofd Dietz,8,,,,concept-v22,Bijlage C
+OK-kapitein-generaal-osei,Commandanten,Kapitein-Generaal Osei,6,,,,concept-v22,Bijlage C
+OK-squadron-leader-vray,Commandanten,Squadron Leader Vray,5,,,,concept-v22,Bijlage C
+OK-wapeningenieur-baas,Commandanten,Wapeningenieur Baas,6,,,,concept-v22,Bijlage C
+OK-admiraal-thessaly,Commandanten,Admiraal Thessaly,7,,,,concept-v22,Bijlage C
+OK-kolonel-reyk,Commandanten,Kolonel Reyk,7,,,,concept-v22,Bijlage C
+OK-veteraan-kade,Commandanten,Veteraan Kade,7,,,,concept-v22,Bijlage C
+OK-magistraat-corwin,Politici,Magistraat Corwin,6,—,,,concept-v22,Bijlage C
+OK-propagandist-ilva,Politici,Propagandist Ilva,5,—,,,concept-v22,Bijlage C
+OK-rechter-sebe,Politici,Rechter Sebe,7,Legitimiteit ≥ 1,,,concept-v22,Bijlage C
+OK-senator-malbrec,Politici,Senator Malbrec,6,—,,,concept-v22,Bijlage C
+OK-crisismanager-dahl,Politici,Crisismanager Dahl,7,—,,,concept-v22,Bijlage C
+OK-verkenner-solveig,Kapiteins & Piraten,Verkenner Solveig,8,,,,concept-v22,Bijlage C

@@ -1,0 +1,52 @@
+# 18. Wat nog moet worden gemaakt en getest
+
+Auditbasis: de achttien bestaande hoofdstukken en Bijlagen A–D van iteratie 21, plus de in §19 geïntegreerde wetsprocedure en elf testkaarten. De hoofdsporen en de wetsprocedure hoeven niet opnieuw vanaf nul; resterend werk is ontwerpafstemming, procedure en balans.
+
+## A. Wetten — geïntegreerd, nu gericht testen
+
+AFGEROND VOOR DE HUIDIGE ONTWERPFASE — §19 legt de fundamentele werking en elf testkaarten vast. Nog te doen: bedragen en stemmodifiers testen, overlap tussen de twee infrastructuurwetten beoordelen en de kaartteksten aanscherpen. GEPARKEERD: tijdelijke wetten, Vrienden in het Volk, Juridisch Vetorecht, Wetsblokkade, Politici, wet-Incentives en Volksvertegenwoordiger.
+
+## B. Ontwerpwerk naast de wetten
+| **Prioriteit** | **Nog te maken**                       | **Concreet resultaat / afhankelijkheid**                                                                                                                                                                       |
+|----------------|----------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 1              | Vijf familieborden                     | Lichte asymmetrie binnen gelijke ladders; fysieke voorraden, gebruiksmarkeringen en capaciteit zichtbaar. Na playtesting beoordelen of verdere asymmetrie nodig is. Telgen horen niet bij de huidige planning. |
+| 2              | Personen en ketencomponenten           | P-exclusieve personen plus militaire personen/kaarten uit Bijlage D uitwerken. Bestaande 51 kaarten gericht herzien; geen compleet nieuw deck nodig.                                                           |
+| 3              | Event- en hemellichamendecks           | Concrete kaarten, aantallen, opbrengsten, non-kaarten en escalatie; Corporatie-eventkaarten meenemen. De laagdecks bestaan nu vooral als verhoudingen en opbrengstbanden.                                      |
+| 4              | Missies en puntentelling               | Nu 3 missiekaarten voor circa 5 generaties: minstens 2 extra voor een partij zonder herhaling, meer voor variatie. Deep Space-VP, eventuele spoor-VP en eindtelling concreet kiezen; Publieke Werken meenemen. |
+| 5              | Infrastructuurselectie en materiaalset | Bijlage A heeft 11 L1-, 7 L2-, 3 L3- en 2 L4-ontwerpen. Voor variabele selectie op L3/L4 ontbreken alternatieven. Werk hogere D-toegang, ketentriggers, fiches en voorraadaantallen uit.                       |
+| 6              | Spelersaantal en speelmateriaal        | Officieel bereik kiezen; 4 spelers als testkern. Daarna grid, infrastructuurplekken, factierangen, missies, P en doosinhoud voor andere aantallen toetsen.                                                     |
+
+AFGEROND VOOR DE HUIDIGE ONTWERPFASE — De Incentivekwaliteit en capaciteit zijn vastgesteld op vier drempels: 1/+2, 2/+3, 3/+4 en 4/+5. Een contract wordt afgehandeld zodra één aangewezen familie de gevraagde bordactie uitvoert. Ook de basisprocedure voor invloedskaarten staat: start 2, trek 1 per generatie plus effecten, bewaren tot maximaal 5 en overtollige kaarten afleggen bij de generatievoorbereiding. Alleen specifieke timingrandgevallen en de concrete kaartset blijven voor later.
+
+Catalogustelling Bijlage A: 8 gewone L1-tegels + 2 P-tegels + Scheepswerf = 11; L2: 5 gewone + 2 P-tegels = 7; L3: 3; L4: 2. Totaal 23 ontwerpen. Bij vier spelers worden voor L3/L4 alle beschikbare ontwerpen gebruikt: voor werkelijke variabele selectie op die levels ontbreken alternatieven.
+
+## C. Procedures sluiten vóór een volledige testpartij
+I en bestaande politieke middelen: binnen wetten zijn de rollen nu gescheiden — I is open stemkracht, losse invloed is gesloten inzet en legitimiteit kan +3 stemkracht leveren of structureel naar I worden geconverteerd. Buiten wetten blijven de bestaande toepassingen gelden totdat een afzonderlijke systeemaudit ze gericht wijzigt. Incentives blijven de eigen hoofdmechaniek van I.
+
+Incentives: open factiebod 5 inpassen in het gesloten all-pay-bieden; tellen en afhandelen bij plaatsingen in de statusfase; overlap van meerdere Incentives op één actie. De kernvervulling is gesloten: zodra één aangewezen familie de gevraagde bordactie uitvoert, wordt het contract afgehandeld.
+
+Combat: leg de legale terugtochtpositie vast wanneer geen lagere hyperlane bestaat. Schrijf voorrang, derde-partijdeelname, tegenstrijdige gelijkspelwinsten en eventuele cycli uit met concrete kaarten. Beperk ketens niet op voorhand.
+
+Populatie: structurele basisverhogingen zijn maximaal 3; tijdelijke P en reset zijn gesloten. Nog toetsen: timing Kolonistenraad-bonus na de reset en onderhoud op vaste populatie. Pompstation-gratisacties moeten zeggen of een andere P-kost wordt kwijtgescholden.
+
+Bouw/techniek: volgorde van subacties en triggers, extra bouwen via kaarten versus de cap van twee, upgrade-stapeling over levels en de uitzonderlijk lagere voorwaarden van P-infrastructuur helder houden.
+
+Noodprotocol en claims: exacte tekortdrempels, omvang uitval, herstelprijs en collectief verlies; onderscheid tussen eenmalige claimopbrengst, blijvende potinkomsten en eventuele restwaarde eenduidig opschrijven. De v20-formuleringen hierover zijn nog niet volledig sluitend.
+
+## D. Gerichte kaart- en tegelaudit
+| **Onderdeel**            | **V21-behandeling / resterend werk**                                                                                                                                                                                                 |
+|--------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| L3/L4-infrastructuur     | T5/T7 vervangen door T6/T9. D3-voorwaarden op bestaande zware tegels voorlopig behouden en gemarkeerd: kies na audit D4 of hogere thematische toegang, niet blind verdubbelen.                                                       |
+| Solari en groeibronnen   | Solari 7 geld, T3, +3 G behouden. Meet met Denktank, Corporatie, infrastructuur, Aldric, Yuen, Petra, Chen en Dietz de reële tokenaanvoer en investeringen.                                                                          |
+| Kolonisten               | Pioniersfamilie en Raadsdelegatie begrensd op vaste basis 3. Veilige-grenseffecten Verstekelingen/Gouverneur vervallen voorlopig; deze kaarten moeten hun waarde terugkrijgen via een passend herontwerp.                            |
+| Militaire personen       | Voss, Thessaly en Solveig: D-eisen naar nieuwe ladder toetsen. Kade is een expliciete uitzondering op terugtocht/hits, geen algemene basisvlucht. Reyk, Rhea, RCS Stuwers en Ceremoniemeester op effectvoorrang toetsen.             |
+| Open kaartteksten        | Protocolchef: twee munten op dezelfde factie? P-kaarten: afkoopprijs bij een P-prijs. Koerier Renn: aansluiten op handverdeling. Schildgenerator: “2 schepen bij gelijkspel” preciseren tegenover slagkracht en verdedigersvoordeel. |
+| Opbrengst- en effecttaal | Raffinage/Conglomeraat: wat is “+1 opbrengst”? Strategisch Commando: welke activatie en wat doet het extra schip? Deze teksten zijn nog geen volledig eenduidige uitvoerbare regels.                                                 |
+
+## E. Tests en kalibratie — na het sluiten van de noodzakelijke procedures
+Begin klein, vóór zware berekeningen: (1) groei G/T/D per generatie met huidige bronnen; (2) een technische keten inclusief kosten en blokkering; (3) een combatcascade met een specialist en generalist; (4) Incentives met verschillende inzetten en plaatsing in de statusfase; (5) P-keuzes tussen Publieke Werken en bijzondere personen/plaatsen. Log ook mislukte investeringen, wachttijd en onbenutte middelen.
+
+Speel daarna een volledige partij met vier spelers. Meet de circa vier uur speelduur, zeven hoofdacties, inkomsten, onderhoud, claimfrequentie, VP per route en het moment waarop specialisatie echt loont. Herprijs en begrens alleen waar de metingen een concreet probleem laten zien. De oude budgettabellen zijn geen vervanging voor deze test.
+
+## F. Bewust later of nog te kiezen
+Escalerend ontwikkelingsdeck, Deep Ancestry Vault, Mozaïek Decreet, genetische identiteitsscore en telgen zijn bewaarde ideeën, geen vereisten voor de eerste complete kernversie. Telgen blijven onafhankelijk van familieborden en worden pas na playtesting opnieuw overwogen. Overbevolkingsstraffen, tijdelijke wetten, Vrienden in het Volk, Juridisch Vetorecht, Wetsblokkade en afwijkende Politici-stemrondes blijven geparkeerd. Er wordt nu geen algemene claimlimiet, combatkaartlimiet of Incentiveschaarste toegevoegd.

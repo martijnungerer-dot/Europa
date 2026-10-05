@@ -1,0 +1,26 @@
+# Besluiten
+
+Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovenaan. Voorstellen die nog niet zijn bevestigd staan onder "Openstaande voorstellen".
+
+## 2026-10-04
+
+- **Werkwijze.** GitHub is leidend voor de inhoud van het spel, Airtable voor taken en voortgang. Claude en ChatGPT werken als auteurs, Gemini later als reviewer.
+- **Digitale versie.** Er komt een speelbare computerversie van Europa. De repository wordt daar nu al op ingericht (data in `data/`, plan in `digitaal/`).
+- **Dicht bieden alleen voor factiebiedingen.** De biedprocedure geldt alleen voor het factiebod. Na ronde 7 van de biedfase volgt één grote onthulling (stap 1 van de statusfase).
+- **Familiebord-acties geparkeerd.** De dichte en open familiebord-actie uit §6 gaan naar de lijst met goede ideeën, net als de telgen. Opschonen in de volgende versie van de regels.
+- **Verborgen wordt de factie, niet het bedrag.** Gekozen voor een persoonlijk verborgen bieding per speler (variant C): de tafel ziet dát en hoeveel iemand biedt, niet waar.
+- **Vaste sleuven, geen draaidop.** Elke factie heeft een eigen sleuf; geen draaiende delen.
+- **Vormrichting: handkoker.** Een koker die je in de hand houdt, met een dikke voet, een schuin opstaande bovenrand met de sleuven en een kap. Concept 2 in `ontwerp/biedkoker-concept-2.html` komt in de buurt; nog niet definitief.
+
+## Openstaande voorstellen
+
+- Een open bod van 5 (Incentive, Dubbelagent) telt volledig mee in het totaalbod.
+- Een Incentive wordt direct na het plaatsen uitbetaald.
+- Geen vrijwillig open bod (eventueel later als goed idee).
+- Tiebreak: eerst kaarteffecten, dan de meeste invloed (I-spoor plus losse invloed), dan de hoogste positie in de beurtvolgorde.
+- Openbaar betalen, geheim bieden: geld zichtbaar naar de bank, biedteller op het onderdeel, waardefiches in spelerskleur in de koker.
+- Dichte factie-acties: nog beslissen of die bestaan.
+
+## Eerdere besluiten
+
+Besluiten tot en met v22 staan in `regels/17-consolidatienotities.md` en in de leeswijzer-labels (GEWIJZIGD) in de regels zelf.

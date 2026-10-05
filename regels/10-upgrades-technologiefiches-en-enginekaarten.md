@@ -1,0 +1,40 @@
+# 10. Upgrades, technologiefiches en enginekaarten
+
+## T1–T9 — toegang en technische actiecompressie
+| **Niveau** | **Rol**           | **Werkbonus**                                                                               |
+|------------|-------------------|---------------------------------------------------------------------------------------------|
+| T1         | Toegang           | Level 1-infrastructuur; startniveau.                                                        |
+| T2         | Prototyping       | 1× per generatie: koop één technologiefiche als technische subactie.                        |
+| T3         | Toegang           | Level 2; Reach 2 als ook D≥2.                                                               |
+| T4         | Stille stap       | Geen vaste spoorbonus; mag voor kaart- en infrastructuurvoorwaarden worden gebruikt.        |
+| T5         | Systeemintegratie | 1× per generatie: koop één legale technische aankoop als subactie.                          |
+| T6         | Toegang           | Level 3; Reach 3 als ook D≥4.                                                               |
+| T7         | Stille stap       | Geen vaste spoorbonus; toegang tot sterkere technologische personen/systemen mogelijk.      |
+| T8         | Automatisering    | 2× per generatie: technische aankopen als subactie; beide mogen in dezelfde beurt of keten. |
+| T9         | Toptechnologie    | Level 4 en toegang tot de zwaarste technologische systemen en kaarten.                      |
+
+De hoogste bereikte compressieversie vervangt de lagere: T2–T4 één fiche-subactie, T5–T7 één brede technische subactie, T8–T9 twee brede subacties totaal per generatie. Op T8 mogen beide in dezelfde beurt of keten. Reeds gebruikte subacties tellen mee bij een verhoging binnen de generatie; een nieuwe drempel is geen automatische verversing.
+
+Een brede technische subactie koopt een upgrade, technologiefiche of enginekaart via een legale infrastructuur. Alle geld-, materiaal-, voorraad-, activerings- en toegangsvoorwaarden blijven gelden. Zij vervangt de hoofdactiekost van die aankoop; zij koopt, lanceert of beweegt geen schip. De hoofdactie en expliciete ketentriggers leveren de verdere context.
+
+OPEN — Leg bij de timingcontrole vast waar de subactie precies binnen een lopend effect mag worden ingevoegd; gebruik voorlopig de ketenvolgorde: eerst het lopende effect volledig afhandelen, daarna een volgende aankoop of trigger. T4 en T7 hoeven geen gedrukte bonus te hebben. T9 opent Level 4; het geeft niet vanzelf een derde subactie.
+
+Infrastructuur is de toegangspoort tot onderstaande drie aanschafsoorten. Normaal worden zij als open hoofdactie gekocht; T of een expliciet kaart-/factie-effect kan die aankoop als subactie toestaan.
+
+| **Type**             | **Vorm**                          | **Werking**                                                                                                                                                                                                     | **Schaarste en limieten**                                                                                                                                         | **Prijsbaseline**                                                                       |
+|----------------------|-----------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------|
+| **Upgrade**          | Losse kaart naast het familiebord | Permanent en vlootbreed                                                                                                                                                                                         | Voorraad: N − level (min. 1). Max 3 per speler (uitz. 4 via kaart). Zelfde upgrade niet twee keer per speler. First-come: max 1 verkoop per upgrade per biedfase. | L1 ≈ 9 geldwaarde (9 geld, 1 populatie of equivalent); richtwaarden L2–L4: 16 / 20 / 28 |
+| **Technologiefiche** | Rond fiche op een schip           | Eenmalig gebruik. Wordt bij plaatsing van het schip op de grid aan dat schip gekoppeld; keert na gebruik terug naar de algemene voorraad. Ongebruikt blijft het fiche op het schip bij terugkeer naar de basis. | Onbeperkte activaties; alleen begrensd door de fysieke voorraad. Max 2 per schip (3 met upgrade). Zelfde tech niet twee keer op één schip.                        | ≈ 4 geld (L1); richtwaarden L2–L4: 8 / 12 / 16                                          |
+| **Enginekaart**      | Losse kaart naast het familiebord | Permanent en globaal — niet scheepsgebonden (economie, kaarten, facties)                                                                                                                                        | Zelfde regels als upgrades: voorraad N − level (min. 1), first-come per biedfase.                                                                                 | Richtwaarden: 8 / 16 / 20 / 28                                                          |
+
+- **Progressief principe:** verschijnt hetzelfde infrastructuurtype op meerdere levels, dan blijft de upgrade gelijk maar wordt het technologiefiche per level sterker (bijv. Phase Navigator: 1 → 2 → 3).
+
+- **Stapelen:** gelijksoortige upgrades stapelen (bijv. +1 slagkracht op L1 én L2 = +2 vlootbreed).
+
+- **Enginekaarten genereren nooit direct inkomen** — uitsluitend indirecte voordelen zoals kortingen of hogere opbrengsten elders.
+
+- **Onderloop:** bij een ondergelopen tegel kan niets worden aangeschaft; reeds verkregen upgrades en enginekaarten en reeds geplaatste techs blijven actief.
+
+- **Productienotitie:** de doos bevat per upgrade 1 reserve-exemplaar bovenop de voorraadformule, uitsluitend bereikbaar via kaarteffecten die 'buiten de voorraad om' leveren.
+
+TESTBASELINE — Prijzen L3/L4 van 20/28 voor upgrades en engines komen uit het eerdere koopkrachtmodel. Ze zijn nog niet gevalideerd tegen T1–T9, ketens, I-Incentives en de nieuwe P-bestedingen (§15).

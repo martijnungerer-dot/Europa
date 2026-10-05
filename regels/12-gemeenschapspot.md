@@ -1,0 +1,34 @@
+# 12. Gemeenschapspot
+
+De gemeenschapspot is de collectieve schatkist van de kolonie; de stand is altijd publiek zichtbaar.
+
+**Inkomsten**
+
+- **Eventkaarten** — de primaire bron; ontwerpdoel is dekking van 80–90% van de onderhoudskosten.
+
+- **Hemellichamen** — structurele bijdrage bij claims in laag 2 en 3; volledige restwaarde bij het verdwijnen van hemellichamen.
+
+- **Rendabele infrastructuur** — maximaal 20% van de tegels sluist een deel van activatiekosten door.
+
+- **Spelers** — missiekaart-bijdragen, afkoop van ontwikkelingskaarten (afkoopgeld vloeit in de pot, §14) en ruil (1× per biedfase; invloed die de pot ingaat, gaat verloren).
+
+**Uitgaven (onderhoud per statusfase)**
+
+| **Kostenpost**      | **Berekening**               | **Voorbeeld (4 spelers, start)** |
+|---------------------|------------------------------|----------------------------------|
+| **Factieonderhoud** | 5 geld vast per generatie    | 5 geld                           |
+| **Populatie**       | 1 geld per populatie (basis) | 8 geld                           |
+| **Infrastructuur**  | 1 geld per level per tegel   | 3 ankertegels L1 = 3 geld        |
+
+**GEWIJZIGD:** *Infrastructuuronderhoud volgt het Noodprotocol-document (1 geld per level per tegel) en vervangt de oudere formule uit het Economisch Fundament (3 geld + 1 materiaal per tegel).*
+
+**Ruilkoersen met de pot (vastgesteld 6-7-2026)**
+
+Ruilen is een open actie, maximaal 1× per biedfase en **maximaal 3 conversies per actie** (vastgesteld 6-7-2026). Principe: **de pot rekent altijd een marge** — ruilen is een noodventiel, geen verdienmodel.
+
+| **Ruil**                      | **Koers**                                                                       |
+|-------------------------------|---------------------------------------------------------------------------------|
+| Materiaal verkopen aan de pot | 1 materiaal → 2 geld (tabelwaarde)                                              |
+| Materiaal kopen van de pot    | 3 geld → 1 materiaal (1 geld opslag)                                            |
+| Invloed inleveren             | 1 invloed → 2 geld óf 1 materiaal (onder tabelwaarde; de invloed gaat verloren) |
+| Invloed kopen                 | Niet mogelijk — invloed is nergens te koop                                      |

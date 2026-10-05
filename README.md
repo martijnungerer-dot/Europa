@@ -1,2 +1,30 @@
 # Europa
-Boardgame europa 
+
+Een strategisch bordspel over families op een ijsmaankolonie van Jupiter, ontworpen door Martijn. Het spel wordt eerst als fysiek prototype getest; daarna volgt een speelbare computerversie.
+
+## Hoe dit project is ingericht
+
+| Waar | Wat | Leidend voor |
+| --- | --- | --- |
+| **GitHub** (deze repository) | Spelregels, kaartdata, ontwerpbestanden, besluiten | De inhoud van het spel |
+| **Airtable** (base "Europa — Testpartij") | Taken, status, mijlpalen, wie wat doet, goede ideeën | Wat er moet gebeuren |
+
+Elke taak in Airtable verwijst naar het bestand of het pull request in GitHub waar het werk gebeurt.
+
+## Mappen
+
+| Map | Inhoud |
+| --- | --- |
+| `regels/` | De spelregels, één bestand per paragraaf van het leidende document. Dit is de leidende regeltekst. |
+| `data/` | Kaarten, tegels, facties en wetten als CSV. Eén bron voor het printen van prototypes én voor de digitale versie. Zie `data/README.md`. |
+| `ontwerp/` | Uitwerkingen van onderdelen, zoals de biedprocedure en de biedkoker. |
+| `digitaal/` | Plan en (later) code voor de computerversie. Zie `digitaal/README.md`. |
+| `export/` | Momentopnamen, zoals het archief van v22 als Word-bestand. Nooit leidend. |
+| `BESLUITEN.md` | Logboek van ontwerpbesluiten: wat, wanneer, waarom. |
+| `WERKAFSPRAKEN.md` | Hoe Martijn, Claude, ChatGPT en Gemini samenwerken. **Lees dit eerst.** |
+
+## Status
+
+- Basis: leidend document v22 (9 september 2026), omgezet naar deze repository op 4 oktober 2026.
+- Huidige fase: toewerken naar de eerste volledige testpartij met 4 spelers.
+- Lopend ontwerpwerk: het dichte factiebieden en het fysieke onderdeel daarvoor (`ontwerp/`).

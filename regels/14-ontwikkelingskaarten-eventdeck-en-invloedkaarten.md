@@ -1,0 +1,120 @@
+# 14. Ontwikkelingskaarten, eventdeck en invloedkaarten
+
+**Ontwikkelingskaarten**
+
+Ontwikkelingskaarten zijn personen die normaal één generatie impact hebben. Rij van 9 open kaarten; kopen of afkopen als open actie; gekochte en afgekochte kaarten worden direct vervangen. Expliciete blijvende effecten blijven bestaan zoals de kaart vermeldt. Personen mogen regels doorbreken, evenals expliciet ontworpen invloedskaarten. Personen en de Kolonistenraad zijn naast de vaste basis de P-bronnen.
+
+**Kaartanatomie**
+
+- Kop — persoonsnaam, categorie-icoon en koopprijs: geld, P of een expliciete keuze daartussen. P-exclusieve personen worden in Bijlage D verder ontworpen.
+
+- **Voorwaarde (optioneel)** — een spoordrempel (bijv. T ≥ 3): de gating van zware kaarten. Zo escaleren kaarten organisch mee met het spel, zonder aparte decks per generatiefase.
+
+- **Effect** — het unieke, regelbrekende voordeel: direct bij aankoop en/of geldig deze generatie.
+
+- Tokens (optioneel) — G/T/D/I-ontwikkeling; bij kolonisten afzonderlijk tijdelijke P of een verhoging van de vaste voorraad tot maximaal 3.
+
+- **Afkoopstrip** — de afkoopprijs en de kleine afkoopbonus.
+
+- **Leesbaarheidsregel:** van de drie inhoudsvelden (effect, tokens, blijvend voordeel) zijn er maximaal twee gevuld — elke kaart blijft in één oogopslag leesbaar.
+
+**Kopen en afkopen**
+
+- **Kopen:** betaal de koopprijs — het geld gaat naar de bank. Prijsbanden (baseline): klein 3–4, middel 5–7, groot 8–10. Kaarten met populatietokens zitten in de hoogste band (1 populatie = 9 geldwaarde).
+
+- **Afkopen:** betaal koopprijs − 2 (minimum 2), verwijder de kaart uit de rij en ontvang de afkoopbonus. **Afkoopgeld gaat naar de gemeenschapspot** — thematisch betaalt de kolonie het personage om te vertrekken.
+
+- **De afkoopbonus** is klein (±1–2 geldwaarde) en thematisch het spiegelbeeld van de kaart: de piraat uitleveren geeft invloed, de magnaat ontmaskeren geeft geld.
+
+- **Gating werkt asymmetrisch:** een kaart met een spoorvoorwaarde die je niet haalt kun je niet kopen, maar wél afkopen — denial blijft altijd beschikbaar.
+
+- **Reserveren (generieke definitie):** de kaart gaat opzij bij de speler met een marker en de rij wordt direct aangevuld. Alleen de reserverende speler mag de kaart deze generatie nog kopen, tegen de vermelde korting. Een gereserveerde kaart ligt niet in de rij en triggert dus géén vervaleffect — arresteren is daarmee de derde manier om een dreiging te neutraliseren. Niet-gekochte reserveringen verlopen aan het einde van de generatie zonder verval.
+
+- **Gezamenlijk afkopen** is bewust géén basisregel (Europa vermijdt expliciete onderhandelmechanieken); het kan later als Europa-wet worden geïntroduceerd via de Kolonistenraad of een Politicus-kaart.
+
+**Deckdoorvoer**
+
+Verlopen rijkaarten (statusfase stap 3), verlopen gekochte kaarten en verlopen reserveringen gaan naar de aflegstapel van het ontwikkelingsdeck. Afgekochte kaarten gaan definitief uit het spel: de dreiging is afgewend en keert niet terug. Is de trekstapel leeg op een moment dat de rij moet worden aangevuld, dan wordt de aflegstapel geschud tot nieuwe trekstapel. Kaarten die zo opnieuw verschijnen zijn reguliere kaarten; hun vervalstrip geldt opnieuw.
+
+**Het vervaleffect (vastgesteld 6-7-2026)**
+
+Elke kaart in de rij kent drie uitkomsten: **gekocht** (koper krijgt het effect), **afgekocht** (kaart verwijderd, kleine bonus, dreiging afgewend) of **genegeerd**. Bij circa **30% van het deck** heeft genegeerd een gevolg: het vervaleffect — negatief (een dreiging manifesteert zich) of positief (een geschenk aan de kolonie), dwars door alle acht categorieën heen.
+
+- **Trigger:** statusfase stap 3 — voor elke kaart met een vervalstrip die dan nog in de rij ligt. Dit vult het haakje in dat al sinds A1 bestond ('niet gebruikte ontwikkelingskaarten worden geactiveerd als dit vereist is').
+
+- Kopen, afkopen of reserveren haalt een dreiging uit de rij en voorkomt daarmee haar verval. Afkopen verwijdert de kaart definitief; reserveren alleen voor deze generatie. Dit behoudt het collectieve dilemma: wie betaalt om de dreiging af te wenden?
+
+- **Op de kaart:** een vervalstrip naast de afkoopstrip; deze telt niet mee voor de max-2-regel van de inhoudsvelden.
+
+- **Vervalratio: 30% van het deck (vastgesteld 6-7-2026).** Rekensom: bij 4 spelers × 7 acties passeren ±20 kaarten door de rij van 9 per generatie, waarvan er ±9 aan het einde blijven liggen. Bij 30% vervalkaarten in het deck geeft dat **2–3 vervaleffecten per generatie** — elk een gebeurtenis waar spelers samen op reageren, niet achtergrondruis. Hoger verschuift de rij van markt naar brandweerkazerne.
+
+**De acht categorieën**
+
+| **Categorie**           | **Raakt**        | **Voorbeeldeffect**                                                                                                              | **Prijsband** | **Afkoopbonus** |
+|-------------------------|------------------|----------------------------------------------------------------------------------------------------------------------------------|---------------|-----------------|
+| **Kolonisten**          | Populatie        | +1 tijdelijke of structurele populatie — de enige P-bron naast de Kolonistenraad                                                 | 8–10          | 1 geld          |
+| **Ingenieurs**          | Upgrades & techs | Brengt een vlootbrede upgrade mee (buiten voorraad en blokkering om), of plaatst gratis een basistech op een schip               | 6–9           | 1 tech-token    |
+| **Kapiteins & Piraten** | Deep Space       | Leg een hemellichaam over een bestaand niet-geactiveerd systeem, mét schip; blokkade-brekers, verwilderende kapers, premiejagers | 5–8           | 1 invloed       |
+| **Diplomaten**          | Facties          | +1 biedingstier op één factie (2e telt als 1e); tiebreak-winst; gratis factie-ability                                            | 5–7           | 1 invloed       |
+| **Politici**            | Wetten & bestuur | Brengt een Europa-wet mee; Noodprotocol-manipulatie; missiekaart-interactie                                                      | 5–8           | 2 geld          |
+| **Magnaten**            | Economie         | Een unieke infrastructuur die beter is dan de standaardtegels én waar de eigenaar aan verdient — de kaart mág die regel breken   | 6–9           | 1 materiaal     |
+| **Wetenschappers**      | Sporen           | 2–3 tokens naar keuze; tijdelijke drempelverlaging (koop alsof T + 1)                                                            | 4–6           | 1 tech-token    |
+| **Commandanten**        | Combat           | Vlootbrede slagkracht deze generatie; gratis doorbraak; verdedigingsbonus                                                        | 4–7           | 1 materiaal     |
+
+Deck-baseline: circa 52 kaarten. Bijlage C bevat daadwerkelijk 51 ontwerpen: Kolonisten 6, Ingenieurs 7, Kapiteins & Piraten 7, Diplomaten 6, Politici 6, Magnaten 7, Wetenschappers 6 en Commandanten 6. De nieuwe P- en combatpersonen uit Bijlage D zijn voorstellen buiten deze telling.
+
+OPEN — Alle acht categorieën hebben kaartontwerpen. De wetsprocedure is nu vastgesteld, maar Politici met eigen stemrondes of specifieke wetten blijven GEPARKEERD totdat zij aan §19 zijn aangepast. Meerdere andere kaarten vragen nog afstemming op de nieuwe sporen, combat en P. Zie §18.
+
+**Eventdeck**
+
+7 kaarten per generatie op de tijdlijn; per ronde schuift de lijn op en vloeit de waarde van de actieve kaart in de pot. Het deck is de economische ruggengraat van de kolonie en escaleert over drie generatiefasen.
+
+OPEN — Het eventdeck moet nog concreet worden samengesteld, inclusief eventuele Corporatiekaarten. Oud referentiepunt bij 4 spelers: circa 13–15 geld per generatie tegen 16 startonderhoud. Herbereken de gewenste druk met Publieke Werken, nieuwe P-bestedingen, claims en langere sporen; dit is nog geen gevalideerde nieuwe dekkingsnorm.
+
+## I — Incentives
+GEWIJZIGD — Het I-spoor maakt gewenste bordacties aantrekkelijk voor andere families. De speler plaatst een openbare Incentivemarkering, legt eigen geld in en bepaalt welke andere families mogen meedoen. Deelname is vrijwillig; een Incentive neemt geen actie of kans van een andere speler over.
+
+| **Onderdeel** | **Huidige regel**                                                                                                                                                                            |
+|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Plaatsen      | Gratis, op ieder moment tijdens je eigen beurt, in elke fase; ook tijdens de statusfase. Geen eerste-beurtregel, passende hoofdactie of afwachten van eerdere vervulling vereist.            |
+| Doel          | Eén specifieke actie op het gezamenlijke bord: infrastructuur, openbare personenrij, missie links/rechts, factie of Deep Space. Geen actie op een persoonlijke kaart van een andere familie. |
+| Deelnemers    | De plaatser wijst één, meerdere of alle andere families aan. Alleen die families kunnen het contract innen; deelname is vrijwillig.                                                          |
+| Inzet         | Minstens 1 geld. Inzet 0 is verboden. Een bovengrens is nog niet vastgesteld.                                                                                                                |
+| Vervullen     | Een toegelaten familie voert de gevraagde actie uit volgens de normale kosten en voorwaarden en krijgt de inzet plus de kaartbonus. Basis: inzet +2, dus inzet 3 betaalt 5.                  |
+| Risico        | Bij niet vervullen is de plaatser zijn inzet kwijt. De plaatser krijgt niet automatisch een extra beloning; zijn winst is de uitgelokte bordactie.                                           |
+| Capaciteit    | Een maximum per generatie en tegelijk open. Afhandelen geeft geen nieuw plaatsingsrecht boven het generatiemaximum. Meerdere toegestane Incentives mogen tegelijk liggen.                    |
+| Voorraad      | Openbare markeringen, geen persoonlijke handkaarten en geen schaarste. Een gebrek aan fysieke kaarten beperkt het systeem niet.                                                              |
+
+## I-groei en afhandeling
+| **Incentivedrempel** | **Maximum per generatie en tegelijk open** | **Beste beschikbare kwaliteit** |
+|----------------------|--------------------------------------------|---------------------------------|
+| 1                    | 1                                          | Inzet +2                        |
+| 2                    | 2                                          | Inzet +3                        |
+| 3                    | 3                                          | Inzet +4                        |
+| 4                    | 4                                          | Inzet +5                        |
+
+Iedere bereikte drempel vervangt de lagere kwaliteit: een familie hoeft geen slechtere bonuskwaliteit te gebruiken. De markeringen zijn publiek en niet schaars. De vier drempels worden later over het beoogde I-spoor van maximaal ongeveer 10 verdeeld; dat is kalibratie van de spoorlengte, geen open vraag over bonuskwaliteit of capaciteit.
+
+De besproken looptijd is één generatie. OPEN — Schrijf exact uit wanneer een contract vervalt, hoe plaatsingen in de statusfase meetellen en wanneer de plaatsingsrechten voor de nieuwe generatie resetten. Bewaak daarbij zowel het generatiemaximum als het maximum tegelijk open. Leg ook vast wie de bonus boven de inzet uitbetaalt, hoe meerdere Incentives op dezelfde actie afwikkelen en welk moment de bonuskwaliteit vastzet.
+
+Factievoorbeeld: vraag een open bod van 5 op een aangewezen factie. Het plaatsen is de prestatie, niet de latere winst. Wetten kunnen thematisch een doel zijn; welke wetgevingshandeling telt en wanneer deze vervuld is, wordt bij het wettenontwerp bepaald. Dit is een expliciete vervolgnotitie.
+
+## Invloedskaarten — afzonderlijke kaartsoort
+GEWIJZIGD — De algemene pool uit v20 is vervallen. Invloedskaarten zijn afzonderlijke kaarten voor directe of regelbrekende effecten; zij zijn niet de openbare Incentivemarkeringen. De oude bovenkant-naar-pool, N+2-poolcapaciteit en pooloverloopregels zijn niet meer actief.
+
+Bewaarde ontwerpgrondslag: een resource-effect, een effect op een passend spelmoment en een tactisch Deep Space/combat-effect zijn mogelijke kaartfuncties. De oude verplichte anatomie met drie gebruikslagen en betaling van de onderkant moeten opnieuw worden vastgesteld zonder pool. De handverdeling volgt de vaste procedure hieronder. Gewone spelmomenten gebruiken voorlopig hoogstens één passende kaart; combat gebruikt het vrije venster van §11.
+
+## Bestaande effecten om te herontwerpen
+Tijdlijn verschuiven (schuif de actieve eventkaart 1 positie terug) — beloont met +1 geldontwikkelingstoken (Econoom). Spelmoment: bij het kopen of afkopen van een ontwikkelingskaart.
+
+Noodherstel (herstel direct 1 ondergelopen infrastructuurtegel, zonder de normale voorwaarde) — beloont met +1 techontwikkelingstoken (Engineer). Spelmoment: bij een infrastructuuractie (activeren, aanschaf of reparatie).
+
+Nieuwe Grens (ontdek een hemellichaam en leg het open op het bord; niemand claimt het) — beloont met +1 Deep Space-token (Expansionist). Spelmoment: bij een beweeg-, lancerings- of ontdekkingsactie.
+
+Wetsblokkade — GEPARKEERD HERONTWERP. De oude werking verwees naar tijdelijke wetten en is niet actief. Een eventuele nieuwe versie wordt pas ontworpen samen met Juridisch Vetorecht, Politici en wet-Incentives; zij mag de basisprocedure van §19 niet stilzwijgend doorbreken.
+
+Barometerimpuls (vul een linkerkant-missiepositie zonder VP toe te kennen aan de speler zelf) — beloont met +1 legitimiteitstoken (Institutionalist). Spelmoment: bij een missiekaart-bijdrage.
+
+Deze vijf effectteksten zijn behouden als herontwerpvoorraad, niet als alsnog speelbare pool. Voorbeelden voor tactische effecten: Movement, slagkracht, schade, routecontrole en terugtocht. Timing, kosten, afleggen, hergebruik en eventuele plaatsingslimieten moeten op de nieuwe kaartvorm worden geschreven.
+
+Handprocedure: iedere familie start met 2 invloedskaarten. Iedere generatie trekt zij 1 kaart, plus eventuele extra kaarten door speciale effecten. Kaarten mogen worden bewaard. Aan het einde van de generatie, tijdens de voorbereiding van de volgende fase, geldt een handlimiet van 5; overtollige kaarten worden afgelegd. Er is geen openbare invloedskaartenpool of markt en dus ook geen aparte verversregel. Denktank, Gilde, Koerier Renn en Koeriersdienst blijven mogelijke extra trekbronnen. Incentives worden niet uit dit deck getrokken.

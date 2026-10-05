@@ -1,0 +1,79 @@
+# 7. Facties
+
+Factiebieden gebruikt geld: één munt van 1, 3 of 5 per hoofdactie; meerdere biedingen op dezelfde factie tellen op (normaal maximaal 35 geld uit zeven biedacties). Gesloten bieden blijft de basis. GEWIJZIGD — Een Incentive kan specifiek vragen om een open bod van 5. De opdracht is vervuld bij het plaatsen, niet pas bij factiewinst. De zichtbare bijdrage aan het totale bod en het afhandelingsmoment moeten in de biedprocedure nog exact worden opgenomen. De v20-rangschikking op totaalbod en invloed bij gelijke stand blijft een te harmoniseren basis (§18). Abilities gelden in de volgende biedfase tenzij anders vermeld.
+
+**Biedafhandeling (all-pay).** Bij de factieresolutie tellen per speler alle eigen munten op dezelfde factie op tot één totaalbod. Alle geplaatste biedmunten worden uitgegeven — winnende én verliezende — en gaan naar de bank. Alleen spelers met ten minste één munt op een factie dingen mee naar de rangorde van die factie; rangen zonder gekwalificeerde speler vervallen en hun beloningen worden niet uitgekeerd. Een speler bekleedt per factie maximaal één rang. **De 1e plaats ontvangt, tenzij bij de factie anders vermeld, alle vermelde onderdelen (Direct, Indirect én Actie) plus de basis ability.**
+
+**De Corporatie — As: Geld (primair) + Invloed (secundair)**
+
+**Basis ability:** geld kan gebruikt worden als vervanging voor invloed: **3 geld = 1 invloed**. Deze conversie geldt voor kaarten, voorwaarden en andere systemen waar invloed vereist is — niet voor het bieden op facties, aangezien bieden altijd met geld gebeurt.
+
+- **1e plaats — Direct:** +4 geld, +2 invloed.
+
+- **1e plaats — Indirect:** +2 geldontwikkeling — verhoogt het inkomen in de volgende statusfase.
+
+- **1e plaats — Actie:** plaats een Corporatiekaart in de eventlijn; het effect wordt uitgevoerd en de opbrengst gaat naar de gemeenschapspot.
+
+- **2e plaats:** kies één — Direct, Indirect, Actie, of behoud van de basis ability.
+
+- **3e plaats:** alleen de basis ability.
+
+**De Denktank — As: Technologie (primair) + Invloed & Deep Space (secundair)**
+
+**Basis ability (hertaald):** één keer per biedfase mag de speler een aankoop (upgrade, technologiefiche of enginekaart) doen op een infrastructuurtegel waarvan die aankoop deze biedfase al is geblokkeerd door een andere speler — mits de voorraad het toelaat. Alle overige voorwaarden blijven gelden.
+
+- **1e plaats — Direct:** +2 technologieontwikkelingstokens, +1 invloedontwikkelingstoken.
+
+- **1e plaats — Indirect:** +1 invloed (resource), 1 invloedskaart.
+
+- 1e plaats — Actie (kies één): Technological Prowess — gebruik een ontwikkelingskaart uit de tijdlijn met technologievoorwaarden zonder extra resourcekosten; je moet nog steeds aan alle technologievoorwaarden voldoen. Óf Deep Space Integratie — tot de volgende statusfase +1 Deep Space Capacity (tijdelijk, geen permanente verhoging van het D-spoor). Ook met de tijdelijke capaciteit mag een familie nooit meer dan vijf schepen bezitten.
+
+- **2e plaats:** kies één — Direct, Indirect, één van de acties, of behoud van de basis ability.
+
+- **3e plaats:** alleen de basis ability.
+
+**De Kolonistenraad — As: Populatie (primair) + Invloed (secundair)**
+
+Basis ability: na het terugzetten van beschikbare P naar de vaste voorraad ontvangt de winnaar +1 tijdelijke P voor de volgende biedfase. Dit is geen structurele basisverhoging. Ongebruikte tijdelijke P verdwijnt bij de daaropvolgende generatiewisseling (§19).
+
+- **1e plaats — Direct:** +1 invloed (resource).
+
+- **1e plaats — Indirect:** +1 invloedontwikkelingstoken.
+
+- 1e plaats — Actie: Europa Verenigd — kies één van de drie openbare wetkaarten en initieer een stemronde over haar drie varianten. Voor deze stemming heb je +1 extra stemkracht. Er is maximaal één permanente wet actief; een nieuwe wet vervangt de bestaande en treedt aan het begin van de volgende generatie in werking (§19).
+
+- 2e plaats — TESTBASELINE, later opnieuw te beoordelen: kies +1 invloedontwikkelingstoken of Vrienden in de Vakbond — betaal 3 losse invloed voor +1 tijdelijke P. Vrienden in het Volk en tijdelijke wetten zijn verwijderd en GEPARKEERD.
+
+- **3e plaats (kies één):** +1 invloed (resource), of Vrienden in de Vakbond — koop 1 populatie voor 3 invloed (tijdelijk).
+
+**De Prospecteerders — As: Deep Space (primair) + Technologie & Geld (secundair)**
+
+**Identiteit:** de Prospecteerders vertegenwoordigen de spelers die hun kracht buiten Europa zoeken. Zij richten zich op het verkennen, ontdekken en benutten van verborgen hemellichamen. Hun kracht ligt in het eerder verkrijgen van informatie, het gericht bewegen binnen de Deep Space grid en het omzetten van ontdekkingen naar economische waarde.
+
+**Kernmechaniek — Verkenningsmissie (x):** bekijk geheim de bovenste x kaarten van één laagdeck naar keuze (laag ≤ jouw Reach). Kies er één en houd deze verborgen in je hand; leg de rest in dezelfde volgorde terug. Wanneer je zelf een ontdekking doet, mag je de kaart uit je hand spelen in plaats van blind te trekken — de speler bepaalt wat daar ligt en onthult het pas op dat moment. Ongespeelde kaarten gaan mee naar de volgende generatie.
+
+- **1e plaats : Ability:** één bewegingsactie per biedfase krijgt +1 stap.
+
+- **1e plaats : Direct:** +2 geld, +2 materialen.
+
+- **1e plaats : Indirect:** +1 Deep Space ontwikkelingstoken, +1 technologieontwikkelingstoken.
+
+- **1e plaats : Actie:** Verkenningsmissie (2).
+
+- **2e plaats:** de ability (één bewegingsactie per biedfase +1 stap), plus kies één: +1 Deep Space ontwikkelingstoken, of Verkenningsmissie (1).
+
+- **3e plaats (kies één):** +1 geldontwikkelingstoken, of de ability (één bewegingsactie per biedfase +1 stap).
+
+**Het Technisch Gilde — As: Invloed (primair) + Technologie & Populatie (secundair)**
+
+**Identiteit:** het Technisch Gilde vertegenwoordigt de spelers die de infrastructuur van Europa beheren, aanpassen en stabiliseren. Waar andere facties zich richten op groei of expansie, richt het Gilde zich op het optimaliseren van bestaande systemen, het beïnvloeden van kosten en efficiëntie en het beheren van risico's. Het is de enige factie die direct kan ingrijpen in de structuur van infrastructuur.
+
+**Basis ability — Noodreparatie:** activeer één keer per biedfase één inactieve infrastructuur en voer een actie uit.
+
+De vier Gilde-acties: **Reparatie** — herstel 1 inactieve infrastructuur tijdens de biedfase en voer direct één actie uit op deze infrastructuur. **Versnelde Bouw** — bouw 1 infrastructuur tijdens de biedfase (volgens alle normale regels) en voer direct één actie uit op deze infrastructuur. **Gerichte Brownout** — kies 1 infrastructuur; deze kan gedurende de huidige biedfase niet gebruikt worden. **Herstructurering** — verplaats tijdens de biedfase een infrastructuur naar een ander niveau; de functionaliteit blijft hetzelfde, de activeringskosten veranderen mee, andere regels blijven intact.
+
+- **1e plaats:** Direct: +1 technologieontwikkelingstoken, +1 invloedkaart (§14). Én: kies 2 van de vier Gilde-acties. Én: de basis ability.
+
+- **2e plaats:** kies 1 van de vier Gilde-acties. Én: de basis ability.
+
+- **3e plaats (kies één):** +1 invloed (resource), of de basis ability.

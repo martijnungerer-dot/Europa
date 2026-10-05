@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Europa: ontwerp van het dichte factiebieden</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF3F6; --panel:#FFFFFF; --ink:#13293A; --muted:#4F6576; --line:#C9D7E0;
+  --accent:#2F7F7A; --accent-ink:#FFFFFF; --ochre:#B9773A; --btn:#F4F8FA; --flag:#F6E7D2; --flag-ink:#6B3F12;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1C26; --panel:#15293A; --ink:#E4EDF2; --muted:#9DB2C0; --line:#28435A;
+    --accent:#4FB3AA; --accent-ink:#06201E; --ochre:#E0A266; --btn:#1B3347; --flag:#3A2A16; --flag-ink:#F2C894;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1C26; --panel:#15293A; --ink:#E4EDF2; --muted:#9DB2C0; --line:#28435A;
+  --accent:#4FB3AA; --accent-ink:#06201E; --ochre:#E0A266; --btn:#1B3347; --flag:#3A2A16; --flag-ink:#F2C894;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);
+  font-family:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;font-size:18px;line-height:1.55}
+.wrap{max-width:780px;margin:0 auto;padding:28px 18px 48px}
+h1{font-weight:600;font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 10px;letter-spacing:-0.01em}
+h2{font-weight:600;font-size:26px;line-height:1.15;margin:44px 0 12px;padding-top:16px;border-top:2px solid var(--accent)}
+h3{font-weight:600;font-size:19px;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:20px;color:var(--muted)}
+.status{display:inline-block;background:var(--flag);color:var(--flag-ink);border-radius:8px;padding:2px 10px;font-size:15px;font-weight:500}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:5px 0}
+.rule{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:0 14px 14px 0;padding:16px 18px;margin:14px 0}
+.rule ol{margin:0}
+.table-wrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted)}
+.stage{position:relative;border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden;margin:14px 0 12px}
+#view{display:block;width:100%;height:min(58vh,460px);touch-action:none;cursor:grab}
+#view:active{cursor:grabbing}
+.hint{position:absolute;left:14px;bottom:10px;font-size:14px;color:var(--muted);pointer-events:none;transition:opacity .3s}
+.err{display:none;padding:24px;color:var(--muted)}
+.controls{display:grid;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.controls .lbl{font-size:15px;font-weight:600;color:var(--muted);margin:0 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select{font:inherit;font-size:16px;color:var(--ink);background:var(--btn);border:1px solid var(--line);
+  border-radius:10px;padding:8px 14px;min-height:42px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+select{flex:1;min-width:170px}
+.coin{width:46px;padding:8px 0;border-radius:50%;font-weight:600;color:var(--ochre);border-color:var(--ochre)}
+.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.tally{font-size:24px;font-weight:600;margin:0}
+.split{color:var(--muted);font-size:15px;margin:2px 0 0;min-height:1.5em}
+.check{list-style:none;padding-left:0}
+.check li{padding-left:28px;position:relative}
+.check li::before{content:"";position:absolute;left:4px;top:8px;width:12px;height:12px;border:2px solid var(--accent);border-radius:3px}
+footer{margin-top:40px;color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>Dicht factiebieden in Europa</h1>
+<p class="lede">Ontwerp van de biedprocedure en het fysieke onderdeel: de biedkoepel. Gebaseerd op leidend document v22 en uitgewerkt als voorlopige testregel voor de eerste testpartij met 4 spelers.</p>
+<p><span class="status">Status: ontwerpvoorstel, nog niet getest</span></p>
+
+<h2>Wat we oplossen</h2>
+<p>In de biedfase doet iedere speler zeven rondes lang één hoofdactie per ronde. Bijna alles gebeurt open op het bord: schepen bewegen, infrastructuur activeren, kaarten kopen, bijdragen aan de missie. Alleen de factiebiedingen moeten tot het einde verborgen blijven, zodat er na ronde 7 één grote onthulling is.</p>
+<p>De procedure geldt dus alleen voor het factiebod. De andere dichte mechanismen vallen erbuiten:</p>
+<ul>
+<li><strong>Wetstemming</strong> heeft een eigen procedure in §19 (gelijktijdig onthullen van ingezette invloed) en is klaar.</li>
+<li><strong>Beurtvolgorde</strong> staat als aparte open procedure.</li>
+<li><strong>Dichte familiebord-actie</strong> is geparkeerd op de lijst met goede ideeën, net als de telgen.</li>
+<li><strong>Dichte factie-acties</strong> zijn nog niet gedefinieerd; nog beslissen of die dicht moeten kunnen.</li>
+</ul>
+
+<h2>De biedfase in het kort</h2>
+<ol>
+<li>De beurtvolgorde ligt vast aan het begin van de generatie.</li>
+<li>Zeven rondes: in elke ronde doet elke speler één hoofdactie.</li>
+<li>Na elke ronde schuift de tijdlijn op; de eventwaarde gaat naar de gemeenschapspot.</li>
+<li>Na ronde 7 begint de statusfase met de onthulling van alle factiebiedingen.</li>
+</ol>
+<p>Het factiebod is één van de hoofdacties. Het concurreert dus niet alleen om geld, maar ook om tempo: elke munt op een factie is een gemiste activatie, kaartaankoop of missiebijdrage.</p>
+
+<h2>De procedure</h2>
+<p>Het principe: <strong>openbaar betalen, geheim bieden.</strong> Iedereen ziet hoeveel je biedt, niemand ziet waar.</p>
+<div class="rule">
+<ol>
+<li><strong>Bieden is een hoofdactie.</strong> Betaal 1, 3 of 5 geld zichtbaar aan de bank en zet je biedteller evenveel verder.</li>
+<li><strong>Werp een waardefiche in.</strong> Doe een fiche van dezelfde waarde, in je eigen kleur, in de sleuf van de gekozen factie onder je biedkoepel.</li>
+<li><strong>Open bod.</strong> Vraagt een Incentive om een open bod van 5, of dwingt de Dubbelagent een open bod af, dan leg je het fiche open bij de factie op het hoofdbord. Het telt volledig mee in je totaal. Een Incentive wordt direct na het plaatsen uitbetaald.</li>
+<li><strong>De reveal.</strong> In stap 1 van de statusfase tilt iedereen tegelijk zijn koepel op. Tel per speler per factie de fiches op, inclusief open fiches.</li>
+<li><strong>Controle.</strong> De som van je fiches moet gelijk zijn aan je biedteller. Het geld is al betaald (all-pay), dus er hoeft niets meer verrekend te worden.</li>
+<li><strong>Rangorde.</strong> Het hoogste totaal wint. Bij gelijke stand: eerst kaarteffecten die een gelijke stand winnen, daarna de meeste invloed (I-spoor plus losse invloed), daarna de hoogste positie in de beurtvolgorde.</li>
+</ol>
+</div>
+<p>De keuzes in stap 3 en 6 zijn voorstellen die nog bevestigd moeten worden.</p>
+
+<h3>Kaarten die ingrijpen</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Kaart</th><th>Effect</th><th>Hoe het werkt met de koepel</th></tr></thead>
+<tbody>
+<tr><td>Incentive</td><td>Vraagt een open bod van 5 op een aangewezen factie</td><td>Fiche open op het hoofdbord; telt mee; direct uitbetaald</td></tr>
+<tr><td>Dubbelagent (verval)</td><td>Eerste dichte bieding van elke speler wordt open gelegd</td><td>Zelfde behandeling als een open bod</td></tr>
+<tr><td>Dubbelagent (gekocht)</td><td>Na de onthulling één eigen munt naar een andere factie</td><td>Fiche verplaatsen tussen kamers, vóór de resolutie</td></tr>
+<tr><td>Inlichtingendienst</td><td>Bekijk de biedingen van één tegenstander op één factie</td><td>Kijk onder de koepel van die speler in één kamer</td></tr>
+<tr><td>Achterkamerpolitiek, Diplomaten, Onderhandelingsmandaat</td><td>Winnen of beïnvloeden een gelijke stand</td><td>Eerste stap van de tiebreak</td></tr>
+</tbody>
+</table></div>
+
+<h2>Het onderdeel: de biedkoepel</h2>
+<p>Een halve koepel op een ronde voet, open naar de speler. Onder de koepel liggen vijf sleuven in een boog, met recht eronder één kamer per factie. Op de bolle rug staat het familiewapen, naar de tafel gericht. Draai het model of bekijk het vanuit een tegenstander.</p>
+
+<div class="stage">
+  <canvas id="view" aria-label="3D-model van de biedkoepel; sleep om te draaien"></canvas>
+  <div class="hint" id="hint">Sleep om te draaien</div>
+  <p class="err" id="err">Het 3D-model kon niet laden in deze browser.</p>
+</div>
+<div class="controls">
+  <div>
+    <p class="lbl">Bekijken als</p>
+    <div class="row" role="group" aria-label="Gezichtspunt">
+      <button data-view="me" aria-pressed="true">Jij</button>
+      <button data-view="opp" aria-pressed="false">Tegenstander</button>
+      <button data-view="side" aria-pressed="false">Buurman</button>
+      <button data-view="top" aria-pressed="false">Van boven</button>
+    </div>
+  </div>
+  <div>
+    <p class="lbl">Bieden</p>
+    <div class="row">
+      <select id="fac" aria-label="Factie">
+        <option value="0">Corporatie</option>
+        <option value="1">Denktank</option>
+        <option value="2">Kolonistenraad</option>
+        <option value="3">Prospecteerders</option>
+        <option value="4">Technisch Gilde</option>
+      </select>
+      <button class="coin" data-coin="1" aria-label="Fiche van 1 inwerpen">1</button>
+      <button class="coin" data-coin="3" aria-label="Fiche van 3 inwerpen">3</button>
+      <button class="coin" data-coin="5" aria-label="Fiche van 5 inwerpen">5</button>
+    </div>
+  </div>
+  <div>
+    <p class="lbl">Biedteller</p>
+    <p class="tally" id="tally">12</p>
+    <p class="split" id="split"></p>
+    <div class="row" style="margin-top:8px">
+      <button class="primary" id="lift">Koepel optillen</button>
+      <button id="glass" aria-pressed="false">Doorzichtig</button>
+      <button id="reset">Leegmaken</button>
+    </div>
+  </div>
+</div>
+
+<h3>Waarom deze vorm</h3>
+<ul>
+<li><strong>Het gebaar bewaart het geheim.</strong> Je hand ligt vanzelf over de opening; tegenstanders kijken tegen de rug aan, ook van boven.</li>
+<li><strong>Identiteit aan tafel.</strong> Het familiewapen staat de hele biedfase naar de anderen gericht.</li>
+<li><strong>Robuust.</strong> Vaste sleuven, geen draaiende delen, geen klikstanden.</li>
+<li><strong>De reveal komt uit de handeling zelf.</strong> Optillen en de fiches liggen al per factie gesorteerd.</li>
+<li><strong>Controleerbaar.</strong> De biedteller op het voorste dek maakt valsspelen of vergissen zichtbaar.</li>
+</ul>
+
+<h3>Specificatie (concept)</h3>
+<div class="table-wrap"><table>
+<tbody>
+<tr><th>Maat</th><td>Circa 11 cm doorsnede, 7 tot 8 cm hoog; kleiner met fiches van 15 mm</td></tr>
+<tr><th>Onderdelen</th><td>Voet met vijf kamers en voorste dek; bovenstuk met sleufvloer en halve koepel</td></tr>
+<tr><th>Capaciteit</th><td>Zeven fiches per kamer (het maximum: zeven hoofdacties per generatie)</td></tr>
+<tr><th>Biedfiches</th><td>Waardefiches 1/3/5 in spelerskleur, 15 tot 20 mm; geen geld</td></tr>
+<tr><th>Biedteller</th><td>Draaischijf of schuif 0 tot 35 op het voorste dek</td></tr>
+<tr><th>Productie</th><td>3D-print; koepel met open kant op het printbed</td></tr>
+</tbody>
+</table></div>
+
+<h3>Afgewogen en afgevallen</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Variant</th><th>Waarom niet</th></tr></thead>
+<tbody>
+<tr><td>Fiches dicht bij de factie op het hoofdbord</td><td>Iedereen ziet waar je biedt; open geld verraadt de waarde</td></tr>
+<tr><td>Betalen bij de onthulling</td><td>Vraagt een strafregel voor wie niet kan betalen</td></tr>
+<tr><td>Speelscherm</td><td>Lomp aan tafel</td></tr>
+<tr><td>Koker met factiemuntjes</td><td>Het pakken van het muntje verraadt de factie; ruim 100 muntjes per speler nodig</td></tr>
+<tr><td>Koker met draaidop</td><td>Klikken tellen verraadt de keuze; bewegend mechaniek</td></tr>
+<tr><td>Familiezegel met schuine bovenkant</td><td>Voorganger van de koepel; schermt niet af van boven</td></tr>
+</tbody>
+</table></div>
+
+<h2>Open punten</h2>
+<ul class="check">
+<li>Bevestigen: open bod telt mee, Incentive direct uitbetaald, geen vrijwillig open bod, volgorde van de tiebreak.</li>
+<li>Beslissen of factie-acties dicht moeten kunnen.</li>
+<li>Bewust kiezen: vijf kamers, of een zesde kamer reserveren voor toekomstige dichte acties.</li>
+<li>Fichemaat kiezen: 15 of 20 mm.</li>
+<li>Testen of je hand onder de overkapping makkelijk de juiste sleuf vindt.</li>
+<li>Voor v23: de dichte familiebord-actie en de passages over dichte tokens (§4, statusfase stap 1) opschonen.</li>
+</ul>
+
+<h2>Testplan</h2>
+<ol>
+<li><strong>Minitest zonder print.</strong> Vijf dichte factiekaarten per speler, geld eronder. Zeven rondes spelen en voelen of verborgen spreiding spanning geeft.</li>
+<li><strong>Eerste print.</strong> Eén koepel printen en testen op handtoegang, vallende fiches en afscherming.</li>
+<li><strong>Testavond.</strong> Meten: tijd per beurt (doel rond één minuut), hoe de reveal valt, en of spelers bluffen of vrijwillig open bieden missen.</li>
+</ol>
+
+<footer>Europa, ontwerpdocument biedprocedure. Bron: leidend document v22 (9 september 2026).</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  if(!window.THREE){document.getElementById('err').style.display='block';document.getElementById('view').style.display='none';return;}
+  var names=['Corporatie','Denktank','Kolonistenraad','Prospecteerders','Technisch Gilde'];
+  var letters=['C','D','K','P','G'];
+  var angs=[0,1,2,3,4].map(function(k){return Math.PI+Math.PI/10+k*Math.PI/5;});
+  var canvas=document.getElementById('view');
+  var renderer;
+  try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});}
+  catch(e){document.getElementById('err').style.display='block';canvas.style.display='none';return;}
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  var scene=new THREE.Scene();
+  var camera=new THREE.PerspectiveCamera(35,1,0.1,200);
+  scene.add(new THREE.AmbientLight(0xffffff,0.6));
+  var d1=new THREE.DirectionalLight(0xffffff,0.8);d1.position.set(6,14,10);scene.add(d1);
+  var d2=new THREE.DirectionalLight(0xffffff,0.4);d2.position.set(-6,8,-12);scene.add(d2);
+  function L(c){return new THREE.MeshLambertMaterial({color:c});}
+  var stone=L(0x7C8C97), stoneLight=L(0xA9B7C0);
+
+  var floor=new THREE.Mesh(new THREE.CylinderGeometry(5.6,5.6,0.3,64),stone);floor.position.y=0.15;scene.add(floor);
+  var ring=new THREE.Mesh(new THREE.CylinderGeometry(5.6,5.6,1.5,64,1,true),new THREE.MeshLambertMaterial({color:0x7C8C97,side:THREE.DoubleSide}));ring.position.y=0.75;scene.add(ring);
+  var deckFront=new THREE.Mesh(new THREE.CylinderGeometry(5.6,5.6,1.5,48,1,false,-Math.PI/2,Math.PI),stone);deckFront.position.y=0.75;scene.add(deckFront);
+  for(var k=1;k<5;k++){var a=Math.PI+k*Math.PI/5;var w=new THREE.Mesh(new THREE.BoxGeometry(5.3,1.5,0.12),stoneLight);w.position.set(Math.cos(a)*2.8,0.75,Math.sin(a)*2.8);w.rotation.y=-a;scene.add(w);}
+
+  var top=new THREE.Group();top.position.y=1.5;scene.add(top);
+  var deck=new THREE.Mesh(new THREE.CylinderGeometry(5.6,5.6,0.3,64),L(0x1F5E5A));deck.position.y=0.15;top.add(deck);
+  var domeMat=new THREE.MeshLambertMaterial({color:0x2F7F7A,side:THREE.DoubleSide,transparent:true,opacity:1});
+  var dome=new THREE.Mesh(new THREE.SphereGeometry(5.4,48,24,Math.PI,Math.PI,0,Math.PI/2),domeMat);dome.position.y=0.3;top.add(dome);
+
+  var slotLocal=[];
+  angs.forEach(function(a){
+    var s=new THREE.Mesh(new THREE.BoxGeometry(1.3,0.06,0.36),new THREE.MeshBasicMaterial({color:0x10202A}));
+    s.position.set(Math.cos(a)*3.2,0.33,Math.sin(a)*3.2);s.rotation.y=-a-Math.PI/2;top.add(s);
+    slotLocal.push(new THREE.Vector3(Math.cos(a)*3.2,0.33,Math.sin(a)*3.2));
+  });
+  function label(t){
+    var c=document.createElement('canvas');c.width=c.height=64;var g=c.getContext('2d');
+    g.fillStyle='#F3E3CF';g.font='600 44px "Barlow Semi Condensed", Arial, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,32,34);
+    var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true}));sp.scale.set(0.8,0.8,1);return sp;
+  }
+  angs.forEach(function(a,i){var sp=label(letters[i]);sp.position.set(Math.cos(a)*1.7,0.75,Math.sin(a)*1.7);top.add(sp);});
+
+  var ec=document.createElement('canvas');ec.width=ec.height=256;var eg=ec.getContext('2d');
+  eg.fillStyle='#E7B884';eg.beginPath();eg.arc(128,128,116,0,Math.PI*2);eg.fill();
+  eg.strokeStyle='#7A4A1C';eg.lineWidth=10;eg.stroke();eg.lineWidth=14;eg.lineCap='round';
+  for(var j=0;j<6;j++){var b=j*Math.PI/3;eg.beginPath();eg.moveTo(128,128);eg.lineTo(128+Math.cos(b)*80,128+Math.sin(b)*80);eg.stroke();
+    var bx=128+Math.cos(b)*52,by=128+Math.sin(b)*52;eg.beginPath();eg.moveTo(bx,by);eg.lineTo(bx+Math.cos(b+0.7)*24,by+Math.sin(b+0.7)*24);eg.moveTo(bx,by);eg.lineTo(bx+Math.cos(b-0.7)*24,by+Math.sin(b-0.7)*24);eg.stroke();}
+  var emblem=new THREE.Mesh(new THREE.PlaneGeometry(3,3),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(ec),transparent:true}));
+  var ea=50*Math.PI/180;emblem.position.set(0,0.3+5.47*Math.cos(ea),-5.47*Math.sin(ea));top.add(emblem);
+  emblem.lookAt(new THREE.Vector3(0,1.8+12*Math.cos(ea),-12*Math.sin(ea)));
+
+  var coinMat=L(0xC98B4E);var coinGeo=new THREE.CylinderGeometry(0.65,0.65,0.2,24);
+  var stacks=[[],[],[],[],[]],meshes=[],anims=[];var lifted=false,liftTarget=1.5;
+  function stackCoin(i,v){var m=new THREE.Mesh(coinGeo,coinMat);m.position.set(Math.cos(angs[i])*3.2,0.4+stacks[i].length*0.21,Math.sin(angs[i])*3.2);scene.add(m);meshes.push(m);stacks[i].push(v);tally();}
+  function tally(){
+    var tot=0,parts=[];
+    stacks.forEach(function(s,i){var sum=s.reduce(function(x,y){return x+y;},0);tot+=sum;if(sum)parts.push(names[i]+' '+sum);});
+    document.getElementById('tally').textContent=tot;
+    document.getElementById('split').textContent=lifted?(parts.length?parts.join(', '):'Leeg'):'Verdeling zichtbaar na de reveal';
+  }
+  stackCoin(0,5);stackCoin(0,3);stackCoin(1,1);stackCoin(3,3);
+
+  function drop(v){
+    var i=parseInt(document.getElementById('fac').value,10);
+    var end=top.localToWorld(slotLocal[i].clone());var start=end.clone().add(new THREE.Vector3(0,1.6,3.2));
+    var m=new THREE.Mesh(coinGeo,coinMat);m.rotation.z=Math.PI/2;m.rotation.y=-angs[i]-Math.PI/2;m.position.copy(start);scene.add(m);
+    anims.push({m:m,start:start,end:end,t:0,i:i,v:v});
+  }
+  document.querySelectorAll('[data-coin]').forEach(function(b){b.addEventListener('click',function(){drop(parseInt(b.dataset.coin,10));});});
+
+  var liftBtn=document.getElementById('lift');
+  liftBtn.addEventListener('click',function(){lifted=!lifted;liftTarget=lifted?8:1.5;liftBtn.textContent=lifted?'Koepel terugzetten':'Koepel optillen';tally();});
+  var glassBtn=document.getElementById('glass');var glass=false;
+  glassBtn.addEventListener('click',function(){glass=!glass;domeMat.opacity=glass?0.3:1;domeMat.depthWrite=!glass;glassBtn.setAttribute('aria-pressed',String(glass));});
+  document.getElementById('reset').addEventListener('click',function(){meshes.forEach(function(m){scene.remove(m);});meshes=[];stacks=[[],[],[],[],[]];tally();});
+
+  var theta=0.35,phi=1.05,radius=24,tTheta=theta,tPhi=phi,tRadius=radius;
+  var views={me:[0,1.05],opp:[Math.PI,1.2],side:[Math.PI/2,1.25],top:[0.3,0.2]};
+  var viewBtns=document.querySelectorAll('[data-view]');
+  viewBtns.forEach(function(b){b.addEventListener('click',function(){
+    var v=views[b.dataset.view];var d=((v[0]-theta)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;tTheta=theta+d;tPhi=v[1];
+    viewBtns.forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});
+  });});
+
+  var drag=false,px=0,py=0;
+  canvas.addEventListener('pointerdown',function(e){drag=true;px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId);document.getElementById('hint').style.opacity='0';});
+  canvas.addEventListener('pointerup',function(){drag=false;});
+  canvas.addEventListener('pointercancel',function(){drag=false;});
+  canvas.addEventListener('pointermove',function(e){if(!drag)return;tTheta-=(e.clientX-px)*0.01;tPhi=Math.min(1.5,Math.max(0.15,tPhi+(e.clientY-py)*0.008));theta=tTheta;phi=tPhi;px=e.clientX;py=e.clientY;});
+  canvas.addEventListener('wheel',function(e){if(!e.ctrlKey)return;e.preventDefault();tRadius=Math.min(40,Math.max(14,tRadius+e.deltaY*0.02));},{passive:false});
+
+  function resize(){var w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+  new ResizeObserver(resize).observe(canvas);resize();
+
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function loop(){
+    var ease=reduce?1:0.12;
+    top.position.y+=(liftTarget-top.position.y)*ease;
+    theta+=(tTheta-theta)*(reduce?1:0.1);phi+=(tPhi-phi)*(reduce?1:0.1);radius+=(tRadius-radius)*0.15;
+    for(var n=anims.length-1;n>=0;n--){var a=anims[n];a.t+=reduce?1:0.045;a.m.position.lerpVectors(a.start,a.end,Math.min(a.t,1));
+      if(a.t>=1){scene.remove(a.m);anims.splice(n,1);stackCoin(a.i,a.v);}}
+    var ty=3;camera.position.set(radius*Math.sin(phi)*Math.sin(theta),ty+radius*Math.cos(phi),radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(0,ty,0);
+    renderer.render(scene,camera);requestAnimationFrame(loop);
+  }
+  loop();
+})();
+</script>
+</body>
+</html>

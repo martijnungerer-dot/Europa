@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Europa: biedkoker, concept 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF3F6; --panel:#FFFFFF; --ink:#13293A; --muted:#4F6576; --line:#C9D7E0;
+  --accent:#2F7F7A; --accent-ink:#FFFFFF; --ochre:#B9773A; --btn:#F4F8FA; --flag:#F6E7D2; --flag-ink:#6B3F12;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1C26; --panel:#15293A; --ink:#E4EDF2; --muted:#9DB2C0; --line:#28435A;
+    --accent:#4FB3AA; --accent-ink:#06201E; --ochre:#E0A266; --btn:#1B3347; --flag:#3A2A16; --flag-ink:#F2C894;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1C26; --panel:#15293A; --ink:#E4EDF2; --muted:#9DB2C0; --line:#28435A;
+  --accent:#4FB3AA; --accent-ink:#06201E; --ochre:#E0A266; --btn:#1B3347; --flag:#3A2A16; --flag-ink:#F2C894;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);
+  font-family:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;font-size:18px;line-height:1.55}
+.wrap{max-width:780px;margin:0 auto;padding:28px 18px 48px}
+h1{font-weight:600;font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 10px;letter-spacing:-0.01em}
+h2{font-weight:600;font-size:26px;line-height:1.15;margin:44px 0 12px;padding-top:16px;border-top:2px solid var(--accent)}
+h3{font-weight:600;font-size:19px;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:20px;color:var(--muted)}
+.status{display:inline-block;background:var(--flag);color:var(--flag-ink);border-radius:8px;padding:2px 10px;font-size:15px;font-weight:500}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:5px 0}
+.rule{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:0 14px 14px 0;padding:16px 18px;margin:14px 0}
+.rule ol{margin:0}
+.table-wrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted)}
+.stage{position:relative;border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden;margin:14px 0 12px}
+#view{display:block;width:100%;height:min(58vh,460px);touch-action:none;cursor:grab}
+#view:active{cursor:grabbing}
+.hint{position:absolute;left:14px;bottom:10px;font-size:14px;color:var(--muted);pointer-events:none;transition:opacity .3s}
+.err{display:none;padding:24px;color:var(--muted)}
+.controls{display:grid;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.controls .lbl{font-size:15px;font-weight:600;color:var(--muted);margin:0 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select{font:inherit;font-size:16px;color:var(--ink);background:var(--btn);border:1px solid var(--line);
+  border-radius:10px;padding:8px 14px;min-height:42px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+select{flex:1;min-width:170px}
+.coin{width:46px;padding:8px 0;border-radius:50%;font-weight:600;color:var(--ochre);border-color:var(--ochre)}
+.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.tally{font-size:24px;font-weight:600;margin:0}
+.split{color:var(--muted);font-size:15px;margin:2px 0 0;min-height:1.5em}
+.check{list-style:none;padding-left:0}
+.check li{padding-left:28px;position:relative}
+.check li::before{content:"";position:absolute;left:4px;top:8px;width:12px;height:12px;border:2px solid var(--accent);border-radius:3px}
+footer{margin-top:40px;color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>De biedkoker</h1>
+<p class="lede">Concept 2 voor het dichte factiebieden: een koker die je in je hand houdt. Een zware voet met de factiekamers, een greep, en bovenaan een schuin vlak met vijf sleuven onder een kap.</p>
+<p><span class="status">Status: vormstudie, maten indicatief</span></p>
+
+<div class="stage">
+  <canvas id="view" aria-label="3D-model van de biedkoker; sleep om te draaien"></canvas>
+  <div class="hint" id="hint">Sleep om te draaien</div>
+  <p class="err" id="err">Het 3D-model kon niet laden in deze browser.</p>
+</div>
+<div class="controls">
+  <div>
+    <p class="lbl">Bekijken als</p>
+    <div class="row" role="group" aria-label="Gezichtspunt">
+      <button data-view="me" aria-pressed="true">Jij</button>
+      <button data-view="opp" aria-pressed="false">Tegenstander</button>
+      <button data-view="side" aria-pressed="false">Buurman</button>
+      <button data-view="top" aria-pressed="false">Van boven</button>
+    </div>
+  </div>
+  <div>
+    <p class="lbl">Bieden</p>
+    <div class="row">
+      <select id="fac" aria-label="Factie">
+        <option value="0">Corporatie</option>
+        <option value="1">Denktank</option>
+        <option value="2">Kolonistenraad</option>
+        <option value="3">Prospecteerders</option>
+        <option value="4">Technisch Gilde</option>
+      </select>
+      <button class="coin" data-coin="1" aria-label="Fiche van 1 inwerpen">1</button>
+      <button class="coin" data-coin="3" aria-label="Fiche van 3 inwerpen">3</button>
+      <button class="coin" data-coin="5" aria-label="Fiche van 5 inwerpen">5</button>
+    </div>
+  </div>
+  <div>
+    <p class="lbl">Biedteller</p>
+    <p class="tally" id="tally">12</p>
+    <p class="split" id="split"></p>
+    <div class="row" style="margin-top:8px">
+      <button class="primary" id="lift">Koker optillen</button>
+      <button id="glass" aria-pressed="false">Binnenkant tonen</button>
+      <button id="reset">Leegmaken</button>
+    </div>
+  </div>
+</div>
+
+<h2>Opbouw</h2>
+<div class="table-wrap"><table>
+<tbody>
+<tr><th>Voet</th><td>Zwaar en breed. Achterin vijf ronde kamers van elk zeven fiches diep, voorin een ballastblok voor gewicht. Blijft staan bij de reveal.</td></tr>
+<tr><th>Greep</th><td>Slanke koker met vingerribbels, ongeveer 6,5 cm doorsnede: past in een hand.</td></tr>
+<tr><th>Schuin vlak</th><td>Laag aan jouw kant, hoog aan de achterkant. Vijf sleuven in een boog.</td></tr>
+<tr><th>Schachten</th><td>Onder elke sleuf een rechte, verticale schacht naar de kamer eronder. Geen glijgootjes: een fiche valt recht naar beneden. De schachten gaan mee omhoog bij de reveal; de fiches blijven in de kamers.</td></tr>
+<tr><th>Kap</th><td>Halve koepel over het schuine vlak, open naar jou. Het familiewapen op de rug.</td></tr>
+<tr><th>Maat in dit model</th><td>Circa 13 cm hoog, 7 cm doorsnede. Korter kan door de greep in te korten.</td></tr>
+</tbody>
+</table></div>
+
+<h2>Verschil met de koepel</h2>
+<ul>
+<li><strong>Je pakt hem op.</strong> De koker ligt in je hand terwijl je de fiche inwerpt; je vingers rond de greep, je duim bij de sleuven.</li>
+<li><strong>Kleiner op tafel.</strong> 7 cm in plaats van 11 cm doorsnede, maar wel hoger.</li>
+<li><strong>Meer aanwezigheid.</strong> Vier kokers met familiewapens staan rechtop op tafel, als kleine torens.</li>
+<li><strong>Binnenwerk eenvoudig gehouden.</strong> Sleuven, schachten en kamers liggen recht boven elkaar, in een boog aan de achterkant. De voorkant van de voet is ballast.</li>
+</ul>
+
+<h2>Open vragen</h2>
+<ul class="check">
+<li>Houd je hem tijdens het inwerpen in je hand, of laat je hem staan en leg je je hand eromheen?</li>
+<li>Vallen de fiches plat in de kamer, of blijven ze op hun kant in de schacht staan? Schachtdiameter net iets groter dan de fiche.</li>
+<li>Is de reveal "koker optillen" of "lade uit de voet trekken"?</li>
+</ul>
+<footer>Europa, vormstudie biedkoker. Vergelijk met het ontwerpdocument biedprocedure (concept 1, de koepel).</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  if(!window.THREE){document.getElementById('err').style.display='block';document.getElementById('view').style.display='none';return;}
+  var names=['Corporatie','Denktank','Kolonistenraad','Prospecteerders','Technisch Gilde'];
+  var letters=['C','D','K','P','G'];
+  var slotAng=[0,1,2,3,4].map(function(k){return Math.PI+Math.PI/10+k*Math.PI/5;});
+  var chAng=[0,1,2,3,4].map(function(k){return (-90+72*k)*Math.PI/180;});
+  var canvas=document.getElementById('view');var renderer;
+  try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});}
+  catch(e){document.getElementById('err').style.display='block';canvas.style.display='none';return;}
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  var scene=new THREE.Scene();var camera=new THREE.PerspectiveCamera(32,1,0.1,200);
+  scene.add(new THREE.AmbientLight(0xffffff,0.58));
+  var d1=new THREE.DirectionalLight(0xffffff,0.8);d1.position.set(7,16,11);scene.add(d1);
+  var d2=new THREE.DirectionalLight(0xffffff,0.4);d2.position.set(-7,8,-12);scene.add(d2);
+  function L(c,o){var m=new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide,transparent:true,opacity:1});return m;}
+  var slate=new THREE.MeshLambertMaterial({color:0x4A5D6A}), slateLight=new THREE.MeshLambertMaterial({color:0x8EA0AC});
+  var R=3.3, BASE=2.6, BODY_TOP=8.0, PY=9.6, SL=0.4, TH=Math.atan(SL);
+
+  var floor=new THREE.Mesh(new THREE.CylinderGeometry(3.6,3.75,0.6,64),slate);floor.position.y=0.3;scene.add(floor);
+  var wall=new THREE.Mesh(new THREE.CylinderGeometry(3.6,3.6,BASE-0.6,64,1,true),new THREE.MeshLambertMaterial({color:0x4A5D6A,side:THREE.DoubleSide}));wall.position.y=0.6+(BASE-0.6)/2;scene.add(wall);
+  var lip=new THREE.Mesh(new THREE.TorusGeometry(3.6,0.12,8,64),slate);lip.rotation.x=Math.PI/2;lip.position.y=BASE;scene.add(lip);
+  var ballast=new THREE.Mesh(new THREE.CylinderGeometry(3.55,3.55,BASE-0.6,48,1,false,-Math.PI/2,Math.PI),new THREE.MeshLambertMaterial({color:0x33434E}));ballast.position.y=0.6+(BASE-0.6)/2;scene.add(ballast);
+
+  var top=new THREE.Group();scene.add(top);
+  var mats=[];
+  var bodyMat=L(0x2F7F7A);mats.push(bodyMat);
+  var body=new THREE.Mesh(new THREE.CylinderGeometry(R,R,BODY_TOP-BASE,48,1,true),bodyMat);body.position.y=BASE+(BODY_TOP-BASE)/2;top.add(body);
+  var ribMat=new THREE.MeshLambertMaterial({color:0x1F5E5A,transparent:true,opacity:1});mats.push(ribMat);
+  [3.8,4.8,5.8,6.8].forEach(function(y){var t=new THREE.Mesh(new THREE.TorusGeometry(R+0.03,0.09,8,48),ribMat);t.rotation.x=Math.PI/2;t.position.y=y;top.add(t);});
+  var capGeo=new THREE.CylinderGeometry(R,R,1,48,1,false);var pos=capGeo.attributes.position;
+  for(var i=0;i<pos.count;i++){var y=pos.getY(i),z=pos.getZ(i);pos.setY(i,y>0?(PY-SL*z):BODY_TOP);}
+  capGeo.computeVertexNormals();
+  var capMat=L(0x2F7F7A);mats.push(capMat);
+  var cap=new THREE.Mesh(capGeo,capMat);top.add(cap);
+
+  var face=new THREE.Group();face.position.set(0,PY,0);face.rotation.x=TH;top.add(face);
+  var slotLocal=[];
+  slotAng.forEach(function(a){var s=new THREE.Mesh(new THREE.BoxGeometry(1.15,0.06,0.32),new THREE.MeshBasicMaterial({color:0x10202A}));s.position.set(Math.cos(a)*2.45,0.04,Math.sin(a)*2.45);s.rotation.y=-a-Math.PI/2;face.add(s);slotLocal.push(new THREE.Vector3(Math.cos(a)*2.45,0.04,Math.sin(a)*2.45));});
+  function label(t){var c=document.createElement('canvas');c.width=c.height=64;var g=c.getContext('2d');g.fillStyle='#F3E3CF';g.font='600 44px "Barlow Semi Condensed", Arial, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,32,34);var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true}));sp.scale.set(0.6,0.6,1);return sp;}
+  slotAng.forEach(function(a,i){var sp=label(letters[i]);sp.position.set(Math.cos(a)*1.25,0.35,Math.sin(a)*1.25);face.add(sp);});
+  var hoodMat=L(0x3B958E);mats.push(hoodMat);
+  var hood=new THREE.Mesh(new THREE.SphereGeometry(3.15,48,24,Math.PI,Math.PI,0,Math.PI/2),hoodMat);hood.scale.set(1,0.8,1);face.add(hood);
+
+  var ec=document.createElement('canvas');ec.width=ec.height=256;var eg=ec.getContext('2d');
+  eg.fillStyle='#E7B884';eg.beginPath();eg.arc(128,128,116,0,Math.PI*2);eg.fill();eg.strokeStyle='#7A4A1C';eg.lineWidth=10;eg.stroke();eg.lineWidth=14;eg.lineCap='round';
+  for(var j=0;j<6;j++){var b=j*Math.PI/3;eg.beginPath();eg.moveTo(128,128);eg.lineTo(128+Math.cos(b)*80,128+Math.sin(b)*80);eg.stroke();var bx=128+Math.cos(b)*52,by=128+Math.sin(b)*52;eg.beginPath();eg.moveTo(bx,by);eg.lineTo(bx+Math.cos(b+0.7)*24,by+Math.sin(b+0.7)*24);eg.moveTo(bx,by);eg.lineTo(bx+Math.cos(b-0.7)*24,by+Math.sin(b-0.7)*24);eg.stroke();}
+  var emMat=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(ec),transparent:true});
+  var emblem=new THREE.Mesh(new THREE.PlaneGeometry(2.1,2.1),emMat);
+  var ea=48*Math.PI/180;emblem.position.set(0,0.8*3.2*Math.cos(ea),-3.2*Math.sin(ea));face.add(emblem);
+  scene.updateMatrixWorld(true);
+  emblem.lookAt(face.localToWorld(new THREE.Vector3(0,0.8*9*Math.cos(ea)+1.2,-9*Math.sin(ea))));
+  var slotWorld=slotLocal.map(function(v){return face.localToWorld(v.clone());});
+  var tubeMat=new THREE.MeshLambertMaterial({color:0xBFD6DE,side:THREE.DoubleSide});
+  var pocketMat=new THREE.MeshLambertMaterial({color:0x8EA0AC,side:THREE.DoubleSide});
+  slotWorld.forEach(function(w){
+    var h=w.y-0.25-BASE;var t=new THREE.Mesh(new THREE.CylinderGeometry(0.68,0.68,h,24,1,true),tubeMat);t.position.set(w.x,BASE+h/2,w.z);top.add(t);
+    var pk=new THREE.Mesh(new THREE.CylinderGeometry(0.7,0.7,BASE-0.6,24,1,true),pocketMat);pk.position.set(w.x,0.6+(BASE-0.6)/2,w.z);scene.add(pk);
+  });
+
+  var coinMat=new THREE.MeshLambertMaterial({color:0xC98B4E});var coinGeo=new THREE.CylinderGeometry(0.6,0.6,0.2,24);
+  var stacks=[[],[],[],[],[]],meshes=[],anims=[];var lifted=false,liftTarget=0;
+  function stackCoin(i,v){var m=new THREE.Mesh(coinGeo,coinMat);m.position.set(slotWorld[i].x,0.7+stacks[i].length*0.21,slotWorld[i].z);scene.add(m);meshes.push(m);stacks[i].push(v);tally();}
+  function tally(){var tot=0,parts=[];stacks.forEach(function(s,i){var sum=s.reduce(function(x,y){return x+y;},0);tot+=sum;if(sum)parts.push(names[i]+' '+sum);});
+    document.getElementById('tally').textContent=tot;document.getElementById('split').textContent=lifted?(parts.length?parts.join(', '):'Leeg'):'Verdeling zichtbaar na de reveal';}
+  stackCoin(0,5);stackCoin(0,3);stackCoin(1,1);stackCoin(3,3);
+  function drop(v){var i=parseInt(document.getElementById('fac').value,10);top.updateMatrixWorld(true);
+    var end=face.localToWorld(slotLocal[i].clone());var start=face.localToWorld(slotLocal[i].clone().add(new THREE.Vector3(0,1.3,3.4)));
+    var bottom=new THREE.Vector3(end.x,0.7+stacks[i].length*0.21+top.position.y*0,end.z);
+    var m=new THREE.Mesh(coinGeo,coinMat);m.rotation.z=Math.PI/2;m.rotation.y=-slotAng[i]-Math.PI/2;m.position.copy(start);scene.add(m);anims.push({m:m,pts:[start,end,bottom],t:0,i:i,v:v});}
+  document.querySelectorAll('[data-coin]').forEach(function(b){b.addEventListener('click',function(){drop(parseInt(b.dataset.coin,10));});});
+  var liftBtn=document.getElementById('lift');
+  liftBtn.addEventListener('click',function(){lifted=!lifted;liftTarget=lifted?7:0;liftBtn.textContent=lifted?'Koker terugzetten':'Koker optillen';tally();});
+  var glassBtn=document.getElementById('glass');var glass=false;
+  glassBtn.addEventListener('click',function(){glass=!glass;mats.forEach(function(m){m.opacity=glass?0.16:1;m.depthWrite=!glass;});glassBtn.setAttribute('aria-pressed',String(glass));});
+  document.getElementById('reset').addEventListener('click',function(){meshes.forEach(function(m){scene.remove(m);});meshes=[];stacks=[[],[],[],[],[]];tally();});
+
+  var theta=0.45,phi=1.12,radius=34,tTheta=theta,tPhi=phi,tRadius=radius;
+  var views={me:[0,1.05],opp:[Math.PI,1.2],side:[Math.PI/2,1.3],top:[0.3,0.25]};
+  var viewBtns=document.querySelectorAll('[data-view]');
+  viewBtns.forEach(function(b){b.addEventListener('click',function(){var v=views[b.dataset.view];var d=((v[0]-theta)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;tTheta=theta+d;tPhi=v[1];viewBtns.forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});});});
+  var drag=false,px=0,py=0;
+  canvas.addEventListener('pointerdown',function(e){drag=true;px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId);document.getElementById('hint').style.opacity='0';});
+  canvas.addEventListener('pointerup',function(){drag=false;});canvas.addEventListener('pointercancel',function(){drag=false;});
+  canvas.addEventListener('pointermove',function(e){if(!drag)return;tTheta-=(e.clientX-px)*0.01;tPhi=Math.min(1.5,Math.max(0.2,tPhi+(e.clientY-py)*0.008));theta=tTheta;phi=tPhi;px=e.clientX;py=e.clientY;});
+  canvas.addEventListener('wheel',function(e){if(!e.ctrlKey)return;e.preventDefault();tRadius=Math.min(55,Math.max(18,tRadius+e.deltaY*0.03));},{passive:false});
+  function resize(){var w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+  new ResizeObserver(resize).observe(canvas);resize();
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function loop(){var e=reduce?1:0.12;top.position.y+=(liftTarget-top.position.y)*e;theta+=(tTheta-theta)*(reduce?1:0.1);phi+=(tPhi-phi)*(reduce?1:0.1);radius+=(tRadius-radius)*0.15;
+    for(var n=anims.length-1;n>=0;n--){var a=anims[n];a.t+=reduce?2:0.04;var seg=Math.min(Math.floor(a.t),1),f=Math.min(a.t-seg,1);a.m.position.lerpVectors(a.pts[seg],a.pts[seg+1],f);if(seg===1&&f>0.3){a.m.rotation.z+=( 0-a.m.rotation.z)*0.25;}if(a.t>=2){scene.remove(a.m);anims.splice(n,1);stackCoin(a.i,a.v);}}
+    var ty=5.5;camera.position.set(radius*Math.sin(phi)*Math.sin(theta),ty+radius*Math.cos(phi),radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(0,ty,0);
+    renderer.render(scene,camera);requestAnimationFrame(loop);}
+  loop();
+})();
+</script>
+</body>
+</html>
