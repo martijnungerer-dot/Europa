@@ -6,15 +6,13 @@ De biedfase heeft 7 rondes met één hoofdactie per speler per ronde. Technische
 
 - Bieden op een factie (één muntje van 1, 3 of 5 per actie).
 
-- Gesloten familiebord-actie uitvoeren.
-
 - Gesloten factie-acties uitvoeren.
+
+GEPARKEERD — De dichte en open familiebord-actie zijn verplaatst naar de lijst met goede ideeën (besluit 4-10-2026, zie BESLUITEN.md).
 
 **Open acties (direct zichtbaar en direct effect)**
 
 - Ontwikkelingskaart kopen of afkopen (§14; gekochte en afgekochte kaarten worden direct vervangen).
-
-- Open familiebord-actie uitvoeren.
 
 - Schepen lanceren of verplaatsen op de Deep Space grid; ontdekken van hemellichamen (§11).
 
