@@ -2,6 +2,10 @@
 
 **Eerste opdracht in elke sessie: lees `WERKAFSPRAKEN.md`.** Wat daar staat, gaat voor.
 
+## Taken en prioriteit
+
+De regels staan in `WERKAFSPRAKEN.md` (paragraaf "Welke taak pak je op?"). Kort: pak alleen taken op waarvoor jij als uitvoerder staat, met de hoogste prioriteit en zonder openstaande blokkade. Routinetaken met acceptatiecriteria mag je zelf oppakken; ontwerptaken pas na de status "Klaar voor uitvoering" door Martijn. Zet de taak na het pull request op "Wacht op Martijn".
+
 ## Git
 
 - Commit of push nooit naar `main`. Werk altijd op een branch met prefix `claude/`, bijvoorbeeld `claude/biedprocedure`.

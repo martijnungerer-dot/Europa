@@ -4,7 +4,7 @@
 
 ## Taken en prioriteit
 
-Lees eerst de Airtable-taak, status en overdrachtsnotitie. Pak alleen taken op waarvoor jij als uitvoerder staat, met status "Klaar voor uitvoering", de hoogste prioriteit en zonder openstaande blokkade. Wijzig alleen wat de taak vraagt.
+De regels staan in `WERKAFSPRAKEN.md` (paragraaf "Welke taak pak je op?"). Kort: pak alleen taken op waarvoor jij als uitvoerder staat, met de hoogste prioriteit en zonder openstaande blokkade. Routinetaken met acceptatiecriteria mag je zelf oppakken; ontwerptaken pas na de status "Klaar voor uitvoering" door Martijn. Zet de taak na het pull request op "Wacht op Martijn".
 
 ## Git
 

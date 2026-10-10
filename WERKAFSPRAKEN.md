@@ -8,7 +8,7 @@ Deze afspraken gelden voor iedereen die aan Europa werkt: Martijn, Claude, ChatG
 | --- | --- | --- |
 | **Eigenaar en beslisser** | Martijn | Bepaalt wat er gebeurt en keurt elke wijziging goed of af |
 | **Auteur** | Claude of ChatGPT, per taak één | Schrijft het voorstel als pull request |
-| **Reviewer** | Gemini, en de andere auteur | Controleert voorstellen op fouten, tegenstrijdigheden en gevolgen elders |
+| **Reviewer** | De andere auteur (Claude of ChatGPT); Gemini later, via Gemini CLI | Controleert voorstellen op fouten, tegenstrijdigheden en gevolgen elders |
 
 ## De gouden regel
 
@@ -16,7 +16,7 @@ Deze afspraken gelden voor iedereen die aan Europa werkt: Martijn, Claude, ChatG
 
 ## Werkwijze per taak
 
-1. **Begin bij Airtable.** Lees de taak, de status en de overdrachtsnotitie. Werk alleen aan taken waar jij als uitvoerder staat.
+1. **Begin bij Airtable.** Lees de taak, de status, de acceptatiecriteria en de overdrachtsnotitie. Werk alleen aan taken waar jij als uitvoerder staat en die voldoen aan [Welke taak pak je op?](#welke-taak-pak-je-op).
 2. **Maak een branch** met een herkenbare naam: `claude/biedprocedure`, `chatgpt/eventdeck`, `martijn/paragraaf-6`.
 3. **Wijzig alleen wat de taak vraagt.** Geen ongevraagde herschrijvingen van andere paragrafen.
 4. **Open een pull request** met:
@@ -24,7 +24,29 @@ Deze afspraken gelden voor iedereen die aan Europa werkt: Martijn, Claude, ChatG
    - welke paragrafen, kaarten of data het raakt;
    - welke open vragen er voor Martijn zijn;
    - de link naar de Airtable-taak.
-5. **Werk Airtable bij:** status, "Bijgewerkt door" en een korte overdrachtsnotitie.
+5. **Werk Airtable bij:** zet de status na het openen van het pull request op "Wacht op Martijn", vul "Bijgewerkt door" in en voeg een korte overdrachtsnotitie toe. Het formuleveld "Wacht op Martijn" toont alles wat Martijns actie vraagt (een pull request om te beoordelen of een ontwerptaak om goed te keuren).
+
+## Welke taak pak je op?
+
+**Velden in de tabel Taken**
+
+- **Prioriteit** (P1 = eerst, P3 = later): alleen Martijn bepaalt of bevestigt de prioriteit. De kolom "Volgorde" heeft geen betekenis voor prioriteit.
+- **Soort:** *Routine* voert een genomen besluit uit of onderhoudt de werkomgeving. *Ontwerp* verandert het spel (regels, balans, mechanieken, kaartwaarden).
+- **Geblokkeerd door / Blokkeert:** taken die eerst klaar moeten zijn voordat een taak kan worden opgepakt.
+- **Acceptatiecriteria:** 2 tot 4 controleerbare punten die zeggen wanneer de taak klaar is. Een AI mag een voorstel doen; Martijn bevestigt.
+- **Status "Klaar voor uitvoering":** Martijn geeft hiermee een taak vrij voor uitvoering.
+
+**Regels**
+
+1. **Prioriteit.** Een AI pakt alleen taken op met de hoogste prioriteit en zonder openstaande blokkade.
+2. **Beslissingsmatrix.**
+   - *Routine*: een AI mag de taak zelf oppakken als er acceptatiecriteria zijn.
+   - *Ontwerp*: pas oppakken na de status "Klaar voor uitvoering" door Martijn.
+   - Nieuwe ideeën gaan alleen naar de tabel "Goede ideeën".
+   - Mergen blijft altijd bij Martijn.
+3. **Escalatie.** Raakt een routinetaak onderweg aan het ontwerp, stop dan en leg het voor aan Martijn.
+4. **Goedkeuren via chat is geldig.** Zegt Martijn in een gesprek "pak X op" of "akkoord", dan zet de AI dat in Airtable met de notitie "goedgekeurd via chat".
+5. **Overdracht.** Lees het record vlak voor het schrijven opnieuw en voeg je notitie onderaan toe, met datum en naam. Overschrijf of kort nooit bestaande tekst in. (Aanleiding: op 6-10-2026 overschreef een update een eerdere notitie.)
 
 ## Inhoudelijke regels
 
@@ -34,6 +56,16 @@ Deze afspraken gelden voor iedereen die aan Europa werkt: Martijn, Claude, ChatG
 - **ID's in `data/` veranderen nooit.** Een kaart mag van naam veranderen; het ID blijft.
 - **Leeswijzer-labels uit v22 blijven in gebruik:** GEWIJZIGD, TESTBASELINE, OPEN, GEPARKEERD.
 - **Het Word-archief in `export/` is nooit leidend.**
+- **Regels staan op één plek.** `CLAUDE.md`, `AGENTS.md` en `GEMINI.md` verwijzen naar dit bestand en herhalen de regels niet, op hooguit een korte samenvatting na. Zeggen ze iets anders dan dit bestand, werk ze dan bij.
+
+## Kruisreview
+
+Zolang Gemini niet als reviewer is aangesloten, reviewen Claude en ChatGPT elkaars pull requests.
+
+- **Verplicht** bij pull requests die `regels/` of `data/` wijzigen en bij ontwerptaken. **Optioneel** bij routinewerk aan de werkwijze.
+- De reviewer plaatst zijn bevindingen als opmerking in het pull request: botsingen met andere paragrafen, verdwenen tekst, gewijzigde ID's en afwijkingen van de werkafspraken.
+- De reviewer signaleert ontwerpkeuzes maar beoordeelt ze niet; dat is aan Martijn.
+- Martijn vraagt de review aan en merget.
 
 ## Taal
 
