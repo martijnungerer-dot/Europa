@@ -2,6 +2,14 @@
 
 Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovenaan. Voorstellen die nog niet zijn bevestigd staan onder "Openstaande voorstellen".
 
+## 2026-10-06
+
+- **Open bod telt volledig mee.** Een open bod van 5 (Incentive, Dubbelagent) telt volledig mee in het totaalbod.
+- **Incentive direct uitbetaald.** Een Incentive wordt direct na het plaatsen uitbetaald.
+- **Geen vrijwillig open bod.** Een speler kan niet uit eigen beweging open bieden. Eventueel later als goed idee (Airtable, tabel "Goede ideeën").
+- **Tiebreak bij gelijk bod.** Eerst kaarteffecten, dan de meeste invloed (I-spoor plus losse invloed), dan de hoogste positie in de beurtvolgorde.
+- **Geen factie-acties op dit moment.** Er bestaan op dit moment geen (dichte) factie-acties. Geparkeerd op de lijst met goede ideeën; de regel "Gesloten factie-acties uitvoeren" gaat uit §6.
+
 ## 2026-10-04
 
 - **Werkwijze.** GitHub is leidend voor de inhoud van het spel, Airtable voor taken en voortgang. Claude en ChatGPT werken als auteurs, Gemini later als reviewer.
@@ -14,12 +22,7 @@ Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovena
 
 ## Openstaande voorstellen
 
-- Een open bod van 5 (Incentive, Dubbelagent) telt volledig mee in het totaalbod.
-- Een Incentive wordt direct na het plaatsen uitbetaald.
-- Geen vrijwillig open bod (eventueel later als goed idee).
-- Tiebreak: eerst kaarteffecten, dan de meeste invloed (I-spoor plus losse invloed), dan de hoogste positie in de beurtvolgorde.
-- Openbaar betalen, geheim bieden: geld zichtbaar naar de bank, biedteller op het onderdeel, waardefiches in spelerskleur in de koker.
-- Dichte factie-acties: nog beslissen of die bestaan.
+- Openbaar betalen, geheim bieden: geld zichtbaar naar de bank, biedteller op het onderdeel, waardefiches in spelerskleur in de koker. Nog niet besloten.
 
 ## Eerdere besluiten
 

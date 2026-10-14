@@ -6,9 +6,9 @@ De biedfase heeft 7 rondes met één hoofdactie per speler per ronde. Technische
 
 - Bieden op een factie (één muntje van 1, 3 of 5 per actie).
 
-- Gesloten factie-acties uitvoeren.
-
 GEPARKEERD — De dichte en open familiebord-actie zijn verplaatst naar de lijst met goede ideeën (besluit 4-10-2026, zie BESLUITEN.md).
+
+GEPARKEERD — Gesloten factie-acties uitvoeren. Er bestaan op dit moment geen factie-acties; de regel is verplaatst naar de lijst met goede ideeën (besluit 6-10-2026, zie BESLUITEN.md).
 
 **Open acties (direct zichtbaar en direct effect)**
 
@@ -33,3 +33,14 @@ Publieke Werken — besteed 1 P en één hoofdactie voor de vaste opbrengst uit 
 Open factiebod van 5 voor een Incentive — plaats een legaal bod als hoofdactie; het contract vraagt plaatsen, niet winnen. De aansluiting op gesloten biedingen staat hieronder expliciet als uitwerking.
 
 Zonder hoofdactie: technische subacties volgens T (§10), Incentiveplaatsing tijdens de eigen beurt in elke fase (§14), en een passende invloedskaart volgens het eigen spelmoment. Voor gewone invloedskaartmomenten blijft maximaal één kaart per moment de voorlopige basis; deze limiet geldt niet voor combat. De algemene invloedkaartenpool vervalt.
+
+**Open bod en gesloten biedingen — TESTBASELINE (besluit 6-10-2026, zie BESLUITEN.md)**
+
+- Een open bod van 5 (Incentive, Dubbelagent) telt volledig mee in het totaalbod.
+- Een Incentive wordt direct na het plaatsen uitbetaald.
+- Er is geen vrijwillig open bod.
+- Tiebreak bij gelijk totaalbod: eerst kaarteffecten, dan de meeste invloed (I-spoor plus losse invloed), dan de hoogste positie in de beurtvolgorde.
+
+**Openbaar betalen, geheim bieden — OPEN (voorstel, nog niet besloten; geen TESTBASELINE)**
+
+Voorstel: bieden is een hoofdactie. De speler betaalt 1, 3 of 5 zichtbaar aan de bank, zet de biedteller op het onderdeel verder en werpt een waardefiche in spelerskleur in de sleuf van de factie in de eigen biedkoker. In stap 1 van de statusfase tilt iedereen tegelijk de koker op; de som van de fiches moet gelijk zijn aan de biedteller. Tot Martijn hierover besluit, is dit geen leidende regel.
