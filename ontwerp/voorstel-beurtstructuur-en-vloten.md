@@ -40,12 +40,13 @@ Beide pijlers gaan samen in vóór de eerste testronde. Er komt geen aparte deel
 | Onderhoud (2-11-2026) | Schepen kosten geen onderhoud. |
 | Snelheid (2-11-2026) | Snelheid geldt per vloot. **Basissnelheid 1**; het traagste schip bepaalt de snelheid van de vloot. Snelheidsupgrades gelden voor de hele vloot. Met de drie upgrades "Snelle Reactieprotocollen" (InterJovian Motion Systems L1–L3) komt een vloot op maximaal 4; tijdelijke bonussen (Prospecteerders, kaarten) komen daar bovenop. Onderbouwing: met een gridactie in elke beurt kwam een vloot met basis 2 al overal (het verste vakje in laag 3 ligt ±4 stappen van de basis); met basis 1 telt afstand weer en worden snelheidsupgrades waardevol. |
 | Kopen (2-11-2026) | Met één gridactie koop je bij de Scheepswerf tot 3 schepen voor één vloot in de basis. |
-| Tech | Elk schip draagt maximaal 1 tech. |
+| Tech | Elk schip draagt maximaal 1 tech, dus een vloot heeft maximaal 3 techs. Techontwikkeling werkt daardoor anders dan voorheen; zie `ontwerp/aanpassingen-kaarten-vloten.md`, deel 0.1. |
 | Upgrades | Een upgrade geldt voor de vloot als geheel, of die nu 1, 2 of 3 schepen heeft. |
 | Vloot wisselen | Schepen mogen van vloot wisselen als ze in hetzelfde vak liggen. |
 | Scheepswerf (2-11-2026) | Blijft nodig om schepen te kopen. |
 | Reach en vloten (2-11-2026) | **Reach hangt aan T + D:** Reach 2 bij T3 + D2, Reach 3 bij T6 + D4 (zoals nu). **Het aantal vloten hangt aan I + D:** vloot 2 bij I3 + D2, vloot 3 bij I6 + D4. D alleen geeft dus geen Reach en geen vloten meer; de andere D-niveaus worden stille stappen die kaarten en tegels als voorwaarde kunnen gebruiken. G valt af als tweede spoor, omdat geld als betaalmiddel al indirect een voorwaarde is. Let op in de test: I wordt sterker (Incentives én vloten), en I3 en I6 moeten passen in de nog te verdelen Incentivedrempels (I-spoor ongeveer 10). |
 | Bestaande kaarten (2-11-2026) | Alle bestaande techs, schepen, kaarten en tegels blijven bestaan, ook de voorstellen in deel 3.2 en 3.3. Ze worden aangepast aan het nieuwe systeem; Claude doet daarvoor een voorstel. |
+| Schepen op kaarten (2-11-2026) | Sommige kapiteins nemen een schip mee. De brute schepen **4-3 en 3-4** zijn alleen te krijgen via de ontwikkelingsrij. |
 | Ontwikkelingskaarten | Ontwikkelingskaarten mogen direct schepen op de grid toevoegen of veranderen, ook bijzondere schepen, bijvoorbeeld een 2-2 met Whisperdrive of een 3-1. |
 | Combat | Niet te moeilijk, wel met interactie. Zie hieronder (besluiten van 2-11-2026). |
 
@@ -176,7 +177,7 @@ Controle met de combatregels: 3× 2-1 tegen 3× 1-2 vaagt beide vloten in één 
 ### 2.7 Nog open
 
 - De opbrengst per eventkaart bij 5 kaarten (besloten: herberekenen, ongeveer 3 geld per kaart).
-- Voorstel om alle bestaande kaarten, tegels, techs en wetten aan te passen aan het nieuwe systeem (Claude).
+- Beslissen over het aanpassingsvoorstel in `ontwerp/aanpassingen-kaarten-vloten.md`.
 
 ---
 
