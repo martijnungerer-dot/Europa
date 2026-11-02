@@ -26,6 +26,7 @@ Beide pijlers gaan samen in vóór de eerste testronde. Er komt geen aparte deel
 | Zichtbaarheid | De gridactie is open en gebeurt in de eigen beurt. |
 | Volgorde | De speler kiest of hij eerst de hoofdactie of eerst de gridactie doet. |
 | Gridactie | Niet verplicht. Een gridactie is één vloot bewegen of lanceren, **of** schepen kopen voor de grid. |
+| Tijdlijn (2-11-2026) | De tijdlijn krijgt 5 eventkaarten. De opbrengst voor de gemeenschapspot wordt herberekend op 5 kaarten; dat geldt voor alles wat daarmee samenhangt. |
 
 ### Pijler 2: schepen en vloten
 
@@ -39,6 +40,9 @@ Beide pijlers gaan samen in vóór de eerste testronde. Er komt geen aparte deel
 | Tech | Elk schip draagt maximaal 1 tech. |
 | Upgrades | Een upgrade geldt voor de vloot als geheel, of die nu 1, 2 of 3 schepen heeft. |
 | Vloot wisselen | Schepen mogen van vloot wisselen als ze in hetzelfde vak liggen. |
+| Scheepswerf (2-11-2026) | Blijft nodig om schepen te kopen. |
+| D-spoor en Reach (2-11-2026) | Richting: vlootgrootte en Reach hangen aan twee verschillende sporen of markers. Nu hangen ze allebei aan D (Reach 2 bij T≥3 én D≥2), waardoor je met D tegelijk sneller en groter wordt en altijd in D zou investeren. Uitwerking volgt. |
+| Bestaande kaarten (2-11-2026) | Alle bestaande techs, schepen, kaarten en tegels blijven bestaan, ook de voorstellen in deel 3.2 en 3.3. Ze worden aangepast aan het nieuwe systeem; Claude doet daarvoor een voorstel. |
 | Ontwikkelingskaarten | Ontwikkelingskaarten mogen direct schepen op de grid toevoegen of veranderen, ook bijzondere schepen, bijvoorbeeld een 2-2 met Whisperdrive of een 3-1. |
 | Combat | Niet te moeilijk, wel met interactie. Zie hieronder (besluiten van 2-11-2026). |
 
@@ -201,5 +205,4 @@ Neutrale schepen passen ook in dit systeem, bijvoorbeeld het Piratenschip als **
 
 ### 3.5 Open vragen voor Martijn
 
-1. Welke techs en bijzondere schepen blijven, en welke gaan naar "Goede ideeën"?
-2. Wil Martijn bewust minder economische acties, of moet de economie mee omlaag?
+1. Wil Martijn bewust minder economische acties, of moet de economie mee omlaag?
