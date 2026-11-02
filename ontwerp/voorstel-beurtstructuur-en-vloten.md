@@ -1,7 +1,7 @@
 # Voorstel: beurtstructuur en vloten
 
 **Status:** voorstel, niet leidend. Pas na een merge door Martijn en verwerking in `regels/` wordt iets leidend.
-**Datum:** 31-10-2026
+**Datum:** 31-10-2026, bijgewerkt 2-11-2026
 **Bron:** brainstorm tussen Martijn en Claude op 31-10-2026.
 **Airtable-taken:** [Beurtstructuur: 5 rondes met gridactie](https://airtable.com/app5Sgf7yOaYxfD6p/tblfoK5ZpdfInCBJz/recFjDETi9LeAR2Y9) en [Unitsysteem en vloten](https://airtable.com/app5Sgf7yOaYxfD6p/tblfoK5ZpdfInCBJz/recEAafiY2BJAfYrP)
 
@@ -37,9 +37,31 @@ Beide pijlers gaan samen in vóór de eerste testronde. Er komt geen aparte deel
 | Doodgaan | Schepen kunnen doodgaan. |
 | Kosten | Alle drie te koop, goedkoper dan het huidige schip (4 geld + 2 materialen). 2-2 is het duurst; 2-1 en 1-2 zijn goedkoper. De gevolgen van lage prijzen nog goed doordenken. |
 | Tech | Elk schip draagt maximaal 1 tech. |
+| Upgrades | Een upgrade geldt voor de vloot als geheel, of die nu 1, 2 of 3 schepen heeft. |
 | Vloot wisselen | Schepen mogen van vloot wisselen als ze in hetzelfde vak liggen. |
 | Ontwikkelingskaarten | Ontwikkelingskaarten mogen direct schepen op de grid toevoegen of veranderen, ook bijzondere schepen, bijvoorbeeld een 2-2 met Whisperdrive of een 3-1. |
-| Combat | Niet te moeilijk, wel met interactie: bijvoorbeeld via invloedskaarten en de volgorde van de schepen in de vloot. Het voorste schip gaat als eerste dood, het achterste als laatste. De precieze uitwerking volgt nog. |
+| Combat | Niet te moeilijk, wel met interactie. Zie hieronder (besluiten van 2-11-2026). |
+
+### Combat (besluiten van 2-11-2026)
+
+Het liniegevecht en het kleurgevecht uit eerdere versies van dit document zijn afgevallen: te langzaam of te ingewikkeld. Martijn koos voor dit systeem:
+
+**Per ronde:**
+
+1. Beide kanten tellen hun **aanval** op, inclusief techs en vlootupgrades.
+2. **Beide kanten doen tegelijk schade** gelijk aan hun totale aanval.
+3. **De ontvanger verdeelt** de schade over zijn eigen schepen, tenzij een kaart of effect dat expliciet doorbreekt.
+4. **Aan het einde van de ronde** sneuvelt elk schip met schade gelijk aan of hoger dan zijn **verdediging**.
+5. **Doodt de aanvaller geen enkel schip, dan trekt hij terug.**
+6. Anders mogen **beide spelers** kiezen om terug te trekken. Trekt niemand terug, dan volgt een nieuwe ronde, tot een kant wint.
+
+**Schade blijft liggen.** Schade op een overlevend schip telt mee in de volgende rondes en blijft liggen tot de volgende generatie.
+
+**Voorbeeld.** De aanvaller heeft 2-1 en 2-2 (aanval 4). De verdediger heeft twee keer 1-2 (aanval 2).
+
+- De verdediger krijgt 4 schade en moet die verdelen over twee schepen met verdediging 2: beide sneuvelen.
+- De aanvaller krijgt 2 schade. Hij kiest: 1 op de 2-1 (sneuvelt) en 1 op de 2-2 (overleeft met 1 schade), of 2 op de 2-2 (sneuvelt). Hij offert de 2-1.
+- De aanvaller wint met een 2-2 die 1 schade draagt tot de volgende generatie.
 
 ---
 
@@ -78,8 +100,8 @@ Het grootste deel van het spel blijft staan. Twee dingen moeten echt opnieuw wor
 | §11, D-spoor | De tabel voor vlootcapaciteit (1–5 schepen) wordt een tabel voor het aantal vloten. Het absolute maximum van 5 schepen vervalt of verandert. |
 | §11, Reach | Reach blijft T plus D; de drempels moeten opnieuw worden bekeken. |
 | §10, techs | Nu maximaal 2 techs per schip (3 met upgrade); wordt 1 per schip. Raakt ook de open procedure "Bouw- en technieksvolgorde". |
-| §5 stap 4 en 9, §11 | Hits en reparatie vervallen als schepen gewoon doodgaan. |
-| §11, slagkracht | "Basis 3 + upgrades + techs" wordt aanval en verdediging per schip. |
+| §5 stap 4 en 9, §11 | Hits per schip worden schade per schip: een schip sneuvelt bij schade gelijk aan of hoger dan zijn verdediging. Schade blijft tot de volgende generatie. Reparatie bij een claim (stap 4) moet opnieuw worden bekeken. |
+| §11, slagkracht en conflict | "Basis 3 + upgrades + techs" wordt aanval en verdediging per schip. Het conflict wordt het combatsysteem uit deel 1; het combatvenster en de terugtochtcascade moeten daarop aansluiten. |
 | §9, Scheepswerf | Schepen kopen wordt een gridactie. Blijft de Scheepswerf nodig, of geeft die korting of een extra schip? |
 | §8, missiekaart | De rechterkant noemt "een schip voor 6 in plaats van 8"; die korting moet opnieuw. |
 | §19, wetten | Twee wetten met slagkracht per schip; een daarvan verhoogt de vlootcapaciteit (max 7) en laat onderhoud per schip betalen. |
@@ -125,33 +147,17 @@ Het grootste deel van het spel blijft staan. Twee dingen moeten echt opnieuw wor
 
 Martijn heeft over deze voorstellen nog niet besloten. Wat hij goedkeurt, wordt een besluit; wat hij wil bewaren, gaat naar de Airtable-tabel "Goede ideeën".
 
-### 3.1 Het liniegevecht
+### 3.1 Open punten in het combatsysteem
 
-Een vloot staat in een **linie**: voorhoede, midden, achterhoede. Alleen de voorste schepen vechten.
+Deze punten moeten nog worden besloten voordat het combatsysteem in `regels/` kan:
 
-**Per slagronde:**
-
-1. Beide spelers mogen één invloedskaart spelen. De verdediger begint.
-2. De twee voorste schepen schieten tegelijk. Een schip sneuvelt als de aanval van de tegenstander **hoger** is dan zijn eigen verdediging.
-3. Het volgende schip in de linie schuift naar voren.
-4. De aanvaller kiest: doorvechten of terugtrekken.
-
-**Einde:** het gevecht eindigt als een kant geen schepen meer heeft, of na een ronde waarin niemand sneuvelt. Dan wint de verdediger en trekt de aanvaller terug. Dit sluit aan op de bestaande regel dat de verdediger wint bij een gelijke stand.
-
-| Gevecht | Uitkomst | Rol |
-| --- | --- | --- |
-| 2-1 tegen 1-2 | Niemand sneuvelt; de verdediger houdt stand | 1-2 is de muur |
-| 2-1 tegen 2-1 | Beide sneuvelen | Aanvallers ruilen tegen elkaar |
-| 2-2 tegen 2-1 | De 2-1 sneuvelt, de 2-2 overleeft | 2-2 is de elite |
-| 2-2 tegen 2-2 | Niemand sneuvelt; de verdediger wint | — |
-| 3-1 tegen 2-2 | Beide sneuvelen | Glazen kanon |
-
-Geen dobbelstenen en geen rekenwerk: telkens twee getallen vergelijken. De interactie zit in de volgorde van de linie, de invloedskaarten per ronde en de keuze om door te vechten of terug te trekken.
-
-**Keuze: open of blinde opstelling?**
-
-- **Open:** de volgorde ligt vast zodra een vloot beweegt. Eenvoudig, maar de aanvaller weet wat hij tegenkomt.
-- **Blind:** bij het begin van een gevecht leggen beide spelers hun linie verdekt neer en onthullen die tegelijk. Past bij het dichte bieden en geeft een klein bluf-element.
+1. **Overkill.** Mag de ontvanger alle schade op één schip leggen? Dan sneuvelt er altijd hooguit één schip per ronde. Voorstel: een schip krijgt geen schade meer zodra het genoeg heeft om te sneuvelen; de rest moet naar een ander schip. De ontvanger kiest wel de volgorde.
+2. **Beide vloten tegelijk weg.** Omdat schade tegelijk valt, kunnen beide vloten in dezelfde ronde sneuvelen. Voorstel: het vak blijft leeg en niemand heeft daar een claimpositie.
+3. **Volgorde van terugtrekken.** Voorstel: eerst kiest de aanvaller, daarna de verdediger.
+4. **Waarheen terugtrekken.** Voorstel: de bestaande regel, naar de direct lagere laag.
+5. **Invloedskaarten.** Voorstel: aan het begin van elke ronde mag elke speler één invloedskaart dicht neerleggen; beide worden tegelijk omgedraaid.
+6. **Hoe dodelijk.** Met waarden 1 en 2 valt de beslissing meestal in de eerste ronde: een 1-2 sneuvelt al bij 2 schade, en twee 2-1's doen samen 4 schade. Dat maakt combat snel, maar ook hard. Na de eerste test beoordelen.
+7. **Schade tot de volgende generatie.** Dit vervangt het huidige hitsysteem: schade verdwijnt in statusfase stap 9, zoals hits nu. Mag een speler beschadigde schepen eerder repareren, bijvoorbeeld via de Scheepswerf of een kaart?
 
 ### 3.2 Techs als eigenschappen (1 per schip)
 
@@ -159,10 +165,10 @@ Geen dobbelstenen en geen rekenwerk: telkens twee getallen vergelijken. De inter
 | --- | --- |
 | Kanon | +1 aanval |
 | Pantser | +1 verdediging |
-| Schild | Overleeft de eerste keer dat hij zou sneuvelen, eenmaal per generatie |
+| Schild | Negeert de eerste schade die het schip in een gevecht krijgt |
 | Whisperdrive | De vloot passeert blokkades (bestaat al) |
 | Stuwers | De vloot krijgt +1 beweging |
-| Steunbatterij | Vuurt vanuit midden of achterhoede: het voorste schip krijgt +1 aanval |
+| Vizier | De schutter verdeelt 1 punt van zijn schade zelf, in plaats van de ontvanger |
 
 ### 3.3 Bijzondere schepen via ontwikkelingskaarten
 
@@ -173,23 +179,22 @@ Elk bijzonder schip telt mee voor het maximum van 3 per vloot.
 | Fantoom | 2-2 | Met Whisperdrive (voorbeeld van Martijn) |
 | Kruiser | 3-1 | Sterk, maar snel dood (voorbeeld van Martijn) |
 | Bolwerk | 1-3 | Bijna onverwoestbaar, beweging 1 |
-| Vlaggenschip | 2-2 | Schepen achter hem krijgen +1 verdediging |
-| Drone-zwerm | 1-1 | Gratis, verdwijnt na de generatie; voorhoede om te offeren |
-| Kaperschip | 2-1 | Steelt 2 geld van de verliezer als hij wint |
+| Vlaggenschip | 2-2 | De andere schepen in de vloot krijgen +1 verdediging |
+| Drone-zwerm | 1-1 | Gratis, verdwijnt na de generatie; vangt schade op |
+| Kaperschip | 2-1 | Steelt 2 geld van de verliezer als zijn vloot wint |
 | Reddingsschip | 1-2 | Het eerste eigen schip dat sneuvelt, gaat terug naar de basis in plaats van dood |
-| Mijnenlegger | 1-1 | Laat een mijn achter: de eerste vijandelijke vloot in dat vak verliest zijn voorste schip |
+| Mijnenlegger | 1-1 | Laat een mijn achter: de eerste vijandelijke vloot in dat vak krijgt 2 schade |
 
 Neutrale schepen passen ook in dit systeem, bijvoorbeeld het Piratenschip als **3-2-piraat** uit de laagdecks.
 
 ### 3.4 Kleine regels
 
-- **Vloot wisselen kost geen actie.** Schepen ruilen van vloot of linie als onderdeel van de gridactie, wanneer ze in hetzelfde vak liggen.
-- **Terugtrekken kost geen schip.** Wie zich vrijwillig terugtrekt, verliest geen extra schip en trekt naar de lagere laag, zoals nu. De bestaande terugtochtcascade blijft bruikbaar.
-- **Laag 1 blijft zonder combat.** Daar kun je veilig je linie herschikken.
+- **Vloot wisselen kost geen actie.** Schepen ruilen van vloot als onderdeel van de gridactie, wanneer ze in hetzelfde vak liggen.
+- **Terugtrekken kost geen schip.** Wie zich terugtrekt, verliest geen extra schip; de schade die al op zijn schepen ligt, blijft liggen.
+- **Laag 1 blijft zonder combat.** Daar kun je veilig je vloten herschikken.
 
 ### 3.5 Open vragen voor Martijn
 
-1. Is het liniegevecht het vertrekpunt voor combat?
-2. Open of blinde opstelling?
-3. Welke techs en bijzondere schepen blijven, en welke gaan naar "Goede ideeën"?
-4. Wil Martijn bewust minder economische acties, of moet de economie mee omlaag?
+1. De zeven open punten in het combatsysteem (3.1).
+2. Welke techs en bijzondere schepen blijven, en welke gaan naar "Goede ideeën"?
+3. Wil Martijn bewust minder economische acties, of moet de economie mee omlaag?
