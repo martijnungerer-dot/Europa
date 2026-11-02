@@ -44,7 +44,7 @@ Beide pijlers gaan samen in vóór de eerste testronde. Er komt geen aparte deel
 | Upgrades | Een upgrade geldt voor de vloot als geheel, of die nu 1, 2 of 3 schepen heeft. |
 | Vloot wisselen | Schepen mogen van vloot wisselen als ze in hetzelfde vak liggen. |
 | Scheepswerf (2-11-2026) | Blijft nodig om schepen te kopen. |
-| Reach en vloten (2-11-2026) | **Reach hangt aan T + D:** Reach 2 bij T3 + D2, Reach 3 bij T6 + D4 (zoals nu). **Het aantal vloten hangt aan I + D:** vloot 2 bij I3 + D2, vloot 3 bij I6 + D4. D alleen geeft dus geen Reach en geen vloten meer; de andere D-niveaus worden stille stappen die kaarten en tegels als voorwaarde kunnen gebruiken. G valt af als tweede spoor, omdat geld als betaalmiddel al indirect een voorwaarde is. Let op in de test: I wordt sterker (Incentives én vloten), en I3 en I6 moeten passen in de nog te verdelen Incentivedrempels (I-spoor ongeveer 10). |
+| Reach en vloten (2-11-2026) | **Reach hangt aan T + D:** Reach 2 bij T3 + D2, Reach 3 bij T6 + D4 (zoals nu). **Het aantal vloten hangt aan I + D:** vloot 1 vanaf de start, vloot 2 bij I3 + D2, vloot 3 bij I6 + D4, vloot 4 bij I8 + D7, vloot 5 bij I10 + D10 (uitgebreid op 2-11-2026; maximaal 5 vloten, dus 15 schepen). De D-drempels zijn precies de oude stappen van de vlootcapaciteit (D1/D2/D4/D7/D10 gaven 1–5 schepen): waar je vroeger een schip kreeg, krijg je nu een vloot. Vloot 4 en 5 zijn eindspel: volgens de streefprofielen haalt een specialist D7 rond het einde van generatie 3 en D10 rond het einde van generatie 4. D alleen geeft dus geen Reach en geen vloten meer; de andere D-niveaus worden stille stappen die kaarten en tegels als voorwaarde kunnen gebruiken. G valt af als tweede spoor, omdat geld als betaalmiddel al indirect een voorwaarde is. Let op in de test: I wordt sterker (Incentives én vloten), en I3 en I6 moeten passen in de nog te verdelen Incentivedrempels (I-spoor ongeveer 10). |
 | Bestaande kaarten (2-11-2026) | Alle bestaande techs, schepen, kaarten en tegels blijven bestaan, ook de voorstellen in deel 3.2 en 3.3. Ze worden aangepast aan het nieuwe systeem; Claude doet daarvoor een voorstel. |
 | Schepen op kaarten (2-11-2026) | Sommige kapiteins nemen een schip mee. De brute schepen **4-3 en 3-4** zijn alleen te krijgen via de ontwikkelingsrij. |
 | Ontwikkelingskaarten | Ontwikkelingskaarten mogen direct schepen op de grid toevoegen of veranderen, ook bijzondere schepen, bijvoorbeeld een 2-2 met Whisperdrive of een 3-1. |
@@ -118,7 +118,7 @@ Het grootste deel van het spel blijft staan. Twee dingen moeten echt opnieuw wor
 
 | Waar | Wat er verandert |
 | --- | --- |
-| §3, §10, §11, D- en I-spoor | De vlootcapaciteit (1–5 schepen op D1/D2/D4/D7/D10) vervalt; het aantal vloten hangt aan I + D. Het absolute maximum van 5 schepen wordt 9 (3 vloten van 3). §3 en §14 (I-spoor) moeten de nieuwe rol van I noemen. |
+| §3, §10, §11, D- en I-spoor | De vlootcapaciteit (1–5 schepen op D1/D2/D4/D7/D10) vervalt; het aantal vloten hangt aan I + D. Het absolute maximum van 5 schepen wordt 15 (5 vloten van 3). §3 en §14 (I-spoor) moeten de nieuwe rol van I noemen. |
 | §11, Reach | Reach blijft T plus D met dezelfde drempels. |
 | §10, techs | Nu maximaal 2 techs per schip (3 met upgrade); wordt 1 per schip. Raakt ook de open procedure "Bouw- en technieksvolgorde". |
 | §5 stap 4 en 9, §11 | Hits per schip worden schade per schip: een schip sneuvelt bij schade gelijk aan of hoger dan zijn verdediging. Schade blijft tot de volgende generatie. Reparatie bij een claim (stap 4) moet opnieuw worden bekeken. |
@@ -159,7 +159,7 @@ Controle met de combatregels: 3× 2-1 tegen 3× 1-2 vaagt beide vloten in één 
 
 **Generatie 1.** Start: 18 geld + 2 materialen. Nu: één schip voor 4 geld + 2 materialen (slagkracht 3). Nieuw: een 2-1 en een 1-2 voor dezelfde 4 geld + 2 materialen (aanval 3, verdediging 3). De opening kost evenveel; dat past bij het besluit om de economie gelijk te houden.
 
-**Maximum.** Drie volle vloten 2-2 kosten 9 × 6 = 54 geldwaarde; het huidige maximum van 5 schepen kost 40.
+**Maximum.** Vijf volle vloten 2-2 kosten 15 × 6 = 90 geldwaarde; het huidige maximum van 5 schepen kost 40. Vloot 4 en 5 zijn eindspel (I8 + D7 en I10 + D10).
 
 **Kaartcontrole.** Fantoom (2-2 met Whisperdrive): 6 + ±4 voor de tech ≈ 10, de hoogste prijsband van de ontwikkelingskaarten (8–10).
 

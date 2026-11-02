@@ -50,7 +50,7 @@ Martijn besloot: sommige kapiteins nemen een schip mee, en de brute schepen **4-
 | 2-2 | 6 | Prijs op de Scheepswerf |
 | 4-3 of 3-4 | ±10 | 7 punten aanval plus verdediging; een 2-2 kost 1,5 per punt. Een brute schip neemt maar één van de 3 plekken in, wat het extra waard maakt. |
 
-Een kaart met een brute schip komt daardoor boven de huidige hoogste prijsband (8–10). **Voorstel:** een nieuwe band "zeer groot" van 11–13 geld, alleen voor kaarten met een brute schip.
+Een kaart met een brute schip komt daardoor boven de huidige hoogste prijsband (8–10). **Besluit 2-11-2026:** een nieuwe band "zeer groot" van 11–13 geld, alleen voor kaarten met een brute schip.
 
 ---
 
@@ -90,8 +90,8 @@ Een kaart met een brute schip komt daardoor boven de huidige hoogste prijsband (
 
 | ID | Kaart | Nu | Voorstel | Prijs |
 | --- | --- | --- | --- | --- |
-| OK-kapitein-voss | Kapitein Voss | D ≥ 2. Leg een laag-2-hemellichaam over een bestaand systeem en plaats er 1 schip uit je voorraad op | Zelfde, maar **Voss brengt een 3-4 mee** en plaatst die als vloot op het nieuwe hemellichaam. Thema: hij legt een post aan en houdt die vast. | 8 → **12** |
-| OK-commodore-rhea | Commodore Rhea | Deze generatie wint jouw vloot gelijke standen ook als aanvaller | **Rhea brengt een 4-3 mee** (in de basis). Gelijkspel bestaat niet meer; de aanvalskracht zit nu in haar schip. | 7 → **11** |
+| OK-kapitein-voss | Kapitein Voss | D ≥ 2. Leg een laag-2-hemellichaam over een bestaand systeem en plaats er 1 schip uit je voorraad op | Zelfde, maar **Voss brengt een 3-4 mee** en plaatst die als vloot op het nieuwe hemellichaam. Thema: hij legt een post aan en houdt die vast. Akkoord Martijn 2-11-2026. | 8 → **12** |
+| OK-commodore-rhea | Commodore Rhea | Deze generatie wint jouw vloot gelijke standen ook als aanvaller | **Rhea brengt een 4-3 mee** (in de basis). Gelijkspel bestaat niet meer; de aanvalskracht zit nu in haar schip. Akkoord Martijn 2-11-2026. | 7 → **11** |
 | OK-smokkelaarsloods | Smokkelaarsloods | Deze generatie passeren jouw schepen blokkades zonder te vechten | Ongewijzigd (geldt voor al je vloten) | 7 |
 | OK-bergingskapitein | Bergingskapitein | Deze generatie: elk vernietigd schip (van elke speler) levert jou 1 materiaal | Ongewijzigd. Let op: in het nieuwe systeem sneuvelen meer schepen; na de test bekijken of 1 materiaal per 2 schepen beter is. | 5 → **6** |
 | OK-de-zwarte-kaper | De Zwarte Kaper | 1× per biedfase krijgt één gevecht van jou +2 slagkracht. VERVAL: piratenschip (slagkracht 5) in laag 2 | Gekocht: **1× per biedfase +2 aanval in één gevechtsronde.** VERVAL: zelfde, maar het piratenschip is een **4-3**. | 7 |
@@ -135,7 +135,7 @@ Martijn wil dat de brute schepen alleen via de ontwikkelingsrij komen. Voss (3-4
 
 | ID | Onderdeel | Nu | Voorstel |
 | --- | --- | --- | --- |
-| FA-denktank | Actie Deep Space Integratie | Tot de volgende statusfase +1 Deep Space Capacity; nooit meer dan 5 schepen | **Tot de volgende statusfase mag je één vloot extra hebben (maximaal 3, of 4 met een effect dat dat toestaat).** |
+| FA-denktank | Actie Deep Space Integratie | Tot de volgende statusfase +1 Deep Space Capacity; nooit meer dan 5 schepen | **Tot de volgende statusfase mag je één vloot extra hebben (maximaal 5).** |
 | FA-prospecteerders | Ability | Eén bewegingsactie per biedfase +1 stap | **Eén gridactie per biedfase: de vloot krijgt +1 snelheid.** Met basissnelheid 1 is dit weer sterk. |
 
 ---
@@ -146,7 +146,7 @@ Martijn wil dat de brute schepen alleen via de ontwikkelingsrij komen. Voss (3-4
 | --- | --- | --- | --- |
 | WK-06 | Links: Demilitarisering | Aanvallende spelersschepen −1 slagkracht per schip (min 0) | **Aanvallende vloten −1 aanval (min 0)** |
 | WK-06 | Midden: Inzetregels | Bij elk conflict betaalt de aanvaller 1 losse invloed of 3 geld aan de pot | Ongewijzigd |
-| WK-06 | Rechts: Gemilitariseerde grens | Alle schepen +1 slagkracht; vlootcapaciteit +2, maximum 7; de pot betaalt 2 geld per schip | **+1 aanval voor elke vloot; elke familie mag één vloot extra hebben (maximaal 4 vloten, dus 12 schepen); de pot betaalt 1 geld per schip.** 2 geld per schip is bij 12 schepen per familie te zwaar. |
+| WK-06 | Rechts: Gemilitariseerde grens | Alle schepen +1 slagkracht; vlootcapaciteit +2, maximum 7; de pot betaalt 2 geld per schip | **+1 aanval voor elke vloot; elke familie mag één vloot extra hebben (maximaal 6 vloten, dus 18 schepen); de pot betaalt 1 geld per schip.** 2 geld per schip is bij zoveel schepen te zwaar. |
 
 ---
 
@@ -179,7 +179,6 @@ Martijn wil dat de brute schepen alleen via de ontwikkelingsrij komen. Voss (3-4
 
 ## 7. Vragen voor Martijn
 
-1. **Brute schepen (0.2):** een nieuwe prijsband 11–13 voor kaarten met een 4-3 of 3-4? Voss met een 3-4 en Rhea met een 4-3, of liever andere kapiteins?
-2. **Verdediging per vloot:** "de vloot negeert X schade per ronde" als vertaling van verdedigingsbonussen?
-3. **Strategisch Commando:** één vloot van 4 schepen als L4-topeffect, of liever iets anders?
-4. **Per groep:** akkoord met de tegels (1), kaarten (2), facties (3), wet (4) en de rest (5–6)? Groepen die niet kloppen, lopen we een voor een door.
+1. **Verdediging per vloot:** "de vloot negeert X schade per ronde" als vertaling van verdedigingsbonussen?
+2. **Strategisch Commando:** één vloot van 4 schepen als L4-topeffect, of liever iets anders?
+3. **Per groep:** akkoord met de tegels (1), kaarten (2), facties (3), wet (4) en de rest (5–6)? Groepen die niet kloppen, lopen we een voor een door.
