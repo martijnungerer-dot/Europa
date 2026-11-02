@@ -74,7 +74,7 @@ Een kaart met een brute schip komt daardoor boven de huidige hoogste prijsband (
 | IN-wapenarsenaal-l3 | Tech Torpedobay | +3 slagkracht tijdens deze combat (eenmalig) | **Eenmalig: +2 aanval in één gevechtsronde** |
 | IN-commandocentrum-l4 | Upgrade Gevechtscoördinatie AI II | +2 gezamenlijke slagkracht bij 2+ eigen schepen | **+2 aanval voor elke vloot met minstens 2 schepen** |
 | IN-commandocentrum-l4 | Tech EMP Burst | Annuleer alle technologiefiches van 1 vijandelijk schip (eenmalig) | **Eenmalig: de tech van 1 vijandelijk schip werkt dit gevecht niet** |
-| IN-commandocentrum-l4 | Engine Strategisch Commando | Bij elke activatie mag 1 extra schip gratis mee | **Eén van je vloten mag 4 schepen bevatten.** Een regelbrekend topeffect dat past bij een L4-tegel. |
+| IN-commandocentrum-l4 | Engine Strategisch Commando | Bij elke activatie mag 1 extra schip gratis mee | **Wint een vloot van jou als aanvaller een gevecht, dan mag die vloot direct een extra gridactie doen om te bewegen. Hooguit één keer per beurt.** Besluit 2-11-2026. Afgewogen tegen "één vloot mag 4 schepen bevatten" (één monstervloot) en "elke beurt een tweede gridactie" (verdubbelt de bewegingen, te sterk): dit beloont agressie, past bij een commando en het maximum van één per beurt voorkomt ketens. Alleen als aanvaller, zodat er geen extra zet midden in de beurt van een ander valt. |
 | IN-het-conglomeraat-l4 | Tech Fabricator Unit | Ontvang 2 geld bij een succesvolle claim (eenmalig) | Ongewijzigd (eenmalig) |
 | IN-het-conglomeraat-l4 | Engine Monopolie-positie | Schepen −1 geld, hemellichamen +1 opbrengst, afkopen −2 geld | Schepen: **1 geld korting per aankoop op de Scheepswerf**. Rest ongewijzigd. |
 | IN-diepteboorstation-l1 | Persoonlijke winst | Plaats direct 1 schip uit je voorraad op dit hemellichaam | **Plaats direct een vloot van 1 schip uit de basis op dit hemellichaam**, als je ruimte hebt voor een extra vloot. |
@@ -179,5 +179,4 @@ Martijn wil dat de brute schepen alleen via de ontwikkelingsrij komen. Voss (3-4
 
 ## 7. Vragen voor Martijn
 
-1. **Strategisch Commando:** één vloot van 4 schepen als L4-topeffect, of liever iets anders?
-2. **Per groep:** akkoord met de tegels (1), kaarten (2), facties (3), wet (4) en de rest (5–6)? Groepen die niet kloppen, lopen we een voor een door.
+1. **Per groep:** akkoord met de tegels (1), kaarten (2), facties (3), wet (4) en de rest (5–6)? Groepen die niet kloppen, lopen we een voor een door.
