@@ -189,7 +189,7 @@ Martijn heeft over deze voorstellen nog niet besloten. Wat hij goedkeurt, wordt 
 
 Alle eerder open punten zijn op 2-11-2026 door Martijn besloten; ze staan in deel 1. De uitzonderingen op "één invloedskaart per ronde" worden uitgewerkt bij de invloedskaarten.
 
-### 3.2 Techs als eigenschappen (1 per schip)
+### 3.2 Nieuwe techideeën (1 per schip, eenmalig zoals elke tech)
 
 | Tech | Effect |
 | --- | --- |

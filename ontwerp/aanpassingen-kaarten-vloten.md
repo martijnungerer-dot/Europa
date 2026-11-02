@@ -24,21 +24,15 @@ Deze regels gelden overal waar hieronder niets anders staat.
 | "Schepen −1 geld" (korting) | **1 geld korting per aankoop op de Scheepswerf** (één aankoop is tot 3 schepen). | Een schip kost nu 2 of 4 geld; 1 geld per schip zou de prijs halveren. |
 | Movement / stappen | **Snelheid van de vloot** (basis 1). | Besluit: snelheid per vloot. |
 
-### 0.1 Techs werken anders
+### 0.1 Techs: één per schip (besloten 2-11-2026)
 
-Martijn besloot: een tech hoort bij één schip, en elk schip draagt er hooguit één. Een vloot heeft dus hooguit 3 techs. Tot nu toe was een technologiefiche eenmalig: na gebruik ging hij terug naar de voorraad.
+Martijn besloot: een tech hoort bij één schip, en elk schip draagt er hooguit één. Een vloot heeft dus hooguit 3 techs.
 
-**Voorstel: een tech is een vaste eigenschap van het schip.**
+- **Een tech blijft eenmalig, zoals nu (§10).** Na gebruik gaat het fiche terug naar de algemene voorraad. Ongebruikt blijft het op het schip, ook bij terugkeer naar de basis.
+- **Een schip met een ongebruikte tech kan geen tweede tech krijgen.**
+- **De uitzondering "3 met upgrade" vervalt** (§10, kolom Schaarste en limieten: "Max 2 per schip (3 met upgrade)" wordt "Max 1 per schip"). Er bestaat geen tegel of kaart die een tweede of derde tech per schip toestaat; die regel vervalt overal.
 
-- De tech blijft op het schip zolang het schip leeft. Sneuvelt het schip, dan gaat de tech terug naar de voorraad.
-- Een tech met een doorlopend effect (bijvoorbeeld "+1 snelheid") werkt altijd.
-- Een tech die nu "eenmalig" is, wordt **"1× per generatie"**. Hij wordt dus niet meer verbruikt.
-- Een nieuwe tech op een schip dat al een tech heeft, vervangt de oude; de oude gaat terug naar de voorraad.
-- Een tech kopen blijft gebeuren via de tegel en de technische subacties uit §10.
-
-**Waarom:** met maximaal 3 techs per vloot worden techs schaars en waardevol. Als ze ook nog verdwijnen na gebruik, koopt niemand ze meer. Als vaste eigenschap geven ze elk schip een rol, zoals Martijn wilde ("een 2-2 met Whisperdrive").
-
-**Gevolg voor de prijs:** een tech die je houdt, is meer waard dan een eenmalige. De prijzen (4/8/12/16) kunnen blijven, omdat het aantal techs nu begrensd is en een tech met zijn schip kan sneuvelen. Na de eerste test beoordelen.
+Het voorstel om techs een vaste eigenschap van het schip te maken, is afgewezen: dat verandert de werking van het spel te veel.
 
 ### 0.2 Schepen op kaarten
 
@@ -65,23 +59,23 @@ Een kaart met een brute schip komt daardoor boven de huidige hoogste prijsband (
 | ID | Onderdeel | Nu | Voorstel |
 | --- | --- | --- | --- |
 | IN-engineering-bay-l1 | Upgrade Railgun-sloten | +1 slagkracht vlootbreed | **+1 aanval** voor elk van je vloten |
-| IN-engineering-bay-l1 | Tech RCS Stuwers | Win gelijkspel als aanvaller | **Dit schip: de vloot krijgt +1 snelheid.** Gelijkspel bestaat niet meer; de naam Stuwers past bij snelheid. |
+| IN-engineering-bay-l1 | Tech RCS Stuwers | Win gelijkspel als aanvaller | **Eenmalig: de vloot van dit schip krijgt +1 snelheid bij één beweging.** Gelijkspel bestaat niet meer; de naam Stuwers past bij snelheid. |
 | IN-interjovian-motion-systems-l1/l2/l3 | Upgrade Snelle Reactieprotocollen | Elke bewegingsactie +1 stap (vlootbreed) | **+1 snelheid voor elk van je vloten.** Stapelt over L1–L3: basis 1 + 3 = maximaal 4 (besluit). |
-| IN-interjovian-motion-systems-l1/l2/l3 | Tech Phase Navigator L1/L2/L3 | Beweeg via 1/2/3 niet-bestaande hyperlaneverbindingen (eenmalig) | Zelfde effect, **1× per generatie** (zie 0.1). |
+| IN-interjovian-motion-systems-l1/l2/l3 | Tech Phase Navigator L1/L2/L3 | Beweeg via 1/2/3 niet-bestaande hyperlaneverbindingen (eenmalig) | Ongewijzigd (eenmalig) |
 | IN-sensorpost-l1 | Upgrade Gevechtscoördinatie AI | +1 gezamenlijke slagkracht bij 2+ eigen schepen | **+1 aanval voor elke vloot met minstens 2 schepen** |
-| IN-sensorpost-l1 | Tech Decoy Suite | +2 slagkracht bij solo-verdediging | **Dit schip: als het als enige schip van zijn vloot verdedigt, +2 verdediging** |
-| IN-constructiewerf-l1 | Engine Efficiënte Aandrijving | Schepen bouwen kost 1 geld minder (permanent) | **1 geld korting per aankoop op de Scheepswerf** (zie vertaalregels) |
+| IN-sensorpost-l1 | Tech Decoy Suite | +2 slagkracht bij solo-verdediging | **Eenmalig: als dit schip als enige schip van zijn vloot verdedigt, +2 verdediging in dat gevecht** |
+| IN-constructiewerf-l1 | Engine Efficiënte Aandrijving | Schepen bouwen kost 1 geld minder (permanent) | **1 geld korting per aankoop op de Scheepswerf** (zie vertaalregels). Besluit 2-11-2026: wie maar één goedkoop schip koopt, betaalt dan de helft; dat is acceptabel en vooral vroeg in het spel gunstig. |
 | IN-extractieplatform-l1 | Tech Mijnbouwlaser | +1 materiaal op het hemellichaam van dit schip | Ongewijzigd |
 | IN-wapendepot-l2 | Upgrade Verstevigde Romp | +1 slagkracht vlootbreed (stapelt met L1) | **Elk van je vloten negeert 1 schade per gevechtsronde.** Een romp beschermt; zo verschilt deze upgrade van Railgun-sloten (aanval). |
-| IN-wapendepot-l2 | Tech Whisperdrive | Wordt niet tegengehouden door blokkades (eenmalig) | **Dit schip: de vloot passeert 1× per generatie een blokkade.** |
+| IN-wapendepot-l2 | Tech Whisperdrive | Wordt niet tegengehouden door blokkades (eenmalig) | **Eenmalig: de vloot van dit schip passeert een blokkade.** |
 | IN-schildfaciliteit-l2 | Upgrade Reactive Armor | Negeert eerste +2 vijandelijke bonusslagkracht (vlootbreed) | **Elke vloot negeert in de eerste ronde van een gevecht 2 schade.** |
-| IN-schildfaciliteit-l2 | Tech Schildgenerator | Telt als 2 schepen bij gelijkspelverdediging | **Dit schip negeert de eerste schade die het in een gevecht krijgt.** |
-| IN-wapenarsenaal-l3 | Upgrade Verstevigde Romp (3e laag) | +1 slagkracht vlootbreed | **+1 aanval voor elk van je vloten.** Twee keer "negeer 1 schade" is met kleine getallen te sterk; daarom wordt deze laag een aanvalsupgrade. Naamsvoorstel: Zware Batterij. |
-| IN-wapenarsenaal-l3 | Tech Torpedobay | +3 slagkracht tijdens deze combat (eenmalig) | **Dit schip: 1× per generatie +2 aanval in één gevechtsronde** |
+| IN-schildfaciliteit-l2 | Tech Schildgenerator | Telt als 2 schepen bij gelijkspelverdediging | **Eenmalig: dit schip negeert de eerste schade die het in een gevecht krijgt.** |
+| IN-wapenarsenaal-l3 | Upgrade Verstevigde Romp (3e laag) | +1 slagkracht vlootbreed | **Elk van je vloten negeert 1 extra schade per gevechtsronde** (stapelt met Wapendepot: samen 2). Besluit 2-11-2026: dit mag sterk zijn; het is een dure L3-upgrade (20 geld), en een bijna onverslaanbare vloot in het eindspel mag wat kosten. |
+| IN-wapenarsenaal-l3 | Tech Torpedobay | +3 slagkracht tijdens deze combat (eenmalig) | **Eenmalig: +2 aanval in één gevechtsronde** |
 | IN-commandocentrum-l4 | Upgrade Gevechtscoördinatie AI II | +2 gezamenlijke slagkracht bij 2+ eigen schepen | **+2 aanval voor elke vloot met minstens 2 schepen** |
-| IN-commandocentrum-l4 | Tech EMP Burst | Annuleer alle technologiefiches van 1 vijandelijk schip (eenmalig) | **1× per generatie: de tech van 1 vijandelijk schip werkt dit gevecht niet** |
+| IN-commandocentrum-l4 | Tech EMP Burst | Annuleer alle technologiefiches van 1 vijandelijk schip (eenmalig) | **Eenmalig: de tech van 1 vijandelijk schip werkt dit gevecht niet** |
 | IN-commandocentrum-l4 | Engine Strategisch Commando | Bij elke activatie mag 1 extra schip gratis mee | **Eén van je vloten mag 4 schepen bevatten.** Een regelbrekend topeffect dat past bij een L4-tegel. |
-| IN-het-conglomeraat-l4 | Tech Fabricator Unit | Ontvang 2 geld bij een succesvolle claim (eenmalig) | **Dit schip: 1× per generatie 2 geld bij een succesvolle claim** |
+| IN-het-conglomeraat-l4 | Tech Fabricator Unit | Ontvang 2 geld bij een succesvolle claim (eenmalig) | Ongewijzigd (eenmalig) |
 | IN-het-conglomeraat-l4 | Engine Monopolie-positie | Schepen −1 geld, hemellichamen +1 opbrengst, afkopen −2 geld | Schepen: **1 geld korting per aankoop op de Scheepswerf**. Rest ongewijzigd. |
 | IN-diepteboorstation-l1 | Persoonlijke winst | Plaats direct 1 schip uit je voorraad op dit hemellichaam | **Plaats direct een vloot van 1 schip uit de basis op dit hemellichaam**, als je ruimte hebt voor een extra vloot. |
 | IN-scheepswerf-l1 | Actie | Schip kopen (activering) | **Gridactie: koop tot 3 schepen voor één vloot in de basis** (2-1 en 1-2: 2 geld + 1 materiaal; 2-2: 4 geld + 1 materiaal). |
@@ -112,15 +106,15 @@ Een kaart met een brute schip komt daardoor boven de huidige hoogste prijsband (
 | OK-kapitein-generaal-osei | Kapitein-Generaal Osei | Deze generatie +1 slagkracht vlootbreed | **Deze generatie +1 aanval voor elk van je vloten** |
 | OK-squadron-leader-vray | Squadron Leader Vray | Deze generatie +2 slagkracht bij verdediging | **Deze generatie: als verdediger negeert je vloot 1 schade per ronde** |
 | OK-wapeningenieur-baas | Wapeningenieur Baas | T ≥ 2. Plaats gratis 1 L2-technologiefiche op een schip | Ongewijzigd; volgt de regel van 1 tech per schip |
-| OK-admiraal-thessaly | Admiraal Thessaly | D ≥ 2. Deze generatie +2 gezamenlijke slagkracht bij 2+ eigen schepen | **Deze generatie +1 aanval voor elke vloot met minstens 2 schepen.** +2 is met kleine getallen te sterk. |
-| OK-kolonel-reyk | Kolonel Reyk | 1× deze generatie +6 slagkracht in één conflict. VERVAL: verlies 1 schip | **1× deze generatie +3 aanval in één gevechtsronde.** VERVAL ongewijzigd. |
+| OK-admiraal-thessaly | Admiraal Thessaly | D ≥ 2. Deze generatie +2 gezamenlijke slagkracht bij 2+ eigen schepen | **Deze generatie +1 aanval voor elke vloot met minstens 2 schepen.** +2 is met kleine getallen te sterk (akkoord Martijn 2-11-2026). |
+| OK-kolonel-reyk | Kolonel Reyk | 1× deze generatie +6 slagkracht in één conflict. VERVAL: verlies 1 schip | **1× deze generatie +3 aanval in één gevechtsronde.** VERVAL ongewijzigd (akkoord Martijn 2-11-2026). |
 | OK-veteraan-kade | Veteraan Kade | 1× deze generatie: je schepen worden bij een verloren conflict niet vernietigd en keren terug naar de basis | **1× deze generatie: zou een schip van jou sneuvelen, dan overleeft het met 1 schade minder dan zijn verdediging en keert de vloot terug naar de basis.** |
 
 ### 2.3 Ingenieurs, Magnaten en Wetenschappers
 
 | ID | Kaart | Nu | Voorstel |
 | --- | --- | --- | --- |
-| OK-werktuigkundige | Werktuigkundige | Plaats direct 1 L1-technologiefiche gratis op een schip, ook op de grid | Ongewijzigd; volgt de regel van 1 tech per schip (een bestaande tech wordt vervangen) |
+| OK-werktuigkundige | Werktuigkundige | Plaats direct 1 L1-technologiefiche gratis op een schip, ook op de grid | Ongewijzigd; alleen op een schip zonder tech |
 | OK-wapensmid | Wapensmid | Plaats direct 2 L1-technologiefiches gratis op je schepen, binnen de normale limieten | Ongewijzigd; de twee techs gaan op twee verschillende schepen |
 | OK-prototype-navigator | Prototype-Navigator | T ≥ 3. Jouw Reach geldt deze generatie als +1 (maximum 3) | Ongewijzigd |
 | OK-tycoon-vashti | Tycoon Vashti | Vashti Fabriek: koop 1 schip voor 3 geld + 1 materiaal; elke activering door een ander levert jou 1 geld | **Vashti Fabriek is een tweede Scheepswerf: gridactie, koop tot 3 schepen met 1 geld korting per aankoop.** Elke aankoop door een ander levert Vashti 1 geld. |
@@ -152,7 +146,7 @@ Martijn wil dat de brute schepen alleen via de ontwikkelingsrij komen. Voss (3-4
 | --- | --- | --- | --- |
 | WK-06 | Links: Demilitarisering | Aanvallende spelersschepen −1 slagkracht per schip (min 0) | **Aanvallende vloten −1 aanval (min 0)** |
 | WK-06 | Midden: Inzetregels | Bij elk conflict betaalt de aanvaller 1 losse invloed of 3 geld aan de pot | Ongewijzigd |
-| WK-06 | Rechts: Gemilitariseerde grens | Alle schepen +1 slagkracht; vlootcapaciteit +2, maximum 7; de pot betaalt 2 geld per schip | **+1 aanval voor elke vloot; elke familie mag één vloot extra hebben (maximaal 4); de pot betaalt 1 geld per schip.** 2 geld per schip is bij maximaal 12 schepen per familie te zwaar. |
+| WK-06 | Rechts: Gemilitariseerde grens | Alle schepen +1 slagkracht; vlootcapaciteit +2, maximum 7; de pot betaalt 2 geld per schip | **+1 aanval voor elke vloot; elke familie mag één vloot extra hebben (maximaal 4 vloten, dus 12 schepen); de pot betaalt 1 geld per schip.** 2 geld per schip is bij 12 schepen per familie te zwaar. |
 
 ---
 
@@ -172,7 +166,7 @@ Martijn wil dat de brute schepen alleen via de ontwikkelingsrij komen. Voss (3-4
 
 | Schip | Was | Voorstel |
 | --- | --- | --- |
-| Fantoom | 2-2 met Whisperdrive | Ongewijzigd (kapiteinskaart, ±10) |
+| Fantoom | 2-2 met Whisperdrive | Ongewijzigd (kapiteinskaart, ±10); de Whisperdrive is eenmalig zoals elke tech |
 | Kruiser | 3-1 | Ongewijzigd (kaart, ±6) |
 | Bolwerk | 1-3, traag | **1-3; de vloot van het Bolwerk negeert als verdediger 1 schade per ronde.** "Traag" vervalt: de basissnelheid is al 1. |
 | Vlaggenschip | 2-2; de andere schepen krijgen +1 verdediging | Ongewijzigd |
@@ -185,8 +179,7 @@ Martijn wil dat de brute schepen alleen via de ontwikkelingsrij komen. Voss (3-4
 
 ## 7. Vragen voor Martijn
 
-1. **Techs (0.1):** wordt een tech een vaste eigenschap van het schip, met "eenmalig" omgezet naar "1× per generatie"?
-2. **Brute schepen (0.2):** een nieuwe prijsband 11–13 voor kaarten met een 4-3 of 3-4? Voss met een 3-4 en Rhea met een 4-3, of liever andere kapiteins?
-3. **Verdediging per vloot:** "de vloot negeert X schade per ronde" als vertaling van verdedigingsbonussen?
-4. **Strategisch Commando:** één vloot van 4 schepen als L4-topeffect, of liever iets anders?
-5. **Per groep:** akkoord met de tegels (1), kaarten (2), facties (3), wet (4) en de rest (5–6)? Groepen die niet kloppen, lopen we een voor een door.
+1. **Brute schepen (0.2):** een nieuwe prijsband 11–13 voor kaarten met een 4-3 of 3-4? Voss met een 3-4 en Rhea met een 4-3, of liever andere kapiteins?
+2. **Verdediging per vloot:** "de vloot negeert X schade per ronde" als vertaling van verdedigingsbonussen?
+3. **Strategisch Commando:** één vloot van 4 schepen als L4-topeffect, of liever iets anders?
+4. **Per groep:** akkoord met de tegels (1), kaarten (2), facties (3), wet (4) en de rest (5–6)? Groepen die niet kloppen, lopen we een voor een door.
