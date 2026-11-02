@@ -41,7 +41,7 @@ Beide pijlers gaan samen in vóór de eerste testronde. Er komt geen aparte deel
 | Upgrades | Een upgrade geldt voor de vloot als geheel, of die nu 1, 2 of 3 schepen heeft. |
 | Vloot wisselen | Schepen mogen van vloot wisselen als ze in hetzelfde vak liggen. |
 | Scheepswerf (2-11-2026) | Blijft nodig om schepen te kopen. |
-| D-spoor en Reach (2-11-2026) | Richting: vlootgrootte en Reach hangen aan twee verschillende sporen of markers. Nu hangen ze allebei aan D (Reach 2 bij T≥3 én D≥2), waardoor je met D tegelijk sneller en groter wordt en altijd in D zou investeren. Uitwerking volgt. |
+| Reach en vloten (2-11-2026) | **Reach hangt aan T + D:** Reach 2 bij T3 + D2, Reach 3 bij T6 + D4 (zoals nu). **Het aantal vloten hangt aan I + D:** vloot 2 bij I3 + D2, vloot 3 bij I6 + D4. D alleen geeft dus geen Reach en geen vloten meer; de andere D-niveaus worden stille stappen die kaarten en tegels als voorwaarde kunnen gebruiken. G valt af als tweede spoor, omdat geld als betaalmiddel al indirect een voorwaarde is. Let op in de test: I wordt sterker (Incentives én vloten), en I3 en I6 moeten passen in de nog te verdelen Incentivedrempels (I-spoor ongeveer 10). |
 | Bestaande kaarten (2-11-2026) | Alle bestaande techs, schepen, kaarten en tegels blijven bestaan, ook de voorstellen in deel 3.2 en 3.3. Ze worden aangepast aan het nieuwe systeem; Claude doet daarvoor een voorstel. |
 | Ontwikkelingskaarten | Ontwikkelingskaarten mogen direct schepen op de grid toevoegen of veranderen, ook bijzondere schepen, bijvoorbeeld een 2-2 met Whisperdrive of een 3-1. |
 | Combat | Niet te moeilijk, wel met interactie. Zie hieronder (besluiten van 2-11-2026). |
@@ -114,8 +114,8 @@ Het grootste deel van het spel blijft staan. Twee dingen moeten echt opnieuw wor
 
 | Waar | Wat er verandert |
 | --- | --- |
-| §11, D-spoor | De tabel voor vlootcapaciteit (1–5 schepen) wordt een tabel voor het aantal vloten. Het absolute maximum van 5 schepen vervalt of verandert. |
-| §11, Reach | Reach blijft T plus D; de drempels moeten opnieuw worden bekeken. |
+| §3, §10, §11, D- en I-spoor | De vlootcapaciteit (1–5 schepen op D1/D2/D4/D7/D10) vervalt; het aantal vloten hangt aan I + D. Het absolute maximum van 5 schepen wordt 9 (3 vloten van 3). §3 en §14 (I-spoor) moeten de nieuwe rol van I noemen. |
+| §11, Reach | Reach blijft T plus D met dezelfde drempels. |
 | §10, techs | Nu maximaal 2 techs per schip (3 met upgrade); wordt 1 per schip. Raakt ook de open procedure "Bouw- en technieksvolgorde". |
 | §5 stap 4 en 9, §11 | Hits per schip worden schade per schip: een schip sneuvelt bij schade gelijk aan of hoger dan zijn verdediging. Schade blijft tot de volgende generatie. Reparatie bij een claim (stap 4) moet opnieuw worden bekeken. |
 | §11, slagkracht en conflict | "Basis 3 + upgrades + techs" wordt aanval en verdediging per schip. Het conflict wordt het combatsysteem uit deel 1; het combatvenster en de terugtochtcascade moeten daarop aansluiten. |
