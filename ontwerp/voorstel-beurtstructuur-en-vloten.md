@@ -38,6 +38,7 @@ Beide pijlers gaan samen in vóór de eerste testronde. Er komt geen aparte deel
 | Doodgaan | Schepen kunnen doodgaan. |
 | Kosten (2-11-2026) | **2-1 en 1-2: 2 geld + 1 materiaal** (geldwaarde 4). **2-2: 4 geld + 1 materiaal** (geldwaarde 6). Het huidige schip kost 4 geld + 2 materialen (8). |
 | Onderhoud (2-11-2026) | Schepen kosten geen onderhoud. |
+| Snelheid (2-11-2026) | Snelheid geldt per vloot. **Basissnelheid 1**; de traagste schip bepaalt de snelheid van de vloot. Snelheidsupgrades gelden voor de hele vloot. Met de drie upgrades "Snelle Reactieprotocollen" (InterJovian Motion Systems L1–L3) komt een vloot op maximaal 4; tijdelijke bonussen (Prospecteerders, kaarten) komen daar bovenop. Onderbouwing: met een gridactie in elke beurt kwam een vloot met basis 2 al overal (het verste vakje in laag 3 ligt ±4 stappen van de basis); met basis 1 telt afstand weer en worden snelheidsupgrades waardevol. |
 | Kopen (2-11-2026) | Met één gridactie koop je bij de Scheepswerf tot 3 schepen voor één vloot in de basis. |
 | Tech | Elk schip draagt maximaal 1 tech. |
 | Upgrades | Een upgrade geldt voor de vloot als geheel, of die nu 1, 2 of 3 schepen heeft. |
@@ -109,8 +110,8 @@ Het grootste deel van het spel blijft staan. Twee dingen moeten echt opnieuw wor
 | --- | --- |
 | §11, claims | Iedereen beweegt elke beurt: meer claims, meer inkomen voor speler en pot, en de laagdecks raken sneller leeg. Laag 1 wordt een race. |
 | §15, Expansionist | Het geplande investeringsdal in generatie 1–2 verdwijnt waarschijnlijk. |
-| §7, Prospecteerders | De ability "één bewegingsactie per biedfase +1 stap" wordt minder waard. |
-| §10, Bijlage A | Upgrades en tegels die beweging geven, worden minder waard. |
+| §7, Prospecteerders | De ability "één bewegingsactie per biedfase +1 stap" blijft waardevol nu de basissnelheid 1 is. |
+| §10, §11, Bijlage A | Basis-Movement 2 per schip wordt basissnelheid 1 per vloot. Snelheidsupgrades (Snelle Reactieprotocollen L1–L3) gelden per vloot. |
 
 ### 2.3 Van schepen naar vloten
 
@@ -175,7 +176,7 @@ Controle met de combatregels: 3× 2-1 tegen 3× 1-2 vaagt beide vloten in één 
 ### 2.7 Nog open
 
 - De opbrengst per eventkaart bij 5 kaarten (besloten: herberekenen, ongeveer 3 geld per kaart).
-- Snelheid per schip of per vloot.
+- Voorstel om alle bestaande kaarten, tegels, techs en wetten aan te passen aan het nieuwe systeem (Claude).
 
 ---
 
@@ -206,7 +207,7 @@ Elk bijzonder schip telt mee voor het maximum van 3 per vloot.
 | --- | --- | --- |
 | Fantoom | 2-2 | Met Whisperdrive (voorbeeld van Martijn) |
 | Kruiser | 3-1 | Sterk, maar snel dood (voorbeeld van Martijn) |
-| Bolwerk | 1-3 | Bijna onverwoestbaar, beweging 1 |
+| Bolwerk | 1-3 | Bijna onverwoestbaar, maar traag (aanpassen: basissnelheid is nu al 1) |
 | Vlaggenschip | 2-2 | De andere schepen in de vloot krijgen +1 verdediging |
 | Drone-zwerm | 1-1 | Gratis, verdwijnt na de generatie; vangt schade op |
 | Kaperschip | 2-1 | Steelt 2 geld van de verliezer als zijn vloot wint |
