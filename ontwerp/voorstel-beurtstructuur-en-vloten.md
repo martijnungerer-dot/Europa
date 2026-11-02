@@ -99,7 +99,7 @@ Het grootste deel van het spel blijft staan. Twee dingen moeten echt opnieuw wor
 | §9, Publieke Werken | Kost een hoofdactie en wordt dus relatief duurder. |
 | §5, beurtvolgorde | Wordt belangrijker: wie eerst beweegt, is eerst bij een hemellichaam in laag 1. |
 
-**Kernvraag:** wil Martijn bewust minder economische acties, of moet de economie (prijzen, rij, missie) mee omlaag zodat 5 acties aanvoelen als 7 nu?
+**Besluit (2-11-2026): de economie blijft gelijk; alleen de tijdlijn wordt herberekend.** Onderbouwing: in het huidige spel kost bewegen en lanceren hoofdacties, zodat een speler die in Deep Space meedoet ongeveer 5 van zijn 7 acties aan de economie besteedt. In het nieuwe spel heeft hij 5 economische acties plus 5 gratis gridacties. Factiebieden (winnend bod ±4–5 geld), de missie (hooguit 3 bijdragen per generatie) en het inkomen blijven passen. Claims gelden pas in de statusfase en per vloot, dus meer bewegen geeft niet vanzelf meer claims. Na de eerste test meten: geld dat spelers overhouden, aantal vervaleffecten per generatie, speelduur per generatie.
 
 ### 2.2 Bewegen is elke beurt gratis
 
@@ -205,4 +205,3 @@ Neutrale schepen passen ook in dit systeem, bijvoorbeeld het Piratenschip als **
 
 ### 3.5 Open vragen voor Martijn
 
-1. Wil Martijn bewust minder economische acties, of moet de economie mee omlaag?
