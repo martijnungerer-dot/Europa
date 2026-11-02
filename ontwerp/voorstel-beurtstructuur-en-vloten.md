@@ -54,13 +54,13 @@ Het liniegevecht en het kleurgevecht uit eerdere versies van dit document zijn a
    **Geen overkill:** een schip krijgt geen schade meer zodra het genoeg heeft om te sneuvelen; de rest moet naar een ander schip, zolang er nog schepen zijn. De ontvanger kiest wel de volgorde.
 4. **Aan het einde van de ronde** sneuvelt elk schip met schade gelijk aan of hoger dan zijn **verdediging**.
 5. **Doodt de aanvaller geen enkel schip, dan trekt hij terug.**
-6. Anders mogen **beide spelers** kiezen om terug te trekken. Trekt niemand terug, dan volgt een nieuwe ronde, tot een kant wint.
+6. Anders mogen **beide spelers** kiezen om terug te trekken: **eerst zegt de aanvaller** of hij terugtrekt, daarna de verdediger. Trekt niemand terug, dan volgt een nieuwe ronde, tot een kant wint.
 
 **Terugtrekken.** Wie terugtrekt, gaat naar de direct lagere laag (de bestaande regel).
 
-**Invloedskaarten.** Elke speler mag per ronde één invloedskaart spelen.
+**Invloedskaarten.** Kaarten worden open gespeeld. Een speler zegt dat hij een kaart speelt en draait hem open; daarna mag de ander ook een kaart spelen. Normaal speelt elke speler hooguit één kaart per ronde, tenzij een kaart zelf zegt dat er meer mag. De details volgen bij het uitwerken van de invloedskaarten.
 
-**Herstel.** Een vloot in de basis (Europa) herstelt per beurt één schip volledig. Techs en ontwikkelingskaarten kunnen ook herstel geven.
+**Herstel.** Een vloot in de basis (Europa) herstelt vanzelf per beurt één schip volledig; dit kost geen actie. Techs en ontwikkelingskaarten kunnen ook herstel geven.
 
 **Beide vloten tegelijk weg.** Sneuvelen beide vloten in dezelfde ronde, dan blijft het vak leeg en heeft niemand daar een claimpositie.
 
@@ -161,14 +161,9 @@ Het grootste deel van het spel blijft staan. Twee dingen moeten echt opnieuw wor
 
 Martijn heeft over deze voorstellen nog niet besloten. Wat hij goedkeurt, wordt een besluit; wat hij wil bewaren, gaat naar de Airtable-tabel "Goede ideeën".
 
-### 3.1 Open punten in het combatsysteem
+### 3.1 Combatsysteem
 
-Deze punten moeten nog worden besloten voordat het combatsysteem in `regels/` kan:
-
-1. **Wie kiest eerst of hij terugtrekt?** Martijn wil de meest dynamische keuze. Voorstel: **blind en tegelijk**. Na elke ronde neemt elke speler een fiche "blijven" of "terugtrekken" verdekt in de hand; beide worden tegelijk onthuld. Trekt één speler terug, dan wint de ander. Trekken beide terug, dan blijft het vak leeg. Blijven beide, dan volgt een nieuwe ronde.
-   - Waarom dit het meest dynamisch is: niemand reageert met volledige informatie op de ander. Je moet inschatten of de tegenstander doorzet, en dat past bij het dichte bieden. Bij "aanvaller eerst" of "verdediger eerst" heeft de tweede speler altijd het voordeel van het laatste woord.
-2. **Invloedskaarten: hoe spelen?** Voorstel: aan het begin van elke ronde legt elke speler zijn kaart dicht neer; beide worden tegelijk omgedraaid. Zo kan niemand op de kaart van de ander reageren.
-3. **Herstel in de basis.** Kost het herstel de gridactie, of gebeurt het automatisch voor elke vloot die in de basis ligt?
+Alle eerder open punten zijn op 2-11-2026 door Martijn besloten; ze staan in deel 1. De uitzonderingen op "één invloedskaart per ronde" worden uitgewerkt bij de invloedskaarten.
 
 ### 3.2 Techs als eigenschappen (1 per schip)
 
@@ -206,6 +201,5 @@ Neutrale schepen passen ook in dit systeem, bijvoorbeeld het Piratenschip als **
 
 ### 3.5 Open vragen voor Martijn
 
-1. De drie open punten in het combatsysteem (3.1).
-2. Welke techs en bijzondere schepen blijven, en welke gaan naar "Goede ideeën"?
-3. Wil Martijn bewust minder economische acties, of moet de economie mee omlaag?
+1. Welke techs en bijzondere schepen blijven, en welke gaan naar "Goede ideeën"?
+2. Wil Martijn bewust minder economische acties, of moet de economie mee omlaag?
