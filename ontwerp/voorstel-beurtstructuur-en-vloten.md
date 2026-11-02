@@ -36,7 +36,9 @@ Beide pijlers gaan samen in vóór de eerste testronde. Er komt geen aparte deel
 | Vloot | Een vloot bestaat uit maximaal 3 schepen. |
 | Aantal vloten | Het D-spoor bepaalt hoeveel vloten een speler mag hebben. |
 | Doodgaan | Schepen kunnen doodgaan. |
-| Kosten | Alle drie te koop, goedkoper dan het huidige schip (4 geld + 2 materialen). 2-2 is het duurst; 2-1 en 1-2 zijn goedkoper. De gevolgen van lage prijzen nog goed doordenken. |
+| Kosten (2-11-2026) | **2-1 en 1-2: 2 geld + 1 materiaal** (geldwaarde 4). **2-2: 4 geld + 1 materiaal** (geldwaarde 6). Het huidige schip kost 4 geld + 2 materialen (8). |
+| Onderhoud (2-11-2026) | Schepen kosten geen onderhoud. |
+| Kopen (2-11-2026) | Met één gridactie koop je bij de Scheepswerf tot 3 schepen voor één vloot in de basis. |
 | Tech | Elk schip draagt maximaal 1 tech. |
 | Upgrades | Een upgrade geldt voor de vloot als geheel, of die nu 1, 2 of 3 schepen heeft. |
 | Vloot wisselen | Schepen mogen van vloot wisselen als ze in hetzelfde vak liggen. |
@@ -139,7 +141,29 @@ Het grootste deel van het spel blijft staan. Twee dingen moeten echt opnieuw wor
 - de economische infrastructuur;
 - de statusfase, behalve hits en reparatie.
 
-### 2.5 Gevolgen van goedkopere schepen
+### 2.5 Onderbouwing van de prijzen (besloten 2-11-2026)
+
+**Sterkte.** Aanval doodt vijandelijke schepen, verdediging houdt eigen schepen in leven. Een vloot is ongeveer zo sterk als totale aanval × totale verdediging:
+
+| Vloot | Totale aanval | Totale verdediging | Sterkte |
+| --- | --- | --- | --- |
+| 3× 2-1 | 6 | 3 | 18 |
+| 3× 1-2 | 3 | 6 | 18 |
+| 3× 2-2 | 6 | 6 | 36 |
+
+Controle met de combatregels: 3× 2-1 tegen 3× 1-2 vaagt beide vloten in één ronde weg (even sterk). 3× 2-2 tegen 3× 1-2: de 2-2's doden alle 1-2's en verliezen er zelf één. Daarom kosten 2-1 en 1-2 hetzelfde, en kost 2-2 ongeveer anderhalf keer zoveel: wiskundig ongeveer 1,4 keer, plus extra waarde omdat een vloot maar 3 plekken heeft.
+
+**Terugverdienen.** Opbrengst per claim (§15): laag 1 ±3–4, laag 2 ±6–8, laag 3 ±10–14 geldwaarde. Een goedkoop schip (4) is na één claim in laag 1 terugverdiend (het huidige schip na 2–3). Een claim in laag 2 blijft winst, ook als je een goedkoop schip verliest. Laag 3 is twee schepen risico waard.
+
+**Generatie 1.** Start: 18 geld + 2 materialen. Nu: één schip voor 4 geld + 2 materialen (slagkracht 3). Nieuw: een 2-1 en een 1-2 voor dezelfde 4 geld + 2 materialen (aanval 3, verdediging 3). De opening kost evenveel; dat past bij het besluit om de economie gelijk te houden.
+
+**Maximum.** Drie volle vloten 2-2 kosten 9 × 6 = 54 geldwaarde; het huidige maximum van 5 schepen kost 40.
+
+**Kaartcontrole.** Fantoom (2-2 met Whisperdrive): 6 + ±4 voor de tech ≈ 10, de hoogste prijsband van de ontwikkelingskaarten (8–10).
+
+**Geen onderhoud,** omdat schepen vaak sneuvelen (vaste uitgave), het aantal schepen begrensd is door I + D en de gridactie, en extra posten de rekensom van de gemeenschapspot ingewikkelder maken.
+
+### 2.6 Gevolgen van goedkopere schepen
 
 1. **Meer schepen in het spel.** Nu maximaal 5 schepen; bij 3 vloten van 3 schepen wordt dat 9. Goedkoper per stuk betekent niet vanzelf minder uitgaven aan het leger.
 2. **Natuurlijke rem.** Kopen is een gridactie: hooguit 5 keer per generatie, en in een koopbeurt beweeg je niet.
@@ -148,16 +172,10 @@ Het grootste deel van het spel blijft staan. Twee dingen moeten echt opnieuw wor
 5. **Doodgaan maakt de prijs belangrijk.** Lage prijs: het spel blijft in beweging. Hoge prijs: voorzichtig spel wordt beloond. Hangt af van combat.
 6. **VP-waarde.** 1 VP ≈ 9 geldwaarde; het huidige schip kost ongeveer 8–9 geldwaarde. Denkrichting, nog geen voorstel: 2-1 of 1-2 voor ongeveer de helft, 2-2 voor ongeveer driekwart.
 
-### 2.6 Nog open
+### 2.7 Nog open
 
-- Tijdlijn van 7 naar 5 eventkaarten en de opbrengst voor de gemeenschapspot.
-- Aantal en waarde van factiebiedingen.
-- De D-tabel: bij welk D-niveau krijg je vloot 2 en 3?
+- De opbrengst per eventkaart bij 5 kaarten (besloten: herberekenen, ongeveer 3 geld per kaart).
 - Snelheid per schip of per vloot.
-- Onderhoud van schepen.
-- De rol van de Scheepswerf.
-- Prijzen per scheepstype.
-- De uitwerking van combat.
 
 ---
 
