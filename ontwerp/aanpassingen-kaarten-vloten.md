@@ -15,7 +15,7 @@ Deze regels gelden overal waar hieronder niets anders staat.
 | Nu | Wordt | Waarom |
 | --- | --- | --- |
 | "+X slagkracht vlootbreed" (upgrade) | **+X aanval voor elk van je vloten.** De vloot krijgt de bonus één keer, ongeacht of ze 1, 2 of 3 schepen heeft. | Besluit: upgrades gelden voor de vloot als geheel. |
-| Verdedigingsbonus voor een vloot | **De vloot negeert X schade per gevechtsronde.** | Verdediging hoort bij een schip (het sneuvelt bij schade ≥ verdediging). Een vlootbonus op verdediging werkt daarom als schade die niet aankomt. |
+| Verdedigingsbonus voor een vloot | **De vloot negeert X schade per gevechtsronde.** | Verdediging hoort bij een schip (het sneuvelt bij schade ≥ verdediging). Een vlootbonus op verdediging werkt daarom als schade die niet aankomt. Akkoord Martijn 2-11-2026. |
 | "+X slagkracht" voor één gevecht (kaart) | **+X aanval in één gevechtsronde.** | De bonus valt op een duidelijk moment. Bedragen omlaag waar ze in het nieuwe systeem te groot zijn: één punt aanval is nu veel. |
 | "hit" / "hits" | **schade** | Het hitsysteem vervalt. |
 | "Wint gelijkspel" | Vervalt; zie per kaart | Er bestaat geen gelijkspel meer: beide kanten doen tegelijk schade. |
@@ -146,7 +146,7 @@ Martijn wil dat de brute schepen alleen via de ontwikkelingsrij komen. Voss (3-4
 | --- | --- | --- | --- |
 | WK-06 | Links: Demilitarisering | Aanvallende spelersschepen −1 slagkracht per schip (min 0) | **Aanvallende vloten −1 aanval (min 0)** |
 | WK-06 | Midden: Inzetregels | Bij elk conflict betaalt de aanvaller 1 losse invloed of 3 geld aan de pot | Ongewijzigd |
-| WK-06 | Rechts: Gemilitariseerde grens | Alle schepen +1 slagkracht; vlootcapaciteit +2, maximum 7; de pot betaalt 2 geld per schip | **+1 aanval voor elke vloot; elke familie mag één vloot extra hebben (maximaal 6 vloten, dus 18 schepen); de pot betaalt 1 geld per schip.** 2 geld per schip is bij zoveel schepen te zwaar. |
+| WK-06 | Rechts: Gemilitariseerde grens | Alle schepen +1 slagkracht; vlootcapaciteit +2, maximum 7; de pot betaalt 2 geld per schip | **+1 aanval voor elke vloot; elke familie mag één vloot extra hebben, maar nooit meer dan 5 (besluit 2-11-2026); de pot betaalt 1 geld per schip.** 2 geld per schip is bij zoveel schepen te zwaar. |
 
 ---
 
@@ -179,6 +179,5 @@ Martijn wil dat de brute schepen alleen via de ontwikkelingsrij komen. Voss (3-4
 
 ## 7. Vragen voor Martijn
 
-1. **Verdediging per vloot:** "de vloot negeert X schade per ronde" als vertaling van verdedigingsbonussen?
-2. **Strategisch Commando:** één vloot van 4 schepen als L4-topeffect, of liever iets anders?
-3. **Per groep:** akkoord met de tegels (1), kaarten (2), facties (3), wet (4) en de rest (5–6)? Groepen die niet kloppen, lopen we een voor een door.
+1. **Strategisch Commando:** één vloot van 4 schepen als L4-topeffect, of liever iets anders?
+2. **Per groep:** akkoord met de tegels (1), kaarten (2), facties (3), wet (4) en de rest (5–6)? Groepen die niet kloppen, lopen we een voor een door.
