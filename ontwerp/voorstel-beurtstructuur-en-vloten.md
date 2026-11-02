@@ -51,9 +51,12 @@ Het liniegevecht en het kleurgevecht uit eerdere versies van dit document zijn a
 1. Beide kanten tellen hun **aanval** op, inclusief techs en vlootupgrades.
 2. **Beide kanten doen tegelijk schade** gelijk aan hun totale aanval.
 3. **De ontvanger verdeelt** de schade over zijn eigen schepen, tenzij een kaart of effect dat expliciet doorbreekt.
+   **Geen overkill:** een schip krijgt geen schade meer zodra het genoeg heeft om te sneuvelen; de rest moet naar een ander schip, zolang er nog schepen zijn. De ontvanger kiest wel de volgorde.
 4. **Aan het einde van de ronde** sneuvelt elk schip met schade gelijk aan of hoger dan zijn **verdediging**.
 5. **Doodt de aanvaller geen enkel schip, dan trekt hij terug.**
 6. Anders mogen **beide spelers** kiezen om terug te trekken. Trekt niemand terug, dan volgt een nieuwe ronde, tot een kant wint.
+
+**Beide vloten tegelijk weg.** Sneuvelen beide vloten in dezelfde ronde, dan blijft het vak leeg en heeft niemand daar een claimpositie.
 
 **Schade blijft liggen.** Schade op een overlevend schip telt mee in de volgende rondes en blijft liggen tot de volgende generatie.
 
@@ -62,6 +65,10 @@ Het liniegevecht en het kleurgevecht uit eerdere versies van dit document zijn a
 - De verdediger krijgt 4 schade en moet die verdelen over twee schepen met verdediging 2: beide sneuvelen.
 - De aanvaller krijgt 2 schade. Hij kiest: 1 op de 2-1 (sneuvelt) en 1 op de 2-2 (overleeft met 1 schade), of 2 op de 2-2 (sneuvelt). Hij offert de 2-1.
 - De aanvaller wint met een 2-2 die 1 schade draagt tot de volgende generatie.
+
+**Voorbeeld zonder overkill (van Martijn).** Een vloot met 2-1, 1-3 en 1-3 krijgt 6 schade. De ontvanger legt 1 op de 2-1 (sneuvelt), 3 op de eerste 1-3 (sneuvelt) en de laatste 2 op de tweede 1-3. Die overleeft met 1 punt over.
+
+**Dodelijkheid.** Met alleen basisschepen is combat hard: twee 2-1's tegen twee 1-2's vaagt alles weg. Dat is de bedoeling. Kaarten, techs en upgrades maken het werkbaarder: een 2-2 of een eenmalige +1 verdediging is in zo'n gevecht voor beide partijen al heel sterk.
 
 ---
 
@@ -151,13 +158,10 @@ Martijn heeft over deze voorstellen nog niet besloten. Wat hij goedkeurt, wordt 
 
 Deze punten moeten nog worden besloten voordat het combatsysteem in `regels/` kan:
 
-1. **Overkill.** Mag de ontvanger alle schade op één schip leggen? Dan sneuvelt er altijd hooguit één schip per ronde. Voorstel: een schip krijgt geen schade meer zodra het genoeg heeft om te sneuvelen; de rest moet naar een ander schip. De ontvanger kiest wel de volgorde.
-2. **Beide vloten tegelijk weg.** Omdat schade tegelijk valt, kunnen beide vloten in dezelfde ronde sneuvelen. Voorstel: het vak blijft leeg en niemand heeft daar een claimpositie.
-3. **Volgorde van terugtrekken.** Voorstel: eerst kiest de aanvaller, daarna de verdediger.
-4. **Waarheen terugtrekken.** Voorstel: de bestaande regel, naar de direct lagere laag.
-5. **Invloedskaarten.** Voorstel: aan het begin van elke ronde mag elke speler één invloedskaart dicht neerleggen; beide worden tegelijk omgedraaid.
-6. **Hoe dodelijk.** Met waarden 1 en 2 valt de beslissing meestal in de eerste ronde: een 1-2 sneuvelt al bij 2 schade, en twee 2-1's doen samen 4 schade. Dat maakt combat snel, maar ook hard. Na de eerste test beoordelen.
-7. **Schade tot de volgende generatie.** Dit vervangt het huidige hitsysteem: schade verdwijnt in statusfase stap 9, zoals hits nu. Mag een speler beschadigde schepen eerder repareren, bijvoorbeeld via de Scheepswerf of een kaart?
+1. **Volgorde van terugtrekken.** Voorstel: eerst kiest de aanvaller, daarna de verdediger.
+2. **Waarheen terugtrekken.** Voorstel: de bestaande regel, naar de direct lagere laag.
+3. **Invloedskaarten.** Voorstel: aan het begin van elke ronde mag elke speler één invloedskaart dicht neerleggen; beide worden tegelijk omgedraaid.
+4. **Schade tot de volgende generatie.** Dit vervangt het huidige hitsysteem: schade verdwijnt in statusfase stap 9, zoals hits nu. Mag een speler beschadigde schepen eerder repareren, bijvoorbeeld via de Scheepswerf of een kaart?
 
 ### 3.2 Techs als eigenschappen (1 per schip)
 
@@ -195,6 +199,6 @@ Neutrale schepen passen ook in dit systeem, bijvoorbeeld het Piratenschip als **
 
 ### 3.5 Open vragen voor Martijn
 
-1. De zeven open punten in het combatsysteem (3.1).
+1. De vier open punten in het combatsysteem (3.1).
 2. Welke techs en bijzondere schepen blijven, en welke gaan naar "Goede ideeën"?
 3. Wil Martijn bewust minder economische acties, of moet de economie mee omlaag?
