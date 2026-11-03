@@ -54,6 +54,15 @@ Een kaart met een brute schip komt daardoor boven de huidige hoogste prijsband (
 
 ---
 
+### 0.3 Upgrades: geen maximum per speler (besluit 3-11-2026)
+
+- **Het maximum van 3 upgrades per speler (4 via kaart) vervalt** (§10, kolom Schaarste en limieten). Upgrades zijn duur genoeg; de prijs en de beperkte voorraad (N − level, first-come) zijn de rem.
+- **Dezelfde upgrade mag een speler niet twee keer kopen.** "Dezelfde" betekent: dezelfde upgrade op hetzelfde level.
+- **Upgrades met hetzelfde effect op verschillende levels stapelen.** Wie Snelle Reactieprotocollen op L1, L2 en L3 koopt, of de Verstevigde Romp op L2 en L3, plant goed. Dit sluit aan op de bestaande stapelregel in §10.
+- **Chef-Werktuigbouw** (Bijlage C): de zin "telt mee voor je maximum van 3" vervalt.
+
+Ter indicatie wat alle stapels samen kosten: snelheid 4 (9 + 16 + 20 = 45 geld), +3 aanval (9 + 9 + 28 = 46 geld), 3 schade negeren in de eerste ronde (16 + 20 + 16 = 52 geld). Alles samen is ±143 geld, bij een inkomen van hooguit 18 per generatie. Een vloot die alles heeft, is dus een bewuste en dure eindspelkeuze.
+
 ## 1. Infrastructuurtegels (Bijlage A, `data/infrastructuur.csv`)
 
 | ID | Onderdeel | Nu | Voorstel |

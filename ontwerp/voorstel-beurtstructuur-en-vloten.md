@@ -120,6 +120,7 @@ Het grootste deel van het spel blijft staan. Twee dingen moeten echt opnieuw wor
 | --- | --- |
 | §3, §10, §11, D- en I-spoor | De vlootcapaciteit (1–5 schepen op D1/D2/D4/D7/D10) vervalt; het aantal vloten hangt aan I + D. Het absolute maximum van 5 schepen wordt 15 (5 vloten van 3). §3 en §14 (I-spoor) moeten de nieuwe rol van I noemen. |
 | §11, Reach | Reach blijft T plus D met dezelfde drempels. |
+| §10, upgrades | Het maximum van 3 upgrades per speler vervalt; dezelfde upgrade (zelfde level) niet twee keer; gelijke effecten op verschillende levels stapelen. Chef-Werktuigbouw aanpassen. Zie `ontwerp/aanpassingen-kaarten-vloten.md`, deel 0.3. |
 | §10, techs | Nu maximaal 2 techs per schip (3 met upgrade); wordt 1 per schip. Raakt ook de open procedure "Bouw- en technieksvolgorde". |
 | §5 stap 4 en 9, §11 | Hits per schip worden schade per schip: een schip sneuvelt bij schade gelijk aan of hoger dan zijn verdediging. Schade blijft tot de volgende generatie. Reparatie bij een claim (stap 4) moet opnieuw worden bekeken. |
 | §11, slagkracht en conflict | "Basis 3 + upgrades + techs" wordt aanval en verdediging per schip. Het conflict wordt het combatsysteem uit deel 1; het combatvenster en de terugtochtcascade moeten daarop aansluiten. |
