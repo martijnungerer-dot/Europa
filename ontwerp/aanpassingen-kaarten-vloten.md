@@ -79,7 +79,7 @@ Ter indicatie wat alle stapels samen kosten: snelheid 4 (9 + 16 + 20 = 45 geld),
 | IN-wapendepot-l2 | Upgrade Verstevigde Romp | +1 slagkracht vlootbreed (stapelt met L1) | **Elk van je vloten negeert 1 schade per gevechtsronde.** Een romp beschermt; zo verschilt deze upgrade van Railgun-sloten (aanval). **Akkoord Martijn 3-11-2026.** |
 | IN-wapendepot-l2 | Tech Whisperdrive | Wordt niet tegengehouden door blokkades (eenmalig) | **Eenmalig: de vloot van dit schip passeert een blokkade.** **Akkoord Martijn 3-11-2026.** |
 | IN-schildfaciliteit-l2 | Upgrade Reactive Armor | Negeert eerste +2 vijandelijke bonusslagkracht (vlootbreed) | **Elke vloot negeert in de eerste ronde van een gevecht 1 schade.** **Besluit 3-11-2026: 1 schade in plaats van 2** (algemeen principe: werk met kleine getallen). |
-| IN-schildfaciliteit-l2 | Tech Schildgenerator | Telt als 2 schepen bij gelijkspelverdediging | **Eenmalig: dit schip negeert de eerste schade die het in een gevecht krijgt.** **OPEN (3-11-2026):** te goed. Volledige schade-negatie zonder nadeel past alleen bij de allerhoogste techs; nog brainstormen. |
+| IN-schildfaciliteit-l2 | Tech Schildgenerator | Telt als 2 schepen bij gelijkspelverdediging | **Eenmalig: dit schip negeert alle schade in één gevechtsronde, maar doet die ronde zelf geen schade.** Besluit 3-11-2026: volledige negatie zonder nadeel past alleen bij de hoogste techs; hier staat er een prijs tegenover (schilden op, wapens uit). Het alternatief "beschermerschip" staat in de Airtable-tabel Goede ideeën. |
 | IN-wapenarsenaal-l3 | Upgrade Verstevigde Romp (3e laag) | +1 slagkracht vlootbreed | **Elk van je vloten negeert 1 extra schade per gevechtsronde** (stapelt met Wapendepot: samen 2). Besluit 2-11-2026: dit mag sterk zijn; het is een dure L3-upgrade (20 geld), en een bijna onverslaanbare vloot in het eindspel mag wat kosten. |
 | IN-wapenarsenaal-l3 | Tech Torpedobay | +3 slagkracht tijdens deze combat (eenmalig) | **Eenmalig: +2 aanval in één gevechtsronde** **Akkoord Martijn 3-11-2026.** |
 | IN-commandocentrum-l4 | Upgrade Gevechtscoördinatie AI II | +2 gezamenlijke slagkracht bij 2+ eigen schepen | **Nog eens +1 aanval voor elke vloot met 3 schepen (stapelt met AI: samen +2).** Tel de schepen aan het begin van elke gevechtsronde. **Akkoord Martijn 3-11-2026.** Onderbouwing: een gewone vloot van 3 sneuvelt bij hooguit 6 schade, en drie 2-1's of 2-2's doen al 6. Aanvalsbonussen zijn daarom vooral het antwoord op verdediging. Aanval stapelt zo tot +3 (Railgun, AI, AI II), verdediging tot 3 in de eerste ronde (2× Romp, Reactive Armor): in evenwicht. |
@@ -137,7 +137,7 @@ Martijn wil dat de brute schepen alleen via de ontwikkelingsrij komen. Voss (3-4
 | Voorstel | Schip | Effect | Prijs |
 | --- | --- | --- | --- |
 | Kapitein — de Belegeraar | 4-3 met Torpedobay | Plaats de vloot direct in laag 2, buiten je beweging om | 13 |
-| Kapitein — de Wachter | 3-4 met Schildgenerator | Een hemellichaam waar de Wachter op staat, kan deze generatie niet worden ontdekt of overgelegd | 12 |
+| Kapitein — de Wachter | 3-4 met Schildgenerator (eenmalig: alle schade in één ronde negeren, die ronde geen schade doen) | Een hemellichaam waar de Wachter op staat, kan deze generatie niet worden ontdekt of overgelegd | 12 |
 
 ---
 
