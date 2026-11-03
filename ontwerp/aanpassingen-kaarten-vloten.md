@@ -191,9 +191,9 @@ Martijn wil dat de brute schepen alleen via de ontwikkelingsrij komen. Voss (3-4
 
 **Werk met kleine getallen.** Bonussen en schade-negatie blijven bij voorkeur op 1; grotere waarden alleen voor dure of zeldzame onderdelen.
 
-## 6b. Scheepswerf koppelen aan sporen of factie (idee van Martijn, 3-11-2026, nog uitwerken)
+## 6b. Scheepswerf koppelen aan sporen of factie (geparkeerd, 3-11-2026)
 
-De Scheepswerf is gemeenschappelijk. Martijn oppert de werf te koppelen aan sporen of een factie voor extra functionaliteit: hoeveel schepen je per keer koopt (1, 2 of 3), meer vloten kopen, lineaire stappen die de groei voor iedereen stroomlijnen.
+Idee van Martijn om de gemeenschappelijke Scheepswerf aan sporen of een factie te koppelen. Uitgewerkte richtingen: het D-spoor (D1/D3/D6 bepalen 1/2/3 schepen per aankoop), per generatie voor iedereen, of de Prospecteerders. **Besluit 3-11-2026:** het blijft bij "tot 3 schepen per gridactie voor iedereen"; het idee staat in de Airtable-tabel Goede ideeën.
 
 ## 6c. Economische techs worden upgrades (besluit 3-11-2026)
 
