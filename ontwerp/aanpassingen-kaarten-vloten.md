@@ -68,7 +68,7 @@ Ter indicatie wat alle stapels samen kosten: snelheid 4 (9 + 16 + 20 = 45 geld),
 | ID | Onderdeel | Nu | Voorstel |
 | --- | --- | --- | --- |
 | IN-engineering-bay-l1 | Upgrade Railgun-sloten | +1 slagkracht vlootbreed | **+1 aanval** voor elk van je vloten **Akkoord Martijn 3-11-2026.** |
-| IN-engineering-bay-l1 | Tech RCS Stuwers | Win gelijkspel als aanvaller | **Eenmalig: de vloot van dit schip krijgt +1 snelheid bij één beweging.** Gelijkspel bestaat niet meer; de naam Stuwers past bij snelheid. **OPEN (3-11-2026):** het idee is goed, maar +1 snelheid bij één beweging is te weinig voor een eenmalige tech. |
+| IN-engineering-bay-l1 | Tech RCS Stuwers | Win gelijkspel als aanvaller | **Eenmalig: de vloot van dit schip doet direct een extra gridactie om te bewegen.** Besluit 3-11-2026 ("+1 snelheid bij één beweging" was te weinig). Het alternatief "na een gevecht mag de vloot direct 1 stap bewegen" staat in de Airtable-tabel Goede ideeën. |
 | IN-interjovian-motion-systems-l1/l2/l3 | Upgrade Snelle Reactieprotocollen | Elke bewegingsactie +1 stap (vlootbreed) | **+1 snelheid voor elk van je vloten.** Stapelt over L1–L3: basis 1 + 3 = maximaal 4 (besluit). |
 | IN-interjovian-motion-systems-l1/l2/l3 | Tech Phase Navigator L1/L2/L3 | Beweeg via 1/2/3 niet-bestaande hyperlaneverbindingen (eenmalig) | Ongewijzigd (eenmalig) |
 | IN-sensorpost-l1 | Upgrade Gevechtscoördinatie AI | +1 gezamenlijke slagkracht bij 2+ eigen schepen | **+1 aanval voor elke vloot met 3 schepen.** Tel de schepen aan het begin van elke gevechtsronde. **Akkoord Martijn 3-11-2026;** te licht blijkt uit playtesting. |
