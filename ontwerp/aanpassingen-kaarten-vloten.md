@@ -58,27 +58,27 @@ Een kaart met een brute schip komt daardoor boven de huidige hoogste prijsband (
 
 | ID | Onderdeel | Nu | Voorstel |
 | --- | --- | --- | --- |
-| IN-engineering-bay-l1 | Upgrade Railgun-sloten | +1 slagkracht vlootbreed | **+1 aanval** voor elk van je vloten |
-| IN-engineering-bay-l1 | Tech RCS Stuwers | Win gelijkspel als aanvaller | **Eenmalig: de vloot van dit schip krijgt +1 snelheid bij één beweging.** Gelijkspel bestaat niet meer; de naam Stuwers past bij snelheid. |
+| IN-engineering-bay-l1 | Upgrade Railgun-sloten | +1 slagkracht vlootbreed | **+1 aanval** voor elk van je vloten **Akkoord Martijn 3-11-2026.** |
+| IN-engineering-bay-l1 | Tech RCS Stuwers | Win gelijkspel als aanvaller | **Eenmalig: de vloot van dit schip krijgt +1 snelheid bij één beweging.** Gelijkspel bestaat niet meer; de naam Stuwers past bij snelheid. **OPEN (3-11-2026):** het idee is goed, maar +1 snelheid bij één beweging is te weinig voor een eenmalige tech. |
 | IN-interjovian-motion-systems-l1/l2/l3 | Upgrade Snelle Reactieprotocollen | Elke bewegingsactie +1 stap (vlootbreed) | **+1 snelheid voor elk van je vloten.** Stapelt over L1–L3: basis 1 + 3 = maximaal 4 (besluit). |
 | IN-interjovian-motion-systems-l1/l2/l3 | Tech Phase Navigator L1/L2/L3 | Beweeg via 1/2/3 niet-bestaande hyperlaneverbindingen (eenmalig) | Ongewijzigd (eenmalig) |
-| IN-sensorpost-l1 | Upgrade Gevechtscoördinatie AI | +1 gezamenlijke slagkracht bij 2+ eigen schepen | **+1 aanval voor elke vloot met minstens 2 schepen** |
-| IN-sensorpost-l1 | Tech Decoy Suite | +2 slagkracht bij solo-verdediging | **Eenmalig: als dit schip als enige schip van zijn vloot verdedigt, +2 verdediging in dat gevecht** |
+| IN-sensorpost-l1 | Upgrade Gevechtscoördinatie AI | +1 gezamenlijke slagkracht bij 2+ eigen schepen | **+1 aanval voor elke vloot met minstens 2 schepen** **OPEN (3-11-2026):** Martijn denkt aan vloten met 3 schepen in plaats van 2; samen doorrekenen met AI II. |
+| IN-sensorpost-l1 | Tech Decoy Suite | +2 slagkracht bij solo-verdediging | **Eenmalig: als dit schip als enige schip van zijn vloot verdedigt, +2 verdediging in dat gevecht** **Akkoord Martijn 3-11-2026.** |
 | IN-constructiewerf-l1 | Engine Efficiënte Aandrijving | Schepen bouwen kost 1 geld minder (permanent) | **1 geld korting per aankoop op de Scheepswerf** (zie vertaalregels). Besluit 2-11-2026: wie maar één goedkoop schip koopt, betaalt dan de helft; dat is acceptabel en vooral vroeg in het spel gunstig. |
 | IN-extractieplatform-l1 | Tech Mijnbouwlaser | +1 materiaal op het hemellichaam van dit schip | Ongewijzigd |
-| IN-wapendepot-l2 | Upgrade Verstevigde Romp | +1 slagkracht vlootbreed (stapelt met L1) | **Elk van je vloten negeert 1 schade per gevechtsronde.** Een romp beschermt; zo verschilt deze upgrade van Railgun-sloten (aanval). |
-| IN-wapendepot-l2 | Tech Whisperdrive | Wordt niet tegengehouden door blokkades (eenmalig) | **Eenmalig: de vloot van dit schip passeert een blokkade.** |
-| IN-schildfaciliteit-l2 | Upgrade Reactive Armor | Negeert eerste +2 vijandelijke bonusslagkracht (vlootbreed) | **Elke vloot negeert in de eerste ronde van een gevecht 2 schade.** |
-| IN-schildfaciliteit-l2 | Tech Schildgenerator | Telt als 2 schepen bij gelijkspelverdediging | **Eenmalig: dit schip negeert de eerste schade die het in een gevecht krijgt.** |
+| IN-wapendepot-l2 | Upgrade Verstevigde Romp | +1 slagkracht vlootbreed (stapelt met L1) | **Elk van je vloten negeert 1 schade per gevechtsronde.** Een romp beschermt; zo verschilt deze upgrade van Railgun-sloten (aanval). **Akkoord Martijn 3-11-2026.** |
+| IN-wapendepot-l2 | Tech Whisperdrive | Wordt niet tegengehouden door blokkades (eenmalig) | **Eenmalig: de vloot van dit schip passeert een blokkade.** **Akkoord Martijn 3-11-2026.** |
+| IN-schildfaciliteit-l2 | Upgrade Reactive Armor | Negeert eerste +2 vijandelijke bonusslagkracht (vlootbreed) | **Elke vloot negeert in de eerste ronde van een gevecht 1 schade.** **Besluit 3-11-2026: 1 schade in plaats van 2** (algemeen principe: werk met kleine getallen). |
+| IN-schildfaciliteit-l2 | Tech Schildgenerator | Telt als 2 schepen bij gelijkspelverdediging | **Eenmalig: dit schip negeert de eerste schade die het in een gevecht krijgt.** **OPEN (3-11-2026):** te goed. Volledige schade-negatie zonder nadeel past alleen bij de allerhoogste techs; nog brainstormen. |
 | IN-wapenarsenaal-l3 | Upgrade Verstevigde Romp (3e laag) | +1 slagkracht vlootbreed | **Elk van je vloten negeert 1 extra schade per gevechtsronde** (stapelt met Wapendepot: samen 2). Besluit 2-11-2026: dit mag sterk zijn; het is een dure L3-upgrade (20 geld), en een bijna onverslaanbare vloot in het eindspel mag wat kosten. |
-| IN-wapenarsenaal-l3 | Tech Torpedobay | +3 slagkracht tijdens deze combat (eenmalig) | **Eenmalig: +2 aanval in één gevechtsronde** |
-| IN-commandocentrum-l4 | Upgrade Gevechtscoördinatie AI II | +2 gezamenlijke slagkracht bij 2+ eigen schepen | **+2 aanval voor elke vloot met minstens 2 schepen** |
+| IN-wapenarsenaal-l3 | Tech Torpedobay | +3 slagkracht tijdens deze combat (eenmalig) | **Eenmalig: +2 aanval in één gevechtsronde** **Akkoord Martijn 3-11-2026.** |
+| IN-commandocentrum-l4 | Upgrade Gevechtscoördinatie AI II | +2 gezamenlijke slagkracht bij 2+ eigen schepen | **+2 aanval voor elke vloot met minstens 2 schepen** **OPEN (3-11-2026):** te veel impact om nu snel te beslissen; samen doorrekenen (+1 of +2, vloot van 2 of 3). |
 | IN-commandocentrum-l4 | Tech EMP Burst | Annuleer alle technologiefiches van 1 vijandelijk schip (eenmalig) | **Eenmalig: de tech van 1 vijandelijk schip werkt dit gevecht niet** |
 | IN-commandocentrum-l4 | Engine Strategisch Commando | Bij elke activatie mag 1 extra schip gratis mee | **Wint een vloot van jou als aanvaller een gevecht, dan mag die vloot direct een extra gridactie doen om te bewegen. Hooguit één keer per beurt.** Besluit 2-11-2026. Afgewogen tegen "één vloot mag 4 schepen bevatten" (één monstervloot) en "elke beurt een tweede gridactie" (verdubbelt de bewegingen, te sterk): dit beloont agressie, past bij een commando en het maximum van één per beurt voorkomt ketens. Alleen als aanvaller, zodat er geen extra zet midden in de beurt van een ander valt. |
 | IN-het-conglomeraat-l4 | Tech Fabricator Unit | Ontvang 2 geld bij een succesvolle claim (eenmalig) | Ongewijzigd (eenmalig) |
 | IN-het-conglomeraat-l4 | Engine Monopolie-positie | Schepen −1 geld, hemellichamen +1 opbrengst, afkopen −2 geld | Schepen: **1 geld korting per aankoop op de Scheepswerf**. Rest ongewijzigd. |
-| IN-diepteboorstation-l1 | Persoonlijke winst | Plaats direct 1 schip uit je voorraad op dit hemellichaam | **Plaats direct een vloot van 1 schip uit de basis op dit hemellichaam**, als je ruimte hebt voor een extra vloot. |
-| IN-scheepswerf-l1 | Actie | Schip kopen (activering) | **Gridactie: koop tot 3 schepen voor één vloot in de basis** (2-1 en 1-2: 2 geld + 1 materiaal; 2-2: 4 geld + 1 materiaal). |
+| IN-diepteboorstation-l1 | Persoonlijke winst | Plaats direct 1 schip uit je voorraad op dit hemellichaam | **Plaats direct een vloot van 1 schip uit de basis op dit hemellichaam**, als je ruimte hebt voor een extra vloot. **Martijn 3-11-2026: "super goed, een droom voor een expansionist of verkenner"; precieze werking nog uitwerken.** |
+| IN-scheepswerf-l1 | Actie | Schip kopen (activering) | **Gridactie: koop tot 3 schepen voor één vloot in de basis** (2-1 en 1-2: 2 geld + 1 materiaal; 2-2: 4 geld + 1 materiaal). **Akkoord Martijn 3-11-2026.** |
 
 **Tegels met een D-voorwaarde** (bijvoorbeeld "T ≥ 3 D ≥ 2"): de voorwaarden kunnen blijven. D is geen bron van Reach of vloten meer op zichzelf, maar blijft een spoor waar kaarten en tegels als voorwaarde naar kijken. De open audit uit Bijlage A over D≥3 op L3/L4 blijft staan.
 
@@ -176,6 +176,14 @@ Martijn wil dat de brute schepen alleen via de ontwikkelingsrij komen. Voss (3-4
 | Mijnenlegger | 1-1, mijn doet 2 schade | Ongewijzigd |
 
 ---
+
+## 6a. Algemeen principe (besluit 3-11-2026)
+
+**Werk met kleine getallen.** Bonussen en schade-negatie blijven bij voorkeur op 1; grotere waarden alleen voor dure of zeldzame onderdelen.
+
+## 6b. Scheepswerf koppelen aan sporen of factie (idee van Martijn, 3-11-2026, nog uitwerken)
+
+De Scheepswerf is gemeenschappelijk. Martijn oppert de werf te koppelen aan sporen of een factie voor extra functionaliteit: hoeveel schepen je per keer koopt (1, 2 of 3), meer vloten kopen, lineaire stappen die de groei voor iedereen stroomlijnen.
 
 ## 7. Vragen voor Martijn
 
