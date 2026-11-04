@@ -186,11 +186,11 @@ Een kaart uit de rij mag goedkoper zijn dan het vergelijkbare onderdeel, omdat j
 
 | Waar | Nu | Voorstel |
 | --- | --- | --- |
-| §8, rechterkant (voorbeeld) | Een schip voor 6 in plaats van 8 geld | **Een aankoop op de Scheepswerf met 2 geld korting** |
-| Bijlage D, Expeditieleider | Koop één schip tegen normale kosten; voer daarna een bewegingsactie uit met dat schip | **Koop tot 3 schepen voor één vloot en voer direct een extra gridactie uit met die vloot** |
-| Bijlage D, Artilleriecommandant | Een overwinning kan extra hits of gerichte vernietiging veroorzaken | "hits" wordt **schade** |
-| Bijlage D, Veldingenieur | Reparatie, hitverplaatsing of heractivering tijdens een cascade | **Herstel schade, of verplaats schade naar een ander eigen schip** |
-| Bijlage D, Vuur tijdens de terugtocht | Verdeel extra hits over terugtrekkende schepen | **Doe extra schade aan een terugtrekkende vloot** |
+| §8, rechterkant (voorbeeld) | Een schip voor 6 in plaats van 8 geld | **Een aankoop op de Scheepswerf met 2 geld korting.** Akkoord Martijn 4-11-2026. |
+| Bijlage D, Expeditieleider | Koop één schip tegen normale kosten; voer daarna een bewegingsactie uit met dat schip | **Koop tot 3 schepen voor één vloot en voer direct een extra gridactie uit met die vloot.** Akkoord Martijn 4-11-2026. |
+| Bijlage D, Artilleriecommandant | Een overwinning kan extra hits of gerichte vernietiging veroorzaken | Voorstel (open): **deze generatie: doodt jouw vloot in een gevechtsronde minstens één vijandelijk schip, dan doe je 1 extra schade, en jij kiest welk vijandelijk schip die krijgt.** Regelbrekend: normaal verdeelt de ontvanger. |
+| Bijlage D, Veldingenieur | Reparatie, hitverplaatsing of heractivering tijdens een cascade | Voorstel (open): **deze generatie: na elke gevechtsronde mag je 1 schade van een schip in je vloot verwijderen, of verplaatsen naar een ander schip in dezelfde vloot.** |
+| Bijlage D, Vuur tijdens de terugtocht (invloedskaart) | Verdeel extra hits over terugtrekkende schepen | Voorstel (open): **speel wanneer een vijandelijke vloot terugtrekt: die vloot krijgt eerst 1 schade** (de eigenaar verdeelt, zonder overkill). |
 
 ---
 
@@ -198,14 +198,16 @@ Een kaart uit de rij mag goedkoper zijn dan het vergelijkbare onderdeel, omdat j
 
 | Schip | Was | Voorstel |
 | --- | --- | --- |
-| Fantoom | 2-2 met Whisperdrive | Ongewijzigd (kapiteinskaart, ±10); de Whisperdrive is eenmalig zoals elke tech |
+| Fantoom | 2-2 met Whisperdrive | **2-2 met een doorlopende Whisperdrive: de vloot van de Fantoom passeert altijd blokkades.** Regelbrekend, alleen voor dit schip. Besluit 4-11-2026. |
 | Kruiser | 3-1 | Ongewijzigd (kaart, ±6) |
-| Bolwerk | 1-3, traag | **1-3; de vloot van het Bolwerk negeert als verdediger 1 schade per ronde.** "Traag" vervalt: de basissnelheid is al 1. |
-| Vlaggenschip | 2-2; de andere schepen krijgen +1 verdediging | Ongewijzigd |
-| Drone-zwerm | 1-1, gratis, verdwijnt na de generatie | Ongewijzigd |
-| Kaperschip | 2-1, steelt 2 geld bij winst | Ongewijzigd |
-| Reddingsschip | 1-2, het eerste eigen schip dat sneuvelt gaat terug naar de basis | Ongewijzigd |
-| Mijnenlegger | 1-1, mijn doet 2 schade | Ongewijzigd |
+| Bolwerk | 1-3, traag | **1-3; de vloot van het Bolwerk negeert als verdediger 1 schade per ronde. Traag: een vloot met het Bolwerk heeft maximaal snelheid 2; bonussen daarboven worden genegeerd.** Besluit 4-11-2026. |
+| Vlaggenschip | 2-2; de andere schepen krijgen +1 verdediging | **2-3; de vloot krijgt +1 verdediging, dus volgens de vertaalregel: de vloot negeert 1 schade per gevechtsronde.** Besluit 4-11-2026 (+1 voor alle schepen was te veel). |
+| Drone-zwerm | 1-1, gratis, verdwijnt na de generatie | **Ongewijzigd. Akkoord Martijn 4-11-2026.** Martijn: "ook een tech waardig"; voorstel voor een tech, zie hieronder. |
+| Kaperschip | 2-1, steelt 2 geld bij winst | **Ongewijzigd. Akkoord Martijn 4-11-2026.** |
+| Reddingsschip | 1-2, het eerste eigen schip dat sneuvelt gaat terug naar de basis | **1-2; eenmalig per generatie per Reddingsschip: het eerste andere eigen schip in zijn vloot dat zou sneuvelen, gaat terug naar de basis in plaats van dood. Niet het Reddingsschip zelf.** Besluit 4-11-2026. |
+| Mijnenlegger | 1-1, mijn doet 2 schade | **OPEN (4-11-2026):** Martijn vindt mijnen spelvertragend en niet leuk. Varianten zoeken. |
+
+**Voorstel tech Dronehangar** (open): L1-tech voor 4 geld, bijvoorbeeld op de Constructiewerf (die nu geen tech heeft). Eenmalig: plaats een gratis 1-1 drone in de vloot van dit schip, als er plaats is. De drone verdwijnt aan het einde van de generatie.
 
 ---
 
