@@ -96,6 +96,8 @@ Ter indicatie wat alle stapels samen kosten: snelheid 4 (9 + 16 + 20 = 45 geld),
 
 ## 2. Ontwikkelingskaarten (Bijlage C, `data/ontwikkelingskaarten.csv`)
 
+**Besluit 4-11-2026: groep 2 akkoord,** inclusief de herzieningen in deel 2.5 (Wapensmid, Baas, Reyk, Thessaly) en de twee nieuwe kapiteins in 2.4 als voorstel voor Bijlage D.
+
 ### 2.1 Kapiteins & Piraten: kapiteins nemen een schip mee
 
 | ID | Kaart | Nu | Voorstel | Prijs |
@@ -127,7 +129,7 @@ Ter indicatie wat alle stapels samen kosten: snelheid 4 (9 + 16 + 20 = 45 geld),
 | OK-werktuigkundige | Werktuigkundige | Plaats direct 1 L1-technologiefiche gratis op een schip, ook op de grid | Ongewijzigd; alleen op een schip zonder tech |
 | OK-wapensmid | Wapensmid | Plaats direct 2 L1-technologiefiches gratis op je schepen, binnen de normale limieten | Ongewijzigd; de twee techs gaan op twee verschillende schepen zonder tech. **Prijs 7 → 9** (besluit 4-11-2026): twee L1-techs zijn samen 8 waard. |
 | OK-prototype-navigator | Prototype-Navigator | T ≥ 3. Jouw Reach geldt deze generatie als +1 (maximum 3) | Ongewijzigd |
-| OK-tycoon-vashti | Tycoon Vashti | Vashti Fabriek: koop 1 schip voor 3 geld + 1 materiaal; elke activering door een ander levert jou 1 geld | **Vashti Fabriek is een tweede Scheepswerf: gridactie, koop tot 3 schepen met 1 geld korting per aankoop.** Elke aankoop door een ander levert Vashti 1 geld. |
+| OK-tycoon-vashti | Tycoon Vashti | Vashti Fabriek: koop 1 schip voor 3 geld + 1 materiaal; elke activering door een ander levert jou 1 geld | **Vashti Fabriek is een tweede Scheepswerf met het icoontje van de eigenaar.** Iedereen mag er als gridactie tot 3 schepen kopen, met 1 geld korting per aankoop. Koopt een andere speler er, dan krijgt de eigenaar 1 geld. Akkoord Martijn 4-11-2026. |
 | OK-kwantumfysicus-aldric | Kwantumfysicus Aldric | 1 techtoken + 1 D-token | Ongewijzigd |
 
 ### 2.4 Nieuwe kapiteins met een brute schip (voorstel)
@@ -228,4 +230,4 @@ Over een hele partij gaat het naar verwachting om 3 à 5 keer voor de hele tafel
 
 ## 7. Vragen voor Martijn
 
-1. **Per groep:** akkoord met de tegels (1), kaarten (2), facties (3), wet (4) en de rest (5–6)? Groepen die niet kloppen, lopen we een voor een door.
+1. **Per groep:** groep 1 (tegels) en groep 2 (kaarten) zijn besloten. Akkoord met de facties (3), de wet (4) en de rest (5–6)? Groepen die niet kloppen, lopen we een voor een door.
