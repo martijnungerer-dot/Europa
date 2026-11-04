@@ -40,6 +40,8 @@ Beide pijlers gaan samen in vóór de eerste testronde. Er komt geen aparte deel
 | Onderhoud (2-11-2026) | Schepen kosten geen onderhoud. |
 | Snelheid (2-11-2026) | Snelheid geldt per vloot. **Basissnelheid 1**; het traagste schip bepaalt de snelheid van de vloot. Snelheidsupgrades gelden voor de hele vloot. Met de drie upgrades "Snelle Reactieprotocollen" (InterJovian Motion Systems L1–L3) komt een vloot op maximaal 4; tijdelijke bonussen (Prospecteerders, kaarten) komen daar bovenop. Onderbouwing: met een gridactie in elke beurt kwam een vloot met basis 2 al overal (het verste vakje in laag 3 ligt ±4 stappen van de basis); met basis 1 telt afstand weer en worden snelheidsupgrades waardevol. |
 | Kopen (2-11-2026) | Met één gridactie koop je bij de Scheepswerf tot 3 schepen voor één vloot in de basis. |
+| Scheepswerf (4-11-2026, na review Gemini) | **Geen limiet per biedfase meer:** de oude regel "per speler één activering per biedfase" (§9) vervalt. Kopen is een gridactie en kan dus elke beurt. **Gekochte schepen komen op de grid:** eerst op de vakjes van laag 1; is laag 1 vol, dan op laag 2; is die vol, dan op laag 3. Uitwerking (wat "vol" is, Reach, de basis) volgt. |
+| Vloot wisselen (4-11-2026, na review Gemini) | Schepen wisselen van vloot als ze "naast elkaar op een gridvak" staan. **Wisselen kost de gridactie, verder niets.** (Nog te verduidelijken: hetzelfde vak of aangrenzende vakken.) |
 | Tech | Elk schip draagt maximaal 1 tech, dus een vloot heeft maximaal 3 techs. Techontwikkeling werkt daardoor anders dan voorheen; zie `ontwerp/aanpassingen-kaarten-vloten.md`, deel 0.1. |
 | Upgrades | Een upgrade geldt voor de vloot als geheel, of die nu 1, 2 of 3 schepen heeft. |
 | Vloot wisselen | Schepen mogen van vloot wisselen als ze in hetzelfde vak liggen. |
@@ -72,6 +74,8 @@ Het liniegevecht en het kleurgevecht uit eerdere versies van dit document zijn a
 
 **Beide vloten tegelijk weg.** Sneuvelen beide vloten in dezelfde ronde, dan blijft het vak leeg en heeft niemand daar een claimpositie.
 
+**Lengte van een gevecht (4-11-2026, na review Gemini).** Streefdoel: een gevecht duurt hooguit 2 rondes. De terugtochtcascade blijft bestaan; het is een mooi principe. Een gevecht met cascade kan lang worden; dat moet blijken uit playtesting. Kaarten en techs raken in een gevecht snel op, waardoor beslissingen korter worden.
+
 **Schade blijft liggen.** Schade op een overlevend schip telt mee in de volgende rondes en blijft liggen tot de volgende generatie.
 
 **Voorbeeld.** De aanvaller heeft 2-1 en 2-2 (aanval 4). De verdediger heeft twee keer 1-2 (aanval 2).
@@ -103,7 +107,7 @@ Het grootste deel van het spel blijft staan. Twee dingen moeten echt opnieuw wor
 | §9, Publieke Werken | Kost een hoofdactie en wordt dus relatief duurder. |
 | §5, beurtvolgorde | Wordt belangrijker: wie eerst beweegt, is eerst bij een hemellichaam in laag 1. |
 
-**Besluit (2-11-2026): de economie blijft gelijk; alleen de tijdlijn wordt herberekend.** Onderbouwing: in het huidige spel kost bewegen en lanceren hoofdacties, zodat een speler die in Deep Space meedoet ongeveer 5 van zijn 7 acties aan de economie besteedt. In het nieuwe spel heeft hij 5 economische acties plus 5 gratis gridacties. Factiebieden (winnend bod ±4–5 geld), de missie (hooguit 3 bijdragen per generatie) en het inkomen blijven passen. Claims gelden pas in de statusfase en per vloot, dus meer bewegen geeft niet vanzelf meer claims. Na de eerste test meten: geld dat spelers overhouden, aantal vervaleffecten per generatie, speelduur per generatie.
+**Besluit (2-11-2026): de economie blijft gelijk; alleen de tijdlijn wordt herberekend.** Onderbouwing: in het huidige spel kost bewegen en lanceren hoofdacties, zodat een speler die in Deep Space meedoet ongeveer 5 van zijn 7 acties aan de economie besteedt. In het nieuwe spel heeft hij 5 economische acties plus 5 gratis gridacties. Factiebieden (winnend bod ±4–5 geld), de missie (hooguit 3 bijdragen per generatie) en het inkomen blijven passen. Claims gelden pas in de statusfase en per vloot, dus meer bewegen geeft niet vanzelf meer claims. Na de eerste test meten: geld dat spelers overhouden, aantal vervaleffecten per generatie, speelduur per generatie. **Verval (4-11-2026, na review Gemini):** met minder acties vallen er waarschijnlijk meer vervaleffecten. Verval is een belangrijke spelmechaniek; eerst testen, en pas ingrijpen als het te veel is.
 
 ### 2.2 Bewegen is elke beurt gratis
 
