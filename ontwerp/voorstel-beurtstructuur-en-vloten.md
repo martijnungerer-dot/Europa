@@ -61,7 +61,7 @@ Het liniegevecht en het kleurgevecht uit eerdere versies van dit document zijn a
 3. **De ontvanger verdeelt** de schade over zijn eigen schepen, tenzij een kaart of effect dat expliciet doorbreekt.
    **Geen overkill:** een schip krijgt geen schade meer zodra het genoeg heeft om te sneuvelen; de rest moet naar een ander schip, zolang er nog schepen zijn. De ontvanger kiest wel de volgorde.
 4. **Aan het einde van de ronde** sneuvelt elk schip met schade gelijk aan of hoger dan zijn **verdediging**.
-5. **Doodt de aanvaller geen enkel schip, dan trekt hij terug.**
+5. **Doodt de aanvaller geen enkel schip, dan trekt hij terug.** (Uitzondering: onder de wet Gemilitariseerde grens trekt in dat geval de verdediger terug; zie `ontwerp/aanpassingen-kaarten-vloten.md`, deel 4.)
 6. Anders mogen **beide spelers** kiezen om terug te trekken: **eerst zegt de aanvaller** of hij terugtrekt, daarna de verdediger. Trekt niemand terug, dan volgt een nieuwe ronde, tot een kant wint.
 
 **Terugtrekken.** Wie terugtrekt, gaat naar de direct lagere laag (de bestaande regel).
@@ -122,7 +122,7 @@ Het grootste deel van het spel blijft staan. Twee dingen moeten echt opnieuw wor
 | §11, Reach | Reach blijft T plus D met dezelfde drempels. |
 | §10, upgrades | Het maximum van 3 upgrades per speler vervalt; dezelfde upgrade (zelfde level) niet twee keer; gelijke effecten op verschillende levels stapelen. Chef-Werktuigbouw aanpassen. Zie `ontwerp/aanpassingen-kaarten-vloten.md`, deel 0.3. |
 | §10, techs | Nu maximaal 2 techs per schip (3 met upgrade); wordt 1 per schip. Raakt ook de open procedure "Bouw- en technieksvolgorde". |
-| §5 stap 4 en 9, §11 | Hits per schip worden schade per schip: een schip sneuvelt bij schade gelijk aan of hoger dan zijn verdediging. Schade blijft tot de volgende generatie. Reparatie bij een claim (stap 4) moet opnieuw worden bekeken. |
+| §5 stap 4 en 9, §11 | Hits per schip worden schade per schip: een schip sneuvelt bij schade gelijk aan of hoger dan zijn verdediging. Schade blijft tot de volgende generatie en verdwijnt in statusfase stap 9 (zoals hits nu). Omdat claims pas in statusfase stap 4 vallen, maakt een aparte reparatie bij een claim geen verschil: de schade verdwijnt in dezelfde statusfase toch (verduidelijkt na review Gemini, 4-11-2026). |
 | §11, slagkracht en conflict | "Basis 3 + upgrades + techs" wordt aanval en verdediging per schip. Het conflict wordt het combatsysteem uit deel 1; het combatvenster en de terugtochtcascade moeten daarop aansluiten. |
 | §9, Scheepswerf | Schepen kopen wordt een gridactie. Blijft de Scheepswerf nodig, of geeft die korting of een extra schip? |
 | §8, missiekaart | De rechterkant noemt "een schip voor 6 in plaats van 8"; die korting moet opnieuw. |
