@@ -1,6 +1,6 @@
 # Aanpassingen aan kaarten, tegels en wetten voor het vlootsysteem
 
-**Status:** voorstel van Claude, niet leidend. Martijn beslist per groep.
+**Status:** besloten door Martijn per groep (3 en 4-11-2026), maar nog niet leidend: pas na merge en verwerking in `regels/` en `data/`.
 **Datum:** 2-11-2026
 **Hoort bij:** `ontwerp/voorstel-beurtstructuur-en-vloten.md`
 
@@ -188,9 +188,9 @@ Een kaart uit de rij mag goedkoper zijn dan het vergelijkbare onderdeel, omdat j
 | --- | --- | --- |
 | §8, rechterkant (voorbeeld) | Een schip voor 6 in plaats van 8 geld | **Een aankoop op de Scheepswerf met 2 geld korting.** Akkoord Martijn 4-11-2026. |
 | Bijlage D, Expeditieleider | Koop één schip tegen normale kosten; voer daarna een bewegingsactie uit met dat schip | **Koop tot 3 schepen voor één vloot en voer direct een extra gridactie uit met die vloot.** Akkoord Martijn 4-11-2026. |
-| Bijlage D, Artilleriecommandant | Een overwinning kan extra hits of gerichte vernietiging veroorzaken | Voorstel (open): **deze generatie: doodt jouw vloot in een gevechtsronde minstens één vijandelijk schip, dan doe je 1 extra schade, en jij kiest welk vijandelijk schip die krijgt.** Regelbrekend: normaal verdeelt de ontvanger. |
-| Bijlage D, Veldingenieur | Reparatie, hitverplaatsing of heractivering tijdens een cascade | Voorstel (open): **deze generatie: na elke gevechtsronde mag je 1 schade van een schip in je vloot verwijderen, of verplaatsen naar een ander schip in dezelfde vloot.** |
-| Bijlage D, Vuur tijdens de terugtocht (invloedskaart) | Verdeel extra hits over terugtrekkende schepen | Voorstel (open): **speel wanneer een vijandelijke vloot terugtrekt: die vloot krijgt eerst 1 schade** (de eigenaar verdeelt, zonder overkill). |
+| Bijlage D, Artilleriecommandant | Een overwinning kan extra hits of gerichte vernietiging veroorzaken | **Deze generatie: doodt jouw vloot in een gevechtsronde minstens één vijandelijk schip, dan doe je 1 extra schade, en jij kiest welk vijandelijk schip die krijgt.** Regelbrekend: normaal verdeelt de ontvanger. Akkoord Martijn 4-11-2026. |
+| Bijlage D, Veldingenieur | Reparatie, hitverplaatsing of heractivering tijdens een cascade | **Deze generatie: na elke gevechtsronde mag je 1 schade van een schip in je vloot verwijderen, of verplaatsen naar een ander schip in dezelfde vloot.** Akkoord Martijn 4-11-2026. |
+| Bijlage D, Vuur tijdens de terugtocht (invloedskaart) | Verdeel extra hits over terugtrekkende schepen | **Speel wanneer een vijandelijke vloot terugtrekt: die vloot krijgt eerst 1 schade** (de eigenaar verdeelt, zonder overkill). Akkoord Martijn 4-11-2026. |
 
 ---
 
@@ -198,16 +198,19 @@ Een kaart uit de rij mag goedkoper zijn dan het vergelijkbare onderdeel, omdat j
 
 | Schip | Was | Voorstel |
 | --- | --- | --- |
-| Fantoom | 2-2 met Whisperdrive | **2-2 met een doorlopende Whisperdrive: de vloot van de Fantoom passeert altijd blokkades.** Regelbrekend, alleen voor dit schip. Besluit 4-11-2026. |
+| Fantoom | 2-2 met Whisperdrive | **2-2 met een doorlopende Whisperdrive: zolang de Fantoom alleen in zijn vloot zit, passeert hij altijd blokkades.** Regelbrekend, alleen voor dit schip. Besluit 4-11-2026. |
 | Kruiser | 3-1 | Ongewijzigd (kaart, ±6) |
 | Bolwerk | 1-3, traag | **1-3; de vloot van het Bolwerk negeert als verdediger 1 schade per ronde. Traag: een vloot met het Bolwerk heeft maximaal snelheid 2; bonussen daarboven worden genegeerd.** Besluit 4-11-2026. |
-| Vlaggenschip | 2-2; de andere schepen krijgen +1 verdediging | **2-3; de vloot krijgt +1 verdediging, dus volgens de vertaalregel: de vloot negeert 1 schade per gevechtsronde.** Besluit 4-11-2026 (+1 voor alle schepen was te veel). |
+| Vlaggenschip | 2-2; de andere schepen krijgen +1 verdediging | **2-3; de vloot krijgt +1 verdediging, dus volgens de vertaalregel: de vloot negeert 1 schade per gevechtsronde.** Besluit 4-11-2026 (+1 voor alle schepen was te veel); akkoord Martijn. |
 | Drone-zwerm | 1-1, gratis, verdwijnt na de generatie | **Ongewijzigd. Akkoord Martijn 4-11-2026.** Martijn: "ook een tech waardig"; voorstel voor een tech, zie hieronder. |
 | Kaperschip | 2-1, steelt 2 geld bij winst | **Ongewijzigd. Akkoord Martijn 4-11-2026.** |
 | Reddingsschip | 1-2, het eerste eigen schip dat sneuvelt gaat terug naar de basis | **1-2; eenmalig per generatie per Reddingsschip: het eerste andere eigen schip in zijn vloot dat zou sneuvelen, gaat terug naar de basis in plaats van dood. Niet het Reddingsschip zelf.** Besluit 4-11-2026. |
-| Mijnenlegger | 1-1, mijn doet 2 schade | **OPEN (4-11-2026):** Martijn vindt mijnen spelvertragend en niet leuk. Varianten zoeken. |
+| Mijnenlegger | 1-1, mijn doet 2 schade | **Vervalt** (besluit 4-11-2026: mijnen vertragen het spel). In de plaats komen drie schepen die alleen tijdens het gevecht werken: zie hieronder. |
+| Onderschepper (nieuw) | — | **2-1. Eerste slag: in de eerste gevechtsronde valt de schade van dit schip vóór die van de tegenstander; vijandelijke schepen die daardoor sneuvelen, doen die ronde geen schade.** Besluit 4-11-2026. |
+| Stoorzender (nieuw) | — | **1-1. In een gevecht met deze vloot mag de tegenstander geen techs gebruiken.** Besluit 4-11-2026. |
+| Saboteur (nieuw) | — | **1-1. Wint zijn vloot een gevecht, dan verliest de verliezer 1 ongebruikte tech per vloot (terug naar de voorraad).** Besluit 4-11-2026 (alle techs was te veel). |
 
-**Voorstel tech Dronehangar** (open): L1-tech voor 4 geld, bijvoorbeeld op de Constructiewerf (die nu geen tech heeft). Eenmalig: plaats een gratis 1-1 drone in de vloot van dit schip, als er plaats is. De drone verdwijnt aan het einde van de generatie.
+**Tech Dronehangar** (akkoord Martijn 4-11-2026): L1-tech voor 4 geld op de Constructiewerf (die nu geen tech heeft). Eenmalig: plaats een gratis 1-1 drone in de vloot van dit schip, als er plaats is. De drone verdwijnt aan het einde van de generatie.
 
 ---
 
@@ -238,4 +241,4 @@ Over een hele partij gaat het naar verwachting om 3 à 5 keer voor de hele tafel
 
 ## 7. Vragen voor Martijn
 
-1. **Per groep:** groep 1 (tegels), groep 2 (kaarten), groep 3 (facties) en groep 4 (wet) zijn besloten. Akkoord met de rest (5–6)? Groepen die niet kloppen, lopen we een voor een door.
+1. **Per groep:** alle groepen (1–6) zijn besloten op 4-11-2026. Groepen die niet kloppen, lopen we een voor een door.

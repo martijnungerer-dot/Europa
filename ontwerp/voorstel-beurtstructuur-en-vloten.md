@@ -178,7 +178,7 @@ Controle met de combatregels: 3× 2-1 tegen 3× 1-2 vaagt beide vloten in één 
 ### 2.7 Nog open
 
 - De opbrengst per eventkaart bij 5 kaarten (besloten: herberekenen, ongeveer 3 geld per kaart).
-- Beslissen over het aanpassingsvoorstel in `ontwerp/aanpassingen-kaarten-vloten.md`.
+- Het aanpassingsvoorstel in `ontwerp/aanpassingen-kaarten-vloten.md` is per groep besloten (3 en 4-11-2026).
 
 ---
 
