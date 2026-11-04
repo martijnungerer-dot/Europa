@@ -115,9 +115,9 @@ Ter indicatie wat alle stapels samen kosten: snelheid 4 (9 + 16 + 20 = 45 geld),
 | --- | --- | --- | --- |
 | OK-kapitein-generaal-osei | Kapitein-Generaal Osei | Deze generatie +1 slagkracht vlootbreed | **Deze generatie +1 aanval voor elk van je vloten** |
 | OK-squadron-leader-vray | Squadron Leader Vray | Deze generatie +2 slagkracht bij verdediging | **Deze generatie: als verdediger negeert je vloot 1 schade per ronde** |
-| OK-wapeningenieur-baas | Wapeningenieur Baas | T ≥ 2. Plaats gratis 1 L2-technologiefiche op een schip | Ongewijzigd; volgt de regel van 1 tech per schip |
-| OK-admiraal-thessaly | Admiraal Thessaly | D ≥ 2. Deze generatie +2 gezamenlijke slagkracht bij 2+ eigen schepen | **Deze generatie +1 aanval voor elke vloot met minstens 2 schepen.** +2 is met kleine getallen te sterk (akkoord Martijn 2-11-2026). |
-| OK-kolonel-reyk | Kolonel Reyk | 1× deze generatie +6 slagkracht in één conflict. VERVAL: verlies 1 schip | **1× deze generatie +3 aanval in één gevechtsronde.** VERVAL ongewijzigd (akkoord Martijn 2-11-2026). |
+| OK-wapeningenieur-baas | Wapeningenieur Baas | T ≥ 2. Plaats gratis 1 L2-technologiefiche op een schip | Ongewijzigd; alleen op een schip zonder tech. **Prijs 6 → 9** (besluit 4-11-2026): de kaart gaf meer dan ze kostte (een L2-tech is 8); prijs = geleverde waarde + kleine premie, zoals Bijlage C voorschrijft. |
+| OK-admiraal-thessaly | Admiraal Thessaly | D ≥ 2. Deze generatie +2 gezamenlijke slagkracht bij 2+ eigen schepen | **Deze generatie +2 aanval voor elke vloot met 3 schepen.** Besluit 4-11-2026 (vervangt "+1 voor vloten met 2+ schepen"): Thessaly was duurder dan Osei maar zwakker. Nu is ze de sterkere, beperktere versie van Osei, zoals Gevechtscoördinatie zich verhoudt tot Railgun-sloten. |
+| OK-kolonel-reyk | Kolonel Reyk | 1× deze generatie +6 slagkracht in één conflict. VERVAL: verlies 1 schip | **1× deze generatie +2 aanval in één gevechtsronde.** VERVAL ongewijzigd. Besluit 4-11-2026 (herziet +3): zo doet Reyk hetzelfde als de Torpedobay (12 geld) en de Zwarte Kaper, zonder een techplek te kosten; +3 was sterker én goedkoper dan de Torpedobay. |
 | OK-veteraan-kade | Veteraan Kade | 1× deze generatie: je schepen worden bij een verloren conflict niet vernietigd en keren terug naar de basis | **1× deze generatie: zou een schip van jou sneuvelen, dan overleeft het met 1 schade minder dan zijn verdediging en keert de vloot terug naar de basis.** |
 
 ### 2.3 Ingenieurs, Magnaten en Wetenschappers
@@ -125,7 +125,7 @@ Ter indicatie wat alle stapels samen kosten: snelheid 4 (9 + 16 + 20 = 45 geld),
 | ID | Kaart | Nu | Voorstel |
 | --- | --- | --- | --- |
 | OK-werktuigkundige | Werktuigkundige | Plaats direct 1 L1-technologiefiche gratis op een schip, ook op de grid | Ongewijzigd; alleen op een schip zonder tech |
-| OK-wapensmid | Wapensmid | Plaats direct 2 L1-technologiefiches gratis op je schepen, binnen de normale limieten | Ongewijzigd; de twee techs gaan op twee verschillende schepen |
+| OK-wapensmid | Wapensmid | Plaats direct 2 L1-technologiefiches gratis op je schepen, binnen de normale limieten | Ongewijzigd; de twee techs gaan op twee verschillende schepen zonder tech. **Prijs 7 → 9** (besluit 4-11-2026): twee L1-techs zijn samen 8 waard. |
 | OK-prototype-navigator | Prototype-Navigator | T ≥ 3. Jouw Reach geldt deze generatie als +1 (maximum 3) | Ongewijzigd |
 | OK-tycoon-vashti | Tycoon Vashti | Vashti Fabriek: koop 1 schip voor 3 geld + 1 materiaal; elke activering door een ander levert jou 1 geld | **Vashti Fabriek is een tweede Scheepswerf: gridactie, koop tot 3 schepen met 1 geld korting per aankoop.** Elke aankoop door een ander levert Vashti 1 geld. |
 | OK-kwantumfysicus-aldric | Kwantumfysicus Aldric | 1 techtoken + 1 D-token | Ongewijzigd |
@@ -140,6 +140,20 @@ Martijn wil dat de brute schepen alleen via de ontwikkelingsrij komen. Voss (3-4
 | Kapitein — de Wachter | 3-4 met Schildgenerator (eenmalig: alle schade in één ronde negeren, die ronde geen schade doen) | Een hemellichaam waar de Wachter op staat, kan deze generatie niet worden ontdekt of overgelegd | 12 |
 
 ---
+
+### 2.5 Prijscontrole kaarten tegen upgrades en techs (4-11-2026)
+
+Principe van Martijn: upgrades (permanent, alle vloten) zijn duurder dan techs (eenmalig, één schip). Kaarten uit de rij vergelijken we met het onderdeel waar ze op lijken:
+
+| Kaart | Lijkt op | Vergelijkbaar onderdeel en prijs |
+| --- | --- | --- |
+| Werktuigkundige (6), Wapensmid (9), Baas (9) | Geeft een tech | 1× L1-tech 4; 2× L1-tech 8; 1× L2-tech 8 |
+| Chef-Werktuigbouw (9), Systeemarchitect (8 + 8) | Geeft een upgrade | L1-upgrade 9; L2-upgrade 16 |
+| Osei (6), Vray (5), Thessaly (7), Smokkelaarsloods (7) | Upgrade voor één generatie | Railgun 9; Romp 16; Gevechtscoördinatie 9; Whisperdrive 8 |
+| Reyk (7), Zwarte Kaper (7), Kade (7) | Eenmalig, zoals een tech | Torpedobay 12; Schildgenerator 8 |
+| Voss (12), Rhea (11), Solveig (10) | Brengt een schip mee | Prijsband 11–13 voor brute schepen |
+
+Een kaart uit de rij mag goedkoper zijn dan het vergelijkbare onderdeel, omdat je hem moet bemachtigen en hij meestal één generatie werkt. Hij mag niet tegelijk sterker én goedkoper zijn.
 
 ## 3. Facties (§7, `data/facties.csv`)
 
