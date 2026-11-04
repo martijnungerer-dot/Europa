@@ -58,7 +58,7 @@ Een kaart met een brute schip komt daardoor boven de huidige hoogste prijsband (
 
 Zit een speler boven zijn vlootlimiet (bijvoorbeeld als de extra vloot van de Denktank vervalt, of na het Diepteboorstation), dan gaan de schepen die niet in een toegestane vloot passen **naar de Scheepswerf**. Ze blijven van de speler. Ze komen pas weer op het bord als er plaats is in een vloot, of ruimte voor een nieuwe vloot.
 
-Voorstel voor de uitvoering (nog te bevestigen): terughalen gebeurt als gridactie op de Scheepswerf, zoals kopen, maar gratis. Het telt mee voor de 3 schepen per gridactie.
+**Terughalen (akkoord Martijn 4-11-2026):** een gridactie op de Scheepswerf, zoals kopen, maar gratis. Het telt mee voor de 3 schepen per gridactie.
 
 ### 0.3 Upgrades: geen maximum per speler (besluit 3-11-2026)
 
@@ -178,7 +178,7 @@ Een kaart uit de rij mag goedkoper zijn dan het vergelijkbare onderdeel, omdat j
 | --- | --- | --- | --- |
 | WK-06 | Links: Demilitarisering | Aanvallende spelersschepen −1 slagkracht per schip (min 0) | **Aanvallende vloten −1 aanval (min 0)** Akkoord Martijn 4-11-2026. |
 | WK-06 | Midden: Inzetregels | Bij elk conflict betaalt de aanvaller 1 losse invloed of 3 geld aan de pot | Ongewijzigd |
-| WK-06 | Rechts: Gemilitariseerde grens | Alle schepen +1 slagkracht; vlootcapaciteit +2, maximum 7; de pot betaalt 2 geld per schip | **+1 aanval voor elke vloot; elke familie mag één vloot extra hebben, maar nooit meer dan 5; de pot betaalt 1 geld per schip.** Akkoord Martijn 4-11-2026: "wapens of brood". Bij 4 spelers met ±8 schepen per speler betaalt de pot ±32 geld extra, tegen een normaal onderhoud van ±16 en eventinkomsten van 13–15: een tekort van ±33 per generatie, dus vrijwel zeker het Noodprotocol (niveau 2). Mogelijk net te veel, maar bewust zo testen. OPEN: wat "de verdediger verliest gelijkspel" in het nieuwe combatsysteem betekent. |
+| WK-06 | Rechts: Gemilitariseerde grens | Alle schepen +1 slagkracht; vlootcapaciteit +2, maximum 7; de pot betaalt 2 geld per schip | **+1 aanval voor elke vloot; elke familie mag één vloot extra hebben, maar nooit meer dan 5; de pot betaalt 1 geld per schip.** Akkoord Martijn 4-11-2026: "wapens of brood". Bij 4 spelers met ±8 schepen per speler betaalt de pot ±32 geld extra, tegen een normaal onderhoud van ±16 en eventinkomsten van 13–15: een tekort van ±33 per generatie, dus vrijwel zeker het Noodprotocol (niveau 2). Mogelijk net te veel, maar bewust zo testen. **Daarnaast (besluit 4-11-2026):** doodt de aanvaller in een ronde niets, dan trekt niet de aanvaller maar **de verdediger** terug (naar de direct lagere laag). Dit vervangt het oude "de verdediger verliest gelijkspel". |
 
 ---
 
@@ -236,4 +236,4 @@ Over een hele partij gaat het naar verwachting om 3 à 5 keer voor de hele tafel
 
 ## 7. Vragen voor Martijn
 
-1. **Per groep:** groep 1 (tegels), groep 2 (kaarten) en groep 3 (facties) zijn besloten. Akkoord met de wet (4) en de rest (5–6)? Groepen die niet kloppen, lopen we een voor een door.
+1. **Per groep:** groep 1 (tegels), groep 2 (kaarten), groep 3 (facties) en groep 4 (wet) zijn besloten. Akkoord met de rest (5–6)? Groepen die niet kloppen, lopen we een voor een door.
