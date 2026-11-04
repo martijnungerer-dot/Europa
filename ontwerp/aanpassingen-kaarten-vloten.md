@@ -54,6 +54,12 @@ Een kaart met een brute schip komt daardoor boven de huidige hoogste prijsband (
 
 ---
 
+### 0.2a Schepen boven de vlootlimiet gaan naar de Scheepswerf (besluit 4-11-2026)
+
+Zit een speler boven zijn vlootlimiet (bijvoorbeeld als de extra vloot van de Denktank vervalt, of na het Diepteboorstation), dan gaan de schepen die niet in een toegestane vloot passen **naar de Scheepswerf**. Ze blijven van de speler. Ze komen pas weer op het bord als er plaats is in een vloot, of ruimte voor een nieuwe vloot.
+
+Voorstel voor de uitvoering (nog te bevestigen): terughalen gebeurt als gridactie op de Scheepswerf, zoals kopen, maar gratis. Het telt mee voor de 3 schepen per gridactie.
+
 ### 0.3 Upgrades: geen maximum per speler (besluit 3-11-2026)
 
 - **Het maximum van 3 upgrades per speler (4 via kaart) vervalt** (§10, kolom Schaarste en limieten). Upgrades zijn duur genoeg; de prijs en de beperkte voorraad (N − level, first-come) zijn de rem.
@@ -161,7 +167,7 @@ Een kaart uit de rij mag goedkoper zijn dan het vergelijkbare onderdeel, omdat j
 
 | ID | Onderdeel | Nu | Voorstel |
 | --- | --- | --- | --- |
-| FA-denktank | Actie Deep Space Integratie | Tot de volgende statusfase +1 Deep Space Capacity; nooit meer dan 5 schepen | **Tot de volgende statusfase mag je één vloot extra hebben (maximaal 5).** Vervalt de extra vloot, dan houd je de schepen, maar mag je geen nieuwe vloot vormen tot je weer onder je limiet zit; de schepen mogen aansluiten bij andere vloten (zelfde regel als het Diepteboorstation). Akkoord Martijn 4-11-2026. |
+| FA-denktank | Actie Deep Space Integratie | Tot de volgende statusfase +1 Deep Space Capacity; nooit meer dan 5 schepen | **Tot de volgende statusfase mag je één vloot extra hebben (maximaal 5).** Vervalt de extra vloot, dan gaan de schepen die niet meer in een toegestane vloot passen naar de Scheepswerf (deel 0.2a). Akkoord Martijn 4-11-2026. |
 | FA-prospecteerders | Ability | Eén bewegingsactie per biedfase +1 stap | **Eén gridactie per biedfase: de vloot krijgt +1 snelheid.** Met basissnelheid 1 is dit weer sterk. Akkoord Martijn 4-11-2026. |
 
 ---
@@ -170,7 +176,7 @@ Een kaart uit de rij mag goedkoper zijn dan het vergelijkbare onderdeel, omdat j
 
 | ID | Positie | Nu | Voorstel |
 | --- | --- | --- | --- |
-| WK-06 | Links: Demilitarisering | Aanvallende spelersschepen −1 slagkracht per schip (min 0) | **Aanvallende vloten −1 aanval (min 0)** |
+| WK-06 | Links: Demilitarisering | Aanvallende spelersschepen −1 slagkracht per schip (min 0) | **Aanvallende vloten −1 aanval (min 0)** Akkoord Martijn 4-11-2026. |
 | WK-06 | Midden: Inzetregels | Bij elk conflict betaalt de aanvaller 1 losse invloed of 3 geld aan de pot | Ongewijzigd |
 | WK-06 | Rechts: Gemilitariseerde grens | Alle schepen +1 slagkracht; vlootcapaciteit +2, maximum 7; de pot betaalt 2 geld per schip | **+1 aanval voor elke vloot; elke familie mag één vloot extra hebben, maar nooit meer dan 5 (besluit 2-11-2026); de pot betaalt 1 geld per schip.** 2 geld per schip is bij zoveel schepen te zwaar. |
 
