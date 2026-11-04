@@ -161,8 +161,8 @@ Een kaart uit de rij mag goedkoper zijn dan het vergelijkbare onderdeel, omdat j
 
 | ID | Onderdeel | Nu | Voorstel |
 | --- | --- | --- | --- |
-| FA-denktank | Actie Deep Space Integratie | Tot de volgende statusfase +1 Deep Space Capacity; nooit meer dan 5 schepen | **Tot de volgende statusfase mag je één vloot extra hebben (maximaal 5).** |
-| FA-prospecteerders | Ability | Eén bewegingsactie per biedfase +1 stap | **Eén gridactie per biedfase: de vloot krijgt +1 snelheid.** Met basissnelheid 1 is dit weer sterk. |
+| FA-denktank | Actie Deep Space Integratie | Tot de volgende statusfase +1 Deep Space Capacity; nooit meer dan 5 schepen | **Tot de volgende statusfase mag je één vloot extra hebben (maximaal 5).** Vervalt de extra vloot, dan houd je de schepen, maar mag je geen nieuwe vloot vormen tot je weer onder je limiet zit; de schepen mogen aansluiten bij andere vloten (zelfde regel als het Diepteboorstation). Akkoord Martijn 4-11-2026. |
+| FA-prospecteerders | Ability | Eén bewegingsactie per biedfase +1 stap | **Eén gridactie per biedfase: de vloot krijgt +1 snelheid.** Met basissnelheid 1 is dit weer sterk. Akkoord Martijn 4-11-2026. |
 
 ---
 
@@ -230,4 +230,4 @@ Over een hele partij gaat het naar verwachting om 3 à 5 keer voor de hele tafel
 
 ## 7. Vragen voor Martijn
 
-1. **Per groep:** groep 1 (tegels) en groep 2 (kaarten) zijn besloten. Akkoord met de facties (3), de wet (4) en de rest (5–6)? Groepen die niet kloppen, lopen we een voor een door.
+1. **Per groep:** groep 1 (tegels), groep 2 (kaarten) en groep 3 (facties) zijn besloten. Akkoord met de wet (4) en de rest (5–6)? Groepen die niet kloppen, lopen we een voor een door.
