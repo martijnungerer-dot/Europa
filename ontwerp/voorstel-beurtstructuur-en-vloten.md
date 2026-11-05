@@ -186,6 +186,31 @@ Controle met de combatregels: 3× 2-1 tegen 3× 1-2 vaagt beide vloten in één 
 
 ---
 
+## 2a. Safe Harbour (idee van Martijn, in uitwerking sinds 4-11-2026)
+
+**Aanleiding:** review Gemini. Van 7 naar 5 hoofdacties kost een speler die niet in Deep Space speelt 2 acties. De Safe Harbour geeft spelers een manier om via de grid hoofdacties terug te winnen.
+
+**Richting van Martijn (4 en 5-11-2026):**
+
+- **Wat:** een bijzondere kaart op de grid, in elke laag mogelijk. Wie er met een vloot komt, claimt niets, maar doet **direct een hoofdactie** (geen gridactie).
+- **Gebruik:** alleen als er nog **geen eigen vloot** van jou ligt. Je brengt een schip of vloot erheen en doet de actie. Om dat nog een keer te doen, moet je eerst de vloot die er staat weer weg bewegen.
+- **Laag 1 krijgt een eigen deck van 5 kaarten.** Bij de opzet worden er 3 gelegd, en die blijven het hele spel liggen. Een Safe Harbour in laag 1 is dus mogelijk, maar niet zeker. Dat geeft variatie in de start.
+- **Geen gevechten op een Safe Harbour.** Vloten van verschillende spelers mogen er samen liggen.
+- **Vrijplaats voor handel:** spelers die er samen liggen, mogen bijvoorbeeld techs uitwisselen, tegen een vergoeding aan de gemeenschapspot.
+- **Een Safe Harbour verdwijnt met de generatie**, met mogelijk een vervalclausule, bijvoorbeeld: de Safe Harbour wordt een piratenbasis, of een mislukt experiment.
+
+**Open punten:**
+
+1. **Heen en terug in één beweging.** Met snelheid 2 of meer kan een vloot de Safe Harbour verlaten en in dezelfde beweging terugkomen. Dan krijg je elke beurt een actie. Voorstel: de vloot moet haar beweging **elders beginnen** om de actie te krijgen.
+2. **Hoe vaak per generatie.** Met snelheid 1 en heen en weer bewegen kan een speler één Safe Harbour in beurt 1, 3 en 5 gebruiken: 3 extra hoofdacties voor 5 gridacties. Is dat de bedoeling, of moet er een maximum komen?
+3. **Laag 1 permanent of niet.** Nu verdwijnen hemellichamen in laag 1 na een claim (§11), en wordt laag 1 gaandeweg een lege doorgangszone. "Drie kaarten die het hele spel blijven liggen" verandert dat: worden de hemellichamen in laag 1 elke generatie opnieuw geclaimd? En verdwijnt een Safe Harbour in laag 1 wel met de generatie, of blijft hij liggen?
+4. **Wanneer gaat het verval af?** Voorstel: zoals bij de ontwikkelingskaarten, alleen als de Safe Harbour deze generatie door niemand is gebruikt.
+5. **Handel.** Wat mag er worden geruild (alleen techs, of ook geld, materialen of schepen), en hoeveel gaat er naar de pot?
+6. **Waar in laag 2 en 3:** in de trekstapels (wie ontdekt, vindt hem) of vast bij de opzet?
+7. **Schuilplaats.** Op een Safe Harbour kan niet gevochten worden. Een vloot in laag 2 of 3 kan zich er dus verschuilen. Is dat gewenst?
+
+---
+
 ## 3. Voorstellen van Claude (nog niet besloten)
 
 Martijn heeft over deze voorstellen nog niet besloten. Wat hij goedkeurt, wordt een besluit; wat hij wil bewaren, gaat naar de Airtable-tabel "Goede ideeën".
