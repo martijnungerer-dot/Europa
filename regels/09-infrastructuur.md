@@ -31,11 +31,11 @@ Specifieke tegels kunnen aanvullende voorwaarden hebben (bijv. D ≥ 1). Betalin
 
 - **Uitzondering — technologiefiches:** tech-aankopen zijn niet gebonden aan de standaardregel. Meerdere spelers kunnen dezelfde tech in dezelfde biedfase kopen; de enige grens is de fysieke voorraad fiches.
 
-- **Uitzondering — Scheepswerf:** per speler één activering per biedfase, in plaats van first-come.
+- **Uitzondering — Scheepswerf:** de Scheepswerf wordt gebruikt met een gridactie (§11), zonder limiet per biedfase en zonder first-come. GEWIJZIGD (4-11-2026) — was: per speler één activering per biedfase.
 
 **Scheepswerf (standaardtegel)**
 
-De **Scheepswerf** is een standaard Level 1-tegel die in elk spel aanwezig is. Enige actie: **koop 1 schip voor 4 geld + 2 materialen**. Elke speler mag deze tegel één keer per biedfase activeren. Schepen verkrijgen via eventkaarten, ontwikkelingskaarten of hemellichamen zijn regelbrekende uitzonderingen op dit kanaal.
+De **Scheepswerf** is een standaard Level 1-tegel die in elk spel aanwezig is. **Gridactie: koop tot 3 schepen voor één vloot** (2-1 en 1-2: 2 geld + 1 materiaal; 2-2: 4 geld + 1 materiaal). De schepen komen in de Dokring. Daarnaast liggen hier de schepen van een familie die boven haar vlootlimiet zit; terughalen is een gratis gridactie, en een schip dat één beurt op de Scheepswerf ligt, is volledig hersteld (§11). Schepen verkrijgen via eventkaarten, ontwikkelingskaarten of hemellichamen zijn regelbrekende uitzonderingen op dit kanaal. GEWIJZIGD (2 t/m 9-11-2026) — was: één schip voor 4 geld + 2 materialen, één keer per biedfase.
 
 **Populatie-acties op infrastructuur**
 

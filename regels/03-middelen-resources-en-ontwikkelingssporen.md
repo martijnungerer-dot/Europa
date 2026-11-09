@@ -6,9 +6,9 @@ G, T, D en I zijn permanente ontwikkelingssporen. P wordt apart bijgehouden als 
 |---------------------|-------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **Populatie (P)**   | Vaste voorraad + resource     | Basis 2, door effecten maximaal 3. Extra P binnen de generatie mag; bij de wissel beschikbare P exact naar de vaste voorraad. Geen gebruikslimiet of overbevolkingsstraf. |
 | **Geld (G)**        | Resource + spoor              | G0–G9: inkomen maximaal 18 in de statusfase. Geld betaalt bieden, kopen en activeren.                                                                                     |
-| **Invloed (I)**     | Spoor; oudere resources apart | Incentives: inzet, doelactie en deelnemers kiezen; hogere I geeft betere bonuskwaliteit en meer plaatsingen. Geen extra autoriteitsmechaniek toevoegen.                   |
+| **Invloed (I)**     | Spoor; oudere resources apart | Incentives: inzet, doelactie en deelnemers kiezen; hogere I geeft betere bonuskwaliteit en meer plaatsingen. Samen met D bepaalt I het aantal vloten (§11). Geen extra autoriteitsmechaniek toevoegen. |
 | **Technologie (T)** | Alleen spoor                  | T1–T9: toegang plus technische subacties op T2/T5/T8. Kosten en voorwaarden blijven gelden.                                                                               |
-| **Deep Space (D)**  | Alleen spoor                  | D1–D10: capaciteit 1–5 schepen op D1/D2/D4/D7/D10; basis en grid tellen samen.                                                                                            |
+| **Deep Space (D)**  | Alleen spoor                  | D1–D10: samen met T de Reach (T3 + D2, T6 + D4) en samen met I het aantal vloten (I3 + D2, I6 + D4, I8 + D7, I10 + D10). Overige stappen zijn stil (§11). GEWIJZIGD (2-11-2026). |
 | **Materialen**      | Alleen resource               | Bouwstof zonder spoor; onderdeel van kostenstructuren.                                                                                                                    |
 
 **Conversietabel (basiswaarden)**

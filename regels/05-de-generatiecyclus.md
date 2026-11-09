@@ -2,7 +2,7 @@
 
 **Opzet**
 
-- 7 eventkaarten worden open op de tijdlijn geplaatst; de volgorde ligt vast voor de hele generatie.
+- 5 eventkaarten worden open op de tijdlijn geplaatst; de volgorde ligt vast voor de hele generatie. GEWIJZIGD (2-11-2026) — was 7. Het doel per generatie blijft gelijk (±13–15 geld naar de pot), dus een eventkaart is gemiddeld ±3 geld waard (§14).
 
 - 9 ontwikkelingskaarten worden open in de rij geplaatst.
 
@@ -10,15 +10,15 @@
 
 - De missiekaart van deze generatie wordt onthuld.
 
-- Alleen bij generatie 1: iedere speler start met 18 geld, 2 materialen, 2 beschikbare P (vaste voorraad 2) en 2 invloedskaarten. G en I starten op 0; T en D op 1. De drie ankertegels liggen op het bord. D1 geeft capaciteit voor één schip, geen gratis schip.
+- Alleen bij generatie 1: iedere speler start met 18 geld, 2 materialen, 2 beschikbare P (vaste voorraad 2) en 2 invloedskaarten. G en I starten op 0; T en D op 1. De drie ankertegels liggen op het bord. Elke familie heeft ruimte voor 1 vloot, maar begint zonder schepen. Bij de eerste opzet worden 3 van de 5 kaarten van de Dokring gelegd; die blijven het hele spel liggen (§11).
 
 OPEN — De volgende beurtvolgordeprocedure is overgenomen uit v20. De bijdrage van het I-spoornummer en de losse invloedresources moet nog worden verenigd met de keuze voor Incentives als enige eigen I-mechaniek. Er is in deze sessie geen vervangende procedure vastgesteld; dit is geen nieuwe laag “institutionele autoriteit”.
 
 Beurtvolgorde wordt bepaald door invloed (invloedsspoor + ingezette invloed-resource). Spelers claimen hun plek in oplopende volgorde van totale invloed: de speler met de minste invloed kiest als eerste, de speler met de meeste invloed kiest als laatste en heeft daardoor volledig overzicht. Een speler mag zijn marker op elke plek zetten, ook een bezette — de zittende speler(en) schuiven dan door naar de dichtstbijzijnde lege plek (bij gelijke afstand kiest de plaatsende speler de richting), wat een kettingreactie van meerdere spelers kan veroorzaken. Bij gelijke totale invloed wint de speler met de hoogste beurtvolgordepositie van de vorige generatie de gelijke stand; in generatie 1 wordt dit blind getrokken. Deze beurtvolgorde ligt vervolgens vast voor de gehele biedfase.
 
-**Biedfase — 7 rondes, 1 hoofdactie per speler per ronde**
+**Biedfase — 5 rondes; per beurt 1 hoofdactie en 1 gridactie**
 
-Zie §6. Aan het einde van elke ronde schuift de tijdlijn één positie op; de waarde van de actieve eventkaart vloeit in de gemeenschapspot en directe effecten worden uitgevoerd.
+Zie §6. GEWIJZIGD (31-10-2026) — was 7 rondes met 1 hoofdactie. Aan het einde van elke ronde schuift de tijdlijn één positie op; de waarde van de actieve eventkaart vloeit in de gemeenschapspot en directe effecten worden uitgevoerd.
 
 **Statusfase — resolutievolgorde**
 
@@ -30,7 +30,7 @@ Kernprincipe: **oogsten → betalen → bouwen → opruimen.**
 
 - 3\. **Ontwikkelingskaarten** — vervaleffecten van kaarten die nog in de rij liggen worden uitgevoerd (§14) en resterende verplichte activeringen afgehandeld; daarna verlopen alle kaarten van deze generatie.
 
-- 4\. **Deep Space** — claims worden definitief; opbrengsten gaan naar speler én gemeenschapspot; geclaimde hemellichamen verdwijnen en de betrokken schepen keren terug naar de basis en worden gerepareerd.
+- 4\. **Deep Space** — claims worden definitief; opbrengsten gaan naar speler én gemeenschapspot; geclaimde hemellichamen in laag 2 en 3 verdwijnen, hemellichamen in de Dokring blijven liggen; de claimende vloten keren terug naar de basis. Safe Havens in laag 2 en 3 verdwijnen, met hun verval of afkoop (§11).
 
 - 5\. **Inkomen** — geldspoor-inkomen aan spelers; rendabele infrastructuur aan de pot.
 
@@ -50,7 +50,7 @@ Kernprincipe: **oogsten → betalen → bouwen → opruimen.**
 
 - 8\. **Missie-uitkering** — VP volgens de barometer (§8).
 
-- 9\. Reset en voorbereiding — beschikbare P eerst precies naar de vaste voorraad; daarna ontvangt de winnaar van de Kolonistenraad +1 tijdelijke P voor de volgende biedfase. De nieuw aangenomen wet treedt nu in werking. Resterende schepen keren terug naar de basis en alle resterende hits verdwijnen; bijdragescores en missiekaart worden opgeruimd; een nieuwe tijdlijn en kaartenrij worden voorbereid; beurtvolgorde wordt bepaald. Iedere familie trekt 1 invloedskaart, plus eventuele extra kaarten door speciale effecten. Handhaaf daarna de handlimiet van 5. De precieze Incentive-verval- en resetvolgorde blijft OPEN (§14).
+- 9\. Reset en voorbereiding — beschikbare P eerst precies naar de vaste voorraad; daarna ontvangt de winnaar van de Kolonistenraad +1 tijdelijke P voor de volgende biedfase. De nieuw aangenomen wet treedt nu in werking. Alle vloten keren terug naar de basis en alle resterende schade verdwijnt; bijdragescores en missiekaart worden opgeruimd; een nieuwe tijdlijn en kaartenrij worden voorbereid; beurtvolgorde wordt bepaald. Iedere familie trekt 1 invloedskaart, plus eventuele extra kaarten door speciale effecten. Handhaaf daarna de handlimiet van 5. De precieze Incentive-verval- en resetvolgorde blijft OPEN (§14).
 
 **Ontwerprationale**
 
