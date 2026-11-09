@@ -216,7 +216,13 @@ Controle met de combatregels: 3× 2-1 tegen 3× 1-2 vaagt beide vloten in één 
 8. **Frequentie in laag 2 en 3:** gemiddeld **driekwart keer per generatie** verschijnt er een Safe Haven op de grid. Hij hoeft er dus niet elke generatie te zijn, maar meestal wel. Martijn noemt dit een kernmechaniek. Het aandeel in de trekstapels wordt berekend zodra de laagdecks worden ontworpen: aandeel ≈ 0,75 / verwachte aantal ontdekkingen per generatie in laag 2 en 3 samen.
 9. **Namen:** **laag 1 krijgt een andere naam** (nu "Veilige Haven"). **Elke Safe Haven-kaart heeft een eigen naam, met als ondertitel "Safe Haven".**
 
-**Open punt:** de nieuwe naam voor laag 1.
+10. **Laag 1 heet voortaan de Dokring** (besluit 9-11-2026). Kanttekening van Martijn: iedereen gaat dit natuurlijk de "cockring" noemen.
+
+### Dokring en basis (besluit 9-11-2026)
+
+- **De basis blijft bestaan als het familiebord**, of als een weergave daarvan naast de grid. De basis is **alleen bereikbaar vanuit de Dokring**.
+- **Gekochte schepen komen altijd in de Dokring**, ongeacht Reach. De regel "is laag 1 vol, dan laag 2" vervalt: de Dokring raakt niet vol, omdat eigen vloten daar op hetzelfde vak mogen staan.
+- Herstel ("een vloot in de basis herstelt vanzelf één schip per beurt") en de terugkeer aan het einde van de generatie blijven bij de basis.
 
 ---
 
