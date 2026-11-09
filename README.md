@@ -1,6 +1,6 @@
 # Europa
 
-Een strategisch bordspel over families op een ijsmaankolonie van Jupiter, ontworpen door Martijn. Het spel wordt eerst als fysiek prototype getest; daarna volgt een speelbare computerversie.
+Een strategisch bordspel over families op een ijsmaankolonie van Jupiter, ontworpen door Martijn. Het spel wordt eerst als speelbare computerversie gebouwd en getest; daarna volgt een fysiek prototype.
 
 ## Hoe dit project is ingericht
 
@@ -34,5 +34,5 @@ git config core.hooksPath .githooks
 ## Status
 
 - Basis: leidend document v22 (9 september 2026), omgezet naar deze repository op 4 oktober 2026.
-- Huidige fase: toewerken naar de eerste volledige testpartij met 4 spelers.
-- Lopend ontwerpwerk: het dichte factiebieden en het fysieke onderdeel daarvoor (`ontwerp/`).
+- Huidige fase: toewerken naar een eerste speelbare digitale versie, waarmee testpartijen met 4 spelers worden gespeeld (besluit 9-11-2026, zie `BESLUITEN.md` en `digitaal/README.md`). Het fysieke prototype volgt later.
+- Lopend ontwerpwerk: een nieuwe beurtstructuur en een systeem van schepen en vloten (voorstel in pull request #8, `ontwerp/`).
