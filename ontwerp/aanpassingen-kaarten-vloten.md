@@ -41,6 +41,7 @@ Martijn besloot: sommige kapiteins nemen een schip mee, en de brute schepen **4-
 - Een kaart met een schip krijgt een nieuw veld **"Schip: X-Y"**, eventueel met een vaste tech.
 - Het schip komt in een vloot naar keuze in de Dokring of, als de kaart dat zegt, elders op de grid (bijgewerkt na besluit 9-11-2026). De gewone grenzen blijven gelden: maximaal 3 schepen per vloot en het aantal vloten volgens I + D.
 - Het schip blijft na de generatie bij de speler, zoals gekochte schepen. Het verdwijnt als het sneuvelt.
+- **Aan je vlootlimiet** (besluit 9-11-2026, na review Gemini 2): kaarten die een schip als vloot op de grid zetten (Voss, Solveig, de Belegeraar), mogen dat ook als je al aan je vlootlimiet zit, net als het Diepteboorstation. Daarna geldt het protocol voor schepen boven de limiet (deel 0.2a).
 
 **Waarde van een schip op een kaart** (zie deel 2.5 van het voorstelsdocument):
 
@@ -57,6 +58,8 @@ Een kaart met een brute schip komt daardoor boven de huidige hoogste prijsband (
 ### 0.2a Schepen boven de vlootlimiet gaan naar de Scheepswerf (besluit 4-11-2026)
 
 Zit een speler boven zijn vlootlimiet (bijvoorbeeld als de extra vloot van de Denktank vervalt, of na het Diepteboorstation), dan gaan de schepen die niet in een toegestane vloot passen **naar de Scheepswerf**. Ze blijven van de speler. Ze komen pas weer op het bord als er plaats is in een vloot, of ruimte voor een nieuwe vloot.
+
+**Herstel op de Scheepswerf (besluit 9-11-2026, na review Gemini 2):** een schip dat één beurt op de Scheepswerf ligt, is volledig hersteld.
 
 **Terughalen (akkoord Martijn 4-11-2026):** een gridactie op de Scheepswerf, zoals kopen, maar gratis. Het telt mee voor de 3 schepen per gridactie.
 
