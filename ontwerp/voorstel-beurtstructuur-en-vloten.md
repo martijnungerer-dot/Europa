@@ -40,8 +40,8 @@ Beide pijlers gaan samen in vóór de eerste testronde. Er komt geen aparte deel
 | Onderhoud (2-11-2026) | Schepen kosten geen onderhoud. |
 | Snelheid (2-11-2026) | Snelheid geldt per vloot. **Basissnelheid 1**; het traagste schip bepaalt de snelheid van de vloot. Snelheidsupgrades gelden voor de hele vloot. Met de drie upgrades "Snelle Reactieprotocollen" (InterJovian Motion Systems L1–L3) komt een vloot op maximaal 4; tijdelijke bonussen (Prospecteerders, kaarten) komen daar bovenop. Onderbouwing: met een gridactie in elke beurt kwam een vloot met basis 2 al overal (het verste vakje in laag 3 ligt ±4 stappen van de basis); met basis 1 telt afstand weer en worden snelheidsupgrades waardevol. |
 | Kopen (2-11-2026) | Met één gridactie koop je bij de Scheepswerf tot 3 schepen voor één vloot in de basis. |
-| Scheepswerf (4-11-2026, na review Gemini) | **Geen limiet per biedfase meer:** de oude regel "per speler één activering per biedfase" (§9) vervalt. Kopen is een gridactie en kan dus elke beurt. **Gekochte schepen komen op de grid:** eerst op de vakjes van laag 1; is laag 1 vol, dan op laag 2; is die vol, dan op laag 3. Uitwerking (wat "vol" is, Reach, de basis) volgt. |
-| Vloot wisselen (4-11-2026, na review Gemini) | Schepen wisselen van vloot als ze "naast elkaar op een gridvak" staan. **Wisselen kost de gridactie, verder niets.** (Nog te verduidelijken: hetzelfde vak of aangrenzende vakken.) |
+| Scheepswerf (4-11-2026, na review Gemini; 9-11-2026) | **Geen limiet per biedfase meer:** de oude regel "per speler één activering per biedfase" (§9) vervalt. Kopen is een gridactie en kan dus elke beurt. **Gekochte schepen komen altijd in laag 1**, ongeacht Reach (besluit 9-11-2026). |
+| Vloot wisselen (4-11-2026, na review Gemini; 9-11-2026) | Schepen wisselen van vloot als hun vloten op **aangrenzende vakken** staan. **Wisselen kost de gridactie, verder niets.** Twee vloten op één vak is te sterk: **eigen vloten mogen alleen in laag 1 op hetzelfde vak staan.** |
 | Tech | Elk schip draagt maximaal 1 tech, dus een vloot heeft maximaal 3 techs. Techontwikkeling werkt daardoor anders dan voorheen; zie `ontwerp/aanpassingen-kaarten-vloten.md`, deel 0.1. |
 | Upgrades | Een upgrade geldt voor de vloot als geheel, of die nu 1, 2 of 3 schepen heeft. |
 | Vloot wisselen | Schepen mogen van vloot wisselen als ze in hetzelfde vak liggen. |
@@ -106,6 +106,8 @@ Het grootste deel van het spel blijft staan. Twee dingen moeten echt opnieuw wor
 | §15, koopkrachtmodel | Het inkomen blijft gelijk, maar je hebt minder acties om het uit te geven. Wordt geld minder waard? |
 | §9, Publieke Werken | Kost een hoofdactie en wordt dus relatief duurder. |
 | §5, beurtvolgorde | Wordt belangrijker: wie eerst beweegt, is eerst bij een hemellichaam in laag 1. |
+
+**Tijdlijn (9-11-2026):** het principe van de tijdlijn blijft: per ronde schuift de tijdlijn één positie op en vloeit de waarde van de actieve eventkaart in de gemeenschapspot. Alleen het aantal gaat van 7 naar 5 kaarten. Het doel per generatie blijft gelijk (±13–15 geld, 80–90% van het onderhoud, §12/§15), dus de gemiddelde waarde per eventkaart gaat van ±2 naar ±3 geld. Dit is een ontwerpdoel voor het eventdeck, dat nog moet worden gemaakt; de escalatie over vroeg, midden en laat blijft.
 
 **Besluit (2-11-2026): de economie blijft gelijk; alleen de tijdlijn wordt herberekend.** Onderbouwing: in het huidige spel kost bewegen en lanceren hoofdacties, zodat een speler die in Deep Space meedoet ongeveer 5 van zijn 7 acties aan de economie besteedt. In het nieuwe spel heeft hij 5 economische acties plus 5 gratis gridacties. Factiebieden (winnend bod ±4–5 geld), de missie (hooguit 3 bijdragen per generatie) en het inkomen blijven passen. Claims gelden pas in de statusfase en per vloot, dus meer bewegen geeft niet vanzelf meer claims. Na de eerste test meten: geld dat spelers overhouden, aantal vervaleffecten per generatie, speelduur per generatie. **Verval (4-11-2026, na review Gemini):** met minder acties vallen er waarschijnlijk meer vervaleffecten. Verval is een belangrijke spelmechaniek; eerst testen, en pas ingrijpen als het te veel is.
 
@@ -208,11 +210,13 @@ Controle met de combatregels: 3× 2-1 tegen 3× 1-2 vaagt beide vloten in één 
 5. **Laag 2 en 3:** de Safe Harbours zitten in de trekstapels (wie ontdekt, vindt er misschien een). Streefdoel voor de verdeling: zie open punt b.
 6. **Verschuilen mag:** een vloot op een Safe Harbour kan niet worden aangevallen.
 
-**Open punten:**
+**Besluiten van Martijn (9-11-2026):**
 
-a. **Laag 1: blijven de hemellichamen liggen?** Martijn gaat ervan uit dat de 3 hemellichamen in laag 1 het hele spel blijven liggen. De huidige §11 zegt iets anders: ook in laag 1 verdwijnt een hemellichaam na een claim, waarna laag 1 gaandeweg een lege doorgangszone wordt (consistentie-audit v13, 6-7-2026, §17). Kiest Martijn voor permanent, dan verandert dat §11: een hemellichaam in laag 1 kan dan elke generatie opnieuw worden geclaimd.
-b. **Hoe vaak verschijnt een Safe Harbour in laag 2 en 3?** "3/4 keer per generatie": betekent dat 3 à 4 keer, of gemiddeld driekwart keer per generatie? Daarna kan het aandeel in de trekstapels worden berekend.
-c. **Naam:** laag 1 heet in §11 al "Veilige Haven". Een Safe Harbour in laag 1 heet dan bijna hetzelfde als de laag zelf.
+7. **Laag 1 is permanent.** De 3 hemellichamen die bij de opzet uit het deck van 5 worden gelegd, blijven het hele spel liggen en kunnen elke generatie opnieuw worden geclaimd. Elk spel start zo een beetje anders, maar geeft wel houvast. Dit verandert §11 (nu: ook in laag 1 verdwijnt een hemellichaam na een claim; consistentie-audit v13, §17).
+8. **Frequentie in laag 2 en 3:** gemiddeld **driekwart keer per generatie** verschijnt er een Safe Haven op de grid. Hij hoeft er dus niet elke generatie te zijn, maar meestal wel. Martijn noemt dit een kernmechaniek. Het aandeel in de trekstapels wordt berekend zodra de laagdecks worden ontworpen: aandeel ≈ 0,75 / verwachte aantal ontdekkingen per generatie in laag 2 en 3 samen.
+9. **Namen:** **laag 1 krijgt een andere naam** (nu "Veilige Haven"). **Elke Safe Haven-kaart heeft een eigen naam, met als ondertitel "Safe Haven".**
+
+**Open punt:** de nieuwe naam voor laag 1.
 
 ---
 
