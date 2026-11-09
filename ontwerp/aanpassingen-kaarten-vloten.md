@@ -189,7 +189,7 @@ Een kaart uit de rij mag goedkoper zijn dan het vergelijkbare onderdeel, omdat j
 
 | Waar | Nu | Voorstel |
 | --- | --- | --- |
-| §8, rechterkant (voorbeeld) | Een schip voor 6 in plaats van 8 geld | **Een aankoop op de Scheepswerf met 2 geld korting.** Akkoord Martijn 4-11-2026. |
+| §8, rechterkant (voorbeeld) | Een schip voor 6 in plaats van 8 geld | **Een aankoop op de Scheepswerf met 2 geld korting, direct uitgevoerd als onderdeel van de bijdrage:** je activeert de missiekaart met je hoofdactie, koopt meteen de schepen met korting en zet ze in de Dokring. In dit geval werkt de hoofdactie dus als een gridactie. Besluit 9-11-2026 (na review Gemini 2). |
 | Bijlage D, Expeditieleider | Koop één schip tegen normale kosten; voer daarna een bewegingsactie uit met dat schip | **Koop tot 3 schepen voor één vloot en voer direct een extra gridactie uit met die vloot.** Akkoord Martijn 4-11-2026. |
 | Bijlage D, Artilleriecommandant | Een overwinning kan extra hits of gerichte vernietiging veroorzaken | **Deze generatie: doodt jouw vloot in een gevechtsronde minstens één vijandelijk schip, dan doe je 1 extra schade, en jij kiest welk vijandelijk schip die krijgt.** Regelbrekend: normaal verdeelt de ontvanger. Akkoord Martijn 4-11-2026. |
 | Bijlage D, Veldingenieur | Reparatie, hitverplaatsing of heractivering tijdens een cascade | **Deze generatie: na elke gevechtsronde mag je 1 schade van een schip in je vloot verwijderen, of verplaatsen naar een ander schip in dezelfde vloot.** Akkoord Martijn 4-11-2026. |
