@@ -113,7 +113,7 @@ Het grootste deel van het spel blijft staan. Twee dingen moeten echt opnieuw wor
 
 | Waar | Wat er verandert |
 | --- | --- |
-| §11, claims | Iedereen beweegt elke beurt: meer claims, meer inkomen voor speler en pot, en de laagdecks raken sneller leeg. Laag 1 wordt een race. |
+| §11, claims | De gridactie is optioneel en kan ook aan kopen of terughalen worden besteed. **Spelers die hun gridactie gebruiken om te bewegen**, kunnen vaker claimen: dat geeft mogelijk meer inkomen voor speler en pot, en de laagdecks raken sneller leeg. Laag 1 kan een race worden. (Verduidelijkt na review Codex.) |
 | §15, Expansionist | Het geplande investeringsdal in generatie 1–2 verdwijnt waarschijnlijk. |
 | §7, Prospecteerders | De ability "één bewegingsactie per biedfase +1 stap" blijft waardevol nu de basissnelheid 1 is. |
 | §10, §11, Bijlage A | Basis-Movement 2 per schip wordt basissnelheid 1 per vloot. Snelheidsupgrades (Snelle Reactieprotocollen L1–L3) gelden per vloot. |
