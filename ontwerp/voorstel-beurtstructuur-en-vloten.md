@@ -39,7 +39,7 @@ Beide pijlers gaan samen in vóór de eerste testronde. Er komt geen aparte deel
 | Kosten (2-11-2026) | **2-1 en 1-2: 2 geld + 1 materiaal** (geldwaarde 4). **2-2: 4 geld + 1 materiaal** (geldwaarde 6). Het huidige schip kost 4 geld + 2 materialen (8). |
 | Onderhoud (2-11-2026) | Schepen kosten geen onderhoud. |
 | Snelheid (2-11-2026) | Snelheid geldt per vloot. **Basissnelheid 1**; het traagste schip bepaalt de snelheid van de vloot. Snelheidsupgrades gelden voor de hele vloot. Met de drie upgrades "Snelle Reactieprotocollen" (InterJovian Motion Systems L1–L3) komt een vloot op maximaal 4; tijdelijke bonussen (Prospecteerders, kaarten) komen daar bovenop. Onderbouwing: met een gridactie in elke beurt kwam een vloot met basis 2 al overal (het verste vakje in laag 3 ligt ±4 stappen van de basis); met basis 1 telt afstand weer en worden snelheidsupgrades waardevol. |
-| Kopen (2-11-2026) | Met één gridactie koop je bij de Scheepswerf tot 3 schepen voor één vloot in de basis. |
+| Kopen (2-11-2026; bijgewerkt 9-11-2026) | Met één gridactie koop je bij de Scheepswerf tot 3 schepen voor één vloot. **De schepen komen in de Dokring** (besluit 9-11-2026; vervangt "in de basis"). |
 | Scheepswerf (4-11-2026, na review Gemini; 9-11-2026) | **Geen limiet per biedfase meer:** de oude regel "per speler één activering per biedfase" (§9) vervalt. Kopen is een gridactie en kan dus elke beurt. **Gekochte schepen komen altijd in laag 1**, ongeacht Reach (besluit 9-11-2026). |
 | Vloot wisselen (4-11-2026, na review Gemini; 9-11-2026) | Schepen wisselen van vloot als hun vloten op **aangrenzende vakken** staan. **Wisselen kost de gridactie, verder niets.** Twee vloten op één vak is te sterk: **eigen vloten mogen alleen in laag 1 op hetzelfde vak staan.** |
 | Tech | Elk schip draagt maximaal 1 tech, dus een vloot heeft maximaal 3 techs. Techontwikkeling werkt daardoor anders dan voorheen; zie `ontwerp/aanpassingen-kaarten-vloten.md`, deel 0.1. |
@@ -70,7 +70,7 @@ Het liniegevecht en het kleurgevecht uit eerdere versies van dit document zijn a
 
 **Invloedskaarten.** Kaarten worden open gespeeld. Een speler zegt dat hij een kaart speelt en draait hem open; daarna mag de ander ook een kaart spelen. Normaal speelt elke speler hooguit één kaart per ronde, tenzij een kaart zelf zegt dat er meer mag. De details volgen bij het uitwerken van de invloedskaarten.
 
-**Herstel.** Een vloot in de basis (Europa) herstelt vanzelf per beurt één schip volledig; dit kost geen actie. Techs en ontwikkelingskaarten kunnen ook herstel geven.
+**Herstel.** Een vloot in de basis (het familiebord, alleen bereikbaar vanuit de Dokring; besluit 9-11-2026) herstelt vanzelf per beurt één schip volledig; dit kost geen actie. Techs en ontwikkelingskaarten kunnen ook herstel geven.
 
 **Beide vloten tegelijk weg.** Sneuvelen beide vloten in dezelfde ronde, dan blijft het vak leeg en heeft niemand daar een claimpositie.
 
@@ -129,6 +129,8 @@ Het grootste deel van het spel blijft staan. Twee dingen moeten echt opnieuw wor
 | §10, upgrades | Het maximum van 3 upgrades per speler vervalt; dezelfde upgrade (zelfde level) niet twee keer; gelijke effecten op verschillende levels stapelen. Chef-Werktuigbouw aanpassen. Zie `ontwerp/aanpassingen-kaarten-vloten.md`, deel 0.3. |
 | §10, techs | Nu maximaal 2 techs per schip (3 met upgrade); wordt 1 per schip. Raakt ook de open procedure "Bouw- en technieksvolgorde". |
 | §5 stap 4 en 9, §11 | Hits per schip worden schade per schip: een schip sneuvelt bij schade gelijk aan of hoger dan zijn verdediging. Schade blijft tot de volgende generatie en verdwijnt in statusfase stap 9 (zoals hits nu). Omdat claims pas in statusfase stap 4 vallen, maakt een aparte reparatie bij een claim geen verschil: de schade verdwijnt in dezelfde statusfase toch (verduidelijkt na review Gemini, 4-11-2026). |
+| §5 stap 4, §11, Dokring | Hemellichamen in de Dokring blijven na een claim liggen en zijn elke generatie opnieuw te claimen; nu verdwijnen ze "in alle lagen". Laag 1 heet de Dokring. De basis is het familiebord, alleen bereikbaar vanuit de Dokring. |
+| Componenten | De hitmarkers worden **schademarkers**, die naast of onder het beschadigde schip liggen, zodat zichtbaar blijft welk schip schade heeft, ook bij bewegen en wisselen (na review Gemini 2). |
 | §11, slagkracht en conflict | "Basis 3 + upgrades + techs" wordt aanval en verdediging per schip. Het conflict wordt het combatsysteem uit deel 1; het combatvenster en de terugtochtcascade moeten daarop aansluiten. |
 | §9, Scheepswerf | Schepen kopen wordt een gridactie. Blijft de Scheepswerf nodig, of geeft die korting of een extra schip? |
 | §8, missiekaart | De rechterkant noemt "een schip voor 6 in plaats van 8"; die korting moet opnieuw. |
@@ -195,7 +197,7 @@ Controle met de combatregels: 3× 2-1 tegen 3× 1-2 vaagt beide vloten in één 
 **Richting van Martijn (4 en 5-11-2026):**
 
 - **Wat:** een bijzondere kaart op de grid, in elke laag mogelijk. Wie er met een vloot komt, claimt niets, maar doet **direct een hoofdactie** (geen gridactie).
-- **Gebruik:** alleen als er nog **geen eigen vloot** van jou ligt. Je brengt een schip of vloot erheen en doet de actie. Om dat nog een keer te doen, moet je eerst de vloot die er staat weer weg bewegen.
+- **Gebruik:** alleen als er nog **geen eigen vloot** van jou ligt. Je brengt een schip of vloot erheen en doet de actie. Een vloot die blijft liggen, krijgt in volgende beurten geen actie meer: je krijgt de actie alleen bij aankomst (verduidelijkt na review Gemini 2). Om dat nog een keer te doen, moet je eerst de vloot die er staat weer weg bewegen.
 - **Laag 1 krijgt een eigen deck van 5 kaarten.** Bij de opzet worden er 3 gelegd, en die blijven het hele spel liggen. Een Safe Harbour in laag 1 is dus mogelijk, maar niet zeker. Dat geeft variatie in de start.
 - **Geen gevechten op een Safe Harbour.** Vloten van verschillende spelers mogen er samen liggen.
 - **Vrijplaats voor handel:** spelers die er samen liggen, mogen bijvoorbeeld techs uitwisselen, tegen een vergoeding aan de gemeenschapspot.
@@ -223,6 +225,8 @@ Controle met de combatregels: 3× 2-1 tegen 3× 1-2 vaagt beide vloten in één 
 - **De basis blijft bestaan als het familiebord**, of als een weergave daarvan naast de grid. De basis is **alleen bereikbaar vanuit de Dokring**.
 - **Gekochte schepen komen altijd in de Dokring**, ongeacht Reach. De regel "is laag 1 vol, dan laag 2" vervalt: de Dokring raakt niet vol, omdat eigen vloten daar op hetzelfde vak mogen staan.
 - Herstel ("een vloot in de basis herstelt vanzelf één schip per beurt") en de terugkeer aan het einde van de generatie blijven bij de basis.
+- **In de Dokring mogen vloten van verschillende spelers samen op één vak staan**, zoals nu in laag 1: er wordt niet gevochten en er zijn geen blokkades. De regel "eigen vloten alleen in de Dokring op hetzelfde vak" gaat over eigen vloten buiten de Dokring, niet over vijandige vloten in de Dokring. Een terugtochtcascade eindigt dus nog steeds in de Dokring (verduidelijkt na review Gemini 2).
+- **Claimen in de Dokring:** een hemellichaam in de Dokring blijft na een claim liggen en kan de volgende generatie opnieuw worden geclaimd; de claimende vloot keert terug naar de basis zoals nu. Dit vraagt een uitzondering in statusfase stap 4 (§5) en in §11, Claimen en opbrengst. Claims in de Dokring blijven exclusief: wie het eerst aankomt (§11).
 
 ---
 
@@ -262,11 +266,9 @@ Elk bijzonder schip telt mee voor het maximum van 3 per vloot.
 
 Neutrale schepen passen ook in dit systeem, bijvoorbeeld het Piratenschip als **3-2-piraat** uit de laagdecks.
 
-### 3.4 Kleine regels
+### 3.4 Kleine regels (vervangen)
 
-- **Vloot wisselen kost geen actie.** Schepen ruilen van vloot als onderdeel van de gridactie, wanneer ze in hetzelfde vak liggen.
-- **Terugtrekken kost geen schip.** Wie zich terugtrekt, verliest geen extra schip; de schade die al op zijn schepen ligt, blijft liggen.
-- **Laag 1 blijft zonder combat.** Daar kun je veilig je vloten herschikken.
+Deze voorstellen zijn vervangen door latere besluiten van Martijn: vloot wisselen gebeurt tussen aangrenzende vakken en kost de gridactie (4 en 9-11-2026); terugtrekken volgt de combatregels in deel 1; laag 1 heet de Dokring (9-11-2026). Zie deel 1.
 
 ### 3.5 Open vragen voor Martijn
 

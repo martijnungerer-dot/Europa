@@ -39,7 +39,7 @@ Het voorstel om techs een vaste eigenschap van het schip te maken, is afgewezen:
 Martijn besloot: sommige kapiteins nemen een schip mee, en de brute schepen **4-3 en 3-4 zijn alleen te krijgen via de ontwikkelingsrij**.
 
 - Een kaart met een schip krijgt een nieuw veld **"Schip: X-Y"**, eventueel met een vaste tech.
-- Het schip komt in een vloot naar keuze in de basis of, als de kaart dat zegt, op de grid. De gewone grenzen blijven gelden: maximaal 3 schepen per vloot en het aantal vloten volgens I + D.
+- Het schip komt in een vloot naar keuze in de Dokring of, als de kaart dat zegt, elders op de grid (bijgewerkt na besluit 9-11-2026). De gewone grenzen blijven gelden: maximaal 3 schepen per vloot en het aantal vloten volgens I + D.
 - Het schip blijft na de generatie bij de speler, zoals gekochte schepen. Het verdwijnt als het sneuvelt.
 
 **Waarde van een schip op een kaart** (zie deel 2.5 van het voorstelsdocument):
@@ -94,7 +94,7 @@ Ter indicatie wat alle stapels samen kosten: snelheid 4 (9 + 16 + 20 = 45 geld),
 | IN-het-conglomeraat-l4 | Tech Fabricator Unit → **upgrade** | Tech: eenmalig 2 geld bij een succesvolle claim (16 geld) | **Upgrade (28 geld): elke claim van je vloten in laag 3 levert de unieke actiebonus twee keer.** Besluit 3-11-2026. Voorraad bij level 4: 1, dus één speler heeft hem. |
 | IN-het-conglomeraat-l4 | Engine Monopolie-positie | Schepen −1 geld, hemellichamen +1 opbrengst, afkopen −2 geld | Schepen: **1 geld korting per aankoop op de Scheepswerf**. Rest ongewijzigd. |
 | IN-diepteboorstation-l1 | Persoonlijke winst | Plaats direct 1 schip uit je voorraad op dit hemellichaam | **Besluit 3-11-2026.** Activering: 1 P en een hoofdactie (P-tegel, first-come). (1) Kies een laagdeck tot en met jouw Reach, trek 2 kaarten en kies er 1; het hemellichaam komt op een leeg vakje naar keuze in die laag. Zijn beide kaarten non-kaarten, trek dan opnieuw 2. (2) Neem één schip uit een vloot in de basis; het staat als eigen vloot direct op dat hemellichaam, buiten de beweging om en niet blokkeerbaar. Dit mag ook als je al aan je vlootlimiet zit: het Diepteboorstation is een uitzondering die een vloot boven de limiet mag vormen. Zolang je erboven zit, mag je verder geen nieuwe vloot vormen (verduidelijkt na review Gemini, 4-11-2026; daarna geldt de regel voor schepen boven de vlootlimiet, deel 0.2a). Het schip mag later aansluiten bij een eigen vloot in hetzelfde vak als daar plaats is. |
-| IN-scheepswerf-l1 | Actie | Schip kopen (activering) | **Gridactie: koop tot 3 schepen voor één vloot in de basis** (2-1 en 1-2: 2 geld + 1 materiaal; 2-2: 4 geld + 1 materiaal). **Akkoord Martijn 3-11-2026.** |
+| IN-scheepswerf-l1 | Actie | Schip kopen (activering) | **Gridactie: koop tot 3 schepen voor één vloot; de schepen komen in de Dokring** (besluit 9-11-2026) (2-1 en 1-2: 2 geld + 1 materiaal; 2-2: 4 geld + 1 materiaal). **Akkoord Martijn 3-11-2026.** |
 
 **Tegels met een D-voorwaarde** (bijvoorbeeld "T ≥ 3 D ≥ 2"): de voorwaarden kunnen blijven. D is geen bron van Reach of vloten meer op zichzelf, maar blijft een spoor waar kaarten en tegels als voorwaarde naar kijken. De open audit uit Bijlage A over D≥3 op L3/L4 blijft staan.
 
