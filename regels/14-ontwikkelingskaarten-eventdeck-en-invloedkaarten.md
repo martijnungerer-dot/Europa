@@ -59,7 +59,7 @@ Elke kaart in de rij kent drie uitkomsten: **gekocht** (koper krijgt het effect)
 | **Politici**            | Wetten & bestuur | Brengt een Europa-wet mee; Noodprotocol-manipulatie; missiekaart-interactie                                                      | 5–8           | 2 geld          |
 | **Magnaten**            | Economie         | Een unieke infrastructuur die beter is dan de standaardtegels én waar de eigenaar aan verdient — de kaart mág die regel breken   | 6–9           | 1 materiaal     |
 | **Wetenschappers**      | Sporen           | 2–3 tokens naar keuze; tijdelijke drempelverlaging (koop alsof T + 1)                                                            | 4–6           | 1 tech-token    |
-| **Commandanten**        | Combat           | Vlootbrede slagkracht deze generatie; gratis doorbraak; verdedigingsbonus                                                        | 4–7           | 1 materiaal     |
+| **Commandanten**        | Combat           | Aanval voor je vloten deze generatie; extra aanval in één gevechtsronde; schade negeren                                                        | 4–7           | 1 materiaal     |
 
 Deck-baseline: circa 52 kaarten. Bijlage C bevat daadwerkelijk 51 ontwerpen: Kolonisten 6, Ingenieurs 7, Kapiteins & Piraten 7, Diplomaten 6, Politici 6, Magnaten 7, Wetenschappers 6 en Commandanten 6. De nieuwe P- en combatpersonen uit Bijlage D zijn voorstellen buiten deze telling.
 

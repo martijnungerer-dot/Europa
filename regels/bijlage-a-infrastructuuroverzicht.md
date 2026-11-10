@@ -38,10 +38,10 @@ Categoriekleuren: **Combat** **Economisch** **Manipulatie (concepten)** **Popula
 <p>D ≥ 1</p></td>
 <td>1 Tech</td>
 <td><p>Railgun-sloten</p>
-<p>+1 slagkracht vlootbreed</p>
+<p>+1 aanval voor elk van je vloten</p>
 <p><em>9 geld</em></p></td>
 <td><p>RCS Stuwers</p>
-<p>Win gelijkspel als aanvaller</p>
+<p>Eenmalig: de vloot van dit schip doet direct een extra gridactie om te bewegen</p>
 <p><em>4 geld</em></p></td>
 <td>—</td>
 </tr>
@@ -53,7 +53,7 @@ Categoriekleuren: **Combat** **Economisch** **Manipulatie (concepten)** **Popula
 <p>D ≥ 1</p></td>
 <td>1 Deep Space</td>
 <td><p>Snelle Reactieprotocollen</p>
-<p>Elke bewegingsactie krijgt +1 stap (vlootbreed)</p>
+<p>+1 snelheid voor elk van je vloten (stapelt over L1–L3 tot snelheid 4)</p>
 <p><em>9 geld</em></p></td>
 <td><p>Phase Navigator L1</p>
 <p>Beweeg via 1 niet-bestaande hyperlane-verbinding (eenmalig)</p>
@@ -68,10 +68,10 @@ Categoriekleuren: **Combat** **Economisch** **Manipulatie (concepten)** **Popula
 <p>D ≥ 1</p></td>
 <td>1 Tech</td>
 <td><p>Gevechtscoördinatie AI</p>
-<p>+1 gezamenlijke slagkracht bij 2+ eigen schepen</p>
+<p>+1 aanval voor elke vloot met 3 schepen (tel aan het begin van elke gevechtsronde)</p>
 <p><em>9 geld</em></p></td>
 <td><p>Decoy Suite</p>
-<p>+2 slagkracht bij solo-verdediging</p>
+<p>Eenmalig: verdedigt dit schip als enige schip van zijn vloot, dan +2 verdediging in dat gevecht</p>
 <p><em>4 geld</em></p></td>
 <td>—</td>
 </tr>
@@ -82,9 +82,11 @@ Categoriekleuren: **Combat** **Economisch** **Manipulatie (concepten)** **Popula
 <td>T ≥ 1</td>
 <td>1 Deep Space</td>
 <td>—</td>
-<td>—</td>
+<td><p>Dronehangar</p>
+<p>Eenmalig: plaats een gratis 1-1-drone in de vloot van dit schip, als er plaats is; de drone verdwijnt aan het einde van de generatie</p>
+<p><em>4 geld</em></p></td>
 <td><p>Efficiënte Aandrijving</p>
-<p>Schepen bouwen kost 1 geld minder (permanent)</p>
+<p>1 geld korting per aankoop op de Scheepswerf (permanent)</p>
 <p><em>8 geld</em></p></td>
 </tr>
 <tr class="odd">
@@ -93,13 +95,13 @@ Categoriekleuren: **Combat** **Economisch** **Manipulatie (concepten)** **Popula
 <td>2 geld + 1 mat.</td>
 <td>T ≥ 1</td>
 <td>1 Deep Space</td>
-<td>—</td>
 <td><p>Mijnbouwlaser</p>
-<p>+1 materiaal op het hemellichaam van dit schip</p>
-<p><em>4 geld</em></p></td>
+<p>Elke claim van je vloten levert 1 materiaal extra</p>
+<p><em>9 geld</em></p></td>
+<td>—</td>
 <td><p>Industriële Extractie</p>
-<p>Eerste claim per generatie geeft +1 materiaal extra</p>
-<p><em>8 geld</em></p></td>
+<p>Elke claim van je vloten levert 2 geld extra</p>
+<p><em>10 geld</em></p></td>
 </tr>
 <tr class="even">
 <td><strong>Datacentrum</strong></td>
@@ -145,13 +147,13 @@ Categoriekleuren: **Combat** **Economisch** **Manipulatie (concepten)** **Popula
 | **Naam**              | **Voorwaarde** | **Systeembreed effect**                                                                                                            | **Persoonlijke winst**                                                                                        |
 |-----------------------|----------------|------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|
 | **Pompstation**       | T ≥ 1          | Kies 1 infrastructuurtegel; kan deze generatie niet onderlopen.                                                                    | Voer direct gratis de actie van die tegel uit.                                                                |
-| **Diepteboorstation** | T ≥ 1, D ≥ 1   | Kies een laagdeck (laag ≤ jouw Reach), trek de bovenste kaart en plaats het hemellichaam op een leeg vakje naar keuze in die laag. | Plaats direct 1 schip uit je voorraad op dit hemellichaam — buiten de normale beweging om, niet blokkeerbaar. |
+| **Diepteboorstation** | T ≥ 1, D ≥ 1   | Kies een laagdeck (laag ≤ jouw Reach); het gekozen hemellichaam komt op een leeg vakje naar keuze in die laag. | Activering: 1 P en een hoofdactie. Trek 2 kaarten van het gekozen laagdeck en kies er 1 (twee non-kaarten: trek opnieuw 2). Neem één schip uit een vloot in de basis; het staat als eigen vloot direct op dat hemellichaam, buiten de beweging om en niet blokkeerbaar, ook boven je vlootlimiet (daarna §11, schepen boven de limiet). |
 
 **Standaard actietegel Level 1 (altijd in het spel)**
 
 | **Naam**        | **Aanschaf & voorwaarde** | **Ontw.token** | **Actie**                                                                                                                                      |
 |-----------------|---------------------------|----------------|------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Scheepswerf** | 2 geld + 1 mat. \| T ≥ 1  | 1 Deep Space   | Koop 1 schip (4 geld + 2 materialen). Elke speler mag deze tegel één keer per biedfase activeren — per-speler-limiet in plaats van first-come. |
+| **Scheepswerf** | 2 geld + 1 mat. \| T ≥ 1  | 1 Deep Space   | Gridactie, geen hoofdactie: koop tot 3 schepen voor één vloot (2-1 en 1-2: 2 geld + 1 materiaal; 2-2: 4 geld + 1 materiaal). De schepen komen in de Dokring. Geen limiet per biedfase. Terughalen van schepen die op de Scheepswerf liggen is een gratis gridactie (§11). |
 
 **LEVEL 2 — Verbeterd (5 plekken bij 4 spelers; 7 ontwerpen — selectie per spel)**
 
@@ -187,7 +189,7 @@ Categoriekleuren: **Combat** **Economisch** **Manipulatie (concepten)** **Popula
 <p>D ≥ 2</p></td>
 <td>1 Tech</td>
 <td><p>Verstevigde Romp</p>
-<p>+1 slagkracht vlootbreed (stapelt met L1)</p>
+<p>Elk van je vloten negeert 1 schade per gevechtsronde</p>
 <p><em>16 geld</em></p></td>
 <td><p>Whisperdrive</p>
 <p>Wordt niet tegengehouden door blokkades (eenmalig)</p>
@@ -202,7 +204,7 @@ Categoriekleuren: **Combat** **Economisch** **Manipulatie (concepten)** **Popula
 <p>D ≥ 2</p></td>
 <td>1 Deep Space</td>
 <td><p>Snelle Reactieprotocollen</p>
-<p>Elke bewegingsactie krijgt +1 stap (vlootbreed)</p>
+<p>+1 snelheid voor elk van je vloten (stapelt over L1–L3 tot snelheid 4)</p>
 <p><em>16 geld</em></p></td>
 <td><p>Phase Navigator L2</p>
 <p>Beweeg via 2 niet-bestaande hyperlane-verbindingen (eenmalig)</p>
@@ -217,10 +219,10 @@ Categoriekleuren: **Combat** **Economisch** **Manipulatie (concepten)** **Popula
 <p>D ≥ 2</p></td>
 <td>1 Tech</td>
 <td><p>Reactive Armor</p>
-<p>Negeert eerste +2 vijandelijke bonus-slagkracht (vlootbreed)</p>
+<p>Elk van je vloten negeert in de eerste ronde van een gevecht 1 schade</p>
 <p><em>16 geld</em></p></td>
 <td><p>Schildgenerator</p>
-<p>Telt als 2 schepen bij gelijkspel-verdediging</p>
+<p>Eenmalig: dit schip negeert alle schade in één gevechtsronde, maar doet die ronde zelf geen schade (geen overkill: de rest gaat naar de andere schepen)</p>
 <p><em>8 geld</em></p></td>
 <td>—</td>
 </tr>
@@ -294,7 +296,7 @@ V21-AUDIT — T-toegang hieronder volgt de nieuwe levels. De D≥3-voorwaarden o
 D ≥ 3</td>
 <td>1 Deep Space</td>
 <td><p>Snelle Reactieprotocollen</p>
-<p>Elke bewegingsactie krijgt +1 stap (vlootbreed)</p>
+<p>+1 snelheid voor elk van je vloten (stapelt over L1–L3 tot snelheid 4)</p>
 <p><em>20 geld</em></p></td>
 <td><p>Phase Navigator L3</p>
 <p>Beweeg via 3 niet-bestaande hyperlane-verbindingen (eenmalig)</p>
@@ -309,10 +311,10 @@ D ≥ 3</td>
 D ≥ 3</td>
 <td>1 Tech</td>
 <td><p>Verstevigde Romp</p>
-<p>+1 slagkracht vlootbreed (3e stapellaag)</p>
+<p>Elk van je vloten negeert 1 extra schade per gevechtsronde (stapelt met het Wapendepot: samen 2)</p>
 <p><em>20 geld</em></p></td>
 <td><p>Torpedobay</p>
-<p>+3 slagkracht tijdens deze combat (eenmalig)</p>
+<p>Eenmalig: +2 aanval in één gevechtsronde</p>
 <p><em>12 geld</em></p></td>
 <td>—</td>
 </tr>
@@ -365,13 +367,13 @@ D ≥ 3</td>
 D ≥ 3</td>
 <td>1 Tech + 1 Deep Space</td>
 <td><p>Gevechtscoördinatie AI II</p>
-<p>+2 gezamenlijke slagkracht bij 2+ eigen schepen</p>
+<p>Nog eens +1 aanval voor elke vloot met 3 schepen (stapelt met AI: samen +2)</p>
 <p><em>28 geld</em></p></td>
 <td><p>EMP Burst</p>
-<p>Annuleer alle technologiefiches van 1 vijandelijk schip (eenmalig)</p>
+<p>Eenmalig: de tech van 1 vijandelijk schip werkt dit gevecht niet</p>
 <p><em>16 geld</em></p></td>
 <td><p>Strategisch Commando</p>
-<p>Bij elke activatie mag 1 extra schip gratis mee</p>
+<p>Wint een vloot van jou als aanvaller een gevecht, dan mag die vloot direct een extra gridactie doen om te bewegen; hooguit één keer per beurt</p>
 <p><em>16 geld</em></p></td>
 </tr>
 <tr class="even">
@@ -380,15 +382,15 @@ D ≥ 3</td>
 <td>8 geld + 4 mat.</td>
 <td>T ≥ 9</td>
 <td>1 Invloed + 1 Tech</td>
-<td>—</td>
 <td><p>Fabricator Unit</p>
-<p>Ontvang 2 geld bij succesvolle claim (eenmalig)</p>
-<p><em>16 geld</em></p></td>
+<p>Elke claim van je vloten in laag 3 levert de unieke actiebonus twee keer</p>
+<p><em>28 geld</em></p></td>
+<td>—</td>
 <td><p>Monopolie-positie</p>
-<p>Schepen −1 geld, hemellichamen +1 opbrengst, afkopen ontwikkelingskaart −2 geld</p>
+<p>1 geld korting per aankoop op de Scheepswerf, hemellichamen +1 opbrengst, afkopen ontwikkelingskaart −2 geld</p>
 <p><em>28 geld</em></p></td>
 </tr>
 </tbody>
 </table>
 
-*Progressief principe: hetzelfde infrastructuurtype op L1–L3 houdt dezelfde vlootbrede upgrade; het technologiefiche schaalt per level. Stapelen van gelijksoortige upgrades kan uitsluitend via verschillende levels (Railgun-sloten L1 + Verstevigde Romp L2 + L3 = maximaal +3 slagkracht vlootbreed).*
+*Progressief principe: hetzelfde infrastructuurtype op L1–L3 houdt dezelfde vlootbrede upgrade; het technologiefiche schaalt per level. Stapelen van gelijksoortige upgrades kan uitsluitend via verschillende levels (Railgun-sloten L1 + Gevechtscoördinatie AI L1 + AI II L4 = maximaal +3 aanval voor een vloot van 3; Verstevigde Romp L2 + L3 en Reactive Armor = maximaal 3 schade negeren in de eerste ronde). GEWIJZIGD 10-11-2026: aangepast aan het vlootsysteem (`ontwerp/aanpassingen-kaarten-vloten.md`, deel 1). Mijnbouwlaser en Fabricator Unit zijn upgrades geworden; de Constructiewerf heeft de tech Dronehangar.*

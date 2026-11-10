@@ -26,7 +26,7 @@ Factiebieden gebruikt geld: één munt van 1, 3 of 5 per hoofdactie; meerdere bi
 
 - **1e plaats — Indirect:** +1 invloed (resource), 1 invloedskaart.
 
-- 1e plaats — Actie (kies één): Technological Prowess — gebruik een ontwikkelingskaart uit de tijdlijn met technologievoorwaarden zonder extra resourcekosten; je moet nog steeds aan alle technologievoorwaarden voldoen. Óf Deep Space Integratie — tot de volgende statusfase +1 Deep Space Capacity (tijdelijk, geen permanente verhoging van het D-spoor). Ook met de tijdelijke capaciteit mag een familie nooit meer dan vijf schepen bezitten.
+- 1e plaats — Actie (kies één): Technological Prowess — gebruik een ontwikkelingskaart uit de tijdlijn met technologievoorwaarden zonder extra resourcekosten; je moet nog steeds aan alle technologievoorwaarden voldoen. Óf Deep Space Integratie — tot de volgende statusfase mag je één vloot extra hebben, maar nooit meer dan vijf (tijdelijk, geen permanente verhoging van het D-spoor). Vervalt de extra vloot, dan gaan de schepen die niet meer in een toegestane vloot passen naar de Scheepswerf (§11). GEWIJZIGD 10-11-2026.
 
 - **2e plaats:** kies één — Direct, Indirect, één van de acties, of behoud van de basis ability.
 
@@ -52,7 +52,7 @@ Basis ability: na het terugzetten van beschikbare P naar de vaste voorraad ontva
 
 **Kernmechaniek — Verkenningsmissie (x):** bekijk geheim de bovenste x kaarten van één laagdeck naar keuze (laag ≤ jouw Reach). Kies er één en houd deze verborgen in je hand; leg de rest in dezelfde volgorde terug. Wanneer je zelf een ontdekking doet, mag je de kaart uit je hand spelen in plaats van blind te trekken — de speler bepaalt wat daar ligt en onthult het pas op dat moment. Ongespeelde kaarten gaan mee naar de volgende generatie.
 
-- **1e plaats : Ability:** één bewegingsactie per biedfase krijgt +1 stap.
+- **1e plaats : Ability:** één gridactie per biedfase: de vloot krijgt +1 snelheid (GEWIJZIGD 10-11-2026).
 
 - **1e plaats : Direct:** +2 geld, +2 materialen.
 
@@ -60,9 +60,9 @@ Basis ability: na het terugzetten van beschikbare P naar de vaste voorraad ontva
 
 - **1e plaats : Actie:** Verkenningsmissie (2).
 
-- **2e plaats:** de ability (één bewegingsactie per biedfase +1 stap), plus kies één: +1 Deep Space ontwikkelingstoken, of Verkenningsmissie (1).
+- **2e plaats:** de ability (één gridactie per biedfase +1 snelheid), plus kies één: +1 Deep Space ontwikkelingstoken, of Verkenningsmissie (1).
 
-- **3e plaats (kies één):** +1 geldontwikkelingstoken, of de ability (één bewegingsactie per biedfase +1 stap).
+- **3e plaats (kies één):** +1 geldontwikkelingstoken, of de ability (één gridactie per biedfase +1 snelheid).
 
 **Het Technisch Gilde — As: Invloed (primair) + Technologie & Populatie (secundair)**
 

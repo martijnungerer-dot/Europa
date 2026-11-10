@@ -1,6 +1,6 @@
 # Aanpassingen aan kaarten, tegels en wetten voor het vlootsysteem
 
-**Status:** besloten door Martijn per groep (3 en 4-11-2026), maar nog niet leidend: pas na merge en verwerking in `regels/` en `data/`.
+**Status:** besloten door Martijn per groep (3 en 4-11-2026) en op 10-11-2026 verwerkt in `regels/` (Bijlage A, C en D, §7, §10, §19) en `data/`. Dit document is nu naslag; `regels/` en `data/` zijn leidend.
 **Datum:** 2-11-2026
 **Hoort bij:** `ontwerp/voorstel-beurtstructuur-en-vloten.md`
 

@@ -6,6 +6,7 @@ Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovena
 
 - **Werkende digitale versie als doel, met automatische reviewlus.** Martijn wil een volledig uitgewerkt, speelbaar Europa in de browser en zoveel mogelijk automatisch werk: een taak uitwerken, reviewen en omgekeerd, met Codex en Gemini als reviewers. Martijn beoordeelt liever een bijna uitgewerkt spel dan dat hij elke kaart vanaf nul ontwerpt. Roadmap en workflow in `digitaal/ROADMAP.md`. Goedgekeurd via chat.
 - **Gemini blijft buiten de automatische lus.** De gratis GitHub-app van Gemini bestaat sinds juli 2026 niet meer; een betaalde Google Cloud-versie of een API-koppeling is niet gewenst. Gemini reviewt alleen handmatig via reviewpakketten.
+- **Kaarten, tegels, facties en wetten aangepast aan het vlootsysteem.** De besluiten van 2 t/m 9-11-2026 uit `ontwerp/aanpassingen-kaarten-vloten.md` zijn verwerkt in Bijlage A, C en D, §7, §10, §19 en `data/`. Daarbij de correcties uit de kaartdata-audit: alle 51 ontwikkelingskaarten in `data/` hebben weer hun effecttekst, voorwaarde en afkoop (nieuwe kolom `afkoop`), Senator Voran staat bij de Politici en de verschoven invoer van de Scheepswerf is hersteld. Werk verdeeld met Codex: Codex ontwerpt de hemellichamen-decks.
 - **Claude mag ontwerpvoorstellen zelf oppakken.** Ontwerptaken in de sporen Prototype en Digitaal mag Claude zonder vrijgave per taak uitwerken als voorstel in `ontwerp/`. Wijzigingen in `regels/` en `data/` alleen na akkoord van Martijn; mergen blijft bij Martijn. Goedgekeurd via chat.
 
 ## 2026-11-09
