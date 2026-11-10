@@ -1,6 +1,6 @@
 # 2. Spelstructuur en winnen
 
-Het spel duurt ongeveer 5 generaties; beoogde speelduur circa 4 uur. Elke generatie heeft een opzet, een biedfase met 7 rondes en een statusfase. Het eventdeck escaleert over vroeg, midden en laat. Een moeilijke specialisatie mag rond het einde van generatie 3 al macht opleveren die nog twee generaties bruikbaar is.
+Het spel duurt ongeveer 5 generaties; beoogde speelduur circa 4 uur. Elke generatie heeft een opzet, een biedfase met 5 rondes (per beurt een hoofdactie en een gridactie, §6) en een statusfase. Het eventdeck escaleert over vroeg, midden en laat. Een moeilijke specialisatie mag rond het einde van generatie 3 al macht opleveren die nog twee generaties bruikbaar is.
 
 **Winnen**
 

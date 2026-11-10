@@ -24,7 +24,7 @@ G6 aan het einde van generatie 3 is een moeilijk maar realistisch doel: inkomen 
 | **Laag 2** | ≈ 6–8 geldwaarde     | +2 geld naar de pot                         |
 | **Laag 3** | ≈ 10–14 geldwaarde   | +2 geld naar de pot, plus unieke actiebonus |
 
-Eén schip (8 geldwaarde) verdient zich daarmee terug in 2–3 laag-1-claims of één laag-2-claim plus een restje; laag 3 is de enige plek waar Deep Space écht rijk maakt.
+Een goedkoop schip (4 geldwaarde, §11) verdient zich daarmee terug in één claim in de Dokring; een claim in laag 2 blijft winst, ook als je een goedkoop schip verliest (GEWIJZIGD 2-11-2026; oud: één schip van 8 geldwaarde in 2–3 laag-1-claims); laag 3 is de enige plek waar Deep Space écht rijk maakt.
 
 **Prijsreferentie**
 
@@ -35,7 +35,8 @@ Eén schip (8 geldwaarde) verdient zich daarmee terug in 2–3 laag-1-claims of 
 | **Technologiefiche L1–L4**             | 4 / 8 / 12 / 16 geld  | 4–16           |
 | **Upgrade L1–L4**                      | 9 / 16 / 20 / 28      | 9–28           |
 | **Enginekaart L1–L4**                  | 8 / 16 / 20 / 28      | 8–28           |
-| **Schip**                              | 4 geld + 2 materialen | 8              |
+| **Schip 2-1 / 1-2** (GEWIJZIGD 2-11-2026) | 2 geld + 1 materiaal | 4              |
+| **Schip 2-2**                          | 4 geld + 1 materiaal  | 6              |
 | **Ontwikkelingskaart**                 | 3–10 geld             | 3–10           |
 | **Missiebijdrage links (1e/2e/3e)**    | 12 / 8 / 4 geld       | 4 geld per VP  |
 | **Populatie (referentiewaarde)**       | —                     | 9              |

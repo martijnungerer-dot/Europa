@@ -46,7 +46,7 @@ Elke kaart in de rij kent drie uitkomsten: **gekocht** (koper krijgt het effect)
 
 - **Op de kaart:** een vervalstrip naast de afkoopstrip; deze telt niet mee voor de max-2-regel van de inhoudsvelden.
 
-- **Vervalratio: 30% van het deck (vastgesteld 6-7-2026).** Rekensom: bij 4 spelers × 7 acties passeren ±20 kaarten door de rij van 9 per generatie, waarvan er ±9 aan het einde blijven liggen. Bij 30% vervalkaarten in het deck geeft dat **2–3 vervaleffecten per generatie** — elk een gebeurtenis waar spelers samen op reageren, niet achtergrondruis. Hoger verschuift de rij van markt naar brandweerkazerne.
+- **Vervalratio: 30% van het deck (vastgesteld 6-7-2026).** Rekensom: GEWIJZIGD (31-10-2026) — bij 4 spelers × 5 hoofdacties (plus eventuele extra hoofdacties via Safe Havens) passeren ±15–18 kaarten door de rij van 9 per generatie, waarvan er ±9 aan het einde blijven liggen (oude rekensom: 4 × 7 acties, ±20 kaarten). Bij 30% vervalkaarten in het deck geeft dat **2–3 vervaleffecten per generatie**, met minder aankopen eerder richting 3. TESTBASELINE — Verval is een belangrijke spelmechaniek; meten in de test en pas ingrijpen als het te veel is (besluit 4-11-2026) — elk een gebeurtenis waar spelers samen op reageren, niet achtergrondruis. Hoger verschuift de rij van markt naar brandweerkazerne.
 
 **De acht categorieën**
 
@@ -67,7 +67,7 @@ OPEN — Alle acht categorieën hebben kaartontwerpen. De wetsprocedure is nu va
 
 **Eventdeck**
 
-7 kaarten per generatie op de tijdlijn; per ronde schuift de lijn op en vloeit de waarde van de actieve kaart in de pot. Het deck is de economische ruggengraat van de kolonie en escaleert over drie generatiefasen.
+5 kaarten per generatie op de tijdlijn (GEWIJZIGD 2-11-2026, was 7); per ronde schuift de lijn op en vloeit de waarde van de actieve kaart in de pot. Het doel per generatie blijft ±13–15 geld, dus gemiddeld ±3 geld per kaart. Het deck is de economische ruggengraat van de kolonie en escaleert over drie generatiefasen.
 
 OPEN — Het eventdeck moet nog concreet worden samengesteld, inclusief eventuele Corporatiekaarten. Oud referentiepunt bij 4 spelers: circa 13–15 geld per generatie tegen 16 startonderhoud. Herbereken de gewenste druk met Publieke Werken, nieuwe P-bestedingen, claims en langere sporen; dit is nog geen gevalideerde nieuwe dekkingsnorm.
 
@@ -102,7 +102,7 @@ Factievoorbeeld: vraag een open bod van 5 op een aangewezen factie. Het plaatsen
 ## Invloedskaarten — afzonderlijke kaartsoort
 GEWIJZIGD — De algemene pool uit v20 is vervallen. Invloedskaarten zijn afzonderlijke kaarten voor directe of regelbrekende effecten; zij zijn niet de openbare Incentivemarkeringen. De oude bovenkant-naar-pool, N+2-poolcapaciteit en pooloverloopregels zijn niet meer actief.
 
-Bewaarde ontwerpgrondslag: een resource-effect, een effect op een passend spelmoment en een tactisch Deep Space/combat-effect zijn mogelijke kaartfuncties. De oude verplichte anatomie met drie gebruikslagen en betaling van de onderkant moeten opnieuw worden vastgesteld zonder pool. De handverdeling volgt de vaste procedure hieronder. Gewone spelmomenten gebruiken voorlopig hoogstens één passende kaart; combat gebruikt het vrije venster van §11.
+Bewaarde ontwerpgrondslag: een resource-effect, een effect op een passend spelmoment en een tactisch Deep Space/combat-effect zijn mogelijke kaartfuncties. De oude verplichte anatomie met drie gebruikslagen en betaling van de onderkant moeten opnieuw worden vastgesteld zonder pool. De handverdeling volgt de vaste procedure hieronder. Gewone spelmomenten gebruiken voorlopig hoogstens één passende kaart. In een gevecht speelt elke speler normaal hooguit één invloedskaart per gevechtsronde, open gespeeld, tenzij een kaart zelf zegt dat er meer mag (§11; GEWIJZIGD 2-11-2026, het vrije combatvenster vervalt).
 
 ## Bestaande effecten om te herontwerpen
 Tijdlijn verschuiven (schuif de actieve eventkaart 1 positie terug) — beloont met +1 geldontwikkelingstoken (Econoom). Spelmoment: bij het kopen of afkopen van een ontwikkelingskaart.

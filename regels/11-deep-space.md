@@ -1,129 +1,159 @@
 # 11. Deep Space
 
-**GEWIJZIGD:** *Reach en Movement zijn gesplitst (v19, 7-8-2026, corrigeert 6-7-2026): Reach bepaalt uitsluitend de laagtoegang; Movement is het losstaande stappenbudget (basis 2 per schip) waarmee een schip over het grid beweegt. Samen met het claimsysteem met drie lagen en de hyperlane-/decks-mechaniek (juni 2026) vervangt dit definitief het hex-grid met zones, vrije beweging en audittokens uit A2 (27-4-2026); A2 vervalt als leidend document.*
+**GEWIJZIGD (31-10 t/m 9-11-2026):** *Deze paragraaf is herschreven voor de nieuwe beurtstructuur en het systeem van vloten (voorstel en onderbouwing: `ontwerp/voorstel-beurtstructuur-en-vloten.md` en `ontwerp/aanpassingen-kaarten-vloten.md`). Vervallen zijn: schepen met slagkracht 3 en hits, de vlootcapaciteit van 1–5 schepen op het D-spoor, Reach via D alleen, Movement 2 per schip, bewegen als hoofdactie, het vrije combatvenster en het verdwijnen van hemellichamen in laag 1. In de plaats komen: de Dokring, schepen met aanval en verdediging, vloten van maximaal 3 schepen, het aantal vloten via I + D, snelheid per vloot, de gridactie, het nieuwe gevecht en de Safe Haven.*
 
-Deep Space combineert drie strategische lagen: **vlootbeheer** (hoeveel schepen en hoe sterk), **routing via hyperlanes** (waar kun je langs) en **Reach als bewegingsmaximum** (in welke laag je je schepen mag bewegen). Alle schepen staan **open zichtbaar** op het bord. Conflicten worden direct in de biedfase opgelost; hemellichamen keren uit in de statusfase.
+Deep Space combineert drie strategische lagen: **vlootbeheer** (hoeveel vloten en welke schepen), **routing via hyperlanes** (waar kun je langs) en **Reach** (in welke laag je mag komen). Alle vloten staan **open zichtbaar** op het bord. Gevechten worden direct in de biedfase afgehandeld; hemellichamen keren uit in de statusfase.
 
-**Het grid**
+## Het grid
 
-Het grid bestaat uit drie **rijen (lagen)**. Europa dockt op de **volledige onderrand**: elk vakje in laag 1 is een instappunt voor lanceringen.
+Het grid bestaat uit drie **rijen (lagen)**.
 
-| **Laag**                       | **Vakjes** | **Hemellichamen**          | **Karakter**                                                                                              |
-|--------------------------------|------------|----------------------------|-----------------------------------------------------------------------------------------------------------|
-| **Laag 1 — Veilige Haven**     | 3          | 3 (altijd vol bij opzet)   | Neutraal gebied: geen conflict, geen blokkades. Claims zijn exclusief, eerst gearriverd speler wint claim |
-| **Laag 2 — Strategische Zone** | N + 2      | max N + 2 (worden ontdekt) | Gedeelde aanwezigheid niet mogelijk.                                                                      |
-| **Laag 3 — De Wilde Grens**    | N + 5      | max N + 5 (worden ontdekt) | Grootste beloningen, chokepoints, hoog risico.                                                            |
+| **Laag** | **Vakjes** | **Hemellichamen** | **Karakter** |
+|---|---|---|---|
+| **Laag 1 — De Dokring** | 3 | 3, gelegd bij de opzet; ze blijven het hele spel liggen | Neutraal: geen gevechten, geen blokkades. Vloten van alle spelers mogen samen op één vak staan. Claims zijn exclusief: wie het eerst aankomt, claimt. |
+| **Laag 2 — Strategische Zone** | N + 2 | max N + 2 (worden ontdekt) | Vloten van verschillende spelers kunnen niet samen op één vak staan. |
+| **Laag 3 — De Wilde Grens** | N + 5 | max N + 5 (worden ontdekt) | Grootste beloningen, chokepoints, hoog risico. |
 
 N = aantal spelers. Bij 4 spelers: 3 + 6 + 9 = 18 vakjes.
 
-**Reach — het bewegingsmaximum**
+**De Dokring.** De Dokring heeft een eigen deck van 5 kaarten. Bij de opzet worden er 3 getrokken en op de drie vakjes gelegd; zij blijven het hele spel liggen. Zo start elk spel een beetje anders, maar biedt het wel houvast. Een Safe Haven kan onder de drie zijn, maar hoeft niet (zie Safe Haven).
 
-- Reach bepaalt de hoogste laag waarin een schip mag bewegen, eindigen of vechten.
+**De basis.** De basis van een familie is haar familiebord, of een weergave daarvan naast het grid. De basis is **alleen bereikbaar vanuit de Dokring**: een vloot beweegt tussen de basis en een vakje in de Dokring met één stap.
 
-- Reach 1 vanaf de start; Reach 2 bij T ≥ 3 én D ≥ 2; Reach 3 bij T ≥ 6 én D ≥ 4. Dit is de huidige werkstructuur. Drempels gelden zodra de sporen ze halen; er is geen afzonderlijke ontgrendelactie. Lagere lagen blijven toegankelijk.
+## Reach — tot welke laag je komt
 
-Movement **— het bewegingsbudget**
+- Reach bepaalt de hoogste laag waarin een vloot mag bewegen, eindigen of vechten.
+- **Reach 1** vanaf de start; **Reach 2 bij T ≥ 3 én D ≥ 2**; **Reach 3 bij T ≥ 6 én D ≥ 4**. Drempels gelden zodra de sporen ze halen. Lagere lagen blijven toegankelijk.
 
-- **Elk schip heeft basis-Movement 2.** Eén bewegingsactie verplaatst een schip, of een groep schepen die vanaf hetzelfde vertrekpunt samen naar dezelfde bestemming reist, maximaal Movement stappen via actieve hyperlanes. Bij een lancering geldt de basis als vertrekpunt en telt het instapvakje op de onderrand als stap 1. Movement-verhogingen (upgrades, technologiefiches, invloedkaart-onderkanten, factie-abilities) tellen op bij de basis; voor een groep geldt het Movement van het langzaamste schip.
+## Schepen en vloten
 
-**Hyperlanes en routing**
+**Schepen.** Elk schip heeft een **aanval** en een **verdediging**, genoteerd als aanval-verdediging.
 
-- Elk vakje heeft maximaal **8 verbindingen**: links, rechts, boven, onder en de vier diagonalen.
+| Schip | Aanval-verdediging | Prijs op de Scheepswerf |
+|---|---|---|
+| Aanvaller | **2-1** | 2 geld + 1 materiaal |
+| Verdediger | **1-2** | 2 geld + 1 materiaal |
+| Elite | **2-2** | 4 geld + 1 materiaal |
 
-- Elke hemellichaamkaart toont visueel welke hyperlanes actief zijn: **laag 1 altijd alle 8**, **laag 2: 5–8**, **laag 3: 1–8** — daar ontstaan chokepoints en geïsoleerde knooppunten.
+Bijzondere schepen (zoals 3-1, 1-3, 2-3 en de brute schepen **4-3** en **3-4**) komen alleen via kaarten. De brute schepen zijn alleen via de ontwikkelingsrij te krijgen (prijsband 11–13, §14). Schepen kosten geen onderhoud.
 
-- Twee vakjes zijn alleen verbonden als **beide kaarten** een aansluitende hyperlane tonen. Kaarten worden random gelegd: elk spel een uniek netwerk.
+**Vloten.** Schepen staan altijd in een **vloot** van maximaal **3 schepen**.
 
-- **Lege vakjes** gebruiken de standaard-hyperlanes van het grid (alle 8 open): erlangs bewegen en erop eindigen mag, claimen niet. Een ontdekking op een leeg vakje kan een bestaande route afsluiten.
+**Aantal vloten.** Het aantal vloten dat een familie mag hebben, hangt aan **I én D**:
 
-| **Laag** | **Actieve hyperlanes per kaart**                      |
-|----------|-------------------------------------------------------|
-| Laag 1   | Altijd alle 8 — volledig verbonden                    |
-| Laag 2   | 5 tot 8 — redelijk toegankelijk, enige variatie       |
-| Laag 3   | 1 tot 8 — sterk wisselend, echte chokepoints mogelijk |
+| Vloot | Voorwaarde |
+|---|---|
+| 1 | vanaf de start |
+| 2 | I ≥ 3 én D ≥ 2 |
+| 3 | I ≥ 6 én D ≥ 4 |
+| 4 | I ≥ 8 én D ≥ 7 |
+| 5 | I ≥ 10 én D ≥ 10 |
 
-**Bewegen, ontdekken en lanceren**
+Het absolute maximum is 5 vloten (15 schepen), ook met tijdelijke effecten. D alleen geeft geen Reach en geen vloten; de overige D-niveaus zijn stille stappen die kaarten en tegels als voorwaarde kunnen gebruiken.
 
-- **Bewegen (open actie):** verplaats één schip, of een groep schepen die vanaf hetzelfde vertrekpunt samen naar dezelfde bestemming reist, maximaal movement stappen via actieve hyperlanes. De basis geldt als vertrekpunt voor lanceringen; het instapvakje op de onderrand telt als stap 1.
+**Boven de vlootlimiet.** Sommige effecten mogen een vloot boven de limiet plaatsen (het Diepteboorstation, kapiteins met een schip, §9 en §14). Zolang een familie boven haar limiet zit, mag zij verder geen nieuwe vloot vormen. Valt een tijdelijke extra vloot weg, of passen schepen om een andere reden niet in een toegestane vloot, dan gaan die schepen **naar de Scheepswerf**. Ze blijven van de familie en komen pas terug als er plaats is in een vloot of ruimte voor een nieuwe vloot.
 
-- **Ontdekken:** eindigt je beweging op een leeg vakje, dan mag je als onderdeel van dezelfde actie de bovenste kaart van het laagdeck van die rij trekken en het hemellichaam daar plaatsen. Je schip is direct aanwezig.
+**Techs en upgrades.** Een schip draagt **hooguit 1 technologiefiche**; een vloot dus hooguit 3. Techs blijven eenmalig (§10). Upgrades gelden voor **elke vloot als geheel**, of die nu 1, 2 of 3 schepen heeft: "+1 aanval" geeft de vloot één keer +1. Een verdedigingsbonus voor een vloot werkt als **"de vloot negeert X schade per gevechtsronde"**.
 
-- **Blokkades:** een tegel met vijandelijke schepen kan niet worden gepasseerd — behalve in laag 1, en behalve met de tech Whisperdrive. Je mag er wél je beweging eindigen om aan te vallen.
+## De gridactie
 
-- **Einde generatie:** alle schepen keren terug naar de basis.
+In elke beurt doet een speler naast zijn hoofdactie **één gridactie** (§6). De gridactie is niet verplicht. De speler kiest of hij eerst de hoofdactie of eerst de gridactie doet. Een gridactie is één van de volgende:
 
-**Vloot en schepen**
+- **Bewegen of lanceren:** verplaats één vloot tot haar snelheid in stappen. Een lancering is een beweging vanuit de basis naar de Dokring.
+- **Schepen kopen:** koop bij de Scheepswerf tot 3 schepen voor één vloot (§9). De schepen komen altijd in de **Dokring**, ongeacht Reach. Er is geen limiet per biedfase.
+- **Schepen terughalen:** haal tot 3 schepen van de Scheepswerf terug, gratis, als er plaats voor is. Dit telt mee voor de 3 schepen per gridactie.
+- **Vloot wisselen:** schepen ruilen van vloot tussen twee eigen vloten op **aangrenzende vakken**, of op hetzelfde vak in de Dokring.
 
-- Een schip kost 4 geld + 2 materialen en wordt normaal gekocht via de Scheepswerf (§9). Basisslagkracht 3. D geeft vlootcapaciteit volgens de tabel hieronder, geen gratis schepen. Basis en grid tellen samen. Het absolute maximum is vijf, ook bij tijdelijke bonussen. Na afloop van een tijdelijke bonus worden bestaande schepen niet vernietigd; zolang de vloot boven de geldende capaciteit zit, kunnen er geen schepen bij.
+**Eigen vloten op één vak.** Twee eigen vloten mogen alleen in de Dokring op hetzelfde vak staan.
 
-- Een basisschip kan twee hits dragen en wordt vernietigd zodra het zijn derde hit ontvangt. Bij een verloren conflict krijgt elk betrokken verliezend schip één hit. Overlevenden trekken terug volgens de onderstaande procedure; zij mogen later dezelfde generatie opnieuw bewegen en vechten. Alle resterende hits verdwijnen bij de generatiewisseling.
+## Snelheid en bewegen
 
-- Na een claim keert het schip terug naar de basis en blijft het vlootlid tot het wordt vernietigd door een speler of event.
+- **Snelheid geldt per vloot. De basissnelheid is 1.** Het traagste schip bepaalt de snelheid van de vloot. Snelheidsupgrades (Snelle Reactieprotocollen, InterJovian Motion Systems L1–L3) geven elk +1 voor al je vloten en stapelen: met alle drie is de snelheid maximaal 4. Tijdelijke bonussen (bijvoorbeeld de Prospecteerders) komen daar bovenop.
+- Een vloot beweegt via actieve hyperlanes. Elk vakje heeft maximaal **8 verbindingen**: links, rechts, boven, onder en de vier diagonalen.
+- Elke hemellichaamkaart toont welke hyperlanes actief zijn: **Dokring altijd alle 8**, **laag 2: 5–8**, **laag 3: 1–8**. Twee vakjes zijn alleen verbonden als **beide kaarten** een aansluitende hyperlane tonen. **Lege vakjes** hebben alle 8 open: erlangs bewegen en erop eindigen mag, claimen niet.
+- **Ontdekken:** eindigt je beweging op een leeg vakje, dan mag je als onderdeel van dezelfde gridactie de bovenste kaart van het laagdeck van die rij trekken en daar leggen. Je vloot is direct aanwezig.
+- **Blokkades:** een vak met vijandelijke schepen kan niet worden gepasseerd, behalve in de Dokring en behalve met effecten zoals de Whisperdrive. Je mag er wel je beweging eindigen om aan te vallen.
 
-| **D-niveau**    | **1** | **2** | **3** | **4** | **5** | **6** | **7** | **8** | **9** | **10** |
-|-----------------|-------|-------|-------|-------|-------|-------|-------|-------|-------|--------|
-| Vlootcapaciteit | 1     | 2     | 2     | 3     | 3     | 3     | 4     | 4     | 4     | 5      |
+## Gevechten
 
-D3/D5/D6/D8/D9 hoeven geen eigen spoorbonus te hebben. Thematische personen en infrastructuur kunnen er toegangseisen aan ontlenen; die kaartvoorwaarden worden nog herijkt. Er geldt geen maximum van twee claims per generatie.
+Een gevecht ontstaat **direct in de biedfase** zodra een vloot haar beweging eindigt op een vak in laag 2 of 3 waar een vloot van een andere speler staat. De bewegende vloot is de **aanvaller**. In de Dokring en op een Safe Haven wordt niet gevochten.
 
-**GEWIJZIGD:** *Schepen vervoeren geen populatie meer en lanceren kost geen populatie (wijzigt A2 §7 en Primaire Middelen §2.1). Claimen gebeurt volledig met schepen.*
+**Per gevechtsronde:**
 
-**Conflict**
+1. **Invloedskaarten.** Kaarten worden open gespeeld: een speler zegt dat hij een kaart speelt en draait hem open; daarna mag de ander ook een kaart spelen. Normaal speelt elke speler hooguit **één invloedskaart per ronde**, tenzij een kaart zelf zegt dat er meer mag.
+2. Beide kanten tellen hun **aanval** op, inclusief upgrades en techs.
+3. **Beide kanten doen tegelijk schade** gelijk aan hun totale aanval.
+4. **De ontvanger verdeelt** de schade over zijn eigen schepen, tenzij een kaart of effect dat expliciet doorbreekt. **Geen overkill:** een schip krijgt geen schade meer zodra het genoeg heeft om te sneuvelen; de rest moet naar een ander schip, zolang er schepen zijn. De ontvanger kiest de volgorde. Schade die niemand meer kan krijgen, verdwijnt.
+5. **Aan het einde van de ronde** sneuvelt elk schip met schade gelijk aan of hoger dan zijn **verdediging**.
+6. **Doodt de aanvaller geen enkel schip, dan trekt hij terug.** Anders zegt eerst de aanvaller of hij terugtrekt; **trekt hij terug, dan eindigt het gevecht** en blijft de verdediger staan. Blijft de aanvaller, dan zegt de verdediger of hij terugtrekt. Trekt niemand terug, dan volgt een nieuwe ronde.
 
-- Conflict ontstaat **direct in de biedfase** zodra schepen van meerdere spelers op dezelfde tegel staan (laag 2 en 3).
+Het gevecht eindigt als een kant geen schepen meer heeft of terugtrekt. **Sneuvelen beide vloten in dezelfde ronde, dan blijft het vak leeg** en heeft niemand er een claimpositie. Streefdoel: een gevecht duurt hooguit 2 rondes. TESTBASELINE — of dat lukt, moet uit playtesting blijken.
 
-- **Slagkracht per schip = basis 3 + vlootbrede upgrades + geactiveerde techs.** Totale slagkracht = de som van de ingezette schepen. Voorbeeld: twee schepen met de vlootupgrade Verstevigde Romp: 4 + 4 = 8.
+**Voorbeeld.** De aanvaller heeft 2-1 en 2-2 (aanval 4); de verdediger heeft twee keer 1-2 (aanval 2). De verdediger krijgt 4 schade: beide 1-2's sneuvelen (2 + 2). De aanvaller krijgt 2 schade en kiest: 1 op de 2-1 (sneuvelt) en 1 op de 2-2 (overleeft met 1 schade). De aanvaller wint met een 2-2 die 1 schade draagt.
 
-- De hoogste totale slagkracht wint. Bij gelijkspel wint de verdediger, tenzij een expliciet effect dit doorbreekt. Ieder verliezend schip ontvangt één hit; vernietig eerst schepen die daardoor hun vernietigingsgrens bereiken. Handel daarna de terugtocht van de overlevenden af.
+**Doorbraak:** wint de aanvaller, dan mag hij na afhandeling van een eventuele terugtochtcascade met de resterende stappen van dezelfde beweging doorreizen of blijven. Aanwezigheid legt een claimpositie vast; de opbrengst volgt in de statusfase.
 
-- Doorbraak: wint de aanvaller, dan mag hij na volledige afhandeling van de terugtochtcascade met de resterende stappen van dezelfde bewegingsactie doorreizen of blijven. Aanwezigheid legt een claimpositie vast; de gewone opbrengst volgt pas in de statusfase.
+**Dodelijkheid.** Met alleen basisschepen is een gevecht hard en meestal na één ronde beslist. Dat is bedoeld; kaarten, techs en upgrades maken het werkbaarder.
 
 ## Terugtocht en nieuwe conflicten
-De overlevende schepen van een verliezende familie blijven als vloot bijeen, tenzij een effect splitsing toestaat. De verliezer kiest een positie in de direct lagere laag: 3 → 2 of 2 → 1. Verlies stuurt een vloot niet automatisch naar de basis.
 
-Staat daar een andere familie in een conflictlaag, dan begint onmiddellijk een nieuw conflict. De terugtrekkende vloot is aanvaller, de aanwezige vloot verdediger. De nieuwe verliezer krijgt hits en trekt opnieuw een laag terug.
+De overlevende schepen van een terugtrekkende vloot blijven als vloot bijeen, tenzij een effect splitsing toestaat. De vloot gaat naar een positie in de **direct lagere laag**: 3 → 2 of 2 → Dokring. Terugtrekken kost geen extra schip; schade die al op de schepen ligt, blijft liggen.
 
-De normale neerwaartse cascade eindigt in laag 1, waar geen combat plaatsvindt. Daarna wordt de oorspronkelijke actie hervat. Schepen blijven op de grid tot de normale generatiewisseling, een claimterugkeer of een expliciet kaarteffect.
+Staat op die positie een vloot van een andere speler in laag 2, dan begint onmiddellijk een nieuw gevecht. De terugtrekkende vloot is aanvaller, de aanwezige vloot verdediger. De cascade eindigt in de Dokring, waar niet wordt gevochten. Daarna wordt de oorspronkelijke actie hervat.
 
 OPEN — Nog vastleggen welke lagere posities bereikbaar zijn: via actieve hyperlanes, via aangrenzing of via een noodroute wanneer geen verbinding bestaat. Geen automatische basisvlucht invoeren als oplossing.
 
-## Combat als eigen kaartvenster
-TESTPROCEDURE — Open vóór de definitieve slagkrachtvergelijking een combatvenster. Betrokken families spelen passende invloedskaarten en geldige persoons-/systeemeffecten. Handel ieder effect volledig af vóór het volgende. Passen mag; na een nieuw effect van een ander mag een speler opnieuw reageren. Wanneer alle gerechtigden achtereenvolgens passen, sluit het venster. Iedere nieuwe botsing opent een nieuw venster.
+## Schade en herstel
 
-Er geldt geen algemene limiet van één kaart per conflict of op de totale cascade. Handverbruik is een beoogde prijs. Expliciete kaarten mogen extra schade, directe vernietiging, achtervolging, splitsing, derde partijen en afwijkende terugtochtrichtingen toestaan. De basisregel blijft neerwaarts; kaartteksten mogen die doorbreken. Concrete voorrang tussen tegenstrijdige effecten moet nog worden geschreven.
-
-Voorbeeld: A verslaat B in laag 3. B neemt hits en trekt naar C in laag 2. B valt C daar direct aan; verliest B, dan krijgt B opnieuw hits en trekt verder naar laag 1. Wint B, dan trekt C terug. Pas daarna vervolgt A de oorspronkelijke actie.
+- Schade blijft op een schip liggen tot de volgende generatie en verdwijnt in statusfase stap 9. Schade wordt bijgehouden met **schademarkers** naast of onder het beschadigde schip, zodat zichtbaar blijft welk schip schade heeft, ook bij bewegen en wisselen.
+- **Herstel in de basis:** een vloot in de basis herstelt vanzelf **één schip per beurt** volledig. Dit kost geen actie.
+- **Herstel op de Scheepswerf:** een schip dat één beurt op de Scheepswerf ligt, is volledig hersteld.
+- Techs en ontwikkelingskaarten kunnen ook herstel geven.
 
 ## Ketens als ontwerprichtlijn
-Een hoofdactie kan via volledig afgehandelde effecten en expliciete triggers vervolgacties openen. Kosten, voorwaarden en bestaande gebruiksrechten blijven gelden, tenzij een kaart ze doorbreekt. Ketens hoeven niet kort te zijn; meet eerst de investering, interactie, beurtduur en mogelijke herhaling. Voeg alleen een rem toe voor een concreet vastgesteld probleem. Militaire personen en tactische kaartconcepten staan in Bijlage D.
 
-**Claimen en opbrengst**
+Een actie kan via volledig afgehandelde effecten en expliciete triggers vervolgacties openen. Kosten, voorwaarden en bestaande gebruiksrechten blijven gelden, tenzij een kaart ze doorbreekt. Ketens hoeven niet kort te zijn; meet eerst de investering, interactie, beurtduur en mogelijke herhaling. Voeg alleen een rem toe voor een concreet vastgesteld probleem. Militaire personen en tactische kaartconcepten staan in Bijlage D.
 
-- Wie bij aanvang van de **statusfase** als enige met schepen op een hemellichaam ligt, claimt het: de opbrengst wordt uitgekeerd en het hemellichaam verdwijnt van het bord — **in alle lagen**; het vakje wordt weer leeg (alle 8 hyperlanes open) en het structurele inkomen vloeit naar de pot. Niet-geclaimde hemellichamen blijven liggen. De laag-1-rij zelf blijft het hele spel de vaste instaprand; omdat er geen laag-1-deck is, wordt laag 1 gaandeweg een open doorgangszone.
+## Claimen en opbrengst
 
+- Wie bij aanvang van de **statusfase** als enige met schepen op een hemellichaam in laag 2 of 3 ligt, claimt het: de opbrengst wordt uitgekeerd en het hemellichaam verdwijnt; het vakje wordt weer leeg (alle 8 hyperlanes open) en het structurele inkomen vloeit naar de pot. Niet-geclaimde hemellichamen blijven liggen.
+- **In de Dokring** claimt wie het eerst op een hemellichaam is aangekomen. Een hemellichaam in de Dokring **blijft na de claim liggen** en kan de volgende generatie opnieuw worden geclaimd.
+- Een vloot die claimt, keert terug naar de basis.
 - Hemellichamen zijn de **primaire bron van persoonlijk inkomen en ontwikkelingstokens** (alle sporen behalve populatie).
+- **Alleen aanwezigheid** telt: het aantal schepen heeft geen invloed op de beloning zelf.
 
-**De hemellichamen-decks**
+## Safe Haven
 
-Elke ontdekking (via ontdekkingstocht, event- of ontwikkelingskaart) trekt de bovenste kaart van het laagdeck. Decks bevatten ook non-kaarten — geen hemellichaam maar een ander effect — wat ontdekken zelf al een risico/beloning-keuze maakt.
+Een Safe Haven is een bijzondere kaart op het grid. Elke Safe Haven-kaart heeft een eigen naam, met als ondertitel "Safe Haven".
 
-| **Deck**        | **Hemellichaam-kaarten** | **Non-kaarten** | **Non-kaart effect**                                                    |
-|-----------------|--------------------------|-----------------|-------------------------------------------------------------------------|
-| **Laag 2 deck** | 90%                      | 10%             | Voegt een ontwikkelingskaart of event toe aan de tijdlijn, of is blanco |
-| **Laag 3 deck** | 70%                      | 30%             | Voegt een ontwikkelingskaart of event toe aan de tijdlijn, of is blanco |
+- **Een hoofdactie in plaats van een claim.** Komt een vloot aan op een Safe Haven waar nog geen eigen vloot van die speler ligt, dan doet die speler **direct een extra hoofdactie**. De vloot moet haar beweging **elders zijn begonnen**. Een vloot die blijft liggen, krijgt in volgende beurten geen actie; om de actie opnieuw te krijgen, moet de vloot eerst weg en daarna terugkomen. Er is geen maximum per generatie.
+- **Ketens zijn toegestaan.** Levert de extra hoofdactie een extra gridactie op, dan mag die naar een volgende Safe Haven leiden.
+- **Geen gevechten.** Vloten van verschillende spelers mogen er samen liggen; een vloot kan zich er verschuilen.
+- **Vrijplaats voor handel.** Elke Safe Haven-kaart noemt **welke ruil** daar mag: bijvoorbeeld techs ruilen (1 tegen 1, zonder bijbetaling voor het levelverschil), resources ruilen of iets anders. Alleen **de actieve speler** mag een ruil voorstellen, met een speler wiens vloot op dezelfde Safe Haven ligt; **hooguit één ruil per beurt**, en alleen de ruil die op de kaart staat. Ruilen kost geen hoofdactie of gridactie. **Beide spelers betalen** per ruil aan de gemeenschapspot: 1 geld in de Dokring, 2 in laag 2, 3 in laag 3, tenzij de kaart iets anders zegt (besluit 10-11-2026).
+- **Laag 2 en 3:** Safe Havens zitten in de laagdecks en verschijnen gemiddeld **driekwart keer per generatie**. Zij verdwijnen aan het einde van de generatie, met een vervalclausule (bijvoorbeeld: wordt een piratenbasis, of een mislukt experiment) en een afkoopclausule. OPEN — De vorm van verval en afkoop (geld, materialen, invloed of een tech inleveren) moet nog per kaart worden ontworpen.
+- **In de Dokring** is een Safe Haven permanent: geen verval, hij blijft het hele spel liggen.
 
-Alle getrokken kaarten zijn direct openbaar — volledige informatie voor iedereen. Een hemellichaamkaart toont links de bonus voor de winnende speler en rechts het structurele inkomen dat naar de gemeenschapspot gaat bij inname.
+## De hemellichamen-decks
 
-**Opbrengst per laag**
+Elke ontdekking (via een gridactie, een event- of een ontwikkelingskaart) trekt de bovenste kaart van het laagdeck. Decks bevatten ook non-kaarten — geen hemellichaam maar een ander effect — en Safe Havens.
 
-| **Laag**   | **Opbrengst winnende speler**                                                                                               | **Opbrengst gemeenschapspot** | **Verdwijnt na inname?**                           |
-|------------|-----------------------------------------------------------------------------------------------------------------------------|-------------------------------|----------------------------------------------------|
-| **Laag 1** | Materialen, óf een ontwikkelingstoken (T/D/G naar keuze), óf direct geld                                                    | Geen — te dichtbij Europa     | Ja — het vakje wordt leeg (alle 8 hyperlanes open) |
-| **Laag 2** | Combinatie geld + materialen, of specifieke ontwikkeling (bijv. beschikbare tech)                                           | Structureel inkomen           | Ja                                                 |
-| **Laag 3** | Combinatie van inkomen + familiebordontwikkeling + unieke actiebonus (bijv. extra factiebieding, extra infrastructuuractie) | Structureel inkomen           | Ja                                                 |
+| **Deck** | **Samenstelling** |
+|---|---|
+| **Dokring** | 5 kaarten, waarvan er bij de opzet 3 worden gelegd |
+| **Laag 2** | Hemellichamen en Safe Havens, plus ±10% non-kaarten |
+| **Laag 3** | Hemellichamen en Safe Havens, plus ±30% non-kaarten |
 
-- **Alleen aanwezigheid** van een schip bij aanvang van de statusfase triggert de opbrengst — het aantal schepen op het hemellichaam heeft geen invloed op de beloning zelf (wel op wie een eventueel conflict wint).
+Non-kaarten voegen een ontwikkelingskaart of event toe aan de tijdlijn, of zijn blanco. Het aandeel Safe Havens volgt uit het streefdoel van driekwart keer per generatie: aandeel ≈ 0,75 gedeeld door het verwachte aantal ontdekkingen per generatie in laag 2 en 3 samen. OPEN — De laagdecks moeten nog concreet worden ontworpen (§18).
+
+Alle getrokken kaarten zijn direct openbaar. Een hemellichaamkaart toont links de bonus voor de winnende speler en rechts het structurele inkomen dat naar de gemeenschapspot gaat bij inname.
+
+## Opbrengst per laag
+
+| **Laag** | **Opbrengst winnende speler** | **Opbrengst gemeenschapspot** | **Verdwijnt na inname?** |
+|---|---|---|---|
+| **Dokring** | Materialen, óf een ontwikkelingstoken (T/D/G naar keuze), óf direct geld | Geen — te dicht bij Europa | Nee — blijft liggen en kan elke generatie opnieuw worden geclaimd |
+| **Laag 2** | Combinatie geld + materialen, of specifieke ontwikkeling (bijv. beschikbare tech) | Structureel inkomen | Ja |
+| **Laag 3** | Combinatie van inkomen + familiebordontwikkeling + unieke actiebonus (bijv. extra factiebieding, extra infrastructuuractie) | Structureel inkomen | Ja |
 
 - Richting: sommige hemellichaamkaarten bevatten **VP** — deze kaarten leveren dan minder overige resources (§2).
-
 - Geclaimde hemellichamen in laag 2 en 3 dragen structureel bij aan de gemeenschapspot (startpunt: 2 geld).

@@ -1,5 +1,7 @@
 # 17. Consolidatienotities
 
+ITERATIE 23 (in uitwerking, besluiten 31-10 t/m 9-11-2026) — Nieuwe beurtstructuur: 5 rondes met per beurt een hoofdactie en een gridactie (§5, §6). Nieuw systeem van schepen en vloten met aanval en verdediging, vloten van maximaal 3 schepen, het aantal vloten via I + D, Reach via T + D, snelheid per vloot (basis 1), de Dokring als permanente laag 1 met de basis als familiebord, de Safe Haven en een nieuwe gevechtsprocedure (§11). De Scheepswerf werkt met een gridactie zonder limiet (§9). Voorstel en onderbouwing in `ontwerp/voorstel-beurtstructuur-en-vloten.md`; de aanpassing van kaarten, tegels, facties en wetten (`ontwerp/aanpassingen-kaarten-vloten.md`) volgt in een apart pull request.
+
 ITERATIE 22 — Permanente wetten zijn geïntegreerd. Europa Verenigd, de openbare agenda, open I-stemkracht, gesloten invloed, legitimiteit, uitslag, timing en duur zijn vastgesteld. Elf wetkaarten vormen de eerste testset. Tijdelijke wetten, Vrienden in het Volk, Juridisch Vetorecht, Wetsblokkade en afwijkende Politici-stemrondes blijven geparkeerd voor afzonderlijk herontwerp.
 
 V21 is de actuele ontwerpstand. De oudere consolidatienotities hieronder beschrijven de geschiedenis en kunnen inmiddels vervangen regels noemen (zoals de invloedpool of G7/16). Gebruik voor spelen en ontwerpen de huidige hoofdstukken, niet de historische formuleringen.

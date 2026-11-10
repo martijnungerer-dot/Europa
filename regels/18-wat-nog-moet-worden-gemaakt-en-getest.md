@@ -25,7 +25,7 @@ I en bestaande politieke middelen: binnen wetten zijn de rollen nu gescheiden �
 
 Incentives: open factiebod 5 inpassen in het gesloten all-pay-bieden; tellen en afhandelen bij plaatsingen in de statusfase; overlap van meerdere Incentives op één actie. De kernvervulling is gesloten: zodra één aangewezen familie de gevraagde bordactie uitvoert, wordt het contract afgehandeld.
 
-Combat: leg de legale terugtochtpositie vast wanneer geen lagere hyperlane bestaat. Schrijf voorrang, derde-partijdeelname, tegenstrijdige gelijkspelwinsten en eventuele cycli uit met concrete kaarten. Beperk ketens niet op voorhand.
+Combat: GEWIJZIGD (2-11-2026) — de gevechtsprocedure is herschreven in §11 (gelijktijdige schade, geen overkill, terugtrekken, één invloedskaart per ronde). Nog open: leg de legale terugtochtpositie vast wanneer geen lagere hyperlane bestaat. Schrijf voorrang, derde-partijdeelname, tegenstrijdige gelijkspelwinsten en eventuele cycli uit met concrete kaarten. Beperk ketens niet op voorhand.
 
 Populatie: structurele basisverhogingen zijn maximaal 3; tijdelijke P en reset zijn gesloten. Nog toetsen: timing Kolonistenraad-bonus na de reset en onderhoud op vaste populatie. Pompstation-gratisacties moeten zeggen of een andere P-kost wordt kwijtgescholden.
 
@@ -46,7 +46,7 @@ Noodprotocol en claims: exacte tekortdrempels, omvang uitval, herstelprijs en co
 ## E. Tests en kalibratie — na het sluiten van de noodzakelijke procedures
 Begin klein, vóór zware berekeningen: (1) groei G/T/D per generatie met huidige bronnen; (2) een technische keten inclusief kosten en blokkering; (3) een combatcascade met een specialist en generalist; (4) Incentives met verschillende inzetten en plaatsing in de statusfase; (5) P-keuzes tussen Publieke Werken en bijzondere personen/plaatsen. Log ook mislukte investeringen, wachttijd en onbenutte middelen.
 
-Speel daarna een volledige partij met vier spelers. Meet de circa vier uur speelduur, zeven hoofdacties, inkomsten, onderhoud, claimfrequentie, VP per route en het moment waarop specialisatie echt loont. Herprijs en begrens alleen waar de metingen een concreet probleem laten zien. De oude budgettabellen zijn geen vervanging voor deze test.
+Speel daarna een volledige partij met vier spelers. Meet de circa vier uur speelduur, vijf hoofdacties en vijf gridacties per generatie (ook het aantal extra hoofdacties via Safe Havens), de lengte van gevechten (streefdoel hooguit 2 rondes), inkomsten, onderhoud, claimfrequentie, VP per route en het moment waarop specialisatie echt loont. Herprijs en begrens alleen waar de metingen een concreet probleem laten zien. De oude budgettabellen zijn geen vervanging voor deze test.
 
 ## F. Bewust later of nog te kiezen
 Escalerend ontwikkelingsdeck, Deep Ancestry Vault, Mozaïek Decreet, genetische identiteitsscore en telgen zijn bewaarde ideeën, geen vereisten voor de eerste complete kernversie. Telgen blijven onafhankelijk van familieborden en worden pas na playtesting opnieuw overwogen. Overbevolkingsstraffen, tijdelijke wetten, Vrienden in het Volk, Juridisch Vetorecht, Wetsblokkade en afwijkende Politici-stemrondes blijven geparkeerd. Er wordt nu geen algemene claimlimiet, combatkaartlimiet of Incentiveschaarste toegevoegd.
