@@ -85,7 +85,7 @@ Een gevecht ontstaat **direct in de biedfase** zodra een vloot haar beweging ein
 3. **Beide kanten doen tegelijk schade** gelijk aan hun totale aanval.
 4. **De ontvanger verdeelt** de schade over zijn eigen schepen, tenzij een kaart of effect dat expliciet doorbreekt. **Geen overkill:** een schip krijgt geen schade meer zodra het genoeg heeft om te sneuvelen; de rest moet naar een ander schip, zolang er schepen zijn. De ontvanger kiest de volgorde. Schade die niemand meer kan krijgen, verdwijnt.
 5. **Aan het einde van de ronde** sneuvelt elk schip met schade gelijk aan of hoger dan zijn **verdediging**.
-6. **Doodt de aanvaller geen enkel schip, dan trekt hij terug.** Anders mag eerst de aanvaller zeggen of hij terugtrekt, daarna de verdediger. Trekt niemand terug, dan volgt een nieuwe ronde.
+6. **Doodt de aanvaller geen enkel schip, dan trekt hij terug.** Anders zegt eerst de aanvaller of hij terugtrekt; **trekt hij terug, dan eindigt het gevecht** en blijft de verdediger staan. Blijft de aanvaller, dan zegt de verdediger of hij terugtrekt. Trekt niemand terug, dan volgt een nieuwe ronde.
 
 Het gevecht eindigt als een kant geen schepen meer heeft of terugtrekt. **Sneuvelen beide vloten in dezelfde ronde, dan blijft het vak leeg** en heeft niemand er een claimpositie. Streefdoel: een gevecht duurt hooguit 2 rondes. TESTBASELINE — of dat lukt, moet uit playtesting blijken.
 
@@ -129,7 +129,7 @@ Een Safe Haven is een bijzondere kaart op het grid. Elke Safe Haven-kaart heeft 
 - **Een hoofdactie in plaats van een claim.** Komt een vloot aan op een Safe Haven waar nog geen eigen vloot van die speler ligt, dan doet die speler **direct een extra hoofdactie**. De vloot moet haar beweging **elders zijn begonnen**. Een vloot die blijft liggen, krijgt in volgende beurten geen actie; om de actie opnieuw te krijgen, moet de vloot eerst weg en daarna terugkomen. Er is geen maximum per generatie.
 - **Ketens zijn toegestaan.** Levert de extra hoofdactie een extra gridactie op, dan mag die naar een volgende Safe Haven leiden.
 - **Geen gevechten.** Vloten van verschillende spelers mogen er samen liggen; een vloot kan zich er verschuilen.
-- **Vrijplaats voor handel.** Spelers met een vloot op dezelfde Safe Haven mogen techs ruilen, 1 tegen 1, zonder bijbetaling voor het levelverschil. **Beide spelers betalen** per ruil aan de gemeenschapspot: 1 geld in de Dokring, 2 in laag 2, 3 in laag 3.
+- **Vrijplaats voor handel.** Spelers met een vloot op dezelfde Safe Haven mogen techs ruilen, 1 tegen 1, zonder bijbetaling voor het levelverschil. **Beide spelers betalen** per ruil aan de gemeenschapspot: 1 geld in de Dokring, 2 in laag 2, 3 in laag 3. OPEN — Moment, actiekost en limiet van een ruil zijn nog niet besloten. Voorstel: ruilen is een vrije handeling tijdens de eigen beurt van een van beide spelers, zolang beide vloten er liggen; hooguit één ruil per speler per beurt.
 - **Laag 2 en 3:** Safe Havens zitten in de laagdecks en verschijnen gemiddeld **driekwart keer per generatie**. Zij verdwijnen aan het einde van de generatie, met een vervalclausule (bijvoorbeeld: wordt een piratenbasis, of een mislukt experiment) en een afkoopclausule. OPEN — De vorm van verval en afkoop (geld, materialen, invloed of een tech inleveren) moet nog per kaart worden ontworpen.
 - **In de Dokring** is een Safe Haven permanent: geen verval, hij blijft het hele spel liggen.
 

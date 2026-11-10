@@ -36,7 +36,7 @@ Legitimiteit blijft een afzonderlijk politiek middel en is niet via de pot-ruil 
 
 **Rechterkant — persoonlijk (geen VP, geen legitimiteitstoken)**
 
-- De rechterkant biedt **versnellers van je eigen speelstijl**: concrete bordvoordelen met korting die aansluiten op wat een speler toch al doet — bijvoorbeeld een schip voor 6 in plaats van 8 geld, factiepositie-voordeel of korting op ontwikkelingskaarten.
+- De rechterkant biedt **versnellers van je eigen speelstijl**: concrete bordvoordelen met korting die aansluiten op wat een speler toch al doet — bijvoorbeeld een aankoop op de Scheepswerf met 2 geld korting, direct uitgevoerd als onderdeel van de bijdrage (de schepen komen in de Dokring; GEWIJZIGD 9-11-2026, was een schip voor 6 in plaats van 8 geld), factiepositie-voordeel of korting op ontwikkelingskaarten.
 
 - Rechterkant-betalingen geven **geen VP**, maar wel een direct en zeker bordvoordeel.
 
