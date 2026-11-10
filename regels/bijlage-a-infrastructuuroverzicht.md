@@ -192,7 +192,7 @@ Categoriekleuren: **Combat** **Economisch** **Manipulatie (concepten)** **Popula
 <p>Elk van je vloten negeert 1 schade per gevechtsronde</p>
 <p><em>16 geld</em></p></td>
 <td><p>Whisperdrive</p>
-<p>Wordt niet tegengehouden door blokkades (eenmalig)</p>
+<p>Eenmalig: de vloot van dit schip passeert een blokkade</p>
 <p><em>8 geld</em></p></td>
 <td>—</td>
 </tr>

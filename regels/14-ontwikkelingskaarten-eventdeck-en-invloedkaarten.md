@@ -20,7 +20,7 @@ Ontwikkelingskaarten zijn personen die normaal één generatie impact hebben. Ri
 
 **Kopen en afkopen**
 
-- **Kopen:** betaal de koopprijs — het geld gaat naar de bank. Prijsbanden (baseline): klein 3–4, middel 5–7, groot 8–10. Kaarten met populatietokens zitten in de hoogste band (1 populatie = 9 geldwaarde).
+- **Kopen:** betaal de koopprijs — het geld gaat naar de bank. Prijsbanden (baseline): klein 3–4, middel 5–7, groot 8–10, zeer groot 11–13 (alleen kaarten met een brute schip 4-3 of 3-4; GEWIJZIGD 2-11-2026). Kaarten met populatietokens zitten in de hoogste band (1 populatie = 9 geldwaarde).
 
 - **Afkopen:** betaal koopprijs − 2 (minimum 2), verwijder de kaart uit de rij en ontvang de afkoopbonus. **Afkoopgeld gaat naar de gemeenschapspot** — thematisch betaalt de kolonie het personage om te vertrekken.
 
@@ -54,12 +54,12 @@ Elke kaart in de rij kent drie uitkomsten: **gekocht** (koper krijgt het effect)
 |-------------------------|------------------|----------------------------------------------------------------------------------------------------------------------------------|---------------|-----------------|
 | **Kolonisten**          | Populatie        | +1 tijdelijke of structurele populatie — de enige P-bron naast de Kolonistenraad                                                 | 8–10          | 1 geld          |
 | **Ingenieurs**          | Upgrades & techs | Brengt een vlootbrede upgrade mee (buiten voorraad en blokkering om), of plaatst gratis een basistech op een schip               | 6–9           | 1 tech-token    |
-| **Kapiteins & Piraten** | Deep Space       | Leg een hemellichaam over een bestaand niet-geactiveerd systeem, mét schip; blokkade-brekers, verwilderende kapers, premiejagers | 5–8           | 1 invloed       |
+| **Kapiteins & Piraten** | Deep Space       | Leg een hemellichaam over een bestaand niet-geactiveerd systeem, mét schip; blokkade-brekers, verwilderende kapers, premiejagers | 5–8; met een brute schip 11–13 | 1 invloed       |
 | **Diplomaten**          | Facties          | +1 biedingstier op één factie (2e telt als 1e); tiebreak-winst; gratis factie-ability                                            | 5–7           | 1 invloed       |
 | **Politici**            | Wetten & bestuur | Brengt een Europa-wet mee; Noodprotocol-manipulatie; missiekaart-interactie                                                      | 5–8           | 2 geld          |
 | **Magnaten**            | Economie         | Een unieke infrastructuur die beter is dan de standaardtegels én waar de eigenaar aan verdient — de kaart mág die regel breken   | 6–9           | 1 materiaal     |
 | **Wetenschappers**      | Sporen           | 2–3 tokens naar keuze; tijdelijke drempelverlaging (koop alsof T + 1)                                                            | 4–6           | 1 tech-token    |
-| **Commandanten**        | Combat           | Aanval voor je vloten deze generatie; extra aanval in één gevechtsronde; schade negeren                                                        | 4–7           | 1 materiaal     |
+| **Commandanten**        | Combat           | Aanval voor je vloten deze generatie; extra aanval in één gevechtsronde; schade negeren; een tech op een schip | 5–9 | 1 materiaal     |
 
 Deck-baseline: circa 52 kaarten. Bijlage C bevat daadwerkelijk 51 ontwerpen: Kolonisten 6, Ingenieurs 7, Kapiteins & Piraten 7, Diplomaten 6, Politici 6, Magnaten 7, Wetenschappers 6 en Commandanten 6. De nieuwe P- en combatpersonen uit Bijlage D zijn voorstellen buiten deze telling.
 
@@ -115,6 +115,6 @@ Wetsblokkade — GEPARKEERD HERONTWERP. De oude werking verwees naar tijdelijke 
 
 Barometerimpuls (vul een linkerkant-missiepositie zonder VP toe te kennen aan de speler zelf) — beloont met +1 legitimiteitstoken (Institutionalist). Spelmoment: bij een missiekaart-bijdrage.
 
-Deze vijf effectteksten zijn behouden als herontwerpvoorraad, niet als alsnog speelbare pool. Voorbeelden voor tactische effecten: Movement, slagkracht, schade, routecontrole en terugtocht. Timing, kosten, afleggen, hergebruik en eventuele plaatsingslimieten moeten op de nieuwe kaartvorm worden geschreven.
+Deze vijf effectteksten zijn behouden als herontwerpvoorraad, niet als alsnog speelbare pool. Voorbeelden voor tactische effecten: snelheid, aanval, schade, routecontrole en terugtocht. Timing, kosten, afleggen, hergebruik en eventuele plaatsingslimieten moeten op de nieuwe kaartvorm worden geschreven.
 
 Handprocedure: iedere familie start met 2 invloedskaarten. Iedere generatie trekt zij 1 kaart, plus eventuele extra kaarten door speciale effecten. Kaarten mogen worden bewaard. Aan het einde van de generatie, tijdens de voorbereiding van de volgende fase, geldt een handlimiet van 5; overtollige kaarten worden afgelegd. Er is geen openbare invloedskaartenpool of markt en dus ook geen aparte verversregel. Denktank, Gilde, Koerier Renn en Koeriersdienst blijven mogelijke extra trekbronnen. Incentives worden niet uit dit deck getrokken.
