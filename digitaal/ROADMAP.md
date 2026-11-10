@@ -50,7 +50,7 @@ Airtable-taak → auteur maakt branch + pull request
 ```
 
 1. **Rollen per taak.** Elke taak heeft één auteur (Claude of Codex); de ander reviewt. **Gemini** reviewt alleen handmatig: bij grote ontwerpstukken maakt Claude een zelfstandig reviewpakket dat Martijn in Gemini plakt (besluit 10-11-2026; de gratis GitHub-app van Gemini bestaat sinds juli 2026 niet meer).
-2. **Automatisch reviewen.** Codex reviewt al automatisch elke pull request die wordt geopend of "klaar voor review" wordt gezet (instelling in de Codex-omgeving van het team). Is Claude de reviewer (bij werk van Codex), dan plaatst Claude de review in het pull request. Pull requests worden alleen als concept geopend als er nog niet gereviewd moet worden.
+2. **Automatisch reviewen.** Codex reviewt elke pull request automatisch zodra Martijn automatische reviews aanzet in de Codex-instellingen (chatgpt.com → Codex → Settings → Code review). Tot dan, en als extra zekerheid, plaatst de auteur na het openen van de pull request zelf het commentaar `@codex review`; dat werkt altijd. Is Claude de reviewer (bij werk van Codex), dan plaatst Claude de review in het pull request. Pull requests worden alleen als concept geopend als er nog niet gereviewd moet worden.
 3. **Verwerken.** De auteur beantwoordt elke bevinding: verwerkt, of met reden niet verwerkt. Hooguit 2 rondes review en verwerking; daarna gaat het naar Martijn.
 4. **Ontwerpkeuzes gaan naar Martijn.** Reviewers signaleren, Martijn beslist. Nieuwe ideeën gaan naar "Goede ideeën".
 5. **Bundelen voor Martijn.** Ontwerpwerk (kaarten, testregels) komt per deck of per onderwerp in één pull request met een overzichtstabel, zodat Martijn een bijna uitgewerkt geheel beoordeelt in plaats van losse kaarten.

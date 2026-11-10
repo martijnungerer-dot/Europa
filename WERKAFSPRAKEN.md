@@ -8,7 +8,7 @@ Deze afspraken gelden voor iedereen die aan Europa werkt: Martijn, Claude, ChatG
 | --- | --- | --- |
 | **Eigenaar en beslisser** | Martijn | Bepaalt wat er gebeurt en keurt elke wijziging goed of af |
 | **Auteur** | Claude of ChatGPT, per taak één | Schrijft het voorstel als pull request |
-| **Reviewer** | De andere auteur (Claude of ChatGPT); Gemini later, via Gemini CLI | Controleert voorstellen op fouten, tegenstrijdigheden en gevolgen elders |
+| **Reviewer** | De andere auteur (Claude of ChatGPT); Gemini handmatig via een reviewpakket | Controleert voorstellen op fouten, tegenstrijdigheden en gevolgen elders |
 
 ## De gouden regel
 
@@ -63,7 +63,7 @@ Deze afspraken gelden voor iedereen die aan Europa werkt: Martijn, Claude, ChatG
 Elke pull request wordt gereviewd door een andere AI dan de auteur.
 
 - **Verplicht** bij pull requests die `regels/` of `data/` wijzigen, bij ontwerptaken en bij code. **Optioneel** bij routinewerk aan de werkwijze.
-- **Automatisch:** Codex reviewt elke pull request die wordt geopend of "klaar voor review" wordt gezet. Is Codex de auteur, dan reviewt Claude. Een pull request die nog niet gereviewd moet worden, wordt als concept geopend.
+- **Automatisch:** Codex reviewt pull requests van Claude: automatisch als dat in de Codex-instellingen aanstaat, en anders na het commentaar `@codex review`, dat de auteur na het openen plaatst. Is Codex de auteur, dan reviewt Claude. Een pull request die nog niet gereviewd moet worden, wordt als concept geopend.
 - **Gemini** reviewt alleen handmatig: bij grote ontwerpstukken maakt Claude een zelfstandig reviewpakket dat Martijn in Gemini plakt (besluit 10-11-2026).
 - De reviewer plaatst zijn bevindingen in het pull request: botsingen met andere paragrafen, verdwenen tekst, gewijzigde ID's, fouten in code of tests en afwijkingen van de werkafspraken.
 - De reviewer signaleert ontwerpkeuzes maar beoordeelt ze niet; dat is aan Martijn.
