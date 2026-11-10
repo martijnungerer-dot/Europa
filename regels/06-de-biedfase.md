@@ -1,6 +1,13 @@
 # 6. De biedfase
 
-De biedfase heeft 7 rondes met één hoofdactie per speler per ronde. Technische subacties, Incentives en kaarttriggers volgen hun eigen expliciete rechten; zij voegen niet vanzelf extra hoofdacties toe. Combat heeft een afzonderlijk kaartvenster (§11).
+GEWIJZIGD (31-10-2026) — De biedfase heeft **5 rondes** (was 7). Bewegen en lanceren zijn geen hoofdactie meer: elke beurt bevat **één hoofdactie en één gridactie**. Voorstel en onderbouwing: `ontwerp/voorstel-beurtstructuur-en-vloten.md`.
+
+**De beurt.** In elke ronde doet elke speler in beurtvolgorde één beurt. Een beurt bestaat uit:
+
+- **één hoofdactie** (hieronder), en
+- **één gridactie** (§11): één vloot bewegen of lanceren, schepen kopen of terughalen bij de Scheepswerf, of schepen van vloot wisselen.
+
+De speler kiest of hij eerst de hoofdactie of eerst de gridactie doet. De gridactie is niet verplicht. Technische subacties, Incentives en kaarttriggers volgen hun eigen expliciete rechten; zij voegen niet vanzelf extra hoofdacties of gridacties toe. Gevechten volgen de procedure in §11.
 
 **Gesloten acties (verborgen tot de statusfase)**
 
@@ -14,8 +21,6 @@ GEPARKEERD — Gesloten factie-acties uitvoeren. Er bestaan op dit moment geen f
 
 - Ontwikkelingskaart kopen of afkopen (§14; gekochte en afgekochte kaarten worden direct vervangen).
 
-- Schepen lanceren of verplaatsen op de Deep Space grid; ontdekken van hemellichamen (§11).
-
 - Infrastructuur activeren met geld/materialen, of een populatie-actie op infrastructuur uitvoeren (§9).
 
 - Een upgrade, technologiefiche of enginekaart kopen via infrastructuur (§10).
@@ -28,11 +33,15 @@ GEPARKEERD — Gesloten factie-acties uitvoeren. Er bestaan op dit moment geen f
 
 - Ruilen met de gemeenschapspot (vaste conversie, geeft geen bijdragescore).
 
+GEWIJZIGD — "Schepen lanceren of verplaatsen op de Deep Space grid; ontdekken van hemellichamen" is geen hoofdactie meer; dit is nu de gridactie (§11).
+
 Publieke Werken — besteed 1 P en één hoofdactie voor de vaste opbrengst uit §9.
 
 Open factiebod van 5 voor een Incentive — plaats een legaal bod als hoofdactie; het contract vraagt plaatsen, niet winnen. De aansluiting op gesloten biedingen staat hieronder expliciet als uitwerking.
 
-Zonder hoofdactie: technische subacties volgens T (§10), Incentiveplaatsing tijdens de eigen beurt in elke fase (§14), en een passende invloedskaart volgens het eigen spelmoment. Voor gewone invloedskaartmomenten blijft maximaal één kaart per moment de voorlopige basis; deze limiet geldt niet voor combat. De algemene invloedkaartenpool vervalt.
+**Extra hoofdacties.** Een vloot die aankomt op een Safe Haven geeft de speler direct een extra hoofdactie (§11).
+
+Zonder hoofdactie: technische subacties volgens T (§10), Incentiveplaatsing tijdens de eigen beurt in elke fase (§14), en een passende invloedskaart volgens het eigen spelmoment. Voor gewone invloedskaartmomenten blijft maximaal één kaart per moment de voorlopige basis. In een gevecht speelt elke speler normaal hooguit één invloedskaart per gevechtsronde (§11). De algemene invloedkaartenpool vervalt.
 
 **Open bod en gesloten biedingen — TESTBASELINE (besluit 6-10-2026, zie BESLUITEN.md)**
 

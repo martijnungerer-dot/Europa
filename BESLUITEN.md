@@ -4,9 +4,13 @@ Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovena
 
 ## 2026-11-10
 
+- **Werkende digitale versie als doel, met automatische reviewlus.** Martijn wil een volledig uitgewerkt, speelbaar Europa in de browser en zoveel mogelijk automatisch werk: een taak uitwerken, reviewen en omgekeerd, met Codex en Gemini als reviewers. Martijn beoordeelt liever een bijna uitgewerkt spel dan dat hij elke kaart vanaf nul ontwerpt. Roadmap en workflow in `digitaal/ROADMAP.md`. Goedgekeurd via chat.
+- **Gemini blijft buiten de automatische lus.** De gratis GitHub-app van Gemini bestaat sinds juli 2026 niet meer; een betaalde Google Cloud-versie of een API-koppeling is niet gewenst. Gemini reviewt alleen handmatig via reviewpakketten.
 - **Claude mag ontwerpvoorstellen zelf oppakken.** Ontwerptaken in de sporen Prototype en Digitaal mag Claude zonder vrijgave per taak uitwerken als voorstel in `ontwerp/`. Wijzigingen in `regels/` en `data/` alleen na akkoord van Martijn; mergen blijft bij Martijn. Goedgekeurd via chat.
 
 ## 2026-11-09
+
+- **Beurtstructuur, vloten en combat (31-10 t/m 9-11-2026).** Verwerkt in §2, §3, §5, §6, §9 en §11; volledige besluitenlijst en onderbouwing in `ontwerp/voorstel-beurtstructuur-en-vloten.md`. Kern: 5 rondes met per beurt een hoofdactie en een gridactie; schepen 2-1, 1-2 en 2-2 (2 geld + 1 materiaal, 2-2 voor 4 geld + 1 materiaal, geen onderhoud); vloten van maximaal 3 schepen; aantal vloten via I + D (maximaal 5), Reach via T + D; snelheid per vloot, basis 1, met de drie snelheidsupgrades permanent maximaal 4 (tijdelijke bonussen, zoals de Prospecteerders, komen daar bovenop); gelijktijdige schade zonder overkill, eerst de aanvaller beslist over terugtrekken, één invloedskaart per gevechtsronde; laag 1 heet de Dokring en is permanent, de basis is het familiebord; de Safe Haven; de Scheepswerf zonder limiet per biedfase. De economie blijft gelijk; de tijdlijn krijgt 5 eventkaarten van gemiddeld ±3 geld.
 
 - **Eerst een digitale versie, daarna een fysiek prototype.** De digitale versie is niet langer een apart spoor naast het fysieke prototype, maar komt eerst. Redenen: wijzigen is snel (niets opnieuw printen), spelers kunnen thuis testen, en een AI kan meespelen en testen. Simulaties (bijvoorbeeld duizenden partijen om de balans te meten) komen zo binnen bereik. Het fysieke prototype volgt later. Menselijke playtests blijven nodig om te zien of het spel leuk is. Goedgekeurd via chat.
 
