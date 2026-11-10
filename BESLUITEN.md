@@ -2,10 +2,11 @@
 
 Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovenaan. Voorstellen die nog niet zijn bevestigd staan onder "Openstaande voorstellen".
 
-## 2026-11-10 (roadmap)
+## 2026-11-10
 
 - **Werkende digitale versie als doel, met automatische reviewlus.** Martijn wil een volledig uitgewerkt, speelbaar Europa in de browser en zoveel mogelijk automatisch werk: een taak uitwerken, reviewen en omgekeerd, met Codex en Gemini als reviewers. Martijn beoordeelt liever een bijna uitgewerkt spel dan dat hij elke kaart vanaf nul ontwerpt. Roadmap en workflow in `digitaal/ROADMAP.md`. Goedgekeurd via chat.
 - **Gemini blijft buiten de automatische lus.** De gratis GitHub-app van Gemini bestaat sinds juli 2026 niet meer; een betaalde Google Cloud-versie of een API-koppeling is niet gewenst. Gemini reviewt alleen handmatig via reviewpakketten.
+- **Claude mag ontwerpvoorstellen zelf oppakken.** Ontwerptaken in de sporen Prototype en Digitaal mag Claude zonder vrijgave per taak uitwerken als voorstel in `ontwerp/`. Wijzigingen in `regels/` en `data/` alleen na akkoord van Martijn; mergen blijft bij Martijn. Goedgekeurd via chat.
 
 ## 2026-11-09
 

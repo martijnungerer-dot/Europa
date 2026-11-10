@@ -42,6 +42,7 @@ Deze afspraken gelden voor iedereen die aan Europa werkt: Martijn, Claude, ChatG
 2. **Beslissingsmatrix.**
    - *Routine*: een AI mag de taak zelf oppakken als er acceptatiecriteria zijn.
    - *Ontwerp*: pas oppakken na de status "Klaar voor uitvoering" door Martijn.
+   - *Uitzondering voor Claude (besluit 10-11-2026):* Claude mag ontwerptaken in de sporen Prototype en Digitaal zelf oppakken en uitwerken **als voorstel in `ontwerp/`**, zonder vrijgave per taak. Wijzigingen in `regels/` en `data/` alleen na akkoord van Martijn. Martijn kiest wat in het spel komt.
    - Nieuwe ideeën gaan alleen naar de tabel "Goede ideeën".
    - Mergen blijft altijd bij Martijn.
 3. **Escalatie.** Raakt een routinetaak onderweg aan het ontwerp, stop dan en leg het voor aan Martijn.
