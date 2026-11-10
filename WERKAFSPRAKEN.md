@@ -60,12 +60,16 @@ Deze afspraken gelden voor iedereen die aan Europa werkt: Martijn, Claude, ChatG
 
 ## Kruisreview
 
-Zolang Gemini niet als reviewer is aangesloten, reviewen Claude en ChatGPT elkaars pull requests.
+Elke pull request wordt gereviewd door een andere AI dan de auteur.
 
-- **Verplicht** bij pull requests die `regels/` of `data/` wijzigen en bij ontwerptaken. **Optioneel** bij routinewerk aan de werkwijze.
-- De reviewer plaatst zijn bevindingen als opmerking in het pull request: botsingen met andere paragrafen, verdwenen tekst, gewijzigde ID's en afwijkingen van de werkafspraken.
+- **Verplicht** bij pull requests die `regels/` of `data/` wijzigen, bij ontwerptaken en bij code. **Optioneel** bij routinewerk aan de werkwijze.
+- **Automatisch:** Codex reviewt elke pull request die wordt geopend of "klaar voor review" wordt gezet. Gemini reviewt via de GitHub-app Gemini Code Assist zodra die is geïnstalleerd. Een pull request die nog niet gereviewd moet worden, wordt als concept geopend.
+- De reviewer plaatst zijn bevindingen in het pull request: botsingen met andere paragrafen, verdwenen tekst, gewijzigde ID's, fouten in code of tests en afwijkingen van de werkafspraken.
 - De reviewer signaleert ontwerpkeuzes maar beoordeelt ze niet; dat is aan Martijn.
-- Martijn vraagt de review aan en merget.
+- **De auteur verwerkt:** elke bevinding wordt verwerkt of met een reden beantwoord. Hooguit 2 rondes review en verwerking; daarna zet de auteur de taak op "Wacht op Martijn".
+- Martijn merget.
+
+Zie ook `digitaal/ROADMAP.md` (workflow).
 
 ## Taal
 
