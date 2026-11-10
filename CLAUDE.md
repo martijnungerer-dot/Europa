@@ -4,7 +4,7 @@
 
 ## Taken en prioriteit
 
-De regels staan in `WERKAFSPRAKEN.md` (paragraaf "Welke taak pak je op?"). Kort: pak alleen taken op waarvoor jij als uitvoerder staat, met de hoogste prioriteit en zonder openstaande blokkade. Routinetaken met acceptatiecriteria mag je zelf oppakken; ontwerptaken pas na de status "Klaar voor uitvoering" door Martijn. Zet de taak na het pull request op "Wacht op Martijn".
+De regels staan in `WERKAFSPRAKEN.md` (paragraaf "Welke taak pak je op?"). Kort: pak alleen taken op waarvoor jij als uitvoerder staat, met de hoogste prioriteit en zonder openstaande blokkade. Routinetaken met acceptatiecriteria mag je zelf oppakken; ontwerptaken pas na de status "Klaar voor uitvoering" door Martijn. Uitzondering: ontwerptaken in de sporen Prototype en Digitaal mag je zelf oppakken als voorstel in `ontwerp/`; `regels/` en `data/` alleen na akkoord van Martijn. Zet de taak na het pull request op "Wacht op Martijn".
 
 ## Git
 

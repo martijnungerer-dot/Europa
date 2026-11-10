@@ -2,6 +2,10 @@
 
 Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovenaan. Voorstellen die nog niet zijn bevestigd staan onder "Openstaande voorstellen".
 
+## 2026-11-10
+
+- **Claude mag ontwerpvoorstellen zelf oppakken.** Ontwerptaken in de sporen Prototype en Digitaal mag Claude zonder vrijgave per taak uitwerken als voorstel in `ontwerp/`. Wijzigingen in `regels/` en `data/` alleen na akkoord van Martijn; mergen blijft bij Martijn. Goedgekeurd via chat.
+
 ## 2026-11-09
 
 - **Eerst een digitale versie, daarna een fysiek prototype.** De digitale versie is niet langer een apart spoor naast het fysieke prototype, maar komt eerst. Redenen: wijzigen is snel (niets opnieuw printen), spelers kunnen thuis testen, en een AI kan meespelen en testen. Simulaties (bijvoorbeeld duizenden partijen om de balans te meten) komen zo binnen bereik. Het fysieke prototype volgt later. Menselijke playtests blijven nodig om te zien of het spel leuk is. Goedgekeurd via chat.
