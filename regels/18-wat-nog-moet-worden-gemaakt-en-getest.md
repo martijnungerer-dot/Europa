@@ -27,7 +27,7 @@ Incentives: open factiebod 5 inpassen in het gesloten all-pay-bieden; tellen en 
 
 Combat: GEWIJZIGD (2-11-2026) — de gevechtsprocedure is herschreven in §11 (gelijktijdige schade, geen overkill, terugtrekken, één invloedskaart per ronde). Nog open: leg de legale terugtochtpositie vast wanneer geen lagere hyperlane bestaat. Schrijf voorrang, derde-partijdeelname, tegenstrijdige gelijkspelwinsten en eventuele cycli uit met concrete kaarten. Beperk ketens niet op voorhand.
 
-Populatie: structurele basisverhogingen zijn maximaal 3; tijdelijke P en reset zijn gesloten. Nog toetsen: timing Kolonistenraad-bonus na de reset en onderhoud op vaste populatie. Pompstation-gratisacties moeten zeggen of een andere P-kost wordt kwijtgescholden.
+Populatie: structurele basisverhogingen zijn maximaal 3; tijdelijke P en reset zijn gesloten. TESTBASELINE (14-12-2026): Kolonistenraad-P komt in stap 9 na de reset, onderhoud geldt alleen over de vaste voorraad en een Pompstation-gratisactie scheldt een P-kost niet kwijt. Meten in de playtest.
 
 Bouw/techniek: volgorde van subacties en triggers, extra bouwen via kaarten versus de cap van twee, upgrade-stapeling over levels en de uitzonderlijk lagere voorwaarden van P-infrastructuur helder houden.
 

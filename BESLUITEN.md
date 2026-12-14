@@ -4,6 +4,7 @@ Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovena
 
 ## 2026-12-14
 
+- **Populatie-timing (TESTBASELINE).** Alle tijdelijke P uit de Kolonistenraad komt in stap 9 na de reset; onderhoud geldt alleen over de vaste voorraad; een Pompstation-gratisactie scheldt een P-kost niet kwijt. Verwerkt in §7, §9, §12 en §18. Goedgekeurd via chat.
 - **Beurtvolgorde en Incentives.** De beurtvolgorde blijft totale invloed (I-spoor plus ingezette losse invloed); Incentives zijn de enige andere eigen I-mechaniek. Verwerkt in §5. Goedgekeurd via chat.
 - **Incentives vervallen niet.** Een contract blijft liggen tot het is afgehandeld; de eigenaar mag het weghalen om een nieuw contract te plaatsen. Het maximum per generatie en tegelijk open ruimt contracten vanzelf op. Verwerkt in §14. Goedgekeurd via chat.
 - **Ketenvolgorde.** Eerst een lopend effect volledig afhandelen, daarna een volgende aankoop of trigger. Verwerkt in §10. Goedgekeurd via chat.

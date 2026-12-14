@@ -34,7 +34,7 @@ Factiebieden gebruikt geld: één munt van 1, 3 of 5 per hoofdactie; meerdere bi
 
 **De Kolonistenraad — As: Populatie (primair) + Invloed (secundair)**
 
-Basis ability: na het terugzetten van beschikbare P naar de vaste voorraad ontvangt de winnaar +1 tijdelijke P voor de volgende biedfase. Dit is geen structurele basisverhoging. Ongebruikte tijdelijke P verdwijnt bij de daaropvolgende generatiewisseling (§19).
+Basis ability: na het terugzetten van beschikbare P naar de vaste voorraad ontvangt de winnaar +1 tijdelijke P voor de volgende biedfase. Dit is geen structurele basisverhoging. Ongebruikte tijdelijke P verdwijnt bij de daaropvolgende generatiewisseling (§19). TESTBASELINE (14-12-2026): alle tijdelijke P uit de Kolonistenraad, ook die van de 2e en 3e plaats (Vrienden in de Vakbond), wordt pas in statusfase stap 9 na de reset bijgeschreven en geldt voor de volgende biedfase.
 
 - **1e plaats — Direct:** +1 invloed (resource).
 
