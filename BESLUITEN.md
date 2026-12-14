@@ -2,6 +2,13 @@
 
 Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovenaan. Voorstellen die nog niet zijn bevestigd staan onder "Openstaande voorstellen".
 
+## 2026-12-14
+
+- **Beurtvolgorde en Incentives.** De beurtvolgorde blijft totale invloed (I-spoor plus ingezette losse invloed); Incentives zijn de enige andere eigen I-mechaniek. Verwerkt in §5. Goedgekeurd via chat.
+- **Incentives vervallen niet.** Een contract blijft liggen tot het is afgehandeld; de eigenaar mag het weghalen om een nieuw contract te plaatsen. Het maximum per generatie en tegelijk open ruimt contracten vanzelf op. Verwerkt in §14. Goedgekeurd via chat.
+- **Ketenvolgorde.** Eerst een lopend effect volledig afhandelen, daarna een volgende aankoop of trigger. Verwerkt in §10. Goedgekeurd via chat.
+- **Terugtocht.** Een terugtrekkende vloot gaat naar een positie in de direct lagere laag (3 naar 2, 2 naar Dokring); de terugtrekkende speler kiest, hyperlanes zijn niet nodig. Verwerkt in §11. Goedgekeurd via chat.
+
 ## 2026-11-10
 
 - **Werkende digitale versie als doel, met automatische reviewlus.** Martijn wil een volledig uitgewerkt, speelbaar Europa in de browser en zoveel mogelijk automatisch werk: een taak uitwerken, reviewen en omgekeerd, met Codex en Gemini als reviewers. Martijn beoordeelt liever een bijna uitgewerkt spel dan dat hij elke kaart vanaf nul ontwerpt. Roadmap en workflow in `digitaal/ROADMAP.md`. Goedgekeurd via chat.

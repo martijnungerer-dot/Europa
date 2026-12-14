@@ -95,7 +95,9 @@ GEWIJZIGD — Het I-spoor maakt gewenste bordacties aantrekkelijk voor andere fa
 
 Iedere bereikte drempel vervangt de lagere kwaliteit: een familie hoeft geen slechtere bonuskwaliteit te gebruiken. De markeringen zijn publiek en niet schaars. De vier drempels worden later over het beoogde I-spoor van maximaal ongeveer 10 verdeeld; dat is kalibratie van de spoorlengte, geen open vraag over bonuskwaliteit of capaciteit.
 
-De besproken looptijd is één generatie. OPEN — Schrijf exact uit wanneer een contract vervalt, hoe plaatsingen in de statusfase meetellen en wanneer de plaatsingsrechten voor de nieuwe generatie resetten. Bewaak daarbij zowel het generatiemaximum als het maximum tegelijk open. Leg ook vast wie de bonus boven de inzet uitbetaalt, hoe meerdere Incentives op dezelfde actie afwikkelen en welk moment de bonuskwaliteit vastzet.
+BESLOTEN (14-12-2026, via chat) — Contracten vervallen niet: een Incentive blijft liggen tot hij is afgehandeld of door de eigenaar wordt weggehaald. De eigenaar mag zijn eigen contract altijd verwijderen om een nieuw contract te kunnen plaatsen. Het maximum per generatie en het maximum tegelijk open (zie tabel) ruimen contracten vanzelf op; er is geen vervaldatum. Het plaatsingsrecht per generatie wordt in statusfase stap 9 hersteld.
+
+OPEN — Nog vast te leggen: wie de bonus boven de inzet uitbetaalt, hoe meerdere Incentives op dezelfde actie afwikkelen en welk moment de bonuskwaliteit vastzet. Deze punten worden bij de eerste playtest bepaald.
 
 Factievoorbeeld: vraag een open bod van 5 op een aangewezen factie. Het plaatsen is de prestatie, niet de latere winst. Wetten kunnen thematisch een doel zijn; welke wetgevingshandeling telt en wanneer deze vervuld is, wordt bij het wettenontwerp bepaald. Dit is een expliciete vervolgnotitie.
 

@@ -17,7 +17,7 @@ De hoogste bereikte compressieversie vervangt de lagere: T2–T4 één fiche-sub
 
 Een brede technische subactie koopt een upgrade, technologiefiche of enginekaart via een legale infrastructuur. Alle geld-, materiaal-, voorraad-, activerings- en toegangsvoorwaarden blijven gelden. Zij vervangt de hoofdactiekost van die aankoop; zij koopt, lanceert of beweegt geen schip. De hoofdactie en expliciete ketentriggers leveren de verdere context.
 
-OPEN — Leg bij de timingcontrole vast waar de subactie precies binnen een lopend effect mag worden ingevoegd; gebruik voorlopig de ketenvolgorde: eerst het lopende effect volledig afhandelen, daarna een volgende aankoop of trigger. T4 en T7 hoeven geen gedrukte bonus te hebben. T9 opent Level 4; het geeft niet vanzelf een derde subactie.
+**Ketenvolgorde (besloten 14-12-2026, via chat):** eerst wordt het lopende effect volledig afgehandeld; daarna volgt een volgende aankoop of trigger. Een technische subactie wordt dus nooit binnen een lopend effect ingevoegd. T4 en T7 hoeven geen gedrukte bonus te hebben. T9 opent Level 4; het geeft niet vanzelf een derde subactie.
 
 Infrastructuur is de toegangspoort tot onderstaande drie aanschafsoorten. Normaal worden zij als open hoofdactie gekocht; T of een expliciet kaart-/factie-effect kan die aankoop als subactie toestaan.
 
