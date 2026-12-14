@@ -17,7 +17,7 @@ De gemeenschapspot is de collectieve schatkist van de kolonie; de stand is altij
 | **Kostenpost**      | **Berekening**               | **Voorbeeld (4 spelers, start)** |
 |---------------------|------------------------------|----------------------------------|
 | **Factieonderhoud** | 5 geld vast per generatie    | 5 geld                           |
-| **Populatie**       | 1 geld per populatie (basis) | 8 geld                           |
+| **Populatie**       | 1 geld per populatie (basis); alleen over de vaste voorraad, tijdelijke P kost geen onderhoud (TESTBASELINE, 14-12-2026) | 8 geld                           |
 | **Infrastructuur**  | 1 geld per level per tegel   | 3 ankertegels L1 = 3 geld        |
 
 **GEWIJZIGD:** *Infrastructuuronderhoud volgt het Noodprotocol-document (1 geld per level per tegel) en vervangt de oudere formule uit het Economisch Fundament (3 geld + 1 materiaal per tegel).*

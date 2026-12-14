@@ -1,6 +1,6 @@
 # Voorstel: timing en onderhoud van populatie (P)
 
-**Status:** voorstel, geen besluit. Niets hieruit staat in `regels/`. **Datum:** 14-12-2026. **Auteur:** Claude. **Hoort bij:** Open procedure 7 (populatie-timing), `regels/18` regel "Populatie".
+**Status:** akkoord van Martijn op A, B en C (14-12-2026, via chat); verwerkt als TESTBASELINE in `regels/`. **Datum:** 14-12-2026. **Auteur:** Claude. **Hoort bij:** Open procedure 7 (populatie-timing), `regels/18` regel "Populatie".
 
 ## 1. Wat is al vastgesteld (niet opnieuw bespreken)
 
