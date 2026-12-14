@@ -1,0 +1,339 @@
+#!/usr/bin/env python3
+"""Rekenmodel voor het VP-voorstel van Europa (eerste orde, geen volledige spelsimulatie).
+
+Wat dit model WEL doet
+- Per route (Econoom, Expansionist, Institutionalist, Diplomaat) een partij van 4 spelers en 5 generaties
+  nabootsen op het niveau van VP-bronnen: missiebijdrage, Deep Space-claims, politiek (wetstemming),
+  Publieke Werken, eventueel factiepunten, en de eindtelling van de sporen.
+- Laten zien hoe het VP-voorstel zich verhoudt tot de doelen van Martijn: meerdere winnende tactieken
+  en een spannende eindstand.
+
+Wat dit model NIET doet
+- Geen echte spelregels uitvoeren (acties, kaarten, gevechten). De Monte Carlo-simulator uit fase 6 van de
+  roadmap vervangt dit model.
+- De routeprofielen hieronder zijn AANNAMES, grotendeels afgeleid uit §15 (routebudgetten, streefprofielen).
+  Ze zijn niet gevalideerd. Lees de uitkomsten daarom als verhoudingen en gevoeligheden, niet als balans.
+
+Gebruik: python3 vp_model.py [--tafels 20000] [--seed 1]
+Alleen de standaardbibliotheek is nodig.
+"""
+import argparse
+import copy
+import math
+import random
+import statistics
+
+GENS = 5
+ROUTES = ["Econoom", "Expansionist", "Institutionalist", "Diplomaat"]
+TRACKS = ["G", "T", "D", "I"]
+TRACK_MAX = {"G": 9, "T": 9, "D": 10, "I": 10}
+
+# ---------------------------------------------------------------- aannames per route
+# Spoorniveau aan het einde van generatie 5: (gemiddelde, standaardafwijking).
+# Bron: streefprofielen in §15 (specialist G6 einde gen 3, T8 einde 3-4, D10 einde 4; generalist G3-4, T3-5, D2-4),
+# doorgetrokken tot gen 5.
+END_LEVELS = {
+    "Econoom":          {"G": (8.0, 1.0), "T": (4.5, 1.0), "D": (3.5, 1.0), "I": (3.0, 1.0)},
+    "Expansionist":     {"G": (4.0, 1.0), "T": (7.0, 1.0), "D": (7.5, 1.5), "I": (3.0, 1.0)},
+    "Institutionalist": {"G": (3.5, 1.0), "T": (4.0, 1.0), "D": (3.0, 1.0), "I": (7.5, 1.2)},
+    "Diplomaat":        {"G": (4.0, 1.0), "T": (4.0, 1.0), "D": (3.0, 1.0), "I": (8.5, 1.0)},
+}
+
+# Geld per generatie dat de route kan inzetten (§15: gen 1 = 22; gen 2-3 uit de historische routebudgetten;
+# gen 4-5 doorgetrokken). Aanname: niet gevalideerd.
+BUDGET = {
+    "Econoom":          [22, 16, 22, 28, 32],
+    "Expansionist":     [22, 13, 16, 22, 28],
+    "Institutionalist": [22, 7, 8, 9, 10],
+    "Diplomaat":        [22, 10, 12, 16, 18],
+}
+# Aandeel van het budget dat de route aan de missiekaart kan besteden.
+MISSIE_AANDEEL = {"Econoom": 0.55, "Expansionist": 0.25, "Institutionalist": 0.9, "Diplomaat": 0.4}
+# Kans dat de route in een generatie links bijdraagt (als het budget het toelaat).
+MISSIE_KANS = {"Econoom": 0.8, "Expansionist": 0.3, "Institutionalist": 0.95, "Diplomaat": 0.6}
+# Gewicht bij de volgorde van bijdragen (wie het eerst staat, pakt het eerste vakje).
+MISSIE_VOLGORDE = {"Econoom": 2.0, "Expansionist": 1.0, "Institutionalist": 3.0, "Diplomaat": 1.5}
+
+# Verwacht aantal Deep Space-claims per generatie (Poisson-gemiddelde), laag 2 en laag 3.
+CLAIMS_L2 = {
+    "Econoom":          [0, 0.0, 0.3, 0.6, 0.8],
+    "Expansionist":     [0, 0.4, 1.8, 2.5, 3.0],
+    "Institutionalist": [0, 0.0, 0.2, 0.3, 0.4],
+    "Diplomaat":        [0, 0.0, 0.2, 0.4, 0.6],
+}
+CLAIMS_L3 = {
+    "Econoom":          [0, 0, 0.0, 0.0, 0.0],
+    "Expansionist":     [0, 0, 0.2, 0.8, 1.2],
+    "Institutionalist": [0, 0, 0.0, 0.0, 0.1],
+    "Diplomaat":        [0, 0, 0.0, 0.0, 0.1],
+}
+# Hoeveel claims de tafel per generatie samen kan uitvoeren (hemellichamen moeten ontdekt zijn, vakken zijn schaars).
+TAFEL_CAP_L2 = 4
+TAFEL_CAP_L3 = 2
+
+# Politiek: open stemkracht = I-niveau; verborgen steun = losse invloed; legitimiteit +3 bij verbranden.
+VERBORGEN_STEUN = {"Econoom": 1.0, "Expansionist": 1.0, "Institutionalist": 2.0, "Diplomaat": 3.0}
+VERBRAND_KANS = {"Econoom": 0.0, "Expansionist": 0.0, "Institutionalist": 0.4, "Diplomaat": 0.2}
+INITIATIEF_GEWICHT = {"Econoom": 1.0, "Expansionist": 1.0, "Institutionalist": 2.0, "Diplomaat": 3.0}
+
+# Publieke Werken: kans per P dat die aan Publieke Werken wordt besteed.
+PW_KANS = {"Econoom": 0.6, "Expansionist": 0.2, "Institutionalist": 0.8, "Diplomaat": 0.4}
+
+# Factiebieden (alleen voor de variant met factiepunten): gewicht bij winnen van een factie.
+FACTIE_GEWICHT = {"Econoom": 1.0, "Expansionist": 1.0, "Institutionalist": 1.3, "Diplomaat": 1.3}
+
+# ---------------------------------------------------------------- het VP-voorstel (parameters)
+VOORSTEL = {
+    # Eindtelling sporen: VP per bereikt drempelniveau (cumulatief), plus een bedrag voor het maximum.
+    "spoor_drempels": {4: 1, 6: 2, 8: 3},
+    "spoor_max": 4,
+    # Deep Space: VP op hemellichamen.
+    "ds_l2_kans": 0.8, "ds_l2_vp": 1,
+    "ds_l3_vp": 3, "ds_l3_kans_hoog": 1 / 3, "ds_l3_vp_hoog": 3,
+    # Politiek: +1 VP voor spelers op de winnende variant, +1 VP voor de initiatiefnemer.
+    "politiek": True, "stemronde_kans": 0.85, "stem_vp": 2, "initiatief_vp": 2,
+    # Publieke Werken (bestaand, TESTBASELINE): 1 VP per besteed P.
+    "pw": True,
+    # Variant: 1 VP voor de 1e plaats op elke factie.
+    "factie_vp": 0,
+    # Missiekaart (bestaand): barometerbonus.
+    "barometer": True,
+    # Budgetfactor per route (voor gevoeligheidsanalyse).
+    "budget_factor": {r: 1.0 for r in ROUTES},
+}
+
+
+def poisson(lam, rng):
+    if lam <= 0:
+        return 0
+    limit, k, p = math.exp(-lam), 0, 1.0
+    while True:
+        p *= rng.random()
+        if p <= limit:
+            return k
+        k += 1
+
+
+def weighted_order(items, weights, rng):
+    """Willekeurige volgorde, waarbij hoge gewichten eerder komen (Efraimidis-Spirakis)."""
+    keyed = [(rng.random() ** (1.0 / w), it) for it, w in zip(items, weights)]
+    keyed.sort(reverse=True)
+    return [it for _, it in keyed]
+
+
+def spoor_vp(level, track, voorstel):
+    vp = 0
+    for drempel, waarde in sorted(voorstel["spoor_drempels"].items()):
+        if level >= drempel:
+            vp = waarde
+    if level >= TRACK_MAX[track]:
+        vp = voorstel["spoor_max"]
+    return vp
+
+
+def speel_tafel(routes, voorstel, rng):
+    n = len(routes)
+    bronnen = ["missie", "deepspace", "politiek", "publieke_werken", "factie", "spoor"]
+    publiek = [0.0] * n                               # alles behalve de sporen (tijdens het spel zichtbaar)
+    per_bron = [{b: 0.0 for b in bronnen} for _ in range(n)]
+    publiek_na_gen = []                               # publieke VP na elke generatie
+
+    # Eindniveaus van de sporen trekken (met een lineaire groei voor I tijdens het spel).
+    eind = []
+    for r in routes:
+        niveaus = {}
+        for t in TRACKS:
+            gem, sd = END_LEVELS[r][t]
+            niveaus[t] = max(0, min(TRACK_MAX[t], round(rng.gauss(gem, sd))))
+        eind.append(niveaus)
+
+    for g in range(GENS):
+        # --- missie (collectief, links)
+        kandidaten = []
+        for i, r in enumerate(routes):
+            budget = BUDGET[r][g] * voorstel["budget_factor"][r] * rng.uniform(0.8, 1.2) * MISSIE_AANDEEL[r]
+            if rng.random() < MISSIE_KANS[r]:
+                kandidaten.append((i, budget))
+        volgorde = weighted_order(kandidaten, [MISSIE_VOLGORDE[routes[i]] for i, _ in kandidaten], rng)
+        kosten, vp_slot = [12, 8, 4], [3, 2, 1]
+        gevuld = []                                   # (speler, slot)
+        links_betaald = 0
+        for i, budget in volgorde:
+            slot = len(gevuld)
+            if slot >= 3:
+                break
+            if budget >= kosten[slot]:
+                gevuld.append((i, slot))
+                links_betaald += kosten[slot]
+        rechts = sum(4 for i in range(n) if i not in [x for x, _ in gevuld] and rng.random() < 0.35)
+        bonus = voorstel["barometer"] and (links_betaald + rechts) >= 24
+        for i, slot in gevuld:
+            vp = vp_slot[slot] + (1 if bonus else 0)
+            publiek[i] += vp
+            per_bron[i]["missie"] += vp
+
+        # --- Deep Space
+        potentieel2 = [(i, poisson(CLAIMS_L2[r][g], rng)) for i, r in enumerate(routes)]
+        potentieel3 = [(i, poisson(CLAIMS_L3[r][g], rng)) for i, r in enumerate(routes)]
+        for laag, pot, cap in ((2, potentieel2, TAFEL_CAP_L2), (3, potentieel3, TAFEL_CAP_L3)):
+            muntjes = [i for i, k in pot for _ in range(k)]
+            rng.shuffle(muntjes)
+            for i in muntjes[:cap]:
+                if laag == 2:
+                    vp = voorstel["ds_l2_vp"] if rng.random() < voorstel["ds_l2_kans"] else 0
+                else:
+                    vp = voorstel["ds_l3_vp_hoog"] if rng.random() < voorstel["ds_l3_kans_hoog"] else voorstel["ds_l3_vp"]
+                publiek[i] += vp
+                per_bron[i]["deepspace"] += vp
+
+        # --- politiek: stemronde over een wet
+        if voorstel["politiek"] and rng.random() < voorstel["stemronde_kans"]:
+            initiatief = rng.choices(range(n), weights=[INITIATIEF_GEWICHT[r] for r in routes])[0]
+            kracht = [0.0, 0.0, 0.0]
+            keuze = []
+            for i, r in enumerate(routes):
+                open_kracht = eind[i]["I"] * (g + 1) / GENS
+                verborgen = max(0, round(rng.uniform(0.5, 1.5) * VERBORGEN_STEUN[r]))
+                verbrand = 3 if rng.random() < VERBRAND_KANS[r] else 0
+                v = rng.randrange(3)
+                kracht[v] += open_kracht + verborgen + verbrand + (1 if i == initiatief else 0)
+                keuze.append(v)
+            top = max(kracht)
+            winnaars = [v for v in range(3) if kracht[v] == top]
+            winnend = rng.choice(winnaars)
+            for i in range(n):
+                if keuze[i] == winnend:
+                    publiek[i] += voorstel["stem_vp"]
+                    per_bron[i]["politiek"] += voorstel["stem_vp"]
+            publiek[initiatief] += voorstel["initiatief_vp"]
+            per_bron[initiatief]["politiek"] += voorstel["initiatief_vp"]
+
+        # --- Publieke Werken
+        if voorstel["pw"]:
+            for i, r in enumerate(routes):
+                p_voorraad = 2 + (1 if rng.random() < 0.3 else 0)
+                vp = sum(1 for _ in range(p_voorraad) if rng.random() < PW_KANS[r])
+                publiek[i] += vp
+                per_bron[i]["publieke_werken"] += vp
+
+        # --- variant: factiepunten
+        if voorstel["factie_vp"]:
+            for _ in range(5):
+                w = rng.choices(range(n), weights=[FACTIE_GEWICHT[r] for r in routes])[0]
+                publiek[w] += voorstel["factie_vp"]
+                per_bron[w]["factie"] += voorstel["factie_vp"]
+
+        publiek_na_gen.append(list(publiek))
+
+    # --- eindtelling sporen
+    totaal = list(publiek)
+    for i in range(n):
+        s = sum(spoor_vp(eind[i][t], t, voorstel) for t in TRACKS)
+        totaal[i] += s
+        per_bron[i]["spoor"] += s
+    return totaal, per_bron, publiek_na_gen
+
+
+def uitslag(totaal):
+    top = max(totaal)
+    winnaars = [i for i, v in enumerate(totaal) if v == top]
+    return winnaars
+
+
+def draai(voorstel, tafels, seed):
+    rng = random.Random(seed)
+    wins = {r: 0.0 for r in ROUTES}
+    som = {r: {} for r in ROUTES}
+    totalen = {r: [] for r in ROUTES}
+    winscores, marges = [], []
+    leider_gen4_wint, leider_voor_eind_wint = 0, 0
+    for _ in range(tafels):
+        routes = ROUTES[:]
+        rng.shuffle(routes)
+        totaal, per_bron, na_gen = speel_tafel(routes, voorstel, rng)
+        winnaars = uitslag(totaal)
+        for w in winnaars:
+            wins[routes[w]] += 1.0 / len(winnaars)
+        gesorteerd = sorted(totaal, reverse=True)
+        winscores.append(gesorteerd[0])
+        marges.append(gesorteerd[0] - gesorteerd[1])
+        l4 = na_gen[3]
+        leiders4 = [i for i, v in enumerate(l4) if v == max(l4)]
+        l5 = na_gen[4]
+        leiders5 = [i for i, v in enumerate(l5) if v == max(l5)]
+        leider_gen4_wint += sum(1 for w in winnaars if w in leiders4) / len(winnaars) * (1 if set(winnaars) & set(leiders4) else 0)
+        leider_voor_eind_wint += (1 if set(winnaars) & set(leiders5) else 0)
+        for i, r in enumerate(routes):
+            totalen[r].append(totaal[i])
+            for b, v in per_bron[i].items():
+                som[r][b] = som[r].get(b, 0.0) + v
+    res = {
+        "win": {r: wins[r] / tafels for r in ROUTES},
+        "gem": {r: {b: v / tafels for b, v in som[r].items()} for r in ROUTES},
+        "totaal": {r: statistics.mean(totalen[r]) for r in ROUTES},
+        "sd": {r: statistics.pstdev(totalen[r]) for r in ROUTES},
+        "winscore_gem": statistics.mean(winscores),
+        "winscore_p10": sorted(winscores)[int(0.1 * tafels)],
+        "winscore_p90": sorted(winscores)[int(0.9 * tafels)],
+        "marge_gem": statistics.mean(marges),
+        "marge_le2": sum(1 for m in marges if m <= 2) / tafels,
+        "marge_le4": sum(1 for m in marges if m <= 4) / tafels,
+        "leider_gen4": leider_gen4_wint / tafels,
+        "leider_voor_eind": leider_voor_eind_wint / tafels,
+    }
+    return res
+
+
+def tabel(titel, res):
+    print(f"\n=== {titel}")
+    print(f"{'route':<18}{'win%':>6}{'totaal':>8}{'sd':>6}  " + "".join(f"{b[:8]:>9}" for b in ["missie", "deepspace", "politiek", "publieke_werken", "factie", "spoor"]))
+    for r in ROUTES:
+        g = res["gem"][r]
+        print(f"{r:<18}{100*res['win'][r]:>6.1f}{res['totaal'][r]:>8.1f}{res['sd'][r]:>6.1f}  " + "".join(f"{g.get(b,0):>9.1f}" for b in ["missie", "deepspace", "politiek", "publieke_werken", "factie", "spoor"]))
+    print(f"winnende score gem {res['winscore_gem']:.1f} (p10 {res['winscore_p10']:.0f}, p90 {res['winscore_p90']:.0f}); "
+          f"marge 1e-2e gem {res['marge_gem']:.1f}; marge <=2: {100*res['marge_le2']:.0f}%; <=4: {100*res['marge_le4']:.0f}%")
+    print(f"publieke leider na gen 4 wint: {100*res['leider_gen4']:.0f}%; publieke leider vóór de eindtelling wint: {100*res['leider_voor_eind']:.0f}%")
+
+
+def varianten():
+    v = {}
+    base = VOORSTEL
+    v["0. Voorstel"] = base
+    x = copy.deepcopy(base); x["spoor_drempels"] = {}; x["spoor_max"] = 0
+    v["1a. Zonder sporen-VP"] = x
+    x = copy.deepcopy(base); x["ds_l2_vp"] = 0; x["ds_l3_vp"] = 0; x["ds_l3_vp_hoog"] = 0
+    v["1b. Zonder Deep Space-VP"] = x
+    x = copy.deepcopy(base); x["politiek"] = False
+    v["1c. Zonder politiek-VP"] = x
+    x = copy.deepcopy(base); x["pw"] = False
+    v["1d. Zonder Publieke Werken"] = x
+    x = copy.deepcopy(base); x["spoor_drempels"] = {4: 1, 6: 4, 8: 7}; x["spoor_max"] = 10
+    v["2a. Sporen-VP x1,5"] = x
+    x = copy.deepcopy(base); x["spoor_drempels"] = {4: 1, 6: 2, 8: 3}; x["spoor_max"] = 4
+    v["2b. Sporen-VP x0,6"] = x
+    x = copy.deepcopy(base); x["ds_l2_kans"] = 1.0; x["ds_l3_vp"] = 3; x["ds_l3_vp_hoog"] = 4
+    v["2c. Deep Space-VP hoog (laag 2: 1, laag 3: 3 of 4)"] = x
+    x = copy.deepcopy(base); x["ds_l2_kans"] = 0.3; x["ds_l3_vp"] = 1; x["ds_l3_vp_hoog"] = 2
+    v["2d. Deep Space-VP laag (laag 2: 0,3; laag 3: 1 of 2)"] = x
+    x = copy.deepcopy(base); x["stem_vp"] = 2; x["initiatief_vp"] = 2
+    v["2e. Politiek-VP x2"] = x
+    x = copy.deepcopy(base); x["factie_vp"] = 1
+    v["3a. Variant: +1 VP voor de 1e plaats per factie"] = x
+    x = copy.deepcopy(base); x["budget_factor"]["Institutionalist"] = 1.5
+    v["3b. Institutionalist heeft 50% meer geld"] = x
+    x = copy.deepcopy(base); x["barometer"] = False
+    v["3c. Zonder barometerbonus"] = x
+    return v
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tafels", type=int, default=20000)
+    ap.add_argument("--seed", type=int, default=1)
+    args = ap.parse_args()
+    for titel, v in varianten().items():
+        tabel(titel, draai(v, args.tafels, args.seed))
+
+
+if __name__ == "__main__":
+    main()
