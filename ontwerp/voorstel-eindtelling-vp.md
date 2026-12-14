@@ -62,12 +62,17 @@ De volledige set varianten staat in het script (`varianten()`).
 - "Spannend" is hier gemeten als kleine marges. Het model laat zien dat de publieke leider na generatie 4 in ≈ 69% van de tafels wint; dat is te voorspelbaar om vrijblijvend te noemen. Geheim houden van politieke steun (losse invloed) en de sporen-eindtelling zijn de twee knoppen om dit te verlagen.
 - Alle getallen zijn aannames in een eerste-orde model, geen simulatie van echte spelbeslissingen.
 
-## 5. Open punten voor Martijn
+## 5. Antwoorden van Martijn (14-12-2026, via chat) en mijn keuzes
 
-1. Welke van de drie varianten voor politiek: +2 aan alle spelers op de winnende variant (dit voorstel), +2 alleen aan de initiatiefnemer, of een apart "wetgevingsspoor"?
-2. Moet het familiebord de sporen-VP vastleggen (zoals nu verondersteld in `regels/02`), of komen er per familie eigen drempels? Dit raakt de nog te ontwerpen familieborden.
-3. Facties blijven op 0 VP. In het model gaf +1 VP voor de eerste plaats per factie ≈ +5 VP per speler en verschuift dat alle winstkansen; ik stel voor dit pas na de playtest te overwegen.
-4. VP-banden voor het hemellichamen-deck (laag 2: 0–1, laag 3: 3) moeten de kaartontwerpers meekrijgen. Zie de open taak Hemellichamen-decks.
+1. **Politiek-VP:** Martijn kan dit nu niet overzien en laat het oordeel aan Claude. Keuze: +2 VP voor iedere speler op de winnende variant én +2 VP voor de initiatiefnemer (zoals gemodelleerd). Een apart wetgevingsspoor is niet nodig zolang de Diplomaat-route met deze waarden niet verder achterblijft dan nu; dat toetst de playtest.
+2. **Sporen-VP:** Martijn denkt aan een algemene scoretracker plus familiespecifieke scoretrackers. Uitwerking als voorstel: één gemeenschappelijke VP-tracker (alle openlijk verdiende VP) en op elk familiebord een spoorblok dat de drempel-VP per spoor toont. In v1 hebben alle families dezelfde drempels; familie-eigen drempels zijn een latere optie bij het ontwerp van de familieborden.
+3. **Facties:** blijven op 0 VP; pas na de playtest heroverwegen.
+4. **Hemellichamen-decks:** de VP-banden (laag 2: 0–1, laag 3: 3) gaan mee naar het ontwerp van de decks.
+
+## 5b. Nog open
+
+- Of de Diplomaat een sterkere eigen VP-bron nodig heeft (zie paragraaf 4).
+- Of de eindscore naar 35 VP moet; dan eerst de politieke bron verhogen.
 
 ## 6. Wat dit voorstel niet doet
 
