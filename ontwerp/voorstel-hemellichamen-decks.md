@@ -1,6 +1,6 @@
 # Voorstel: de hemellichamen-decks
 
-**Status:** voorstel (14-12-2026). Besluit van Martijn op 14-12-2026: verval en afkoop volgens variant A (paragraaf 8); de rest is nog voorstel. Wijzigt niets in `regels/` of `data/`.
+**Status:** voorstel (14-12-2026). Besluit van Martijn op 14-12-2026: samen afkopen met verval per kaart (paragraaf 8); de rest is nog voorstel. Wijzigt niets in `regels/` of `data/`.
 **Taak:** issue #15, Airtable "Hemellichamen-decks ontwerpen". Oorspronkelijk voor Codex; op 14-12-2026 via chat door Martijn aan Claude gegeven, omdat Codex geen omgeving voor deze repository heeft.
 **Bronnen:** §11 (Deep Space, opbrengsttabel, Safe Haven), §15 (opbrengstbanden), §3 (conversietabel), §2 en `ontwerp/voorstel-eindtelling-vp.md` (VP-banden), `ontwerp/voorstel-beurtstructuur-en-vloten.md` deel 2a, `ontwerp/rekenmodellen/vp-model.py` (verwachte claims).
 
@@ -114,14 +114,14 @@ Harpalyke heeft Z dicht: de rijkste kaart is alleen schuin vanuit de Dokring ber
 
 ### 6c. Safe Havens in laag 2 (4)
 
-Ruilkosten: beide spelers 2 geld aan de pot per ruil (§11). Verval en afkoop volgen **variant A, samen afkopen** (besluit Martijn 14-12-2026, zie paragraaf 8). De afkoop is in laag 2 steeds **4 geld** van de hele tafel samen, naar de pot. Het verval treft de hele tafel.
+Ruilkosten: beide spelers 2 geld aan de pot per ruil (§11). Verval en afkoop volgen paragraaf 8: **samen afkopen** is de basisregel, het verval verschilt per kaart (lokaal, collectief of factiegebonden) en elke kaart heeft een eigen afkoopbedrag. Alle Safe Havens in laag 2 en 3 vervallen in statusfase stap 4 van de generatie waarin ze zijn ontdekt.
 
-| ID | Naam | Toegestane ruil | Verval als de afkoop niet lukt | Hyperlanes dicht | Open |
-|---|---|---|---|---|---|
-| S2-01 | **Vrijplaats Mneme** — *Safe Haven* | Techs 1 tegen 1, zonder bijbetaling voor het levelverschil | *Wordt een piratennest:* op het vakje komt tot het einde van de volgende generatie een piratenschip 4-3 (zoals bij De Zwarte Kaper) | — | 8 |
-| S2-02 | **Markt van Eukelade** — *Safe Haven* | Geld, materialen en losse invloed, tot 3 eenheden per kant | *Marktcrash:* elke speler verliest 1 materiaal (als hij er een heeft) | NO | 7 |
-| S2-03 | **Schuilhaven Hermippe** — *Safe Haven* | Invloedskaarten 1 tegen 1 | *Verraden schuilplaats:* elke speler legt 1 invloedskaart af (als hij er een heeft) | N, Z | 6 |
-| S2-04 | **Werfhaven Aitne** — *Safe Haven* | Schepen 1 tegen 1 tussen vloten hier (zonder tech; schade gaat mee) | *Mislukt experiment:* de gemeenschapspot verliest 3 geld | W, NW, ZO | 5 |
+| ID | Naam | Toegestane ruil | Soort verval | Wie wordt geraakt | Verval als de afkoop niet lukt | Afkoop (tafel samen) | Hyperlanes dicht | Open |
+|---|---|---|---|---|---|---|---|---|
+| S2-01 | **Vrijplaats Mneme** — *Safe Haven* | Techs 1 tegen 1, zonder bijbetaling voor het levelverschil | Lokaal | Wie daar komt of erlangs wil | *Wordt een piratennest:* op het vakje komt tot het einde van de volgende generatie een piratenschip 4-3 (zoals bij De Zwarte Kaper) | 4 geld | — | 8 |
+| S2-02 | **Markt van Eukelade** — *Safe Haven* | Geld, materialen en losse invloed, tot 3 eenheden per kant | Collectief | Alle spelers | *Marktcrash:* elke speler verliest 1 materiaal (als hij er een heeft) | 3 geld | NO | 7 |
+| S2-03 | **Schuilhaven Hermippe** — *Safe Haven* | Invloedskaarten 1 tegen 1 | Factiegebonden: Het Technisch Gilde | Speler(s) gekoppeld aan het Technisch Gilde (zie open vraag F1) | *Verraden schuilplaats:* elke geraakte speler legt 2 invloedskaarten af (of wat hij heeft) | 3 geld | N, Z | 6 |
+| S2-04 | **Werfhaven Aitne** — *Safe Haven* | Schepen 1 tegen 1 tussen vloten hier (zonder tech; schade gaat mee) | Factiegebonden: De Prospecteerders | Speler(s) gekoppeld aan de Prospecteerders (zie open vraag F1) | *Mislukt experiment:* elke geraakte speler verliest 1 schip naar keuze (eigenaar kiest) | 3 geld | W, NW, ZO | 5 |
 
 ### 6d. Non-kaarten in laag 2 (2)
 
@@ -151,12 +151,12 @@ Vijf van de zes laag-3-hemellichamen geven 3 VP (het VP-model rekent met 3 VP pe
 
 ### 7b. Safe Havens in laag 3 (2)
 
-Ruilkosten: beide spelers 3 geld aan de pot per ruil (§11). Verval en afkoop volgen variant A; de afkoop is in laag 3 **6 geld** van de hele tafel samen.
+Ruilkosten: beide spelers 3 geld aan de pot per ruil (§11). Verval en afkoop volgen paragraaf 8.
 
-| ID | Naam | Toegestane ruil | Verval als de afkoop niet lukt | Hyperlanes open |
-|---|---|---|---|---|
-| S3-01 | **Zwarte Markt van Kalyke** — *Safe Haven* | Techs 1 tegen 1, plus bij dezelfde ruil tot 3 geld bijbetalen | *Wordt een piratenbasis:* elke vloot op Kalyke verliest 1 schip (eigenaar kiest), en op het vakje komt tot het einde van de volgende generatie een piratenschip 4-3 | Z, ZW, ZO, W, O (5) |
-| S3-02 | **Observatorium Herse** — *Safe Haven* | Gekochte ontwikkelingskaarten 1 tegen 1 (geen personen met een schip) | *Instorting:* de gemeenschapspot verliest 5 geld | Z, ZW, ZO, W, O, NW, N (7) |
+| ID | Naam | Toegestane ruil | Soort verval | Wie wordt geraakt | Verval als de afkoop niet lukt | Afkoop (tafel samen) | Hyperlanes open |
+|---|---|---|---|---|---|---|---|
+| S3-01 | **Zwarte Markt van Kalyke** — *Safe Haven* | Techs 1 tegen 1, plus bij dezelfde ruil tot 3 geld bijbetalen | Lokaal | Vloten op Kalyke, en wie daarna langs het vakje wil | *Wordt een piratenbasis:* elke vloot op Kalyke verliest 1 schip (eigenaar kiest), en op het vakje komt tot het einde van de volgende generatie een piratenschip 4-3 | 6 geld | Z, ZW, ZO, W, O (5) |
+| S3-02 | **Observatorium Herse** — *Safe Haven* | Gekochte ontwikkelingskaarten 1 tegen 1 (geen personen met een schip) | Collectief | De gemeenschapspot, dus iedereen | *Instorting:* de gemeenschapspot verliest 5 geld | 5 geld | Z, ZW, ZO, W, O, NW, N (7) |
 
 ### 7c. Non-kaarten in laag 3 (4)
 
@@ -167,36 +167,39 @@ Ruilkosten: beide spelers 3 geld aan de pot per ruil (§11). Verval en afkoop vo
 | N3-03 | Stilte | Blanco. |
 | N3-04 | Stilte | Blanco. |
 
-## 8. Verval en afkoop: variant A, samen afkopen
+## 8. Verval en afkoop: samen afkopen, verval per kaart
 
-**BESLOTEN (14-12-2026, Martijn, via chat): variant A.** De uitwerking hieronder is een voorstel.
+**BESLOTEN (14-12-2026, Martijn, via chat).**
 
-**Moment.** Statusfase stap 4, wanneer de Safe Haven verdwijnt. Vloten liggen er dan nog (ze keren pas in stap 9 terug).
+- **Basisregel: samen afkopen.** Elke Safe Haven in laag 2 en 3 heeft één afkoopbedrag voor de hele tafel. Tijdens de statusfase mag iedere speler in beurtvolgorde bijdragen. Bij voldoende bijdragen verdwijnt de Safe Haven zonder gevolgen; anders treedt het vervaleffect op.
+- **Toezeggen, dan pas betalen.** Spelers zeggen hun bijdrage toe en betalen alleen als het volledige bedrag wordt gehaald. Zo betaalt niemand voor een mislukte afkoop. Er is **één bijdragenronde**, zodat het onderhandelmoment beperkt blijft.
+- **Verval specifiek per Safe Haven.** Elke kaart vermeldt vooraf **wanneer** zij vervalt, **wie** wordt geraakt, **wat** er gebeurt en het **gezamenlijke afkoopbedrag**. De bedragen hoeven niet voor elke kaart gelijk te zijn. Er zijn drie soorten verval, elk met een ander belang aan tafel:
+  - **Lokaal** (bijvoorbeeld een piraat op het vakje): vooral gebruikers en omwonenden willen betalen. Niet afkopen kan een verstandige keuze zijn: laat de piraat verschijnen en vermijd of bestrijd hem.
+  - **Collectief** (bijvoorbeeld verlies uit de gezamenlijke pot): iedereen heeft belang bij afkoop.
+  - **Factiegebonden** (raakt een genoemde factie): andere spelers kunnen helpen, meeliften of bewust weigeren.
 
-**Procedure (voorstel).**
+**Uitwerking (voorstel).**
 
-1. Elke Safe Haven in laag 2 en 3 heeft één afkoopprijs voor de hele tafel: **4 geld in laag 2, 6 geld in laag 3**.
-2. In beurtvolgorde zegt elke speler één keer hoeveel geld hij toezegt (0 mag). Er is één rondgang, geen tweede ronde en geen onderhandeling buiten die rondgang. Zo blijft de statusfase kort.
-3. Is het toegezegde totaal minstens de afkoopprijs, dan betaalt iedereen zijn toezegging aan de **gemeenschapspot** en verdwijnt de Safe Haven zonder gevolgen. Meer toezeggen dan nodig mag; het overschot gaat ook naar de pot.
-4. Is het totaal te laag, dan betaalt niemand iets en treedt het verval in. Het verval treft **de hele tafel** of het bord, niet alleen wie er lag.
-5. Liggen er meerdere Safe Havens, dan wordt elke afzonderlijk afgehandeld, in volgorde van laag (eerst laag 2) en daarna van links naar rechts.
+1. **Moment:** statusfase stap 4 van de generatie waarin de Safe Haven is ontdekt, wanneer hij verdwijnt. Vloten liggen er dan nog (ze keren pas in stap 9 terug).
+2. **Bijdragenronde:** in beurtvolgorde zegt elke speler één keer hoeveel geld hij toezegt (0 mag). Meer toezeggen dan nodig mag; bij succes gaat alles naar de **gemeenschapspot**.
+3. **Meerdere Safe Havens:** elk afzonderlijk, eerst laag 2, daarna laag 3, en binnen een laag van links naar rechts.
+4. **Verdeling over de zes kaarten:** 2 lokaal (Mneme, Kalyke), 2 collectief (Eukelade, Herse), 2 factiegebonden (Hermippe, Aitne). Afkoopbedragen 3–4 geld in laag 2, 5–6 in laag 3.
+5. **Afkoop iets lager dan de schade:** de afkoop gaat naar de pot, dus ook een geslaagde afkoop helpt de tafel. Bij Herse (pot verliest 5) is het verschil voor de pot 10 geld.
 
-**Waarom zo.** Het verval moet iedereen raken, anders betaalt niemand mee. Daarom zijn de vervaleffecten tafelbreed: een piratenschip dat een vakje blokkeert, een verlies voor iedereen, of een verlies voor de pot. Dat laatste raakt via het onderhoud en het Noodprotocol (§13) ook iedereen. Betalen pas als het totaal gehaald is, voorkomt dat een speler geld verliest aan een afkoop die toch mislukt. De afkoop gaat naar de pot, dus een Safe Haven helpt de pot ook als hij verdwijnt.
-
-**Effect op het spel.** Meeliften loont (laat een ander betalen), maar als iedereen dat denkt, slaat het verval toe. Dat is een klein samenwerkingsdilemma, passend bij de gemeenschapspot. Met 0,73 Safe Haven per generatie gebeurt dit gemiddeld minder dan één keer per generatie.
-
-**Afgewezen varianten.** B (wie er ligt, kiest) en C (afkoop verlengt de Safe Haven) zijn niet gekozen.
+**Afgewezen varianten.** B (wie er ligt, kiest voor zichzelf) en C (afkoop verlengt de Safe Haven) zijn niet gekozen.
 
 ## 9. Wat dit raakt
 
 - **§11** (de hemellichamen-decks, Safe Haven, OPEN verval en afkoop) en **§18B** punt 3: na akkoord komen de decks als TESTBASELINE in de regels.
 - **`data/`:** na akkoord een nieuw bestand, bijvoorbeeld `data/hemellichamen.csv`, met de ID's uit dit voorstel. Die ID's veranderen daarna niet meer.
-- **§5 stap 4** (verval van Safe Havens): de afkooprondgang van variant A komt in deze stap.
+- **§5 stap 4** (verval van Safe Havens): de bijdragenronde voor de afkoop komt in deze stap.
 - Kaarten die ontdekken (Voss, Solveig, De Zwarte Kaper, Diepteboorstation) krijgen de regel "niet-gekozen kaart onder de stapel".
 
 ## 10. Open vragen voor Martijn
 
-1. **Verval en afkoop:** BESLOTEN 14-12-2026, variant A. Open is nog de uitwerking: afkoopprijs 4 en 6 geld, één rondgang van toezeggingen, alleen betalen als het totaal gehaald is. Akkoord?
+1. **Verval en afkoop:** BESLOTEN 14-12-2026 (paragraaf 8). Nog open bij factiegebonden verval:
+   - **F1.** Wat betekent "gekoppeld aan een factie": de speler(s) die bij die factie horen (bijvoorbeeld wie haar in deze generatie won bij de factieresolutie), of onderdelen van die factie op het bord?
+   - **F2.** Wat gebeurt er als die factie niet meedoet (of niemand haar won)? Voorstel: dan wordt het verval collectief en verliest de pot 3 geld.
 2. **VP-kaarten in laag 2 liggen boven de band.** Met 1 VP = 9 geldwaarde is "1 VP + 3" nominaal 12, terwijl de band 6–8 is. Ik volg het VP-voorstel (zonder Deep Space-VP wint de Expansionist bijna nooit) en houd de rest klein (2–4). Akkoord, of de rest naar 1–2 verlagen?
 3. **Ontwikkelingstoken ≈ 4 geldwaarde.** §3 noemt geen waarde voor een token. Mag ik met 4 rekenen?
 4. **Event toevoegen aan de tijdlijn (N3-01):** voorstel "direct achter de actieve eventkaart". De invoegprocedure is nog nergens vastgelegd.
