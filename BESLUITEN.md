@@ -7,7 +7,8 @@ Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovena
 - **Beurtvolgorde en Incentives.** De beurtvolgorde blijft totale invloed (I-spoor plus ingezette losse invloed); Incentives zijn de enige andere eigen I-mechaniek. Verwerkt in §5. Goedgekeurd via chat.
 - **Incentives vervallen niet.** Een contract blijft liggen tot het is afgehandeld; de eigenaar mag het weghalen om een nieuw contract te plaatsen. Het maximum per generatie en tegelijk open ruimt contracten vanzelf op. Verwerkt in §14. Goedgekeurd via chat.
 - **Ketenvolgorde.** Eerst een lopend effect volledig afhandelen, daarna een volgende aankoop of trigger. Verwerkt in §10. Goedgekeurd via chat.
-- **Terugtocht.** Een terugtrekkende vloot gaat naar een positie in de direct lagere laag (3 naar 2, 2 naar Dokring); de terugtrekkende speler kiest, hyperlanes zijn niet nodig. Verwerkt in §11. Goedgekeurd via chat.
+- **Terugtocht.** Een terugtrekkende vloot gaat naar een positie in de direct lagere laag (3 naar 2, 2 naar Dokring); de terugtrekkende speler kiest, hyperlanes zijn niet nodig. Verwerkt in §11. De Dokring heeft geen limiet op het aantal vloten. Goedgekeurd via chat.
+- **Afwikkeling van Incentives (TESTBASELINE).** De bonus boven de inzet komt uit de bank; wie de actie uitvoert ontvangt alle Incentives op die actie; de bonuskwaliteit geldt op het moment van uitbetalen. Verwerkt in §14. Goedgekeurd via chat.
 
 ## 2026-11-10
 

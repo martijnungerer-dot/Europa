@@ -97,7 +97,12 @@ Iedere bereikte drempel vervangt de lagere kwaliteit: een familie hoeft geen sle
 
 BESLOTEN (14-12-2026, via chat) — Contracten vervallen niet: een Incentive blijft liggen tot hij is afgehandeld of door de eigenaar wordt weggehaald. De eigenaar mag zijn eigen contract altijd verwijderen om een nieuw contract te kunnen plaatsen. Het maximum per generatie en het maximum tegelijk open (zie tabel) ruimen contracten vanzelf op; er is geen vervaldatum. Het plaatsingsrecht per generatie wordt in statusfase stap 9 hersteld.
 
-OPEN — Nog vast te leggen: wie de bonus boven de inzet uitbetaalt, hoe meerdere Incentives op dezelfde actie afwikkelen en welk moment de bonuskwaliteit vastzet. Deze punten worden bij de eerste playtest bepaald.
+TESTBASELINE (14-12-2026, via chat) — Afwikkeling van een Incentive:
+- **Bonus:** de bonus boven de inzet komt uit de bank. De inzet betaalt de eigenaar uit eigen geld.
+- **Meerdere Incentives op dezelfde actie:** wie de actie uitvoert, ontvangt alle Incentives die op die actie liggen.
+- **Bonuskwaliteit:** de kwaliteit geldt op het moment van uitbetalen (de beste beschikbare kwaliteit van de eigenaar op dat moment), niet op het moment van plaatsen.
+
+Meten in de playtest of dit te veel geld oplevert.
 
 Factievoorbeeld: vraag een open bod van 5 op een aangewezen factie. Het plaatsen is de prestatie, niet de latere winst. Wetten kunnen thematisch een doel zijn; welke wetgevingshandeling telt en wanneer deze vervuld is, wordt bij het wettenontwerp bepaald. Dit is een expliciete vervolgnotitie.
 
