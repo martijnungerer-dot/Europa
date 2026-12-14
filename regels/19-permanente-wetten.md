@@ -350,7 +350,7 @@ Beschermt Europa zich door terughoudendheid, gereguleerd geweld of militariserin
 
 Linkerpositie Demilitarisering
 
-**Effect.** Aanvallende spelersschepen hebben -1 slagkracht per schip, tot minimaal nul.
+**Effect.** Aanvallende vloten hebben −1 aanval, tot minimaal nul (GEWIJZIGD 10-11-2026).
 
 **Voordeel.** Onderlinge agressie wordt ontmoedigd.
 
@@ -370,9 +370,9 @@ Middenpositie Inzetregels
 
 Rechterpositie Gemilitariseerde grens
 
-**Effect.** Alle spelersschepen krijgen +1 slagkracht. De vlootcapaciteit uit het D-spoor stijgt met 2 en het absolute vlootmaximum wordt 7. Tijdens onderhoud betaalt de gemeenschapspot 2 extra geld per schip dat de families gezamenlijk bezitten.
+**Effect.** Elke vloot krijgt +1 aanval. Elke familie mag één vloot extra hebben, maar nooit meer dan vijf. Tijdens onderhoud betaalt de gemeenschapspot 1 extra geld per schip dat de families gezamenlijk bezitten. Zolang deze wet geldt: doodt de aanvaller in een gevechtsronde niets, dan trekt niet de aanvaller maar de verdediger terug, naar de direct lagere laag (GEWIJZIGD 10-11-2026, "wapens of brood"). Bij 4 spelers met ±8 schepen per speler betaalt de pot ±32 geld extra; vrijwel zeker volgt het Noodprotocol. Bewust zo testen.
 
-**Voordeel.** Europa beschikt over grotere en krachtigere vloten.
+**Voordeel.** Europa beschikt over meer en krachtigere vloten.
 
 **Nadeel.** Militarisering legt een zeer zware structurele last op de gemeenschapspot.
 

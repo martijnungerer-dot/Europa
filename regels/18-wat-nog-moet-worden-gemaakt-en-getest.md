@@ -25,7 +25,7 @@ I en bestaande politieke middelen: binnen wetten zijn de rollen nu gescheiden �
 
 Incentives: open factiebod 5 inpassen in het gesloten all-pay-bieden; tellen en afhandelen bij plaatsingen in de statusfase; overlap van meerdere Incentives op één actie. De kernvervulling is gesloten: zodra één aangewezen familie de gevraagde bordactie uitvoert, wordt het contract afgehandeld.
 
-Combat: GEWIJZIGD (2-11-2026) — de gevechtsprocedure is herschreven in §11 (gelijktijdige schade, geen overkill, terugtrekken, één invloedskaart per ronde). Nog open: leg de legale terugtochtpositie vast wanneer geen lagere hyperlane bestaat. Schrijf voorrang, derde-partijdeelname, tegenstrijdige gelijkspelwinsten en eventuele cycli uit met concrete kaarten. Beperk ketens niet op voorhand.
+Combat: GEWIJZIGD (2-11-2026) — de gevechtsprocedure is herschreven in §11 (gelijktijdige schade, geen overkill, terugtrekken, één invloedskaart per ronde). Nog open: leg de legale terugtochtpositie vast wanneer geen lagere hyperlane bestaat. Schrijf voorrang, derde-partijdeelname en eventuele cycli uit met concrete kaarten. Beperk ketens niet op voorhand.
 
 Populatie: structurele basisverhogingen zijn maximaal 3; tijdelijke P en reset zijn gesloten. TESTBASELINE (14-12-2026): Kolonistenraad-P komt in stap 9 na de reset, onderhoud geldt alleen over de vaste voorraad en een Pompstation-gratisactie scheldt een P-kost niet kwijt. Meten in de playtest.
 
@@ -39,8 +39,8 @@ Noodprotocol en claims: exacte tekortdrempels, omvang uitval, herstelprijs en co
 | L3/L4-infrastructuur     | T5/T7 vervangen door T6/T9. D3-voorwaarden op bestaande zware tegels voorlopig behouden en gemarkeerd: kies na audit D4 of hogere thematische toegang, niet blind verdubbelen.                                                       |
 | Solari en groeibronnen   | Solari 7 geld, T3, +3 G behouden. Meet met Denktank, Corporatie, infrastructuur, Aldric, Yuen, Petra, Chen en Dietz de reële tokenaanvoer en investeringen.                                                                          |
 | Kolonisten               | Pioniersfamilie en Raadsdelegatie begrensd op vaste basis 3. Veilige-grenseffecten Verstekelingen/Gouverneur vervallen voorlopig; deze kaarten moeten hun waarde terugkrijgen via een passend herontwerp.                            |
-| Militaire personen       | Voss, Thessaly en Solveig: D-eisen naar nieuwe ladder toetsen. Kade is een expliciete uitzondering op terugtocht/hits, geen algemene basisvlucht. Reyk, Rhea, RCS Stuwers en Ceremoniemeester op effectvoorrang toetsen.             |
-| Open kaartteksten        | Protocolchef: twee munten op dezelfde factie? P-kaarten: afkoopprijs bij een P-prijs. Koerier Renn: aansluiten op handverdeling. Schildgenerator: “2 schepen bij gelijkspel” preciseren tegenover slagkracht en verdedigersvoordeel. |
+| Militaire personen       | Voss, Thessaly en Solveig: D-eisen naar nieuwe ladder toetsen. Kade is een expliciete uitzondering op sneuvelen en terugtocht, geen algemene basisvlucht. Reyk, Rhea, RCS Stuwers en Ceremoniemeester op effectvoorrang toetsen.             |
+| Open kaartteksten        | Protocolchef: twee munten op dezelfde factie? P-kaarten: afkoopprijs bij een P-prijs. Koerier Renn: aansluiten op handverdeling. |
 | Opbrengst- en effecttaal | Raffinage/Conglomeraat: wat is “+1 opbrengst”? Strategisch Commando: welke activatie en wat doet het extra schip? Deze teksten zijn nog geen volledig eenduidige uitvoerbare regels.                                                 |
 
 ## E. Tests en kalibratie — na het sluiten van de noodzakelijke procedures
