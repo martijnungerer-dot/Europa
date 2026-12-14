@@ -101,7 +101,7 @@ De overlevende schepen van een terugtrekkende vloot blijven als vloot bijeen, te
 
 Staat op die positie een vloot van een andere speler in laag 2, dan begint onmiddellijk een nieuw gevecht. De terugtrekkende vloot is aanvaller, de aanwezige vloot verdediger. De cascade eindigt in de Dokring, waar niet wordt gevochten. Daarna wordt de oorspronkelijke actie hervat.
 
-OPEN — Nog vastleggen welke lagere posities bereikbaar zijn: via actieve hyperlanes, via aangrenzing of via een noodroute wanneer geen verbinding bestaat. Geen automatische basisvlucht invoeren als oplossing.
+Elke positie in de direct lagere laag is bereikbaar; de terugtrekkende speler kiest. Hyperlanes zijn hiervoor niet nodig. Terugtocht is geen beweging en er is geen aparte noodroute of automatische basisvlucht (besloten 14-12-2026, via chat).
 
 ## Schade en herstel
 
