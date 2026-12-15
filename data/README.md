@@ -12,6 +12,7 @@ Alle concrete spelinhoud als CSV-bestanden. Dit is **één bron voor twee doelen
 | `ontwikkelingskaarten.csv` | 51 personen in 8 categorieën | Bijlage C |
 | `infrastructuur.csv` | 23 infrastructuurtegels, level 1 tot 4 | Bijlage A |
 | `missiekaarten.csv` | 6 missiekaarten met versnellers | Bijlage B |
+| `missiechassis.csv` | 1 gedeeld missiechassis (`MC-standaard`): bijdragevakjes, VP en prijs per positie, legitimiteit, barometer, versnellers en geldbestemming | Bijlage B, §8 |
 | `wetkaarten.csv` | 11 wetkaarten (alleen naam en thema; de volledige tekst staat in `regels/19-permanente-wetten.md`) | §19.2 |
 | `facties.csv` | 5 facties met hun sporen | §7 |
 | `hemellichamen.csv` | 37 kaarten: Dokring (5), laag 2 (20), laag 3 (12), met Safe Havens en non-kaarten | §11 |
@@ -20,9 +21,11 @@ Alle concrete spelinhoud als CSV-bestanden. Dit is **één bron voor twee doelen
 
 ## Regels voor deze map
 
-- **Elk record heeft een vast ID** (`OK-`, `IN-`, `MI-`, `WK-`, `FA-`, voor hemellichamen `HD-`, `H2-`, `H3-`, `S2-`, `S3-`, `N2-`, `N3-`, voor eventkaarten `EV1-`, `EV2-`, `EV3-`, `EC-` en voor familieborden `FB-`). Dat ID verandert nooit, ook niet als de naam verandert.
+- **Elk record heeft een vast ID** (`OK-`, `IN-`, `MI-`, `MC-`, `WK-`, `FA-`, voor hemellichamen `HD-`, `H2-`, `H3-`, `S2-`, `S3-`, `N2-`, `N3-`, voor eventkaarten `EV1-`, `EV2-`, `EV3-`, `EC-` en voor familieborden `FB-`). Dat ID verandert nooit, ook niet als de naam verandert.
 - **Kolom `status`:** `concept-v22` voor alles wat uit v22 komt. Later: `test`, `definitief`, `vervallen`.
 - **Kolom `afkoop`** (ontwikkelingskaarten, sinds 10-11-2026): afkoopprijs → bonus, zoals in Bijlage C.
 - **Kolom `factie`** (ontwikkelingskaarten en infrastructuur, sinds 15-12-2026): de factietag, als ID uit `facties.csv`, of leeg. Een kaart of tegel met een tag hoort thematisch bij die factie. Gebruik: bij factiegebonden verval van een Safe Haven werkt alles met die tag de volgende generatie 1 minder goed voor de geraakte spelers (`ontwerp/voorstel-hemellichamen-decks.md`, paragraaf 8). Niet elke kaart heeft een tag.
+- **Kolom `chassis`** (missiekaarten, sinds 15-12-2026): het ID van het chassis uit `missiechassis.csv` dat voor de kaart geldt. Het chassis staat één keer vast; de kosten per positie volgen uit `vp_per_positie` × `prijs_per_vp` (12/8/4 geld bij 3/2/1 VP).
+- **Kolom `activeringsprijs`** (infrastructuur, sinds 15-12-2026): de prijs om de tegel te activeren, nu alleen ingevuld bij de P-tegels (`1 P`). De hoofdactie staat er niet in, omdat elke tegelactivering al een hoofdactie is (§6). Bij het Pompstation blijft deze P-kost betaald (§9).
 - **Effecten staan nu nog als tekst.** Voor de digitale versie worden ze later omgezet naar een gestructureerde vorm die een computer kan uitvoeren. Dat gebeurt per kaart, als aparte taak.
 - **Airtable houdt de voortgang bij** (status, nodig voor test, tijd besteed). De inhoud van een kaart staat hier.
