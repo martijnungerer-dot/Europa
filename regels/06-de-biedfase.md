@@ -15,7 +15,7 @@ De speler kiest of hij eerst de hoofdactie of eerst de gridactie doet. De gridac
 
 GEPARKEERD — De dichte en open familiebord-actie zijn verplaatst naar de lijst met goede ideeën (besluit 4-10-2026, zie BESLUITEN.md).
 
-GEPARKEERD — Gesloten factie-acties uitvoeren. Er bestaan op dit moment geen factie-acties; de regel is verplaatst naar de lijst met goede ideeën (besluit 6-10-2026, zie BESLUITEN.md).
+GEPARKEERD — Gesloten factie-acties uitvoeren: een aparte, verborgen hoofdactie bij een factie bestaat op dit moment niet; de regel is verplaatst naar de lijst met goede ideeën (besluit 6-10-2026, zie BESLUITEN.md). Dit gaat niet over de Acties die je bij de factieresolutie wint (§7); die bestaan wel, zie hieronder.
 
 **Open acties (direct zichtbaar en direct effect)**
 
@@ -27,7 +27,7 @@ GEPARKEERD — Gesloten factie-acties uitvoeren. Er bestaan op dit moment geen f
 
 - Bijdragen aan de missiekaart — linkerkant of rechterkant (§8).
 
-- Open factie-acties uitvoeren.
+- Open factie-acties uitvoeren: de Acties die je bij de factieresolutie hebt gewonnen (§7), zoals de Gilde-acties, Verkenningsmissie, de Corporatiekaart of Technological Prowess. TESTBASELINE (15-12-2026): elke gewonnen Actie gebruik je één keer, als open hoofdactie in de volgende biedfase, tenzij §7 een ander moment noemt (Europa Verenigd volgt §5 stap 7c en §19; Deep Space Integratie geldt zonder hoofdactie tot de volgende statusfase). Niet gebruikt vóór de volgende statusfase, dan vervalt hij.
 
 - Ruilen met de gemeenschapspot (vaste conversie, geeft geen bijdragescore).
 
@@ -48,6 +48,12 @@ Zonder hoofdactie: technische subacties volgens T (§10), herstel van ondergelop
 - Er is geen vrijwillig open bod.
 - Tiebreak bij gelijk totaalbod: eerst kaarteffecten, dan de meeste invloed (I-spoor plus losse invloed), dan de hoogste positie in de beurtvolgorde.
 
-**Openbaar betalen, geheim bieden — OPEN (voorstel, nog niet besloten; geen TESTBASELINE)**
+**Dicht bieden in de digitale versie — TESTBASELINE (15-12-2026)**
 
-Voorstel: bieden is een hoofdactie. De speler betaalt 1, 3 of 5 zichtbaar aan de bank, zet de biedteller op het onderdeel verder en werpt een waardefiche in spelerskleur in de sleuf van de factie in de eigen biedkoker. In stap 1 van de statusfase tilt iedereen tegelijk de koker op; de som van de fiches moet gelijk zijn aan de biedteller. Tot Martijn hierover besluit, is dit geen leidende regel.
+De digitale versie komt eerst (besluit 2026-10). Daar is geen biedkoker nodig: wie biedt, kiest in zijn eigen beurt factie en munt (1, 3 of 5) verborgen in de app. Het bedrag gaat direct van zijn geld af en de tafel ziet dát en hoeveel hij biedt, niet op welke factie. In statusfase stap 1 onthult de app alle biedingen tegelijk.
+
+- **Wie niet op tijd is:** elke beurt heeft een bedenktijd die de tafel bij de start instelt (bijvoorbeeld 2 minuten aan tafel, 24 uur bij een partij op afstand). Is de tijd om, dan eindigt zijn beurt: wat hij die beurt al heeft gedaan (bijvoorbeeld een gridactie met een ontdekking of gevecht) blijft staan, en de hoofdactie of gridactie die hij nog niet heeft gedaan, vervalt. Er wordt nooit automatisch een bod voor iemand geplaatst. Biedingen die hij eerder heeft gedaan, blijven gewoon staan.
+
+**Openbaar betalen, geheim bieden — TESTBASELINE (15-12-2026)**
+
+Wat je betaalt is openbaar, waar je op biedt is geheim: de tafel ziet dát en hoeveel iemand biedt, niet op welke factie (besluit variant C, zie BESLUITEN.md). Dit geldt digitaal (hierboven) en fysiek. De fysieke uitwerking: bieden is een hoofdactie. De speler betaalt 1, 3 of 5 zichtbaar aan de bank, zet de biedteller op het onderdeel verder en werpt een waardefiche in spelerskleur in de sleuf van de factie in de eigen biedkoker. In stap 1 van de statusfase tilt iedereen tegelijk de koker op; de som van de fiches moet gelijk zijn aan de biedteller. De vorm van koker, teller en fiches is nog niet definitief en wordt in het fysieke prototype getest.

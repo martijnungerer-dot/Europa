@@ -204,7 +204,7 @@ Ruilkosten: beide spelers 3 geld aan de pot per ruil (§11). Verval en afkoop vo
 1. **Verval en afkoop:** BESLOTEN 14-12-2026 en 15-12-2026 (paragraaf 8). Nog open bij factiegebonden verval:
    - **F3.** BESLOTEN 15-12-2026: "1 minder" is de goede maat.
    - **F4.** BESLOTEN 15-12-2026: factietags worden ingevoerd, in een aparte PR.
-   - **F5.** Factieacties zijn op dit moment GEPARKEERD (besluit 6-10-2026). Tot ze terugkomen, raakt de verzwakking alleen de ability en eventuele kaarten.
+   - **F5.** GECORRIGEERD 15-12-2026: hier stond dat factieacties GEPARKEERD zijn. Dat klopt niet: alleen de aparte, verborgen factie-actie als hoofdactie is geparkeerd (besluit 6-10-2026). De Acties die je per rang wint (§7) bestaan wel, en de verzwakking raakt ze gewoon, volgens de vaste volgorde in §11.
 2. **VP-kaarten in laag 2:** GEKOZEN 15-12-2026 — 1 VP + 2 tot 4 geldwaarde, zoals voorgesteld. De Deep Space-VP zijn de motor van de Expansionist; het VP-model (15-12-2026) laat zien dat het aantal claims de grote knop is, niet de extra opbrengst.
 3. **Ontwikkelingstoken:** GEKOZEN — rekenwaarde 4 geldwaarde.
 4. **Event toevoegen (N3-01):** GEKOZEN — direct achter de actieve eventkaart.

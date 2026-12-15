@@ -58,7 +58,7 @@ Eerdere modelbevindingen — opnieuw toetsen
 
 - **Het Deep Space-investeringsdal (gen 1–2) is bedoeld ontwerp:** twee generaties bouwen, daarna het hoogste variabele inkomen van het spel.
 
-- **Eventdeck-specificatie:** start ±13–15 geld per generatie (80–90% van 16 geld onderhoud), meegroeiend met elke gekochte tegel (§14).
+- **Eventdeck-specificatie:** start ±13–15 geld per generatie (80–90% van 16 geld onderhoud), meegroeiend met elke gekochte tegel (§14). TESTBASELINE (15-12-2026): drie fasedecks, ±14 in generatie 1 oplopend tot ±23 in generatie 5.
 
 **Dekkingsrekensom (4 spelers, eerste generatie)**
 
