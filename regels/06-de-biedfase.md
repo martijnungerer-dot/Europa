@@ -52,7 +52,7 @@ Zonder hoofdactie: technische subacties volgens T (§10), herstel van ondergelop
 
 De digitale versie komt eerst (besluit 2026-10). Daar is geen biedkoker nodig: wie biedt, kiest in zijn eigen beurt factie en munt (1, 3 of 5) verborgen in de app. Het bedrag gaat direct van zijn geld af en de tafel ziet dát en hoeveel hij biedt, niet op welke factie. In statusfase stap 1 onthult de app alle biedingen tegelijk.
 
-- **Wie niet op tijd is:** elke beurt heeft een bedenktijd die de tafel bij de start instelt (bijvoorbeeld 2 minuten aan tafel, 24 uur bij een partij op afstand). Is de tijd om zonder hoofdactie, dan past de speler die beurt: geen hoofdactie en geen gridactie. Er wordt nooit automatisch een bod voor iemand geplaatst. Biedingen die hij eerder heeft gedaan, blijven gewoon staan.
+- **Wie niet op tijd is:** elke beurt heeft een bedenktijd die de tafel bij de start instelt (bijvoorbeeld 2 minuten aan tafel, 24 uur bij een partij op afstand). Is de tijd om, dan eindigt zijn beurt: wat hij die beurt al heeft gedaan (bijvoorbeeld een gridactie met een ontdekking of gevecht) blijft staan, en de hoofdactie of gridactie die hij nog niet heeft gedaan, vervalt. Er wordt nooit automatisch een bod voor iemand geplaatst. Biedingen die hij eerder heeft gedaan, blijven gewoon staan.
 
 **Openbaar betalen, geheim bieden — OPEN (voorstel voor het fysieke prototype, nog niet besloten; geen TESTBASELINE)**
 
