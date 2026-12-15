@@ -1,0 +1,2 @@
+id,naam,bijdragevakjes,vp_per_positie,prijs_per_vp,legitimiteit_per_bijdrage,barometer_drempel,barometer_telt,barometer_bonus,versnellers,versneller_prijs,geldbestemming,status
+MC-standaard,Standaardchassis,N − 1,3; 2; 1 (elke volgende positie 1),4 geld,1,som van de linkse posities (24 bij 4 spelers),"al het missiegeld, links en rechts",+1 VP per gevuld linkervakje,2,"3–5 geld, geen VP",gemeenschapspot,concept-v22
