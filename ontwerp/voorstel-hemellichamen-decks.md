@@ -120,8 +120,8 @@ Ruilkosten: beide spelers 2 geld aan de pot per ruil (§11). Verval en afkoop vo
 |---|---|---|---|---|---|---|---|---|
 | S2-01 | **Vrijplaats Mneme** — *Safe Haven* | Techs 1 tegen 1, zonder bijbetaling voor het levelverschil | Lokaal | Wie daar komt of erlangs wil | *Wordt een piratennest:* op het vakje komt tot het einde van de volgende generatie een piratenschip 4-3 (zoals bij De Zwarte Kaper) | 4 geld | — | 8 |
 | S2-02 | **Markt van Eukelade** — *Safe Haven* | Geld, materialen en losse invloed, tot 3 eenheden per kant | Collectief | Alle spelers | *Marktcrash:* elke speler verliest 1 materiaal (als hij er een heeft) | 3 geld | NO | 7 |
-| S2-03 | **Schuilhaven Hermippe** — *Safe Haven* | Invloedskaarten 1 tegen 1 | Factiegebonden: Het Technisch Gilde | Speler(s) gekoppeld aan het Technisch Gilde (zie open vraag F1) | *Verraden schuilplaats:* elke geraakte speler legt 2 invloedskaarten af (of wat hij heeft) | 3 geld | N, Z | 6 |
-| S2-04 | **Werfhaven Aitne** — *Safe Haven* | Schepen 1 tegen 1 tussen vloten hier (zonder tech; schade gaat mee) | Factiegebonden: De Prospecteerders | Speler(s) gekoppeld aan de Prospecteerders (zie open vraag F1) | *Mislukt experiment:* elke geraakte speler verliest 1 schip naar keuze (eigenaar kiest) | 3 geld | W, NW, ZO | 5 |
+| S2-03 | **Schuilhaven Hermippe** — *Safe Haven* | Invloedskaarten 1 tegen 1 | Factiegebonden: Het Technisch Gilde | De winnaar(s) van het Technisch Gilde in deze generatie | *Verraden schuilplaats:* elke geraakte speler legt 2 invloedskaarten af (of wat hij heeft) | 3 geld | N, Z | 6 |
+| S2-04 | **Werfhaven Aitne** — *Safe Haven* | Schepen 1 tegen 1 tussen vloten hier (zonder tech; schade gaat mee) | Factiegebonden: De Prospecteerders | De winnaar(s) van de Prospecteerders in deze generatie | *Mislukt experiment:* elke geraakte speler verliest 1 schip naar keuze (eigenaar kiest) | 3 geld | W, NW, ZO | 5 |
 
 ### 6d. Non-kaarten in laag 2 (2)
 
@@ -184,7 +184,8 @@ Ruilkosten: beide spelers 3 geld aan de pot per ruil (§11). Verval en afkoop vo
 2. **Bijdragenronde:** in beurtvolgorde zegt elke speler één keer hoeveel geld hij toezegt (0 mag). Meer toezeggen dan nodig mag; bij succes gaat alles naar de **gemeenschapspot**.
 3. **Meerdere Safe Havens:** elk afzonderlijk, eerst laag 2, daarna laag 3, en binnen een laag van links naar rechts.
 4. **Verdeling over de zes kaarten:** 2 lokaal (Mneme, Kalyke), 2 collectief (Eukelade, Herse), 2 factiegebonden (Hermippe, Aitne). Afkoopbedragen 3–4 geld in laag 2, 5–6 in laag 3.
-5. **Afkoop iets lager dan de schade:** de afkoop gaat naar de pot, dus ook een geslaagde afkoop helpt de tafel. Bij Herse (pot verliest 5) is het verschil voor de pot 10 geld.
+5. **Factiegebonden verval (besluit 15-12-2026, via beslissingskaart):** geraakt wordt de speler die de genoemde factie in deze generatie bij de factieresolutie (statusfase stap 2) won; bij een gedeelde winst elke winnaar. Won niemand de factie of doet zij niet mee, dan wordt het verval collectief: de gemeenschapspot verliest 3 geld.
+6. **Afkoop iets lager dan de schade:** de afkoop gaat naar de pot, dus ook een geslaagde afkoop helpt de tafel. Bij Herse (pot verliest 5) is het verschil voor de pot 10 geld.
 
 **Afgewezen varianten.** B (wie er ligt, kiest voor zichzelf) en C (afkoop verlengt de Safe Haven) zijn niet gekozen.
 
@@ -197,9 +198,7 @@ Ruilkosten: beide spelers 3 geld aan de pot per ruil (§11). Verval en afkoop vo
 
 ## 10. Open vragen voor Martijn
 
-1. **Verval en afkoop:** BESLOTEN 14-12-2026 (paragraaf 8). Nog open bij factiegebonden verval:
-   - **F1.** Wat betekent "gekoppeld aan een factie": de speler(s) die bij die factie horen (bijvoorbeeld wie haar in deze generatie won bij de factieresolutie), of onderdelen van die factie op het bord?
-   - **F2.** Wat gebeurt er als die factie niet meedoet (of niemand haar won)? Voorstel: dan wordt het verval collectief en verliest de pot 3 geld.
+1. **Verval en afkoop:** BESLOTEN 14-12-2026 en 15-12-2026 (paragraaf 8). Geen open punten meer.
 2. **VP-kaarten in laag 2 liggen boven de band.** Met 1 VP = 9 geldwaarde is "1 VP + 3" nominaal 12, terwijl de band 6–8 is. Ik volg het VP-voorstel (zonder Deep Space-VP wint de Expansionist bijna nooit) en houd de rest klein (2–4). Akkoord, of de rest naar 1–2 verlagen?
 3. **Ontwikkelingstoken ≈ 4 geldwaarde.** §3 noemt geen waarde voor een token. Mag ik met 4 rekenen?
 4. **Event toevoegen aan de tijdlijn (N3-01):** voorstel "direct achter de actieve eventkaart". De invoegprocedure is nog nergens vastgelegd.
