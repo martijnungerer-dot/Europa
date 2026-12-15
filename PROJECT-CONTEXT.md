@@ -30,9 +30,19 @@ Een Nederlandstalig bordspel dat Martijn (eigenaar en beslisser) ontwerpt met AI
 - Voorstellen zijn pas besluiten na akkoord van Martijn. TESTBASELINE betekent: werkende waarde die in de playtest of simulatie wordt bijgesteld.
 
 ## Stand van zaken (15-12-2026)
-Verwerkt in `regels/`/`data/` (als TESTBASELINE of besluit): beurtvolgorde en Incentives (ze vervallen niet), ketenvolgorde, terugtocht, populatie-timing, puntentelling en eindtelling (VP-bronnen), hemellichamen-decks, Noodprotocol (9 keuzes volgens advies), Safe Haven-verval en -afkoop, factietags.
-Open: PR 33 (werkbaar skelet: meegroeiend eventdeck, familieborden, extra missies, factie-Acties, digitaal bieden); kaartdata-restpunten (gedeeld missiechassis, P-prijsmetadata); opruiming van achterhaalde effecttests in `regels/18`; Airtable bijwerken voor de laatste fase; een volgende fase richting regelmotor en browserversie.
-Nog niet besloten: openbaar betalen en geheim bieden (alleen als voorstel).
+Verwerkt in `regels/`/`data/` (als TESTBASELINE of besluit): beurtvolgorde en Incentives (ze vervallen niet), ketenvolgorde, terugtocht, populatie-timing, puntentelling en eindtelling (VP-bronnen), hemellichamen-decks, Noodprotocol (9 keuzes volgens advies), Safe Haven-verval en -afkoop, factietags. Werkbaar skelet uit PR 33 (TESTBASELINE): eventdeck dat meegroeit van ±14 naar ±23 geld per generatie (drie fasedecks plus 4 Corporatiekaarten, `data/eventkaarten.csv`), vijf familieborden met startbonus en één eenmalig effect (`data/familieborden.csv`), zes missiekaarten zonder herhaling, gewonnen factie-Acties als open hoofdactie in de volgende biedfase, en digitaal dicht bieden met gelijktijdig onthullen en een bedenktijd.
+
+Open:
+
+- Na PR 33: bordlay-out van de familieborden (fysieke voorraden, gebruiksmarkeringen, capaciteit); §5 stap 7b noemt "daartoe bevoegde factie-acties" voor collectieve aanschaf, maar geen factie heeft zo'n Actie; eventdeck, hemellichamen en familieborden meten in playtest en simulatie (vooral de dekking van het eventdeck bij tafels die veel investeren).
+- Kaartdata-restpunten (gedeeld missiechassis, P-prijsmetadata) en personen en ketencomponenten (Bijlage D).
+- Opruiming van achterhaalde effecttests in `regels/18`.
+- Airtable bijwerken voor de laatste fase.
+- Een volgende fase richting regelmotor en browserversie.
+
+Geparkeerd: familieschepen, telgen, de verborgen factie-actie als hoofdactie.
+
+Nog niet besloten: openbaar betalen en geheim bieden voor het fysieke prototype (alleen als voorstel; digitaal geldt dicht bieden uit PR 33).
 
 ## Belangrijkste ontwerpdoelen
 - Winnende eindscore ongeveer 30–40 VP; missies ongeveer een derde ervan.
