@@ -34,6 +34,6 @@ Het spel eindigt na de statusfase van generatie 5 (inclusief Noodprotocol, §13)
 2. De speler met het hoogste totaal wint.
 3. Bij gelijkspel wint de speler met de meeste VP uit politiek; daarna de speler met de meeste spoor-VP; daarna de hoogste beurtvolgordepositie in generatie 5, net als bij gelijke invloed (§5).
 
-**OPEN:** *Of de diplomatieke route (invloed en stemmen) een sterkere eigen VP-bron nodig heeft: in het rekenmodel wint zij ≈ 8% tegen ≈ 25–35% voor de andere routes. Of de winnende score van ≈ 30 VP naar 35 VP moet; dan eerst de politieke bron verhogen. Beide meten in de playtest.*
+**Meten in de playtest:** *of de diplomatieke route (invloed en stemmen) een sterkere eigen VP-bron nodig heeft: in het rekenmodel wint zij ≈ 8% tegen ≈ 25–35% voor de andere routes. Of de winnende score van ≈ 30 VP naar 35 VP moet; dan eerst de politieke bron verhogen. Beide meten in de playtest.*
 
 Europa kan ook **collectief verloren** worden: wanneer de gemeenschapspot over meerdere opeenvolgende generaties het onderhoud niet dekt, is de kolonie niet langer levensvatbaar (zie §13).
