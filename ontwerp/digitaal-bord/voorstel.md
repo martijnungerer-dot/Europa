@@ -1,21 +1,32 @@
 # Voorstel: een werkend digitaal speelbord
 
-**Status:** voorstel van Claude (15-12-2026), op verzoek van Martijn. Geen besluit: Martijn kiest per keuze hieronder. Wijzigt niets in `regels/` of `data/`.
+**Status:** voorstel van Claude (15-12-2026), op verzoek van Martijn. Herzien op 15-12-2026: de schermopbouw volgt nu de interface van Dire Wolf Digital. Geen besluit: Martijn kiest per keuze hieronder. Wijzigt niets in `regels/` of `data/`.
 **Hoort bij:** `digitaal/ROADMAP.md` fase 3 tot en met 5, en `digitaal/README.md` ("Nog te kiezen").
 **Mockup:** `ontwerp/digitaal-bord/mockup.html` (open het bestand in een browser; geen installatie nodig).
 
 ## Waar het om gaat
 
-Martijn wil een werkend digitaal bord met familieborden, in de sfeer van een goede digitale bordspelversie zoals Dune: Imperium van Dire Wolf Digital. Daaruit nemen we de **kwaliteit**, niet het uiterlijk:
+Martijn wil een werkend digitaal bord met familieborden, opgezet zoals Dire Wolf Digital de interface van zijn bordspelversies opzet (Dune: Imperium, Root en andere). Het gaat om de **opbouw en de bediening** van het scherm, niet om de beeldstijl. Naam, beeldtaal en kleuren blijven van Europa zelf.
 
-- één rustig hoofdscherm waarop je altijd ziet wie aan de beurt is, wat je mag en wat het kost;
-- een rijk maar overzichtelijk eigen familiebord dat altijd in beeld is;
-- elke zet is één klik of één sleepbeweging, met direct zichtbaar gevolg;
-- een logboek dat vertelt wat er gebeurde en waarom.
+### Wat we overnemen van de Dire Wolf-opzet
 
-Naam, beeldtaal en kleuren zijn van Europa zelf: het ijs van de maan met de roestbruine breuklijnen (lineae) erop, de diepe oceaan eronder en Jupiter aan de hemel. Geen kaarten, iconen of layouts van een ander spel.
+Uit reviews van Dune: Imperium en Root digitaal ([Dude, Take Your Turn](https://dudetakeyourturn.ca/2023/12/17/app-review-early-access-dune-imperium/), [Meeple Mountain](https://www.meeplemountain.com/reviews/root-digital/), [Gaming Trend](https://gamingtrend.com/reviews/these-arent-your-ordinary-forest-creatures-root-digital-review), [Board Game Quest](https://www.boardgamequest.com/root-digital-board-game-review/)) halen we deze patronen:
 
-De oorspronkelijke projectdoelstelling vraagt ook om **AI-ondersteuning bij elke stap**. Dat zit in dit voorstel als een vast paneel "Wat mag ik nu?" (zie [Regelhulp](#regelhulp-bij-elke-stap)).
+| Patroon bij Dire Wolf | Hoe het in Europa terugkomt |
+|---|---|
+| **Eén scherm, het bord in het midden.** Geen tabbladen; alles blijft op dezelfde plek. | Het bord (Kolonie en Deep Space naast elkaar) staat in het midden. Er zijn geen aparte schermen meer. |
+| **Tegenstanders compact in een hoek** (Dune: linksboven, Root: links), met per speler de belangrijkste getallen. Klik om alles te zien. | Links een kolom met per tegenstander VP, geld, wat hij heeft geboden en de sporen. Een klik opent zijn volledige familiebord als lade. |
+| **Eigen spelersbord onderaan**, met je hand en je mogelijke acties. | Onderaan je familiebord in het klein: sporen, middelen, de actieknoppen en je invloedskaarten als hand. "Volledig familiebord" schuift het grote bord omhoog. |
+| **Legale zetten lichten op.** Wat je niet kunt doen, is gedimd. | Kaarten die je kunt betalen, facties waarop je kunt bieden en vakken waar je vloot heen mag, krijgen een gloed. De rest wordt gedimd zodra je een actie kiest. |
+| **Direct op het bord handelen** (een agent naar een vak slepen, een kaart naar de koopknop). | Je klikt direct op een kaart, factie of vak. Slepen kan later; klikken werkt ook op een tablet. |
+| **Vergroten bij aanwijzen.** Kaarten worden groot als je ze aanwijst; tooltips bij bijna alles. | Een vast vergrootglas rechts toont de volledige tekst van wat je aanwijst, met de paragraaf. |
+| **De camera gaat naar waar het gebeurt** (gevecht in Root, conflict in Dune). | Kies je een gridactie, dan vergroot het bord Deep Space vanzelf; daarna springt het terug. "Vergroot" kan ook met de hand. |
+| **Begeleide stappen** (de tutorial van Root beperkt je keuzes en legt ze uit). | Een opdrachtbalk boven het bord zegt steeds wat je nu kunt doen, en vraagt om bevestiging met de gevolgen ("Je geld gaat van 14 naar 8"). |
+| **Terugblik op de beurten van anderen** (Dune, asynchroon spelen). | Het afdekscherm tussen twee beurten toont "Sinds je vorige beurt" met wat de anderen deden. |
+
+### Wat we beter doen dan Dire Wolf
+
+Reviewers missen in beide spellen een knop **ongedaan maken** en een **logboek**. Europa krijgt beide: binnen je eigen beurt kun je de laatste stap ongedaan maken tot je de beurt beëindigt, behalve als er iets verborgens is onthuld of getrokken (een bod, een ontdekt hemellichaam). Het logboek staat altijd rechts open.
 
 ## Architectuur: regelmotor los van het scherm
 
@@ -44,20 +55,37 @@ data/*.csv ──► datalader ──► spelinhoud (JSON, gecontroleerd)
 
 ## Schermindeling
 
-De mockup laat vier schermen zien, met boven een vaste statusbalk en onder een vaste strook met het eigen familiebord.
+Eén scherm, zonder tabbladen:
+
+```
+┌──────────────────────────── statusbalk: generatie, fasespoor, beurtvolgorde, pot, bedenktijd ─────────────────────────────┐
+│ tegen-      │ opdrachtbalk: "Huis Halden: kies een hoofdactie en een gridactie"   [Bevestig] [Terug]   │ vergrootglas       │
+│ standers    ├─────────────────────────────────────────────┬───────────────────────────────────────────┤                    │
+│             │ Kolonie                                     │ Deep Space                                │ wat mag je nu?     │
+│ Marek       │  tijdlijn, facties, ontwikkelingsrij,       │  grid 3 + 6 + 9 met de basis              │                    │
+│ Orsini      │  infrastructuur, missie, wetagenda          │  (vergroot vanzelf bij een gridactie)     │ logboek            │
+│ Lindqvist   │                                             │                                           │                    │
+├─────────────┴─────────────────────────────────────────────┴───────────────────────────────────────────┴────────────────────┤
+│ jouw familiebord: sporen G T D I, middelen, hoofdactie- en gridactieknoppen, invloedskaarten (privé), Beëindig beurt       │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+```
 
 | Onderdeel | Wat je ziet | Wat je doet |
 |---|---|---|
-| **Statusbalk** (altijd) | Generatie, ronde (1–5) en fase; beurtvolgorde met de families in hun kleur; wie aan de beurt is met twee lampjes (hoofdactie, gridactie); de gemeenschapspot; de bedenktijd | Niets; alleen overzicht |
-| **Hoofdbord** | Tijdlijn met 5 eventkaarten en de actieve kaart; vijf facties met per familie alleen de openbare biedteller; ontwikkelingsrij (9 kaarten); infrastructuur per level met de ankertegels; missiekaart met linker- en rechterkant; wetagenda | Een kaart kopen, een tegel activeren, bijdragen aan de missie, ruilen met de pot, op een factie bieden |
-| **Deep Space** | Het grid van 3 + 6 + 9 vakjes met hyperlanes, de basis onder de Dokring, alle vloten open zichtbaar, ontdekte hemellichamen en Safe Havens | Een vloot kiezen; de bereikbare vakjes lichten op; klik om te bewegen of te lanceren |
-| **Familieborden** | Het volledige bord van een familie: sporen G, T, D en I met de drempels (Reach, vloten, VP), P (vast en beschikbaar), geld, materialen, losse invloed, legitimiteit, biedteller, eenmalig effect, vloten en bezit | Bekijken; je eigen invloedskaarten zie je alleen in je eigen beurt |
-| **Statusfase** | De negen stappen als een rij; stap 1 onthult alle biedingen tegelijk; stap 2 toont per factie de rangorde | Doorklikken stap voor stap; keuzes (zoals de afkoop van een Safe Haven) komen als vraag |
-| **Familiestrook** (altijd) | Je eigen sporen, middelen en biedteller in het klein | Klik om het volledige bord te openen |
-| **Regelhulp** (rechts) | Wat je nu mag, wat het kost en waarom iets niet mag, met de paragraaf | Klik op een zet om hem te doen |
-| **Logboek** (rechts) | Alle openbare gebeurtenissen van deze generatie | Terugkijken |
+| **Statusbalk** | Generatie, een fasespoor (opzet, ronde 1 tot 5, statusfase), beurtvolgorde, gemeenschapspot, bedenktijd | Alleen overzicht |
+| **Opdrachtbalk** | Wat je nu kunt doen, en bij een keuze wat die kost en oplevert | Bevestigen, terug, ongedaan maken, beurt beëindigen |
+| **Tegenstanders** (links) | Per familie VP, geld, totaal geboden en de sporen | Klik voor het volledige familiebord als lade |
+| **Kolonie** (midden) | Tijdlijn met de actieve eventkaart, vijf facties, ontwikkelingsrij, infrastructuur per level, missie, wetagenda | Klik op een factie om te bieden, op een kaart om te kopen, op het missievakje om bij te dragen |
+| **Deep Space** (midden) | Het grid met hyperlanes, de basis, alle vloten open | Kies je vloot, klik een opgelicht vak |
+| **Vergrootglas** (rechts) | De volledige tekst van wat je aanwijst | Aanwijzen of met de tab-toets erheen |
+| **Wat mag je nu?** (rechts) | Alle zetten, met de reden als iets niet mag | Naslag |
+| **Logboek** (rechts) | Alle openbare gebeurtenissen | Terugkijken |
+| **Familiebord** (onder) | Sporen, middelen, wat je hebt geboden, actieknoppen en je hand invloedskaarten | Een actie kiezen; het volledige bord openen |
+| **Statusfase** | Een venster dat de negen stappen doorloopt; stap 1 onthult alle biedingen tegelijk | Doorklikken; alleen een keuze waar dat moet |
 
-Het familiebord volgt §4: dezelfde sporen en drempels voor iedere familie, met de startbonus en het eenmalige effect uit `data/familieborden.csv`. De kleur van een familie is alleen een herkenningskleur; facties hebben een eigen, rustiger kleur zodat ze niet met families verward worden.
+Op een smal scherm (telefoon, tablet staand) schuiven de delen onder elkaar: tegenstanders als een rij bovenaan, dan het bord, dan je familiebord.
+
+Het familiebord volgt §4: dezelfde sporen en drempels voor iedere familie, met de startbonus en het eenmalige effect uit `data/familieborden.csv`. De kleur van een familie is alleen een herkenningskleur; facties hebben een eigen, rustiger kleur.
 
 ## Openbaar betalen, geheim bieden
 
@@ -98,7 +126,7 @@ Na stap 5 volgen de AI-spelers en de simulator (ROADMAP fase 6).
 
 ## Keuzes voor Martijn
 
-Bij elke keuze staat een aanbeveling. Zeg je "ok", dan nemen we alle aanbevelingen over.
+Bij elke keuze staat een aanbeveling. Zeg je "ok", dan nemen we alle aanbevelingen over (K1 tot en met K5, met K3b).
 
 **K1. Techniek.**
 - A. TypeScript voor de regelmotor (draait in de browser én zonder scherm voor tests en simulatie), een lichte schermlaag (React) en een bouwstap met Vite. De site komt op GitHub Pages; spelen kan dan via een link.
@@ -114,10 +142,16 @@ Bij elke keuze staat een aanbeveling. Zeg je "ok", dan nemen we alle aanbeveling
 *Aanbeveling: A.* Sneller speelbaar. Online is daarna vooral een server die zetten doorgeeft, omdat de motor er al op is gebouwd.
 
 **K3. Schermindeling.**
-- A. Tabs voor Hoofdbord, Deep Space, Familieborden en Statusfase, met een vaste statusbalk boven en een vaste familiestrook onder (zoals de mockup).
-- B. Alles op één groot, verschuifbaar en zoombaar speelveld.
+- A. Eén scherm volgens de Dire Wolf-opzet: bord in het midden, tegenstanders links, eigen familiebord met acties en hand onderaan, opdrachtbalk boven het bord, vergrootglas en logboek rechts. De camera gaat vanzelf naar Deep Space bij een gridactie (zoals de mockup).
+- B. Hetzelfde, maar Kolonie en Deep Space als twee helften van één doorlopend speelveld waarin je vrij schuift en zoomt, zoals een fysieke tafel.
 
-*Aanbeveling: A.* Werkt ook op een tablet en laptop; je raakt nooit kwijt waar iets ligt. B kan later als extra weergave voor een groot scherm.
+*Aanbeveling: A.* Je raakt nooit kwijt waar iets ligt en het werkt met klikken én op een tablet. B kan later als extra weergave voor een groot scherm.
+
+**K3b. Ongedaan maken.**
+- A. Binnen je eigen beurt kun je de laatste stap ongedaan maken, tot je de beurt beëindigt of iets verborgens is onthuld of getrokken.
+- B. Geen ongedaan maken; elke bevestiging is definitief (zoals bij Dire Wolf).
+
+*Aanbeveling: A.* Reviewers van Dune: Imperium en Root missen dit het meest; door de bevestigingsstap blijft het toch zorgvuldig.
 
 **K4. Beeldstijl.**
 - A. Vlakke 2D-kaarten en -tegels in de Europa-stijl van de mockup (ijs, lineae, oceaan), met plaats voor illustraties die later komen.
@@ -139,4 +173,4 @@ Bij elke keuze staat een aanbeveling. Zeg je "ok", dan nemen we alle aanbeveling
 
 ## Wat de mockup wel en niet is
 
-De mockup is een **klikbaar plaatje**: je kunt tussen de schermen wisselen, een geheim bod plaatsen, een vloot verplaatsen over het grid, familieborden bekijken en de onthulling in de statusfase afspelen. Er draait geen echte regelmotor achter; de getallen zijn een verzonnen moment in generatie 2, ronde 3, met echte namen uit `data/`. Het doel is dat Martijn de indeling, de sfeer en de flow kan beoordelen voordat er code wordt geschreven.
+De mockup is een **klikbaar plaatje** van het ene scherm: je kunt een geheim bod plaatsen, een kaart kopen met bevestiging, een vloot verplaatsen (het bord vergroot Deep Space vanzelf), een stap ongedaan maken, familieborden van tegenstanders openen, je beurt overgeven met de terugblik en de onthulling in de statusfase afspelen. Er draait geen echte regelmotor achter; de getallen zijn een verzonnen moment in generatie 2, ronde 3, met echte namen uit `data/`. Het doel is dat Martijn de indeling en de bediening kan beoordelen voordat er code wordt geschreven.
