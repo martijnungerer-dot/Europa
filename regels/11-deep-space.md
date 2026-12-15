@@ -158,17 +158,17 @@ Non-kaarten voegen een ontwikkelingskaart of event toe aan de tijdlijn, of zijn 
 - **Lege stapel:** wie zou moeten ontdekken, trekt niets. Er wordt niet geschud.
 - **"Trek 2, kies 1"** (zoals Verkenner Solveig en het Diepteboorstation): de niet-gekozen kaart gaat onder de stapel.
 - **Kaarten liggen rechtop;** draaien mag niet. N is de richting van de hogere laag, Z die van de Dokring.
-- **Opbrengst:** laag-2-kaarten met VP geven 1 VP plus 2 tot 4 geldwaarde; zonder VP 7 tot 8. Laag-3-kaarten geven 3 VP (op 5 van de 6) plus een kleine opbrengst en een unieke actiebonus. Elk hemellichaam in laag 2 en 3 geeft 2 geld structureel inkomen aan de pot.
+- **Opbrengst:** laag-2-kaarten met VP geven 1 VP plus 2 tot 4 geldwaarde; zonder VP 7 tot 8. Laag-3-kaarten geven 3 VP (op 5 van de 6) plus een kleine opbrengst en een unieke actiebonus. Elk hemellichaam in laag 2 en 3 geeft 2 geld aan de pot, eenmalig bij inname (de potwaarde, §12).
 
-Alle getrokken kaarten zijn direct openbaar. Een hemellichaamkaart toont links de bonus voor de winnende speler en rechts het structurele inkomen dat naar de gemeenschapspot gaat bij inname.
+Alle getrokken kaarten zijn direct openbaar. Een hemellichaamkaart toont links de bonus voor de winnende speler en rechts de potwaarde die bij inname eenmalig naar de gemeenschapspot gaat.
 
 ## Opbrengst per laag
 
 | **Laag** | **Opbrengst winnende speler** | **Opbrengst gemeenschapspot** | **Verdwijnt na inname?** |
 |---|---|---|---|
 | **Dokring** | Materialen, óf een ontwikkelingstoken (T/D/G naar keuze), óf direct geld | Geen — te dicht bij Europa | Nee — blijft liggen en kan elke generatie opnieuw worden geclaimd |
-| **Laag 2** | Combinatie geld + materialen, of specifieke ontwikkeling (bijv. beschikbare tech) | Structureel inkomen | Ja |
-| **Laag 3** | Combinatie van inkomen + familiebordontwikkeling + unieke actiebonus (bijv. extra factiebieding, extra infrastructuuractie) | Structureel inkomen | Ja |
+| **Laag 2** | Combinatie geld + materialen, of specifieke ontwikkeling (bijv. beschikbare tech) | Potwaarde, eenmalig bij inname | Ja |
+| **Laag 3** | Combinatie van inkomen + familiebordontwikkeling + unieke actiebonus (bijv. extra factiebieding, extra infrastructuuractie) | Potwaarde, eenmalig bij inname | Ja |
 
 - Richting: sommige hemellichaamkaarten bevatten **VP** — deze kaarten leveren dan minder overige resources (§2).
-- Geclaimde hemellichamen in laag 2 en 3 dragen structureel bij aan de gemeenschapspot (startpunt: 2 geld).
+- Geclaimde hemellichamen in laag 2 en 3 geven hun potwaarde (2 geld) eenmalig aan de gemeenschapspot; er is geen blijvend potinkomen (TESTBASELINE 15-12-2026, §12 en §13).

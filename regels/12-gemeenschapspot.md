@@ -6,7 +6,7 @@ De gemeenschapspot is de collectieve schatkist van de kolonie; de stand is altij
 
 - **Eventkaarten** — de primaire bron; ontwerpdoel is dekking van 80–90% van de onderhoudskosten.
 
-- **Hemellichamen** — structurele bijdrage bij claims in laag 2 en 3; volledige restwaarde bij het verdwijnen van hemellichamen.
+- **Hemellichamen** — elk geclaimd hemellichaam in laag 2 en 3 geeft zijn **potwaarde** (2 geld, rechts op de kaart) **eenmalig** aan de pot, in stap 4, wanneer het van het bord gaat. Er is geen blijvend potinkomen per hemellichaam en geen aparte restwaarde: claimgeld en restwaarde zijn hetzelfde getal. Dokringclaims leveren de pot niets. TESTBASELINE (15-12-2026, §13); GEWIJZIGD — was: structurele bijdrage bij claims plus volledige restwaarde.
 
 - **Rendabele infrastructuur** — maximaal 20% van de tegels sluist een deel van activatiekosten door.
 

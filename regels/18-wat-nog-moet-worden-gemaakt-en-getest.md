@@ -31,7 +31,7 @@ Populatie: structurele basisverhogingen zijn maximaal 3; tijdelijke P en reset z
 
 Bouw/techniek: volgorde van subacties en triggers, extra bouwen via kaarten versus de cap van twee, upgrade-stapeling over levels en de uitzonderlijk lagere voorwaarden van P-infrastructuur helder houden.
 
-Noodprotocol en claims: exacte tekortdrempels, omvang uitval, herstelprijs en collectief verlies; onderscheid tussen eenmalige claimopbrengst, blijvende potinkomsten en eventuele restwaarde eenduidig opschrijven. De v20-formuleringen hierover zijn nog niet volledig sluitend.
+Noodprotocol en claims: TESTBASELINE (15-12-2026) — tekortdrempels, omvang uitval, aanwijzen, beschermen, herstelprijs en collectief verlies staan in §13; claimgeld en restwaarde zijn één eenmalige potwaarde van 2 (§12). Meten in de playtest en de simulatie. Nog open: het potmodel laat zien dat een vast eventdeck van ±14 geld vanaf generatie 3 ver achterblijft bij het onderhoud; dat hoort bij het ontwerp van het eventdeck (§14), met als richting meegroeien naar ±20–23 in generatie 5.
 
 ## D. Gerichte kaart- en tegelaudit
 | **Onderdeel**            | **V21-behandeling / resterend werk**                                                                                                                                                                                                 |

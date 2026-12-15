@@ -55,7 +55,7 @@ Publieke Werken geeft geen missiepositie, legitimiteit of missiebijdrage. Onderh
 
 **Onderloop**
 
-Wanneer de gemeenschapspot het onderhoud niet dekt, loopt infrastructuur onder (§13). Ondergelopen tegels zijn onbruikbaar: acties, aankopen en toegang vervallen tot herstel.
+Wanneer de gemeenschapspot het onderhoud niet dekt, loopt infrastructuur onder (§13). Ondergelopen tegels zijn onbruikbaar: acties, aankopen en toegang vervallen tot herstel. Ondergelopen tegels kosten geen onderhoud. **Herstellen** is een open actie in de biedfase: betaal level + 2 aan de pot en de tegel werkt direct (TESTBASELINE 15-12-2026, §13).
 
 Het volledige huidige infrastructuuroverzicht staat in Bijlage A. Alle gewone L3/L4-koopvoorwaarden zijn aangepast naar T6/T9. De bestaande lagere voorwaarden voor P-acties blijven expliciete uitzonderingen. Thematische D-voorwaarden en ketentriggers worden apart geaudit; zij worden niet automatisch verdubbeld.
 

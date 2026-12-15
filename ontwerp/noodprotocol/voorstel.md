@@ -3,7 +3,7 @@
 Auteur: Claude · 14-12-2026 · basis: `main` (6941a82).
 Taak: [Noodprotocol uitwerken tot programmeerbaar voorstel](https://airtable.com/app5Sgf7yOaYxfD6p/tblfoK5ZpdfInCBJz/rec3AhmpSFILHSBrT).
 
-**VOORSTEL — geen besluit.** Niets in `regels/` of `data/` is gewijzigd. **Alle getallen hieronder zijn aannames** tot de Monte Carlo-simulatie uit `digitaal/ROADMAP.md` (fase 6) ze vervangt. Het potmodel in `potmodel.py` toetst alleen ordegroottes.
+**Verwerkt als TESTBASELINE in §13 (15-12-2026), aanbeveling A op alle vragen; zie `BESLUITEN.md`.** Oorspronkelijk: **VOORSTEL — geen besluit.** Niets in `regels/` of `data/` is gewijzigd. **Alle getallen hieronder zijn aannames** tot de Monte Carlo-simulatie uit `digitaal/ROADMAP.md` (fase 6) ze vervangt. Het potmodel in `potmodel.py` toetst alleen ordegroottes.
 
 Bronnen: `context.md` (in deze map), `regels/05` stap 6, `regels/08`, `regels/09`, `regels/12`, `regels/13`, `regels/15`, `regels/18`, `regels/19`, Bijlage C (Crisismanager Dahl, Hoofd Onderhoud, Dietz).
 
