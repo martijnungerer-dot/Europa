@@ -120,8 +120,8 @@ Ruilkosten: beide spelers 2 geld aan de pot per ruil (§11). Verval en afkoop vo
 |---|---|---|---|---|---|---|---|---|
 | S2-01 | **Vrijplaats Mneme** — *Safe Haven* | Techs 1 tegen 1, zonder bijbetaling voor het levelverschil | Lokaal | Wie daar komt of erlangs wil | *Wordt een piratennest:* op het vakje komt tot het einde van de volgende generatie een piratenschip 4-3 (zoals bij De Zwarte Kaper) | 4 geld | — | 8 |
 | S2-02 | **Markt van Eukelade** — *Safe Haven* | Geld, materialen en losse invloed, tot 3 eenheden per kant | Collectief | Alle spelers | *Marktcrash:* elke speler verliest 1 materiaal (als hij er een heeft) | 3 geld | NO | 7 |
-| S2-03 | **Schuilhaven Hermippe** — *Safe Haven* | Invloedskaarten 1 tegen 1 | Factiegebonden: Het Technisch Gilde | De winnaar(s) van het Technisch Gilde in deze generatie | *Verraden schuilplaats:* elke geraakte speler legt 2 invloedskaarten af (of wat hij heeft) | 3 geld | N, Z | 6 |
-| S2-04 | **Werfhaven Aitne** — *Safe Haven* | Schepen 1 tegen 1 tussen vloten hier (zonder tech; schade gaat mee) | Factiegebonden: De Prospecteerders | De winnaar(s) van de Prospecteerders in deze generatie | *Mislukt experiment:* elke geraakte speler verliest 1 schip naar keuze (eigenaar kiest) | 3 geld | W, NW, ZO | 5 |
+| S2-03 | **Schuilhaven Hermippe** — *Safe Haven* | Invloedskaarten 1 tegen 1 | Factiegebonden: Het Technisch Gilde | Iedereen met een biedmarkering op het Technisch Gilde in deze generatie | *Verraden schuilplaats:* het Technisch Gilde is de volgende generatie verzwakt voor de geraakte spelers (paragraaf 8, punt 5) | 3 geld | N, Z | 6 |
+| S2-04 | **Werfhaven Aitne** — *Safe Haven* | Schepen 1 tegen 1 tussen vloten hier (zonder tech; schade gaat mee) | Factiegebonden: De Prospecteerders | Iedereen met een biedmarkering op de Prospecteerders in deze generatie | *Mislukt experiment:* de Prospecteerders zijn de volgende generatie verzwakt voor de geraakte spelers (paragraaf 8, punt 5) | 3 geld | W, NW, ZO | 5 |
 
 ### 6d. Non-kaarten in laag 2 (2)
 
@@ -184,7 +184,10 @@ Ruilkosten: beide spelers 3 geld aan de pot per ruil (§11). Verval en afkoop vo
 2. **Bijdragenronde:** in beurtvolgorde zegt elke speler één keer hoeveel geld hij toezegt (0 mag). Meer toezeggen dan nodig mag; bij succes gaat alles naar de **gemeenschapspot**.
 3. **Meerdere Safe Havens:** elk afzonderlijk, eerst laag 2, daarna laag 3, en binnen een laag van links naar rechts.
 4. **Verdeling over de zes kaarten:** 2 lokaal (Mneme, Kalyke), 2 collectief (Eukelade, Herse), 2 factiegebonden (Hermippe, Aitne). Afkoopbedragen 3–4 geld in laag 2, 5–6 in laag 3.
-5. **Factiegebonden verval (besluit 15-12-2026, via beslissingskaart):** geraakt wordt de speler die de genoemde factie in deze generatie bij de factieresolutie (statusfase stap 2) won; bij een gedeelde winst elke winnaar. Won niemand de factie of doet zij niet mee, dan wordt het verval collectief: de gemeenschapspot verliest 3 geld.
+5. **Factiegebonden verval (richting Martijn 15-12-2026, via chat):**
+   - **Wie wordt geraakt:** iedereen die in deze generatie een biedmarkering op de genoemde factie heeft, niet alleen de winnaar. Heeft niemand een markering op die factie of doet zij niet mee, dan wordt het verval collectief: de gemeenschapspot verliest 3 geld.
+   - **Wat er gebeurt (voorstel):** de factie is de **volgende generatie verzwakt** voor de geraakte spelers. Alles wat met die factie te maken heeft, werkt 1 minder goed: de ability van de factie geeft 1 minder (of kost 1 meer), een actie op het factiebord kost 1 geld meer, en een kaart met de tag van die factie levert 1 minder op. Leg een verzwakkingsmarker op het factiebord als geheugensteun; hij gaat weg in stap 9 van de volgende generatie.
+   - **Waarom de volgende generatie:** het verval valt in statusfase stap 4, na de factieresolutie in stap 2. De beloningen van deze generatie zijn dan al uitgekeerd; abilities gelden in de volgende generatie (§5), dus daar grijpt de verzwakking aan.
 6. **Afkoop iets lager dan de schade:** de afkoop gaat naar de pot, dus ook een geslaagde afkoop helpt de tafel. Bij Herse (pot verliest 5) is het verschil voor de pot 10 geld.
 
 **Afgewezen varianten.** B (wie er ligt, kiest voor zichzelf) en C (afkoop verlengt de Safe Haven) zijn niet gekozen.
@@ -198,7 +201,10 @@ Ruilkosten: beide spelers 3 geld aan de pot per ruil (§11). Verval en afkoop vo
 
 ## 10. Open vragen voor Martijn
 
-1. **Verval en afkoop:** BESLOTEN 14-12-2026 en 15-12-2026 (paragraaf 8). Geen open punten meer.
+1. **Verval en afkoop:** BESLOTEN 14-12-2026 en 15-12-2026 (paragraaf 8). Nog open bij factiegebonden verval:
+   - **F3.** Is "1 minder goed" (ability 1 minder, factiebordactie 1 geld duurder, kaart met factietag 1 minder) de goede maat?
+   - **F4.** Kaarten hebben nu nog geen factietag (`data/ontwikkelingskaarten.csv` heeft geen tagkolom). Wil je die tags invoeren? Dat raakt `data/` en is een apart besluit.
+   - **F5.** Factieacties zijn op dit moment GEPARKEERD (besluit 6-10-2026). Tot ze terugkomen, raakt de verzwakking alleen de ability en eventuele kaarten.
 2. **VP-kaarten in laag 2 liggen boven de band.** Met 1 VP = 9 geldwaarde is "1 VP + 3" nominaal 12, terwijl de band 6–8 is. Ik volg het VP-voorstel (zonder Deep Space-VP wint de Expansionist bijna nooit) en houd de rest klein (2–4). Akkoord, of de rest naar 1–2 verlagen?
 3. **Ontwikkelingstoken ≈ 4 geldwaarde.** §3 noemt geen waarde voor een token. Mag ik met 4 rekenen?
 4. **Event toevoegen aan de tijdlijn (N3-01):** voorstel "direct achter de actieve eventkaart". De invoegprocedure is nog nergens vastgelegd.
