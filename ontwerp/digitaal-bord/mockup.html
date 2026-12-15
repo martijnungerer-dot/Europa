@@ -127,7 +127,7 @@ button.card{min-height:58px}
 .drawer[hidden]{display:none}
 .fbt{display:grid;grid-template-columns:24px repeat(11,minmax(0,1fr));gap:3px;margin:4px 0;align-items:center;max-width:620px}
 .fbt .t{font-family:"Saira Condensed",sans-serif;font-weight:700;font-size:18px}
-.fbt span{height:30px;border-radius:5px;background:var(--ice2);display:grid;place-items:center;font-size:13px;position:relative}
+.fbt span{height:36px;border-radius:5px;background:var(--ice2);display:grid;place-items:start center;padding-top:3px;font-size:13px;position:relative}
 .fbt span.on{background:var(--c);font-weight:700}.fbt span.x{visibility:hidden}.fbt span.t{background:none}
 .fbt i{position:absolute;bottom:0;right:2px;font-style:normal;font-size:10px;color:#9A3F25}
 .fres{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:6px;margin:10px 0}
@@ -205,7 +205,7 @@ const WETTEN=['Verdeling van de koloniale welvaart','Het kennisstatuut','De veil
 const FASEN=['Opzet','Ronde 1','Ronde 2','Ronde 3','Ronde 4','Ronde 5','Statusfase'];
 const S={volgorde:['marek','orsini','halden','lindqvist'],beurt:2,ronde:3,pot:11,hoofd:false,grid:false,modus:null,keuze:null,focus:'',
   log:['Ronde 1: Exportcontract brengt 4 geld naar de pot.','Ronde 2: Volle opslag brengt 4 geld naar de pot.','Huis Marek biedt 5.','Huis Marek beweegt een vloot naar Kristalveld Carme.','Huis Orsini biedt 1.','Huis Orsini koopt Handelsmagnaat Kesh voor 7.'],
-  gekocht:{},secs:120,undo:null,stap:0,curtain:false};
+  gekocht:{},extra:0,secs:120,undo:null,stap:0,curtain:false};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cur=()=>S.volgorde[S.beurt];
@@ -213,6 +213,7 @@ const F=()=>FAM[cur()];
 const reachOf=f=>f.T>=6&&f.D>=4?3:f.T>=3&&f.D>=2?2:1;
 const dot=k=>`<span class="dot" style="background:${FAM[k].kleur}">${FAM[k].kort}</span>`;
 const log=t=>S.log.push(t);
+const gebruikHoofd=()=>{if(S.extra>0)S.extra--;else S.hoofd=true};
 
 /* ---------- Deep Space ---------- */
 const ROWS=[{laag:3,n:9,y:72,sp:95},{laag:2,n:6,y:210,sp:130},{laag:1,n:3,y:345,sp:200}];
@@ -297,13 +298,13 @@ function opp(){return '<div class="small">Tegenstanders</div>'+S.volgorde.filter
   <span class="row1">${dot(k)} ${f.naam}</span>
   <span class="nums"><span><b>${f.vp}</b>VP</span><span><b>${f.geld}</b>geld</span><span><b>${f.teller}</b>geboden</span></span>
   <span class="mini"><i>G${f.G}</i><i>T${f.T}</i><i>D${f.D}</i><i>I${f.I}</i><i>${f.kaarten} kaarten</i></span></button>`}).join('')}
-const TR=[['G',9,{4:'1',6:'2',8:'3',9:'4'}],['T',9,{3:'R2',4:'1',6:'R3',8:'3',9:'4'}],['D',10,{2:'R2',4:'1',6:'2',8:'3',10:'4'}],['I',10,{3:'V2',4:'1',6:'V3',8:'3',10:'4'}]];
+const TR=[['G',9,{4:'1',6:'2',8:'3',9:'4'}],['T',9,{3:'R2',4:'1',6:'2 R3',8:'3',9:'4'}],['D',10,{2:'R2 V2',4:'1 R3 V3',6:'2',7:'V4',8:'3',10:'4 V5'}],['I',10,{3:'V2',4:'1',6:'2 V3',8:'3 V4',10:'4 V5'}]];
 function me(){const f=F();const el=$('me');el.style.setProperty('--c',f.kleur);
   const hk=[['factie','Bied'],['kaart','Koop kaart'],['missie','Missie']];
   el.innerHTML=`<div><div class="name">${dot(cur())} ${f.naam}</div><button class="btn" style="min-height:36px;margin-top:4px;padding:4px 10px;font-size:14px" data-bord="${cur()}">Volledig familiebord</button></div>
   <div class="tracks" aria-label="Sporen">${TR.map(([t,max])=>`<div class="trk"><span class="t">${t}</span>${Array.from({length:11},(_,i)=>`<span class="${i>max?'x':i<=f[t]?'on':''}">${i}</span>`).join('')}</div>`).join('')}</div>
   <div class="res">${[['geld',f.geld],['mat.',f.mat],['P',f.Pv+'/'+f.P],['invloed',f.inv],['VP',f.vp],['geboden',f.teller]].map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join('')}</div>
-  <div class="acts"><div class="grp"><span class="small" style="width:70px">Hoofdactie</span>${S.hoofd?'<span class="small">gedaan</span>':hk.map(([k,n])=>`<button class="btn" data-mode="${k}" aria-pressed="${S.modus===k}" ${legaal(k)?'disabled':''}>${n}</button>`).join('')}</div>
+  <div class="acts"><div class="grp"><span class="small" style="width:70px">Hoofdactie</span>${S.extra?'<span class="small">+1 extra</span>':''}${S.hoofd?'<span class="small">gedaan</span>':hk.map(([k,n])=>`<button class="btn" data-mode="${k}" aria-pressed="${S.modus===k}" ${legaal(k)?'disabled':''}>${n}</button>`).join('')}</div>
    <div class="grp"><span class="small" style="width:70px">Gridactie</span>${S.grid?'<span class="small">gedaan</span>':`<button class="btn" data-mode="vloot" aria-pressed="${S.modus==='vloot'}">Beweeg een vloot</button><button class="btn" disabled>Scheepswerf</button>`}</div></div>
   <span class="spacer"></span>
   <div><div class="small" style="margin-bottom:2px">Jouw invloedskaarten (privé)</div><div class="hand">${(S.curtain?[]:f.hand).map((n,i,a)=>`<div class="card" style="--r:${(i-(a.length-1)/2)*7}deg" data-zoom="ik:${esc(n)}" tabindex="0"><span class="k">Invloed</span><b>${esc(n)}</b></div>`).join('')}</div></div>
@@ -338,7 +339,7 @@ document.addEventListener('pointerover',toonZoom);document.addEventListener('foc
 function openBord(k){const f=FAM[k];const self=k===cur()&&!S.curtain;const d=$('drawer');d.style.setProperty('--c',f.kleur);
   d.innerHTML=`<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><div><h2 id="drh" style="font-size:30px">${f.naam}</h2><div class="small">Richting: ${f.richting} (een hint, geen verplichting). Reach ${reachOf(f)}, ${f.vloten} ${f.vloten===1?'vloot':'vloten'}.</div></div><span class="spacer"></span><span class="big">${f.vp} VP</span><button class="btn lite" data-act="sluit">Sluit</button></div>
   <div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:8px"><div style="flex:1 1 420px">${TR.map(([t,max,m])=>`<div class="fbt"><span class="t">${t}</span>${Array.from({length:11},(_,i)=>i>max?'<span class="x"></span>':`<span class="${i<=f[t]?'on':''}">${i}${m[i]?`<i>${m[i]}</i>`:''}</span>`).join('')}</div>`).join('')}
-   <div class="small" style="margin-top:4px">Klein rood getal: VP bij de eindtelling. R2, R3: Reach (samen met D of T). V2, V3: extra vloot (samen met D).</div></div>
+   <div class="small" style="margin-top:4px">Klein rood getal: VP bij de eindtelling (alleen het hoogste niveau telt). R2, R3: Reach (T en D samen, §11). V2 tot V5: aantal vloten (I en D samen, §11).</div></div>
   <div style="flex:1 1 300px"><div class="fres"><div><b>${f.geld}</b>geld</div><div><b>${f.mat}</b>materialen</div><div><b>${f.Pv}/${f.P}</b>P beschikbaar</div><div><b>${f.inv}</b>losse invloed</div><div><b>${f.leg}</b>legitimiteit</div><div><b>${f.teller}</b>geboden</div></div>
    <div>Bezit: ${f.bezit.map(esc).join(', ')}</div>
    <div style="margin-top:6px"><b>Eenmalig effect${f.gebruikt?' (gebruikt)':''}:</b> ${esc(f.effect)}</div>
@@ -401,17 +402,17 @@ document.addEventListener('click',e=>{
     case 'missie':S.modus='missie';render();break;
     case 'terug':S.modus=null;S.keuze=null;if(S.auto){S.focus='';S.auto=0}render();break;
     case 'bevestig':
-      if(S.modus==='kaart'){const i=S.keuze;const [,n,p]=RIJ[i];doe(()=>{f.geld-=p;S.gekocht[i]=cur();f.bezit.push(n);S.hoofd=true;log(`${f.naam} koopt ${n} voor ${p}.`)})}
-      else if(S.modus==='missie'){doe(()=>{f.geld-=8;S.missie=cur();S.pot+=8;f.vp+=2;f.leg+=1;S.hoofd=true;log(`${f.naam} draagt 8 geld bij aan de missie: 2 VP en 1 legitimiteit.`)})}
+      if(S.modus==='kaart'){const i=S.keuze;const [,n,p]=RIJ[i];doe(()=>{f.geld-=p;S.gekocht[i]=cur();f.bezit.push(n);gebruikHoofd();log(`${f.naam} koopt ${n} voor ${p}.`)})}
+      else if(S.modus==='missie'){doe(()=>{f.geld-=8;S.missie=cur();S.pot+=8;f.vp+=2;f.leg+=1;gebruikHoofd();log(`${f.naam} draagt 8 geld bij aan de missie: 2 VP en 1 legitimiteit.`)})}
       else if(S.modus==='vloot'){const v=VLOTEN.find(x=>x.id===S.keuze.vloot);const c=S.keuze.cel;const o=bereik(v).find(x=>x.c.id===c);const inh=INH[c];
         doe(()=>{const vv=VLOTEN.find(x=>x.id===v.id);vv.cel=c;S.grid=true;log(`${f.naam} beweegt een vloot naar ${c==='basis'?'de basis':inh?inh[0]:'een onbekend vak in laag '+o.c.laag}.`+(o.gevecht?` Gevecht met ${o.gevecht} volgt (§11).`:'')+(!inh&&o.c.laag>1?' Een nieuw hemellichaam wordt ontdekt.':''));
-          if(inh&&inh[1]==='haven'){log('Aankomst op een Safe Haven: +1 hoofdactie (§11).');S.hoofd=false}})}
+          if(inh&&inh[1]==='haven'){log('Aankomst op een Safe Haven: +1 hoofdactie (§11).');if(S.hoofd)S.hoofd=false;else S.extra++}})}
       S.modus=null;S.keuze=null;if(S.auto){S.focus='';S.auto=0}render();break;
     case 'undo':{const u=JSON.parse(S.undo);Object.keys(FAM).forEach(k=>Object.assign(FAM[k],u.FAM[k]));Object.assign(S,u.S,{undo:null,modus:null,keuze:null,focus:'',auto:0});VLOTEN=u.VLOTEN;log('Laatste stap ongedaan gemaakt.');render();break}
     case 'annuleer':$('bid').hidden=true;break;
-    case 'plaats':{const b={...bod};S.undo=null;f.geld-=b.m;f.teller+=b.m;BIEDINGEN[cur()].push({f:b.f,m:b.m});S.hoofd=true;log(`${f.naam} biedt ${b.m}.`);$('bid').hidden=true;render();break}
+    case 'plaats':{const b={...bod};S.undo=null;f.geld-=b.m;f.teller+=b.m;BIEDINGEN[cur()].push({f:b.f,m:b.m});gebruikHoofd();log(`${f.naam} biedt ${b.m}.`);$('bid').hidden=true;render();break}
     case 'sluit':$('drawer').hidden=true;break;
-    case 'einde':S.focus='';S.auto=0;S.hoofd=false;S.grid=false;S.modus=null;S.keuze=null;S.undo=null;S.beurt++;
+    case 'einde':S.focus='';S.auto=0;S.extra=0;S.hoofd=false;S.grid=false;S.modus=null;S.keuze=null;S.undo=null;S.beurt++;
       if(S.beurt>=S.volgorde.length){S.beurt=0;const [n,v]=TIJDLIJN[S.ronde-1];S.pot+=v;log(`Einde ronde ${S.ronde}: ${n} brengt ${v} geld naar de pot.`);S.ronde=Math.min(S.ronde+1,5)}
       showCurtain();break;
     case 'status':S.stap=0;drawStat();$('stat').hidden=false;$('statBody').querySelector('.btn.go').focus();break;
