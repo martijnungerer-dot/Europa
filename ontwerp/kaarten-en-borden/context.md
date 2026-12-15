@@ -32,7 +32,7 @@
 - Aantal slots: laag 2 heeft N+2 plekken, laag 3 N+5 (N = spelers).
 
 ### Familieborden (`regels/04`, `regels/03`)
-Elk bord bevat: G/T/D/I-sporen, vaste en beschikbare P, geld, materialen en ruimte voor overige bezittingen (fysieke voorraden, gebruiksmarkeringen en capaciteit zichtbaar). Start: 18 geld, 2 materialen, 2 beschikbare P (vaste voorraad 2), 2 invloedskaarten; G en I starten op 0, T en D op 1. Ruimte voor 1 vloot, zonder schepen. Sporen: G0–9, T1–9, D1–10, I0–~10. **Voorstel VP (PR 17, niet besloten):** een algemene scoretracker plus op elk familiebord een spoorblok met de drempel-VP per spoor (niveau 4/6/8 = 1/2/3 VP, top 4 VP); in v1 hebben alle families dezelfde drempels. Familieschepen kunnen eventueel mee.
+Elk bord bevat: G/T/D/I-sporen, vaste en beschikbare P, geld, materialen en ruimte voor overige bezittingen (fysieke voorraden, gebruiksmarkeringen en capaciteit zichtbaar). Start: 18 geld, 2 materialen, 2 beschikbare P (vaste voorraad 2), 2 invloedskaarten; G en I starten op 0, T en D op 1. Ruimte voor 1 vloot, zonder schepen. Sporen: G0–9, T1–9, D1–10, I0–~10. **VP (TESTBASELINE 15-12-2026, §2):** een algemene scoretracker plus op elk familiebord een spoorblok met de drempel-VP per spoor (niveau 4/6/8 = 1/2/3 VP, top 4 VP); in v1 hebben alle families dezelfde drempels. Familieschepen kunnen eventueel mee.
 
 ### Missiekaarten (`data/missiekaarten.csv`, `regels/08`)
 Elke kaart heeft een focus-archetype (Econoom, Institutionalist, Expansionist), twee versnellers en barometer-VP (linkerzijde: 3/2/1 VP bij 4 spelers, barometer-drempel 24). De drie bestaande kaarten dekken Geld, Invloed en Ontwikkelingskaarten. Nieuwe kaarten moeten andere focussen dekken (bijvoorbeeld Deep Space/vloten, Technologie, Populatie/infrastructuur).
