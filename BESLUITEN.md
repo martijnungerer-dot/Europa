@@ -4,6 +4,7 @@ Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovena
 
 ## 2026-12-15
 
+- **Claude mag mergen na een goede Codex-review.** Claude mag een eigen pull request zelf mergen als Martijn de inhoudelijke keuzes erin heeft gemaakt en de Codex-review geen open bevindingen meer heeft (besluit 15-12-2026). Verwerkt in WERKAFSPRAKEN.md, CLAUDE.md en AGENTS.md. Goedgekeurd via chat.
 - **Hemellichamen-decks (TESTBASELINE).** De 37 kaarten uit `ontwerp/voorstel-hemellichamen-decks.md` staan in §11 en `data/hemellichamen.csv`. Laag-2-kaarten met VP geven 1 VP + 2 tot 4 geldwaarde (VP zijn de motor van de Expansionist). De overige open vragen (tokenwaarde 4, event direct achter de actieve eventkaart, lege stapel en "trek 2, kies 1", Safe Haven in de Dokring meten in de playtest, structureel inkomen 2 geld, kaarten rechtop, namen van Jupitermanen) zijn op verzoek van Martijn door Claude gekozen volgens het advies. Bij het finetunen komen de sterktes en zwaktes van de archetypes terug. Goedgekeurd via chat.
 - **Factietags.** Ontwikkelingskaarten en infrastructuur hebben een kolom `factie` in `data/`. Goedgekeurd via chat.
 

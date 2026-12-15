@@ -12,7 +12,7 @@ Deze afspraken gelden voor iedereen die aan Europa werkt: Martijn, Claude, ChatG
 
 ## De gouden regel
 
-**Niemand schrijft rechtstreeks op `main`.** Elke wijziging loopt via een branch en een pull request. Alleen Martijn merget.
+**Niemand schrijft rechtstreeks op `main`.** Elke wijziging loopt via een branch en een pull request. Martijn merget, met één uitzondering: Claude mag een eigen pull request zelf mergen als Martijn de inhoudelijke keuzes erin heeft gemaakt en de Codex-review geen open bevindingen meer heeft (besluit 15-12-2026).
 
 ## Werkwijze per taak
 
@@ -44,14 +44,14 @@ Deze afspraken gelden voor iedereen die aan Europa werkt: Martijn, Claude, ChatG
    - *Ontwerp*: pas oppakken na de status "Klaar voor uitvoering" door Martijn.
    - *Uitzondering voor Claude (besluit 10-11-2026):* Claude mag ontwerptaken in de sporen Prototype en Digitaal zelf oppakken en uitwerken **als voorstel in `ontwerp/`**, zonder vrijgave per taak. Wijzigingen in `regels/` en `data/` alleen na akkoord van Martijn. Martijn kiest wat in het spel komt.
    - Nieuwe ideeën gaan alleen naar de tabel "Goede ideeën".
-   - Mergen blijft altijd bij Martijn.
+   - Mergen blijft bij Martijn, behalve de uitzondering onder [De gouden regel](#de-gouden-regel).
 3. **Escalatie.** Raakt een routinetaak onderweg aan het ontwerp, stop dan en leg het voor aan Martijn.
 4. **Goedkeuren via chat is geldig.** Zegt Martijn in een gesprek "pak X op" of "akkoord", dan zet de AI dat in Airtable met de notitie "goedgekeurd via chat".
 5. **Overdracht.** Lees het record vlak voor het schrijven opnieuw en voeg je notitie onderaan toe, met datum en naam. Overschrijf of kort nooit bestaande tekst in. (Aanleiding: op 6-10-2026 overschreef een update een eerdere notitie.)
 
 ## Inhoudelijke regels
 
-- **Voorstellen zijn geen besluiten.** Pas na een merge door Martijn wordt iets leidend. Besluiten komen in `BESLUITEN.md`.
+- **Voorstellen zijn geen besluiten.** Pas na een merge wordt iets leidend. Besluiten komen in `BESLUITEN.md`.
 - **Niets stilletjes verwijderen.** Vervalt een regel of kaart, noem dat expliciet in het pull request.
 - **Nieuwe ideeën gaan naar Airtable, tabel "Goede ideeën"**, niet direct het ontwerp in.
 - **ID's in `data/` veranderen nooit.** Een kaart mag van naam veranderen; het ID blijft.
@@ -69,7 +69,7 @@ Elke pull request wordt gereviewd door een andere AI dan de auteur.
 - De reviewer plaatst zijn bevindingen in het pull request: botsingen met andere paragrafen, verdwenen tekst, gewijzigde ID's, fouten in code of tests en afwijkingen van de werkafspraken.
 - De reviewer signaleert ontwerpkeuzes maar beoordeelt ze niet; dat is aan Martijn.
 - **De auteur verwerkt:** elke bevinding wordt verwerkt of met een reden beantwoord. Hooguit 2 rondes review en verwerking; daarna zet de auteur de taak op "Wacht op Martijn".
-- Martijn merget.
+- Martijn merget; Claude alleen onder de uitzondering bij [De gouden regel](#de-gouden-regel).
 
 Zie ook `digitaal/ROADMAP.md` (workflow).
 
