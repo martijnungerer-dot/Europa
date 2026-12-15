@@ -35,7 +35,7 @@ De niveaus zijn vooral een label. Hoeveel er onderloopt, volgt uit het tekort in
    - **2e:** de hoogste invloed in het Technisch Gilde (de winnaar van het Technisch Gilde uit stap 2).
    - **3e:** het hoogste I-spoor.
    - Heeft een familie al een positie, dan gaat het criterium naar de volgende familie. Bij gelijkstand wint de hoogste positie in de beurtvolgorde.
-   - Crisismanager Dahl zet zijn eigenaar op de 1e positie; de anderen schuiven één plek op.
+   - Crisismanager Dahl zet zijn eigenaar op de 1e positie; de anderen schuiven één plek op. Had de eigenaar al een positie, dan vervalt die oude plek. Er zijn nooit meer dan drie posities: wie naar een 4e plek zou schuiven, verliest zijn positie.
 2. **Aanwijzen.** De posities wijzen om beurten (1e, 2e, 3e, 1e, …) één actieve tegel aan die onderloopt, tot de aangewezen levels samen het tekort halen. Je moet een tegel kiezen met een level **niet hoger dan het resterende tekort**; bestaat die niet, dan de aanwijsbare tegel met het laagste level. Tegels die deze generatie niet kunnen onderlopen (Pompstation, kaarteffecten), mogen niet worden aangewezen. Lege posities worden overgeslagen.
 3. **Gespaard** blijven alle tegels die niet zijn aangewezen.
 
@@ -84,7 +84,7 @@ stap6(spel):
   tegelonderhoud = som(level(t) voor t in actief)
   niveau = 3 als tekort >= tegelonderhoud, anders 1 als tekort <= 3, anders 2
   pot = 0
-  posities = bepaal_posities(spel)     # bijdrage, Technisch Gilde, I-spoor; Dahl eerst
+  posities = bepaal_posities(spel)     # bijdrage, Technisch Gilde, I-spoor; Dahl eerst; hooguit 3
   rest = min(tekort, tegelonderhoud)
   aangewezen = []
   i = 0
