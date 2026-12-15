@@ -8,14 +8,32 @@ De speler met de meeste **overwinningspunten (VP)** aan het einde van de laatste
 
 **VP-bronnen**
 
-- **Missiekaarten** — circa een derde van een winnende score (2–3 VP per generatie voor actieve deelnemers, tot 3 VP voor de eerste bijdrager alleen al). De collectieve as van het spel; volledig uitgewerkt in §8, met VP-ankerwaarde in §3.
+TESTBASELINE (15-12-2026) — De VP-bronnen en de eindtelling hieronder zijn een eerste doorgerekend startpunt (`ontwerp/voorstel-eindtelling-vp.md`, rekenmodel `ontwerp/rekenmodellen/vp-model.py`). De playtest meet de VP per route; finetunen volgt daarna.
 
-- **Deep Space** — richting: hemellichaamkaarten kunnen VP bevatten als onderdeel van hun opbrengst. Een kaart met VP levert minder overige resources — punten verdringen inkomen binnen de opbrengstmix, zodat VP-jacht een bewuste afweging blijft.
+| Bron | VP | Wanneer |
+|---|---|---|
+| **Missiekaarten** (§8) | Linkerzijde 3/2/1 VP in volgorde van bijdrage; barometerbonus +1 VP per gevuld linkervakje | Statusfase stap 8 |
+| **Publieke Werken** (§9) | 1 VP per actie | Direct |
+| **Deep Space** (§11) | Hemellichaam in laag 2: 1 VP (op 11 van de 14 hemellichamen); laag 3: 3 VP (op 5 van de 6); Dokring: 0 VP | Bij de opbrengst in statusfase stap 4 |
+| **Politiek** (§19) | +2 VP voor elke speler die op de aangenomen variant van een permanente-wetstemming stemde; +2 VP voor de initiatiefnemer van de stemronde | Direct na de stemronde (statusfase stap 7c) |
+| **Sporen** (familiebord) | Per spoor G, T, D en I: niveau 4 = 1 VP, niveau 6 = 2 VP, niveau 8 = 3 VP, top (G9, T9, D10, I10) = 4 VP. Alleen het hoogste bereikte niveau per spoor telt (niet cumulatief); maximaal 16 VP | Alleen bij de eindtelling |
+| **Facties** (§7) | 0 VP | — |
 
-- **Familiebord** — richting: VP gekoppeld aan drempels op de ontwikkelingssporen (bijvoorbeeld: T ≥ 5 levert X VP). Structurele groei wordt zo aan het einde van het spel beloond.
+- **Missiekaarten** — circa een derde van een winnende score. De collectieve as van het spel; volledig uitgewerkt in §8, met VP-ankerwaarde in §3.
+- **Deep Space** — een hemellichaam met VP levert minder overige opbrengst (laag 2: 1 VP plus 2 tot 4 geldwaarde, zonder VP 7 tot 8; §11). Punten verdringen zo inkomen, zodat VP-jacht een bewuste afweging blijft. De VP blijven bij de claimer.
+- **Politiek** — de initiatiefnemer krijgt de +2 VP ook als hij op een andere variant stemde; stemde hij op de aangenomen variant, dan krijgt hij in totaal 4 VP. Zonder stemronde in een generatie levert politiek geen VP op.
+- **Sporen** — structurele groei wordt aan het einde van het spel beloond. Elk familiebord toont de drempel-VP naast de sporen. In deze testversie hebben alle families dezelfde drempels; familie-eigen drempels zijn een optie bij het ontwerp van de familieborden (§4).
 
-Publieke Werken — vaste VP-opbrengst als herhaalbare P-besteding; huidige testversie 1 VP per actie (§9).
+**Scoretracker.** Alle VP die tijdens het spel worden verdiend, gaan direct op één gemeenschappelijke VP-tracker en zijn dus openbaar. Alleen de spoor-VP worden pas bij de eindtelling opgeteld.
 
-**OPEN:** *De VP-richtingen voor Deep Space en familiebord zijn vastgelegd als ontwerpkader; concrete waardes, drempels en de eindtelling worden later uitgewerkt. Eventuele aanvullende VP-bronnen (bijv. via facties) zijn een open beslispunt.*
+**Eindtelling**
+
+Het spel eindigt na de statusfase van generatie 5 (inclusief Noodprotocol, §13). Is Europa collectief verloren, dan wint niemand. Anders:
+
+1. Tel voor elke speler de spoor-VP op (per spoor het hoogste bereikte drempelniveau) en tel ze bij zijn stand op de VP-tracker.
+2. De speler met het hoogste totaal wint.
+3. Bij gelijkspel wint de speler met de meeste VP uit politiek; daarna de speler met de meeste spoor-VP; daarna de hoogste beurtvolgordepositie in generatie 5, net als bij gelijke invloed (§5).
+
+**Meten in de playtest:** *of de diplomatieke route (invloed en stemmen) een sterkere eigen VP-bron nodig heeft: in het rekenmodel wint zij ≈ 8% tegen ≈ 25–35% voor de andere routes. Of de winnende score van ≈ 30 VP naar 35 VP moet; dan eerst de politieke bron verhogen. Beide meten in de playtest.*
 
 Europa kan ook **collectief verloren** worden: wanneer de gemeenschapspot over meerdere opeenvolgende generaties het onderhoud niet dekt, is de kolonie niet langer levensvatbaar (zie §13).
