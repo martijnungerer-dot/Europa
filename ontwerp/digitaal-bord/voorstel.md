@@ -74,7 +74,7 @@ Eén scherm, zonder tabbladen:
 |---|---|---|
 | **Statusbalk** | Generatie, een fasespoor (opzet, ronde 1 tot 5, statusfase), beurtvolgorde, gemeenschapspot, bedenktijd | Alleen overzicht |
 | **Opdrachtbalk** | Wat je nu kunt doen, en bij een keuze wat die kost en oplevert | Bevestigen, terug, ongedaan maken, beurt beëindigen |
-| **Tegenstanders** (links) | Per familie VP, geld, totaal geboden en de sporen | Klik voor het volledige familiebord als lade |
+| **Tegenstanders** (links) | Per familie VP, geld, totaal geboden en de sporen | Aanwijzen toont meteen een snelle blik (middelen, Reach en vloten, bezit, eenmalig effect, aantal invloedskaarten); klik voor het volledige familiebord als lade |
 | **Kolonie** (midden) | Tijdlijn met de actieve eventkaart, vijf facties, ontwikkelingsrij, infrastructuur per level, missie, wetagenda | Klik op een factie om te bieden, op een kaart om te kopen, op het missievakje om bij te dragen |
 | **Deep Space** (midden) | Het grid met hyperlanes, de basis, alle vloten open | Kies je vloot, klik een opgelicht vak |
 | **Vergrootglas** (rechts) | De volledige tekst van wat je aanwijst | Aanwijzen of met de tab-toets erheen |

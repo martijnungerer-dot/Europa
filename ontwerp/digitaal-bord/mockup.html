@@ -49,6 +49,12 @@ header{grid-area:top;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center
 .who .nums b{display:block;font-family:"Saira Condensed",sans-serif;font-size:17px;color:var(--ink);line-height:1}
 .mini{display:flex;gap:2px;margin-top:6px;flex-wrap:wrap}
 .mini i{font-style:normal;font-size:11px;padding:1px 4px;border-radius:3px;background:var(--dark);color:var(--muted)}
+.peek{position:fixed;z-index:12;width:300px;background:var(--ice);color:var(--dark);border-radius:10px;border-left:8px solid var(--c);padding:10px 12px;box-shadow:0 8px 30px rgba(0,0,0,.5);pointer-events:none;font-size:14px}
+.peek[hidden]{display:none}
+.peek h3{font-family:"Saira Condensed",sans-serif;font-weight:700;font-size:20px}
+.peek .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:6px 0}
+.peek .g div{background:#fff;border-radius:6px;padding:3px 6px;font-size:12px}.peek .g b{display:block;font-family:"Saira Condensed",sans-serif;font-size:18px;line-height:1}
+.peek p{margin:4px 0}.peek .small{color:var(--dark2)}
 /* bord */
 .board{grid-area:board;display:flex;flex-direction:column;background:var(--oce3);overflow:hidden}
 @media(max-width:1100px){.board{overflow:visible}}
@@ -178,6 +184,7 @@ button.card{min-height:58px}
 <footer class="me" id="me" aria-label="Jouw familiebord"></footer>
 </div>
 
+<div class="peek" id="peek" hidden role="tooltip"></div>
 <div class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drh"></div>
 <div class="veil" id="curtain" hidden><div class="sheet" id="curtainBody" role="dialog" aria-modal="true" aria-label="Volgende speler"></div></div>
 <div class="veil" id="bid" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="bidh" id="bidBody"></div></div>
@@ -294,7 +301,7 @@ function kolonie(){const vrij=!S.modus;
    <div class="lbl" style="margin-top:6px">Wetagenda</div>${WETTEN.map(w=>`<div class="tile" style="margin-bottom:3px">${esc(w)}</div>`).join('')}</div>
   </div>`}
 function deep(){return `<div class="zhead"><h2>Deep Space</h2><span class="spacer"></span><button class="btn" data-focus="d">${S.focus==='d'?'Toon beide':'Vergroot'}</button></div><div class="space">${gridSvg()}</div>`}
-function opp(){return '<div class="small">Tegenstanders</div>'+S.volgorde.filter(k=>k!==cur()).map(k=>{const f=FAM[k];return `<button class="who" style="--c:${f.kleur}" data-bord="${k}" aria-label="Open het familiebord van ${f.naam}">
+function opp(){return '<div class="small">Tegenstanders</div>'+S.volgorde.filter(k=>k!==cur()).map(k=>{const f=FAM[k];return `<button class="who" style="--c:${f.kleur}" data-bord="${k}" data-peek="${k}" aria-describedby="peek" aria-label="Open het familiebord van ${f.naam}">
   <span class="row1">${dot(k)} ${f.naam}</span>
   <span class="nums"><span><b>${f.vp}</b>VP</span><span><b>${f.geld}</b>geld</span><span><b>${f.teller}</b>geboden</span></span>
   <span class="mini"><i>G${f.G}</i><i>T${f.T}</i><i>D${f.D}</i><i>I${f.I}</i><i>${f.kaarten} kaarten</i></span></button>`}).join('')}
@@ -334,6 +341,25 @@ function zoomTxt(z){const [s,a,b]=z.split(':');
   return null}
 function toonZoom(e){const t=e.target.closest&&e.target.closest('[data-zoom]');if(!t)return;const z=zoomTxt(t.dataset.zoom);if(z)$('zoom').innerHTML=`<b>${esc(z[0])}</b>${esc(z[1])}`}
 document.addEventListener('pointerover',toonZoom);document.addEventListener('focusin',toonZoom);
+
+/* ---------- snelle blik bij aanwijzen van een tegenstander ---------- */
+function peekHtml(k){const f=FAM[k];const vl=VLOTEN.filter(v=>v.fam===k).map(v=>{const i=INH[v.cel];return v.cel==='basis'?'basis':i?i[0]:'laag '+cell(v.cel).laag}).join(', ')||'geen vloot op het grid';
+  return `<h3>${f.naam}</h3><div class="small">${f.richting}, plek ${S.volgorde.indexOf(k)+1} in de beurtvolgorde</div>
+  <div class="g"><div><b>${f.vp}</b>VP</div><div><b>${f.geld}</b>geld</div><div><b>${f.mat}</b>materialen</div><div><b>${f.Pv}/${f.P}</b>P</div><div><b>${f.inv}</b>invloed</div><div><b>${f.leg}</b>legitimiteit</div></div>
+  <p>Sporen G${f.G} T${f.T} D${f.D} I${f.I}. Reach ${reachOf(f)}, ${f.vloten} ${f.vloten===1?'vloot':'vloten'}: ${esc(vl)}.</p>
+  <p>Geboden deze generatie: <b>${f.teller} geld</b>, factie verborgen.</p>
+  <p>Bezit: ${f.bezit.map(esc).join(', ')}.</p>
+  <p>Eenmalig effect${f.gebruikt?' (al gebruikt)':''}: ${esc(f.effect)}</p>
+  <p class="small">${f.kaarten} invloedskaarten in de hand (verborgen). Klik voor het volledige familiebord.</p>`}
+function toonPeek(e){const t=e.target.closest&&e.target.closest('[data-peek]');const pk=$('peek');if(!t){return}
+  pk.innerHTML=peekHtml(t.dataset.peek);pk.style.setProperty('--c',FAM[t.dataset.peek].kleur);pk.hidden=false;
+  const r=t.getBoundingClientRect();const w=pk.offsetWidth,h=pk.offsetHeight;
+  let x=r.right+8,y=r.top;if(x+w>innerWidth-8){x=Math.max(8,Math.min(r.left,innerWidth-w-8));y=r.bottom+8}
+  if(y+h>innerHeight-8)y=Math.max(8,innerHeight-h-8);pk.style.left=x+'px';pk.style.top=y+'px'}
+function verbergPeek(e){const t=e.target.closest&&e.target.closest('[data-peek]');if(t&&!(e.relatedTarget&&t.contains(e.relatedTarget)))$('peek').hidden=true}
+document.addEventListener('pointerover',toonPeek);document.addEventListener('focusin',toonPeek);
+document.addEventListener('pointerout',verbergPeek);document.addEventListener('focusout',verbergPeek);
+document.addEventListener('click',()=>{$('peek').hidden=true},true);
 
 /* ---------- lade met familiebord ---------- */
 function openBord(k){const f=FAM[k];const self=k===cur()&&!S.curtain;const d=$('drawer');d.style.setProperty('--c',f.kleur);
