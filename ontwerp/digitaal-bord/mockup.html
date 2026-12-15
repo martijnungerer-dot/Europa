@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Europa digitaal speelbord, mockup</title>
+<meta name="claude:search" content="Klikbare mockup van het digitale speelbord voor het bordspel Europa. Eén scherm met het bord in het midden, tegenstanders links, het eigen familiebord onderaan en een opdrachtbalk die zegt wat je nu kunt doen. Je plaatst een geheim bod, koopt een kaart, verplaatst een vloot en speelt de onthulling af. Donkere oceaankleur met ijslichte kaarten en roestbruine accenten.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600&family=Saira+Condensed:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+  --oce:#0D3640;--oce2:#124650;--oce3:#1A5864;--ice:#E4ECEA;--ice2:#CBD9D6;--ink:#E9F0EE;--muted:#A7C0C2;
+  --dark:#14303A;--dark2:#3F5A60;--rust:#C9603F;--rust2:#F09A76;--line:#2C6873;
+  --orsini:#E8C547;--halden:#F08A5D;--marek:#8FD3E8;--lindqvist:#C3A8F5}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--oce);color:var(--ink);font:15px/1.4 "Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:24px}h2{font-size:19px}h3{font-size:16px;font-weight:500}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--rust2);outline-offset:2px}
+.btn{min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--oce3);color:var(--ink)}
+.btn:hover:not(:disabled){border-color:var(--rust2)}
+.btn.go{background:var(--rust);border-color:var(--rust);color:#fff;font-weight:600}
+.btn.lite{background:#fff;color:var(--dark);border-color:var(--ice2)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.small{font-size:13px;color:var(--muted)}
+.dot{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font-size:13px;font-weight:700;color:var(--dark);flex:none}
+.big{font-family:"Saira Condensed",sans-serif;font-size:20px;line-height:1}
+.spacer{flex:1}
+/* ---------- app-raster ---------- */
+.app{display:grid;grid-template-columns:200px minmax(0,1fr) 260px;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top top top" "opp board side" "me me me";height:100vh}
+@media(max-width:1100px){.app{height:auto;grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "opp" "board" "side" "me"}}
+header{grid-area:top;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:8px 14px;background:var(--dark);border-bottom:2px solid var(--rust)}
+.phase{display:flex;gap:3px;flex-wrap:wrap}
+.phase span{padding:3px 8px;border-radius:5px;background:var(--oce2);font-size:13px;color:var(--muted)}
+.phase .on{background:var(--ice);color:var(--dark);font-weight:600}
+.order{display:flex;gap:4px;flex-wrap:wrap}
+.order span{display:flex;align-items:center;gap:4px;padding:2px 8px 2px 2px;border-radius:16px;background:var(--oce2);font-size:13px}
+.order .now{background:var(--ice);color:var(--dark);font-weight:600}
+/* tegenstanders links */
+.opp{grid-area:opp;padding:10px;display:flex;flex-direction:column;gap:8px;overflow:auto;border-right:1px solid var(--line)}
+@media(max-width:1100px){.opp{flex-direction:row;overflow-x:auto;border:0}.opp .who{flex:0 0 190px}}
+.who{display:block;width:100%;text-align:left;background:var(--oce2);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:8px;padding:8px}
+.who:hover{border-color:var(--rust2);border-left-color:var(--c)}
+.who .row1{display:flex;align-items:center;gap:6px;font-weight:600}
+.who .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:6px;font-size:12px;color:var(--muted)}
+.who .nums b{display:block;font-family:"Saira Condensed",sans-serif;font-size:17px;color:var(--ink);line-height:1}
+.mini{display:flex;gap:2px;margin-top:6px;flex-wrap:wrap}
+.mini i{font-style:normal;font-size:11px;padding:1px 4px;border-radius:3px;background:var(--dark);color:var(--muted)}
+/* bord */
+.board{grid-area:board;display:flex;flex-direction:column;background:var(--oce3);overflow:hidden}
+@media(max-width:1100px){.board{overflow:visible}}
+.prompt{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 10px 0;padding:8px 12px;border-radius:10px;background:var(--ice);color:var(--dark);min-height:58px}
+.prompt b{font-family:"Saira Condensed",sans-serif;font-size:19px}
+.prompt .step{font-size:13px;color:var(--dark2)}
+.zones{flex:1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px;padding:10px;min-height:0}
+.zones.fk{grid-template-columns:minmax(0,1fr)}.zones.fd{grid-template-columns:minmax(0,1fr)}
+.zones.fk .zd,.zones.fd .zk{display:none}
+@media(max-width:1100px){.zones{grid-template-columns:minmax(0,1fr)}.r5{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}.opp>.small{display:none}}
+.zone{background:var(--oce2);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;overflow:auto;min-height:0}
+.zhead{display:flex;align-items:center;gap:8px}
+.zhead .btn{min-height:36px;padding:4px 10px;font-size:14px}
+.lbl{font-size:12px;color:var(--muted);margin-bottom:3px}
+.card{background:var(--ice);color:var(--dark);border-radius:7px;padding:6px 8px;border:0;text-align:left;position:relative;font-size:13px;
+  background-image:linear-gradient(115deg,transparent 46%,rgba(201,96,63,.2) 47%,transparent 49%)}
+.card b{overflow-wrap:break-word;hyphens:auto;display:block;font-family:"Saira Condensed",sans-serif;font-weight:700;font-size:15px;line-height:1.1}
+.card .k{font-size:12px;color:var(--dark2)}
+.price{position:absolute;top:4px;right:6px;font-family:"Saira Condensed",sans-serif;font-weight:700;font-size:16px;color:var(--rust)}
+button.card{min-height:58px}
+.legal{box-shadow:0 0 0 2px var(--rust2),0 0 14px rgba(240,154,118,.55)}
+.dim{opacity:.38}
+.picked{box-shadow:0 0 0 4px #fff}
+.r5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.r9{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:5px}
+.tl .card{min-height:52px}.tl .done{opacity:.4}.tl .act{outline:3px solid var(--rust2)}
+.tl .v{font-family:"Saira Condensed",sans-serif;font-size:19px;font-weight:700;color:var(--rust)}
+.fac .card{min-height:62px;border-top:5px solid var(--fk)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.lvl{display:flex;gap:4px;margin-bottom:4px;align-items:center}
+.lvl>span{width:22px;flex:none;font-family:"Saira Condensed",sans-serif;color:var(--muted)}
+.lvl div{display:flex;flex-wrap:wrap;gap:4px}
+.tile{background:var(--ice2);color:var(--dark);border-radius:5px;padding:3px 6px;font-size:12px;border:0;box-shadow:inset 0 -3px 0 var(--c,transparent)}
+.slots{display:flex;gap:5px;margin:4px 0}
+.slot{flex:1;border:2px dashed var(--muted);border-radius:6px;padding:4px;text-align:center;font-size:12px;min-height:46px;background:transparent;color:var(--ink)}
+.slot.fill{border-style:solid;background:var(--ice2);color:var(--dark)}
+.space{background:radial-gradient(ellipse at 50% 120%,#0A2A33 30%,#061C24 75%);border-radius:10px;flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+.zones.fd .space svg{max-height:100%;width:auto;max-width:100%}
+.space svg{width:100%;height:auto;display:block}
+.space text{font-family:"Barlow Semi Condensed",sans-serif}
+/* rechterkolom */
+.side{grid-area:side;padding:10px;display:flex;flex-direction:column;gap:10px;overflow:auto;border-left:1px solid var(--line)}
+.side details{background:var(--oce2);border-radius:10px;padding:8px 10px}
+.side summary{cursor:pointer;font-family:"Saira Condensed",sans-serif;font-size:18px;min-height:32px}
+.log{font-size:14px;padding-left:18px;margin:6px 0 0;max-height:230px;overflow:auto}
+.log li{margin:3px 0}
+.help ul{list-style:none;padding:0;margin:4px 0 8px}.help li{margin:3px 0;font-size:14px}
+.help .no{color:var(--muted)}.help .why{display:block;font-size:12px;color:var(--muted)}
+.zoom{background:var(--ice);color:var(--dark);border-radius:10px;padding:10px;min-height:120px}
+.zoom b{font-family:"Saira Condensed",sans-serif;font-size:20px;display:block}
+/* eigen familiebord onderaan */
+.me{grid-area:me;background:var(--dark);border-top:3px solid var(--c);padding:8px 14px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.me .name{font-family:"Saira Condensed",sans-serif;font-size:20px;display:flex;align-items:center;gap:6px}
+.tracks{display:grid;gap:2px}
+.trk{display:grid;grid-template-columns:16px repeat(11,20px);gap:2px;align-items:center;font-size:11px}
+.trk .t{font-family:"Saira Condensed",sans-serif;font-weight:700;font-size:14px}
+.trk span{height:15px;border-radius:3px;background:var(--oce2);display:grid;place-items:center;color:var(--muted)}
+.trk span.on{background:var(--c);color:var(--dark);font-weight:700}.trk span.x{visibility:hidden}.trk span.t{background:none;color:var(--ink)}
+.res{display:flex;gap:12px}
+.res div{text-align:center}.res b{display:block;font-family:"Saira Condensed",sans-serif;font-size:22px;line-height:1}.res span{font-size:12px;color:var(--muted)}
+.acts{display:flex;flex-direction:column;gap:4px}
+.acts .grp{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.acts .btn{min-height:40px;padding:4px 10px;font-size:14px}
+.acts .btn[aria-pressed=true]{background:var(--ice);color:var(--dark)}
+.hand{display:flex;align-items:flex-end;min-height:84px}
+.hand .card{width:86px;min-height:84px;margin-left:-20px;transform:rotate(var(--r));transform-origin:bottom center;box-shadow:0 2px 6px rgba(0,0,0,.4);font-size:11px}
+.hand .card:first-child{margin-left:0}.hand .card:hover,.hand .card:focus{transform:translateY(-10px);z-index:2}
+.hand .card b{font-size:13px}
+/* overlays */
+.veil{position:fixed;inset:0;background:rgba(6,22,28,.9);display:grid;place-items:center;z-index:20;padding:16px}
+.veil[hidden]{display:none}
+.sheet{background:var(--ice);color:var(--dark);border-radius:14px;max-width:560px;width:100%;padding:20px;max-height:92vh;overflow:auto}
+.sheet h2{font-size:28px;margin-bottom:8px}
+.sheet .small,.drawer .small{color:var(--dark2)}
+.drawer{position:fixed;left:0;right:0;bottom:0;z-index:15;max-height:78vh;overflow:auto;background:var(--ice);color:var(--dark);border-radius:16px 16px 0 0;border-top:10px solid var(--c);padding:16px 20px;box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+.drawer[hidden]{display:none}
+.fbt{display:grid;grid-template-columns:24px repeat(11,minmax(0,1fr));gap:3px;margin:4px 0;align-items:center;max-width:620px}
+.fbt .t{font-family:"Saira Condensed",sans-serif;font-weight:700;font-size:18px}
+.fbt span{height:36px;border-radius:5px;background:var(--ice2);display:grid;place-items:start center;padding-top:3px;font-size:13px;position:relative}
+.fbt span.on{background:var(--c);font-weight:700}.fbt span.x{visibility:hidden}.fbt span.t{background:none}
+.fbt i{position:absolute;bottom:0;right:2px;font-style:normal;font-size:10px;color:#9A3F25}
+.fres{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:6px;margin:10px 0}
+.fres div{background:#fff;border-radius:8px;padding:6px 8px}.fres b{font-family:"Saira Condensed",sans-serif;font-size:22px;display:block;line-height:1}
+.priv{border:2px dashed var(--rust);border-radius:8px;padding:8px;margin-top:8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:8px 0 14px}
+.opt{min-height:52px;border-radius:8px;border:2px solid var(--ice2);background:#fff;color:var(--dark);text-align:left;padding:6px 10px}
+.opt[aria-pressed=true]{border-color:var(--rust);background:#FBE9E2}.opt:disabled{opacity:.4}
+.coin{width:60px;height:60px;border-radius:50%;font-family:"Saira Condensed",sans-serif;font-size:26px;font-weight:700;text-align:center;padding:0}
+.public{background:var(--dark);color:var(--ink);border-radius:8px;padding:8px 10px;font-size:14px;margin-bottom:12px}
+.rowr{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.reveal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.rank{list-style:none;padding:0;margin:4px 0 0}.rank li{display:flex;gap:5px;align-items:center;margin:3px 0}
+.flipin{animation:flip .6s ease both}
+@keyframes flip{from{transform:rotateY(90deg);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.flipin{animation:none}.hand .card:hover,.hand .card:focus{transform:rotate(var(--r))}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <h1>Europa</h1>
+  <div><div class="small">Generatie 2</div><div class="phase" id="phase"></div></div>
+  <div><div class="small">Beurtvolgorde</div><div class="order" id="order"></div></div>
+  <span class="spacer"></span>
+  <div><div class="small">Gemeenschapspot</div><div class="big" id="pot"></div></div>
+  <div><div class="small">Bedenktijd</div><div class="big" id="clock">2:00</div></div>
+</header>
+
+<aside class="opp" id="opp" aria-label="Tegenstanders"></aside>
+
+<main class="board" aria-label="Speelbord">
+  <div class="prompt" id="prompt" aria-live="polite"></div>
+  <div class="zones" id="zones">
+    <section class="zone zk" id="zk" aria-label="Kolonie"></section>
+    <section class="zone zd" id="zd" aria-label="Deep Space"></section>
+  </div>
+</main>
+
+<aside class="side" aria-label="Hulp en logboek">
+  <div class="zoom" id="zoom"><b>Vergrootglas</b><span>Wijs een kaart, tegel of vak aan om het hier groot te lezen.</span></div>
+  <details open class="help"><summary>Wat mag je nu?</summary><div id="help"></div></details>
+  <details open><summary>Logboek</summary><ol class="log" id="log"></ol></details>
+  <button class="btn" data-act="status">Spring naar de statusfase (demo)</button>
+  <p class="small" style="margin:0">Mockup zonder regelmotor: een verzonnen moment met namen uit <code>data/</code>.</p>
+</aside>
+
+<footer class="me" id="me" aria-label="Jouw familiebord"></footer>
+</div>
+
+<div class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drh"></div>
+<div class="veil" id="curtain" hidden><div class="sheet" id="curtainBody" role="dialog" aria-modal="true" aria-label="Volgende speler"></div></div>
+<div class="veil" id="bid" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="bidh" id="bidBody"></div></div>
+<div class="veil" id="stat" hidden><div class="sheet" style="max-width:900px" role="dialog" aria-modal="true" aria-label="Statusfase" id="statBody"></div></div>
+
+<script>
+{
+const FAM={
+  orsini:{naam:'Huis Orsini',kort:'O',richting:'Econoom',kleur:'var(--orsini)',geld:19,mat:2,P:2,Pv:2,inv:1,leg:0,G:4,T:1,D:1,I:2,vp:4,kaarten:2,hand:['Noodfonds','Hoorzitting'],bezit:['Schildfaciliteit (L2)','Handelsmagnaat Kesh'],effect:'Eén ruil met de pot die je ruilactie niet kost',gebruikt:false,vloten:0,teller:6},
+  halden:{naam:'Huis Halden',kort:'H',richting:'Ingenieur',kleur:'var(--halden)',geld:14,mat:4,P:2,Pv:2,inv:1,leg:0,G:2,T:3,D:2,I:1,vp:3,kaarten:2,hand:['Lobbywerk','Noodfonds'],bezit:['Constructiewerf (L1)','Werktuigkundige'],effect:'2 geld korting op een persoonlijke infrastructuuraanschaf (stap 7a)',gebruikt:false,vloten:1,teller:4},
+  marek:{naam:'Huis Marek',kort:'M',richting:'Expansionist',kleur:'var(--marek)',geld:9,mat:3,P:2,Pv:1,inv:0,leg:0,G:1,T:3,D:3,I:3,vp:5,kaarten:1,hand:['Sabotage'],bezit:['Commodore Rhea'],effect:'Eén gridactie +1 snelheid voor je vloot',gebruikt:true,vloten:2,teller:5},
+  lindqvist:{naam:'Huis Lindqvist',kort:'L',richting:'Institutionalist',kleur:'var(--lindqvist)',geld:12,mat:2,P:2,Pv:2,inv:2,leg:2,G:2,T:1,D:1,I:4,vp:6,kaarten:3,hand:['Steunbetuiging','Lobbywerk','Hoorzitting'],bezit:['Datacentrum (L1)','Senator Voran'],effect:'Win één gelijke stand bij de factieresolutie',gebruikt:false,vloten:1,teller:3}
+};
+const FACTIES=[
+  {id:'FA-corporatie',naam:'De Corporatie',as:'Geld + Invloed',kl:'#B9A86A',w:'1e plaats: +4 geld en +2 invloed, +2 geldontwikkeling en een Corporatiekaart'},
+  {id:'FA-denktank',naam:'De Denktank',as:'Technologie + Invloed, Deep Space',kl:'#7FA9C9',w:'1e plaats: +2 T-tokens en +1 I-token, invloed en een invloedskaart, en een Actie'},
+  {id:'FA-kolonistenraad',naam:'De Kolonistenraad',as:'Populatie + Invloed',kl:'#8DB38A',w:'1e plaats: tijdelijke P en Europa Verenigd (§7, §19)'},
+  {id:'FA-prospecteerders',naam:'De Prospecteerders',as:'Deep Space + Technologie, Geld',kl:'#C98F6B',w:'1e plaats: Verkenningsmissie en snelheid voor je vloten (§7)'},
+  {id:'FA-technisch-gilde',naam:'Het Technisch Gilde',as:'Invloed + Technologie, Populatie',kl:'#A99BC4',w:'1e plaats: Gilde-acties; ontvangt geld bij beschermen in het Noodprotocol (§13)'}];
+const BIEDINGEN={orsini:[{f:'FA-corporatie',m:5},{f:'FA-kolonistenraad',m:1}],halden:[{f:'FA-denktank',m:1},{f:'FA-technisch-gilde',m:3}],marek:[{f:'FA-prospecteerders',m:5}],lindqvist:[{f:'FA-kolonistenraad',m:3}]};
+const TIJDLIJN=[['Exportcontract',4],['Volle opslag',4],['Gestage groei',3],['Komeetsignaal',4],['Handelsdag',5]];
+const RIJ=[['Kolonisten','Contractarbeiders',8,'+1 tijdelijke populatie, direct. Token: +1 geldontwikkeling.'],['Ingenieurs','Systeemarchitect',8,'Ingenieur, factie Technisch Gilde.'],['Kapiteins & Piraten','Kapitein Voss',12,'Kapitein, factie Prospecteerders.'],['Diplomaten','Gezant Mira',6,'Diplomaat.'],['Magnaten','Investeerder Solari',7,'Magnaat, factie Corporatie.'],['Wetenschappers','Dr. Yuen',5,'Wetenschapper, factie Denktank.'],['Kapiteins & Piraten','Bergingskapitein',6,'Kapitein, factie Prospecteerders.'],['Politici','Rechter Sebe',7,'Politicus, factie Kolonistenraad.'],['Ingenieurs','Hoofd Onderhoud',6,'Ingenieur, factie Technisch Gilde.']];
+const INFRA=[[1,[['Scheepswerf','anker'],['Pompstation','anker'],['Engineering Bay','anker'],['Constructiewerf','halden'],['Datacentrum','lindqvist']]],[2,[['Schildfaciliteit','orsini'],['Raffinaderij','']]],[3,[['Hooggerechtshof','']]],[4,[['Het Conglomeraat','']]]];
+const WETTEN=['Verdeling van de koloniale welvaart','Het kennisstatuut','De veiligheidsdoctrine'];
+const FASEN=['Opzet','Ronde 1','Ronde 2','Ronde 3','Ronde 4','Ronde 5','Statusfase'];
+const S={volgorde:['marek','orsini','halden','lindqvist'],beurt:2,ronde:3,pot:11,hoofd:false,grid:false,modus:null,keuze:null,focus:'',
+  log:['Ronde 1: Exportcontract brengt 4 geld naar de pot.','Ronde 2: Volle opslag brengt 4 geld naar de pot.','Huis Marek biedt 5.','Huis Marek beweegt een vloot naar Kristalveld Carme.','Huis Orsini biedt 1.','Huis Orsini koopt Handelsmagnaat Kesh voor 7.'],
+  gekocht:{},missie:null,extra:0,secs:120,undo:null,stap:0,curtain:false};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cur=()=>S.volgorde[S.beurt];
+const F=()=>FAM[cur()];
+const reachOf=f=>f.T>=6&&f.D>=4?3:f.T>=3&&f.D>=2?2:1;
+const dot=k=>`<span class="dot" style="background:${FAM[k].kleur}">${FAM[k].kort}</span>`;
+const log=t=>S.log.push(t);
+const gebruikHoofd=()=>{if(S.extra>0)S.extra--;else S.hoofd=true};
+
+/* ---------- Deep Space ---------- */
+const ROWS=[{laag:3,n:9,y:72,sp:95},{laag:2,n:6,y:210,sp:130},{laag:1,n:3,y:345,sp:200}];
+const CELLS=[];
+ROWS.forEach(r=>{for(let i=0;i<r.n;i++)CELLS.push({id:r.laag+'-'+i,laag:r.laag,x:450+(i-(r.n-1)/2)*r.sp,y:r.y,sp:r.sp})});
+CELLS.push({id:'basis',laag:0,x:450,y:450,sp:200});
+const INH={'1-0':['Vrachtdok Amalthea','hemel','Dokring. Claim: 2 materialen. Blijft het hele spel liggen.'],'1-1':['Ankerplaats Sinope','haven','Safe Haven in de Dokring: aankomst geeft direct een extra hoofdactie (§11).'],'1-2':['Meetstation Metis','hemel','Dokring. Claim: 1 ontwikkelingstoken T, D of G naar keuze.'],'2-1':['Kristalveld Carme','hemel','Laag 2. 1 VP en 2 materialen bij inname.'],'2-4':['Vrijplaats Mneme','haven','Safe Haven in laag 2. Verdwijnt in de statusfase: samen afkopen of verval (§11).'],'3-3':['Diepkern Sponde','hemel','Laag 3. 3 VP en 1 ontwikkelingstoken naar keuze.']};
+let VLOTEN=[{id:'h1',fam:'halden',cel:'1-0',sch:'2-1, 1-2'},{id:'m1',fam:'marek',cel:'2-1',sch:'2-1, 2-1, 1-2'},{id:'m2',fam:'marek',cel:'1-1',sch:'2-2'},{id:'l1',fam:'lindqvist',cel:'1-2',sch:'1-2'}];
+const cell=id=>CELLS.find(c=>c.id===id);
+function buren(a){return CELLS.filter(b=>{
+  if(b===a)return false;
+  if(a.laag===0||b.laag===0)return a.laag+b.laag===1;
+  if(a.laag===b.laag)return Math.abs(a.x-b.x)<=a.sp+1;
+  if(Math.abs(a.laag-b.laag)!==1)return false;
+  const up=a.laag>b.laag?a:b;return Math.abs(a.x-b.x)<=Math.max(up.sp*1.16,100);})}
+function bereik(v){
+  if(!v)return[];const f=FAM[v.fam],r=reachOf(f);
+  return buren(cell(v.cel)).map(b=>{let why='';
+    if(b.laag>r)why=`Laag ${b.laag} vraagt Reach ${b.laag} (§11). ${f.naam} heeft Reach ${r}.`;
+    const bez=VLOTEN.find(o=>o.cel===b.id&&o.fam!==v.fam);
+    return{c:b,why,gevecht:bez&&b.laag>1?FAM[bez.fam].naam:''}})}
+function hexPts(x,y,r){let p=[];for(let i=0;i<6;i++){const a=Math.PI/180*(60*i-30);p.push((x+r*Math.cos(a)).toFixed(1)+','+(y+r*Math.sin(a)).toFixed(1))}return p.join(' ')}
+function gridSvg(){
+  const lanes=[];const seen={};
+  CELLS.forEach(a=>buren(a).forEach(b=>{const k=[a.id,b.id].sort().join();if(seen[k])return;seen[k]=1;
+    lanes.push(`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#2E6D78" stroke-width="2" ${a.laag===0||b.laag===0?'stroke-dasharray="4 5"':''}/>`)}));
+  const sel=S.modus==='vloot'&&S.keuze?VLOTEN.find(v=>v.id===S.keuze.vloot):null;const opts=bereik(sel);const doel=S.keuze&&S.keuze.cel;
+  const cells=CELLS.map(c=>{
+    const o=opts.find(x=>x.c===c);const can=o&&!o.why;const inh=INH[c.id];
+    const st=doel===c.id?'stroke="#fff" stroke-width="6"':can?'stroke="#F09A76" stroke-width="4"':'stroke="#2E6D78" stroke-width="2"';
+    if(c.laag===0)return `<g data-cel="${c.id}" data-zoom="basis" ${can?'tabindex="0" role="button" aria-label="Beweeg naar de basis" style="cursor:pointer"':''}><rect x="${c.x-300}" y="${c.y-26}" width="600" height="52" rx="10" fill="${can?'#2F5E4E':'#123E48'}" ${st}/><text x="${c.x}" y="${c.y+6}" text-anchor="middle" fill="#E9F0EE" font-size="18">Basis van de families</text></g>`;
+    const r=c.laag===3?38:c.laag===2?46:58;
+    const fill=inh?(inh[1]==='haven'?'#E9DCCB':'#E4ECEA'):'#103F49';
+    const txt=inh?inh[0]:'?';const words=txt.split(' ');const sh=inh&&inh[1]==='haven'?8:0;
+    return `<g data-cel="${c.id}" data-zoom="cel:${c.id}" ${can?`tabindex="0" role="button" aria-label="Beweeg naar ${esc(txt)}" style="cursor:pointer"`:''} ${sel&&!can?'opacity=".55"':''}>
+      <polygon points="${hexPts(c.x,c.y,r)}" fill="${fill}" ${st}/>
+      ${inh?words.map((w,i)=>`<text x="${c.x}" y="${c.y-4+i*15-(words.length-1)*7+sh}" text-anchor="middle" fill="#14303A" font-size="${c.laag===3?12:14}" font-weight="600">${esc(w)}</text>`).join(''):`<text x="${c.x}" y="${c.y+7}" text-anchor="middle" fill="#5E8A92" font-size="20">?</text>`}
+      ${sh?`<text x="${c.x}" y="${c.y-16}" text-anchor="middle" fill="#9A3F25" font-size="11" font-weight="600">Safe Haven</text>`:''}</g>`}).join('');
+  const fleets=VLOTEN.map(v=>{const c=cell(v.cel);const mine=v.fam===cur()&&!S.grid&&!S.modus;const same=VLOTEN.filter(o=>o.cel===v.cel);const i=same.indexOf(v);
+    const x=c.x+(i-(same.length-1)/2)*30,y=c.y+(c.laag===0?0:c.laag===1?34:28);const on=S.keuze&&S.keuze.vloot===v.id;
+    return `<g data-fleet="${v.id}" data-zoom="vloot:${v.id}" ${v.fam===cur()?`tabindex="0" role="button" aria-label="Kies vloot van ${FAM[v.fam].naam}" style="cursor:pointer"`:''}>
+      ${mine?`<circle cx="${x}" cy="${y}" r="19" fill="none" stroke="#F09A76" stroke-width="2"/>`:''}
+      <circle cx="${x}" cy="${y}" r="14" fill="${FAM[v.fam].kleur}" stroke="${on?'#fff':'#061C24'}" stroke-width="${on?4:2}"/>
+      <text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#14303A">${FAM[v.fam].kort}</text></g>`}).join('');
+  const labels=ROWS.map(r=>`<text x="4" y="${r.laag===3?20:r.laag===2?150:290}" fill="#A7C0C2" font-size="15" font-weight="600">Laag ${r.laag}, ${r.laag===1?'de Dokring':r.laag===2?'Strategische Zone':'de Wilde Grens'}</text>`).join('');
+  return `<svg viewBox="0 0 900 490" role="img" aria-label="Deep Space-grid met drie lagen en de basis">${labels}${lanes.join('')}${cells}${fleets}</svg>`}
+
+/* ---------- wat mag nu ---------- */
+function legaal(soort,i){const f=F();
+  if(soort==='kaart'){if(S.hoofd)return'Je hoofdactie is al gebruikt.';if(i==null)return'';if(S.gekocht[i])return'Al gekocht.';if(f.geld<RIJ[i][2])return`Kost ${RIJ[i][2]}, je hebt ${f.geld}.`;return''}
+  if(soort==='factie'){if(S.hoofd)return'Je hoofdactie is al gebruikt.';return f.geld<1?'Te weinig geld.':''}
+  if(soort==='missie'){if(S.hoofd)return'Je hoofdactie is al gebruikt.';if(S.missie)return'Dit vakje is al gevuld.';return f.geld<8?'Kost 8 geld.':''}
+  if(soort==='vloot')return S.grid?'Je gridactie is al gebruikt.':'';
+  return''}
+
+/* ---------- tekenen ---------- */
+const BEV='<button class="btn go" data-act="bevestig">Bevestig</button><button class="btn lite" data-act="terug">Terug</button>';
+function prompt(){const f=F();let t,stap,knoppen='';
+  if(S.modus==='kaart'&&S.keuze!=null){const [,n,pr]=RIJ[S.keuze];t=`Koop ${n} voor ${pr} geld?`;stap=`Hoofdactie. Je geld gaat van ${f.geld} naar ${f.geld-pr}.`;knoppen=BEV}
+  else if(S.modus==='kaart'){t='Kies een kaart uit de ontwikkelingsrij';stap='Hoofdactie. Gemarkeerde kaarten kun je betalen.';knoppen='<button class="btn lite" data-act="terug">Terug</button>'}
+  else if(S.modus==='missie'){t='Draag 8 geld bij aan de missie voor 2 VP?';stap='Hoofdactie. Je krijgt ook 1 legitimiteit (§8).';knoppen=BEV}
+  else if(S.modus==='vloot'&&S.keuze&&S.keuze.cel){const c=S.keuze.cel;const inh=INH[c];t=`Beweeg je vloot naar ${c==='basis'?'de basis':inh?inh[0]:'dit onbekende vak'}?`;stap='Gridactie.'+(inh&&inh[1]==='haven'?' Aankomst op een Safe Haven geeft direct een extra hoofdactie.':!inh&&c!=='basis'?' Je ontdekt wat hier ligt.':'');knoppen=BEV}
+  else if(S.modus==='vloot'){t='Kies waar je vloot heen gaat';stap=`Gridactie. Snelheid 1, Reach ${reachOf(f)}. Gemarkeerde vakken mogen.`;knoppen='<button class="btn lite" data-act="terug">Terug</button>'}
+  else if(!S.hoofd||!S.grid){t=`${f.naam}: ${!S.hoofd&&!S.grid?'kies een hoofdactie en een gridactie':!S.hoofd?'kies nog je hoofdactie':'kies nog je gridactie'}`;stap='Klik op een gemarkeerd onderdeel van het bord, of kies onderaan een actie. De volgorde kies je zelf (§6).';knoppen=S.undo?'<button class="btn lite" data-act="undo">Ongedaan maken</button>':''}
+  else{t='Je beurt is klaar';stap='Je kunt de laatste stap nog ongedaan maken tot je de beurt beëindigt.';knoppen=(S.undo?'<button class="btn lite" data-act="undo">Ongedaan maken</button>':'')+'<button class="btn go" data-act="einde">Beëindig beurt</button>'}
+  $('prompt').innerHTML=`${dot(cur())}<div style="flex:1"><b>${esc(t)}</b><div class="step">${esc(stap)}</div></div>${knoppen}`}
+function kolonie(){const vrij=!S.modus;
+  return `<div class="zhead"><h2>Kolonie</h2><span class="spacer"></span><button class="btn" data-focus="k">${S.focus==='k'?'Toon beide':'Vergroot'}</button></div>
+  <div><div class="lbl">Tijdlijn, ronde ${S.ronde}</div><div class="r5 tl">${TIJDLIJN.map(([n,v],i)=>`<div class="card ${i<S.ronde-1?'done':''} ${i===S.ronde-1?'act':''}" data-zoom="ev:${i}" tabindex="0"><b>${esc(n)}</b><span class="v">${v}</span> <span class="k">naar de pot</span></div>`).join('')}</div></div>
+  <div><div class="lbl">Facties: je ziet wie hoeveel biedt, niet op welke factie</div><div class="r5 fac">${FACTIES.map(x=>{const lg=vrij&&!legaal('factie');
+    return `<button class="card ${lg?'legal':S.modus?'dim':''}" style="--fk:${x.kl}" data-factie="${x.id}" data-zoom="fa:${x.id}" aria-label="Bied op ${x.naam}"><b>${x.naam}</b><span class="k">${x.as}</span></button>`}).join('')}</div></div>
+  <div><div class="lbl">Ontwikkelingsrij</div><div class="r9">${RIJ.map(([cat,n,p],i)=>{const g=S.gekocht[i];if(g)return `<div class="card" style="opacity:.5"><span class="k">${esc(cat)}</span><b>Gekocht</b><span class="k">door ${FAM[g].naam}</span></div>`;
+    const why=legaal('kaart',i);const lg=(vrij||S.modus==='kaart')&&!why;const pk=S.modus==='kaart'&&S.keuze===i;
+    return `<button class="card ${pk?'picked':lg?'legal':S.modus||why?'dim':''}" data-koop="${i}" data-zoom="ok:${i}" aria-label="${esc(n)}, ${p} geld"><span class="k">${esc(cat)}</span><b>${esc(n)}</b><span class="price">${p}</span></button>`}).join('')}</div></div>
+  <div class="two">
+   <div><div class="lbl">Infrastructuur</div>${INFRA.map(([l,t])=>`<div class="lvl"><span>L${l}</span><div>${t.map(([n,o])=>`<span class="tile" data-zoom="in:${esc(n)}:${o}" tabindex="0" style="${FAM[o]?`--c:${FAM[o].kleur}`:''}">${esc(n)}</span>`).join('')}</div></div>`).join('')}</div>
+   <div><div class="lbl">Missie: Het Buitenringkonvooi</div><div class="slots"><div class="slot fill">${dot('lindqvist')} 3 VP</div>${S.missie?`<div class="slot fill">${dot(S.missie)} 2 VP</div>`:`<button class="slot ${vrij&&!legaal('missie')?'legal':''}" data-act="missie" data-zoom="mi" ${legaal('missie')||S.modus?'disabled':''}>2 VP<br>8 geld</button>`}<div class="slot">1 VP<br>4 geld</div></div>
+   <div class="lbl" style="margin-top:6px">Wetagenda</div>${WETTEN.map(w=>`<div class="tile" style="margin-bottom:3px">${esc(w)}</div>`).join('')}</div>
+  </div>`}
+function deep(){return `<div class="zhead"><h2>Deep Space</h2><span class="spacer"></span><button class="btn" data-focus="d">${S.focus==='d'?'Toon beide':'Vergroot'}</button></div><div class="space">${gridSvg()}</div>`}
+function opp(){return '<div class="small">Tegenstanders</div>'+S.volgorde.filter(k=>k!==cur()).map(k=>{const f=FAM[k];return `<button class="who" style="--c:${f.kleur}" data-bord="${k}" aria-label="Open het familiebord van ${f.naam}">
+  <span class="row1">${dot(k)} ${f.naam}</span>
+  <span class="nums"><span><b>${f.vp}</b>VP</span><span><b>${f.geld}</b>geld</span><span><b>${f.teller}</b>geboden</span></span>
+  <span class="mini"><i>G${f.G}</i><i>T${f.T}</i><i>D${f.D}</i><i>I${f.I}</i><i>${f.kaarten} kaarten</i></span></button>`}).join('')}
+const TR=[['G',9,{4:'1',6:'2',8:'3',9:'4'}],['T',9,{3:'R2',4:'1',6:'2 R3',8:'3',9:'4'}],['D',10,{2:'R2 V2',4:'1 R3 V3',6:'2',7:'V4',8:'3',10:'4 V5'}],['I',10,{3:'V2',4:'1',6:'2 V3',8:'3 V4',10:'4 V5'}]];
+function me(){const f=F();const el=$('me');el.style.setProperty('--c',f.kleur);
+  const hk=[['factie','Bied'],['kaart','Koop kaart'],['missie','Missie']];
+  el.innerHTML=`<div><div class="name">${dot(cur())} ${f.naam}</div><button class="btn" style="min-height:36px;margin-top:4px;padding:4px 10px;font-size:14px" data-bord="${cur()}">Volledig familiebord</button></div>
+  <div class="tracks" aria-label="Sporen">${TR.map(([t,max])=>`<div class="trk"><span class="t">${t}</span>${Array.from({length:11},(_,i)=>`<span class="${i>max?'x':i<=f[t]?'on':''}">${i}</span>`).join('')}</div>`).join('')}</div>
+  <div class="res">${[['geld',f.geld],['mat.',f.mat],['P',f.Pv+'/'+f.P],['invloed',f.inv],['VP',f.vp],['geboden',f.teller]].map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join('')}</div>
+  <div class="acts"><div class="grp"><span class="small" style="width:70px">Hoofdactie</span>${S.extra?'<span class="small">+1 extra</span>':''}${S.hoofd?'<span class="small">gedaan</span>':hk.map(([k,n])=>`<button class="btn" data-mode="${k}" aria-pressed="${S.modus===k}" ${legaal(k)?'disabled':''}>${n}</button>`).join('')}</div>
+   <div class="grp"><span class="small" style="width:70px">Gridactie</span>${S.grid?'<span class="small">gedaan</span>':`<button class="btn" data-mode="vloot" aria-pressed="${S.modus==='vloot'}">Beweeg een vloot</button><button class="btn" disabled>Scheepswerf</button>`}</div></div>
+  <span class="spacer"></span>
+  <div><div class="small" style="margin-bottom:2px">Jouw invloedskaarten (privé)</div><div class="hand">${(S.curtain?[]:f.hand).map((n,i,a)=>`<div class="card" style="--r:${(i-(a.length-1)/2)*7}deg" data-zoom="ik:${esc(n)}" tabindex="0"><span class="k">Invloed</span><b>${esc(n)}</b></div>`).join('')}</div></div>
+  <button class="btn go" data-act="einde">Beëindig beurt</button>`}
+function help(){const f=F();const r=reachOf(f);const ok=(t,why)=>`<li${why?' class="no"':''}>${t}${why?`<span class="why">${why}</span>`:''}</li>`;
+  return `<ul>${ok('Bied 1, 3 of 5 op een factie',legaal('factie'))}${ok('Koop een ontwikkelingskaart',legaal('kaart'))}${ok('Draag bij aan de missie',legaal('missie'))}${ok('Beweeg of lanceer een vloot',legaal('vloot'))}${ok('Laag 3 bereiken',r<3?`Reach 3 vraagt T ≥ 6 en D ≥ 4 (§11). Je hebt T ${f.T} en D ${f.D}.`:'')}${ok('Technische subactie, Incentive, invloedskaart','Zonder hoofdactie, op hun eigen moment (§6). Niet in deze mockup.')}</ul>`}
+function render(){
+  $('phase').innerHTML=FASEN.map((n,i)=>`<span class="${i===S.ronde?'on':''}">${n}</span>`).join('');
+  $('order').innerHTML=S.volgorde.map((k,i)=>`<span class="${i===S.beurt?'now':''}">${dot(k)}${FAM[k].naam.replace('Huis ','')}</span>`).join('');
+  $('pot').textContent=S.pot+' geld';
+  $('zones').className='zones'+(S.focus?' f'+S.focus:'');
+  prompt();$('zk').innerHTML=kolonie();$('zd').innerHTML=deep();$('opp').innerHTML=opp();me();
+  $('help').innerHTML=help();$('log').innerHTML=S.log.map(l=>`<li>${esc(l)}</li>`).join('');$('log').scrollTop=1e5;
+}
+
+/* ---------- vergrootglas ---------- */
+function zoomTxt(z){const [s,a,b]=z.split(':');
+  if(s==='ok'){const [c,n,p,t]=RIJ[a];return[n,`${c}, ${p} geld. ${t}`]}
+  if(s==='fa'){const x=FACTIES.find(y=>y.id===a);return[x.naam,`${x.as}. ${x.w}. Bieden kost 1, 3 of 5 per hoofdactie; alle biedingen gaan naar de bank (§7).`]}
+  if(s==='ev'){const [n,v]=TIJDLIJN[a];return[n,`Eventkaart. Aan het einde van ronde ${+a+1} gaat ${v} geld naar de gemeenschapspot.`]}
+  if(s==='in')return[a,(b==='anker'?'Ankertegel, ligt in elk spel. ':FAM[b]?`Eigendom van ${FAM[b].naam}. `:'Nog niet gekocht. ')+'Activeren kost geld of materialen (§9).'];
+  if(s==='cel'){const i=INH[a];return i?[i[0],i[2]]:['Onontdekt vak','Wie hier als eerste komt, draait de bovenste kaart van het deck van deze laag om (§11).']}
+  if(s==='vloot'){const v=VLOTEN.find(x=>x.id===a);return[`Vloot van ${FAM[v.fam].naam}`,`Schepen (aanval-verdediging): ${v.sch}. Snelheid 1.`]}
+  if(s==='ik')return[a,'Invloedskaart. Alleen jij ziet je hand. Je speelt hooguit één kaart per moment (§6).'];
+  if(s==='mi')return['Missie, linkerkant','4 geld per VP. De eerste bijdrager krijgt 3 VP, de tweede 2, daarna 1. Elke bijdrage geeft 1 legitimiteit (§8).'];
+  if(s==='basis')return['Basis','Je familiebord. Alleen bereikbaar vanuit de Dokring, in één stap (§11).'];
+  return null}
+function toonZoom(e){const t=e.target.closest&&e.target.closest('[data-zoom]');if(!t)return;const z=zoomTxt(t.dataset.zoom);if(z)$('zoom').innerHTML=`<b>${esc(z[0])}</b>${esc(z[1])}`}
+document.addEventListener('pointerover',toonZoom);document.addEventListener('focusin',toonZoom);
+
+/* ---------- lade met familiebord ---------- */
+function openBord(k){const f=FAM[k];const self=k===cur()&&!S.curtain;const d=$('drawer');d.style.setProperty('--c',f.kleur);
+  d.innerHTML=`<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><div><h2 id="drh" style="font-size:30px">${f.naam}</h2><div class="small">Richting: ${f.richting} (een hint, geen verplichting). Reach ${reachOf(f)}, ${f.vloten} ${f.vloten===1?'vloot':'vloten'}.</div></div><span class="spacer"></span><span class="big">${f.vp} VP</span><button class="btn lite" data-act="sluit">Sluit</button></div>
+  <div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:8px"><div style="flex:1 1 420px">${TR.map(([t,max,m])=>`<div class="fbt"><span class="t">${t}</span>${Array.from({length:11},(_,i)=>i>max?'<span class="x"></span>':`<span class="${i<=f[t]?'on':''}">${i}${m[i]?`<i>${m[i]}</i>`:''}</span>`).join('')}</div>`).join('')}
+   <div class="small" style="margin-top:4px">Klein rood getal: VP bij de eindtelling (alleen het hoogste niveau telt). R2, R3: Reach (T en D samen, §11). V2 tot V5: aantal vloten (I en D samen, §11).</div></div>
+  <div style="flex:1 1 300px"><div class="fres"><div><b>${f.geld}</b>geld</div><div><b>${f.mat}</b>materialen</div><div><b>${f.Pv}/${f.P}</b>P beschikbaar</div><div><b>${f.inv}</b>losse invloed</div><div><b>${f.leg}</b>legitimiteit</div><div><b>${f.teller}</b>geboden</div></div>
+   <div>Bezit: ${f.bezit.map(esc).join(', ')}</div>
+   <div style="margin-top:6px"><b>Eenmalig effect${f.gebruikt?' (gebruikt)':''}:</b> ${esc(f.effect)}</div>
+   ${self?`<div class="priv"><b>Alleen voor jou.</b> Je biedingen: ${BIEDINGEN[k].map(x=>`${x.m} op ${FACTIES.find(y=>y.id===x.f).naam}`).join(', ')}. Hand: ${f.hand.map(esc).join(', ')}.</div>`:`<div class="small" style="margin-top:8px">Biedingen en ${f.kaarten} invloedskaarten zijn verborgen.</div>`}</div></div>`;
+  d.hidden=false;d.querySelector('[data-act=sluit]').focus()}
+
+/* ---------- afdekscherm met terugblik ---------- */
+let sinds=0;
+function showCurtain(){S.curtain=true;const f=F();const nieuw=S.log.slice(sinds);
+  $('curtainBody').innerHTML=`<div style="border-top:10px solid ${f.kleur};margin:-20px -20px 14px;border-radius:14px 14px 0 0"></div><h2>${f.naam} is aan de beurt</h2>
+  <p style="margin:0 0 8px">Geef het apparaat aan ${f.naam}. Pas na de klik zie je je eigen biedingen en invloedskaarten.</p>
+  <div class="small">Sinds je vorige beurt</div><ul style="margin:4px 0 12px;padding-left:18px">${nieuw.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>
+  <p class="small">Op afstand is dit scherm niet nodig: iedereen ziet alleen zijn eigen deel op zijn eigen apparaat.</p><div class="rowr"><button class="btn go" id="ikben">Ik ben ${f.naam}</button></div>`;
+  $('curtain').hidden=false;render();$('ikben').focus()}
+
+/* ---------- geheim bod ---------- */
+let bod={f:null,m:null};
+function drawBid(){const f=F();
+  $('bidBody').innerHTML=`<h2 id="bidh">Bied op een factie</h2><p style="margin:0 0 4px">Alleen jij ziet de factie. De tafel ziet dat je biedt en hoeveel.</p>
+  <div class="opts" role="group" aria-label="Factie">${FACTIES.map(x=>`<button class="opt" data-f="${x.id}" aria-pressed="${bod.f===x.id}"><b>${x.naam}</b><br><span class="small">${x.as}</span></button>`).join('')}</div>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px" role="group" aria-label="Munt">${[1,3,5].map(m=>`<button class="opt coin" data-m="${m}" aria-pressed="${bod.m===m}" ${f.geld<m?'disabled':''}>${m}</button>`).join('')}<span class="small">Je hebt ${f.geld} geld.</span></div>
+  <div class="public"><b>Wat de tafel ziet:</b> ${bod.m?`"${f.naam} biedt ${bod.m}." Je geld gaat naar ${f.geld-bod.m}.`:'nog niets.'} Bij de facties verandert niets.</div>
+  <div class="rowr"><button class="btn lite" data-act="annuleer">Annuleer</button><button class="btn go" data-act="plaats" ${bod.f&&bod.m?'':'disabled'}>Plaats bod</button></div>`}
+function openBid(fid){S.modus=null;S.keuze=null;if(S.auto){S.focus='';S.auto=0}render();bod={f:fid||null,m:null};drawBid();$('bid').hidden=false;$('bidBody').querySelector(fid?'[data-m]':'.opt').focus()}
+
+/* ---------- statusfase-demo ---------- */
+const STAPPEN=['Onthulling','Factieresolutie','Ontwikkelingskaarten','Deep Space','Inkomen','Onderhoud en Noodprotocol','Bouw','Missie-uitkering','Reset'];
+function drawStat(){const tot={};FACTIES.forEach(x=>tot[x.id]=[]);
+  Object.entries(BIEDINGEN).forEach(([k,l])=>l.forEach(b=>{const e=tot[b.f].find(z=>z.k===k);e?e.m+=b.m:tot[b.f].push({k,m:b.m})}));
+  $('statBody').innerHTML=`<h2>Statusfase</h2><div class="small" style="margin-bottom:8px">Oogsten, betalen, bouwen, opruimen (§5). De app loopt de stappen door en vraagt alleen om een keuze waar dat moet, zoals de afkoop van een Safe Haven.</div>
+  <div style="display:flex;gap:3px;flex-wrap:wrap">${STAPPEN.map((s,i)=>`<span style="padding:3px 8px;border-radius:5px;font-size:13px;background:${i===S.stap?'var(--dark)':'var(--ice2)'};color:${i===S.stap?'var(--ink)':'var(--dark)'}">${i+1}. ${s}</span>`).join('')}</div>
+  ${S.stap===0?`<p>Alle biedingen liggen nog verborgen. Ze gaan voor iedereen tegelijk open.</p><div class="rowr"><button class="btn lite" data-act="sluitstat">Terug naar de biedfase</button><button class="btn go" data-act="onthul">Onthul alle biedingen</button></div>`
+  :`<div class="reveal">${FACTIES.map(x=>{const r=tot[x.id].sort((a,b)=>b.m-a.m||(FAM[b.k].I+FAM[b.k].inv)-(FAM[a.k].I+FAM[a.k].inv)||S.volgorde.indexOf(a.k)-S.volgorde.indexOf(b.k));
+    return `<div class="card flipin" style="border-top:5px solid ${x.kl}"><b>${x.naam}</b><ul class="rank">${r.map((e,i)=>`<li><b>${i+1}e</b> ${dot(e.k)} ${FAM[e.k].naam.replace('Huis ','')}, ${e.m}</li>`).join('')||'<li class="k">Geen biedingen; rangen vervallen.</li>'}</ul></div>`}).join('')}</div>
+   <p class="small">Gelijk bod? Eerst kaarteffecten, dan de meeste invloed, dan de beurtvolgorde (§6).</p>
+   <div class="rowr"><button class="btn lite" data-act="sluitstat">Terug naar de biedfase</button><button class="btn go" data-act="volgende" ${S.stap>=8?'disabled':''}>Naar stap ${Math.min(S.stap+2,9)}</button></div>`}`}
+
+/* ---------- klikken ---------- */
+const snap=()=>JSON.stringify({FAM,S:{...S,undo:null},VLOTEN});
+function doe(fn){S.undo=snap();fn()}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,[data-cel],[data-fleet]');if(!t||t.disabled)return;
+  const f=F(),d=t.dataset;
+  if(t.id==='ikben'){S.curtain=false;sinds=S.log.length;$('curtain').hidden=true;S.secs=120;render();return}
+  if(d.bord){openBord(d.bord);return}
+  if(d.focus){S.focus=S.focus===d.focus?'':d.focus;render();return}
+  if(d.f){bod.f=d.f;drawBid();$('bidBody').querySelector(`[data-f="${d.f}"]`).focus();return}
+  if(d.m){bod.m=+d.m;drawBid();$('bidBody').querySelector(`[data-m="${d.m}"]`).focus();return}
+  if(d.factie){if(S.modus||legaal('factie')){$('zoom').innerHTML=`<b>Niet nu</b>${esc(legaal('factie')||'Rond eerst je huidige keuze af.')}`;return}openBid(d.factie);return}
+  if(d.mode){if(d.mode==='factie'){openBid();return}
+    S.modus=S.modus===d.mode?null:d.mode;S.keuze=null;
+    if(S.modus==='missie'&&S.focus==='d')S.focus='';
+    if(S.modus==='kaart'&&S.focus==='d')S.focus='';
+    if(S.modus==='vloot'){const own=VLOTEN.filter(v=>v.fam===cur());S.keuze=own.length===1?{vloot:own[0].id}:null;S.focus='d';S.auto=1}else if(S.auto){S.focus='';S.auto=0}
+    render();return}
+  if(d.koop!==undefined){const why=legaal('kaart',+d.koop);if(why||(S.modus&&S.modus!=='kaart')){$('zoom').innerHTML=`<b>Niet nu</b>${esc(why||'Rond eerst je huidige keuze af.')}`;return}S.modus='kaart';S.keuze=+d.koop;render();return}
+  if(d.fleet){const v=VLOTEN.find(x=>x.id===d.fleet);if(v.fam!==cur()||S.grid||(S.modus&&S.modus!=='vloot'))return;S.modus='vloot';S.keuze={vloot:v.id};if(!S.focus){S.focus='d';S.auto=1}render();return}
+  if(d.cel){if(S.modus!=='vloot'||!S.keuze)return;const v=VLOTEN.find(x=>x.id===S.keuze.vloot);const o=bereik(v).find(x=>x.c.id===d.cel);if(!o)return;if(o.why){$('zoom').innerHTML=`<b>Niet bereikbaar</b>${esc(o.why)}`;return}S.keuze.cel=d.cel;render();return}
+  switch(d.act){
+    case 'missie':S.modus='missie';render();break;
+    case 'terug':S.modus=null;S.keuze=null;if(S.auto){S.focus='';S.auto=0}render();break;
+    case 'bevestig':
+      if(((S.modus==='kaart'&&legaal('kaart',S.keuze))||(S.modus==='missie'&&legaal('missie'))||(S.modus==='vloot'&&legaal('vloot')))){S.modus=null;S.keuze=null;render();break}
+      if(S.modus==='kaart'){const i=S.keuze;const [,n,p]=RIJ[i];doe(()=>{f.geld-=p;S.gekocht[i]=cur();f.bezit.push(n);gebruikHoofd();log(`${f.naam} koopt ${n} voor ${p}.`)})}
+      else if(S.modus==='missie'){doe(()=>{f.geld-=8;S.missie=cur();S.pot+=8;f.vp+=2;f.leg+=1;gebruikHoofd();log(`${f.naam} draagt 8 geld bij aan de missie: 2 VP en 1 legitimiteit.`)})}
+      else if(S.modus==='vloot'){const v=VLOTEN.find(x=>x.id===S.keuze.vloot);const c=S.keuze.cel;const o=bereik(v).find(x=>x.c.id===c);const inh=INH[c];
+        doe(()=>{const vv=VLOTEN.find(x=>x.id===v.id);vv.cel=c;S.grid=true;log(`${f.naam} beweegt een vloot naar ${c==='basis'?'de basis':inh?inh[0]:'een onbekend vak in laag '+o.c.laag}.`+(o.gevecht?` Gevecht met ${o.gevecht} volgt (§11).`:'')+(!inh&&o.c.laag>1?' Een nieuw hemellichaam wordt ontdekt.':''));
+          if(inh&&inh[1]==='haven'){log('Aankomst op een Safe Haven: +1 hoofdactie (§11).');if(S.hoofd)S.hoofd=false;else S.extra++}})}
+      S.modus=null;S.keuze=null;if(S.auto){S.focus='';S.auto=0}render();break;
+    case 'undo':{const u=JSON.parse(S.undo);Object.keys(FAM).forEach(k=>Object.assign(FAM[k],u.FAM[k]));Object.assign(S,u.S,{undo:null,modus:null,keuze:null,focus:'',auto:0});VLOTEN=u.VLOTEN;log('Laatste stap ongedaan gemaakt.');render();break}
+    case 'annuleer':$('bid').hidden=true;break;
+    case 'plaats':{const b={...bod};S.undo=null;f.geld-=b.m;f.teller+=b.m;BIEDINGEN[cur()].push({f:b.f,m:b.m});gebruikHoofd();log(`${f.naam} biedt ${b.m}.`);$('bid').hidden=true;render();break}
+    case 'sluit':$('drawer').hidden=true;break;
+    case 'einde':S.focus='';S.auto=0;S.extra=0;S.hoofd=false;S.grid=false;S.modus=null;S.keuze=null;S.undo=null;S.beurt++;
+      if(S.beurt>=S.volgorde.length){S.beurt=0;const [n,v]=TIJDLIJN[S.ronde-1];S.pot+=v;log(`Einde ronde ${S.ronde}: ${n} brengt ${v} geld naar de pot.`);S.ronde=Math.min(S.ronde+1,5)}
+      showCurtain();break;
+    case 'status':S.stap=0;drawStat();$('stat').hidden=false;$('statBody').querySelector('.btn.go').focus();break;
+    case 'onthul':S.stap=1;log('Statusfase stap 1: alle biedingen zijn onthuld.');drawStat();render();break;
+    case 'volgende':S.stap++;drawStat();break;
+    case 'sluitstat':$('stat').hidden=true;break;
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(!$('bid').hidden)$('bid').hidden=true;else if(!$('drawer').hidden)$('drawer').hidden=true;else if(!$('stat').hidden)$('stat').hidden=true;return}
+  const g=e.target.closest&&e.target.closest('[data-cel],[data-fleet]');
+  if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}
+});
+setInterval(()=>{if(S.curtain||S.secs<=0)return;S.secs--;$('clock').textContent=Math.floor(S.secs/60)+':'+String(S.secs%60).padStart(2,'0')},1000);
+sinds=S.log.length-4;showCurtain();
+}
+</script>
+</body>
+</html>
