@@ -30,7 +30,7 @@ Een Nederlandstalig bordspel dat Martijn (eigenaar en beslisser) ontwerpt met AI
 - Voorstellen zijn pas besluiten na akkoord van Martijn. TESTBASELINE betekent: werkende waarde die in de playtest of simulatie wordt bijgesteld.
 
 ## Stand van zaken (15-12-2026)
-Verwerkt in `regels/`/`data/` (als TESTBASELINE of besluit): beurtvolgorde en Incentives (ze vervallen niet), ketenvolgorde, terugtocht, populatie-timing, puntentelling en eindtelling (VP-bronnen), hemellichamen-decks, Noodprotocol (9 keuzes volgens advies), Safe Haven-verval en -afkoop, factietags. Werkbaar skelet uit PR 33 (TESTBASELINE): eventdeck dat meegroeit van ±14 naar ±23 geld per generatie (drie fasedecks plus 4 Corporatiekaarten, `data/eventkaarten.csv`), vijf familieborden met startbonus en één eenmalig effect (`data/familieborden.csv`), zes missiekaarten zonder herhaling, gewonnen factie-Acties als open hoofdactie in de volgende biedfase, en digitaal dicht bieden met gelijktijdig onthullen en een bedenktijd.
+Verwerkt in `regels/`/`data/` (als TESTBASELINE of besluit): beurtvolgorde en Incentives (ze vervallen niet), ketenvolgorde, terugtocht, populatie-timing, puntentelling en eindtelling (VP-bronnen), hemellichamen-decks, Noodprotocol (9 keuzes volgens advies), Safe Haven-verval en -afkoop, factietags. Werkbaar skelet uit PR 33 (TESTBASELINE): eventdeck dat meegroeit van ±14 naar ±23 geld per generatie (drie fasedecks plus 4 Corporatiekaarten, `data/eventkaarten.csv`), vijf familieborden met startbonus en één eenmalig effect (`data/familieborden.csv`), zes missiekaarten zonder herhaling, gewonnen factie-Acties als open hoofdactie in de volgende biedfase, digitaal dicht bieden met gelijktijdig onthullen en een bedenktijd, en openbaar betalen, geheim bieden (bedrag openbaar, factie geheim; ook fysiek).
 
 Open:
 
@@ -42,7 +42,7 @@ Open:
 
 Geparkeerd: familieschepen, telgen, de verborgen factie-actie als hoofdactie.
 
-Nog niet besloten: openbaar betalen en geheim bieden voor het fysieke prototype (alleen als voorstel; digitaal geldt dicht bieden uit PR 33).
+Nog niet definitief: de vorm van biedkoker, biedteller en waardefiches voor het fysieke prototype.
 
 ## Belangrijkste ontwerpdoelen
 - Winnende eindscore ongeveer 30–40 VP; missies ongeveer een derde ervan.
