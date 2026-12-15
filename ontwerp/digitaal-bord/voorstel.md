@@ -33,7 +33,7 @@ Martijn heeft de eerste mockup afgekeurd en een nieuwe schermopbouw beschreven. 
 - De gemeenschapspot staat links van de tijdlijn. Aan het einde van elke ronde schuift de actieve eventkaart zichtbaar de pot in en schuiven de andere kaarten een plek op (§5, §14).
 - Ontwikkelingskaarten schuiven niet mee. Een gekochte of afgekochte kaart wordt direct aangevuld. Kaarten met een vervalstrip dragen een merk; het verval gaat af in de statusfase (§14).
 
-**Afwijking van de regels.** De gridopbouw in de mockup (drie breed, lagen boven elkaar met meerdere rijen) is de opbouw die Martijn wil en wijkt af van §11, waar elke laag één rij is. Martijn heeft besloten §11 aan te passen; dat gebeurt in een aparte pull request.
+**Grid.** De gridopbouw in de mockup (drie breed, lagen boven elkaar met meerdere rijen) volgt §11 zoals die op 15-12-2026 is aangepast.
 
 ## Waar het om gaat
 
