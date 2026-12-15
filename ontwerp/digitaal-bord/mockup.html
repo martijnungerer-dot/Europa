@@ -288,15 +288,17 @@ function speelHand(i){doe(()=>{const n=F().hand.splice(i,1)[0];log(`${F().naam} 
 function eenmalig(){if(F().gebruikt)return toast('Je hebt dit effect al gebruikt.');doe(()=>{F().gebruikt=true;log(`${F().naam} gebruikt het eenmalige effect van het familiebord.`,'h')});zoom('fam',cur())}
 
 // ---------- beurt, ronde, generatie ----------
+let bezig=false;
 function eindeBeurt(){
-  UNDO=[];S.sel=null;S.munt=null;S.hoofd=false;S.grid=false;S.extra=0;S.nieuw=null;
+  if(bezig)return;
+  UNDO=[];S.afgedekt=true;S.sel=null;S.munt=null;S.hoofd=false;S.grid=false;S.extra=0;S.nieuw=null;
   for(const id in S.infra)delete S.infra[id].gebruikt;
   log(`${F().naam} beëindigt de beurt.`,'h');
   if(S.beurt<3){S.beurt++;render();return beurtVenster()}
-  S.view='hoofd';render();
+  bezig=true;S.view='hoofd';render();
   const kaarten=[...document.querySelectorAll('.ev')];if(kaarten[0])kaarten[0].classList.add('weg');kaarten.slice(1).forEach(e=>e.classList.add('schuif'));
   setTimeout(()=>{const e=EV[S.tl.shift()];if(e){S.pot+=e.w;log(`Einde ronde ${S.ronde}: ${e.naam} schuift van de tijdlijn en brengt ${e.w} geld naar de gemeenschapspot.`,'h')}
-    S.ronde++;S.beurt=0;render();if(S.ronde>5)statusfase();else beurtVenster(e)},900)}
+    S.ronde++;S.beurt=0;bezig=false;render();if(S.ronde>5)statusfase();else beurtVenster(e)},900)}
 function statusfase(){
   const ver=S.rij.map(id=>OK[id]).filter(k=>k.ver),cl=[];
   for(let r=1;r<6;r++)for(let c=0;c<3;c++){const k=kaartOp([r,c]),fs=[...new Set(vlotenOp([r,c]).map(v=>v.fam))];if(k&&k.soort==='hemellichaam'&&fs.length===1)cl.push({k,f:fs[0],p:[r,c]})}
@@ -314,7 +316,7 @@ function beurtVenster(ev){
    <p>Je doet één <b style="color:var(--hoofd)">hoofdactie</b> en één <b style="color:var(--grid)">gridactie</b>, in de volgorde die je wilt. Kies waar je wilt beginnen.</p>
    ${sinds.length?'<h4>Sinds je vorige beurt</h4>'+sinds.map(x=>`<div class="kl">${esc(x.t)}</div>`).join(''):''}
    <div class="keuze"><button class="h" data-ga="hoofd">Hoofdbord<small>Kaarten, facties, missie en infrastructuur</small></button><button class="g" data-ga="grid">Deep Space<small>Vloten en hemellichamen</small></button></div>`,true);
-  document.querySelectorAll('[data-ga]').forEach(b=>b.onclick=()=>{S.view=b.dataset.ga;sluit();render()})}
+  document.querySelectorAll('[data-ga]').forEach(b=>b.onclick=()=>{S.view=b.dataset.ga;S.afgedekt=false;sluit();render()})}
 
 // ---------- vensters ----------
 function open(maat,html,vast){$('tip').style.display='none';const l=$('laag');l.innerHTML=`<div class="venster ${maat}">${vast?'':'<button class="sluit" data-sluit>×</button>'}${html}</div>`;l.classList.add('aan');l.dataset.vast=vast?1:''}
@@ -340,6 +342,10 @@ function famBord(key){
    <h4>Invloedskaarten</h4>${eigen?f.hand.map(h=>`<span class="chip">${esc(h)}</span>`).join(' '):f.hand.length+' in de hand (gesloten)'}
   </div></div>${doeRegel(eigen?'Acties op je eigen bord lichten op. Dubbelklik om ze uit te voeren.':'Je bekijkt het bord van een andere familie. Hier kun je niets doen.')}`}
 function zoom(k,id){
+  const r=zoom0(k,id),v=$('laag').firstElementChild;
+  if(v&&['hand','inf','cel'].includes(k)){v.dataset.k=k;v.dataset.i=id}
+  return r}
+function zoom0(k,id){
   if(k==='fam')return open('bord',famBord(id));
   if(k==='ok'||k==='okaf'){const c=OK[id];return open('kaart',`<div data-k="ok" data-i="${id}"><div class="dim">${esc(c.cat)}${c.fac?' · '+esc(FAC[c.fac].naam):''}</div><h2>${esc(c.naam)}</h2>
     <div><span class="munt" style="width:30px;height:30px;font-size:15px">${c.prijs}</span> ${esc(c.prijsT)} geld${c.vw?' · voorwaarde '+esc(c.vw):''}</div>
@@ -446,7 +452,7 @@ function render(){
   tekenMini();
   // onderbalk
   $('stand').innerHTML=`<div class="kl dim">Jouw acties deze beurt</div><span class="pip h ${kanHoofd()?'':'klaar'}">${kanHoofd()?'○':'✓'} Hoofdactie${S.extra>0?' (+'+S.extra+' extra)':''}</span><span class="pip g ${S.grid?'klaar':''}">${S.grid?'✓':'○'} Gridactie</span>`;
-  $('hand').innerHTML=f.hand.map((h,i)=>`<div class="k" data-k="hand" data-i="${i}"><div class="dim kl">Invloedskaart</div><div class="nm">${esc(h)}</div><div class="tx">Speel op een passend moment.</div></div>`).join('')||'<div class="dim" style="align-self:center">Geen invloedskaarten in je hand</div>';
+  $('hand').innerHTML=S.afgedekt?'<div class="dim" style="align-self:center">Je hand is afgedekt tot je een bord kiest</div>':f.hand.map((h,i)=>`<div class="k" data-k="hand" data-i="${i}"><div class="dim kl">Invloedskaart</div><div class="nm">${esc(h)}</div><div class="tx">Speel op een passend moment.</div></div>`).join('')||'<div class="dim" style="align-self:center">Geen invloedskaarten in je hand</div>';
   $('knoppen').innerHTML=`<button id="undo" ${UNDO.length?'':'disabled'}>Ongedaan maken</button><button id="einde" style="border-color:var(--ijs)">Beurt beëindigen</button>`;
   $('undo').onclick=ongedaan;$('einde').onclick=eindeBeurt}
 function tekenHoofd(){
@@ -529,7 +535,7 @@ document.addEventListener('mousemove',e=>{
   const w=t.offsetWidth,hh=t.offsetHeight;t.style.left=Math.min(e.clientX+14,innerWidth-w-8)+'px';t.style.top=(e.clientY+18+hh>innerHeight?e.clientY-hh-10:e.clientY+18)+'px'});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('laag').dataset.vast)sluit();if(e.key==='Tab'){e.preventDefault();enkel('wissel')}});
 window.__europa={S:()=>S};
-render();beurtVenster();
+S.afgedekt=true;render();beurtVenster();
 }
 </script>
 </body>
