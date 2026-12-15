@@ -1,0 +1,39 @@
+id,deck,naam,waarde,effect,status,bron
+EV1-01,Fase I,Bevoorradingsschip,3,,test,§14
+EV1-02,Fase I,Waterwinning,3,,test,§14
+EV1-03,Fase I,Zonnepaneelveld,2,,test,§14
+EV1-04,Fase I,Rustige baan,4,,test,§14
+EV1-05,Fase I,Ertsvracht,4,,test,§14
+EV1-06,Fase I,Proefboring,3,,test,§14
+EV1-07,Fase I,Kleine meevaller,1,,test,§14
+EV1-08,Fase I,Handelskonvooi,3,"Tot het einde van de volgende ronde mag iedere speler één keer 1 materiaal van de pot kopen voor 2 geld in plaats van 3. Dit telt niet als ruilactie.",test,§14
+EV1-09,Fase I,Wervingsgolf,2,"Leg de twee meest linkse kaarten van de ontwikkelingsrij op de aflegstapel (zonder verval) en vul de rij aan.",test,§14
+EV1-10,Fase I,Hulpzending,2,"Iedere speler zonder materialen ontvangt 1 materiaal van de bank.",test,§14
+EV1-11,Fase I,Nieuwe signalen,3,"Draai de bovenste kaart van het laag-2-deck open en leg hem terug bovenop het deck. Wie daar als eerste ontdekt, weet wat er ligt.",test,§14
+EV1-12,Fase I,Ruisstorm,4,,test,§14
+EV2-01,Fase II,Exportcontract,4,,test,§14
+EV2-02,Fase II,Volle opslag,4,,test,§14
+EV2-03,Fase II,Kolonistenschip,4,,test,§14
+EV2-04,Fase II,Heliumlevering,5,,test,§14
+EV2-05,Fase II,Zware vracht,5,,test,§14
+EV2-06,Fase II,Gestage groei,3,,test,§14
+EV2-07,Fase II,Leveringsvertraging,2,,test,§14
+EV2-08,Fase II,Vrachtcontract,3,"Iedere speler die deze generatie al aan de missiekaart heeft bijgedragen (links of rechts), ontvangt 1 geld van de bank.",test,§14
+EV2-09,Fase II,Komeetsignaal,4,"De speler met het hoogste D-spoor bekijkt de bovenste 2 kaarten van het laag-2-deck en legt ze in zelfgekozen volgorde terug. Bij gelijke stand: de eerste in beurtvolgorde.",test,§14
+EV2-10,Fase II,Herstelploeg,3,"Herstel kosteloos één ondergelopen infrastructuurtegel met het laagste level (bij keuze: de eerste in beurtvolgorde kiest). Ligt er geen ondergelopen tegel, dan geen effect.",test,§14
+EV2-11,Fase II,Handelsdag,5,"Tot het einde van de volgende ronde mag iedere speler één keer 1 materiaal van de pot kopen voor 2 geld in plaats van 3. Dit telt niet als ruilactie.",test,§14
+EV2-12,Fase II,Talentenstroom,4,"Leg de twee meest linkse kaarten van de ontwikkelingsrij op de aflegstapel (zonder verval) en vul de rij aan.",test,§14
+EV3-01,Fase III,Exportboom,6,,test,§14
+EV3-02,Fase III,Bloeiende markt,5,,test,§14
+EV3-03,Fase III,Volle dokken,5,,test,§14
+EV3-04,Fase III,Groot transport,6,,test,§14
+EV3-05,Fase III,Stabiele baan,5,,test,§14
+EV3-06,Fase III,Tegenvaller,3,,test,§14
+EV3-07,Fase III,Rijke ader,4,"Iedere speler die deze generatie een hemellichaam in laag 2 of 3 heeft geclaimd of ontdekt, ontvangt 1 materiaal van de bank.",test,§14
+EV3-08,Fase III,Diepe signalen,5,"Draai de bovenste kaart van het laag-3-deck open en leg hem terug bovenop het deck. Wie daar als eerste ontdekt, weet wat er ligt.",test,§14
+EV3-09,Fase III,Grote herstelploeg,4,"Herstel kosteloos tot twee ondergelopen infrastructuurtegels, laagste level eerst (bij keuze: de eerste in beurtvolgorde kiest).",test,§14
+EV3-10,Fase III,Hoogseizoen,5,,test,§14
+EC-01,Corporatie,Corporatie-investering,5,,test,§7 §14
+EC-02,Corporatie,Corporatie-handelsmissie,3,"De speler die deze kaart heeft geplaatst, ontvangt 2 materialen van de bank.",test,§7 §14
+EC-03,Corporatie,Corporatie-sponsoring,4,"De speler die deze kaart heeft geplaatst, ontvangt 1 invloed (resource).",test,§7 §14
+EC-04,Corporatie,Corporatie-dividend,3,"De speler die deze kaart heeft geplaatst, ontvangt 3 geld van de bank.",test,§7 §14

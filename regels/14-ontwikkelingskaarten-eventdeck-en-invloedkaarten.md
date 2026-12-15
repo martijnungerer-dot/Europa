@@ -67,9 +67,30 @@ OPEN — Alle acht categorieën hebben kaartontwerpen. De wetsprocedure is nu va
 
 **Eventdeck**
 
-5 kaarten per generatie op de tijdlijn (GEWIJZIGD 2-11-2026, was 7); per ronde schuift de lijn op en vloeit de waarde van de actieve kaart in de pot. Het doel per generatie blijft ±13–15 geld, dus gemiddeld ±3 geld per kaart. Het deck is de economische ruggengraat van de kolonie en escaleert over drie generatiefasen.
+5 kaarten per generatie op de tijdlijn (GEWIJZIGD 2-11-2026, was 7); per ronde schuift de lijn op en vloeit de waarde van de actieve kaart in de pot. GEWIJZIGD (15-12-2026) — Het doel groeit mee: ±14 geld in generatie 1 (gemiddeld ±3 per kaart) tot ±23 in generatie 5. Het deck is de economische ruggengraat van de kolonie en escaleert over drie generatiefasen.
 
-OPEN — Het eventdeck moet nog concreet worden samengesteld, inclusief eventuele Corporatiekaarten. Oud referentiepunt bij 4 spelers: circa 13–15 geld per generatie tegen 16 startonderhoud. Herbereken de gewenste druk met Publieke Werken, nieuwe P-bestedingen, claims en langere sporen; dit is nog geen gevalideerde nieuwe dekkingsnorm.
+TESTBASELINE (15-12-2026) — Het eventdeck groeit mee met de kolonie. De kaarten staan in `data/eventkaarten.csv`. Aanleiding: het potmodel van het Noodprotocol (`ontwerp/noodprotocol/voorstel.md`) laat zien dat een vast deck van ±14 geld vanaf generatie 3 ver achterblijft bij het onderhoud. Dit is een werkbaar skelet; de bedragen worden in playtest en simulatie bijgesteld.
+
+- **Drie fasedecks**, elk apart geschud: Fase I (12 kaarten, waarde 1–4, gemiddeld 2,8), Fase II (12 kaarten, waarde 2–5, gemiddeld 3,8) en Fase III (10 kaarten, waarde 3–6, gemiddeld 4,8). Daarnaast 4 Corporatiekaarten (zie hieronder).
+- **Samenstelling van de tijdlijn.** Bij de voorbereiding van elke generatie (opzet en statusfase stap 9) trek je 5 kaarten volgens deze tabel, schudt ze samen en legt ze open op de tijdlijn:
+
+| **Generatie** | **Fase I** | **Fase II** | **Fase III** | **Verwacht naar de pot** |
+|---------------|------------|-------------|--------------|--------------------------|
+| 1             | 5          | —           | —            | ±14                      |
+| 2             | 3          | 2           | —            | ±16                      |
+| 3             | 1          | 3           | 1            | ±19                      |
+| 4             | —          | 3           | 2            | ±21                      |
+| 5             | —          | 1           | 4            | ±23                      |
+
+- **Gebruikte eventkaarten** gaan uit het spel; er is geen herhaling binnen een partij.
+- **Extra eventkaart** (bijvoorbeeld Noodsignaal N3-01, §11): trek de bovenste kaart van het hoogste fasedeck dat deze generatie op de tijdlijn ligt. Is dat deck leeg, neem dan het eerstvolgende lagere deck.
+- **Leeg fasedeck bij de voorbereiding:** trek de ontbrekende kaarten uit het eerstvolgende hogere deck, of als dat er niet is, uit het eerstvolgende lagere deck.
+- **Restkaarten.** Liggen er aan het einde van ronde 5 nog eventkaarten op de tijdlijn (doordat er kaarten zijn toegevoegd), dan worden ze in statusfase stap 5 in volgorde alsnog afgehandeld: waarde naar de pot, effect uitvoeren. Zo staat hun geld in de pot vóór het onderhoud. Een effect dat alleen in de biedfase iets doet (de ontwikkelingsrij, die in stap 3 al is opgeruimd, of een voordeel "tot het einde van de volgende ronde"), vervalt bij een restkaart; dan telt alleen de waarde.
+- **Effecten.** Ongeveer een derde van de kaarten heeft naast de waarde een klein effect. Effecten raken nooit het onderhoud of het Noodprotocol zelf; ze zijn een kleine prikkel om te bijdragen, te ontdekken of te herstellen.
+
+**Corporatiekaarten.** De winnaar van de Corporatie mag als Actie (§7) een Corporatiekaart in de tijdlijn leggen, direct achter de actieve eventkaart. Trek de bovenste van het Corporatiestapeltje (4 kaarten, waarde 3–5); de waarde gaat naar de pot zodra de kaart actief wordt, en het effect (meestal een kleine opbrengst voor de plaatser) wordt dan uitgevoerd. Een gebruikte Corporatiekaart gaat terug onder het stapeltje.
+
+Te meten in de playtest: of de dekking van 80–90% van het onderhoud bij een gemiddelde tafel blijft kloppen (§12), en of het tekort vanaf generatie 3 spannend blijft zonder dat tafels die veel investeren structureel onderlopen.
 
 ## I — Incentives
 GEWIJZIGD — Het I-spoor maakt gewenste bordacties aantrekkelijk voor andere families. De speler plaatst een openbare Incentivemarkering, legt eigen geld in en bepaalt welke andere families mogen meedoen. Deelname is vrijwillig; een Incentive neemt geen actie of kans van een andere speler over.

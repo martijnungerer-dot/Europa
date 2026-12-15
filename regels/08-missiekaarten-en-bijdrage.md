@@ -64,4 +64,4 @@ Rechterkant-opties worden ontworpen rond vijf archetypes, met per archetype twee
 
 - **De Diplomaat** — politieke macht via de Kolonistenraad, wetten en stemmingen; inhoud wacht bewust op het eventdeck en de invloedkaarten.
 
-**OPEN:** *Openstaand: de taper bij N \> 4 spelers (voorstel: vlak op 1 VP/4 geld na de tweede bijdrager — te bevestigen) en het samenstellen van de resterende missiekaarten uit de archetype-bouwstenen.*
+**OPEN:** *Openstaand: de taper bij N \> 4 spelers (voorstel: vlak op 1 VP/4 geld na de tweede bijdrager — te bevestigen).* TESTBASELINE (15-12-2026): er zijn nu zes missiekaarten (Bijlage B), genoeg voor 5 generaties zonder herhaling.

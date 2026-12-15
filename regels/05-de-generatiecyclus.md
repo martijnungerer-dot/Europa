@@ -2,7 +2,7 @@
 
 **Opzet**
 
-- 5 eventkaarten worden open op de tijdlijn geplaatst; de volgorde ligt vast voor de hele generatie. GEWIJZIGD (2-11-2026) — was 7. Het doel per generatie blijft gelijk (±13–15 geld naar de pot), dus een eventkaart is gemiddeld ±3 geld waard (§14).
+- 5 eventkaarten worden open op de tijdlijn geplaatst; de volgorde ligt vast voor de hele generatie. GEWIJZIGD (2-11-2026) — was 7. GEWIJZIGD (15-12-2026) — De kaarten komen uit drie fasedecks volgens de tabel in §14; de opbrengst voor de pot groeit van ±14 geld in generatie 1 naar ±23 in generatie 5.
 
 - 9 ontwikkelingskaarten worden open in de rij geplaatst.
 
@@ -32,7 +32,7 @@ Kernprincipe: **oogsten → betalen → bouwen → opruimen.**
 
 - 4\. **Deep Space** — claims worden definitief; opbrengsten gaan naar speler én gemeenschapspot; geclaimde hemellichamen in laag 2 en 3 verdwijnen, hemellichamen in de Dokring blijven liggen; de claimende vloten keren terug naar de basis. Safe Havens in laag 2 en 3 verdwijnen: eerst de bijdragenronde voor de gezamenlijke afkoop, en lukt die niet, dan het verval van de kaart (§11).
 
-- 5\. **Inkomen** — geldspoor-inkomen aan spelers; rendabele infrastructuur aan de pot.
+- 5\. **Inkomen** — geldspoor-inkomen aan spelers; rendabele infrastructuur aan de pot; eventkaarten die na ronde 5 nog op de tijdlijn liggen, worden in volgorde afgehandeld (§14).
 
 - 6\. **Onderhoud & Noodprotocol** — de pot betaalt het onderhoud over de actieve infrastructuur die aan het begin van de statusfase stond (ondergelopen tegels kosten geen onderhoud); bij tekort activeert het Noodprotocol (§13). Is er geen tekort, dan herstelt de pot daarna ondergelopen tegels zolang het geld reikt (level + 2 per tegel, §13).
 

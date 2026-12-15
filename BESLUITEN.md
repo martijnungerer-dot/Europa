@@ -4,6 +4,8 @@ Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovena
 
 ## 2026-12-15
 
+- **Openbaar betalen, geheim bieden (TESTBASELINE).** Martijn bevestigt: sommige zaken gaan openbaar, het bieden op een factie gaat geheim. Wat je betaalt (dát en hoeveel) is openbaar, de factie is geheim; dit volgt het eerdere besluit "Verborgen wordt de factie, niet het bedrag" (variant C). Fysiek: geld zichtbaar naar de bank, biedteller op het onderdeel, waardefiches in spelerskleur in de koker; de vorm van koker, teller en fiches is nog niet definitief. Digitaal: dicht bieden (§6). Verwerkt in §6. Goedgekeurd via chat.
+- **Werkbaar skelet (TESTBASELINE).** Op verzoek van Martijn ("werkbaar skelet, finetunen later") door Claude gekozen. (1) Eventdeck groeit mee: drie fasedecks (I gem. 2,8, II gem. 3,8, III gem. 4,8) en 4 Corporatiekaarten in `data/eventkaarten.csv`; tijdlijn van ±14 geld in generatie 1 naar ±23 in generatie 5; restkaarten na ronde 5 in stap 5 (§14, §5). (2) Vijf familieborden met een kleine startbonus en één eenmalig effect in `data/familieborden.csv`; geen blijvende asymmetrie; familieschepen geparkeerd (§4). (3) Drie extra missiekaarten (Expansionist, Ingenieur, Diplomaat), zes in totaal, geschud zonder herhaling (Bijlage B, `data/missiekaarten.csv`). (4) Factie-Acties per rang (§7) bestaan; alleen de verborgen factie-actie is geparkeerd. Een gewonnen Actie is één keer een open hoofdactie in de volgende biedfase (§6); F5 in het hemellichamen-voorstel is gecorrigeerd. (5) Dicht bieden digitaal: verborgen invoer, gelijktijdig onthullen in stap 1; wie zijn bedenktijd overschrijdt, past die beurt, zonder automatisch bod (§6). Goedgekeurd via chat.
 - **Factiegebonden verval afgebakend (TESTBASELINE).** De verzwakking geldt alleen op momenten (kopen, afkopen, activeren, gebruiken, opbrengst), niet op doorlopende waarden; populatie en invloed tellen als prijs (altijd 1 geld extra); één verzwakking per moment. Alles op het Deep Space-grid valt erbuiten: facties hebben daar minder grip, zodat een militaire speler er speelt zonder zelf geraakt te worden. Verwerkt in §11 en §18; uitkomst per kaart in `ontwerp/voorstel-factiegebonden-verval.md`. Gekozen door Martijn via chat.
 - **Incentivebonus (TESTBASELINE).** De bonus boven de inzet komt uit de bank; de bonuskwaliteit ligt vast bij het plaatsen van de Incentive. Vervult één actie meerdere toegankelijke Incentives, dan int de uitvoerende familie ze allemaal (al zo in Spelregels conceptversie 0.1, 10-9-2026). Verwerkt in §14 en §18. Gekozen door Martijn via chat.
 - **Missiechassis en P-prijs in `data/`.** Het gedeelde missiechassis uit Bijlage B staat één keer in `data/missiechassis.csv` (`MC-standaard`); elke missiekaart verwijst ernaar met de kolom `chassis`. De P-tegels hebben een kolom `activeringsprijs` (`1 P`) in `data/infrastructuur.csv`. Geen regelwijziging. Voorstel: `ontwerp/voorstel-kaartdata-restpunten.md` (chassis A, P-prijs A). Goedgekeurd via chat.
@@ -55,7 +57,7 @@ Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovena
 
 ## Openstaande voorstellen
 
-- Openbaar betalen, geheim bieden: geld zichtbaar naar de bank, biedteller op het onderdeel, waardefiches in spelerskleur in de koker. Nog niet besloten.
+- Geen.
 
 ## Eerdere besluiten
 
