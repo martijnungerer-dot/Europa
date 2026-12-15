@@ -1,6 +1,6 @@
 # Voorstel: een werkend digitaal speelbord
 
-**Status:** voorstel van Claude (15-12-2026), op verzoek van Martijn. Herzien op 15-12-2026: de schermopbouw volgt nu de interface van Dire Wolf Digital. Geen besluit: Martijn kiest per keuze hieronder. Wijzigt niets in `regels/` of `data/`.
+**Status:** voorstel van Claude (15-12-2026), op verzoek van Martijn. Herzien op 15-12-2026: de schermopbouw volgt nu de interface van Dire Wolf Digital. **Besluit 15-12-2026: Martijn kiest bij alle keuzes optie A (zie `BESLUITEN.md`).** Geen besluit: Martijn kiest per keuze hieronder. Wijzigt niets in `regels/` of `data/`.
 **Hoort bij:** `digitaal/ROADMAP.md` fase 3 tot en met 5, en `digitaal/README.md` ("Nog te kiezen").
 **Mockup:** `ontwerp/digitaal-bord/mockup.html` (open het bestand in een browser; geen installatie nodig).
 
