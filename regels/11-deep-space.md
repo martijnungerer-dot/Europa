@@ -133,7 +133,12 @@ Een Safe Haven is een bijzondere kaart op het grid. Elke Safe Haven-kaart heeft 
 - **Laag 2 en 3:** Safe Havens zitten in de laagdecks en verschijnen gemiddeld **driekwart keer per generatie**. Zij verdwijnen in statusfase stap 4 van de generatie waarin ze zijn ontdekt, met een vervalclausule en een afkoopclausule. BESLOTEN (14 en 15-12-2026):
   - **Samen afkopen.** Elke Safe Haven heeft één afkoopbedrag voor de hele tafel (per kaart verschillend). In beurtvolgorde zegt elke speler één keer een bijdrage toe (0 mag). Is het volledige bedrag gehaald, dan betaalt iedereen zijn toezegging aan de gemeenschapspot en verdwijnt de Safe Haven zonder gevolgen. Zo niet, dan betaalt niemand en treedt het verval op. Eén bijdragenronde; meerdere Safe Havens worden afzonderlijk afgehandeld, eerst laag 2, dan laag 3, en binnen een laag van links naar rechts.
   - **Verval per kaart:** lokaal (bijvoorbeeld een piratenschip op het vakje), collectief (alle spelers of de pot) of factiegebonden. Elke kaart vermeldt wanneer zij vervalt, wie wordt geraakt, wat er gebeurt en het afkoopbedrag.
-  - **Factiegebonden verval** raakt iedereen met een biedmarkering op die factie in deze generatie. De factie is dan de volgende generatie voor hen verzwakt: alles met die factie werkt 1 minder goed (haar ability geeft 1 minder of kost 1 meer, een actie op het factiebord kost 1 geld meer, een kaart of tegel met haar factietag levert 1 minder op). Heeft niemand een markering op die factie of doet zij niet mee, dan verliest de pot 3 geld.
+  - **Factiegebonden verval** raakt iedereen met een biedmarkering op die factie in deze generatie. De factie is dan de volgende generatie voor hen verzwakt: alles met die factie werkt 1 minder goed volgens deze vaste volgorde, per effect:
+    1. Heeft het effect of de kaart een prijs in geld of materialen, dan kost het 1 geld meer (zo kost Kapitein Voss 13 geld).
+    2. Anders, levert het een telbare opbrengst (geld, materialen, tokens, invloed, VP, kaarten), dan levert het 1 minder van die opbrengst; bij meerdere opbrengsten kiest de speler welke (niet onder 0).
+    3. Anders (bijvoorbeeld een activatie of een regeluitzondering, zoals Noodreparatie), dan kost het gebruik 1 geld extra aan de bank; wie dat niet betaalt, kan het effect die generatie niet gebruiken.
+
+    Heeft niemand een markering op die factie of doet zij niet mee, dan verliest de pot 3 geld.
 - **In de Dokring** is een Safe Haven permanent: geen verval, hij blijft het hele spel liggen.
 
 ## De hemellichamen-decks
