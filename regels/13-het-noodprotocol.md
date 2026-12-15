@@ -18,11 +18,11 @@ De stand is publiek: iedereen kan vóór stap 6 zien hoe groot het tekort wordt.
 
 | **Niveau** | **Wanneer** | **Gevolg naast de uitval** |
 |---|---|---|
-| **1 — Spanning** | tekort 1 tot 3 | geen |
+| **1 — Spanning** | tekort 1 tot 3, en geen Catastrofe | geen |
 | **2 — Crisis** | tekort 4 of meer, en de pot kan nog minstens één actieve tegel betalen | geen; kaarten mogen naar "Crisis of erger" verwijzen |
 | **3 — Catastrofe** | tekort is minstens het onderhoud van alle actieve tegels samen (de pot betaalt geen enkele tegel) | alle actieve tegels lopen onder; telt mee voor collectief verlies |
 
-De niveaus zijn vooral een label. Hoeveel er onderloopt, volgt uit het tekort in geld.
+Catastrofe gaat altijd voor: kan de pot geen enkele actieve tegel betalen, dan is het Catastrofe, ook bij een tekort van 1 tot 3. De niveaus zijn verder vooral een label. Hoeveel er onderloopt, volgt uit het tekort in geld.
 
 ## Omvang van de uitval
 
