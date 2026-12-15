@@ -16,7 +16,7 @@ Uit reviews van Dune: Imperium en Root digitaal ([Dude, Take Your Turn](https://
 |---|---|
 | **Eén scherm, het bord in het midden.** Geen tabbladen; alles blijft op dezelfde plek. | Het bord (Kolonie en Deep Space naast elkaar) staat in het midden. Er zijn geen aparte schermen meer. |
 | **Tegenstanders compact in een hoek** (Dune: linksboven, Root: links), met per speler de belangrijkste getallen. Klik om alles te zien. | Links een kolom met per tegenstander VP, geld, wat hij heeft geboden en de sporen. Een klik opent zijn volledige familiebord als lade. |
-| **Eigen spelersbord onderaan**, met je hand en je mogelijke acties. | Onderaan je familiebord in het klein: sporen, middelen, de actieknoppen en je invloedskaarten als hand. "Volledig familiebord" schuift het grote bord omhoog. |
+| **Eigen spelersbord in dezelfde kolom als de tegenstanders**, onderaan en groter (Dune), met je hand en je mogelijke acties onder het bord. | Links onderaan je eigen familiebord: middelen, sporen en een marker "aan de beurt". "Volledig familiebord" opent het grote bord. Onder het speelbord staan de actieknoppen en je invloedskaarten als hand. |
 | **Legale zetten lichten op.** Wat je niet kunt doen, is gedimd. | Kaarten die je kunt betalen, facties waarop je kunt bieden en vakken waar je vloot heen mag, krijgen een gloed. De rest wordt gedimd zodra je een actie kiest. |
 | **Direct op het bord handelen** (een agent naar een vak slepen, een kaart naar de koopknop). | Je klikt direct op een kaart, factie of vak. Slepen kan later; klikken werkt ook op een tablet. |
 | **Vergroten bij aanwijzen.** Kaarten worden groot als je ze aanwijst; tooltips bij bijna alles. | Een vast vergrootglas rechts toont de volledige tekst van wat je aanwijst, met de paragraaf. |
@@ -59,31 +59,33 @@ Eén scherm, zonder tabbladen:
 
 ```
 ┌──────────────────────────── statusbalk: generatie, fasespoor, beurtvolgorde, pot, bedenktijd ─────────────────────────────┐
-│ tegen-      │ opdrachtbalk: "Huis Halden: kies een hoofdactie en een gridactie"   [Bevestig] [Terug]   │ vergrootglas       │
-│ standers    ├─────────────────────────────────────────────┬───────────────────────────────────────────┤                    │
-│             │ Kolonie                                     │ Deep Space                                │ wat mag je nu?     │
-│ Marek       │  tijdlijn, facties, ontwikkelingsrij,       │  grid 3 + 6 + 9 met de basis              │                    │
-│ Orsini      │  infrastructuur, missie, wetagenda          │  (vergroot vanzelf bij een gridactie)     │ logboek            │
-│ Lindqvist   │                                             │                                           │                    │
-├─────────────┴─────────────────────────────────────────────┴───────────────────────────────────────────┴────────────────────┤
-│ jouw familiebord: sporen G T D I, middelen, hoofdactie- en gridactieknoppen, invloedskaarten (privé), Beëindig beurt       │
-└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+│ tegenstanders │ opdrachtbalk: [Huis Halden aan de beurt]  hoofdactie · gridactie   [Bevestig] [Terug] │ vergrootglas     │
+│ Lindqvist     ├────────────────────────────────────────────┬──────────────────────────────────────────┤                  │
+│ Marek         │ Kolonie                                    │ Deep Space                               │ wat mag je nu?   │
+│ Orsini        │  tijdlijn, facties, ontwikkelingsrij,      │  grid 3 + 6 + 9 met de basis             │                  │
+│               │  infrastructuur, missie, wetagenda         │  (vergroot vanzelf bij een gridactie)    │ logboek          │
+│ ┌───────────┐ │                                            │                                          │                  │
+│ │ jouw bord │ ├────────────────────────────────────────────┴──────────────────────────────────────────┴──────────────────┤
+│ │ aan de    │ │ hoofdactie- en gridactieknoppen          invloedskaarten (privé)            [Beëindig beurt]          │
+│ │ beurt     │ │                                                                                                         │
+└─┴───────────┴─┴─────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 | Onderdeel | Wat je ziet | Wat je doet |
 |---|---|---|
 | **Statusbalk** | Generatie, een fasespoor (opzet, ronde 1 tot 5, statusfase), beurtvolgorde, gemeenschapspot, bedenktijd | Alleen overzicht |
-| **Opdrachtbalk** | Wat je nu kunt doen, en bij een keuze wat die kost en oplevert | Bevestigen, terug, ongedaan maken, beurt beëindigen |
-| **Tegenstanders** (links) | Per familie VP, geld, totaal geboden en de sporen | Aanwijzen toont meteen een snelle blik (middelen, Reach en vloten, bezit, eenmalig effect, aantal invloedskaarten); klik voor het volledige familiebord als lade |
+| **Opdrachtbalk** | Een marker met wie aan de beurt is en welke acties nog open staan; bij een keuze wat die kost en oplevert | Bevestigen, terug, ongedaan maken, beurt beëindigen |
+| **Tegenstanders** (links) | Per familie VP, geld, totaal geboden en de sporen, wie na jou komt bovenaan | Aanwijzen toont meteen een snelle blik (middelen, Reach en vloten, bezit, eenmalig effect, aantal invloedskaarten); klik voor het volledige familiebord als lade |
 | **Kolonie** (midden) | Tijdlijn met de actieve eventkaart, vijf facties, ontwikkelingsrij, infrastructuur per level, missie, wetagenda | Klik op een factie om te bieden, op een kaart om te kopen, op het missievakje om bij te dragen |
 | **Deep Space** (midden) | Het grid met hyperlanes, de basis, alle vloten open | Kies je vloot, klik een opgelicht vak |
 | **Vergrootglas** (rechts) | De volledige tekst van wat je aanwijst | Aanwijzen of met de tab-toets erheen |
 | **Wat mag je nu?** (rechts) | Alle zetten, met de reden als iets niet mag | Naslag |
 | **Logboek** (rechts) | Alle openbare gebeurtenissen | Terugkijken |
-| **Familiebord** (onder) | Sporen, middelen, wat je hebt geboden, actieknoppen en je hand invloedskaarten | Een actie kiezen; het volledige bord openen |
+| **Jouw familiebord** (links onder) | Marker "aan de beurt", sporen, middelen, wat je hebt geboden | Het volledige bord openen |
+| **Actiebalk** (onder) | Actieknoppen en je hand invloedskaarten | Een actie kiezen, de beurt beëindigen |
 | **Statusfase** | Een venster dat de negen stappen doorloopt; stap 1 onthult alle biedingen tegelijk | Doorklikken; alleen een keuze waar dat moet |
 
-Op een smal scherm (telefoon, tablet staand) schuiven de delen onder elkaar: tegenstanders als een rij bovenaan, dan het bord, dan je familiebord.
+Op een smal scherm (telefoon, tablet staand) schuiven de delen onder elkaar: tegenstanders en je eigen familiebord als een rij bovenaan, dan het bord, dan de actiebalk.
 
 Het familiebord volgt §4: dezelfde sporen en drempels voor iedere familie, met de startbonus en het eenmalige effect uit `data/familieborden.csv`. De kleur van een familie is alleen een herkenningskleur; facties hebben een eigen, rustiger kleur.
 
@@ -142,7 +144,7 @@ Bij elke keuze staat een aanbeveling. Zeg je "ok", dan nemen we alle aanbeveling
 *Aanbeveling: A.* Sneller speelbaar. Online is daarna vooral een server die zetten doorgeeft, omdat de motor er al op is gebouwd.
 
 **K3. Schermindeling.**
-- A. Eén scherm volgens de Dire Wolf-opzet: bord in het midden, tegenstanders links, eigen familiebord met acties en hand onderaan, opdrachtbalk boven het bord, vergrootglas en logboek rechts. De camera gaat vanzelf naar Deep Space bij een gridactie (zoals de mockup).
+- A. Eén scherm volgens de Dire Wolf-opzet: bord in het midden, tegenstanders links met het eigen familiebord daaronder, acties en hand onderaan, opdrachtbalk met beurtmarker boven het bord, vergrootglas en logboek rechts. De camera gaat vanzelf naar Deep Space bij een gridactie (zoals de mockup).
 - B. Hetzelfde, maar Kolonie en Deep Space als twee helften van één doorlopend speelveld waarin je vrij schuift en zoomt, zoals een fysieke tafel.
 
 *Aanbeveling: A.* Je raakt nooit kwijt waar iets ligt en het werkt met klikken én op een tablet. B kan later als extra weergave voor een groot scherm.
