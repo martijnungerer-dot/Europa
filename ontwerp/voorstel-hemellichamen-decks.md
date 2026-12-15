@@ -1,6 +1,6 @@
 # Voorstel: de hemellichamen-decks
 
-**Status:** voorstel (14-12-2026). Besluit van Martijn op 14-12-2026: samen afkopen met verval per kaart (paragraaf 8); de rest is nog voorstel. Wijzigt niets in `regels/` of `data/`.
+**Status:** verwerkt als TESTBASELINE in §11 en `data/hemellichamen.csv` (15-12-2026). Dit document blijft de onderbouwing.
 **Taak:** issue #15, Airtable "Hemellichamen-decks ontwerpen". Oorspronkelijk voor Codex; op 14-12-2026 via chat door Martijn aan Claude gegeven, omdat Codex geen omgeving voor deze repository heeft.
 **Bronnen:** §11 (Deep Space, opbrengsttabel, Safe Haven), §15 (opbrengstbanden), §3 (conversietabel), §2 en `ontwerp/voorstel-eindtelling-vp.md` (VP-banden), `ontwerp/voorstel-beurtstructuur-en-vloten.md` deel 2a, `ontwerp/rekenmodellen/vp-model.py` (verwachte claims).
 
@@ -205,14 +205,16 @@ Ruilkosten: beide spelers 3 geld aan de pot per ruil (§11). Verval en afkoop vo
    - **F3.** BESLOTEN 15-12-2026: "1 minder" is de goede maat.
    - **F4.** BESLOTEN 15-12-2026: factietags worden ingevoerd, in een aparte PR.
    - **F5.** Factieacties zijn op dit moment GEPARKEERD (besluit 6-10-2026). Tot ze terugkomen, raakt de verzwakking alleen de ability en eventuele kaarten.
-2. **VP-kaarten in laag 2 liggen boven de band.** Met 1 VP = 9 geldwaarde is "1 VP + 3" nominaal 12, terwijl de band 6–8 is. Ik volg het VP-voorstel (zonder Deep Space-VP wint de Expansionist bijna nooit) en houd de rest klein (2–4). Akkoord, of de rest naar 1–2 verlagen?
-3. **Ontwikkelingstoken ≈ 4 geldwaarde.** §3 noemt geen waarde voor een token. Mag ik met 4 rekenen?
-4. **Event toevoegen aan de tijdlijn (N3-01):** voorstel "direct achter de actieve eventkaart". De invoegprocedure is nog nergens vastgelegd.
-5. **Lege stapel en "trek 2, kies 1":** niets trekken bij een lege stapel en de niet-gekozen kaart onder de stapel. Akkoord?
-6. **Safe Haven in de Dokring plus de basis.** Een vloot kan elke twee beurten heen en weer tussen basis en Ankerplaats Sinope en zo om de beurt een extra hoofdactie halen. Dat volgt uit de besluiten (geen maximum). Laten zo en meten in de playtest, of nu al beperken?
-7. **Structureel inkomen** overal 2 geld. Wil je laag 3 op 3 geld?
-8. **Kaarten liggen rechtop** (niet draaien). Akkoord?
-9. **Namen:** kleine manen van Jupiter (binnenmanen in de Dokring, buitenmanen in laag 2 en 3). Akkoord als thema?
+2. **VP-kaarten in laag 2:** GEKOZEN 15-12-2026 — 1 VP + 2 tot 4 geldwaarde, zoals voorgesteld. De Deep Space-VP zijn de motor van de Expansionist; het VP-model (15-12-2026) laat zien dat het aantal claims de grote knop is, niet de extra opbrengst.
+3. **Ontwikkelingstoken:** GEKOZEN — rekenwaarde 4 geldwaarde.
+4. **Event toevoegen (N3-01):** GEKOZEN — direct achter de actieve eventkaart.
+5. **Lege stapel en "trek 2, kies 1":** GEKOZEN — niets trekken bij een lege stapel; de niet-gekozen kaart gaat onder de stapel.
+6. **Safe Haven in de Dokring plus de basis:** GEKOZEN — laten zoals het is en meten in de playtest.
+7. **Structureel inkomen:** GEKOZEN — overal 2 geld.
+8. **Kaarten liggen rechtop:** GEKOZEN — niet draaien.
+9. **Namen:** GEKOZEN — kleine manen van Jupiter.
+
+Vragen 3 tot en met 9 zijn op 15-12-2026 op verzoek van Martijn door Claude gekozen volgens het advies, als TESTBASELINE ("het hoeft niet meteen perfect"). Bij het finetunen komen we terug op de sterktes en zwaktes van de archetypes, met een nieuwe doorrekening.
 
 ## 11. Goede ideeën voor Martijn (niet verwerkt)
 

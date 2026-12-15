@@ -130,20 +130,30 @@ Een Safe Haven is een bijzondere kaart op het grid. Elke Safe Haven-kaart heeft 
 - **Ketens zijn toegestaan.** Levert de extra hoofdactie een extra gridactie op, dan mag die naar een volgende Safe Haven leiden.
 - **Geen gevechten.** Vloten van verschillende spelers mogen er samen liggen; een vloot kan zich er verschuilen.
 - **Vrijplaats voor handel.** Elke Safe Haven-kaart noemt **welke ruil** daar mag: bijvoorbeeld techs ruilen (1 tegen 1, zonder bijbetaling voor het levelverschil), resources ruilen of iets anders. Alleen **de actieve speler** mag een ruil voorstellen, met een speler wiens vloot op dezelfde Safe Haven ligt; **hooguit één ruil per beurt**, en alleen de ruil die op de kaart staat. Ruilen kost geen hoofdactie of gridactie. **Beide spelers betalen** per ruil aan de gemeenschapspot: 1 geld in de Dokring, 2 in laag 2, 3 in laag 3, tenzij de kaart iets anders zegt (besluit 10-11-2026).
-- **Laag 2 en 3:** Safe Havens zitten in de laagdecks en verschijnen gemiddeld **driekwart keer per generatie**. Zij verdwijnen aan het einde van de generatie, met een vervalclausule (bijvoorbeeld: wordt een piratenbasis, of een mislukt experiment) en een afkoopclausule. OPEN — De vorm van verval en afkoop (geld, materialen, invloed of een tech inleveren) moet nog per kaart worden ontworpen.
+- **Laag 2 en 3:** Safe Havens zitten in de laagdecks en verschijnen gemiddeld **driekwart keer per generatie**. Zij verdwijnen in statusfase stap 4 van de generatie waarin ze zijn ontdekt, met een vervalclausule en een afkoopclausule. BESLOTEN (14 en 15-12-2026):
+  - **Samen afkopen.** Elke Safe Haven heeft één afkoopbedrag voor de hele tafel (per kaart verschillend). In beurtvolgorde zegt elke speler één keer een bijdrage toe (0 mag). Is het volledige bedrag gehaald, dan betaalt iedereen zijn toezegging aan de gemeenschapspot en verdwijnt de Safe Haven zonder gevolgen. Zo niet, dan betaalt niemand en treedt het verval op. Eén bijdragenronde; meerdere Safe Havens worden afzonderlijk afgehandeld, eerst laag 2, dan laag 3, en binnen een laag van links naar rechts.
+  - **Verval per kaart:** lokaal (bijvoorbeeld een piratenschip op het vakje), collectief (alle spelers of de pot) of factiegebonden. Elke kaart vermeldt wanneer zij vervalt, wie wordt geraakt, wat er gebeurt en het afkoopbedrag.
+  - **Factiegebonden verval** raakt iedereen met een biedmarkering op die factie in deze generatie. De factie is dan de volgende generatie voor hen verzwakt: alles met die factie werkt 1 minder goed (haar ability geeft 1 minder of kost 1 meer, een actie op het factiebord kost 1 geld meer, een kaart of tegel met haar factietag levert 1 minder op). Heeft niemand een markering op die factie of doet zij niet mee, dan verliest de pot 3 geld.
 - **In de Dokring** is een Safe Haven permanent: geen verval, hij blijft het hele spel liggen.
 
 ## De hemellichamen-decks
 
 Elke ontdekking (via een gridactie, een event- of een ontwikkelingskaart) trekt de bovenste kaart van het laagdeck. Decks bevatten ook non-kaarten — geen hemellichaam maar een ander effect — en Safe Havens.
 
-| **Deck** | **Samenstelling** |
-|---|---|
-| **Dokring** | 5 kaarten, waarvan er bij de opzet 3 worden gelegd |
-| **Laag 2** | Hemellichamen en Safe Havens, plus ±10% non-kaarten |
-| **Laag 3** | Hemellichamen en Safe Havens, plus ±30% non-kaarten |
+TESTBASELINE (15-12-2026) — De kaarten staan in `data/hemellichamen.csv`; onderbouwing en rekensom in `ontwerp/voorstel-hemellichamen-decks.md`.
 
-Non-kaarten voegen een ontwikkelingskaart of event toe aan de tijdlijn, of zijn blanco. Het aandeel Safe Havens volgt uit het streefdoel van driekwart keer per generatie: aandeel ≈ 0,75 gedeeld door het verwachte aantal ontdekkingen per generatie in laag 2 en 3 samen. OPEN — De laagdecks moeten nog concreet worden ontworpen (§18).
+| **Deck** | **Kaarten** | **Hemellichamen** | **Safe Havens** | **Non-kaarten** |
+|---|---|---|---|---|
+| **Dokring** | 5, waarvan er bij de opzet 3 worden gelegd | 4 | 1 (permanent) | 0 |
+| **Laag 2** | 20 | 14 (11 met 1 VP) | 4 | 2 |
+| **Laag 3** | 12 | 6 (5 met 3 VP) | 2 | 4 |
+
+Non-kaarten voegen een ontwikkelingskaart of event toe aan de tijdlijn, of zijn blanco. Een event van een non-kaart komt direct achter de actieve eventkaart. Na een non-kaart blijft het vakje leeg en de vloot staat er; er wordt niet opnieuw getrokken. Het aandeel Safe Havens volgt uit het streefdoel van driekwart keer per generatie: met ongeveer 19 ontdekkingen per partij geeft deze samenstelling 0,73 per generatie.
+
+- **Lege stapel:** wie zou moeten ontdekken, trekt niets. Er wordt niet geschud.
+- **"Trek 2, kies 1"** (zoals Verkenner Solveig en het Diepteboorstation): de niet-gekozen kaart gaat onder de stapel.
+- **Kaarten liggen rechtop;** draaien mag niet. N is de richting van de hogere laag, Z die van de Dokring.
+- **Opbrengst:** laag-2-kaarten met VP geven 1 VP plus 2 tot 4 geldwaarde; zonder VP 7 tot 8. Laag-3-kaarten geven 3 VP (op 5 van de 6) plus een kleine opbrengst en een unieke actiebonus. Elk hemellichaam in laag 2 en 3 geeft 2 geld structureel inkomen aan de pot.
 
 Alle getrokken kaarten zijn direct openbaar. Een hemellichaamkaart toont links de bonus voor de winnende speler en rechts het structurele inkomen dat naar de gemeenschapspot gaat bij inname.
 
