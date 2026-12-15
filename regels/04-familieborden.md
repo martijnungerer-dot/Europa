@@ -4,7 +4,21 @@ GEWIJZIGD — Ontwerp eerst vijf familieborden; later eventueel vijf tot zeven. 
 
 Eerste ontwerpronde: alle families gebruiken dezelfde spoorlengtes, maxima, drempels, ontwikkeling en gebruiksfrequenties. Variatie zit in verbruikbare startmiddelen, startbezit en begrensde eenmalige effecten. Geen permanent goedkopere ontwikkeling of verlaagde T/D-drempel; ook permanente startstappen worden voorlopig niet gebruikt.
 
-OPEN — Alleen de vijf licht verschillende familieborden en eventuele familieschepen moeten nog concreet worden ontworpen. Telgen maken geen deel uit van de huidige ontwikkelplanning: zij blijven bewaard als goed idee voor mogelijke toekomstige ontwikkeling na playtesting, zonder koppeling aan specifieke familieborden.
+TESTBASELINE (15-12-2026) — De vijf familieborden staan in `data/familieborden.csv`. Elk bord heeft de gewone start (§5) plus een kleine startbonus en één eenmalig effect, samen ±5–7 geldwaarde. Geen bord verandert sporen, drempels of prijzen blijvend. Dit is een werkbaar skelet; de waarden worden na playtesting bijgesteld.
+
+| **Bord** | **Richting** | **Startbonus** | **Eenmalig effect (één keer per spel)** |
+|----------|--------------|----------------|-----------------------------------------|
+| Huis Orsini | Econoom | +4 geld | Een ruil met de pot die je ruilactie van die biedfase niet kost |
+| Huis Halden | Ingenieur | +2 materialen | 2 geld korting op een persoonlijke infrastructuuraanschaf (stap 7a) |
+| Huis Marek | Expansionist | 1 schip 2-1 of 1-2 in de Dokring | Eén gridactie +1 snelheid voor je vloot |
+| Huis Lindqvist | Institutionalist | 1 legitimiteitstoken | Win één gelijke stand bij de factieresolutie (na kaarteffecten, vóór invloed) |
+| Huis Sarra | Diplomaat | +1 invloed en 1 extra invloedskaart | +1 stemkracht bij één wetstemming |
+
+- **Verdelen:** bij de opzet krijgt iedere speler blind een familiebord. Een tafel mag ook kiezen, in omgekeerde volgorde van de blind getrokken beurtvolgorde van generatie 1. Bij 4 spelers blijft één bord ongebruikt.
+- **Eenmalig effect:** het bord heeft een markering die je omdraait zodra je het effect gebruikt. Het effect volgt alle normale regels behalve het genoemde voordeel en geeft geen extra hoofdactie.
+- **De richting is een hint, geen verplichting.** Elk huis kan elke route spelen.
+
+GEPARKEERD — Familieschepen (een eigen schip per familie) zijn nu niet nodig; de startbonus van Huis Marek is een gewoon schip. Telgen maken geen deel uit van de huidige ontwikkelplanning: zij blijven bewaard als goed idee voor mogelijke toekomstige ontwikkeling na playtesting, zonder koppeling aan specifieke familieborden.
 
 ## Ontwikkeling en timing
 Een ontwikkelingstoken verhoogt het genoemde G-, T-, D- of I-spoor één stap, tot het maximum. Tokens tellen direct zodra ze open op het familiebord liggen; gesloten tokens vanaf onthulling in de statusfase. P-opbrengsten volgen uitsluitend de voorraadregel hieronder.

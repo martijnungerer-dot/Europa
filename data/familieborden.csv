@@ -1,0 +1,6 @@
+id,naam,richting,startbonus,eenmalig_effect,status,bron
+FB-01,Huis Orsini,Econoom,+4 geld (start 22 geld),"Eén keer per spel: doe een ruil met de pot zonder dat het je ruilactie van die biedfase kost.",test,§4
+FB-02,Huis Halden,Ingenieur,+2 materialen (start 4 materialen),"Eén keer per spel: 2 geld korting op een persoonlijke infrastructuuraanschaf in statusfase stap 7a.",test,§4
+FB-03,Huis Marek,Expansionist,1 schip 2-1 of 1-2 naar keuze in de Dokring,"Eén keer per spel: één gridactie geeft je vloot +1 snelheid.",test,§4
+FB-04,Huis Lindqvist,Institutionalist,1 legitimiteitstoken,"Eén keer per spel: win één gelijke stand bij de factieresolutie (na kaarteffecten, vóór de invloedsvergelijking).",test,§4
+FB-05,Huis Sarra,Diplomaat,+1 invloed (resource) en 1 extra invloedskaart (start 3 kaarten),"Eén keer per spel: +1 stemkracht bij één wetstemming.",test,§4
