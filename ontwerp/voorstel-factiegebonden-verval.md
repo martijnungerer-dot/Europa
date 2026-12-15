@@ -97,7 +97,7 @@ Per moment geldt alleen de **eerste regel die past** (1, dan 2, dan 3), nooit tw
 ## 5. Keuzes voor Martijn
 
 1. **Doorlopende waarden ongemoeid laten (regel B).** Advies: ja. Alternatief: ook een permanente snelheid of aanval kost per gebruik 1 geld; dat is zwaarder maar lastig bij te houden.
-2. **P en invloed tellen als prijs (regel C).** Advies: ja, dit maakt §11 punt 1 iets ruimer ("prijs in geld, materialen, populatie of invloed"). Alternatief: §11 letterlijk houden; dan vallen Pompstation, Onderhoudscorps en Diepteboorstation onder regel 3 (1 geld extra of niet activeren). Voor de speler maakt het in de praktijk weinig uit.
+2. **P en invloed tellen als prijs (regel C).** Advies: ja, dit maakt §11 punt 1 iets ruimer ("prijs in geld, materialen, populatie of invloed") en geeft één eenvoudige uitkomst voor alle P-tegels. Alternatief: §11 letterlijk houden; dan is de P-kost geen prijs en geldt de rest van de volgorde. Pompstation en Diepteboorstation hebben geen telbare persoonlijke opbrengst en vallen onder regel 3 (1 geld extra aan de bank, of niet activeren). Onderhoudscorps levert wel een telbare opbrengst en valt onder regel 2: 1 non-populatietoken in plaats van 2, zonder extra geld. Bij het alternatief verschilt de uitkomst dus per tegel; bij het advies is het overal 1 geld extra.
 3. **Verkenningsmissie verzwakken met 1 kaart minder (regel 2).** Advies: ja; dat is de natuurlijke "1 minder". Alternatief: 1 geld extra (regel 3).
 4. **Gilde-acties en Verkenningsmissie horen bij "de factie".** Advies: ja. Volgens PR 33 (nog niet gemerged) gebruik je gewonnen Acties in de volgende biedfase, precies de generatie van de verzwakking. Wordt PR 33 anders gemerged, dan past dit voorstel zich aan.
 
