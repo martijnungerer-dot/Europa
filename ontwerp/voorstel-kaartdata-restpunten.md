@@ -1,6 +1,6 @@
 # Voorstel: kaartdata-restpunten (missiechassis en P-prijs)
 
-**Status:** voorstel, wacht op keuze van Martijn. **Datum:** 15-12-2026. **Auteur:** Claude. **Hoort bij:** de twee restpunten uit `ontwerp/audits/2026-10-kaartdata-controle.md` (regels 161 en 162) die na PR #16 en PR #24 nog openstaan.
+**Status:** akkoord van Martijn op chassis A en P-prijs A (15-12-2026, via chat); verwerkt in `data/`. **Datum:** 15-12-2026. **Auteur:** Claude. **Hoort bij:** de twee restpunten uit `ontwerp/audits/2026-10-kaartdata-controle.md` (regels 161 en 162) die na PR #16 en PR #24 nog openstaan.
 
 Dit voorstel verandert geen spelregel. Het gaat alleen over **hoe** regels die al vastliggen in `data/` worden opgeslagen, zodat de kaartsjablonen en de digitale versie ze uit één plek kunnen lezen. Bestaande ID's veranderen niet.
 
