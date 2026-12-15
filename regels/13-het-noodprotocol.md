@@ -45,7 +45,7 @@ Terugvalregel: heeft geen enkele familie een positie, dan wijst de familie met d
 
 Na het aanwijzen mag **iedere familie**, in beurtvolgorde, een of meer aangewezen tegels beschermen. Per tegel betaal je **het level aan de pot en 1 geld aan de winnaar van het Technisch Gilde**.
 
-- Het level dekt het onderhoud van die tegel: de tegel blijft draaien en er wordt geen vervangende tegel aangewezen. Het geld wordt direct als onderhoud betaald; de pot blijft daarna 0.
+- Het level dekt het onderhoud van die tegel: de tegel blijft draaien en er wordt geen vervangende tegel aangewezen. Het levelgeld wordt direct als onderhoud betaald en blijft dus niet in de pot.
 - Is de beschermer zelf de winnaar van het Technisch Gilde, of is er geen winnaar, dan gaat die 1 geld ook naar de pot.
 - Elke tegel mag worden beschermd, ook die van een concurrent; bescherming is een politiek instrument. Het is een vaste prijs, geen veiling.
 - Bescherming verandert het niveau niet: het niveau beoordeelt de kolonie, niet de reddingsactie.
@@ -97,7 +97,7 @@ stap6(spel):
       aangewezen += t; kandidaten -= t; rest -= level(t); i += 1
   voor speler in beurtvolgorde:        # beschermen, vaste prijs
       voor t in speler.kies_bescherming(aangewezen):
-          betaal(speler, onderhoud, level(t))   # direct als onderhoud betaald; pot blijft 0
+          betaal(speler, onderhoud, level(t))   # direct als onderhoud betaald, niet in de pot
           betaal(speler, gilde_of_pot, 1)
           aangewezen -= t
   zet_ondergelopen(aangewezen)
