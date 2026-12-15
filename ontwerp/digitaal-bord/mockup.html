@@ -119,7 +119,7 @@ button:hover{border-color:var(--ijs)}button:disabled{opacity:.4;cursor:default}
 #tip{position:fixed;z-index:60;max-width:300px;background:#060b11;border:1px solid var(--ijs);border-radius:6px;padding:6px 9px;font-size:12px;pointer-events:none;display:none;box-shadow:0 6px 20px #000c}
 #tip b{color:var(--ijs)}
 #laag{position:fixed;inset:0;background:#000b;z-index:40;display:none;place-items:center}
-#laag.aan{display:grid}
+#laag.aan{display:grid}#laag.dicht{background:var(--bg)}
 .venster{background:var(--pan);border:1px solid var(--ijs);border-radius:12px;padding:20px 24px;box-shadow:0 20px 60px #000;overflow:auto;position:relative;user-select:text}
 .venster.kaart{width:max(380px,33vw);max-height:86vh;font-size:15px}
 .venster.bord{width:75vw;height:75vh;font-size:14px}
@@ -236,8 +236,8 @@ function bereik(v){
 const selVloot=()=>S.vloten.find(v=>v.id===S.sel);
 
 // ---------- acties ----------
-function doe(fn,vast){if(vast)UNDO=[];else UNDO.push(JSON.stringify(S));fn();S.munt=null;render()}
-function ongedaan(){if(!UNDO.length)return;S=JSON.parse(UNDO.pop());sluit();render()}
+function doe(fn,vast){if(bezig)return;if(vast)UNDO=[];else UNDO.push(JSON.stringify(S));fn();S.munt=null;render()}
+function ongedaan(){if(bezig||!UNDO.length)return;S=JSON.parse(UNDO.pop());sluit();render()}
 function kanKoop(id){const k=OK[id];return kanHoofd()&&F().geld>=k.prijs&&voldoet(F(),k.vw)}
 const afprijs=k=>Math.max(2,k.prijs-2);
 function kanAfkoop(id){return kanHoofd()&&F().geld>=afprijs(OK[id])}
@@ -316,11 +316,12 @@ function beurtVenster(ev){
    <p>Je doet één <b style="color:var(--hoofd)">hoofdactie</b> en één <b style="color:var(--grid)">gridactie</b>, in de volgorde die je wilt. Kies waar je wilt beginnen.</p>
    ${sinds.length?'<h4>Sinds je vorige beurt</h4>'+sinds.map(x=>`<div class="kl">${esc(x.t)}</div>`).join(''):''}
    <div class="keuze"><button class="h" data-ga="hoofd">Hoofdbord<small>Kaarten, facties, missie en infrastructuur</small></button><button class="g" data-ga="grid">Deep Space<small>Vloten en hemellichamen</small></button></div>`,true);
+  $('laag').classList.add('dicht');
   document.querySelectorAll('[data-ga]').forEach(b=>b.onclick=()=>{S.view=b.dataset.ga;S.afgedekt=false;sluit();render()})}
 
 // ---------- vensters ----------
 function open(maat,html,vast){$('tip').style.display='none';const l=$('laag');l.innerHTML=`<div class="venster ${maat}">${vast?'':'<button class="sluit" data-sluit>×</button>'}${html}</div>`;l.classList.add('aan');l.dataset.vast=vast?1:''}
-function sluit(){$('laag').classList.remove('aan');$('laag').innerHTML=''}
+function sluit(){$('laag').classList.remove('aan','dicht');$('laag').innerHTML=''}
 function vraag(titel,tekst,knoppen){
   open('klein',`<h2>${esc(titel)}</h2><p>${esc(tekst)}</p><div class="rijknop"><button data-sluit>Annuleren</button>${knoppen.map((k,i)=>`<button data-vr="${i}" style="border-color:var(--hoofd)">${esc(k.t)}</button>`).join('')}</div>`,true);
   document.querySelectorAll('[data-vr]').forEach(b=>b.onclick=()=>{sluit();knoppen[+b.dataset.vr].fn()})}
@@ -501,6 +502,7 @@ function tekenMini(){
 
 // ---------- bediening: aanwijzen, klikken, dubbelklikken ----------
 function dubbel(k,id){
+  if(bezig)return;
   if(k==='ok')return koop(id,false);if(k==='okaf')return koop(id,true);
   if(k==='munt'){const [f,m]=id.split('|');sluit();return bied(f,+m)}
   if(k==='misv'){misVak(+id);return $('laag').classList.contains('aan')&&zoom('mis')}
@@ -512,6 +514,7 @@ function dubbel(k,id){
   if(k==='eenmalig')return eenmalig();
   if(k==='fam'||k==='mis')return zoom(k,id)}
 function enkel(k,id,inVenster){
+  if(bezig)return;
   if(k==='wissel'){S.view=S.view==='hoofd'?'grid':'hoofd';S.sel=null;return render()}
   if(k==='vl'&&!inVenster)return kiesVloot(id);
   if(k==='munt'&&!inVenster){S.munt=S.munt===id?null:id;return render()}
