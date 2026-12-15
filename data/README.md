@@ -14,10 +14,11 @@ Alle concrete spelinhoud als CSV-bestanden. Dit is **één bron voor twee doelen
 | `missiekaarten.csv` | 3 missiekaarten met versnellers | Bijlage B |
 | `wetkaarten.csv` | 11 wetkaarten (alleen naam en thema; de volledige tekst staat in `regels/19-permanente-wetten.md`) | §19.2 |
 | `facties.csv` | 5 facties met hun sporen | §7 |
+| `hemellichamen.csv` | 37 kaarten: Dokring (5), laag 2 (20), laag 3 (12), met Safe Havens en non-kaarten | §11 |
 
 ## Regels voor deze map
 
-- **Elk record heeft een vast ID** (`OK-`, `IN-`, `MI-`, `WK-`, `FA-`). Dat ID verandert nooit, ook niet als de naam verandert.
+- **Elk record heeft een vast ID** (`OK-`, `IN-`, `MI-`, `WK-`, `FA-`, en voor hemellichamen `HD-`, `H2-`, `H3-`, `S2-`, `S3-`, `N2-`, `N3-`). Dat ID verandert nooit, ook niet als de naam verandert.
 - **Kolom `status`:** `concept-v22` voor alles wat uit v22 komt. Later: `test`, `definitief`, `vervallen`.
 - **Kolom `afkoop`** (ontwikkelingskaarten, sinds 10-11-2026): afkoopprijs → bonus, zoals in Bijlage C.
 - **Kolom `factie`** (ontwikkelingskaarten en infrastructuur, sinds 15-12-2026): de factietag, als ID uit `facties.csv`, of leeg. Een kaart of tegel met een tag hoort thematisch bij die factie. Gebruik: bij factiegebonden verval van een Safe Haven werkt alles met die tag de volgende generatie 1 minder goed voor de geraakte spelers (`ontwerp/voorstel-hemellichamen-decks.md`, paragraaf 8). Niet elke kaart heeft een tag.

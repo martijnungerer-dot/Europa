@@ -2,6 +2,11 @@
 
 Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovenaan. Voorstellen die nog niet zijn bevestigd staan onder "Openstaande voorstellen".
 
+## 2026-12-15
+
+- **Hemellichamen-decks (TESTBASELINE).** De 37 kaarten uit `ontwerp/voorstel-hemellichamen-decks.md` staan in §11 en `data/hemellichamen.csv`. Laag-2-kaarten met VP geven 1 VP + 2 tot 4 geldwaarde (VP zijn de motor van de Expansionist). De overige open vragen (tokenwaarde 4, event direct achter de actieve eventkaart, lege stapel en "trek 2, kies 1", Safe Haven in de Dokring meten in de playtest, structureel inkomen 2 geld, kaarten rechtop, namen van Jupitermanen) zijn op verzoek van Martijn door Claude gekozen volgens het advies. Bij het finetunen komen de sterktes en zwaktes van de archetypes terug. Goedgekeurd via chat.
+- **Factietags.** Ontwikkelingskaarten en infrastructuur hebben een kolom `factie` in `data/`. Goedgekeurd via chat.
+
 ## 2026-12-14
 
 - **Verval en afkoop van Safe Havens in laag 2 en 3: samen afkopen, verval per kaart.** Elke Safe Haven heeft één afkoopbedrag voor de hele tafel (per kaart verschillend). In de statusfase zeggen spelers in één bijdragenronde in beurtvolgorde hun bijdrage toe en betalen alleen als het volledige bedrag wordt gehaald; dan verdwijnt de Safe Haven zonder gevolgen, anders treedt het verval op. Het verval is per kaart lokaal, collectief of factiegebonden; elke kaart vermeldt vooraf wanneer zij vervalt, wie wordt geraakt, wat er gebeurt en het afkoopbedrag. Varianten B en C zijn afgewezen. Factiegebonden verval raakt iedereen met een biedmarkering op die factie in deze generatie, niet alleen de winnaar; richting: alles wat met die factie te maken heeft, werkt dan iets minder goed (15-12-2026, via chat; uitwerking nog voorstel). Heeft niemand een markering of doet de factie niet mee, dan verliest de pot 3 geld. Uitwerking in `ontwerp/voorstel-hemellichamen-decks.md`, paragraaf 8; nog niet in §11. Goedgekeurd via chat.
