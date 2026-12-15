@@ -10,7 +10,7 @@ De regels staan in `WERKAFSPRAKEN.md` (paragraaf "Welke taak pak je op?"). Kort:
 
 - Commit of push nooit naar `main`. Werk altijd op een branch met prefix `chatgpt/`, bijvoorbeeld `chatgpt/biedprocedure`.
 - De pre-push-hook in `.githooks/` weigert pushes naar `main`. Omzeil hem nooit (geen `--no-verify`).
-- Alleen Martijn merget.
+- Martijn merget. Uitzondering (besluit 15-12-2026): Claude mag een eigen pull request zelf mergen als Martijn de inhoudelijke keuzes erin heeft gemaakt en de Codex-review geen open bevindingen meer heeft. Zie `WERKAFSPRAKEN.md`.
 
 ## Eén taak, één pull request
 
