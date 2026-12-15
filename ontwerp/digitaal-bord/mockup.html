@@ -205,7 +205,7 @@ const WETTEN=['Verdeling van de koloniale welvaart','Het kennisstatuut','De veil
 const FASEN=['Opzet','Ronde 1','Ronde 2','Ronde 3','Ronde 4','Ronde 5','Statusfase'];
 const S={volgorde:['marek','orsini','halden','lindqvist'],beurt:2,ronde:3,pot:11,hoofd:false,grid:false,modus:null,keuze:null,focus:'',
   log:['Ronde 1: Exportcontract brengt 4 geld naar de pot.','Ronde 2: Volle opslag brengt 4 geld naar de pot.','Huis Marek biedt 5.','Huis Marek beweegt een vloot naar Kristalveld Carme.','Huis Orsini biedt 1.','Huis Orsini koopt Handelsmagnaat Kesh voor 7.'],
-  gekocht:{},extra:0,secs:120,undo:null,stap:0,curtain:false};
+  gekocht:{},missie:null,extra:0,secs:120,undo:null,stap:0,curtain:false};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cur=()=>S.volgorde[S.beurt];
@@ -363,7 +363,7 @@ function drawBid(){const f=F();
   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px" role="group" aria-label="Munt">${[1,3,5].map(m=>`<button class="opt coin" data-m="${m}" aria-pressed="${bod.m===m}" ${f.geld<m?'disabled':''}>${m}</button>`).join('')}<span class="small">Je hebt ${f.geld} geld.</span></div>
   <div class="public"><b>Wat de tafel ziet:</b> ${bod.m?`"${f.naam} biedt ${bod.m}." Je geld gaat naar ${f.geld-bod.m}.`:'nog niets.'} Bij de facties verandert niets.</div>
   <div class="rowr"><button class="btn lite" data-act="annuleer">Annuleer</button><button class="btn go" data-act="plaats" ${bod.f&&bod.m?'':'disabled'}>Plaats bod</button></div>`}
-function openBid(fid){bod={f:fid||null,m:null};drawBid();$('bid').hidden=false;$('bidBody').querySelector(fid?'[data-m]':'.opt').focus()}
+function openBid(fid){S.modus=null;S.keuze=null;if(S.auto){S.focus='';S.auto=0}render();bod={f:fid||null,m:null};drawBid();$('bid').hidden=false;$('bidBody').querySelector(fid?'[data-m]':'.opt').focus()}
 
 /* ---------- statusfase-demo ---------- */
 const STAPPEN=['Onthulling','Factieresolutie','Ontwikkelingskaarten','Deep Space','Inkomen','Onderhoud en Noodprotocol','Bouw','Missie-uitkering','Reset'];
@@ -372,7 +372,7 @@ function drawStat(){const tot={};FACTIES.forEach(x=>tot[x.id]=[]);
   $('statBody').innerHTML=`<h2>Statusfase</h2><div class="small" style="margin-bottom:8px">Oogsten, betalen, bouwen, opruimen (§5). De app loopt de stappen door en vraagt alleen om een keuze waar dat moet, zoals de afkoop van een Safe Haven.</div>
   <div style="display:flex;gap:3px;flex-wrap:wrap">${STAPPEN.map((s,i)=>`<span style="padding:3px 8px;border-radius:5px;font-size:13px;background:${i===S.stap?'var(--dark)':'var(--ice2)'};color:${i===S.stap?'var(--ink)':'var(--dark)'}">${i+1}. ${s}</span>`).join('')}</div>
   ${S.stap===0?`<p>Alle biedingen liggen nog verborgen. Ze gaan voor iedereen tegelijk open.</p><div class="rowr"><button class="btn lite" data-act="sluitstat">Terug naar de biedfase</button><button class="btn go" data-act="onthul">Onthul alle biedingen</button></div>`
-  :`<div class="reveal">${FACTIES.map(x=>{const r=tot[x.id].sort((a,b)=>b.m-a.m||(FAM[b.k].I+FAM[b.k].inv)-(FAM[a.k].I+FAM[a.k].inv));
+  :`<div class="reveal">${FACTIES.map(x=>{const r=tot[x.id].sort((a,b)=>b.m-a.m||(FAM[b.k].I+FAM[b.k].inv)-(FAM[a.k].I+FAM[a.k].inv)||S.volgorde.indexOf(a.k)-S.volgorde.indexOf(b.k));
     return `<div class="card flipin" style="border-top:5px solid ${x.kl}"><b>${x.naam}</b><ul class="rank">${r.map((e,i)=>`<li><b>${i+1}e</b> ${dot(e.k)} ${FAM[e.k].naam.replace('Huis ','')}, ${e.m}</li>`).join('')||'<li class="k">Geen biedingen; rangen vervallen.</li>'}</ul></div>`}).join('')}</div>
    <p class="small">Gelijk bod? Eerst kaarteffecten, dan de meeste invloed, dan de beurtvolgorde (§6).</p>
    <div class="rowr"><button class="btn lite" data-act="sluitstat">Terug naar de biedfase</button><button class="btn go" data-act="volgende" ${S.stap>=8?'disabled':''}>Naar stap ${Math.min(S.stap+2,9)}</button></div>`}`}
@@ -402,6 +402,7 @@ document.addEventListener('click',e=>{
     case 'missie':S.modus='missie';render();break;
     case 'terug':S.modus=null;S.keuze=null;if(S.auto){S.focus='';S.auto=0}render();break;
     case 'bevestig':
+      if(((S.modus==='kaart'&&legaal('kaart',S.keuze))||(S.modus==='missie'&&legaal('missie'))||(S.modus==='vloot'&&legaal('vloot')))){S.modus=null;S.keuze=null;render();break}
       if(S.modus==='kaart'){const i=S.keuze;const [,n,p]=RIJ[i];doe(()=>{f.geld-=p;S.gekocht[i]=cur();f.bezit.push(n);gebruikHoofd();log(`${f.naam} koopt ${n} voor ${p}.`)})}
       else if(S.modus==='missie'){doe(()=>{f.geld-=8;S.missie=cur();S.pot+=8;f.vp+=2;f.leg+=1;gebruikHoofd();log(`${f.naam} draagt 8 geld bij aan de missie: 2 VP en 1 legitimiteit.`)})}
       else if(S.modus==='vloot'){const v=VLOTEN.find(x=>x.id===S.keuze.vloot);const c=S.keuze.cel;const o=bereik(v).find(x=>x.c.id===c);const inh=INH[c];
