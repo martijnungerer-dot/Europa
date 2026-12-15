@@ -142,7 +142,7 @@ Een Safe Haven is een bijzondere kaart op het grid. Elke Safe Haven-kaart heeft 
     - **Wat bij de factie hoort:** haar ability, de gewonnen Acties, en elke kaart en tegel met die factie in de kolom `factie` in `data/`, inclusief de upgrades, fiches en engines op die tegel.
     - **Alleen momenten:** kopen, afkopen, activeren, gebruiken of een opbrengst ontvangen. Een doorlopende waarde (permanente snelheid of aanval, een schip in het spel) blijft werken.
     - **Eén verzwakking per moment:** alleen de eerste stap die past; daarna werkt het effect volledig.
-    - **Het grid valt erbuiten:** alles op het Deep Space-grid (bewegen, gridacties, gevechten, ontdekkingen, claims, de ability van de Prospecteerders, de Verkenningsmissie en fiches of engines die daar worden ingezet) wordt niet verzwakt. Facties hebben daar minder grip.
+    - **Het grid valt erbuiten:** alles op het Deep Space-grid (bewegen, gridacties waaronder schepen kopen op de Scheepswerf, gevechten, ontdekkingen, claims, de ability van de Prospecteerders, de Verkenningsmissie en fiches of engines die daar worden ingezet) wordt niet verzwakt. Facties hebben daar minder grip.
     - **Stapelen:** dezelfde factie is hooguit één keer verzwakt; andere effecten die hetzelfde moment duurder maken, tellen op.
 
     Uitkomst per kaart en tegel: `ontwerp/voorstel-factiegebonden-verval.md`.

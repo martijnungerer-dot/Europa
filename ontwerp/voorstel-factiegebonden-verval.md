@@ -40,7 +40,7 @@ Per moment geldt alleen de **eerste regel die past** (1, dan 2, dan 3), nooit tw
 
 ### Regel E. Het grid valt erbuiten (besluit Martijn 15-12-2026)
 
-Alles wat op het Deep Space-grid gebeurt, valt **buiten** de verzwakking: bewegen, gridacties, gevechten, ontdekkingen, claims en wat daar wordt ingezet (de ability van de Prospecteerders, de Verkenningsmissie en kaarten uit de hand, Phase Navigator, Dronehangar, EMP Burst, Strategisch Commando). Het grid is de wijde wereld waar facties minder grip hebben. Een militaire speler kan daar spelen zonder zelf geraakt te worden, zoals een niet-militaire speler de bonussen van Safe Havens kan benutten.
+Alles wat op het Deep Space-grid gebeurt, valt **buiten** de verzwakking: bewegen, gridacties (ook schepen kopen op de Scheepswerf), gevechten, ontdekkingen, claims en wat daar wordt ingezet (de ability van de Prospecteerders, de Verkenningsmissie en kaarten uit de hand, Phase Navigator, Dronehangar, EMP Burst, Strategisch Commando, de korting van Efficiënte Aandrijving). Het grid is de wijde wereld waar facties minder grip hebben. Een militaire speler kan daar spelen zonder zelf geraakt te worden, zoals een niet-militaire speler de bonussen van Safe Havens kan benutten.
 
 De verzwakking geldt dus alleen in Europa: kaarten en tegels kopen of afkopen, infrastructuur activeren, upgrades, fiches en engines kopen, de Gilde-acties en Noodreparatie, en opbrengsten daarvan.
 
@@ -93,7 +93,7 @@ De verzwakking geldt dus alleen in Europa: kaarten en tegels kopen of afkopen, i
 | Constructiewerf (IN-constructiewerf-l1) | Tegel kopen | 1 | 3 geld + 1 materiaal |
 | Dronehangar (fiche op Constructiewerf) | Kopen / inzetten | 1 / — | Kopen 5 geld; inzetten op het grid: geen effect (regel E) |
 | Efficiënte Aandrijving (engine op Constructiewerf) | Kopen | 1 | 9 geld |
-| Efficiënte Aandrijving (al gekocht) | Korting bij een aankoop op de Scheepswerf | 2 | Geen korting (1 minder van 1) |
+| Efficiënte Aandrijving (al gekocht) | Korting bij een aankoop op de Scheepswerf (gridactie) | — | Geen effect: de korting blijft (regel E) |
 | Commandocentrum (IN-commandocentrum-l4) | Tegel kopen | 1 | 9 geld + 4 materialen |
 | Gevechtscoördinatie AI II (upgrade op Commandocentrum) | Kopen | 1 | 29 geld. Al gekocht: de +1 aanval blijft werken (regel B) |
 | EMP Burst (fiche op Commandocentrum) | Kopen / inzetten | 1 / — | Kopen 17 geld; inzetten in een gevecht: geen effect (regel E) |
