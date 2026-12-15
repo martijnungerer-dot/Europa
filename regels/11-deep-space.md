@@ -134,9 +134,18 @@ Een Safe Haven is een bijzondere kaart op het grid. Elke Safe Haven-kaart heeft 
   - **Samen afkopen.** Elke Safe Haven heeft één afkoopbedrag voor de hele tafel (per kaart verschillend). In beurtvolgorde zegt elke speler één keer een bijdrage toe (0 mag). Is het volledige bedrag gehaald, dan betaalt iedereen zijn toezegging aan de gemeenschapspot en verdwijnt de Safe Haven zonder gevolgen. Zo niet, dan betaalt niemand en treedt het verval op. Eén bijdragenronde; meerdere Safe Havens worden afzonderlijk afgehandeld, eerst laag 2, dan laag 3, en binnen een laag van links naar rechts.
   - **Verval per kaart:** lokaal (bijvoorbeeld een piratenschip op het vakje), collectief (alle spelers of de pot) of factiegebonden. Elke kaart vermeldt wanneer zij vervalt, wie wordt geraakt, wat er gebeurt en het afkoopbedrag.
   - **Factiegebonden verval** raakt iedereen met een biedmarkering op die factie in deze generatie. De factie is dan de volgende generatie voor hen verzwakt: alles met die factie werkt 1 minder goed volgens deze vaste volgorde, per effect:
-    1. Heeft het effect of de kaart een prijs in geld of materialen, dan kost het 1 geld meer (zo kost Kapitein Voss 13 geld).
+    1. Heeft het effect of de kaart een prijs (geld, materialen, populatie of invloed), dan kost het 1 geld meer (zo kost Kapitein Voss 13 geld en een P-activatie 1 P + 1 geld).
     2. Anders, levert het een telbare opbrengst (geld, materialen, tokens, invloed, VP, kaarten), dan levert het 1 minder van die opbrengst; bij meerdere opbrengsten kiest de speler welke (niet onder 0).
     3. Anders (bijvoorbeeld een activatie of een regeluitzondering, zoals Noodreparatie), dan kost het gebruik 1 geld extra aan de bank; wie dat niet betaalt, kan het effect die generatie niet gebruiken.
+
+    TESTBASELINE (15-12-2026, Martijn via chat) — Afbakening:
+    - **Wat bij de factie hoort:** haar ability, de gewonnen Acties, en elke kaart en tegel met die factie in de kolom `factie` in `data/`, inclusief de upgrades, fiches en engines op die tegel.
+    - **Alleen momenten:** kopen, afkopen, activeren, gebruiken of een opbrengst ontvangen. Een doorlopende waarde (permanente snelheid of aanval, een schip in het spel) blijft werken.
+    - **Eén verzwakking per moment:** alleen de eerste stap die past; daarna werkt het effect volledig.
+    - **Het grid valt erbuiten:** alles op het Deep Space-grid (bewegen, gridacties, gevechten, ontdekkingen, claims, de ability van de Prospecteerders, de Verkenningsmissie en fiches of engines die daar worden ingezet) wordt niet verzwakt. Facties hebben daar minder grip.
+    - **Stapelen:** dezelfde factie is hooguit één keer verzwakt; andere effecten die hetzelfde moment duurder maken, tellen op.
+
+    Uitkomst per kaart en tegel: `ontwerp/voorstel-factiegebonden-verval.md`.
 
     Heeft niemand een markering op die factie of doet zij niet mee, dan verliest de pot 3 geld.
 - **In de Dokring** is een Safe Haven permanent: geen verval, hij blijft het hele spel liggen.
