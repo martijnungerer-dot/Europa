@@ -202,8 +202,8 @@ Ruilkosten: beide spelers 3 geld aan de pot per ruil (§11). Verval en afkoop vo
 ## 10. Open vragen voor Martijn
 
 1. **Verval en afkoop:** BESLOTEN 14-12-2026 en 15-12-2026 (paragraaf 8). Nog open bij factiegebonden verval:
-   - **F3.** Is "1 minder goed" (ability 1 minder, factiebordactie 1 geld duurder, kaart met factietag 1 minder) de goede maat?
-   - **F4.** Kaarten hebben nu nog geen factietag (`data/ontwikkelingskaarten.csv` heeft geen tagkolom). Wil je die tags invoeren? Dat raakt `data/` en is een apart besluit.
+   - **F3.** BESLOTEN 15-12-2026: "1 minder" is de goede maat.
+   - **F4.** BESLOTEN 15-12-2026: factietags worden ingevoerd, in een aparte PR.
    - **F5.** Factieacties zijn op dit moment GEPARKEERD (besluit 6-10-2026). Tot ze terugkomen, raakt de verzwakking alleen de ability en eventuele kaarten.
 2. **VP-kaarten in laag 2 liggen boven de band.** Met 1 VP = 9 geldwaarde is "1 VP + 3" nominaal 12, terwijl de band 6–8 is. Ik volg het VP-voorstel (zonder Deep Space-VP wint de Expansionist bijna nooit) en houd de rest klein (2–4). Akkoord, of de rest naar 1–2 verlagen?
 3. **Ontwikkelingstoken ≈ 4 geldwaarde.** §3 noemt geen waarde voor een token. Mag ik met 4 rekenen?
