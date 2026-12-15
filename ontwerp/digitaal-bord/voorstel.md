@@ -4,6 +4,37 @@
 **Hoort bij:** `digitaal/ROADMAP.md` fase 3 tot en met 5, en `digitaal/README.md` ("Nog te kiezen").
 **Mockup:** `ontwerp/digitaal-bord/mockup.html` (open het bestand in een browser; geen installatie nodig).
 
+## GEWIJZIGD (15-12-2026): tweede opzet van de mockup
+
+Martijn heeft de eerste mockup afgekeurd en een nieuwe schermopbouw beschreven. `mockup.html` is opnieuw gebouwd; de eerste versie is vervallen en staat alleen nog in de git-geschiedenis. Waar de tekst verderop in dit voorstel iets anders zegt over de schermindeling (de tabel met Dire Wolf-patronen en keuze K3), geldt deze paragraaf. De technische keuzes (regelmotor, React, hot seat, ongedaan maken) blijven staan.
+
+**Schermopbouw, van boven naar beneden**
+
+1. **Bovenbalk:** generatie en ronde, de opdrachtregel, en rechts de speelhulp, het logboek en de instellingen.
+2. **Families:** vier even grote bordjes naast elkaar. De eigen familie staat als laatste en is gemarkeerd.
+3. **Missie:** korte strook met de bijdragevakjes, de barometer en de versnellers.
+4. **Het bord:** het hoofdbord of het Deep Space-grid. Naast het hoofdbord staat rechts een kleine weergave van het grid; naast het grid staat links een samenvatting van het hoofdbord. Een klik daarop wisselt van bord.
+   - Hoofdbord: tijdlijn met de gemeenschapspot, daaronder de 9 ontwikkelingskaarten, de facties en de infrastructuur van level 1 tot en met 4.
+   - Grid: drie vakken breed. Laag 3 heeft drie rijen, laag 2 twee rijen en de Dokring één rij; de bases liggen eronder. Rechts van elke laag ligt het deck van die laag.
+5. **Onderbalk:** links de stand van je hoofdactie en gridactie, in het midden je invloedskaarten (die blijven staan op beide borden), rechts Ongedaan maken en Beurt beëindigen.
+
+**Bediening, overal hetzelfde**
+
+- **Aanwijzen** geeft één of twee regels uitleg: alleen wat het item in het spel doet.
+- **Klikken** vergroot het item met de volledige uitleg. Een kaart wordt ongeveer een derde van het scherm, een bord (missie, familiebord, logboek) driekwart.
+- **Dubbelklikken** voert de actie uit. Er is geen aparte knop om een zet te bevestigen.
+- Wat je kunt doen, licht op: goud voor een hoofdactie, groenblauw voor een gridactie.
+- **Bevestiging** vraagt het spel alleen als er nieuwe informatie vrijkomt, zoals een kaart van een stapel of een ontdekt hemellichaam. Al het andere kun je binnen je beurt ongedaan maken.
+- Aan het begin van je beurt verschijnt midden op het scherm een venster. Je kiest daar op welk bord je begint; de volgorde van hoofdactie en gridactie is vrij.
+- Bieden: klik op de munt 1, 3 of 5 bij een factie om hem te kiezen, dubbelklik om blind in te zetten.
+
+**Tijdlijn en verval**
+
+- De gemeenschapspot staat links van de tijdlijn. Aan het einde van elke ronde schuift de actieve eventkaart zichtbaar de pot in en schuiven de andere kaarten een plek op (§5, §14).
+- Ontwikkelingskaarten schuiven niet mee. Een gekochte of afgekochte kaart wordt direct aangevuld. Kaarten met een vervalstrip dragen een merk; het verval gaat af in de statusfase (§14).
+
+**Afwijking van de regels.** De gridopbouw in de mockup (drie breed, lagen boven elkaar met meerdere rijen) is de opbouw die Martijn wil en wijkt af van §11, waar elke laag één rij is. Martijn heeft besloten §11 aan te passen; dat gebeurt in een aparte pull request.
+
 ## Waar het om gaat
 
 Martijn wil een werkend digitaal bord met familieborden, opgezet zoals Dire Wolf Digital de interface van zijn bordspelversies opzet (Dune: Imperium, Root en andere). Het gaat om de **opbouw en de bediening** van het scherm, niet om de beeldstijl. Naam, beeldtaal en kleuren blijven van Europa zelf.
@@ -175,4 +206,4 @@ Bij elke keuze staat een aanbeveling. Zeg je "ok", dan nemen we alle aanbeveling
 
 ## Wat de mockup wel en niet is
 
-De mockup is een **klikbaar plaatje** van het ene scherm: je kunt een geheim bod plaatsen, een kaart kopen met bevestiging, een vloot verplaatsen (het bord vergroot Deep Space vanzelf), een stap ongedaan maken, familieborden van tegenstanders openen, je beurt overgeven met de terugblik en de onthulling in de statusfase afspelen. Er draait geen echte regelmotor achter; de getallen zijn een verzonnen moment in generatie 2, ronde 3, met echte namen uit `data/`. Het doel is dat Martijn de indeling en de bediening kan beoordelen voordat er code wordt geschreven.
+De mockup is een **klikbaar plaatje** van de tweede opzet: je kunt blind bieden, een kaart kopen of afkopen, bijdragen aan de missie, een vloot verplaatsen en een hemellichaam ontdekken, de beurt doorgeven en zien hoe de tijdlijn aan het einde van een ronde opschuift. Het is geen regelmotor: gevechten, de volledige statusfase en de meeste kaarteffecten zijn niet uitgewerkt, en de kaartgegevens zijn een momentopname uit `data/`.
