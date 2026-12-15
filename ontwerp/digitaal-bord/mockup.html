@@ -30,7 +30,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--rust2);out
 .big{font-family:"Saira Condensed",sans-serif;font-size:20px;line-height:1}
 .spacer{flex:1}
 /* ---------- app-raster ---------- */
-.app{display:grid;grid-template-columns:200px minmax(0,1fr) 260px;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top top top" "opp board side" "me me me";height:100vh}
+.app{display:grid;grid-template-columns:290px minmax(0,1fr) 260px;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top top top" "opp board side" "opp me me";height:100vh}
 @media(max-width:1100px){.app{height:auto;grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "opp" "board" "side" "me"}}
 header{grid-area:top;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:8px 14px;background:var(--dark);border-bottom:2px solid var(--rust)}
 .phase{display:flex;gap:3px;flex-wrap:wrap}
@@ -40,10 +40,17 @@ header{grid-area:top;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center
 .order span{display:flex;align-items:center;gap:4px;padding:2px 8px 2px 2px;border-radius:16px;background:var(--oce2);font-size:13px}
 .order .now{background:var(--ice);color:var(--dark);font-weight:600}
 /* tegenstanders links */
-.opp{grid-area:opp;padding:10px;display:flex;flex-direction:column;gap:8px;overflow:auto;border-right:1px solid var(--line)}
-@media(max-width:1100px){.opp{flex-direction:row;overflow-x:auto;border:0}.opp .who{flex:0 0 190px}}
+.opp{grid-area:opp;padding:10px;background:var(--dark);display:flex;flex-direction:column;gap:8px;overflow:auto;border-right:1px solid var(--line)}
+@media(max-width:1100px){.opp{flex-direction:row;align-items:flex-start;overflow-x:auto;border:0}.opp .who{flex:0 0 190px}.opp .eigen{flex:0 0 290px;margin-top:0}}
+.eigen{margin-top:auto;background:var(--oce2);border:2px solid var(--c);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.eigen .name{font-family:"Saira Condensed",sans-serif;font-size:22px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.eigen .res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.eigen .trk{grid-template-columns:16px repeat(11,minmax(0,1fr))}
 .who{display:block;width:100%;text-align:left;background:var(--oce2);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:8px;padding:8px}
 .who:hover{border-color:var(--rust2);border-left-color:var(--c)}
+.beurt{display:inline-flex;align-items:center;gap:6px;padding:3px 12px;border-radius:16px;background:var(--c);color:var(--dark);font-family:"Saira Condensed",sans-serif;font-weight:700;font-size:17px;white-space:nowrap}
+.pips{display:flex;gap:6px;font-size:13px;color:var(--dark2)}
+.pips span{padding:2px 8px;border-radius:5px;border:1px solid var(--dark2)}.pips .ok{background:var(--dark2);color:var(--ice);text-decoration:line-through}
 .who .row1{display:flex;align-items:center;gap:6px;font-weight:600}
 .who .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:6px;font-size:12px;color:var(--muted)}
 .who .nums b{display:block;font-family:"Saira Condensed",sans-serif;font-size:17px;color:var(--ink);line-height:1}
@@ -163,7 +170,7 @@ button.card{min-height:58px}
   <div><div class="small">Bedenktijd</div><div class="big" id="clock">2:00</div></div>
 </header>
 
-<aside class="opp" id="opp" aria-label="Tegenstanders"></aside>
+<aside class="opp" id="opp" aria-label="Spelers"></aside>
 
 <main class="board" aria-label="Speelbord">
   <div class="prompt" id="prompt" aria-live="polite"></div>
@@ -284,9 +291,12 @@ function prompt(){const f=F();let t,stap,knoppen='';
   else if(S.modus==='missie'){t='Draag 8 geld bij aan de missie voor 2 VP?';stap='Hoofdactie. Je krijgt ook 1 legitimiteit (§8).';knoppen=BEV}
   else if(S.modus==='vloot'&&S.keuze&&S.keuze.cel){const c=S.keuze.cel;const inh=INH[c];t=`Beweeg je vloot naar ${c==='basis'?'de basis':inh?inh[0]:'dit onbekende vak'}?`;stap='Gridactie.'+(inh&&inh[1]==='haven'?' Aankomst op een Safe Haven geeft direct een extra hoofdactie.':!inh&&c!=='basis'?' Je ontdekt wat hier ligt.':'');knoppen=BEV}
   else if(S.modus==='vloot'){t='Kies waar je vloot heen gaat';stap=`Gridactie. Snelheid 1, Reach ${reachOf(f)}. Gemarkeerde vakken mogen.`;knoppen='<button class="btn lite" data-act="terug">Terug</button>'}
-  else if(!S.hoofd||!S.grid){t=`${f.naam}: ${!S.hoofd&&!S.grid?'kies een hoofdactie en een gridactie':!S.hoofd?'kies nog je hoofdactie':'kies nog je gridactie'}`;stap='Klik op een gemarkeerd onderdeel van het bord, of kies onderaan een actie. De volgorde kies je zelf (§6).';knoppen=S.undo?'<button class="btn lite" data-act="undo">Ongedaan maken</button>':''}
-  else{t='Je beurt is klaar';stap='Je kunt de laatste stap nog ongedaan maken tot je de beurt beëindigt.';knoppen=(S.undo?'<button class="btn lite" data-act="undo">Ongedaan maken</button>':'')+'<button class="btn go" data-act="einde">Beëindig beurt</button>'}
-  $('prompt').innerHTML=`${dot(cur())}<div style="flex:1"><b>${esc(t)}</b><div class="step">${esc(stap)}</div></div>${knoppen}`}
+  const marker=`<span class="beurt" style="--c:${f.kleur}">${esc(f.naam)} aan de beurt</span>`;
+  const UNDO=S.undo?'<button class="btn lite" data-act="undo">Ongedaan maken</button>':'';
+  if(!S.modus){const pip=(n,ok)=>`<span class="${ok?'ok':''}">${n}</span>`;
+    const klaar=S.hoofd&&S.grid;
+    $('prompt').innerHTML=`${marker}<div class="pips" aria-label="Acties deze beurt">${pip(S.extra&&!S.hoofd?'2 hoofdacties':'Hoofdactie',S.hoofd)}${pip('Gridactie',S.grid)}</div><span style="flex:1"></span>${UNDO}${klaar?'<button class="btn go" data-act="einde">Beëindig beurt</button>':''}`;return}
+  $('prompt').innerHTML=`${marker}<div style="flex:1"><b>${esc(t)}</b><div class="step">${esc(stap)}</div></div>${knoppen}`}
 function kolonie(){const vrij=!S.modus;
   return `<div class="zhead"><h2>Kolonie</h2><span class="spacer"></span><button class="btn" data-focus="k">${S.focus==='k'?'Toon beide':'Vergroot'}</button></div>
   <div><div class="lbl">Tijdlijn, ronde ${S.ronde}</div><div class="r5 tl">${TIJDLIJN.map(([n,v],i)=>`<div class="card ${i<S.ronde-1?'done':''} ${i===S.ronde-1?'act':''}" data-zoom="ev:${i}" tabindex="0"><b>${esc(n)}</b><span class="v">${v}</span> <span class="k">naar de pot</span></div>`).join('')}</div></div>
@@ -301,17 +311,20 @@ function kolonie(){const vrij=!S.modus;
    <div class="lbl" style="margin-top:6px">Wetagenda</div>${WETTEN.map(w=>`<div class="tile" style="margin-bottom:3px">${esc(w)}</div>`).join('')}</div>
   </div>`}
 function deep(){return `<div class="zhead"><h2>Deep Space</h2><span class="spacer"></span><button class="btn" data-focus="d">${S.focus==='d'?'Toon beide':'Vergroot'}</button></div><div class="space">${gridSvg()}</div>`}
-function opp(){return '<div class="small">Tegenstanders</div>'+S.volgorde.filter(k=>k!==cur()).map(k=>{const f=FAM[k];return `<button class="who" style="--c:${f.kleur}" data-bord="${k}" data-peek="${k}" aria-describedby="peek" aria-label="Open het familiebord van ${f.naam}">
+function eigenBord(){const k=cur(),f=F();return `<section class="eigen" style="--c:${f.kleur}" aria-label="Jouw familiebord">
+  <div class="name">${dot(k)} ${f.naam}${S.curtain?'':'<span class="beurt" style="margin-left:auto">aan de beurt</span>'}</div>
+  <div class="res">${[['geld',f.geld],['mat.',f.mat],['P',f.Pv+'/'+f.P],['invloed',f.inv],['VP',f.vp],['geboden',f.teller]].map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join('')}</div>
+  <div class="tracks" aria-label="Sporen">${TR.map(([t,max])=>`<div class="trk"><span class="t">${t}</span>${Array.from({length:11},(_,i)=>`<span class="${i>max?'x':i<=f[t]?'on':''}">${i}</span>`).join('')}</div>`).join('')}</div>
+  <button class="btn" style="min-height:36px;padding:4px 10px;font-size:14px" data-bord="${k}">Volledig familiebord</button></section>`}
+function opp(){const n=S.volgorde.length,b=S.volgorde.indexOf(cur());const na=Array.from({length:n-1},(_,i)=>S.volgorde[(b+1+i)%n]);
+  return '<div class="small">Tegenstanders, wie na jou komt bovenaan</div>'+na.map(k=>{const f=FAM[k];return `<button class="who" style="--c:${f.kleur}" data-bord="${k}" data-peek="${k}" aria-describedby="peek" aria-label="Open het familiebord van ${f.naam}">
   <span class="row1">${dot(k)} ${f.naam}</span>
   <span class="nums"><span><b>${f.vp}</b>VP</span><span><b>${f.geld}</b>geld</span><span><b>${f.teller}</b>geboden</span></span>
-  <span class="mini"><i>G${f.G}</i><i>T${f.T}</i><i>D${f.D}</i><i>I${f.I}</i><i>${f.kaarten} kaarten</i></span></button>`}).join('')}
+  <span class="mini"><i>G${f.G}</i><i>T${f.T}</i><i>D${f.D}</i><i>I${f.I}</i><i>${f.kaarten} kaarten</i></span></button>`}).join('')+eigenBord()}
 const TR=[['G',9,{4:'1',6:'2',8:'3',9:'4'}],['T',9,{3:'R2',4:'1',6:'2 R3',8:'3',9:'4'}],['D',10,{2:'R2 V2',4:'1 R3 V3',6:'2',7:'V4',8:'3',10:'4 V5'}],['I',10,{3:'V2',4:'1',6:'2 V3',8:'3 V4',10:'4 V5'}]];
 function me(){const f=F();const el=$('me');el.style.setProperty('--c',f.kleur);
   const hk=[['factie','Bied'],['kaart','Koop kaart'],['missie','Missie']];
-  el.innerHTML=`<div><div class="name">${dot(cur())} ${f.naam}</div><button class="btn" style="min-height:36px;margin-top:4px;padding:4px 10px;font-size:14px" data-bord="${cur()}">Volledig familiebord</button></div>
-  <div class="tracks" aria-label="Sporen">${TR.map(([t,max])=>`<div class="trk"><span class="t">${t}</span>${Array.from({length:11},(_,i)=>`<span class="${i>max?'x':i<=f[t]?'on':''}">${i}</span>`).join('')}</div>`).join('')}</div>
-  <div class="res">${[['geld',f.geld],['mat.',f.mat],['P',f.Pv+'/'+f.P],['invloed',f.inv],['VP',f.vp],['geboden',f.teller]].map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join('')}</div>
-  <div class="acts"><div class="grp"><span class="small" style="width:70px">Hoofdactie</span>${S.extra?'<span class="small">+1 extra</span>':''}${S.hoofd?'<span class="small">gedaan</span>':hk.map(([k,n])=>`<button class="btn" data-mode="${k}" aria-pressed="${S.modus===k}" ${legaal(k)?'disabled':''}>${n}</button>`).join('')}</div>
+  el.innerHTML=`<div class="acts"><div class="grp"><span class="small" style="width:70px">Hoofdactie</span>${S.extra?'<span class="small">+1 extra</span>':''}${S.hoofd?'<span class="small">gedaan</span>':hk.map(([k,n])=>`<button class="btn" data-mode="${k}" aria-pressed="${S.modus===k}" ${legaal(k)?'disabled':''}>${n}</button>`).join('')}</div>
    <div class="grp"><span class="small" style="width:70px">Gridactie</span>${S.grid?'<span class="small">gedaan</span>':`<button class="btn" data-mode="vloot" aria-pressed="${S.modus==='vloot'}">Beweeg een vloot</button><button class="btn" disabled>Scheepswerf</button>`}</div></div>
   <span class="spacer"></span>
   <div><div class="small" style="margin-bottom:2px">Jouw invloedskaarten (privé)</div><div class="hand">${(S.curtain?[]:f.hand).map((n,i,a)=>`<div class="card" style="--r:${(i-(a.length-1)/2)*7}deg" data-zoom="ik:${esc(n)}" tabindex="0"><span class="k">Invloed</span><b>${esc(n)}</b></div>`).join('')}</div></div>
