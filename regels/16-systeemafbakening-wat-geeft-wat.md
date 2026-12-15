@@ -11,6 +11,6 @@ Deze matrix bakent de bestaande bronnen af. P is beschikbare of vaste voorraad, 
 | **Upgrades / fiches / engines** | Ja — toegangspoort         | Nee                    | Soms               | Nee         | Nee        | Soms (rechts)                |
 | **Deep Space Reach**            | Indirect: T/D-ontwikkeling | Nee                    | Soms               | Nee         | Nee        | Nee                          |
 | **Permanente familie-effecten** | Nee                        | Nee                    | Soms               | Nee         | Ja         | Nee                          |
-| **VP**                          | Nee                        | Open                   | Soms               | Open        | Nee        | Ja (links)                   |
+| **VP**                          | Nee                        | Ja (laag 2 en 3)       | Soms               | Nee         | Nee        | Ja (links)                   |
 
 **GEWIJZIGD:** *Ten opzichte van de Systeemduiding (juni 2026): infrastructuur geeft wél ontwikkelingstokens (aan de koper), en missiekaarten zijn als zesde mechaniek toegevoegd.*

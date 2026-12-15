@@ -1,6 +1,6 @@
 # Voorstel: eindtelling en overwinningspunten (VP)
 
-**Status:** voorstel, geen besluit. Niets hieruit staat in `regels/` of `data/`.
+**Status:** verwerkt als TESTBASELINE in `regels/02` (15-12-2026). Dit document blijft de onderbouwing.
 **Datum:** 14-12-2026. **Auteur:** Claude. **Hoort bij:** Open procedure 6 (eindtelling/VP).
 **Rekenmodel:** `ontwerp/rekenmodellen/vp-model.py` (alleen standaardbibliotheek; `python3 vp-model.py --tafels 20000 --seed 1`).
 
