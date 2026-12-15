@@ -88,15 +88,18 @@ stap6(spel):
   rest = min(tekort, tegelonderhoud)
   aangewezen = []
   i = 0
-  zolang rest > 0 en aanwijsbaar(actief):
+  kandidaten = aanwijsbaar(actief)     # zonder Pompstation- en kaartbescherming
+  zolang rest > 0 en kandidaten:
       speler = posities[i mod aantal(posities)]
-      opties = [t in aanwijsbaar(actief) met level(t) <= rest]
-               of anders [laagste_level(aanwijsbaar(actief))]
-      t = speler.kies(opties); aangewezen += t; rest -= level(t); i += 1
+      opties = [t in kandidaten met level(t) <= rest]
+               of anders [laagste_level(kandidaten)]
+      t = speler.kies(opties)
+      aangewezen += t; kandidaten -= t; rest -= level(t); i += 1
   voor speler in beurtvolgorde:        # beschermen, vaste prijs
       voor t in speler.kies_bescherming(aangewezen):
-          betaal(speler, pot, level(t)); betaal(speler, gilde_of_pot, 1)
-          aangewezen -= t              # het levelgeld gaat direct op aan onderhoud
+          betaal(speler, onderhoud, level(t))   # direct als onderhoud betaald; pot blijft 0
+          betaal(speler, gilde_of_pot, 1)
+          aangewezen -= t
   zet_ondergelopen(aangewezen)
   als niveau == 3:
       als noodtoestand: einde_spel(collectief_verloren)

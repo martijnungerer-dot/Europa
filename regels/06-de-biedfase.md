@@ -27,8 +27,6 @@ GEPARKEERD — Gesloten factie-acties uitvoeren. Er bestaan op dit moment geen f
 
 - Bijdragen aan de missiekaart — linkerkant of rechterkant (§8).
 
-- Reparatie van ondergelopen infrastructuur.
-
 - Open factie-acties uitvoeren.
 
 - Ruilen met de gemeenschapspot (vaste conversie, geeft geen bijdragescore).
@@ -41,7 +39,7 @@ Open factiebod van 5 voor een Incentive — plaats een legaal bod als hoofdactie
 
 **Extra hoofdacties.** Een vloot die aankomt op een Safe Haven geeft de speler direct een extra hoofdactie (§11).
 
-Zonder hoofdactie: technische subacties volgens T (§10), Incentiveplaatsing tijdens de eigen beurt in elke fase (§14), en een passende invloedskaart volgens het eigen spelmoment. Voor gewone invloedskaartmomenten blijft maximaal één kaart per moment de voorlopige basis. In een gevecht speelt elke speler normaal hooguit één invloedskaart per gevechtsronde (§11). De algemene invloedkaartenpool vervalt.
+Zonder hoofdactie: technische subacties volgens T (§10), herstel van ondergelopen infrastructuur voor level + 2 aan de pot (§13; GEWIJZIGD 15-12-2026, stond eerder bij de open acties met hoofdactie), Incentiveplaatsing tijdens de eigen beurt in elke fase (§14), en een passende invloedskaart volgens het eigen spelmoment. Voor gewone invloedskaartmomenten blijft maximaal één kaart per moment de voorlopige basis. In een gevecht speelt elke speler normaal hooguit één invloedskaart per gevechtsronde (§11). De algemene invloedkaartenpool vervalt.
 
 **Open bod en gesloten biedingen — TESTBASELINE (besluit 6-10-2026, zie BESLUITEN.md)**
 
