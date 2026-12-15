@@ -18,4 +18,4 @@ Publieke Werken — vaste VP-opbrengst als herhaalbare P-besteding; huidige test
 
 **OPEN:** *De VP-richtingen voor Deep Space en familiebord zijn vastgelegd als ontwerpkader; concrete waardes, drempels en de eindtelling worden later uitgewerkt. Eventuele aanvullende VP-bronnen (bijv. via facties) zijn een open beslispunt.*
 
-Europa kan ook **collectief verloren** worden: wanneer de gemeenschapspot over meerdere opeenvolgende generaties het onderhoud niet dekt, is de kolonie niet langer levensvatbaar (zie §13).
+Europa kan ook **collectief verloren** worden: na een Catastrofe in het Noodprotocol ligt de Noodtoestand-marker open; volgt er een tweede Catastrofe voordat een generatie zonder tekort de marker weghaalt, dan is de kolonie niet langer levensvatbaar en wint niemand (§13).
