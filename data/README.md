@@ -20,5 +20,6 @@ Alle concrete spelinhoud als CSV-bestanden. Dit is **één bron voor twee doelen
 - **Elk record heeft een vast ID** (`OK-`, `IN-`, `MI-`, `WK-`, `FA-`). Dat ID verandert nooit, ook niet als de naam verandert.
 - **Kolom `status`:** `concept-v22` voor alles wat uit v22 komt. Later: `test`, `definitief`, `vervallen`.
 - **Kolom `afkoop`** (ontwikkelingskaarten, sinds 10-11-2026): afkoopprijs → bonus, zoals in Bijlage C.
+- **Kolom `factie`** (ontwikkelingskaarten en infrastructuur, sinds 15-12-2026): de factietag, als ID uit `facties.csv`, of leeg. Een kaart of tegel met een tag hoort thematisch bij die factie. Gebruik: bij factiegebonden verval van een Safe Haven werkt alles met die tag de volgende generatie 1 minder goed voor de geraakte spelers (`ontwerp/voorstel-hemellichamen-decks.md`, paragraaf 8). Niet elke kaart heeft een tag.
 - **Effecten staan nu nog als tekst.** Voor de digitale versie worden ze later omgezet naar een gestructureerde vorm die een computer kan uitvoeren. Dat gebeurt per kaart, als aparte taak.
 - **Airtable houdt de voortgang bij** (status, nodig voor test, tijd besteed). De inhoud van een kaart staat hier.
