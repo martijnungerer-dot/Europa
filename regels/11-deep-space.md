@@ -102,13 +102,17 @@ Het gevecht eindigt als een kant geen schepen meer heeft of terugtrekt. **Sneuve
 
 ## Terugtocht en nieuwe conflicten
 
-**GEWIJZIGD (15-12-2026, Martijn via chat):** *terugtrekken volgt beweging, niet Reach. Een terugtrekkende vloot zet één stap terug. Eerder ging zij naar een vak naar keuze in de direct lagere laag (besluit 14-12-2026); dat vervalt.*
+**GEWIJZIGD (15 en 16-12-2026, Martijn via chat):** *terugtrekken volgt beweging, niet Reach, en gaat alleen via ontdekte vakjes. Eerder ging een terugtrekkende vloot naar een vak naar keuze in de direct lagere laag (besluit 14-12-2026); dat vervalt. Ook de versie van 15-12-2026 (altijd één stap, hyperlanes niet nodig) vervalt.*
 
-De overlevende schepen van een terugtrekkende vloot blijven als vloot bijeen, tenzij een effect splitsing toestaat. De vloot zet **één stap terug**: naar een aangrenzend vak in de **rij eronder**, de richting van de Dokring (recht of diagonaal). Dat vak kan in dezelfde laag liggen of in de laag eronder. Vanaf de onderste rij van laag 2 komt de vloot in de Dokring. Terugtrekken kost geen extra schip; schade die al op de schepen ligt, blijft liggen.
+De overlevende schepen van een terugtrekkende vloot blijven als vloot bijeen, tenzij een effect splitsing toestaat. Terugtrekken kost geen extra schip; schade die al op de schepen ligt, blijft liggen.
 
-Staat op dat vak een vloot van een andere speler in laag 2 of 3, dan begint onmiddellijk een nieuw gevecht. De terugtrekkende vloot is aanvaller, de aanwezige vloot verdediger. De cascade eindigt uiterlijk in de Dokring, waar niet wordt gevochten. Daarna wordt de oorspronkelijke actie hervat.
+**Hoe ver.** De vloot trekt terug met **hooguit haar snelheid** in stappen. Elke stap gaat naar een aangrenzend vak in de **rij eronder**, de richting van de Dokring (recht of diagonaal). Dat vak kan in dezelfde laag liggen of in de laag eronder; vanaf de onderste rij van laag 2 komt de vloot in de Dokring. De terugtrekkende speler kiest de route en waar hij stopt.
 
-De terugtrekkende speler kiest het vak. BESLOTEN (16-12-2026, Martijn via chat) — **Terugtrekken gaat alleen via ontdekte vakjes.** Het vak waarnaar de vloot terugtrekt, moet een kaart hebben, en de stap volgt een actieve hyperlane tussen beide kaarten, zoals bij gewoon bewegen. Een leeg vakje is geen weg terug, ook al staan daar alle 8 hyperlanes open. Vanaf de onderste rij van laag 2 kan het altijd: de Dokring heeft altijd kaarten met alle 8 hyperlanes open. OPEN — Wat gebeurt er als er in de rij eronder geen ontdekt vak via een actieve hyperlane bereikbaar is?
+**Alleen via ontdekte vakjes.** Elk vak op de route moet een kaart hebben, en elke stap volgt een actieve hyperlane tussen beide kaarten, zoals bij gewoon bewegen. Een leeg vakje is geen weg terug, ook al staan daar alle 8 hyperlanes open. De Dokring heeft altijd kaarten met alle 8 hyperlanes open.
+
+**Geen weg terug: doorvechten.** Is er geen ontdekt vak in de rij eronder via een actieve hyperlane bereikbaar, dan kan de vloot niet terugtrekken en gaat het gevecht door. Dat geldt ook als de aanvaller geen schip heeft gedood en dus terug zou moeten trekken (stap 6).
+
+**Terugtrekken op een vijand.** Een vak met een vloot van een andere speler in laag 2 of 3 kan niet worden gepasseerd (blokkade). Eindigt de terugtocht daar, dan begint onmiddellijk een nieuw gevecht. De terugtrekkende vloot is aanvaller, de aanwezige vloot verdediger. In dat gevecht mag de vloot alleen verder terugtrekken met de **stappen die nog over zijn** van haar snelheid. Zijn die op, dan kan zij niet meer terugtrekken en wordt er gevochten **tot een kant geen schepen meer heeft**. De cascade eindigt uiterlijk in de Dokring, waar niet wordt gevochten. Daarna wordt de oorspronkelijke actie hervat.
 
 ## Schade en herstel
 
