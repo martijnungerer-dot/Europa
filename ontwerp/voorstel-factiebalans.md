@@ -20,7 +20,7 @@ Alles staat in geldwaarde volgens §3: 1 materiaal = 2, 1 losse invloed = 3, 1 V
 | Aanname | Waarde | Waarom |
 |---|---|---|
 | Ontwikkelingstoken (T, D, I) | 6,25 | Gebruik 4 (zo geprijsd in het hemellichamen-voorstel) plus spoor-VP: ±0,5 VP per token vanaf niveau 4 (§2), in de helft van de gevallen gehaald (2,25) |
-| G-token | via inkomen | +2 G levert extra inkomen in de huidige en alle volgende statusfases (tokens tellen direct, §4; inkomen in stap 5) plus spoor-VP: 14,5 in generatie 1, 16,5 in generatie 2 en 3, 14,5 in generatie 4, 10,5 in generatie 5 |
+| G-token | via inkomen | +2 G levert extra inkomen in de huidige en alle volgende statusfases (tokens tellen direct, §4; inkomen in stap 5) plus spoor-VP: 14,5 in generatie 1, 16,5 in generatie 2 en 3, 14,5 in generatie 4, 10,5 in generatie 5. Ook het losse G-token van de Prospecteerders (3e plaats) gaat via inkomen |
 | Invloedskaart | 3 | Ongeveer één losse invloed; kaarten zijn nog niet geprijsd |
 | Tijdelijke P | 6 | P-referentie is 9, maar deze is tijdelijk en vraagt een hoofdactie om te gebruiken |
 | Een gewone hoofdactie | 3 | Ruwe schatting; zie gevoeligheid in paragraaf 4 |
@@ -30,12 +30,14 @@ Een Actie die zelf een hoofdactie kost (Corporatiekaart, Verkenningsmissie, Tech
 
 ## 3. Waarde per plaats
 
+Gemiddeld over generatie 1 t/m 4. Daarna volgt nog een biedfase, dus abilities en gewonnen Acties zijn bruikbaar. Generatie 5 staat apart in paragraaf 4.
+
 | Factie | 1e plaats | 2e plaats | 3e plaats | Verschil 1e − 2e | Grootste posten 1e plaats |
 |---|---|---|---|---|---|
 | **Kolonistenraad** | **46** | 6 | 3 | **40** | Europa Verenigd (31), tijdelijke P (6) |
 | **Denktank** | 33 | 19 | 2 | 14 | Direct: 3 tokens (19), Technological Prowess (6) |
-| **Corporatie** | 26 | 14 | 1 | 11 | +2 G (±14), Direct: 4 geld + 2 invloed (10) |
-| **Prospecteerders** | 24 | 9 | 6 | 14 | Indirect: 2 tokens (12,5), Direct (6) |
+| **Corporatie** | 27 | 16 | 1 | 11 | +2 G (±15,5), Direct: 4 geld + 2 invloed (10) |
+| **Prospecteerders** | 24 | 9 | 7 | 14 | Indirect: 2 tokens (12,5), Direct (6) |
 | **Technisch Gilde** | **19** | 7 | 3 | 12 | Twee Gilde-acties (7), Direct (9) |
 
 ## 4. Opbrengst per ingezette eenheid
@@ -46,11 +48,21 @@ Inzet = geld + hoofdacties (munten 5, 3, 1; een bod van 8 kost twee hoofdacties)
 |---|---|---|---|---|---|---|---|---|
 | Kolonistenraad | 11,5 | 7,6 | 5,7 | 3,3 | 2,9 | 2,1 | 1,9 | **25 (maximum)** |
 | Denktank | 8,2 | 5,5 | 4,1 | 2,3 | 2,0 | 1,5 | 1,4 | 20 |
-| Corporatie | 6,5 | 4,3 | 3,2 | 1,9 | 1,6 | 1,2 | 1,1 | 15 |
+| Corporatie | 6,7 | 4,5 | 3,4 | 1,9 | 1,7 | 1,2 | 1,1 | 15 |
 | Prospecteerders | 5,9 | 3,9 | 2,9 | 1,7 | 1,5 | 1,1 | 1,0 | 13 |
 | Technisch Gilde | 4,8 | 3,2 | 2,4 | 1,4 | 1,2 | 0,9 | 0,8 | 10 |
 
-**Een rang met één munt.** Inzet 4 (1 geld en een hoofdactie). De 2e plaats levert dan 1,6 (Kolonistenraad) tot 4,7 keer (Denktank) de inzet op, bij de Corporatie 3,6 keer. Een 3e plaats is alleen bij de Prospecteerders de inzet waard (1,6 keer); elders 0,2 tot 0,8 keer.
+**Een rang met één munt.** Inzet 4 (1 geld en een hoofdactie). De 2e plaats levert dan 1,6 (Kolonistenraad) tot 4,7 keer (Denktank) de inzet op, bij de Corporatie 3,9 keer. Een 3e plaats is alleen bij de Prospecteerders de inzet waard (1,8 keer); elders 0,2 tot 0,8 keer.
+
+**Generatie 5.** Na de statusfase van generatie 5 eindigt het spel (§2). Abilities en gewonnen Acties zijn dan niet meer te gebruiken; ontwikkelingstokens tellen alleen nog als spoor-VP. Europa Verenigd volgt in dezelfde statusfase (stap 7c) en blijft dus heel.
+
+| Factie | 1e plaats | 2e plaats | 3e plaats | Bij bod 5 |
+|---|---|---|---|---|
+| Kolonistenraad | 33 | 2 | 0 | 4,1× |
+| Corporatie | 14 | 10 | 0 | 1,8× |
+| Denktank | 7 | 7 | 0 | 0,8× |
+| Prospecteerders | 6 | 2 | 5 | 0,8× |
+| Technisch Gilde | 2 | 0 | 0 | 0,3× |
 
 **Gevoeligheid.** Is een hoofdactie 0 waard, dan levert een winnend bod van 5 3,9 (Gilde) tot 9,2 keer (Kolonistenraad) de inzet op; bij 5 per hoofdactie 1,9 tot 4,6 keer. De rangorde van de facties verandert niet.
 
@@ -60,9 +72,9 @@ Inzet = geld + hoofdacties (munten 5, 3, 1; een bod van 8 kost twee hoofdacties)
 2. **De Kolonistenraad is veruit het sterkst** (46, bijna anderhalf keer de Denktank). Bijna alles zit in Europa Verenigd: 2 tot 4 VP per generatie, over vijf generaties ±10 tot 20 VP, een derde tot de helft van een winnende score. De 2e en 3e plaats zijn bijna niets waard (4 en 3). Gevolg: winner takes all en een bieddoorloop tot het maximum van 25 blijft rendabel.
 3. **Het Technisch Gilde is het zwakst aan de top** (19). De Corporatie zit in het midden (26) dankzij +2 G; de Corporatiekaart zelf levert weinig op (±3,4 bruto, ongeveer gelijk aan een gewone hoofdactie).
 4. **De 2e plaats van Denktank en Corporatie is gunstig** (19 en 14, ruim de helft van de 1e plaats). Het verschil met winnen is daar relatief klein.
-5. **Eén munt koopt vaak een 2e plaats.** Met vijf facties en drie tot vijf spelers hebben veel facties minder dan drie bieders; dan geeft een bod van 1 een gegarandeerde rang. Inclusief de hoofdactie levert een 2e plaats voor één munt 1,6 tot 4,7 keer de inzet op (Denktank 4,7, Corporatie 3,6). Een 3e plaats voor één munt loont alleen bij de Prospecteerders.
+5. **Eén munt koopt vaak een 2e plaats.** Met vijf facties en drie tot vijf spelers hebben veel facties minder dan drie bieders; dan geeft een bod van 1 een gegarandeerde rang. Inclusief de hoofdactie levert een 2e plaats voor één munt 1,6 tot 4,7 keer de inzet op (Denktank 4,7, Corporatie 3,9). Een 3e plaats voor één munt loont alleen bij de Prospecteerders.
 6. **Factiegebonden verval kost weinig en treft het Gilde het meest.** Alleen twee Safe Havens (S2-03 Gilde, S2-04 Prospecteerders) kunnen een factie verzwakken. Wie op de Prospecteerders biedt en vooral op het grid speelt, merkt er niets van (regel E: het grid valt erbuiten). Wie op het Gilde biedt, is volledig geraakt (Noodreparatie, Gilde-acties en getagde kaarten). Verwachte kosten zijn klein (geschat minder dan 1 geld per generatie), maar het maakt het Gilde iets zwakker dan in de tabel.
-7. **De waarde verschuift met de generatie.** +2 G daalt van ±16,5 in generatie 2 en 3 naar ±10,5 in generatie 5 (dan alleen nog één inkomen plus spoor-VP); Europa Verenigd (VP) blijft constant. Late generaties maken de Kolonistenraad dus relatief nog sterker.
+7. **De waarde verschuift met de generatie.** +2 G daalt van ±16,5 in generatie 2 en 3 naar ±10,5 in generatie 5; Europa Verenigd (VP) blijft constant. In generatie 5 zijn alleen de Kolonistenraad (4,1 keer) en de Corporatie (1,8 keer) een bod van 5 nog waard; Denktank, Prospecteerders en Gilde leveren dan minder op dan de inzet. De laatste biedfase wordt zo een strijd om de Kolonistenraad.
 8. **Tekstpunt in §7.** Bij de Corporatie staat "+2 geldontwikkeling — verhoogt het inkomen in de volgende statusfase", terwijl tokens volgens §4 direct tellen en het inkomen in stap 5 van dezelfde statusfase komt. Dit model volgt §4 en §5; met de lezing van §7 valt één inkomen weg (±2 tot 6 minder).
 
 Een kanttekening: een veiling corrigeert zichzelf deels. Een sterke factie trekt hogere biedingen en een zwakke wordt goedkoop gewonnen. Ongelijke beloningen zijn dus geen ramp, maar ze bepalen wel waar het geld naartoe gaat: in dit model bijna elke generatie een biedoorlog om de Kolonistenraad, en goedkope rangen elders.
@@ -92,7 +104,14 @@ Een kanttekening: een veiling corrigeert zichzelf deels. Een sterke factie trekt
 
 **Aanbeveling: B.** Eén eenvoudige regel voor alle facties; C lost alleen de Corporatie op. De 3e plaats voor één munt loont nu al nauwelijks en kan blijven.
 
-### Keuze 4. Het richtpunt in §15
+### Keuze 4. Generatie 5
+
+- **A. Laten.** In de laatste generatie is bieden vooral politiek: de strijd om Europa Verenigd is een passende finale.
+- **B. Eindwaarde geven.** In generatie 5 leveren gewonnen Acties en abilities bij de factieresolutie direct een vaste vergoeding op (bijvoorbeeld 1 VP voor de 1e plaats bij Denktank, Prospecteerders en Gilde).
+
+**Aanbeveling: A**, en meten in de playtest of spelers in generatie 5 nog op andere facties bieden.
+
+### Keuze 5. Het richtpunt in §15
 
 - **A. Beloningen verlagen** tot een winnend bod van ±4–5 weer klopt (ongeveer halveren).
 - **B. Richtpunt aanpassen naar ±8–12** (twee of drie biedacties) en de beloningen laten.
