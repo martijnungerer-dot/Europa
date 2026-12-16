@@ -261,12 +261,15 @@ function misVers(i){
   if(S.mis.vers[i])return toast('Deze versneller is al gebruikt.');if(!kanHoofd())return toast('Je hoofdactie is al gebruikt.');if(F().geld<versPrijs(i))return toast('Je hebt te weinig geld.');
   doe(()=>{neemHoofd();F().geld-=versPrijs(i);S.pot+=versPrijs(i);S.mis.geld+=versPrijs(i);S.mis.vers[i]=cur();log(`${F().naam} gebruikt de versneller ${D.MIS.v[i].split(' — ')[0]}.`,'h')})}
 const isWerf=id=>INF[id].naam==='Scheepswerf';
+// Gekochte schepen komen altijd in de Dokring (§9, §11): een onvolledige vloot in de basis of de Dokring, of een nieuwe vloot als de limiet het toelaat.
+const werfVloot=()=>S.vloten.find(v=>v.fam===cur()&&v.s.length<3&&v.pos!=='basis'&&v.pos[0]===0)||S.vloten.find(v=>v.fam===cur()&&v.s.length<3&&v.pos==='basis');
+const werfNieuw=()=>S.vloten.filter(v=>v.fam===cur()).length<maxVloten(F());
 function infraSoort(id){const t=INF[id],st=S.infra[id];if(!st||!st.eig)return null;if(isWerf(id))return 'g';if(t.act)return 'h';return null}
-function kanInfra(id){const s=infraSoort(id);if(s==='g')return !S.grid&&F().geld>=2&&F().mat>=1&&S.vloten.some(v=>v.fam===cur()&&v.s.length<3);if(s==='h')return kanHoofd()&&F().P>=1&&!S.infra[id].gebruikt;return false}
+function kanInfra(id){const s=infraSoort(id);if(s==='g')return !S.grid&&F().geld>=2&&F().mat>=1&&!!(werfVloot()||werfNieuw());if(s==='h')return kanHoofd()&&F().P>=1&&!S.infra[id].gebruikt;return false}
 function infra(id){
   const t=INF[id];if(!infraSoort(id))return toast(S.infra[id].eig?'Deze tegel heeft geen actie die je nu kunt doen.':'Deze tegel is nog niet gebouwd. Bouwen kan in de statusfase.');
   if(!kanInfra(id))return toast('Dat kan nu niet: je actie is al gebruikt of je kunt de kosten niet betalen.');
-  if(isWerf(id))return doe(()=>{S.grid=true;F().geld-=2;F().mat-=1;let v=S.vloten.find(v=>v.fam===cur()&&v.s.length<3);v.s.push('2-1');if(v.pos==='basis')v.pos=[0,1];log(`${F().naam} koopt een Aanvaller (2-1) op de Scheepswerf; de vloot ligt in de Dokring.`,'g')});
+  if(isWerf(id))return doe(()=>{S.grid=true;F().geld-=2;F().mat-=1;let v=werfVloot();if(!v){v={id:'w'+Date.now(),fam:cur(),pos:[0,1],s:[]};S.vloten.push(v)}v.s.push('2-1');if(v.pos==='basis')v.pos=[0,1];log(`${F().naam} koopt een Aanvaller (2-1) op de Scheepswerf; de vloot ligt in de Dokring.`,'g')});
   doe(()=>{neemHoofd();F().P--;S.infra[id].gebruikt=true;log(`${F().naam} activeert ${t.naam} met 1 P.`,'h')})}
 function kiesVloot(id){const v=S.vloten.find(x=>x.id===id);if(v.fam!==cur())return zoom('vl',id);S.sel=S.sel===id?null:id;if(S.view!=='grid')S.view='grid';render()}
 function beweeg(doel){
