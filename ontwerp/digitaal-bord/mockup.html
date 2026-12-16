@@ -291,7 +291,7 @@ function eenmalig(){if(F().gebruikt)return toast('Je hebt dit effect al gebruikt
 let bezig=false;
 function eindeBeurt(){
   if(bezig)return;
-  UNDO=[];S.afgedekt=true;S.sel=null;S.munt=null;S.hoofd=false;S.grid=false;S.extra=0;S.nieuw=null;
+  clearTimeout(wacht);UNDO=[];S.afgedekt=true;S.sel=null;S.munt=null;S.hoofd=false;S.grid=false;S.extra=0;S.nieuw=null;
   for(const id in S.infra)delete S.infra[id].gebruikt;
   log(`${F().naam} beëindigt de beurt.`,'h');
   if(S.beurt<3){S.beurt++;render();return beurtVenster()}
@@ -528,7 +528,7 @@ document.addEventListener('click',e=>{
   if(u){const n=u.nextElementSibling;if(n&&n.classList.contains('uitleg'))n.remove();else u.insertAdjacentHTML('afterend',`<div class="uitleg">${esc(u.dataset.u)}</div>`);return}
   const el=e.target.closest('[data-k]');if(!el)return;
   const k=el.dataset.k,id=el.dataset.i,inV=!!el.closest('#laag');
-  clearTimeout(wacht);wacht=setTimeout(()=>enkel(k,id,inV),k==='wissel'?0:240)});
+  clearTimeout(wacht);wacht=setTimeout(()=>{if(!S.afgedekt)enkel(k,id,inV)},k==='wissel'?0:240)});
 document.addEventListener('dblclick',e=>{const el=e.target.closest('[data-k]');if(!el)return;clearTimeout(wacht);$('tip').style.display='none';dubbel(el.dataset.k,el.dataset.i)});
 document.addEventListener('mousemove',e=>{
   const t=$('tip'),el=e.target.closest&&e.target.closest('[data-k]');
