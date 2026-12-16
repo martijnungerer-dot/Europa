@@ -6,15 +6,19 @@ Deep Space combineert drie strategische lagen: **vlootbeheer** (hoeveel vloten e
 
 ## Het grid
 
-Het grid bestaat uit drie **rijen (lagen)**.
+**GEWIJZIGD (15-12-2026, Martijn via chat):** *het grid is drie vakjes breed en de lagen liggen boven elkaar, elk met een eigen aantal rijen. Eerder was elke laag één rij naast elkaar, met N + 2 en N + 5 vakjes. Het aantal vakjes hangt niet meer van het aantal spelers af; het maximale aantal hemellichamen per laag wel.*
 
-| **Laag** | **Vakjes** | **Hemellichamen** | **Karakter** |
+Het grid is **drie vakjes breed en zes rijen diep**. De drie **lagen** liggen boven elkaar, gezien vanaf de basis:
+
+| **Laag** | **Rijen × vakjes** | **Hemellichamen** | **Karakter** |
 |---|---|---|---|
-| **Laag 1 — De Dokring** | 3 | 3, gelegd bij de opzet; ze blijven het hele spel liggen | Neutraal: geen gevechten, geen blokkades. Vloten van alle spelers mogen samen op één vak staan. Claims zijn exclusief: wie het eerst aankomt, claimt. |
-| **Laag 2 — Strategische Zone** | N + 2 | max N + 2 (worden ontdekt) | Vloten van verschillende spelers kunnen niet samen op één vak staan. |
-| **Laag 3 — De Wilde Grens** | N + 5 | max N + 5 (worden ontdekt) | Grootste beloningen, chokepoints, hoog risico. |
+| **Laag 1 — De Dokring** | 1 × 3 = 3 | 3, gelegd bij de opzet; ze blijven het hele spel liggen | Neutraal: geen gevechten, geen blokkades. Vloten van alle spelers mogen samen op één vak staan. Claims zijn exclusief: wie het eerst aankomt, claimt. |
+| **Laag 2 — Strategische Zone** | 2 × 3 = 6 | max N + 2, hooguit 6 (worden ontdekt) | Vloten van verschillende spelers kunnen niet samen op één vak staan. |
+| **Laag 3 — De Wilde Grens** | 3 × 3 = 9 | max N + 5, hooguit 9 (worden ontdekt) | Grootste beloningen, chokepoints, hoog risico. |
 
-N = aantal spelers. Bij 4 spelers: 3 + 6 + 9 = 18 vakjes.
+N = aantal spelers. Het grid heeft **altijd 3 + 6 + 9 = 18 vakjes**, bij elk aantal spelers. De Dokring grenst aan de bases; daarboven liggen de twee rijen van laag 2 en daarboven de drie rijen van laag 3. Wie naar de achterste rij van laag 3 wil, moet dus door alle rijen heen.
+
+**Niet elk vakje krijgt een hemellichaam.** Het maximum per laag hangt af van het aantal spelers: bij 3 spelers liggen er tegelijk hooguit 5 hemellichamen in laag 2 en 8 in laag 3, bij 4 spelers 6 en 9 (het hele grid). TESTBASELINE (15-12-2026) — Ligt het maximum van een laag er al, dan kan in die laag niet worden ontdekt tot er een kaart is verdwenen. Safe Havens tellen mee voor het maximum.
 
 **De Dokring.** De Dokring heeft een eigen deck van 5 kaarten. Bij de opzet worden er 3 getrokken en op de drie vakjes gelegd; zij blijven het hele spel liggen. Zo start elk spel een beetje anders, maar biedt het wel houvast. Een Safe Haven kan onder de drie zijn, maar hoeft niet (zie Safe Haven).
 
@@ -22,7 +26,8 @@ N = aantal spelers. Bij 4 spelers: 3 + 6 + 9 = 18 vakjes.
 
 ## Reach — tot welke laag je komt
 
-- Reach bepaalt de hoogste laag waarin een vloot mag bewegen, eindigen of vechten.
+- Reach bepaalt de hoogste laag waarin een vloot mag bewegen, eindigen of vechten. Reach 2 geeft toegang tot beide rijen van laag 2, Reach 3 tot alle drie de rijen van laag 3.
+- **Reach is geen beweging.** Reach zegt in welke laag een vloot mag komen; de snelheid zegt hoeveel stappen zij per beweging zet. Een laag heeft meerdere rijen, dus een vloot met snelheid 1 heeft meerdere bewegingen nodig om door een laag heen te komen.
 - **Reach 1** vanaf de start; **Reach 2 bij T ≥ 3 én D ≥ 2**; **Reach 3 bij T ≥ 6 én D ≥ 4**. Drempels gelden zodra de sporen ze halen. Lagere lagen blijven toegankelijk.
 
 ## Schepen en vloten
@@ -69,7 +74,7 @@ In elke beurt doet een speler naast zijn hoofdactie **één gridactie** (§6). D
 ## Snelheid en bewegen
 
 - **Snelheid geldt per vloot. De basissnelheid is 1.** Het traagste schip bepaalt de snelheid van de vloot. Snelheidsupgrades (Snelle Reactieprotocollen, InterJovian Motion Systems L1–L3) geven elk +1 voor al je vloten en stapelen: met alle drie is de snelheid maximaal 4. Tijdelijke bonussen (bijvoorbeeld de Prospecteerders) komen daar bovenop.
-- Een vloot beweegt via actieve hyperlanes. Elk vakje heeft maximaal **8 verbindingen**: links, rechts, boven, onder en de vier diagonalen.
+- Een vloot beweegt via actieve hyperlanes. Elk vakje heeft maximaal **8 verbindingen**: links, rechts, boven, onder en de vier diagonalen. Dat geldt binnen een laag en over de grens tussen twee lagen: de bovenste rij van een laag grenst aan de onderste rij van de volgende.
 - Elke hemellichaamkaart toont welke hyperlanes actief zijn: **Dokring altijd alle 8**, **laag 2: 5–8**, **laag 3: 1–8**. Twee vakjes zijn alleen verbonden als **beide kaarten** een aansluitende hyperlane tonen. **Lege vakjes** hebben alle 8 open: erlangs bewegen en erop eindigen mag, claimen niet.
 - **Ontdekken:** eindigt je beweging op een leeg vakje, dan mag je als onderdeel van dezelfde gridactie de bovenste kaart van het laagdeck van die rij trekken en daar leggen. Je vloot is direct aanwezig.
 - **Blokkades:** een vak met vijandelijke schepen kan niet worden gepasseerd, behalve in de Dokring en behalve met effecten zoals de Whisperdrive. Je mag er wel je beweging eindigen om aan te vallen.
@@ -97,11 +102,17 @@ Het gevecht eindigt als een kant geen schepen meer heeft of terugtrekt. **Sneuve
 
 ## Terugtocht en nieuwe conflicten
 
-De overlevende schepen van een terugtrekkende vloot blijven als vloot bijeen, tenzij een effect splitsing toestaat. De vloot gaat naar een positie in de **direct lagere laag**: 3 → 2 of 2 → Dokring. Terugtrekken kost geen extra schip; schade die al op de schepen ligt, blijft liggen.
+**GEWIJZIGD (15 en 16-12-2026, Martijn via chat):** *terugtrekken volgt beweging, niet Reach, en gaat alleen via ontdekte vakjes. Eerder ging een terugtrekkende vloot naar een vak naar keuze in de direct lagere laag (besluit 14-12-2026); dat vervalt. Ook de versie van 15-12-2026 (altijd één stap, hyperlanes niet nodig) vervalt.*
 
-Staat op die positie een vloot van een andere speler in laag 2, dan begint onmiddellijk een nieuw gevecht. De terugtrekkende vloot is aanvaller, de aanwezige vloot verdediger. De cascade eindigt in de Dokring, waar niet wordt gevochten. Daarna wordt de oorspronkelijke actie hervat.
+De overlevende schepen van een terugtrekkende vloot blijven als vloot bijeen, tenzij een effect splitsing toestaat. Terugtrekken kost geen extra schip; schade die al op de schepen ligt, blijft liggen.
 
-Elke positie in de direct lagere laag is bereikbaar; de terugtrekkende speler kiest. Hyperlanes zijn hiervoor niet nodig. Terugtocht is geen beweging en er is geen aparte noodroute of automatische basisvlucht (besloten 14-12-2026, via chat).
+**Hoe ver.** De vloot trekt terug met **hooguit haar snelheid** in stappen. Elke stap gaat naar een aangrenzend vak in de **rij eronder**, de richting van de Dokring (recht of diagonaal). Dat vak kan in dezelfde laag liggen of in de laag eronder; vanaf de onderste rij van laag 2 komt de vloot in de Dokring. De terugtrekkende speler kiest de route en waar hij stopt.
+
+**Alleen via ontdekte vakjes.** Elk vak op de route moet een kaart hebben, en elke stap volgt een actieve hyperlane tussen beide kaarten, zoals bij gewoon bewegen. Een leeg vakje is geen weg terug, ook al staan daar alle 8 hyperlanes open. De Dokring heeft altijd kaarten met alle 8 hyperlanes open.
+
+**Geen weg terug: doorvechten.** Is er geen ontdekt vak in de rij eronder via een actieve hyperlane bereikbaar, dan kan de vloot niet terugtrekken en gaat het gevecht door. Dat geldt ook als de aanvaller geen schip heeft gedood en dus terug zou moeten trekken (stap 6).
+
+**Terugtrekken op een vijand.** Een vak met een vloot van een andere speler in laag 2 of 3 kan niet worden gepasseerd (blokkade). Eindigt de terugtocht daar, dan begint onmiddellijk een nieuw gevecht. De terugtrekkende vloot is aanvaller, de aanwezige vloot verdediger. In dat gevecht mag de vloot alleen verder terugtrekken met de **stappen die nog over zijn** van haar snelheid. Zijn die op, dan kan zij niet meer terugtrekken en wordt er gevochten **tot een kant geen schepen meer heeft**. De cascade eindigt uiterlijk in de Dokring, waar niet wordt gevochten. Daarna wordt de oorspronkelijke actie hervat.
 
 ## Schade en herstel
 
@@ -166,7 +177,7 @@ Non-kaarten voegen een ontwikkelingskaart of event toe aan de tijdlijn, of zijn 
 
 - **Lege stapel:** wie zou moeten ontdekken, trekt niets. Er wordt niet geschud.
 - **"Trek 2, kies 1"** (zoals Verkenner Solveig en het Diepteboorstation): de niet-gekozen kaart gaat onder de stapel.
-- **Kaarten liggen rechtop;** draaien mag niet. N is de richting van de hogere laag, Z die van de Dokring.
+- **Kaarten liggen rechtop;** draaien mag niet. N is de richting weg van de Dokring (de rij erboven), Z die van de Dokring (de rij eronder).
 - **Opbrengst:** laag-2-kaarten met VP geven 1 VP plus 2 tot 4 geldwaarde; zonder VP 7 tot 8. Laag-3-kaarten geven 3 VP (op 5 van de 6) plus een kleine opbrengst en een unieke actiebonus. Elk hemellichaam in laag 2 en 3 geeft 2 geld aan de pot, eenmalig bij inname (de potwaarde, §12).
 
 Alle getrokken kaarten zijn direct openbaar. Een hemellichaamkaart toont links de bonus voor de winnende speler en rechts de potwaarde die bij inname eenmalig naar de gemeenschapspot gaat.
