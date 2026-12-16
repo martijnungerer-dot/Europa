@@ -214,6 +214,12 @@ const kaartOp=p=>p==='basis'?null:HM[S.cel[p[0]][p[1]]]||null;
 const vlotenOp=p=>S.vloten.filter(v=>sleutel(v.pos)===sleutel(p));
 const laneOpen=(p,d)=>{const k=kaartOp(p);return !k||k.lanes==='Alle 8'||k.lanes.split(/,\s*/).includes(d)};
 const voldoet=(f,vw)=>[...String(vw).matchAll(/([TDGI])\s*≥\s*(\d+)/g)].every(m=>f[m[1]]>=+m[2]);
+const isVol=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+function volledig(){
+  const klaar=()=>render(),mis=()=>toast('Volledig scherm lukt hier niet. Open de mockup in een eigen tabblad en druk op F11 (Mac: Ctrl+Cmd+F).');
+  try{const e=document.documentElement,f=isVol()?(document.exitFullscreen||document.webkitExitFullscreen):(e.requestFullscreen||e.webkitRequestFullscreen);
+    if(!f)return mis();Promise.resolve(f.call(isVol()?document:e)).then(klaar,mis)}catch(x){mis()}}
+document.addEventListener('fullscreenchange',()=>render());document.addEventListener('webkitfullscreenchange',()=>render());
 function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2800)}
 
 // ---------- beweging op het grid ----------
@@ -436,7 +442,9 @@ function render(){
     <h4>Reach</h4><div class="r" data-u="Reach bepaalt tot welke laag je vloten mogen komen.">Reach 2 bij T 3 en D 2 · Reach 3 bij T 6 en D 4</div>
     <h4>Bediening</h4><div class="r" data-u="Dit werkt overal hetzelfde. Alleen als er nieuwe informatie vrijkomt, zoals een kaart van een stapel, vraagt het spel om bevestiging. Al het andere kun je in je beurt ongedaan maken.">Aanwijzen: kort · klikken: vergroten · dubbelklikken: doen</div></div></div>
    <div class="hang"><div class="kop" data-k="log">Logboek</div><div class="paneel">${S.log.slice(-6).reverse().map(x=>`<div class="kl" style="padding:2px 0">${esc(x.t)}</div>`).join('')}<div class="kl dim" style="margin-top:6px">Klik op Logboek voor alles.</div></div></div>
-   <div class="kop" data-k="inst" style="padding:5px 10px;border:1px solid var(--lijn);border-radius:6px;cursor:pointer">Instellingen</div>`;
+   <div class="kop" data-k="inst" style="padding:5px 10px;border:1px solid var(--lijn);border-radius:6px;cursor:pointer">Instellingen</div>
+   <button id="vol" style="padding:5px 10px">${isVol()?'Venster':'Volledig scherm'}</button>`;
+  $('vol').onclick=volledig;
   // families: de anderen in beurtvolgorde, de eigen familie als laatste
   const volg=S.volgorde.filter(k=>k!==me).concat(me);
   $('fams').innerHTML=volg.map(k=>{const x=S.fam[k];return `<div class="fam ${k===me?'beurt':''}" style="--k:${KLEUR[k]}" data-k="fam" data-i="${k}">
