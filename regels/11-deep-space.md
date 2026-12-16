@@ -108,7 +108,7 @@ De overlevende schepen van een terugtrekkende vloot blijven als vloot bijeen, te
 
 Staat op dat vak een vloot van een andere speler in laag 2 of 3, dan begint onmiddellijk een nieuw gevecht. De terugtrekkende vloot is aanvaller, de aanwezige vloot verdediger. De cascade eindigt uiterlijk in de Dokring, waar niet wordt gevochten. Daarna wordt de oorspronkelijke actie hervat.
 
-De terugtrekkende speler kiest het vak. TESTBASELINE (15-12-2026) — Hyperlanes zijn voor deze stap niet nodig, zodat terugtrekken altijd kan; er is geen aparte noodroute of automatische basisvlucht. OPEN — Martijn beslist of de stap wel een actieve hyperlane vraagt.
+De terugtrekkende speler kiest het vak. BESLOTEN (16-12-2026, Martijn via chat) — **Terugtrekken gaat alleen via ontdekte vakjes.** Het vak waarnaar de vloot terugtrekt, moet een kaart hebben, en de stap volgt een actieve hyperlane tussen beide kaarten, zoals bij gewoon bewegen. Een leeg vakje is geen weg terug, ook al staan daar alle 8 hyperlanes open. Vanaf de onderste rij van laag 2 kan het altijd: de Dokring heeft altijd kaarten met alle 8 hyperlanes open. OPEN — Wat gebeurt er als er in de rij eronder geen ontdekt vak via een actieve hyperlane bereikbaar is?
 
 ## Schade en herstel
 
