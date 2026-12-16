@@ -16,7 +16,11 @@ GELD = 1
 MATERIAAL = 2          # §3
 INVLOED = 3            # §3, losse invloed
 VP = 9                 # §3 / §15
-TOKEN = 4              # ontwikkelingstoken (hemellichamen-voorstel: 2 tokens ≈ 8)
+TOKEN_GEBRUIK = 4      # gebruikswaarde ontwikkelingstoken T/D/I (hemellichamen-voorstel: 2 tokens ≈ 8)
+# Spoor-VP bij de eindtelling (§2): 1 VP per twee niveaus vanaf niveau 4, dus ±0,5 VP per
+# token, maar alleen als de speler die niveaus haalt; aanname: in de helft van de gevallen.
+SPOOR_VP_PER_TOKEN = 0.5 * 9 * 0.5
+TOKEN = TOKEN_GEBRUIK + SPOOR_VP_PER_TOKEN
 INVLOEDSKAART = 3      # aanname: ongeveer één losse invloed
 TIJDELIJKE_P = 6       # aanname: P-referentie is 9, maar tijdelijk en vraagt een hoofdactie
 HOOFDACTIE = 3         # aanname: wat een gewone hoofdactie gemiddeld oplevert
@@ -26,10 +30,16 @@ INKOMEN = [0, 1, 2, 4, 6, 9, 12, 14, 16, 18]  # §15
 
 
 def g_tokens_waarde(generatie, g_niveau, aantal=2):
-    """Extra inkomen over de resterende statusfases (vanaf de volgende generatie)."""
+    """Extra inkomen over de resterende statusfases plus spoor-VP.
+
+    De tokens komen in statusfase stap 2 en tellen direct (§4); het inkomen volgt in
+    stap 5 van dezelfde statusfase. Daarom telt de huidige generatie mee (6 - generatie).
+    Let op: §7 zegt bij de Corporatie "verhoogt het inkomen in de volgende statusfase";
+    met die lezing valt één uitkering weg (5 - generatie).
+    """
     nieuw = min(g_niveau + aantal, 9)
     delta = INKOMEN[nieuw] - INKOMEN[g_niveau]
-    return delta * (5 - generatie)
+    return delta * (6 - generatie) + aantal * SPOOR_VP_PER_TOKEN
 
 
 # Typisch G-niveau van een gemiddelde speler aan het eind van generatie g.
@@ -37,7 +47,7 @@ TYPISCH_G = {1: 0, 2: 1, 3: 2, 4: 3, 5: 4}
 
 
 def corporatie_indirect(gen=None):
-    if gen is None:  # gemiddelde over generatie 1 t/m 4 (in 5 levert het niets meer op)
+    if gen is None:  # gemiddelde over generatie 1 t/m 5
         return sum(g_tokens_waarde(g, TYPISCH_G[g]) for g in range(1, 6)) / 5
     return g_tokens_waarde(gen, TYPISCH_G[gen])
 
@@ -115,7 +125,7 @@ def kosten(bod):
 
 def main():
     global HOOFDACTIE
-    print(f"Aannames: hoofdactie {HOOFDACTIE}, token {TOKEN}, invloedskaart {INVLOEDSKAART}, VP {VP}\n")
+    print(f"Aannames: hoofdactie {HOOFDACTIE}, token {TOKEN} (gebruik {TOKEN_GEBRUIK} + spoor-VP {SPOOR_VP_PER_TOKEN}), invloedskaart {INVLOEDSKAART}, VP {VP}\n")
     print("| Factie | 1e plaats | 2e plaats | 3e plaats | 1e − 2e |")
     print("|---|---|---|---|---|")
     for f in FACTIES:
@@ -129,8 +139,9 @@ def main():
     for f in FACTIES:
         a, b, c = plaatsen(f)
         cellen = [f"{a / kosten(x):.1f}" for x in biedingen]
+        rang_cellen = f"2e {b / kosten(1):.1f}×, 3e {c / kosten(1):.1f}×"
         breakeven = max([x for x in range(1, 26) if kosten(x) <= a], default=0)
-        print(f"| {f} | " + " | ".join(cellen) + f" | {breakeven} |")
+        print(f"| {f} | " + " | ".join(cellen) + f" | {breakeven} |   (bod 1 voor een rang: {rang_cellen})")
 
     print("\nCorporatie, Indirect (+2 G) per generatie:", {g: corporatie_indirect(g) for g in range(1, 6)})
 
