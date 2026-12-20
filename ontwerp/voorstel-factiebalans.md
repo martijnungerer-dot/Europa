@@ -1,6 +1,6 @@
 # Voorstel: factiebeloningen tegenover de inzet
 
-**Status:** keuze 5 besloten (20-12-2026: richtpunt ± 8–12, verwerkt in §15). Keuze 1 t/m 4 vervangen door de tweede ronde in paragraaf 8, wacht op Martijn.
+**Status:** keuze 5 besloten (20-12-2026: richtpunt ± 8–12, verwerkt in §15). Keuze 1 t/m 4 vervangen door de tweede ronde in paragraaf 8. A1 en C1 besloten (20-12-2026, verwerkt in §7); keuze B herzien in paragraaf 8.5, wacht op Martijn.
 **Aanleiding:** Martijn vroeg op 16-12-2026 (via chat): "Er mag 1, 3 of 5 worden geboden per ronde op specifieke facties. Hoe verhouden de bonussen van de facties ten opzichte van de inzet op de facties? Kan je dit doorrekenen?"
 **Bronnen:** §3 (conversietabel), §6 (bieden), §7 (facties), §15 (prijsreferentie), §2 en §19 (VP en Europa Verenigd), `data/eventkaarten.csv` (Corporatiekaarten), `ontwerp/voorstel-factiegebonden-verval.md`.
 **Rekenmodel:** `ontwerp/rekenmodellen/factiebiedingen.py` (alle aannames staan bovenin als parameter).
@@ -187,3 +187,19 @@ Elke factie krijgt één Actie die punten geeft, in de stijl van de eigen strate
 *Aanbeveling: C1.*
 
 Na akkoord: §7 (vijf facties), §2 (VP-bronnen: facties krijgen VP-haken in plaats van 0 VP), §6 (generatie 5), `data/eventkaarten.csv` alleen als de Corporatiekaart een VP-regel krijgt (ID's blijven), en het rekenmodel.
+
+### 8.5 Keuze B herzien (20-12-2026)
+
+Martijn: A1 en C1 akkoord. Over B: "in dit systeem vallen alle andere kleine bonussen weg toch? Dat is niet leuk." En over het Gilde: "Het gilde heeft een andere macht. Het kan een infrastructuur danwel maken of breken. Dat is niet goed in geld uit te drukken, maar wel in kracht."
+
+- In B1 viel alleen bij de Corporatie iets weg (+2 invloed). Dat hoeft niet: de VP-haak kan er gewoon bij.
+- Het Gilde is in dit model ondergewaardeerd: maken of breken van infrastructuur (Brownout, Herstructurering, Noodreparatie in een crisis) is macht over anderen, niet eigen opbrengst. Het Gilde krijgt daarom geen VP en geen geld, maar meer van die macht.
+
+| Optie | Corporatie | Prospecteerders | Technisch Gilde |
+|---|---|---|---|
+| **B3** | Corporatiekaart: plaatser +1 VP; alle bonussen blijven (36) | Claim met kaart uit de hand: +1 VP (30) | Kies 3 van de 4 Gilde-acties in plaats van 2; geen VP |
+| **B2** | Geen wijziging (27) | Geen wijziging (24) | Kies 3 van de 4 Gilde-acties |
+
+In beide gevallen betaalt een VP-haak in generatie 5 direct uit bij de factieresolutie. Bij B3 liggen de 1e plaatsen van Corporatie, Denktank, Kolonistenraad en Prospecteerders tussen 30 en 37; het Gilde staat in geld lager maar heeft de meeste macht over het bord.
+
+*Aanbeveling: B3.*

@@ -2,7 +2,7 @@
 
 Factiebieden gebruikt geld: één munt van 1, 3 of 5 per hoofdactie; meerdere biedingen op dezelfde factie tellen op (normaal maximaal 25 geld uit vijf biedacties; GEWIJZIGD 31-10-2026, was 35 uit zeven). Gesloten bieden blijft de basis. GEWIJZIGD — Een Incentive kan specifiek vragen om een open bod van 5. De opdracht is vervuld bij het plaatsen, niet pas bij factiewinst. De zichtbare bijdrage aan het totale bod en het afhandelingsmoment moeten in de biedprocedure nog exact worden opgenomen. De v20-rangschikking op totaalbod en invloed bij gelijke stand blijft een te harmoniseren basis (§18). Abilities gelden in de volgende biedfase tenzij anders vermeld.
 
-**Biedafhandeling (all-pay).** Bij de factieresolutie tellen per speler alle eigen munten op dezelfde factie op tot één totaalbod. Alle geplaatste biedmunten worden uitgegeven — winnende én verliezende — en gaan naar de bank. Alleen spelers met ten minste één munt op een factie dingen mee naar de rangorde van die factie; rangen zonder gekwalificeerde speler vervallen en hun beloningen worden niet uitgekeerd. Een speler bekleedt per factie maximaal één rang. **De 1e plaats ontvangt, tenzij bij de factie anders vermeld, alle vermelde onderdelen (Direct, Indirect én Actie) plus de basis ability.**
+**Biedafhandeling (all-pay).** Bij de factieresolutie tellen per speler alle eigen munten op dezelfde factie op tot één totaalbod. Alle geplaatste biedmunten worden uitgegeven — winnende én verliezende — en gaan naar de bank. Alleen spelers met ten minste één munt op een factie dingen mee naar de rangorde van die factie; rangen zonder gekwalificeerde speler vervallen en hun beloningen worden niet uitgekeerd. Een speler bekleedt per factie maximaal één rang. **De 1e plaats ontvangt, tenzij bij de factie anders vermeld, alle vermelde onderdelen (Direct, Indirect én Actie) plus de basis ability.** TESTBASELINE (20-12-2026): de 2e plaats vraagt een totaalbod van minstens 3. Dit wordt pas bij de factieresolutie gecontroleerd, als alle biedingen open liggen. Heeft de speler op de 2e plaats minder dan 3, dan vervalt de 2e plaats en krijgt hij de 3e plaats; wie daarna kwam, krijgt geen rang.
 
 **De Corporatie — As: Geld (primair) + Invloed (secundair)**
 
@@ -36,13 +36,11 @@ Factiebieden gebruikt geld: één munt van 1, 3 of 5 per hoofdactie; meerdere bi
 
 Basis ability: na het terugzetten van beschikbare P naar de vaste voorraad ontvangt de winnaar +1 tijdelijke P voor de volgende biedfase. Dit is geen structurele basisverhoging. Ongebruikte tijdelijke P verdwijnt bij de daaropvolgende generatiewisseling (§19). TESTBASELINE (14-12-2026): alle tijdelijke P uit de Kolonistenraad, ook die van de 2e en 3e plaats (Vrienden in de Vakbond), wordt pas in statusfase stap 9 na de reset bijgeschreven en geldt voor de volgende biedfase.
 
-- **1e plaats — Direct:** +1 invloed (resource).
-
-- **1e plaats — Indirect:** +1 invloedontwikkelingstoken.
+GEWIJZIGD (20-12-2026) — De 1e plaats krijgt alleen de basis ability en de Actie; Direct en Indirect gaan samen naar de 2e plaats (`ontwerp/voorstel-factiebalans.md`, keuze A1).
 
 - 1e plaats — Actie: Europa Verenigd — kies één van de drie openbare wetkaarten en initieer een stemronde over haar drie varianten. Voor deze stemming heb je +1 extra stemkracht. Er is maximaal één permanente wet actief; een nieuwe wet vervangt de bestaande en treedt aan het begin van de volgende generatie in werking (§19).
 
-- 2e plaats — TESTBASELINE, later opnieuw te beoordelen: kies +1 invloedontwikkelingstoken of Vrienden in de Vakbond — betaal 3 losse invloed voor +1 tijdelijke P. Vrienden in het Volk en tijdelijke wetten zijn verwijderd en GEPARKEERD.
+- 2e plaats — TESTBASELINE (GEWIJZIGD 20-12-2026), later opnieuw te beoordelen: kies Direct én Indirect samen (+1 invloed (resource) en +1 invloedontwikkelingstoken) of Vrienden in de Vakbond — betaal 3 losse invloed voor +1 tijdelijke P. Vrienden in het Volk en tijdelijke wetten zijn verwijderd en GEPARKEERD.
 
 - **3e plaats (kies één):** +1 invloed (resource), of Vrienden in de Vakbond — koop 1 populatie voor 3 invloed (tijdelijk).
 
