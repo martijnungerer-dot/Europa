@@ -24,7 +24,15 @@ Laag 2 heeft dit probleem niet. Daar hebben 14 van de 18 kaarten een verbinding 
 | 6 | 96 / 83 / 71 | 96 / 95 / 91 |
 | 8 | 94 / 60 / 35 | 94 / 87 / 76 |
 
-Met de huidige kaarten is de achterste rij bij een vol laag 3 in twee van de drie gevallen onbereikbaar. Dat raakt ook het terugtrekken: dat gaat alleen via ontdekte vakjes en passende hyperlanes (§11).
+Kans dat een rij in haar geheel onbereikbaar is (geen van de drie vakjes), uit dezelfde berekening:
+
+| Kaarten in laag 3 | Nu: rij 1 / rij 2 / rij 3 | Voorstel A: rij 1 / rij 2 / rij 3 |
+|---|---|---|
+| 4 | 0 / 2 / 4 | 0 / 0 / 0 |
+| 6 | 0 / 10 / 20 | 0 / 1 / 2 |
+| 8 | 0 / 26 / 54 | 0 / 2 / 5 |
+
+Met de huidige kaarten is bij 8 kaarten in laag 3 ongeveer twee derde van de vakjes in de achterste rij onbereikbaar, en in ruim de helft van de grids de hele achterste rij. Dat raakt ook het terugtrekken: dat gaat alleen via ontdekte vakjes en passende hyperlanes (§11).
 
 ## Keuze
 
