@@ -4,7 +4,7 @@ Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovena
 
 ## 2026-12-20
 
-- **Hemellichamen mogen worden gedraaid.** Wie een kaart op het grid legt, kiest hoe zij ligt; de hyperlanes draaien mee. Een kaart mag ook op een vakje dat niet aan een ander hemellichaam grenst, en mag worden gelegd om anderen dwars te zitten. Er zijn twee standen: rechtop of een halve slag gedraaid; dwars leggen kan niet. Dit vervangt "kaarten liggen rechtop" (eerder door Claude gekozen volgens het advies). Verwerkt in §11. Of de hyperlanes in laag 3 daarnaast worden herverdeeld, is nog niet besloten; zie `ontwerp/voorstel-hyperlanes-nieuw-grid.md`. Besloten door Martijn via chat.
+- **Hemellichamen mogen worden gedraaid.** Wie een kaart op het grid legt, kiest hoe zij ligt; de hyperlanes draaien mee. Een kaart mag ook op een vakje dat niet aan een ander hemellichaam grenst, en mag worden gelegd om anderen dwars te zitten. Er zijn twee standen: rechtop of een halve slag gedraaid; dwars leggen kan niet. Dit vervangt "kaarten liggen rechtop" (eerder door Claude gekozen volgens het advies). Verwerkt in §11. De hyperlanes op de kaarten van laag 3 blijven zoals ze zijn (keuze B): de Phase Navigator, het Diepteboorstation en Verkenner Solveig bieden al een weg om dichte verbindingen heen, en geclaimde kaarten verdwijnen elke generatie. In de testpartij letten op hoe vaak iemand vastloopt in laag 3 en of de Phase Navigator wordt gekocht; blijkt het te stroef, dan alsnog voorstel A. Onderbouwing in `ontwerp/voorstel-hyperlanes-nieuw-grid.md`. Besloten door Martijn via chat.
 
 ## 2026-12-15
 

@@ -1,6 +1,6 @@
 # Voorstel: hyperlanes op de kaarten voor het nieuwe grid
 
-**Status:** voorstel van Claude (20-12-2026), op verzoek van Martijn. Bijgewerkt na het besluit van dezelfde dag dat kaarten in twee standen gelegd mogen worden (eerste paragraaf). De keuze A, B of C staat nog open; na akkoord op A worden vier rijen in `data/hemellichamen.csv` aangepast (alleen de kolom `hyperlanes_open`, geen ID's).
+**Status:** BESLOTEN (20-12-2026, Martijn via chat): keuze B, de kaarten blijven zoals ze zijn; `data/hemellichamen.csv` verandert niet. Voorstel A blijft hier staan als terugvaloptie na de testpartij.
 **Hoort bij:** §11 (grid drie breed, lagen boven elkaar, besluit 15-12-2026) en `ontwerp/voorstel-hemellichamen-decks.md`.
 
 ## GEWIJZIGD (20-12-2026): kaarten mogen in twee standen liggen
@@ -20,7 +20,13 @@ Martijn heeft besloten dat spelers een kaart mogen draaien, dat een kaart op een
 - **Huidige kaarten:** ook als iedereen meewerkt, blijft de achterste rij meestal dicht. Draaien kan het alleen erger maken.
 - **Met voorstel A:** wie open legt, houdt laag 3 bereikbaar; wie dwarszit, maakt het merkbaar moeilijker maar sluit zelden alles af. Draaien wordt dan een echte keuze in beide richtingen.
 
-**Aanbeveling blijft A.**
+**Wat er al tegenover staat** (reden voor keuze B):
+
+- **Phase Navigator** (technologiefiche bij InterJovian Motion Systems, L1 tot L3): beweeg eenmalig via 1, 2 of 3 niet-bestaande hyperlane-verbindingen, voor 4, 8 of 12 geld. De muren in laag 3 geven deze fiche zijn waarde; met voorstel A wordt hij bijna overbodig.
+- **Diepteboorstation** en **Verkenner Solveig** leggen een hemellichaam op een leeg vakje naar keuze in de laag.
+- Een geclaimd hemellichaam verdwijnt in de statusfase; muren staan hooguit een generatie. Met vier kaarten in laag 3 is ook nu ruim 90% van de vakjes bereikbaar.
+
+**In de testpartij meten:** hoe vaak loopt iemand vast in laag 3, en wordt de Phase Navigator gekocht? Blijkt het te stroef, dan alsnog voorstel A.
 
 **Niet verwerkt, voor de tabel "Goede ideeën":** technologie die hyperlanes negeert (bijvoorbeeld een Blink-tech waarmee je een hemellichaam bereikt zonder verbinding).
 
@@ -78,7 +84,7 @@ Na de wijziging hebben 6 van de 8 kaarten een verbinding naar het noorden. Laag 
 
 **C. De verbindingen laten afhangen van de rij in plaats van de kaart.** Bijvoorbeeld: elke rij verder is één vaste verbinding minder. Dat is voorspelbaar, maar het haalt de variatie per kaart weg en vraagt een nieuwe regel in §11.
 
-**Aanbeveling: A.** Het houdt het oorspronkelijke idee intact en kost vier kleine aanpassingen in de data.
+**Oorspronkelijke aanbeveling: A.** Niet overgenomen; zie de status bovenaan.
 
 ## Wat dit niet oplost
 
