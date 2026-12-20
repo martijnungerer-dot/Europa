@@ -1,6 +1,6 @@
 # Voorstel: factiebeloningen tegenover de inzet
 
-**Status:** keuze 5 besloten (20-12-2026: richtpunt ± 8–12, verwerkt in §15). Keuze 1 t/m 4 vervangen door de tweede ronde in paragraaf 8. A1 en C1 besloten (20-12-2026, verwerkt in §7); keuze B herzien in paragraaf 8.5, wacht op Martijn.
+**Status:** keuze 5 besloten (20-12-2026: richtpunt ± 8–12, verwerkt in §15). Keuze 1 t/m 4 vervangen door de tweede ronde in paragraaf 8. A1, B3 en C1 besloten (20-12-2026), verwerkt in §7 en §2.
 **Aanleiding:** Martijn vroeg op 16-12-2026 (via chat): "Er mag 1, 3 of 5 worden geboden per ronde op specifieke facties. Hoe verhouden de bonussen van de facties ten opzichte van de inzet op de facties? Kan je dit doorrekenen?"
 **Bronnen:** §3 (conversietabel), §6 (bieden), §7 (facties), §15 (prijsreferentie), §2 en §19 (VP en Europa Verenigd), `data/eventkaarten.csv` (Corporatiekaarten), `ontwerp/voorstel-factiegebonden-verval.md`.
 **Rekenmodel:** `ontwerp/rekenmodellen/factiebiedingen.py` (alle aannames staan bovenin als parameter).
@@ -202,4 +202,4 @@ Martijn: A1 en C1 akkoord. Over B: "in dit systeem vallen alle andere kleine bon
 
 In beide gevallen betaalt een VP-haak in generatie 5 direct uit bij de factieresolutie. Bij B3 liggen de 1e plaatsen van Corporatie, Denktank, Kolonistenraad en Prospecteerders tussen 30 en 37; het Gilde staat in geld lager maar heeft de meeste macht over het bord.
 
-*Aanbeveling: B3.*
+*Aanbeveling: B3.* **Besloten (Martijn, 20-12-2026): B3.**
