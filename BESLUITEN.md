@@ -64,7 +64,7 @@ Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovena
 
 ## Openstaande voorstellen
 
-- Geen.
+- **Hemellichamen bezet houden** (20-12-2026): hemellichamen in laag 2 en 3 blijven liggen en leveren inkomen zolang je ze bezet houdt, in plaats van te verdwijnen bij een claim. Vijf keuzes (vloot of marker, opbrengst, VP, pot, maximum per laag) in `ontwerp/voorstel-hemellichamen-bezet-houden.md`. Wacht op Martijn.
 
 ## Eerdere besluiten
 
