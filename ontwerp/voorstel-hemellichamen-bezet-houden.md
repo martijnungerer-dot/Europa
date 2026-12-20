@@ -1,0 +1,88 @@
+# Voorstel: hemellichamen bezet houden in plaats van claimen en verdwijnen
+
+**Status:** BESLOTEN (20-12-2026, Martijn via chat): alle vijf keuzes A, als TESTBASELINE verwerkt in §11, §5, §12, §2, §13, §15 en §18. `data/` verandert niet. Aanvulling bij het verwerken: een inname telt als claim voor kaarten, tegels en wetten die over een claim spreken; de bezettingsopbrengst niet.
+**Datum:** 20-12-2026. **Auteur:** Claude.
+**Aanleiding:** Martijn (20-12-2026, via chat), op de vraag of hemellichamen moeten blijven liggen en bezet gehouden worden voor inkomsten: "Ik denk dat dit een strategischer spel oplevert."
+**Raakt:** §11 (Claimen en opbrengst, Opbrengst per laag, het grid), §5 (statusfase stap 4 en 9), §12 (potwaarde), §2 (VP-bron Deep Space), §15 (opbrengstbanden), `ontwerp/rekenmodellen/vp-model.py`.
+
+## 1. Het idee in één alinea
+
+Nu verdwijnt een hemellichaam in laag 2 of 3 zodra iemand het claimt: de claimer krijgt eenmalig de opbrengst en de VP, de pot krijgt 2 geld, en het vakje is weer leeg. In het nieuwe idee **blijft het hemellichaam liggen**, net als in de Dokring. Wie het aan het begin van statusfase stap 4 als enige bezet, krijgt de opbrengst, en de generatie daarna opnieuw, zolang hij het vasthoudt. Deep Space wordt daarmee een positioneel spel: je bouwt een gebied op, verdedigt flessenhalzen en neemt de posities van een ander over, in plaats van hemellichamen leeg te plukken.
+
+## 2. Wat hetzelfde blijft
+
+- De Dokring (blijft liggen, wie het eerst aankomt claimt).
+- Safe Havens in laag 2 en 3 verdwijnen nog steeds in stap 4, met afkoop en verval.
+- Gevechten, terugtocht, Reach, snelheid en de gridactie.
+- Kaarten liggen in twee standen (rechtop of een halve slag) en de hyperlanes van laag 3 blijven zoals ze zijn (keuze B, PR 45).
+- "Als enige met schepen" blijft de voorwaarde; het aantal schepen telt niet voor de opbrengst.
+
+## 3. Vijf keuzes
+
+### K1. Hoe houd je een hemellichaam bezet?
+
+**A. Met een vloot die blijft liggen (aanbevolen).** Een vloot op een hemellichaam in laag 2 of 3 gaat na de opbrengst niet terug naar de basis en blijft ook in stap 9 staan. Schade verdwijnt wel in stap 9. Vertrekt de vloot, of verliest zij een gevecht, dan is het hemellichaam vrij. Je aantal vloten (I + D, hooguit 5) is dan meteen het maximum aantal posities: elke vloot die een positie vasthoudt, kan niet ook aanvallen of ontdekken. Dat is de afweging die het spel strategisch maakt. Er zijn geen nieuwe onderdelen nodig.
+
+**B. Met een bezettingsmarker.** Na de eerste claim leg je een marker in je kleur op de kaart en keert de vloot terug, zoals nu. De marker blijft liggen tot een andere speler in stap 4 als enige op het vak staat. Je kunt dan veel meer posities hebben dan vloten. Dat beloont uitbreiden, maar verdedigen wordt bijna gratis en er is een nieuw onderdeel nodig (markers per familie).
+
+**C. Marker plus vloot.** Een marker houdt de positie vast, maar alleen met een vloot erop krijg je de opbrengst. Meer regels, en het verschil met A is in de praktijk klein.
+
+### K2. Hoeveel levert bezet houden op?
+
+Nu is de opbrengst ingericht op één keer: laag 2 ongeveer 6 tot 8 geldwaarde, laag 3 ongeveer 10 tot 14 plus een actiebonus (§15). Elke generatie de hele opbrengst zou Deep Space veel rijker maken dan de rest van het spel.
+
+**A. Volle opbrengst bij inname, daarna een vaste bezettingsopbrengst (aanbevolen).** Wie een hemellichaam inneemt (de eerste keer, of het afpakt van een ander), krijgt de linkerkant van de kaart zoals nu, inclusief de actiebonus van laag 3. In elke volgende generatie dat hij het vasthoudt, krijgt hij een vaste bezettingsopbrengst: **laag 2: 2 geld, laag 3: 4 geld**. De kaarten in `data/` hoeven niet te veranderen; er komt één regel bij. Veroveren levert veel op, vasthouden een stabiel inkomen.
+
+**B. Elke generatie de volle linkerkant.** Het eenvoudigst te onthouden, maar elke kaart wordt een inkomensbron van 6 tot 14 per generatie. De opbrengsten op alle 20 kaarten zouden dan omlaag moeten, ongeveer gehalveerd. Dat is een wijziging van `data/hemellichamen.csv` (geen ID-wijziging).
+
+**C. Een tweede getal op elke kaart.** Elke kaart krijgt naast de opbrengst bij inname een eigen bezettingsopbrengst. Dat geeft de meeste variatie per kaart, maar vraagt een nieuwe kolom in `data/` en 20 nieuwe waarden.
+
+### K3. Wanneer krijg je de VP?
+
+Nu: laag 2 1 VP (op 11 van de 14), laag 3 3 VP (op 5 van de 6), bij de claim.
+
+**A. Bij elke inname door een nieuwe bezitter (aanbevolen).** De VP gaan naar wie het hemellichaam inneemt, ook als hij het van een ander afpakt. Vasthouden levert geen nieuwe VP op, alleen de bezettingsopbrengst. Zo staat VP voor veroveren en inkomen voor vasthouden. Een uitzondering is nodig tegen heen en weer schuiven: wie zijn eigen hemellichaam loslaat en terugneemt, krijgt de VP niet opnieuw (een VP per speler per kaart). Het VP-model blijft ongeveer kloppen, omdat het aantal innames ongeveer gelijk is aan het aantal claims nu.
+
+**B. Alleen bij de eindtelling, voor wie het dan bezet houdt.** De VP liggen op het bord en tellen pas na generatie 5. Dat is het sterkste "bezet houden", maar Deep Space-VP worden dan in de laatste generatie beslist, met kans op een laatste-ronde-aanval of kingmaking. Ook valt Deep Space dan grotendeels weg van de gemeenschappelijke VP-tracker tijdens het spel.
+
+**C. Elke generatie dat je het houdt.** Geeft te veel VP: één laag-3-kaart over drie generaties is al 9 VP. Niet aanbevolen.
+
+### K4. Wat krijgt de pot?
+
+Nu: 2 geld eenmalig per geclaimd hemellichaam (§12, besluit Noodprotocol 15-12-2026).
+
+**A. 2 geld bij elke inname (aanbevolen).** Zelfde getal, zelfde moment als nu. De pot krijgt ongeveer evenveel als in het huidige model, omdat innames de claims vervangen.
+
+**B. 2 geld alleen bij de eerste inname van een kaart.** Iets minder voor de pot; terugveroveren levert de pot niets op.
+
+**C. 1 geld per bezet hemellichaam per generatie** (het oude idee van structureel inkomen). Geeft de pot een groeiende stroom naarmate het grid volloopt (bij 6 bezette kaarten 6 geld per generatie). Dat verandert de dekking van het onderhoud en het Noodprotocol, en is in december bewust afgewezen.
+
+### K5. Het maximum per laag en ontdekken
+
+Als hemellichamen niet meer verdwijnen, loopt het grid vol. Bij 4 spelers mag laag 2 hooguit 6 hemellichamen hebben (N + 2), laag 3 hooguit 9 (N + 5). Met het verwachte aantal ontdekkingen uit `voorstel-hemellichamen-decks.md` (laag 2: 0,2 / 2,0 / 3,5 / 4,0 / 4,0 per generatie) zijn er eind generatie 3 ongeveer 5,7 kaarten getrokken, waarvan ruim 4 hemellichamen (14 van de 20 kaarten); eind generatie 4 ongeveer 9,7, waarvan bijna 7 hemellichamen. Laag 2 zit dus **in de loop van generatie 4 vol**, bij 3 spelers (maximum 5) eerder. Laag 3 (verwacht 5 tot 6 trekkingen per partij) loopt waarschijnlijk niet vol. Daarna kan in laag 2 alleen nog worden ontdekt als een Safe Haven verdwijnt.
+
+**A. Maximum houden: van ontdekken naar veroveren (aanbevolen).** Generatie 1 tot 3 gaan vooral over verkennen en posities nemen, de laatste generaties over vechten om wat er ligt. Dat is precies de positionele oorlog die Martijn zoekt. Het laag-2-deck van 20 kaarten wordt dan maar voor ongeveer de helft gebruikt; inkorten kan later, na de testpartij.
+
+**B. Maximum naar het hele grid (6 en 9) bij elk aantal spelers.** Bij 3 spelers één vakje meer per laag. Uitstel, geen oplossing.
+
+**C. Uitputting.** Een hemellichaam verdwijnt na bijvoorbeeld drie generaties opbrengst. Houdt het grid in beweging, maar vraagt een teller per kaart en haalt een deel van het "bezet houden" weer weg.
+
+## 4. Gevolgen die bij elke keuze gelden
+
+- **Muren worden blijvend.** Bij keuze B voor de hyperlanes (PR 45) was een van de redenen dat een geclaimd hemellichaam verdwijnt en het vakje weer open gaat. Dat vervalt: een kaart die een route afsluit, blijft dat de rest van het spel doen. De Phase Navigator, het Diepteboorstation en Verkenner Solveig worden daardoor waardevoller, en het leggen en draaien van een kaart wordt een blijvende zet. In de testpartij nog scherper letten op vastlopen in laag 3; voorstel A uit `voorstel-hyperlanes-nieuw-grid.md` blijft de terugvaloptie.
+- **Terugtrekken wordt makkelijker.** Terugtrekken gaat alleen via ontdekte vakjes (§11). Kaarten die blijven liggen, zijn routes terug.
+- **De verdediger krijgt een vaste plek.** Bij K1-A staat een vloot generaties lang op hetzelfde vak. Herstel in de basis (één schip per beurt) werkt daar niet; de schade verdwijnt wel in stap 9. Dat lijkt genoeg; niets extra's voorgesteld.
+- **Stap 4 en stap 9 veranderen** (§5): "geclaimde hemellichamen in laag 2 en 3 verdwijnen" en "de claimende vloten keren terug naar de basis" vervallen; in stap 9 keren alleen vloten terug die geen hemellichaam in laag 2 of 3 bezet houden (bij K1-A).
+- **Opbrengsttabel (§11) en banden (§15):** de kolom "Verdwijnt na inname?" wordt overal "Nee", en er komt een regel voor de bezettingsopbrengst.
+- **Kaarten met een eenmalig effect** (de actiebonus van laag 3, zoals een extra gridactie volgende generatie): bij K2-A alleen bij inname, dus geen wijziging aan de kaarten.
+
+## 5. Aanbeveling
+
+**K1-A, K2-A, K3-A, K4-A, K5-A.** Vloten houden posities vast, veroveren geeft de kaart plus de VP, vasthouden geeft 2 of 4 geld per generatie, de pot krijgt 2 geld per inname, en het maximum per laag blijft staan zodat het spel in de tweede helft omslaat van verkennen naar vechten. Geen wijziging in `data/`; alleen §11, §5, §12, §2 en §15.
+
+Na akkoord: verwerken in `regels/`, besluit in `BESLUITEN.md`, en het VP-model (`ontwerp/rekenmodellen/vp-model.py`) opnieuw draaien met innames in plaats van claims en de bezettingsopbrengst erbij. Dat is nog niet doorgerekend; de getallen hierboven (2 en 4 geld, laag 2 vol in generatie 4) zijn schattingen.
+
+## 6. Open vragen voor Martijn
+
+1. Akkoord met de aanbeveling (alle vijf A)? Dan volstaat "ok".
+2. Zo niet: welke van K1 tot K5 wil je anders? K3 (wanneer de VP) en K1 (vloot of marker) maken het meeste verschil voor het gevoel van het spel.

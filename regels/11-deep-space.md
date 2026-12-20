@@ -2,7 +2,7 @@
 
 **GEWIJZIGD (31-10 t/m 9-11-2026):** *Deze paragraaf is herschreven voor de nieuwe beurtstructuur en het systeem van vloten (voorstel en onderbouwing: `ontwerp/voorstel-beurtstructuur-en-vloten.md` en `ontwerp/aanpassingen-kaarten-vloten.md`). Vervallen zijn: schepen met slagkracht 3 en hits, de vlootcapaciteit van 1–5 schepen op het D-spoor, Reach via D alleen, Movement 2 per schip, bewegen als hoofdactie, het vrije combatvenster en het verdwijnen van hemellichamen in laag 1. In de plaats komen: de Dokring, schepen met aanval en verdediging, vloten van maximaal 3 schepen, het aantal vloten via I + D, snelheid per vloot, de gridactie, het nieuwe gevecht en de Safe Haven.*
 
-Deep Space combineert drie strategische lagen: **vlootbeheer** (hoeveel vloten en welke schepen), **routing via hyperlanes** (waar kun je langs) en **Reach** (in welke laag je mag komen). Alle vloten staan **open zichtbaar** op het bord. Gevechten worden direct in de biedfase afgehandeld; hemellichamen keren uit in de statusfase.
+Deep Space combineert drie strategische lagen: **vlootbeheer** (hoeveel vloten en welke schepen), **routing via hyperlanes** (waar kun je langs) en **Reach** (in welke laag je mag komen). Alle vloten staan **open zichtbaar** op het bord. Gevechten worden direct in de biedfase afgehandeld; hemellichamen keren uit in de statusfase, aan wie ze bezet houdt.
 
 ## Het grid
 
@@ -18,7 +18,7 @@ Het grid is **drie vakjes breed en zes rijen diep**. De drie **lagen** liggen bo
 
 N = aantal spelers. Het grid heeft **altijd 3 + 6 + 9 = 18 vakjes**, bij elk aantal spelers. De Dokring grenst aan de bases; daarboven liggen de twee rijen van laag 2 en daarboven de drie rijen van laag 3. Wie naar de achterste rij van laag 3 wil, moet dus door alle rijen heen.
 
-**Niet elk vakje krijgt een hemellichaam.** Het maximum per laag hangt af van het aantal spelers: bij 3 spelers liggen er tegelijk hooguit 5 hemellichamen in laag 2 en 8 in laag 3, bij 4 spelers 6 en 9 (het hele grid). TESTBASELINE (15-12-2026) — Ligt het maximum van een laag er al, dan kan in die laag niet worden ontdekt tot er een kaart is verdwenen. Safe Havens tellen mee voor het maximum.
+**Niet elk vakje krijgt een hemellichaam.** Het maximum per laag hangt af van het aantal spelers: bij 3 spelers liggen er tegelijk hooguit 5 hemellichamen in laag 2 en 8 in laag 3, bij 4 spelers 6 en 9 (het hele grid). TESTBASELINE (15-12-2026) — Ligt het maximum van een laag er al, dan kan in die laag niet worden ontdekt tot er een kaart is verdwenen. Omdat hemellichamen in laag 2 en 3 blijven liggen (zie Claimen, bezet houden en opbrengst), verdwijnen daar alleen nog Safe Havens. Safe Havens tellen mee voor het maximum.
 
 **De Dokring.** De Dokring heeft een eigen deck van 5 kaarten. Bij de opzet worden er 3 getrokken en op de drie vakjes gelegd; zij blijven het hele spel liggen. Zo start elk spel een beetje anders, maar biedt het wel houvast. Een Safe Haven kan onder de drie zijn, maar hoeft niet (zie Safe Haven).
 
@@ -125,11 +125,16 @@ De overlevende schepen van een terugtrekkende vloot blijven als vloot bijeen, te
 
 Een actie kan via volledig afgehandelde effecten en expliciete triggers vervolgacties openen. Kosten, voorwaarden en bestaande gebruiksrechten blijven gelden, tenzij een kaart ze doorbreekt. Ketens hoeven niet kort te zijn; meet eerst de investering, interactie, beurtduur en mogelijke herhaling. Voeg alleen een rem toe voor een concreet vastgesteld probleem. Militaire personen en tactische kaartconcepten staan in Bijlage D.
 
-## Claimen en opbrengst
+## Claimen, bezet houden en opbrengst
 
-- Wie bij aanvang van de **statusfase** als enige met schepen op een hemellichaam in laag 2 of 3 ligt, claimt het: de opbrengst wordt uitgekeerd en het hemellichaam verdwijnt; het vakje wordt weer leeg (alle 8 hyperlanes open) en het structurele inkomen vloeit naar de pot. Niet-geclaimde hemellichamen blijven liggen.
-- **In de Dokring** claimt wie het eerst op een hemellichaam is aangekomen. Een hemellichaam in de Dokring **blijft na de claim liggen** en kan de volgende generatie opnieuw worden geclaimd.
-- Een vloot die claimt, keert terug naar de basis.
+**GEWIJZIGD (20-12-2026, Martijn via chat):** *hemellichamen in laag 2 en 3 verdwijnen niet meer na een claim, maar blijven liggen en leveren inkomen zolang je ze bezet houdt. Eerder verdween een geclaimd hemellichaam, werd het vakje weer leeg en keerde de claimende vloot terug naar de basis. Onderbouwing: `ontwerp/voorstel-hemellichamen-bezet-houden.md` (keuzes K1 tot K5, alle A).* TESTBASELINE.
+
+- **Bezet houden.** Wie in statusfase stap 4 als enige met schepen op een hemellichaam in laag 2 of 3 ligt, houdt het bezet. Het hemellichaam **blijft liggen**, ook na de opbrengst, en de vloot **blijft staan**: zij keert niet terug naar de basis, ook niet in stap 9. Vertrekt de vloot of sneuvelt zij, dan is het hemellichaam vrij. Je aantal vloten is zo ook het aantal posities dat je kunt vasthouden.
+- **Inname.** Houdt een speler een hemellichaam in stap 4 bezet dat hij in de vorige stap 4 niet bezet hield (de eerste keer, of afgepakt van een ander, of teruggenomen), dan is dat een **inname**. Hij krijgt de opbrengst links op de kaart, inclusief een eventuele actiebonus, en de pot krijgt de potwaarde (2 geld). Een inname is een **claim** voor kaarten, tegels en wetten die over een claim spreken.
+- **VP bij inname, één keer per speler per kaart.** De VP op de kaart gaan naar wie het hemellichaam inneemt, ook als hij het van een ander afpakt. Wie een kaart al eens heeft ingenomen, krijgt haar VP niet opnieuw. Leg ter herinnering een marker van je kleur op de kaart.
+- **Bezettingsopbrengst.** Houdt een speler een hemellichaam in stap 4 bezet dat hij in de vorige stap 4 ook al bezet hield, dan krijgt hij de vaste bezettingsopbrengst: **laag 2: 2 geld, laag 3: 4 geld**. Geen kaartopbrengst, geen actiebonus, geen VP en niets voor de pot. De bezettingsopbrengst is geen claim.
+- **In de Dokring** claimt wie het eerst op een hemellichaam is aangekomen. Een hemellichaam in de Dokring **blijft na de claim liggen** en kan de volgende generatie opnieuw worden geclaimd. Een vloot die in de Dokring claimt, keert terug naar de basis.
+- **Het grid loopt vol.** Omdat hemellichamen blijven liggen, wordt het maximum per laag (N + 2 en N + 5) in de loop van het spel bereikt; daarna kan in die laag alleen nog worden ontdekt als er een Safe Haven verdwijnt. Het spel verschuift zo van verkennen naar veroveren. Een kaart die een route afsluit, blijft dat doen.
 - Hemellichamen zijn de **primaire bron van persoonlijk inkomen en ontwikkelingstokens** (alle sporen behalve populatie).
 - **Alleen aanwezigheid** telt: het aantal schepen heeft geen invloed op de beloning zelf.
 
@@ -178,17 +183,17 @@ Non-kaarten voegen een ontwikkelingskaart of event toe aan de tijdlijn, of zijn 
 - **Lege stapel:** wie zou moeten ontdekken, trekt niets. Er wordt niet geschud.
 - **"Trek 2, kies 1"** (zoals Verkenner Solveig en het Diepteboorstation): de niet-gekozen kaart gaat onder de stapel.
 - **Kaarten mogen worden gedraaid.** GEWIJZIGD (20-12-2026, Martijn via chat): *eerder lagen kaarten altijd rechtop.* Wie een hemellichaam of Safe Haven op het grid legt, kiest zelf hoe de kaart ligt en draait daarmee de hyperlanes mee. Er zijn **twee standen**: rechtop of een halve slag gedraaid. Dwars leggen kan niet. Een kaart mag op elk leeg vakje komen waar de ontdekking plaatsvindt, ook als dat vakje niet aan een ander hemellichaam grenst, en mag zo worden gelegd dat zij anderen de weg afsnijdt. N is de richting weg van de Dokring (de rij erboven), Z die van de Dokring (de rij eronder); de hyperlanes in `data/hemellichamen.csv` beschrijven de kaart in de rechte stand.
-- **Opbrengst:** laag-2-kaarten met VP geven 1 VP plus 2 tot 4 geldwaarde; zonder VP 7 tot 8. Laag-3-kaarten geven 3 VP (op 5 van de 6) plus een kleine opbrengst en een unieke actiebonus. Elk hemellichaam in laag 2 en 3 geeft 2 geld aan de pot, eenmalig bij inname (de potwaarde, §12).
+- **Opbrengst:** laag-2-kaarten met VP geven 1 VP plus 2 tot 4 geldwaarde; zonder VP 7 tot 8. Laag-3-kaarten geven 3 VP (op 5 van de 6) plus een kleine opbrengst en een unieke actiebonus. Elk hemellichaam in laag 2 en 3 geeft 2 geld aan de pot bij elke inname (de potwaarde, §12).
 
-Alle getrokken kaarten zijn direct openbaar. Een hemellichaamkaart toont links de bonus voor de winnende speler en rechts de potwaarde die bij inname eenmalig naar de gemeenschapspot gaat.
+Alle getrokken kaarten zijn direct openbaar. Een hemellichaamkaart toont links de bonus voor wie haar inneemt en rechts de potwaarde die bij elke inname naar de gemeenschapspot gaat.
 
 ## Opbrengst per laag
 
-| **Laag** | **Opbrengst winnende speler** | **Opbrengst gemeenschapspot** | **Verdwijnt na inname?** |
+| **Laag** | **Opbrengst bij inname** | **Opbrengst gemeenschapspot** | **Verdwijnt na inname?** |
 |---|---|---|---|
 | **Dokring** | Materialen, óf een ontwikkelingstoken (T/D/G naar keuze), óf direct geld | Geen — te dicht bij Europa | Nee — blijft liggen en kan elke generatie opnieuw worden geclaimd |
-| **Laag 2** | Combinatie geld + materialen, of specifieke ontwikkeling (bijv. beschikbare tech) | Potwaarde, eenmalig bij inname | Ja |
-| **Laag 3** | Combinatie van inkomen + familiebordontwikkeling + unieke actiebonus (bijv. extra factiebieding, extra infrastructuuractie) | Potwaarde, eenmalig bij inname | Ja |
+| **Laag 2** | Combinatie geld + materialen, of specifieke ontwikkeling (bijv. beschikbare tech); daarna 2 geld per generatie bezetting | Potwaarde, bij elke inname | Nee — blijft liggen |
+| **Laag 3** | Combinatie van inkomen + familiebordontwikkeling + unieke actiebonus (bijv. extra factiebieding, extra infrastructuuractie); daarna 4 geld per generatie bezetting | Potwaarde, bij elke inname | Nee — blijft liggen |
 
 - Richting: sommige hemellichaamkaarten bevatten **VP** — deze kaarten leveren dan minder overige resources (§2).
-- Geclaimde hemellichamen in laag 2 en 3 geven hun potwaarde (2 geld) eenmalig aan de gemeenschapspot; er is geen blijvend potinkomen (TESTBASELINE 15-12-2026, §12 en §13).
+- Hemellichamen in laag 2 en 3 geven hun potwaarde (2 geld) bij elke inname aan de gemeenschapspot; bezet houden levert de pot niets op (TESTBASELINE 15-12-2026, §12 en §13; GEWIJZIGD 20-12-2026).
