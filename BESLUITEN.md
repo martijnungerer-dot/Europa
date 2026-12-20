@@ -2,6 +2,10 @@
 
 Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovenaan. Voorstellen die nog niet zijn bevestigd staan onder "Openstaande voorstellen".
 
+## 2026-12-20
+
+- **Richtpunt winnend factiebod naar ± 8–12.** Het richtpunt in §15 gaat van ± 4–5 naar ± 8–12 geld (twee of drie biedacties). Aanleiding: de doorrekening in `ontwerp/voorstel-factiebalans.md` laat zien dat elke factie bij een bod van 5 ruim twee tot bijna zes keer de inzet oplevert. De overige keuzes uit dat voorstel zijn nog open. Goedgekeurd via chat.
+
 ## 2026-12-15
 
 - **Deep Space-grid: drie breed, lagen boven elkaar.** Het grid is drie vakjes breed en zes rijen diep: de Dokring één rij, laag 2 twee rijen, laag 3 drie rijen; altijd 3 + 6 + 9 = 18 vakjes, bij elk aantal spelers. Het maximale aantal hemellichamen per laag blijft afhangen van het aantal spelers (N + 2 en N + 5), dus het grid hoeft niet vol te liggen. Reach geeft toegang tot een hele laag en is iets anders dan beweging. Terugtrekken volgt beweging: de vloot trekt terug naar de rij eronder, wat in de vorige laag kan uitkomen; dit vervangt het besluit van 14-12-2026 (vak naar keuze in de lagere laag). Verwerkt in §11. Aanvulling 16-12-2026: terugtrekken gaat hooguit zo ver als de snelheid, alleen via ontdekte vakjes en actieve hyperlanes; een leeg vakje is geen weg terug. Geen weg terug betekent doorvechten. Eindigt een terugtocht op een vijand, dan volgt een gevecht waarin alleen met de resterende snelheid verder kan worden teruggetrokken; daarna wordt gevochten tot het laatste schip. Nog open: de hyperlanes op de kaarten in `data/hemellichamen.csv`, die voor de oude opbouw zijn verdeeld. Besloten door Martijn via chat.

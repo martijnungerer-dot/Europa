@@ -1,6 +1,6 @@
 # Voorstel: factiebeloningen tegenover de inzet
 
-**Status:** voorstel, wacht op Martijn. Geen wijziging in `regels/` of `data/`.
+**Status:** keuze 5 besloten (20-12-2026: richtpunt ± 8–12, verwerkt in §15). Keuze 1 t/m 4 vervangen door de tweede ronde in paragraaf 8, wacht op Martijn.
 **Aanleiding:** Martijn vroeg op 16-12-2026 (via chat): "Er mag 1, 3 of 5 worden geboden per ronde op specifieke facties. Hoe verhouden de bonussen van de facties ten opzichte van de inzet op de facties? Kan je dit doorrekenen?"
 **Bronnen:** §3 (conversietabel), §6 (bieden), §7 (facties), §15 (prijsreferentie), §2 en §19 (VP en Europa Verenigd), `data/eventkaarten.csv` (Corporatiekaarten), `ontwerp/voorstel-factiegebonden-verval.md`.
 **Rekenmodel:** `ontwerp/rekenmodellen/factiebiedingen.py` (alle aannames staan bovenin als parameter).
@@ -116,10 +116,74 @@ Een kanttekening: een veiling corrigeert zichzelf deels. Een sterke factie trekt
 - **A. Beloningen verlagen** tot een winnend bod van ±4–5 weer klopt (ongeveer halveren).
 - **B. Richtpunt aanpassen naar ±8–12** (twee of drie biedacties) en de beloningen laten.
 
-**Aanbeveling: B.** Facties zijn een kernmechaniek en hoge biedingen voeden via de bank geen extra spelers. Het past bij vijf hoofdacties per biedfase: twee à drie daarvan voor de factie die je echt wilt.
+**Besloten (Martijn, 20-12-2026): B.** Facties zijn een kernmechaniek en hoge biedingen voeden via de bank geen extra spelers. Het past bij vijf hoofdacties per biedfase: twee à drie daarvan voor de factie die je echt wilt.
 
 ## 7. Wat dit raakt (na akkoord)
 
 - §7 (Kolonistenraad, Technisch Gilde, rangen, en het tekstpunt bij de Corporatie), §15 (richtpunt), §18 (meetpunten).
 - `data/facties.csv` niet: daar staan geen beloningen. `data/eventkaarten.csv` alleen als de Corporatiekaart van moment verandert (geen ID's gewijzigd).
 - Rekenmodel bijwerken na de playtest: meet per factie het winnende bod, het aantal bieders en welke rang met één munt is gewonnen.
+
+## 8. Tweede ronde (20-12-2026)
+
+Martijn reageerde op de keuzes: de Kolonistenraad devalueren, de Corporatie en het Technisch Gilde opwaarderen, de specials van facties koppelen aan winstrategieën en punten koppelen aan acties van een factie. Hij vroeg ook hoe een minimumbod werkt als de biedingen blind zijn.
+
+### 8.1 Antwoorden
+
+- **"Spreiden over de plaatsen"** betekende: de 1e plaats krijgt minder, de 2e plaats meer. Nu krijgt de winnaar van de Kolonistenraad 46 en de nummer 2 maar 6; daardoor is het alles of niets en blijft doorbieden tot 25 lonen.
+- **Minimumbod bij blind bieden.** Het minimum wordt niet gecontroleerd bij het bieden, maar bij de factieresolutie. In statusfase stap 1 worden alle biedingen onthuld; in stap 2 ziet iedereen per factie het totaalbod van elke speler. Wie daar minder dan 3 heeft, kan geen 2e plaats krijgen en schuift naar de 3e. Fysiek: de fiches liggen dan open; digitaal: de app past het toe. Blind bieden blijft dus blind; je weet alleen vooraf niet of je het minimum nodig hebt.
+
+### 8.2 Facties en winstrategieën
+
+De missiekaarten noemen vijf archetypes. Zo passen de facties er nu bij:
+
+| Factie | Strategie | Wat de factie al voor die strategie doet |
+|---|---|---|
+| Corporatie | Econoom | +2 G (inkomen) |
+| Denktank | Ingenieur | T-tokens, kaarten met T-voorwaarden |
+| Kolonistenraad | Diplomaat / Institutionalist | Europa Verenigd (wetten en VP) |
+| Prospecteerders | Expansionist | Snelheid, Verkenningsmissie, D-token |
+| Technisch Gilde | Ingenieur (infrastructuur) | Gilde-acties op tegels |
+
+De koppeling bestaat dus al in de beloningen, maar alleen de Kolonistenraad geeft punten. Daar zit het verschil: VP zijn het zwaarst (9 geldwaarde) en tellen ook in generatie 5.
+
+### 8.3 Voorstel: één VP-haak per factie-actie
+
+Elke factie krijgt één Actie die punten geeft, in de stijl van de eigen strategie. De Kolonistenraad houdt Europa Verenigd maar levert iets in.
+
+| Factie | Wijziging bij de 1e plaats | Waarde (gen. 1–4) | Gen. 5 |
+|---|---|---|---|
+| Kolonistenraad | Direct en Indirect gaan van de 1e naar de 2e plaats (2e: kies Direct, Indirect of Vakbond). 1e plaats: ability en Europa Verenigd | 46 → **37** (2e: 6 → 9) | 33 → 31 |
+| Corporatie | **Corporatiekaart: de plaatser krijgt 1 VP.** Direct wordt +4 geld (de +2 invloed vervalt) | 27 → **30** | 14 → 23 |
+| Technisch Gilde | **Versnelde Bouw: wie zo een tegel bouwt, krijgt 1 VP.** Kies 3 van de 4 Gilde-acties; Direct +1 materiaal | 19 → **30** | 2 → 13 |
+| Prospecteerders | **Verkenningsmissie: wie een hemellichaam claimt met de kaart uit zijn hand, krijgt 1 VP** | 24 → **30** | 6 → 15 |
+| Denktank | Geen wijziging (al 33) | 33 | 7 |
+
+**Generatie 5.** Een VP-haak die pas in de volgende biedfase gebruikt kan worden, betaalt in generatie 5 de VP direct uit bij de factieresolutie. Zo zijn ook in de laatste generatie de Corporatie, het Gilde en de Prospecteerders het bieden waard.
+
+**Gevolgen.**
+- De 1e plaatsen liggen tussen 30 en 37 in plaats van 19 tot 46. Bij het nieuwe richtpunt (bod 10) leveren ze 1,9 tot 2,3 keer de inzet op: winnen loont, maar niet bij elke prijs.
+- Er komen per generatie ±3 VP bij aan tafel, over het spel ±3 à 4 VP per speler. De winnende score schuift van ±30 naar ±33–35; dat sluit aan bij het open meetpunt "winnende score naar 35" in §2.
+- De Diplomaat verliest wat aan de Kolonistenraad, maar alleen in geld en tokens; de VP uit Europa Verenigd blijven.
+
+### 8.4 Keuzes
+
+**Keuze A. Hoe ver de Kolonistenraad omlaag**
+- **A1.** Direct en Indirect naar de 2e plaats (37).
+- **A2.** A1 en de initiatiefnemer krijgt +1 VP in plaats van +2 (±28). Raakt het VP-besluit van 15-12-2026 en verzwakt de diplomatieke route verder.
+
+*Aanbeveling: A1.*
+
+**Keuze B. VP-haken voor Corporatie, Gilde en Prospecteerders**
+- **B1.** Zoals in de tabel: één VP-haak per factie-actie, in generatie 5 direct uitbetaald.
+- **B2.** Alleen de opwaardering zonder VP (Gilde 3 van 4 acties en +1 materiaal, Corporatiekaart zonder hoofdactie). Corporatie 30, Gilde 23, Prospecteerders 24; generatie 5 blijft een strijd om de Kolonistenraad.
+
+*Aanbeveling: B1.* Het is wat Martijn vroeg en lost generatie 5 in één keer op.
+
+**Keuze C. Minimumbod van 3 voor de 2e plaats**
+- **C1.** Invoeren, gecontroleerd bij de factieresolutie (zie 8.1).
+- **C2.** Niet invoeren.
+
+*Aanbeveling: C1.*
+
+Na akkoord: §7 (vijf facties), §2 (VP-bronnen: facties krijgen VP-haken in plaats van 0 VP), §6 (generatie 5), `data/eventkaarten.csv` alleen als de Corporatiekaart een VP-regel krijgt (ID's blijven), en het rekenmodel.
