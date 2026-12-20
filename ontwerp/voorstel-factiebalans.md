@@ -54,15 +54,15 @@ Inzet = geld + hoofdacties (munten 5, 3, 1; een bod van 8 kost twee hoofdacties)
 
 **Een rang met één munt.** Inzet 4 (1 geld en een hoofdactie). De 2e plaats levert dan 1,6 (Kolonistenraad) tot 4,7 keer (Denktank) de inzet op, bij de Corporatie 3,9 keer. Een 3e plaats is alleen bij de Prospecteerders de inzet waard (1,8 keer); elders 0,2 tot 0,8 keer.
 
-**Generatie 5.** Na de statusfase van generatie 5 eindigt het spel (§2). Abilities en gewonnen Acties zijn dan niet meer te gebruiken; ontwikkelingstokens tellen alleen nog als spoor-VP. Europa Verenigd volgt in dezelfde statusfase (stap 7c) en blijft dus heel.
+**Generatie 5.** Na de statusfase van generatie 5 eindigt het spel (§2). Abilities en gewonnen Acties zijn dan niet meer te gebruiken; ontwikkelingstokens tellen alleen nog als spoor-VP. Geld, materialen en losse invloed blijven bruikbaar: voor de persoonlijke aanschaf in stap 7a en bij Europa Verenigd in stap 7c, dat in dezelfde statusfase volgt en dus heel blijft.
 
 | Factie | 1e plaats | 2e plaats | 3e plaats | Bij bod 5 |
 |---|---|---|---|---|
-| Kolonistenraad | 33 | 2 | 0 | 4,1× |
-| Corporatie | 14 | 10 | 0 | 1,8× |
-| Denktank | 7 | 7 | 0 | 0,8× |
-| Prospecteerders | 6 | 2 | 5 | 0,8× |
-| Technisch Gilde | 2 | 0 | 0 | 0,3× |
+| Kolonistenraad | 36 | 2 | 3 | 4,5× |
+| Corporatie | 20 | 10 | 0 | 2,6× |
+| Prospecteerders | 10 | 2 | 5 | 1,3× |
+| Denktank | 10 | 7 | 0 | 1,2× |
+| Technisch Gilde | 2 | 0 | 3 | 0,3× |
 
 **Gevoeligheid.** Is een hoofdactie 0 waard, dan levert een winnend bod van 5 3,9 (Gilde) tot 9,2 keer (Kolonistenraad) de inzet op; bij 5 per hoofdactie 1,9 tot 4,6 keer. De rangorde van de facties verandert niet.
 
@@ -74,7 +74,7 @@ Inzet = geld + hoofdacties (munten 5, 3, 1; een bod van 8 kost twee hoofdacties)
 4. **De 2e plaats van Denktank en Corporatie is gunstig** (19 en 14, ruim de helft van de 1e plaats). Het verschil met winnen is daar relatief klein.
 5. **Eén munt koopt vaak een 2e plaats.** Met vijf facties en drie tot vijf spelers hebben veel facties minder dan drie bieders; dan geeft een bod van 1 een gegarandeerde rang. Inclusief de hoofdactie levert een 2e plaats voor één munt 1,6 tot 4,7 keer de inzet op (Denktank 4,7, Corporatie 3,9). Een 3e plaats voor één munt loont alleen bij de Prospecteerders.
 6. **Factiegebonden verval kost weinig en treft het Gilde het meest.** Alleen twee Safe Havens (S2-03 Gilde, S2-04 Prospecteerders) kunnen een factie verzwakken. Wie op de Prospecteerders biedt en vooral op het grid speelt, merkt er niets van (regel E: het grid valt erbuiten). Wie op het Gilde biedt, is volledig geraakt (Noodreparatie, Gilde-acties en getagde kaarten). Verwachte kosten zijn klein (geschat minder dan 1 geld per generatie), maar het maakt het Gilde iets zwakker dan in de tabel.
-7. **De waarde verschuift met de generatie.** +2 G daalt van ±16,5 in generatie 2 en 3 naar ±10,5 in generatie 5; Europa Verenigd (VP) blijft constant. In generatie 5 zijn alleen de Kolonistenraad (4,1 keer) en de Corporatie (1,8 keer) een bod van 5 nog waard; Denktank, Prospecteerders en Gilde leveren dan minder op dan de inzet. De laatste biedfase wordt zo een strijd om de Kolonistenraad.
+7. **De waarde verschuift met de generatie.** +2 G daalt van ±16,5 in generatie 2 en 3 naar ±10,5 in generatie 5; Europa Verenigd (VP) blijft constant. In generatie 5 zijn vooral de Kolonistenraad (4,5 keer) en de Corporatie (2,6 keer) een bod van 5 nog waard; Prospecteerders en Denktank komen net boven de inzet (1,3 en 1,2 keer) en het Gilde ver eronder (0,3 keer). De laatste biedfase wordt zo een strijd om de Kolonistenraad.
 8. **Tekstpunt in §7.** Bij de Corporatie staat "+2 geldontwikkeling — verhoogt het inkomen in de volgende statusfase", terwijl tokens volgens §4 direct tellen en het inkomen in stap 5 van dezelfde statusfase komt. Dit model volgt §4 en §5; met de lezing van §7 valt één inkomen weg (±2 tot 6 minder).
 
 Een kanttekening: een veiling corrigeert zichzelf deels. Een sterke factie trekt hogere biedingen en een zwakke wordt goedkoop gewonnen. Ongelijke beloningen zijn dus geen ramp, maar ze bepalen wel waar het geld naartoe gaat: in dit model bijna elke generatie een biedoorlog om de Kolonistenraad, en goedkope rangen elders.
@@ -153,11 +153,11 @@ Elke factie krijgt één Actie die punten geeft, in de stijl van de eigen strate
 
 | Factie | Wijziging bij de 1e plaats | Waarde (gen. 1–4) | Gen. 5 |
 |---|---|---|---|
-| Kolonistenraad | Direct en Indirect gaan van de 1e naar de 2e plaats (2e: kies Direct, Indirect of Vakbond). 1e plaats: ability en Europa Verenigd | 46 → **37** (2e: 6 → 9) | 33 → 31 |
-| Corporatie | **Corporatiekaart: de plaatser krijgt 1 VP.** Direct wordt +4 geld (de +2 invloed vervalt) | 27 → **30** | 14 → 23 |
+| Kolonistenraad | Direct en Indirect gaan van de 1e naar de 2e plaats (2e: Direct én Indirect samen, of Vakbond; nu kiest de 2e er één). 1e plaats: ability en Europa Verenigd | 46 → **37** (2e: 6 → 9) | 36 → 31 |
+| Corporatie | **Corporatiekaart: de plaatser krijgt 1 VP.** Direct wordt +4 geld (de +2 invloed vervalt) | 27 → **30** | 20 → 23 |
 | Technisch Gilde | **Versnelde Bouw: wie zo een tegel bouwt, krijgt 1 VP.** Kies 3 van de 4 Gilde-acties; Direct +1 materiaal | 19 → **30** | 2 → 13 |
-| Prospecteerders | **Verkenningsmissie: wie een hemellichaam claimt met de kaart uit zijn hand, krijgt 1 VP** | 24 → **30** | 6 → 15 |
-| Denktank | Geen wijziging (al 33) | 33 | 7 |
+| Prospecteerders | **Verkenningsmissie: wie een hemellichaam claimt met de kaart uit zijn hand, krijgt 1 VP** | 24 → **30** | 10 → 20 |
+| Denktank | Geen wijziging (al 33) | 33 | 10 |
 
 **Generatie 5.** Een VP-haak die pas in de volgende biedfase gebruikt kan worden, betaalt in generatie 5 de VP direct uit bij de factieresolutie. Zo zijn ook in de laatste generatie de Corporatie, het Gilde en de Prospecteerders het bieden waard.
 
@@ -169,7 +169,7 @@ Elke factie krijgt één Actie die punten geeft, in de stijl van de eigen strate
 ### 8.4 Keuzes
 
 **Keuze A. Hoe ver de Kolonistenraad omlaag**
-- **A1.** Direct en Indirect naar de 2e plaats (37).
+- **A1.** Direct en Indirect samen naar de 2e plaats (1e 37, 2e 9). Alleen verschuiven zonder dat de 2e beide krijgt, helpt niet: de 2e kan Indirect nu al kiezen.
 - **A2.** A1 en de initiatiefnemer krijgt +1 VP in plaats van +2 (±28). Raakt het VP-besluit van 15-12-2026 en verzwakt de diplomatieke route verder.
 
 *Aanbeveling: A1.*

@@ -54,7 +54,8 @@ def g_gemiddeld(aantal, gens=range(1, 5)):
 
 # Generaties 1 t/m 4: na de statusfase volgt nog een biedfase, dus abilities en
 # gewonnen Acties zijn bruikbaar. Generatie 5: het spel eindigt na de statusfase (§2);
-# alleen wat in de statusfase zelf gebeurt (Europa Verenigd, stap 7c) en spoor-VP tellen.
+# gebruiksrechten voor de volgende biedfase vervallen; middelen die in deze statusfase nog
+# inzetbaar zijn (geld, materialen, losse invloed: stap 7a en 7c) en spoor-VP tellen wel.
 CORP_KAART = (0 + 2 * MATERIAAL + INVLOED + 3) / 4 + 3.75 / 4  # eigen effect + 1/4 van de pot
 EUROPA_VERENIGD = 2 * VP + 0.7 * 2 * VP  # +2 VP zeker, +2 VP met 70 % kans (aangenomen variant)
 
@@ -72,25 +73,25 @@ def facties(gen=None):
     return {
         "Corporatie": {
             "ability": 1 * bruikbaar,  # 3 geld = 1 invloed: koers gelijk aan §3, alleen flexibiliteit
-            "direct": 4 * GELD + (0 if laatste else 2 * INVLOED),
+            "direct": 4 * GELD + 2 * INVLOED,
             "indirect": g2,
             "actie": max(CORP_KAART - HOOFDACTIE, 0) * bruikbaar,
         },
         "Denktank": {
             "ability": 2 * bruikbaar,  # kopen op een geblokkeerde tegel: situationeel
             "direct": 3 * token,
-            "indirect": (INVLOED + INVLOEDSKAART) * bruikbaar,
+            "indirect": INVLOED + INVLOEDSKAART * bruikbaar,
             "actie": 6 * bruikbaar,  # Technological Prowess bespaart ±6 op een kaart
         },
         "Kolonistenraad": {
             "ability": TIJDELIJKE_P * bruikbaar,
-            "direct": INVLOED * bruikbaar,
+            "direct": INVLOED,  # ook in generatie 5 inzetbaar bij Europa Verenigd (stap 7c)
             "indirect": token,
             "actie": EUROPA_VERENIGD,  # in statusfase stap 7c, dus ook in generatie 5
         },
         "Prospecteerders": {
             "ability": 3 * bruikbaar,  # +1 snelheid op één gridactie per biedfase
-            "direct": 2 * GELD + (2 * MATERIAAL) * bruikbaar,
+            "direct": 2 * GELD + 2 * MATERIAAL,  # materialen ook in stap 7a nog bruikbaar
             "indirect": 2 * token,
             "actie": max(5 - HOOFDACTIE, 0) * bruikbaar,  # Verkenningsmissie (2)
             "g_token": g1,
@@ -118,14 +119,14 @@ def plaatsen(f, gen=None):
     elif f == "Kolonistenraad":
         vakbond = 0 if laatste else TIJDELIJKE_P - 3 * INVLOED  # 3 losse invloed voor 1 tijdelijke P
         twee = max(token, vakbond)
-        drie = max(INVLOED * (0 if laatste else 1), vakbond)
+        drie = max(INVLOED, vakbond)
     elif f == "Prospecteerders":
         vm1 = 0 if laatste else 1.5
         twee = d["ability"] + max(token, vm1)  # ability + D-token of Verkenningsmissie (1)
         drie = max(d["g_token"], d["ability"])  # G-token (via inkomen) of ability
     else:  # Technisch Gilde
         twee = (0 if laatste else 4) + d["ability"]  # één Gilde-actie + Noodreparatie
-        drie = max(INVLOED * (0 if laatste else 1), d["ability"])
+        drie = max(INVLOED, d["ability"])
     return een, twee, drie
 
 
