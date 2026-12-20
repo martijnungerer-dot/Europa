@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Europa: designsysteem, eerste versie</title>
+<meta name="claude:search" content="Voorbeeldblad van het designsysteem van het bordspel Europa: kleuren met betekenis, lettertypes, iconen voor middelen en sporen, opbouw van elk kaarttype, toestanden, bediening en schermindeling, voor het digitale bord en het fysieke spel.">
+<!--
+  Voorbeeldblad bij ontwerp/digitaal-bord/designsysteem.md (20-12-2026). Voorstel, geen besluit.
+  Eén bestand, geen installatie. Zonder internet valt de letter terug op de systeemletter.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<style>
+:root{
+/* ondergrond */
+--nacht:#0a1017;--paneel:#111a25;--kaart:#162231;--lijn:#26394d;--tekst:#dce8f1;--gedempt:#8198ab;--ijs:#9fd3e6;
+/* signalen */
+--hoofdactie:#e3b55a;--gridactie:#4ec9b4;--gevaar:#e27d6c;--geschenk:#7ecb8f;--safehaven:#8a7bd0;
+/* families */
+--halden:#5fa8d3;--orsini:#e06fae;--marek:#ef8a3a;--lindqvist:#9c87d8;--sarra:#e6ebef;
+/* facties */
+--corporatie:#c2ad62;--denktank:#7fa9c9;--kolonistenraad:#8db38a;--prospecteerders:#c98f6b;--gilde:#a99bc4;
+/* lagen */
+--dokring:#3d5a50;--strategisch:#2c4560;--wildegrens:#3a2f55;
+/* letters */
+--kop:"Barlow Semi Condensed",system-ui,sans-serif;--romp:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--nacht);color:var(--tekst);font:13px/1.4 var(--romp)}
+main{max-width:1180px;margin:0 auto;padding:24px}
+h1{font:700 30px var(--kop);margin:0 0 4px}
+h2{font:600 22px var(--kop);margin:36px 0 10px;padding-top:14px;border-top:1px solid var(--lijn)}
+h3{font:600 11px var(--kop);text-transform:uppercase;letter-spacing:.06em;color:var(--gedempt);margin:16px 0 6px}
+p{max-width:760px}.dim{color:var(--gedempt)}.klein{font-size:11px}
+.num{font-family:var(--kop);font-weight:700;font-variant-numeric:tabular-nums}
+.raster{display:grid;gap:10px}
+.r5{grid-template-columns:repeat(5,1fr)}.r4{grid-template-columns:repeat(4,1fr)}.r3{grid-template-columns:repeat(3,1fr)}
+.staal{background:var(--paneel);border:1px solid var(--lijn);border-radius:8px;overflow:hidden}
+.staal .vlak{height:54px;display:flex;align-items:flex-end;justify-content:flex-end;padding:4px 6px}
+.staal .vlak svg{width:22px;height:22px}
+.staal .b{padding:6px 8px}.staal b{display:block;font-family:var(--kop)}
+code{font-size:11px;color:var(--gedempt)}
+svg.i{width:18px;height:18px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rond,.zes{display:inline-grid;place-items:center;width:34px;height:34px;flex:none}
+.rond{border-radius:50%;border:2px solid currentColor;background:#0006}
+.zes{clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);background:currentColor}
+.zes svg{stroke:var(--nacht)}
+.icoon{display:flex;align-items:center;gap:10px;background:var(--paneel);border:1px solid var(--lijn);border-radius:8px;padding:8px}
+/* kaarten */
+.k{background:var(--kaart);border:1px solid var(--lijn);border-radius:7px;padding:7px 9px;position:relative;display:flex;flex-direction:column;gap:4px;cursor:pointer;transition:box-shadow .2s,transform .2s,opacity .2s}
+.k:hover{border-color:var(--ijs)}
+.staand{width:189px;height:264px}.liggend{width:264px;height:189px}.vierkant{width:170px;height:170px}
+.k .kop{font-size:11px;color:var(--gedempt);display:flex;justify-content:space-between;gap:6px}
+.k .nm{font:600 15px var(--kop);padding-right:34px}
+.k .tx{font-size:12px;flex:1}
+.munt{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:#3a2f12;border:1.5px solid var(--hoofdactie);color:var(--hoofdactie);font:700 13px var(--kop)}
+.k .prijs{position:absolute;right:8px;top:24px}
+.voor{display:flex;gap:5px;align-items:center;font-size:11px}
+.voor .zes{width:20px;height:20px;color:var(--ijs)}.voor .zes svg{width:12px;height:12px}
+.voet{display:flex;gap:5px;font-size:10px;margin-top:auto}
+.voet span{padding:1px 6px;border-radius:4px;border:1px solid var(--lijn);white-space:nowrap}
+.voet .verval{border-color:var(--gevaar);color:var(--gevaar);background:repeating-linear-gradient(135deg,transparent 0 5px,#e27d6c22 5px 7px)}
+.voet .geschenk{border-color:var(--geschenk);color:var(--geschenk)}
+.fmerk{width:14px;height:14px;border-radius:3px;display:inline-block;vertical-align:-2px}
+.band{margin:-7px -9px 4px;padding:8px 9px;border-radius:7px 7px 0 0;color:var(--nacht);font:700 15px var(--kop);display:flex;gap:6px;align-items:center}
+.biedm{display:flex;gap:8px;margin-top:auto}
+.lv{position:absolute;left:0;top:0;bottom:0;width:18px;background:#0005;border-right:1px solid var(--lijn);writing-mode:vertical-rl;transform:rotate(180deg);font:600 10px var(--kop);text-align:center;color:var(--gedempt);border-radius:0 7px 7px 0}
+.eig{position:absolute;right:7px;top:7px;width:16px;height:16px;border-radius:50%}
+/* hemellichaam */
+.hl{padding:16px 22px}
+.lane{position:absolute;background:var(--ijs);border-radius:2px}
+.lane.n{top:0;left:calc(50% - 12px);width:24px;height:4px}.lane.z{bottom:0;left:calc(50% - 12px);width:24px;height:4px}
+.lane.w{left:0;top:calc(50% - 12px);width:4px;height:24px}.lane.o{right:0;top:calc(50% - 12px);width:4px;height:24px}
+.lane.nw{top:0;left:0;width:14px;height:14px;background:none;border-top:4px solid var(--ijs);border-left:4px solid var(--ijs);border-radius:7px 0 0 0}
+.lane.no{top:0;right:0;width:14px;height:14px;background:none;border-top:4px solid var(--ijs);border-right:4px solid var(--ijs);border-radius:0 7px 0 0}
+.lane.zw{bottom:0;left:0;width:14px;height:14px;background:none;border-bottom:4px solid var(--ijs);border-left:4px solid var(--ijs);border-radius:0 0 0 7px}
+.lane.zo{bottom:0;right:0;width:14px;height:14px;background:none;border-bottom:4px solid var(--ijs);border-right:4px solid var(--ijs);border-radius:0 0 7px 0}
+.lanes{position:absolute;inset:0;transition:transform .5s;pointer-events:none}
+.gedraaid .lanes{transform:rotate(180deg)}
+.kopnaam{position:absolute;left:0;right:0;text-align:center;font:600 11px var(--kop);color:var(--gedempt)}
+.kopnaam.op{bottom:8px;transform:rotate(180deg)}
+.draai{position:absolute;right:8px;bottom:8px;font-size:12px;color:var(--ijs);display:none}.gedraaid .draai{display:block}
+.opbr{display:flex;gap:14px;justify-content:center;align-items:center;font-size:12px;margin-top:6px}
+.opbr>span{display:flex;gap:4px;align-items:center}
+/* toestanden */
+.t-kan-h{box-shadow:0 0 0 1.5px var(--hoofdactie),0 0 14px #e3b55a77}
+.t-kan-g{box-shadow:0 0 0 1.5px var(--gridactie),0 0 14px #4ec9b477}
+.hoekje{position:absolute;right:-6px;top:-6px;width:16px;height:16px;display:grid;place-items:center;font-size:10px;border-radius:50%;background:var(--nacht)}
+.t-gekozen{box-shadow:0 0 0 3px var(--hoofdactie),0 10px 24px #000c;transform:translateY(-4px)}
+.t-niet{opacity:.4}
+.t-gebruikt{opacity:.45}
+.t-afgedekt{background:repeating-linear-gradient(135deg,#17273a 0 6px,#1d3249 6px 12px);display:grid;place-items:center;color:var(--ijs)}
+.t-aanval{box-shadow:0 0 0 1.5px var(--gevaar),0 0 14px #e27d6c77}
+.t-nieuw{animation:flits 1.2s infinite}
+@keyframes flits{0%{background:var(--gridactie)}60%,100%{background:var(--kaart)}}
+.vlag{position:absolute;left:6px;bottom:6px;display:flex;gap:4px;align-items:center;font-size:10px;padding:1px 6px 1px 2px;border-radius:10px;border:1.5px solid var(--halden);background:#0008}
+.vlag i{width:12px;height:12px;border-radius:50%;background:var(--halden)}
+.toest{display:grid;grid-template-columns:repeat(5,1fr);gap:18px 14px}
+.toest .k{height:120px}
+.toest figure{margin:0}.toest figcaption{margin-top:6px;font-size:12px}
+/* familiebord */
+.fb{background:var(--paneel);border:1px solid var(--lijn);border-radius:10px;overflow:hidden;max-width:760px}
+.fb .fkop{background:var(--halden);color:var(--nacht);padding:8px 12px;font:700 18px var(--kop);display:flex;gap:8px;align-items:center}
+.fb .fkop small{font:600 12px var(--romp);opacity:.8}
+.fb .in{display:grid;grid-template-columns:150px 1fr 170px;gap:16px;padding:12px}
+.mid{display:flex;align-items:center;gap:6px;margin:4px 0}.mid .rond{width:24px;height:24px}.mid .rond svg{width:13px;height:13px}
+.spoor{display:flex;gap:3px;align-items:center;margin:5px 0}
+.spoor .l{width:18px;font:700 13px var(--kop)}
+.spoor i{width:22px;height:20px;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);background:var(--lijn);display:grid;place-items:center;font:600 10px var(--kop);font-style:normal;color:var(--gedempt)}
+.spoor i.dr{background:#5a4720;color:var(--hoofdactie)}.spoor i.op{background:var(--ijs);color:var(--nacht)}
+.vak{border:1px dashed var(--lijn);border-radius:6px;padding:6px;margin-top:6px;font-size:11px}
+/* scherm */
+.scherm{display:grid;grid-template-rows:26px 40px 22px 1fr 44px;gap:4px;height:330px;background:#060a0f;border:1px solid var(--lijn);border-radius:10px;padding:6px;font-size:11px;overflow:hidden}
+.scherm>div{background:var(--paneel);border:1px solid var(--lijn);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--gedempt);gap:6px}
+.scherm .fams{display:grid;align-items:stretch;grid-template-columns:repeat(4,1fr);gap:4px;background:none;border:none}
+.scherm .fams div{border:1px solid var(--lijn);border-left:4px solid;border-radius:5px;background:var(--paneel);display:grid;place-items:center}
+.scherm .borden{display:grid;align-items:stretch;grid-template-columns:1fr 120px;gap:4px;background:none;border:none;overflow:hidden}
+.scherm .borden div{border:1px solid var(--lijn);border-radius:6px;display:grid;place-items:center;background:var(--paneel)}
+.scherm .onder{display:grid;align-items:stretch;grid-template-columns:150px 1fr 150px;gap:4px;background:none;border:none}
+.scherm .onder div{border:1px solid var(--lijn);border-radius:6px;display:grid;place-items:center;background:var(--paneel)}
+table{border-collapse:collapse;width:100%;max-width:980px;font-size:12px}
+td,th{border-bottom:1px solid var(--lijn);padding:6px 8px;text-align:left;vertical-align:top}th{font:600 11px var(--kop);text-transform:uppercase;letter-spacing:.06em;color:var(--gedempt)}
+#tip{position:fixed;z-index:60;max-width:280px;background:#060b11;border:1px solid var(--ijs);border-radius:6px;padding:6px 9px;font-size:12px;pointer-events:none;display:none}
+#laag{position:fixed;inset:0;background:#000b;display:none;place-items:center;z-index:40}#laag.aan{display:grid}
+.venster{background:var(--paneel);border:1px solid var(--ijs);border-radius:12px;padding:20px 24px;width:max(380px,33vw);font-size:15px}
+.venster h3{margin-top:0}.doe{margin-top:12px;padding:8px 10px;border-radius:7px;background:#0006;border:1px dashed var(--lijn);font-size:13px}
+#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#060b11;border:1px solid var(--hoofdactie);border-radius:8px;padding:8px 14px;display:none;z-index:70}
+.knop{font:inherit;color:inherit;background:var(--kaart);border:1px solid var(--lijn);border-radius:6px;padding:6px 12px;cursor:pointer}.knop:hover{border-color:var(--ijs)}
+.licht{background:#eef4f8;color:#14202c;border-radius:10px;padding:14px;display:flex;gap:14px;flex-wrap:wrap}
+.licht .k{background:#fff;border-color:#c5d3de;color:#14202c}.licht .k .kop{color:#5b6f80}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <symbol id="geld" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v10"/></symbol>
+  <symbol id="materiaal" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+  <symbol id="populatie" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.2"/><path d="M6 20v-3a6 6 0 0 1 12 0v3"/></symbol>
+  <symbol id="invloed" viewBox="0 0 24 24"><circle cx="12" cy="13" r="5"/><path d="M12 3v3M5 6l2 2M19 6l-2 2"/></symbol>
+  <symbol id="legitimiteit" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></symbol>
+  <symbol id="vp" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></symbol>
+  <symbol id="tech" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+  <symbol id="deepspace" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10" ry="3.5" transform="rotate(-20 12 12)"/></symbol>
+  <symbol id="hoofd" viewBox="0 0 24 24"><path d="M12 3l8 9-8 9-8-9z"/></symbol>
+  <symbol id="gridact" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/></symbol>
+  <symbol id="vloot" viewBox="0 0 24 24"><path d="M4 20L12 3l8 17-8-5z"/></symbol>
+  <symbol id="zwaard" viewBox="0 0 24 24"><path d="M5 19L18 6V3h3v3L8 19M4 16l4 4M3 21l2-2"/></symbol>
+  <symbol id="snelheid" viewBox="0 0 24 24"><path d="M5 6l6 6-6 6M13 6l6 6-6 6"/></symbol>
+  <symbol id="pot" viewBox="0 0 24 24"><path d="M3 10h18a9 8 0 0 1-18 0z"/><path d="M8 6c0-2 2-2 2-4M14 6c0-2 2-2 2-4"/></symbol>
+  <symbol id="deck" viewBox="0 0 24 24"><rect x="6" y="4" width="13" height="16" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h10"/></symbol>
+  <symbol id="slot" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="vink" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></symbol>
+  <symbol id="oog" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="geheim" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7"/><path d="M4 16l2-2M20 16l-2-2M12 19v-3"/></symbol>
+  <symbol id="draaien" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 3v5h-5"/></symbol>
+  <!-- familiesymbolen -->
+  <symbol id="passer" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"/><path d="M11 6L5 21M13 6l6 15M7.5 15h9"/></symbol>
+  <symbol id="weegschaal" viewBox="0 0 24 24"><path d="M12 3v17M7 20h10M4 7h16M4 7l-2.5 6h5zM20 7l-2.5 6h5z"/></symbol>
+  <symbol id="komeet" viewBox="0 0 24 24"><circle cx="16.5" cy="7.5" r="3.5"/><path d="M14 10L3 21M12 8L5 15M16 12l-7 7"/></symbol>
+  <symbol id="zuil" viewBox="0 0 24 24"><path d="M4 5h16M5 21h14M7 5v16M12 5v16M17 5v16M3 3h18"/></symbol>
+  <symbol id="duif" viewBox="0 0 24 24"><path d="M3 14c4 0 7-2 9-6 1 3 4 5 9 5-3 4-7 6-12 6l-3 3v-4c-2-1-3-2-3-4z"/></symbol>
+  <!-- factiesymbolen -->
+  <symbol id="ruit" viewBox="0 0 24 24"><path d="M12 3l8 9-8 9-8-9z"/><path d="M4 12h16"/></symbol>
+  <symbol id="lamp" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="koepel" viewBox="0 0 24 24"><path d="M3 19h18M5 19a7 7 0 0 1 14 0M12 12V5M12 5h3"/></symbol>
+  <symbol id="kompas" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+  <symbol id="sleutel" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L21 13l-8 8-3-3 8-8M14.5 6.5L13 5l2-2 1.5 1.5"/><path d="M6 18l-3 3"/></symbol>
+ </defs>
+</svg>
+<main>
+<h1>Designsysteem Europa</h1>
+<div class="dim">Eerste versie, voorstel van 20-12-2026. Uitleg bij elk onderdeel staat in <code>designsysteem.md</code>. Wijs dingen aan, klik om te vergroten, dubbelklik om te doen.</div>
+
+<h2>1. Kleuren</h2>
+<h3>Ondergrond</h3>
+<div class="raster r5" id="ondergrond"></div>
+<h3>Signalen: wat er gebeurt (altijd met een vorm erbij)</h3>
+<div class="raster r5" id="signalen"></div>
+<h3>Families: van wie het is (verzadigd, met symbool)</h3>
+<div class="raster r5" id="families"></div>
+<p class="klein dim">Orsini en Marek krijgen in dit voorstel een andere kleur dan in de mockup (goud en rood), omdat die botsten met de signalen hoofdactie en verval. Sarra is nieuw.</p>
+<h3>Facties (gedempt, als band en merk)</h3>
+<div class="raster r5" id="facties"></div>
+
+<h2>2. Letters</h2>
+<table>
+<tr><th>Rol</th><th>Voorbeeld</th><th>Scherm</th><th>Print</th></tr>
+<tr><td>Titel venster</td><td style="font:600 22px var(--kop)">De Kolonistenraad</td><td>22 px</td><td>n.v.t.</td></tr>
+<tr><td>Kaartnaam</td><td style="font:600 15px var(--kop)">Cryo-transport 'Aurora'</td><td>13 / 22 px</td><td>9 pt</td></tr>
+<tr><td>Strooklabel</td><td><h3 style="margin:0">Tijdlijn</h3></td><td>11 px</td><td>6,5 pt</td></tr>
+<tr><td>Gewone tekst</td><td>+2 tijdelijke P, direct. Geen overbevolkingsstraf.</td><td>13 px</td><td>7 pt</td></tr>
+<tr><td>Kleine tekst</td><td class="klein dim">Kolonisten · De Kolonistenraad</td><td>11 px</td><td>6,5 pt</td></tr>
+<tr><td>Getallen</td><td class="num" style="font-size:30px;color:var(--hoofdactie)">18 · 104</td><td>13 tot 30 px</td><td>10 tot 14 pt</td></tr>
+</table>
+
+<h2>3. Iconen</h2>
+<h3>Middelen: rond (je geeft het uit)</h3>
+<div class="raster r3" id="middelen"></div>
+<h3>Sporen: zeshoek (je ontwikkelt het)</h3>
+<div class="raster r4" id="sporen"></div>
+<h3>Overige</h3>
+<div class="raster r4" id="overig"></div>
+
+<h2>4. Kaarttypes</h2>
+<p class="dim">Vijf zones: ① kop, ② naam en prijs, ③ voorwaarde, ④ effect, ⑤ voet met strips. Formaten in millimeters gelden voor het fysieke spel.</p>
+<div style="display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start">
+ <figure style="margin:0"><div class="k staand" data-u="Ontwikkelingskaart. Kopen geeft het effect; afkopen haalt hem uit het spel; ligt hij in de statusfase nog in de rij, dan geeft hij een geschenk." data-z="ok">
+  <div class="kop"><span>Kolonisten</span><span><i class="fmerk" style="background:var(--kolonistenraad)"></i></span></div>
+  <div class="nm">Cryo-transport 'Aurora'</div><span class="munt prijs">10</span>
+  <div class="voor"><span class="dim">geen voorwaarde</span></div>
+  <div class="tx">+2 tijdelijke <svg class="i"><use href="#populatie"/></svg>, direct. Geen overbevolkingsstraf.</div>
+  <div class="voet"><span>afkopen 8 → 1 <svg class="i" style="width:10px;height:10px"><use href="#geld"/></svg></span><span class="geschenk">+ geschenk</span></div>
+ </div><figcaption class="klein dim">Ontwikkelingskaart · 63 × 88 mm</figcaption></figure>
+
+ <figure style="margin:0"><div class="k staand" data-u="Ontwikkelingskaart met voorwaarde en vervalstrip." data-z="ok2">
+  <div class="kop"><span>Wetenschappers</span><span><i class="fmerk" style="background:var(--denktank)"></i></span></div>
+  <div class="nm">Laboratoriumhoofd Dietz</div><span class="munt prijs">8</span>
+  <div class="voor"><span class="zes"><svg class="i"><use href="#tech"/></svg></span> T ≥ 3</div>
+  <div class="tx">3 ontwikkelingstokens naar keuze (hooguit 2 op hetzelfde spoor).</div>
+  <div class="voet"><span>afkopen 6 → 1 T</span><span class="verval">verval</span></div>
+ </div><figcaption class="klein dim">Met voorwaarde en verval</figcaption></figure>
+
+ <figure style="margin:0"><div class="k liggend" data-u="Eventkaart. Brengt zijn waarde naar de pot als hij van de tijdlijn schuift." data-z="ev" style="border-color:var(--hoofdactie)">
+  <div class="kop"><span>Eventkaart · Fase I</span><span>actief</span></div>
+  <div class="nm">Bevoorradingsschip</div>
+  <div style="display:flex;align-items:center;gap:10px;margin:auto;font-size:13px"><span class="munt" style="width:44px;height:44px;font-size:22px">3</span> → <svg class="i" style="width:30px;height:30px;color:var(--hoofdactie)"><use href="#pot"/></svg></div>
+ </div><figcaption class="klein dim">Eventkaart · 88 × 63 mm</figcaption></figure>
+
+ <figure style="margin:0"><div class="k staand" data-u="Factie. Bied blind met een munt van 1, 3 of 5." data-z="fac">
+  <div class="band" style="background:var(--denktank)"><svg class="i"><use href="#lamp"/></svg> De Denktank</div>
+  <div class="klein dim">Technologie en invloed</div>
+  <div class="tx klein"><b>1e</b> +2 T-tokens, +1 I-token, +1 invloed, 1 invloedskaart en een Actie.<br><b>2e</b> Eén daarvan.<br><b>3e</b> Kleine troost.</div>
+  <div class="biedm"><span class="munt">1</span><span class="munt">3</span><span class="munt">5</span></div>
+ </div><figcaption class="klein dim">Factie · 63 × 88 mm</figcaption></figure>
+
+ <figure style="margin:0"><div class="k vierkant" style="padding-left:26px" data-u="Infrastructuurtegel. Gebouwd door Huis Halden; activeren kost 1 P en je hoofdactie." data-z="inf">
+  <span class="lv">LEVEL 1</span><span class="eig" style="background:var(--halden)"></span>
+  <div class="nm" style="padding-right:18px">Engineering Bay</div>
+  <div class="voor">2 <svg class="i" style="width:12px"><use href="#geld"/></svg> + 1 <svg class="i" style="width:12px"><use href="#materiaal"/></svg> · T ≥ 1 D ≥ 1</div>
+  <div class="tx klein">Actie: 1 <svg class="i" style="width:12px"><use href="#populatie"/></svg> → upgrade voor een schip.</div>
+  <div class="voet"><i class="fmerk" style="background:var(--denktank)"></i><span>+1 T-token</span></div>
+ </div><figcaption class="klein dim">Infrastructuur · 50 × 50 mm</figcaption></figure>
+
+ <figure style="margin:0"><div class="k liggend hl" id="hemel" data-u="Hemellichaam. De ijsblauwe merken zijn open hyperlanes. Dubbelklik om de kaart een halve slag te draaien." data-z="hl">
+  <div class="lanes"><i class="lane n"></i><i class="lane no"></i><i class="lane o"></i><i class="lane zw"></i><i class="lane w"></i></div>
+  <div class="kopnaam op">Ijsader Thera</div>
+  <div class="nm" style="text-align:center;padding:0">Ijsader Thera</div>
+  <div class="klein dim" style="text-align:center">Laag 2 · Strategische Zone</div>
+  <div class="opbr"><span><svg class="i" style="color:var(--hoofdactie)"><use href="#vp"/></svg> 3 <svg class="i"><use href="#geld"/></svg> + 2 <svg class="i"><use href="#materiaal"/></svg> · 1 VP</span><span><svg class="i" style="color:var(--hoofdactie)"><use href="#pot"/></svg> 2</span></div>
+  <span class="draai">↻</span>
+ </div><figcaption class="klein dim">Hemellichaam · 88 × 63 mm · twee standen (dubbelklik)</figcaption></figure>
+</div>
+<p class="klein dim">Het hemellichaam is een verzonnen voorbeeld, geen kaart uit <code>data/</code>. Ster = opbrengst voor wie claimt, kom = potinkomen; zo lees je ze in beide standen.</p>
+
+<h3>Familiebord · A5 liggend</h3>
+<div class="fb" data-u="Familiebord van Huis Halden." >
+ <div class="fkop"><svg class="i" style="width:22px;height:22px"><use href="#passer"/></svg> Huis Halden <small>Ingenieur</small><span style="margin-left:auto" class="num">VP 7</span></div>
+ <div class="in">
+  <div id="fbmid"></div>
+  <div id="fbspoor"></div>
+  <div><h3 style="margin-top:0">Vloten</h3><div class="vak">Vloot 1: 2-1 · 3-4</div><div class="vak dim">Vlootplek 2 (I3 + D2)</div>
+   <h3>Eenmalig effect</h3><div class="vak">2 geld korting op een persoonlijke infrastructuuraanschaf (stap 7a). <span class="dim">☐ gebruikt</span></div></div>
+ </div>
+</div>
+<p class="klein dim">Gouden zeshoeken zijn drempels (niveau 4, 6, 8 en de top); de ijsblauwe is de huidige stand.</p>
+
+<h3>Op papier (lichte variant)</h3>
+<div class="licht">
+ <div class="k staand"><div class="kop"><span>Kolonisten</span><i class="fmerk" style="background:var(--kolonistenraad)"></i></div><div class="nm">Cryo-transport 'Aurora'</div><span class="munt prijs" style="background:#fff3d6;color:#7a5a10;border-color:#c99a32">10</span><div class="tx">+2 tijdelijke P, direct.</div><div class="voet"><span>afkopen 8 → 1</span><span class="geschenk" style="color:#2f7a45;border-color:#2f7a45">+ geschenk</span></div></div>
+ <p style="max-width:420px;font-size:12px">Zelfde opbouw, lichte ondergrond, donkere tekst. Signaal-, familie- en factiekleuren blijven gelijk; alleen goud en groen worden iets donkerder voor leesbaarheid op wit.</p>
+</div>
+
+<h2>5. Toestanden</h2>
+<div class="toest">
+ <figure><div class="k" data-u="Gewoon">Kaart</div><figcaption>Gewoon</figcaption></figure>
+ <figure><div class="k t-kan-h">Kaart<span class="hoekje" style="color:var(--hoofdactie)">◆</span></div><figcaption>Kan (hoofdactie)</figcaption></figure>
+ <figure><div class="k t-kan-g">Vak<span class="hoekje" style="color:var(--gridactie)">▲</span></div><figcaption>Kan (gridactie)</figcaption></figure>
+ <figure><div class="k t-gekozen">Kaart</div><figcaption>Gekozen</figcaption></figure>
+ <figure><div class="k t-niet">Kaart</div><figcaption>Kan niet (na kiezen)</figcaption></figure>
+ <figure><div class="k">Hemellichaam<span class="vlag"><i></i>Halden</span></div><figcaption>Bezet</figcaption></figure>
+ <figure><div class="k t-gebruikt">Tegel<span class="hoekje" style="color:var(--tekst)"><svg class="i" style="width:12px;height:12px"><use href="#vink"/></svg></span></div><figcaption>Gebruikt</figcaption></figure>
+ <figure><div class="k t-afgedekt"><svg class="i" style="width:26px;height:26px"><use href="#slot"/></svg></div><figcaption>Afgedekt</figcaption></figure>
+ <figure><div class="k t-aanval">Vak<span class="hoekje" style="color:var(--gevaar)"><svg class="i" style="width:12px;height:12px"><use href="#zwaard"/></svg></span></div><figcaption>Aanval</figcaption></figure>
+ <figure><div class="k t-nieuw">Vak</div><figcaption>Nieuw (flits)</figcaption></figure>
+</div>
+
+<h2>6. Bediening</h2>
+<table>
+<tr><th>Handeling</th><th>Muis</th><th>Aanraken</th><th>Toetsenbord</th><th>Gevolg</th></tr>
+<tr><td>Uitleg</td><td>aanwijzen</td><td>lang drukken</td><td>tab</td><td>Eén of twee regels: wat het in het spel doet</td></tr>
+<tr><td>Vergroten</td><td>klikken</td><td>tikken</td><td>enter</td><td>Kaart een derde van het scherm, bord driekwart</td></tr>
+<tr><td>Doen</td><td>dubbelklikken</td><td>dubbeltikken</td><td>enter in het venster</td><td>De actie gebeurt; geen zetknop</td></tr>
+<tr><td>Sluiten</td><td>klik ernaast</td><td>tik ernaast</td><td>escape</td><td>Terug naar het bord</td></tr>
+<tr><td>Schuiven</td><td>klik kleine weergave</td><td>vegen</td><td>← →</td><td>Tussen hoofdbord en grid</td></tr>
+</table>
+<p class="dim">Bevestiging alleen bij nieuwe informatie (kaart van een stapel, ontdekking). De rest is binnen je beurt ongedaan te maken. Probeer het op de kaarten hierboven.</p>
+
+<h2>7. Schermindeling</h2>
+<div class="scherm">
+ <div>Generatie · ronde · opdrachtregel · speelhulp · logboek · instellingen</div>
+ <div class="fams"><div style="border-left-color:var(--orsini)">Orsini</div><div style="border-left-color:var(--marek)">Marek</div><div style="border-left-color:var(--lindqvist)">Lindqvist</div><div style="border-left-color:var(--halden);box-shadow:0 0 0 2px var(--halden) inset">Halden (jij, als laatste)</div></div>
+ <div>Missie: bijdragevakjes · barometer · versnellers</div>
+ <div class="borden"><div>◄ Hoofdbord: tijdlijn en pot · 9 ontwikkelingskaarten · facties · infrastructuur L1–L4</div><div>Grid ► (klein)</div></div>
+ <div class="onder"><div>◆ hoofdactie · ▲ gridactie</div><div>Invloedskaarten (hand)</div><div>Ongedaan · Beurt einde</div></div>
+</div>
+</main>
+<div id="tip"></div><div id="laag"></div><div id="toast"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const ic=(n,s)=>`<svg class="i"${s?` style="${s}"`:''}><use href="#${n}"/></svg>`;
+const staal=(naam,v,tekst,sym)=>`<div class="staal" data-u="${tekst}"><div class="vlak" style="background:${v}">${sym?ic(sym,'color:#0a1017'):''}</div><div class="b"><b>${naam}</b><code>${getComputedStyle(document.documentElement).getPropertyValue(v.slice(4,-1)).trim()}</code><div class="klein dim">${tekst}</div></div></div>`;
+$('ondergrond').innerHTML=[['nacht','var(--nacht)','Achtergrond'],['paneel','var(--paneel)','Stroken en panelen'],['kaart','var(--kaart)','Kaarten en tegels'],['tekst','var(--tekst)','Gewone tekst'],['ijs','var(--ijs)','Aanwijzen en focus']].map(x=>staal(...x)).join('');
+$('signalen').innerHTML=[['hoofdactie','var(--hoofdactie)','Kan als hoofdactie; geld','hoofd'],['gridactie','var(--gridactie)','Kan als gridactie','gridact'],['gevaar','var(--gevaar)','Verval, aanval','zwaard'],['geschenk','var(--geschenk)','Geschenk, iets erbij','vink'],['safe haven','var(--safehaven)','Safe Haven','legitimiteit']].map(x=>staal(...x)).join('');
+$('families').innerHTML=[['Huis Halden','var(--halden)','Ingenieur · passer','passer'],['Huis Orsini','var(--orsini)','Econoom · weegschaal','weegschaal'],['Huis Marek','var(--marek)','Expansionist · komeet','komeet'],['Huis Lindqvist','var(--lindqvist)','Institutionalist · zuil','zuil'],['Huis Sarra','var(--sarra)','Diplomaat · duif','duif']].map(x=>staal(...x)).join('');
+$('facties').innerHTML=[['De Corporatie','var(--corporatie)','Geld en invloed · ruit','ruit'],['De Denktank','var(--denktank)','Technologie en invloed · lamp','lamp'],['De Kolonistenraad','var(--kolonistenraad)','Populatie en invloed · koepel','koepel'],['De Prospecteerders','var(--prospecteerders)','Deep Space en technologie · kompas','kompas'],['Het Technisch Gilde','var(--gilde)','Invloed en technologie · moersleutel','sleutel']].map(x=>staal(...x)).join('');
+const mid=[['geld','Geld','var(--hoofdactie)'],['materiaal','Materialen','#9db0c2'],['populatie','Populatie (P)','var(--tekst)'],['invloed','Invloed','#b9a9ea'],['legitimiteit','Legitimiteit','var(--ijs)'],['vp','VP','var(--hoofdactie)']];
+$('middelen').innerHTML=mid.map(([s,n,k])=>`<div class="icoon" data-u="${n}: een middel dat je uitgeeft. Altijd in een rondje."><span class="rond" style="color:${k}">${ic(s)}</span><b>${n}</b></div>`).join('');
+$('sporen').innerHTML=[['geld','G · geld'],['tech','T · technologie'],['deepspace','D · Deep Space'],['invloed','I · invloed']].map(([s,n])=>`<div class="icoon" data-u="${n}: een ontwikkelingsspoor. Tokens en sporen zijn zeshoekig."><span class="zes" style="color:var(--ijs)">${ic(s)}</span><b>${n}</b></div>`).join('');
+$('overig').innerHTML=[['hoofd','Hoofdactie'],['gridact','Gridactie'],['vloot','Vloot'],['zwaard','Aanval (eerste getal)'],['legitimiteit','Verdediging (tweede getal)'],['snelheid','Snelheid'],['pot','Gemeenschapspot'],['deck','Deck'],['slot','Afgedekt'],['vink','Gebruikt'],['oog','Openbaar'],['geheim','Geheim'],['draaien','Gedraaid']].map(([s,n])=>`<div class="icoon">${ic(s,'width:22px;height:22px')}<span>${n}</span></div>`).join('');
+$('fbmid').innerHTML='<h3 style="margin-top:0">Middelen</h3>'+[['geld','18','var(--hoofdactie)'],['materiaal','4','#9db0c2'],['populatie','2 / 2','var(--tekst)'],['invloed','0','#b9a9ea'],['legitimiteit','0','var(--ijs)']].map(([s,n,k])=>`<div class="mid"><span class="rond" style="color:${k}">${ic(s)}</span><span class="num">${n}</span></div>`).join('');
+const sp=(l,van,tot,op)=>`<div class="spoor"><span class="l">${l}</span>${Array.from({length:tot-van+1},(_,i)=>{const n=van+i;return `<i class="${n===op?'op':[4,6,8,tot].includes(n)?'dr':''}">${n}</i>`}).join('')}</div>`;
+$('fbspoor').innerHTML='<h3 style="margin-top:0">Sporen</h3>'+sp('G',0,9,1)+sp('T',1,9,3)+sp('D',1,10,2)+sp('I',0,10,0);
+// bediening: aanwijzen = uitleg, klikken = vergroten, dubbelklikken = doen
+const tip=$('tip');let wacht;
+document.addEventListener('mouseover',e=>{const d=e.target.closest('[data-u]');if(!d){tip.style.display='none';return}tip.innerHTML=d.dataset.u;tip.style.display='block'});
+document.addEventListener('mousemove',e=>{tip.style.left=Math.min(e.clientX+14,innerWidth-300)+'px';tip.style.top=(e.clientY+16)+'px'});
+const toast=t=>{$('toast').textContent=t;$('toast').style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.display='none',2400)};
+const doen={hl:()=>{$('hemel').classList.toggle('gedraaid');toast($('hemel').classList.contains('gedraaid')?'De kaart ligt een halve slag gedraaid. De hyperlanes draaien mee; de tekst blijft leesbaar.':'De kaart ligt weer rechtop.')},ok:()=>toast('Kopen kost je hoofdactie. Er komt een nieuwe kaart van de stapel: daarom vraagt het spel eerst om bevestiging.'),ok2:()=>toast('Je haalt de voorwaarde T ≥ 3 nog niet.'),fac:()=>toast('Klik op 1, 3 of 5 en dubbelklik om blind te bieden.'),inf:()=>toast('Activeren kost 1 P en je hoofdactie.'),ev:()=>toast('Eventkaarten schuiven vanzelf; je doet er niets mee.')};
+document.addEventListener('click',e=>{const d=e.target.closest('[data-z]');if(!d)return;clearTimeout(wacht);wacht=setTimeout(()=>{if(e.detail>1)return;$('laag').innerHTML=`<div class="venster"><h3>Vergroot</h3>${d.outerHTML.replace(/class="k /,'class="k " style="width:100%;height:auto;min-height:220px" ')}<div class="doe">${d.dataset.u}<br><span class="dim">Dubbelklik op de kaart (hier of op het bord) om te doen. Escape of klik ernaast om te sluiten.</span></div></div>`;$('laag').classList.add('aan');tip.style.display='none'},260)});
+document.addEventListener('dblclick',e=>{const d=e.target.closest('[data-z]');if(!d)return;clearTimeout(wacht);(doen[d.dataset.z]||(()=>{}))()});
+$('laag').addEventListener('click',e=>{if(e.target.id==='laag')$('laag').classList.remove('aan')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('laag').classList.remove('aan')});
+}
+</script>
+</body>
+</html>
