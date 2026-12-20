@@ -330,7 +330,8 @@ const toast=t=>{$('toast').textContent=t;$('toast').style.display='block';clearT
 const doen={hl:()=>{$('hemel').classList.toggle('gedraaid');toast($('hemel').classList.contains('gedraaid')?'De kaart ligt een halve slag gedraaid. De hyperlanes draaien mee; de tekst blijft leesbaar.':'De kaart ligt weer rechtop.')},ok:()=>toast('Kopen kost je hoofdactie. Er komt een nieuwe kaart van de stapel: daarom vraagt het spel eerst om bevestiging.'),ok2:()=>toast('Je haalt de voorwaarde T ≥ 3 nog niet.'),fac:()=>toast('Klik op 1, 3 of 5 en dubbelklik om blind te bieden.'),inf:()=>toast('Activeren kost 1 P en je hoofdactie.'),ev:()=>toast('Eventkaarten schuiven vanzelf; je doet er niets mee.')};
 let open=null;
 const sluit=()=>{$('laag').classList.remove('aan');open=null};
-const vergroot=d=>{open=d.dataset.z;$('laag').innerHTML=`<div class="venster"><h3>Vergroot</h3>${d.outerHTML.replace(/ id="[^"]*"/,'').replace(/tabindex="0"/,'').replace(/class="k /,'class="k " style="width:100%;height:auto;min-height:220px" ')}<div class="doe">${d.dataset.u}<br><span class="dim">Dubbelklik op de kaart of druk op enter om te doen. Escape of klik ernaast om te sluiten.</span></div></div>`;$('laag').classList.add('aan');tip.style.display='none'};
+const kopie=d=>{const c=d.cloneNode(true);c.removeAttribute('id');c.removeAttribute('tabindex');c.style.width='100%';c.style.height='auto';c.style.minHeight='220px';return c.outerHTML};
+const vergroot=d=>{open=d.dataset.z;$('laag').innerHTML=`<div class="venster"><h3>Vergroot</h3>${kopie(d)}<div class="doe">${d.dataset.u}<br><span class="dim">Dubbelklik op de kaart of druk op enter om te doen. Escape of klik ernaast om te sluiten.</span></div></div>`;$('laag').classList.add('aan');tip.style.display='none'};
 // doen sluit het vergrote venster, zodat je het gevolg op het bord ziet
 const voerUit=z=>{sluit();(doen[z]||(()=>{}))()};
 document.querySelectorAll('[data-z]').forEach(d=>d.tabIndex=0);
