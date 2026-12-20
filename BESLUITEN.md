@@ -4,7 +4,7 @@ Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovena
 
 ## 2026-12-20
 
-- **Hemellichamen mogen worden gedraaid.** Wie een kaart op het grid legt, kiest hoe zij ligt; de hyperlanes draaien mee. Een kaart mag ook op een vakje dat niet aan een ander hemellichaam grenst, en mag worden gelegd om anderen dwars te zitten. Dit vervangt "kaarten liggen rechtop" (eerder door Claude gekozen volgens het advies). Door Claude ingevuld als TESTBASELINE: draaien in kwartslagen, en de kaart blijft liggen zoals zij is gelegd. De herverdeling van de hyperlanes in laag 3 is daardoor niet meer nodig; `data/hemellichamen.csv` blijft ongewijzigd. Verwerkt in §11; onderbouwing in `ontwerp/voorstel-hyperlanes-nieuw-grid.md`. Besloten door Martijn via chat.
+- **Hemellichamen mogen worden gedraaid.** Wie een kaart op het grid legt, kiest hoe zij ligt; de hyperlanes draaien mee. Een kaart mag ook op een vakje dat niet aan een ander hemellichaam grenst, en mag worden gelegd om anderen dwars te zitten. Er zijn twee standen: rechtop of een halve slag gedraaid; dwars leggen kan niet. Dit vervangt "kaarten liggen rechtop" (eerder door Claude gekozen volgens het advies). Verwerkt in §11. Of de hyperlanes in laag 3 daarnaast worden herverdeeld, is nog niet besloten; zie `ontwerp/voorstel-hyperlanes-nieuw-grid.md`. Besloten door Martijn via chat.
 
 ## 2026-12-15
 

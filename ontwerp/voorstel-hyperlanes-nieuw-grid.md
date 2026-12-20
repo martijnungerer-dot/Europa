@@ -1,32 +1,28 @@
 # Voorstel: hyperlanes op de kaarten voor het nieuwe grid
 
-**Status:** ingehaald door het besluit van Martijn op 20-12-2026 dat kaarten gedraaid mogen worden (zie de eerste paragraaf). De keuze A, B of C hieronder vervalt; `data/hemellichamen.csv` blijft ongewijzigd.
+**Status:** voorstel van Claude (20-12-2026), op verzoek van Martijn. Bijgewerkt na het besluit van dezelfde dag dat kaarten in twee standen gelegd mogen worden (eerste paragraaf). De keuze A, B of C staat nog open; na akkoord op A worden vier rijen in `data/hemellichamen.csv` aangepast (alleen de kolom `hyperlanes_open`, geen ID's).
 **Hoort bij:** §11 (grid drie breed, lagen boven elkaar, besluit 15-12-2026) en `ontwerp/voorstel-hemellichamen-decks.md`.
 
-## GEWIJZIGD (20-12-2026): kaarten mogen gedraaid worden
+## GEWIJZIGD (20-12-2026): kaarten mogen in twee standen liggen
 
-Martijn heeft besloten dat spelers een kaart mogen draaien zoals zij willen, dat een kaart op een vakje mag komen dat niet aan een ander hemellichaam grenst, en dat je een kaart mag leggen om anderen dwars te zitten. Dat staat nu in §11.
+Martijn heeft besloten dat spelers een kaart mogen draaien, dat een kaart op een vakje mag komen dat niet aan een ander hemellichaam grenst, en dat je een kaart mag leggen om anderen dwars te zitten. Er zijn twee standen: rechtop of een halve slag gedraaid. Dat staat nu in §11.
 
-Daarmee verdwijnt het probleem uit dit voorstel zonder de kaarten te veranderen: een kaart met alleen verbindingen naar het zuiden wordt een doorgang zodra iemand haar een kwart- of halve slag draait. Of laag 3 open of dicht ligt, wordt een keuze van de spelers in plaats van een eigenschap van de kaarten.
+**Wat dit doet.** Een halve slag wisselt noord met zuid en oost met west. Een kaart met alleen verbindingen naar het zuiden wordt dan een kaart met alleen verbindingen naar het noorden: vanuit de Dokring kom je er niet meer op. Draaien is dus vooral een manier om af te sluiten, niet om te openen. Het probleem uit dit voorstel (laag 3 loopt dood na de eerste rij) blijft daarom bestaan, en de keuze A, B of C hieronder is nog steeds nodig.
 
-**Doorgerekend** met de huidige kaarten, 8 kaarten in laag 3, 20.000 grids per regel. Eerste getallen: percentage bereikbare vakjes in rij 1 / 2 / 3 van laag 3. Tweede: kans dat de hele rij onbereikbaar is.
+**Doorgerekend**, 8 kaarten in laag 3, 20.000 grids per regel. Eerste getallen: percentage bereikbare vakjes in rij 1 / 2 / 3 van laag 3. Tweede: kans dat de hele rij onbereikbaar is.
 
-| Hoe de kaarten worden gelegd | Bereikbare vakjes | Hele rij onbereikbaar |
+| Hoe de kaarten worden gelegd | Huidige kaarten | Met voorstel A |
 |---|---|---|
-| Rechtop (de oude regel) | 94 / 60 / 35 | 0 / 25 / 53 |
-| Willekeurig gedraaid | 81 / 66 / 47 | 4 / 17 / 32 |
-| Iedereen legt open (weg naar de Dokring houden, zoveel mogelijk door naar achteren) | 88 / 82 / 81 | 0 / 5 / 10 |
-| Iedereen legt dwars (zo min mogelijk naar de Dokring) | 59 / 35 / 14 | 28 / 55 / 79 |
+| Altijd rechtop (de oude regel) | 94 / 60 / 35 · 0 / 25 / 53 | 93 / 87 / 76 · 0 / 2 / 5 |
+| Iedereen legt open (weg naar de Dokring houden, zoveel mogelijk door naar achteren) | 94 / 62 / 37 · 0 / 25 / 53 | 92 / 88 / 83 · 0 / 4 / 7 |
+| Iedereen legt dwars (zo min mogelijk naar de Dokring) | 57 / 32 / 12 · 28 / 55 / 79 | 86 / 78 / 58 · 3 / 7 / 11 |
 
-Het verschil tussen de laatste twee regels is de speelruimte die draaien geeft. Met 6 kaarten is het beeld hetzelfde, maar milder.
+- **Huidige kaarten:** ook als iedereen meewerkt, blijft de achterste rij meestal dicht. Draaien kan het alleen erger maken.
+- **Met voorstel A:** wie open legt, houdt laag 3 bereikbaar; wie dwarszit, maakt het merkbaar moeilijker maar sluit zelden alles af. Draaien wordt dan een echte keuze in beide richtingen.
 
-**Door Claude ingevuld als testbaseline, graag bevestigen:**
+**Aanbeveling blijft A.**
 
-1. Draaien gaat in kwartslagen (vier standen). Dat past bij vierkante vakjes; met rechthoekige kaarten zouden alleen rechtop en ondersteboven passen.
-2. De kaart blijft liggen zoals zij is gelegd; later draaien mag niet.
-3. Wie de kaart legt, kiest de stand, ook als de kaart via een event of een ontwikkelingskaart op het grid komt.
-
-**Niet verwerkt, voor de tabel "Goede ideeën":** technologie die hyperlanes negeert (bijvoorbeeld een Blink-tech waarmee je een hemellichaam bereikt zonder verbinding). Met draaibare kaarten wordt afsluiten een sterk wapen; zo'n tech is het antwoord daarop.
+**Niet verwerkt, voor de tabel "Goede ideeën":** technologie die hyperlanes negeert (bijvoorbeeld een Blink-tech waarmee je een hemellichaam bereikt zonder verbinding).
 
 De rest van dit document is de oorspronkelijke analyse, uitgaande van kaarten die rechtop liggen.
 

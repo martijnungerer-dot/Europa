@@ -211,7 +211,7 @@ Ruilkosten: beide spelers 3 geld aan de pot per ruil (§11). Verval en afkoop vo
 5. **Lege stapel en "trek 2, kies 1":** GEKOZEN — niets trekken bij een lege stapel; de niet-gekozen kaart gaat onder de stapel.
 6. **Safe Haven in de Dokring plus de basis:** GEKOZEN — laten zoals het is en meten in de playtest.
 7. **Structureel inkomen:** GEKOZEN — overal 2 geld.
-8. **Kaarten liggen rechtop:** GEKOZEN — niet draaien. GEWIJZIGD (20-12-2026, Martijn): draaien mag; de speler die de kaart legt, kiest de stand.
+8. **Kaarten liggen rechtop:** GEKOZEN — niet draaien. GEWIJZIGD (20-12-2026, Martijn): draaien mag in twee standen (rechtop of een halve slag); de speler die de kaart legt, kiest de stand.
 9. **Namen:** GEKOZEN — kleine manen van Jupiter.
 
 Vragen 3 tot en met 9 zijn op 15-12-2026 op verzoek van Martijn door Claude gekozen volgens het advies, als TESTBASELINE ("het hoeft niet meteen perfect"). Bij het finetunen komen we terug op de sterktes en zwaktes van de archetypes, met een nieuwe doorrekening.
