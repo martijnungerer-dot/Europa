@@ -177,7 +177,7 @@ Non-kaarten voegen een ontwikkelingskaart of event toe aan de tijdlijn, of zijn 
 
 - **Lege stapel:** wie zou moeten ontdekken, trekt niets. Er wordt niet geschud.
 - **"Trek 2, kies 1"** (zoals Verkenner Solveig en het Diepteboorstation): de niet-gekozen kaart gaat onder de stapel.
-- **Kaarten liggen rechtop;** draaien mag niet. N is de richting weg van de Dokring (de rij erboven), Z die van de Dokring (de rij eronder).
+- **Kaarten mogen worden gedraaid.** GEWIJZIGD (20-12-2026, Martijn via chat): *eerder lagen kaarten altijd rechtop.* Wie een hemellichaam of Safe Haven op het grid legt, kiest zelf hoe de kaart ligt en draait daarmee de hyperlanes mee. TESTBASELINE: draaien gaat in kwartslagen (vier standen), en de kaart blijft daarna liggen zoals zij is gelegd. Een kaart mag op elk leeg vakje komen waar de ontdekking plaatsvindt, ook als dat vakje niet aan een ander hemellichaam grenst, en mag zo worden gelegd dat zij anderen de weg afsnijdt. N is de richting weg van de Dokring (de rij erboven), Z die van de Dokring (de rij eronder); de hyperlanes in `data/hemellichamen.csv` beschrijven de kaart in de rechte stand.
 - **Opbrengst:** laag-2-kaarten met VP geven 1 VP plus 2 tot 4 geldwaarde; zonder VP 7 tot 8. Laag-3-kaarten geven 3 VP (op 5 van de 6) plus een kleine opbrengst en een unieke actiebonus. Elk hemellichaam in laag 2 en 3 geeft 2 geld aan de pot, eenmalig bij inname (de potwaarde, §12).
 
 Alle getrokken kaarten zijn direct openbaar. Een hemellichaamkaart toont links de bonus voor de winnende speler en rechts de potwaarde die bij inname eenmalig naar de gemeenschapspot gaat.

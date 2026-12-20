@@ -2,6 +2,10 @@
 
 Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovenaan. Voorstellen die nog niet zijn bevestigd staan onder "Openstaande voorstellen".
 
+## 2026-12-20
+
+- **Hemellichamen mogen worden gedraaid.** Wie een kaart op het grid legt, kiest hoe zij ligt; de hyperlanes draaien mee. Een kaart mag ook op een vakje dat niet aan een ander hemellichaam grenst, en mag worden gelegd om anderen dwars te zitten. Dit vervangt "kaarten liggen rechtop" (eerder door Claude gekozen volgens het advies). Door Claude ingevuld als TESTBASELINE: draaien in kwartslagen, en de kaart blijft liggen zoals zij is gelegd. De herverdeling van de hyperlanes in laag 3 is daardoor niet meer nodig; `data/hemellichamen.csv` blijft ongewijzigd. Verwerkt in §11; onderbouwing in `ontwerp/voorstel-hyperlanes-nieuw-grid.md`. Besloten door Martijn via chat.
+
 ## 2026-12-15
 
 - **Deep Space-grid: drie breed, lagen boven elkaar.** Het grid is drie vakjes breed en zes rijen diep: de Dokring één rij, laag 2 twee rijen, laag 3 drie rijen; altijd 3 + 6 + 9 = 18 vakjes, bij elk aantal spelers. Het maximale aantal hemellichamen per laag blijft afhangen van het aantal spelers (N + 2 en N + 5), dus het grid hoeft niet vol te liggen. Reach geeft toegang tot een hele laag en is iets anders dan beweging. Terugtrekken volgt beweging: de vloot trekt terug naar de rij eronder, wat in de vorige laag kan uitkomen; dit vervangt het besluit van 14-12-2026 (vak naar keuze in de lagere laag). Verwerkt in §11. Aanvulling 16-12-2026: terugtrekken gaat hooguit zo ver als de snelheid, alleen via ontdekte vakjes en actieve hyperlanes; een leeg vakje is geen weg terug. Geen weg terug betekent doorvechten. Eindigt een terugtocht op een vijand, dan volgt een gevecht waarin alleen met de resterende snelheid verder kan worden teruggetrokken; daarna wordt gevochten tot het laatste schip. Nog open: de hyperlanes op de kaarten in `data/hemellichamen.csv`, die voor de oude opbouw zijn verdeeld. Besloten door Martijn via chat.

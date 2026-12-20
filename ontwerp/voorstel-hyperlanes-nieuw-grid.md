@@ -1,7 +1,34 @@
 # Voorstel: hyperlanes op de kaarten voor het nieuwe grid
 
-**Status:** voorstel van Claude (20-12-2026), op verzoek van Martijn. Geen besluit. Wijzigt nog niets in `regels/` of `data/`; na akkoord worden vier rijen in `data/hemellichamen.csv` aangepast (alleen de kolom `hyperlanes_open`, geen ID's).
+**Status:** ingehaald door het besluit van Martijn op 20-12-2026 dat kaarten gedraaid mogen worden (zie de eerste paragraaf). De keuze A, B of C hieronder vervalt; `data/hemellichamen.csv` blijft ongewijzigd.
 **Hoort bij:** §11 (grid drie breed, lagen boven elkaar, besluit 15-12-2026) en `ontwerp/voorstel-hemellichamen-decks.md`.
+
+## GEWIJZIGD (20-12-2026): kaarten mogen gedraaid worden
+
+Martijn heeft besloten dat spelers een kaart mogen draaien zoals zij willen, dat een kaart op een vakje mag komen dat niet aan een ander hemellichaam grenst, en dat je een kaart mag leggen om anderen dwars te zitten. Dat staat nu in §11.
+
+Daarmee verdwijnt het probleem uit dit voorstel zonder de kaarten te veranderen: een kaart met alleen verbindingen naar het zuiden wordt een doorgang zodra iemand haar een kwart- of halve slag draait. Of laag 3 open of dicht ligt, wordt een keuze van de spelers in plaats van een eigenschap van de kaarten.
+
+**Doorgerekend** met de huidige kaarten, 8 kaarten in laag 3, 20.000 grids per regel. Eerste getallen: percentage bereikbare vakjes in rij 1 / 2 / 3 van laag 3. Tweede: kans dat de hele rij onbereikbaar is.
+
+| Hoe de kaarten worden gelegd | Bereikbare vakjes | Hele rij onbereikbaar |
+|---|---|---|
+| Rechtop (de oude regel) | 94 / 60 / 35 | 0 / 25 / 53 |
+| Willekeurig gedraaid | 81 / 66 / 47 | 4 / 17 / 32 |
+| Iedereen legt open (weg naar de Dokring houden, zoveel mogelijk door naar achteren) | 88 / 82 / 81 | 0 / 5 / 10 |
+| Iedereen legt dwars (zo min mogelijk naar de Dokring) | 59 / 35 / 14 | 28 / 55 / 79 |
+
+Het verschil tussen de laatste twee regels is de speelruimte die draaien geeft. Met 6 kaarten is het beeld hetzelfde, maar milder.
+
+**Door Claude ingevuld als testbaseline, graag bevestigen:**
+
+1. Draaien gaat in kwartslagen (vier standen). Dat past bij vierkante vakjes; met rechthoekige kaarten zouden alleen rechtop en ondersteboven passen.
+2. De kaart blijft liggen zoals zij is gelegd; later draaien mag niet.
+3. Wie de kaart legt, kiest de stand, ook als de kaart via een event of een ontwikkelingskaart op het grid komt.
+
+**Niet verwerkt, voor de tabel "Goede ideeën":** technologie die hyperlanes negeert (bijvoorbeeld een Blink-tech waarmee je een hemellichaam bereikt zonder verbinding). Met draaibare kaarten wordt afsluiten een sterk wapen; zo'n tech is het antwoord daarop.
+
+De rest van dit document is de oorspronkelijke analyse, uitgaande van kaarten die rechtop liggen.
 
 ## Hoe het was bedacht
 

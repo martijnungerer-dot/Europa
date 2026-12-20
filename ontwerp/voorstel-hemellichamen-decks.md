@@ -24,7 +24,7 @@ Samen 37 kaarten. Verwacht: ongeveer 19 ontdekkingen per partij en 3,6 Safe Have
 
 **Structureel inkomen.** Elke hemellichaamkaart in laag 2 en 3 geeft rechts **2 geld naar de pot** (startpunt §11). Ik varieer dit bewust niet: één getal is makkelijker te onthouden en het potmodel (§15) rekent ermee.
 
-**Hyperlanes.** Notatie met windrichtingen: **N** is de richting van de hogere laag (weg van Europa), **Z** de richting van de Dokring. De acht richtingen zijn N, NO, O, ZO, Z, ZW, W, NW. Kaarten liggen altijd rechtop; draaien mag niet. Laag 2: 5–8 open, laag 3: 1–8 open (§11). Lege vakjes en de Dokring hebben alle 8 open.
+**Hyperlanes.** Notatie met windrichtingen: **N** is de richting van de hogere laag (weg van Europa), **Z** de richting van de Dokring. De acht richtingen zijn N, NO, O, ZO, Z, ZW, W, NW. Kaarten liggen altijd rechtop; draaien mag niet. (GEWIJZIGD 20-12-2026: draaien mag, zie §11 en `ontwerp/voorstel-hyperlanes-nieuw-grid.md`.) Laag 2: 5–8 open, laag 3: 1–8 open (§11). Lege vakjes en de Dokring hebben alle 8 open.
 
 ## 3. Verwacht aantal ontdekkingen per generatie
 
@@ -211,7 +211,7 @@ Ruilkosten: beide spelers 3 geld aan de pot per ruil (§11). Verval en afkoop vo
 5. **Lege stapel en "trek 2, kies 1":** GEKOZEN — niets trekken bij een lege stapel; de niet-gekozen kaart gaat onder de stapel.
 6. **Safe Haven in de Dokring plus de basis:** GEKOZEN — laten zoals het is en meten in de playtest.
 7. **Structureel inkomen:** GEKOZEN — overal 2 geld.
-8. **Kaarten liggen rechtop:** GEKOZEN — niet draaien.
+8. **Kaarten liggen rechtop:** GEKOZEN — niet draaien. GEWIJZIGD (20-12-2026, Martijn): draaien mag; de speler die de kaart legt, kiest de stand.
 9. **Namen:** GEKOZEN — kleine manen van Jupiter.
 
 Vragen 3 tot en met 9 zijn op 15-12-2026 op verzoek van Martijn door Claude gekozen volgens het advies, als TESTBASELINE ("het hoeft niet meteen perfect"). Bij het finetunen komen we terug op de sterktes en zwaktes van de archetypes, met een nieuwe doorrekening.
