@@ -24,7 +24,7 @@ Martijn heeft besloten dat spelers een kaart mogen draaien, dat een kaart op een
 
 - **Phase Navigator** (technologiefiche bij InterJovian Motion Systems, L1 tot L3): beweeg eenmalig via 1, 2 of 3 niet-bestaande hyperlane-verbindingen, voor 4, 8 of 12 geld. De muren in laag 3 geven deze fiche zijn waarde; met voorstel A wordt hij bijna overbodig.
 - **Diepteboorstation** en **Verkenner Solveig** leggen een hemellichaam op een leeg vakje naar keuze in de laag.
-- Een geclaimd hemellichaam verdwijnt in de statusfase; muren staan hooguit een generatie. Met vier kaarten in laag 3 is ook nu ruim 90% van de vakjes bereikbaar.
+- Een geclaimd hemellichaam verdwijnt in de statusfase en het vakje is dan weer open. Een hemellichaam dat niemand claimt, blijft liggen (§11) en kan dus meerdere generaties een muur zijn; een eindpunt dat met de opening van de Dokring af is gelegd, is alleen nog te bereiken van achteren of met de Phase Navigator. Met vier kaarten in laag 3 is ook nu ruim 90% van de vakjes bereikbaar.
 
 **In de testpartij meten:** hoe vaak loopt iemand vast in laag 3, en wordt de Phase Navigator gekocht? Blijkt het te stroef, dan alsnog voorstel A.
 
