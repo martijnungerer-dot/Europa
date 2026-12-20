@@ -53,6 +53,8 @@ button:hover{border-color:var(--ijs)}button:disabled{opacity:.4;cursor:default}
 #main{display:grid;gap:6px;min-height:0}
 #main.hoofd{grid-template-columns:minmax(0,1fr) 196px}#main.grid{grid-template-columns:196px minmax(0,1fr)}
 #bord{min-height:0;min-width:0;display:grid;gap:6px}
+#main{overflow:hidden}#main.vanrechts>*{animation:vanrechts .35s ease-out}#main.vanlinks>*{animation:vanlinks .35s ease-out}
+@keyframes vanrechts{from{transform:translateX(60%);opacity:.2}}@keyframes vanlinks{from{transform:translateX(-60%);opacity:.2}}
 #main.grid #mini{order:-1}
 #main.hoofd #bord{grid-template-rows:minmax(0,.8fr) minmax(0,1.25fr) minmax(0,1fr) minmax(0,1.5fr)}
 .strook{background:var(--pan);border:1px solid var(--lijn);border-radius:8px;padding:4px 8px 6px;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:3px}
@@ -214,6 +216,12 @@ const kaartOp=p=>p==='basis'?null:HM[S.cel[p[0]][p[1]]]||null;
 const vlotenOp=p=>S.vloten.filter(v=>sleutel(v.pos)===sleutel(p));
 const laneOpen=(p,d)=>{const k=kaartOp(p);return !k||k.lanes==='Alle 8'||k.lanes.split(/,\s*/).includes(d)};
 const voldoet=(f,vw)=>[...String(vw).matchAll(/([TDGI])\s*≥\s*(\d+)/g)].every(m=>f[m[1]]>=+m[2]);
+const isVol=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+function volledig(){
+  const klaar=()=>render(),mis=()=>toast('Volledig scherm lukt hier niet. Open de mockup in een eigen tabblad en druk op F11 (Mac: Ctrl+Cmd+F).');
+  try{const e=document.documentElement,f=isVol()?(document.exitFullscreen||document.webkitExitFullscreen):(e.requestFullscreen||e.webkitRequestFullscreen);
+    if(!f)return mis();Promise.resolve(f.call(isVol()?document:e)).then(klaar,mis)}catch(x){mis()}}
+document.addEventListener('fullscreenchange',()=>render());document.addEventListener('webkitfullscreenchange',()=>render());
 function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2800)}
 
 // ---------- beweging op het grid ----------
@@ -261,12 +269,15 @@ function misVers(i){
   if(S.mis.vers[i])return toast('Deze versneller is al gebruikt.');if(!kanHoofd())return toast('Je hoofdactie is al gebruikt.');if(F().geld<versPrijs(i))return toast('Je hebt te weinig geld.');
   doe(()=>{neemHoofd();F().geld-=versPrijs(i);S.pot+=versPrijs(i);S.mis.geld+=versPrijs(i);S.mis.vers[i]=cur();log(`${F().naam} gebruikt de versneller ${D.MIS.v[i].split(' — ')[0]}.`,'h')})}
 const isWerf=id=>INF[id].naam==='Scheepswerf';
+// Gekochte schepen komen altijd in de Dokring (§9, §11): een onvolledige vloot in de basis of de Dokring, of een nieuwe vloot als de limiet het toelaat.
+const werfVloot=()=>S.vloten.find(v=>v.fam===cur()&&v.s.length<3&&v.pos!=='basis'&&v.pos[0]===0)||S.vloten.find(v=>v.fam===cur()&&v.s.length<3&&v.pos==='basis');
+const werfNieuw=()=>S.vloten.filter(v=>v.fam===cur()).length<maxVloten(F());
 function infraSoort(id){const t=INF[id],st=S.infra[id];if(!st||!st.eig)return null;if(isWerf(id))return 'g';if(t.act)return 'h';return null}
-function kanInfra(id){const s=infraSoort(id);if(s==='g')return !S.grid&&F().geld>=2&&F().mat>=1&&S.vloten.some(v=>v.fam===cur()&&v.s.length<3);if(s==='h')return kanHoofd()&&F().P>=1&&!S.infra[id].gebruikt;return false}
+function kanInfra(id){const s=infraSoort(id);if(s==='g')return !S.grid&&F().geld>=2&&F().mat>=1&&!!(werfVloot()||werfNieuw());if(s==='h')return kanHoofd()&&F().P>=1&&!S.infra[id].gebruikt;return false}
 function infra(id){
   const t=INF[id];if(!infraSoort(id))return toast(S.infra[id].eig?'Deze tegel heeft geen actie die je nu kunt doen.':'Deze tegel is nog niet gebouwd. Bouwen kan in de statusfase.');
   if(!kanInfra(id))return toast('Dat kan nu niet: je actie is al gebruikt of je kunt de kosten niet betalen.');
-  if(isWerf(id))return doe(()=>{S.grid=true;F().geld-=2;F().mat-=1;let v=S.vloten.find(v=>v.fam===cur()&&v.s.length<3);v.s.push('2-1');if(v.pos==='basis')v.pos=[0,1];log(`${F().naam} koopt een Aanvaller (2-1) op de Scheepswerf; de vloot ligt in de Dokring.`,'g')});
+  if(isWerf(id))return doe(()=>{S.grid=true;F().geld-=2;F().mat-=1;let v=werfVloot();if(!v){v={id:'w'+Date.now(),fam:cur(),pos:[0,1],s:[]};S.vloten.push(v)}v.s.push('2-1');if(v.pos==='basis')v.pos=[0,1];log(`${F().naam} koopt een Aanvaller (2-1) op de Scheepswerf; de vloot ligt in de Dokring.`,'g')});
   doe(()=>{neemHoofd();F().P--;S.infra[id].gebruikt=true;log(`${F().naam} activeert ${t.naam} met 1 P.`,'h')})}
 function kiesVloot(id){const v=S.vloten.find(x=>x.id===id);if(v.fam!==cur())return zoom('vl',id);S.sel=S.sel===id?null:id;if(S.view!=='grid')S.view='grid';render()}
 function beweeg(doel){
@@ -434,9 +445,12 @@ function render(){
     <h4>Ronde en generatie</h4><div class="r" data-u="Aan het einde van elke ronde schuift de actieve eventkaart van de tijdlijn en gaat de waarde naar de gemeenschapspot.">5 rondes, de tijdlijn schuift elke ronde</div>
     <div class="r" data-u="In de statusfase gaan vervaleffecten af, worden claims uitgekeerd en komt het inkomen binnen.">Daarna de statusfase</div>
     <h4>Reach</h4><div class="r" data-u="Reach bepaalt tot welke laag je vloten mogen komen.">Reach 2 bij T 3 en D 2 · Reach 3 bij T 6 en D 4</div>
-    <h4>Bediening</h4><div class="r" data-u="Dit werkt overal hetzelfde. Alleen als er nieuwe informatie vrijkomt, zoals een kaart van een stapel, vraagt het spel om bevestiging. Al het andere kun je in je beurt ongedaan maken.">Aanwijzen: kort · klikken: vergroten · dubbelklikken: doen</div></div></div>
+    <h4>Bediening</h4><div class="r" data-u="Dit werkt overal hetzelfde. Alleen als er nieuwe informatie vrijkomt, zoals een kaart van een stapel, vraagt het spel om bevestiging. Al het andere kun je in je beurt ongedaan maken.">Aanwijzen: kort · klikken: vergroten · dubbelklikken: doen</div>
+    <div class="r" data-u="Het hoofdbord ligt links en het grid rechts. Schuif met de pijltjestoetsen, een veeg, of een klik op de kleine weergave.">← hoofdbord · grid →</div></div></div>
    <div class="hang"><div class="kop" data-k="log">Logboek</div><div class="paneel">${S.log.slice(-6).reverse().map(x=>`<div class="kl" style="padding:2px 0">${esc(x.t)}</div>`).join('')}<div class="kl dim" style="margin-top:6px">Klik op Logboek voor alles.</div></div></div>
-   <div class="kop" data-k="inst" style="padding:5px 10px;border:1px solid var(--lijn);border-radius:6px;cursor:pointer">Instellingen</div>`;
+   <div class="kop" data-k="inst" style="padding:5px 10px;border:1px solid var(--lijn);border-radius:6px;cursor:pointer">Instellingen</div>
+   <button id="vol" style="padding:5px 10px">${isVol()?'Venster':'Volledig scherm'}</button>`;
+  $('vol').onclick=volledig;
   // families: de anderen in beurtvolgorde, de eigen familie als laatste
   const volg=S.volgorde.filter(k=>k!==me).concat(me);
   $('fams').innerHTML=volg.map(k=>{const x=S.fam[k];return `<div class="fam ${k===me?'beurt':''}" style="--k:${KLEUR[k]}" data-k="fam" data-i="${k}">
@@ -490,7 +504,7 @@ function tekenMini(){
     m.innerHTML=`<h3>Deep Space <span>→</span></h3><div class="mg">${[5,4,3,2,1,0].map(r=>[0,1,2].map(c=>`<i class="${S.cel[r][c]?'kaart':''} l${laagVan(r)}" style="${r===3||r===1?'margin-bottom:5px':''}">${vlotenOp([r,c]).map(v=>`<b style="background:${KLEUR[v.fam]}"></b>`).join('')}</i>`).join('')).join('')}</div>
     <div class="s">Jouw vloten: <b>${S.vloten.filter(v=>v.fam===me).map(v=>v.pos==='basis'?'basis':'laag '+laagVan(v.pos[0])).join(', ')}</b></div>
     <div class="s">Gridactie: <b style="color:var(--grid)">${S.grid?'gedaan':'nog open'}</b></div>
-    ${laatste.map(x=>`<div class="s">${esc(x.t)}</div>`).join('')}<div class="s" style="margin-top:auto">Klik om naar het grid te gaan</div>`}
+    ${laatste.map(x=>`<div class="s">${esc(x.t)}</div>`).join('')}<div class="s" style="margin-top:auto">Klik hier of druk op → om naar het grid te schuiven</div>`}
   else{const laatste=S.log.filter(x=>x.b==='h').slice(-2),e=EV[S.tl[0]];m.className='h';
     m.innerHTML=`<h3><span>←</span> Hoofdbord</h3>
     <div class="s">Pot: <b>${S.pot} geld</b></div><div class="s">Actieve eventkaart: <b>${e?esc(e.naam)+' ('+e.w+')':'geen'}</b></div>
@@ -498,7 +512,7 @@ function tekenMini(){
     <div class="s">Missie: <b>${S.mis.vak.filter(x=>!x).length} vakjes vrij</b></div>
     <div class="s">Geboden: ${S.volgorde.map(k=>dot(k)+' '+S.bod[k].reduce((a,b)=>a+b.m,0)).join(' ')}</div>
     <div class="s">Hoofdactie: <b style="color:var(--hoofd)">${kanHoofd()?'nog open':'gedaan'}</b></div>
-    ${laatste.map(x=>`<div class="s">${esc(x.t)}</div>`).join('')}<div class="s" style="margin-top:auto">Klik om naar het hoofdbord te gaan</div>`}}
+    ${laatste.map(x=>`<div class="s">${esc(x.t)}</div>`).join('')}<div class="s" style="margin-top:auto">Klik hier of druk op ← om naar het hoofdbord te schuiven</div>`}}
 
 // ---------- bediening: aanwijzen, klikken, dubbelklikken ----------
 function dubbel(k,id){
@@ -513,9 +527,13 @@ function dubbel(k,id){
   if(k==='hand'){sluit();return speelHand(+id)}
   if(k==='eenmalig')return eenmalig();
   if(k==='fam'||k==='mis')return zoom(k,id)}
+// het hoofdbord ligt links, het grid rechts: wisselen schuift het bord opzij
+function naar(v){
+  if(bezig||S.afgedekt||v===S.view||$('laag').classList.contains('aan'))return;
+  S.view=v;S.sel=null;render();$('main').classList.add(v==='grid'?'vanrechts':'vanlinks')}
 function enkel(k,id,inVenster){
   if(bezig)return;
-  if(k==='wissel'){S.view=S.view==='hoofd'?'grid':'hoofd';S.sel=null;return render()}
+  if(k==='wissel')return naar(S.view==='hoofd'?'grid':'hoofd');
   if(k==='vl'&&!inVenster)return kiesVloot(id);
   if(k==='munt'&&!inVenster){S.munt=S.munt===id?null:id;return render()}
   if(inVenster||k==='okver'||k==='eenmalig'||k==='vlinfo')return;
@@ -536,7 +554,11 @@ document.addEventListener('mousemove',e=>{
   const h=tip(el.dataset.k,el.dataset.i);if(!h){t.style.display='none';return}
   t.innerHTML=h;t.style.display='block';
   const w=t.offsetWidth,hh=t.offsetHeight;t.style.left=Math.min(e.clientX+14,innerWidth-w-8)+'px';t.style.top=(e.clientY+18+hh>innerHeight?e.clientY-hh-10:e.clientY+18)+'px'});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('laag').dataset.vast)sluit();if(e.key==='Tab'){e.preventDefault();enkel('wissel')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('laag').dataset.vast)sluit();if(e.key==='Tab'){e.preventDefault();enkel('wissel')}if(e.key==='ArrowRight')naar('grid');if(e.key==='ArrowLeft')naar('hoofd')});
+let veegX=null,wiel=0;
+document.addEventListener('touchstart',e=>{veegX=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',e=>{if(veegX===null)return;const d=e.changedTouches[0].clientX-veegX;veegX=null;if(Math.abs(d)>70)naar(d<0?'grid':'hoofd')},{passive:true});
+document.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;wiel+=e.deltaX;if(Math.abs(wiel)>120){naar(wiel>0?'grid':'hoofd');wiel=0}},{passive:true});
 window.__europa={S:()=>S};
 S.afgedekt=true;render();beurtVenster();
 }
