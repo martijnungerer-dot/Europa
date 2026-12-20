@@ -186,9 +186,10 @@ def tabellen():
     for f in FACTIES:
         a, b, c = plaatsen(f)
         cellen = [f"{a / kosten(x):.1f}" for x in biedingen]
-        rang_cellen = f"2e {b / kosten(1):.1f}×, 3e {c / kosten(1):.1f}×"
+        min2 = 3 if REGELS == "nieuw" else 1  # C1: de 2e plaats vraagt een totaalbod van minstens 3
+        rang_cellen = f"2e (bod {min2}) {b / kosten(min2):.1f}×, 3e (bod 1) {c / kosten(1):.1f}×"
         breakeven = max([x for x in range(1, 26) if kosten(x) <= a], default=0)
-        print(f"| {f} | " + " | ".join(cellen) + f" | {breakeven} |   (bod 1 voor een rang: {rang_cellen})")
+        print(f"| {f} | " + " | ".join(cellen) + f" | {breakeven} |   (goedkoopste rang: {rang_cellen})")
 
     print("\nCorporatie, Indirect (+2 G) per generatie:", {g: corporatie_indirect(g) for g in range(1, 6)})
 

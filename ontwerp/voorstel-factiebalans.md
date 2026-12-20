@@ -216,4 +216,4 @@ Paragraaf 3 t/m 5 beschrijven de regels vóór 20-12-2026. Met A1, B3 en C1 (rek
 | Prospecteerders | 30 | 9 | 7 | 1,9× | 2,4× |
 | Technisch Gilde | 21 | 7 | 3 | 1,3× | 0,3× |
 
-Vier facties liggen nu tussen 30 en 37. Het Gilde staat in geld lager; zijn waarde zit in macht over infrastructuur (maken of breken), die dit model niet meet. In generatie 5 zijn Kolonistenraad, Corporatie en Prospecteerders het bieden waard. Meten in de playtest: winnend bod per factie, en of het Gilde nog geboden wordt.
+Vier facties liggen nu tussen 30 en 37. Het Gilde staat in geld lager; zijn waarde zit in macht over infrastructuur (maken of breken), die dit model niet meet. In generatie 5 zijn Kolonistenraad, Corporatie en Prospecteerders het bieden waard. Met het minimumbod (C1) kost een 2e plaats minstens 3 geld en een hoofdactie; zie de uitvoer van het rekenmodel. Coalitiebestuur (§19, wetkaart 8): bij de Kolonistenraad draagt de winnaar niets over, omdat de 2e plaats Direct en Indirect al krijgt (TESTBASELINE, door Claude gekozen; Martijn kan dit herzien). Meten in de playtest: winnend bod per factie, en of het Gilde nog geboden wordt.

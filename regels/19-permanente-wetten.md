@@ -422,7 +422,7 @@ Wordt politieke macht gedeeld, beperkt verbreed of geconcentreerd bij winnaars?
 
 Linkerpositie Coalitiebestuur
 
-**Effect.** Bij iedere factie draagt de speler op de eerste plaats precies één van zijn drie onderdelen Direct, Indirect of Actie over aan de speler op de tweede plaats. De winnaar kiest welk onderdeel wordt overgedragen en behoudt de overige onderdelen en de basis ability.
+**Effect.** Bij iedere factie draagt de speler op de eerste plaats precies één van zijn drie onderdelen Direct, Indirect of Actie over aan de speler op de tweede plaats. De winnaar kiest welk onderdeel wordt overgedragen en behoudt de overige onderdelen en de basis ability. TESTBASELINE (20-12-2026): bij de Kolonistenraad krijgt de 2e plaats Direct en Indirect al (§7); daar draagt de winnaar niets over en houdt hij Europa Verenigd.
 
 **Voordeel.** Politieke macht wordt gedeeld en tweede plaatsen worden belangrijker.
 
