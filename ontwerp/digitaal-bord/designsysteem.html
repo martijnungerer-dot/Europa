@@ -14,20 +14,20 @@
 <style>
 :root{
 /* ondergrond */
---nacht:#0a1017;--paneel:#111a25;--kaart:#162231;--lijn:#26394d;--tekst:#dce8f1;--gedempt:#8198ab;--ijs:#9fd3e6;
+--tafel:#e9eef2;--paneel:#f6f8fa;--kaart:#ffffff;--lijn:#c7d3dd;--tekst:#14202c;--gedempt:#5b6f80;--ijs:#1f6f99;--ijslicht:#d7e9f3;--wit:#ffffff;
 /* signalen */
---hoofdactie:#e3b55a;--gridactie:#4ec9b4;--gevaar:#e27d6c;--geschenk:#7ecb8f;--safehaven:#8a7bd0;
+--hoofdactie:#a8740f;--hoofdlicht:#f6e7c4;--gridactie:#11806f;--gridlicht:#cdeee8;--gevaar:#c0462f;--gevaarlicht:#f6d9d3;--geschenk:#2c7f48;--safehaven:#6a5bc0;
 /* families */
---halden:#5fa8d3;--orsini:#e06fae;--marek:#ef8a3a;--lindqvist:#9c87d8;--sarra:#e6ebef;
+--halden:#2f86c0;--orsini:#cc4790;--marek:#d9661a;--lindqvist:#7a62c8;--sarra:#3b4450;
 /* facties */
 --corporatie:#c2ad62;--denktank:#7fa9c9;--kolonistenraad:#8db38a;--prospecteerders:#c98f6b;--gilde:#a99bc4;
 /* lagen */
---dokring:#3d5a50;--strategisch:#2c4560;--wildegrens:#3a2f55;
+--dokring:#dcebe5;--strategisch:#dbe5f0;--wildegrens:#e4def0;
 /* letters */
 --kop:"Barlow Semi Condensed",system-ui,sans-serif;--romp:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--nacht);color:var(--tekst);font:13px/1.4 var(--romp)}
+body{margin:0;background:var(--tafel);color:var(--tekst);font:13px/1.4 var(--romp)}
 main{max-width:1180px;margin:0 auto;padding:24px}
 h1{font:700 30px var(--kop);margin:0 0 4px}
 h2{font:600 22px var(--kop);margin:36px 0 10px;padding-top:14px;border-top:1px solid var(--lijn)}
@@ -43,9 +43,9 @@ p{max-width:760px}.dim{color:var(--gedempt)}.klein{font-size:11px}
 code{font-size:11px;color:var(--gedempt)}
 svg.i{width:18px;height:18px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rond,.zes{display:inline-grid;place-items:center;width:34px;height:34px;flex:none}
-.rond{border-radius:50%;border:2px solid currentColor;background:#0006}
+.rond{border-radius:50%;border:2px solid currentColor;background:var(--wit)}
 .zes{clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);background:currentColor}
-.zes svg{stroke:var(--nacht)}
+.zes svg{stroke:var(--wit)}
 .icoon{display:flex;align-items:center;gap:10px;background:var(--paneel);border:1px solid var(--lijn);border-radius:8px;padding:8px}
 /* kaarten */
 .k{background:var(--kaart);border:1px solid var(--lijn);border-radius:7px;padding:7px 9px;position:relative;display:flex;flex-direction:column;gap:4px;cursor:pointer;transition:box-shadow .2s,transform .2s,opacity .2s}
@@ -54,18 +54,18 @@ svg.i{width:18px;height:18px;vertical-align:-4px;fill:none;stroke:currentColor;s
 .k .kop{font-size:11px;color:var(--gedempt);display:flex;justify-content:space-between;gap:6px}
 .k .nm{font:600 15px var(--kop);padding-right:34px}
 .k .tx{font-size:12px;flex:1}
-.munt{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:#3a2f12;border:1.5px solid var(--hoofdactie);color:var(--hoofdactie);font:700 13px var(--kop)}
+.munt{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--hoofdlicht);border:1.5px solid var(--hoofdactie);color:var(--hoofdactie);font:700 13px var(--kop)}
 .k .prijs{position:absolute;right:8px;top:24px}
 .voor{display:flex;gap:5px;align-items:center;font-size:11px}
 .voor .zes{width:20px;height:20px;color:var(--ijs)}.voor .zes svg{width:12px;height:12px}
 .voet{display:flex;gap:5px;font-size:10px;margin-top:auto}
 .voet span{padding:1px 6px;border-radius:4px;border:1px solid var(--lijn);white-space:nowrap}
-.voet .verval{border-color:var(--gevaar);color:var(--gevaar);background:repeating-linear-gradient(135deg,transparent 0 5px,#e27d6c22 5px 7px)}
+.voet .verval{border-color:var(--gevaar);color:var(--gevaar);background:repeating-linear-gradient(135deg,transparent 0 5px,var(--gevaarlicht) 5px 7px)}
 .voet .geschenk{border-color:var(--geschenk);color:var(--geschenk)}
 .fmerk{width:14px;height:14px;border-radius:3px;display:inline-block;vertical-align:-2px}
-.band{margin:-7px -9px 4px;padding:8px 9px;border-radius:7px 7px 0 0;color:var(--nacht);font:700 15px var(--kop);display:flex;gap:6px;align-items:center}
+.band{margin:-7px -9px 4px;padding:8px 9px;border-radius:7px 7px 0 0;color:var(--tekst);font:700 15px var(--kop);display:flex;gap:6px;align-items:center}
 .biedm{display:flex;gap:8px;margin-top:auto}
-.lv{position:absolute;left:0;top:0;bottom:0;width:18px;background:#0005;border-right:1px solid var(--lijn);writing-mode:vertical-rl;transform:rotate(180deg);font:600 10px var(--kop);text-align:center;color:var(--gedempt);border-radius:0 7px 7px 0}
+.lv{position:absolute;left:0;top:0;bottom:0;width:18px;background:var(--paneel);border-right:1px solid var(--lijn);writing-mode:vertical-rl;transform:rotate(180deg);font:600 10px var(--kop);text-align:center;color:var(--gedempt);border-radius:0 7px 7px 0}
 .eig{position:absolute;right:7px;top:7px;width:16px;height:16px;border-radius:50%}
 /* hemellichaam */
 .hl{padding:16px 22px}
@@ -84,34 +84,34 @@ svg.i{width:18px;height:18px;vertical-align:-4px;fill:none;stroke:currentColor;s
 .opbr{display:flex;gap:14px;justify-content:center;align-items:center;font-size:12px;margin-top:6px}
 .opbr>span{display:flex;gap:4px;align-items:center}
 /* toestanden */
-.t-kan-h{box-shadow:0 0 0 1.5px var(--hoofdactie),0 0 14px #e3b55a77}
-.t-kan-g{box-shadow:0 0 0 1.5px var(--gridactie),0 0 14px #4ec9b477}
-.hoekje{position:absolute;right:-6px;top:-6px;width:16px;height:16px;display:grid;place-items:center;font-size:10px;border-radius:50%;background:var(--nacht)}
-.t-gekozen{box-shadow:0 0 0 3px var(--hoofdactie),0 10px 24px #000c;transform:translateY(-4px)}
+.t-kan-h{box-shadow:0 0 0 2px var(--hoofdactie),0 0 0 6px var(--hoofdlicht)}
+.t-kan-g{box-shadow:0 0 0 2px var(--gridactie),0 0 0 6px var(--gridlicht)}
+.hoekje{position:absolute;right:-6px;top:-6px;width:16px;height:16px;display:grid;place-items:center;font-size:10px;border-radius:50%;background:var(--wit);border:1px solid var(--lijn)}
+.t-gekozen{box-shadow:0 0 0 3px var(--hoofdactie),0 10px 20px #14202c33;transform:translateY(-4px)}
 .t-niet{opacity:.4}
 .t-gebruikt{opacity:.45}
-.t-afgedekt{background:repeating-linear-gradient(135deg,#17273a 0 6px,#1d3249 6px 12px);display:grid;place-items:center;color:var(--ijs)}
-.t-aanval{box-shadow:0 0 0 1.5px var(--gevaar),0 0 14px #e27d6c77}
+.t-afgedekt{background:repeating-linear-gradient(135deg,var(--ijslicht) 0 6px,var(--wit) 6px 12px);display:grid;place-items:center;color:var(--ijs)}
+.t-aanval{box-shadow:0 0 0 2px var(--gevaar),0 0 0 6px var(--gevaarlicht)}
 .t-nieuw{animation:flits 1.2s infinite}
-@keyframes flits{0%{background:var(--gridactie)}60%,100%{background:var(--kaart)}}
-.vlag{position:absolute;left:6px;bottom:6px;display:flex;gap:4px;align-items:center;font-size:10px;padding:1px 6px 1px 2px;border-radius:10px;border:1.5px solid var(--halden);background:#0008}
+@keyframes flits{0%{background:var(--gridlicht)}60%,100%{background:var(--kaart)}}
+.vlag{position:absolute;left:6px;bottom:6px;display:flex;gap:4px;align-items:center;font-size:10px;padding:1px 6px 1px 2px;border-radius:10px;border:1.5px solid var(--halden);background:var(--wit)}
 .vlag i{width:12px;height:12px;border-radius:50%;background:var(--halden)}
 .toest{display:grid;grid-template-columns:repeat(5,1fr);gap:18px 14px}
 .toest .k{height:120px}
 .toest figure{margin:0}.toest figcaption{margin-top:6px;font-size:12px}
 /* familiebord */
 .fb{background:var(--paneel);border:1px solid var(--lijn);border-radius:10px;overflow:hidden;max-width:760px}
-.fb .fkop{background:var(--halden);color:var(--nacht);padding:8px 12px;font:700 18px var(--kop);display:flex;gap:8px;align-items:center}
+.fb .fkop{background:var(--halden);color:var(--wit);padding:8px 12px;font:700 18px var(--kop);display:flex;gap:8px;align-items:center}
 .fb .fkop small{font:600 12px var(--romp);opacity:.8}
 .fb .in{display:grid;grid-template-columns:150px 1fr 170px;gap:16px;padding:12px}
 .mid{display:flex;align-items:center;gap:6px;margin:4px 0}.mid .rond{width:24px;height:24px}.mid .rond svg{width:13px;height:13px}
 .spoor{display:flex;gap:3px;align-items:center;margin:5px 0}
 .spoor .l{width:18px;font:700 13px var(--kop)}
 .spoor i{width:22px;height:20px;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);background:var(--lijn);display:grid;place-items:center;font:600 10px var(--kop);font-style:normal;color:var(--gedempt)}
-.spoor i.dr{background:#5a4720;color:var(--hoofdactie)}.spoor i.op{background:var(--ijs);color:var(--nacht)}
+.spoor i.dr{background:var(--hoofdlicht);color:var(--hoofdactie)}.spoor i.op{background:var(--ijs);color:var(--wit)}
 .vak{border:1px dashed var(--lijn);border-radius:6px;padding:6px;margin-top:6px;font-size:11px}
 /* scherm */
-.scherm{display:grid;grid-template-rows:26px 40px 22px 1fr 44px;gap:4px;height:330px;background:#060a0f;border:1px solid var(--lijn);border-radius:10px;padding:6px;font-size:11px;overflow:hidden}
+.scherm{display:grid;grid-template-rows:26px 40px 22px 1fr 44px;gap:4px;height:330px;background:var(--tafel);border:1px solid var(--lijn);border-radius:10px;padding:6px;font-size:11px;overflow:hidden}
 .scherm>div{background:var(--paneel);border:1px solid var(--lijn);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--gedempt);gap:6px}
 .scherm .fams{display:grid;align-items:stretch;grid-template-columns:repeat(4,1fr);gap:4px;background:none;border:none}
 .scherm .fams div{border:1px solid var(--lijn);border-left:4px solid;border-radius:5px;background:var(--paneel);display:grid;place-items:center}
@@ -121,14 +121,12 @@ svg.i{width:18px;height:18px;vertical-align:-4px;fill:none;stroke:currentColor;s
 .scherm .onder div{border:1px solid var(--lijn);border-radius:6px;display:grid;place-items:center;background:var(--paneel)}
 table{border-collapse:collapse;width:100%;max-width:980px;font-size:12px}
 td,th{border-bottom:1px solid var(--lijn);padding:6px 8px;text-align:left;vertical-align:top}th{font:600 11px var(--kop);text-transform:uppercase;letter-spacing:.06em;color:var(--gedempt)}
-#tip{position:fixed;z-index:60;max-width:280px;background:#060b11;border:1px solid var(--ijs);border-radius:6px;padding:6px 9px;font-size:12px;pointer-events:none;display:none}
-#laag{position:fixed;inset:0;background:#000b;display:none;place-items:center;z-index:40}#laag.aan{display:grid}
+#tip{position:fixed;z-index:60;max-width:280px;background:var(--wit);box-shadow:0 6px 18px #14202c33;border:1px solid var(--ijs);border-radius:6px;padding:6px 9px;font-size:12px;pointer-events:none;display:none}
+#laag{position:fixed;inset:0;background:#14202c66;display:none;place-items:center;z-index:40}#laag.aan{display:grid}
 .venster{background:var(--paneel);border:1px solid var(--ijs);border-radius:12px;padding:20px 24px;width:max(380px,33vw);font-size:15px}
-.venster h3{margin-top:0}.doe{margin-top:12px;padding:8px 10px;border-radius:7px;background:#0006;border:1px dashed var(--lijn);font-size:13px}
-#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#060b11;border:1px solid var(--hoofdactie);border-radius:8px;padding:8px 14px;display:none;z-index:70}
+.venster h3{margin-top:0}.doe{margin-top:12px;padding:8px 10px;border-radius:7px;background:var(--paneel);border:1px dashed var(--lijn);font-size:13px}
+#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--wit);border:1px solid var(--hoofdactie);border-radius:8px;padding:8px 14px;display:none;z-index:70}
 .knop{font:inherit;color:inherit;background:var(--kaart);border:1px solid var(--lijn);border-radius:6px;padding:6px 12px;cursor:pointer}.knop:hover{border-color:var(--ijs)}
-.licht{background:#eef4f8;color:#14202c;border-radius:10px;padding:14px;display:flex;gap:14px;flex-wrap:wrap}
-.licht .k{background:#fff;border-color:#c5d3de;color:#14202c}.licht .k .kop{color:#5b6f80}
 </style>
 </head>
 <body>
@@ -170,7 +168,7 @@ td,th{border-bottom:1px solid var(--lijn);padding:6px 8px;text-align:left;vertic
 </svg>
 <main>
 <h1>Designsysteem Europa</h1>
-<div class="dim">Eerste versie, voorstel van 20-12-2026. Uitleg bij elk onderdeel staat in <code>designsysteem.md</code>. Wijs dingen aan, klik om te vergroten, dubbelklik om te doen.</div>
+<div class="dim">Eerste versie, voorstel van 20-12-2026, licht volgens Martijn (20-12). Uitleg bij elk onderdeel staat in <code>designsysteem.md</code>. Wijs dingen aan, klik om te vergroten, dubbelklik om te doen.</div>
 
 <h2>1. Kleuren</h2>
 <h3>Ondergrond</h3>
@@ -179,7 +177,7 @@ td,th{border-bottom:1px solid var(--lijn);padding:6px 8px;text-align:left;vertic
 <div class="raster r5" id="signalen"></div>
 <h3>Families: van wie het is (verzadigd, met symbool)</h3>
 <div class="raster r5" id="families"></div>
-<p class="klein dim">Orsini en Marek krijgen in dit voorstel een andere kleur dan in de mockup (goud en rood), omdat die botsten met de signalen hoofdactie en verval. Sarra is nieuw.</p>
+<p class="klein dim">Orsini en Marek hebben een andere kleur dan in de mockup (goud en rood), omdat die botsten met de signalen hoofdactie en verval. Sarra is grafiet: wit valt weg op een licht bord.</p>
 <h3>Facties (gedempt, als band en merk)</h3>
 <div class="raster r5" id="facties"></div>
 
@@ -265,11 +263,7 @@ td,th{border-bottom:1px solid var(--lijn);padding:6px 8px;text-align:left;vertic
 </div>
 <p class="klein dim">Gouden zeshoeken zijn drempels (niveau 4, 6, 8 en de top); de ijsblauwe is de huidige stand.</p>
 
-<h3>Op papier (lichte variant)</h3>
-<div class="licht">
- <div class="k staand"><div class="kop"><span>Kolonisten</span><i class="fmerk" style="background:var(--kolonistenraad)"></i></div><div class="nm">Cryo-transport 'Aurora'</div><span class="munt prijs" style="background:#fff3d6;color:#7a5a10;border-color:#c99a32">10</span><div class="tx">+2 tijdelijke P, direct.</div><div class="voet"><span>afkopen 8 → 1</span><span class="geschenk" style="color:#2f7a45;border-color:#2f7a45">+ geschenk</span></div></div>
- <p style="max-width:420px;font-size:12px">Zelfde opbouw, lichte ondergrond, donkere tekst. Signaal-, familie- en factiekleuren blijven gelijk; alleen goud en groen worden iets donkerder voor leesbaarheid op wit.</p>
-</div>
+<p class="klein dim">Scherm en papier gebruiken dezelfde lichte opbouw en dezelfde kleuren. Op papier wordt alleen een gloed een fiche of markering (zie toestanden).</p>
 
 <h2>5. Toestanden</h2>
 <div class="toest">
@@ -310,16 +304,16 @@ td,th{border-bottom:1px solid var(--lijn);padding:6px 8px;text-align:left;vertic
 {
 const $=id=>document.getElementById(id);
 const ic=(n,s)=>`<svg class="i"${s?` style="${s}"`:''}><use href="#${n}"/></svg>`;
-const staal=(naam,v,tekst,sym)=>`<div class="staal" data-u="${tekst}"><div class="vlak" style="background:${v}">${sym?ic(sym,'color:#0a1017'):''}</div><div class="b"><b>${naam}</b><code>${getComputedStyle(document.documentElement).getPropertyValue(v.slice(4,-1)).trim()}</code><div class="klein dim">${tekst}</div></div></div>`;
-$('ondergrond').innerHTML=[['nacht','var(--nacht)','Achtergrond'],['paneel','var(--paneel)','Stroken en panelen'],['kaart','var(--kaart)','Kaarten en tegels'],['tekst','var(--tekst)','Gewone tekst'],['ijs','var(--ijs)','Aanwijzen en focus']].map(x=>staal(...x)).join('');
+const staal=(naam,v,tekst,sym)=>`<div class="staal" data-u="${tekst}"><div class="vlak" style="background:${v}">${sym?ic(sym,'color:var(--wit)'):''}</div><div class="b"><b>${naam}</b><code>${getComputedStyle(document.documentElement).getPropertyValue(v.slice(4,-1)).trim()}</code><div class="klein dim">${tekst}</div></div></div>`;
+$('ondergrond').innerHTML=[['tafel','var(--tafel)','Achtergrond'],['paneel','var(--paneel)','Stroken en panelen'],['kaart','var(--kaart)','Kaarten en tegels'],['tekst','var(--tekst)','Gewone tekst'],['ijs','var(--ijs)','Aanwijzen, focus, koppen']].map(x=>staal(...x)).join('');
 $('signalen').innerHTML=[['hoofdactie','var(--hoofdactie)','Kan als hoofdactie; geld','hoofd'],['gridactie','var(--gridactie)','Kan als gridactie','gridact'],['gevaar','var(--gevaar)','Verval, aanval','zwaard'],['geschenk','var(--geschenk)','Geschenk, iets erbij','vink'],['safe haven','var(--safehaven)','Safe Haven','legitimiteit']].map(x=>staal(...x)).join('');
 $('families').innerHTML=[['Huis Halden','var(--halden)','Ingenieur · passer','passer'],['Huis Orsini','var(--orsini)','Econoom · weegschaal','weegschaal'],['Huis Marek','var(--marek)','Expansionist · komeet','komeet'],['Huis Lindqvist','var(--lindqvist)','Institutionalist · zuil','zuil'],['Huis Sarra','var(--sarra)','Diplomaat · duif','duif']].map(x=>staal(...x)).join('');
 $('facties').innerHTML=[['De Corporatie','var(--corporatie)','Geld en invloed · ruit','ruit'],['De Denktank','var(--denktank)','Technologie en invloed · lamp','lamp'],['De Kolonistenraad','var(--kolonistenraad)','Populatie en invloed · koepel','koepel'],['De Prospecteerders','var(--prospecteerders)','Deep Space en technologie · kompas','kompas'],['Het Technisch Gilde','var(--gilde)','Invloed en technologie · moersleutel','sleutel']].map(x=>staal(...x)).join('');
-const mid=[['geld','Geld','var(--hoofdactie)'],['materiaal','Materialen','#9db0c2'],['populatie','Populatie (P)','var(--tekst)'],['invloed','Invloed','#b9a9ea'],['legitimiteit','Legitimiteit','var(--ijs)'],['vp','VP','var(--hoofdactie)']];
+const mid=[['geld','Geld','var(--hoofdactie)'],['materiaal','Materialen','#6b7f92'],['populatie','Populatie (P)','var(--tekst)'],['invloed','Invloed','#7a62c8'],['legitimiteit','Legitimiteit','var(--ijs)'],['vp','VP','var(--hoofdactie)']];
 $('middelen').innerHTML=mid.map(([s,n,k])=>`<div class="icoon" data-u="${n}: een middel dat je uitgeeft. Altijd in een rondje."><span class="rond" style="color:${k}">${ic(s)}</span><b>${n}</b></div>`).join('');
 $('sporen').innerHTML=[['geld','G · geld'],['tech','T · technologie'],['deepspace','D · Deep Space'],['invloed','I · invloed']].map(([s,n])=>`<div class="icoon" data-u="${n}: een ontwikkelingsspoor. Tokens en sporen zijn zeshoekig."><span class="zes" style="color:var(--ijs)">${ic(s)}</span><b>${n}</b></div>`).join('');
 $('overig').innerHTML=[['hoofd','Hoofdactie'],['gridact','Gridactie'],['vloot','Vloot'],['zwaard','Aanval (eerste getal)'],['legitimiteit','Verdediging (tweede getal)'],['snelheid','Snelheid'],['pot','Gemeenschapspot'],['deck','Deck'],['slot','Afgedekt'],['vink','Gebruikt'],['oog','Openbaar'],['geheim','Geheim'],['draaien','Gedraaid']].map(([s,n])=>`<div class="icoon">${ic(s,'width:22px;height:22px')}<span>${n}</span></div>`).join('');
-$('fbmid').innerHTML='<h3 style="margin-top:0">Middelen</h3>'+[['geld','18','var(--hoofdactie)'],['materiaal','4','#9db0c2'],['populatie','2 / 2','var(--tekst)'],['invloed','0','#b9a9ea'],['legitimiteit','0','var(--ijs)']].map(([s,n,k])=>`<div class="mid"><span class="rond" style="color:${k}">${ic(s)}</span><span class="num">${n}</span></div>`).join('');
+$('fbmid').innerHTML='<h3 style="margin-top:0">Middelen</h3>'+[['geld','18','var(--hoofdactie)'],['materiaal','4','#6b7f92'],['populatie','2 / 2','var(--tekst)'],['invloed','0','#7a62c8'],['legitimiteit','0','var(--ijs)']].map(([s,n,k])=>`<div class="mid"><span class="rond" style="color:${k}">${ic(s)}</span><span class="num">${n}</span></div>`).join('');
 const sp=(l,van,tot,op)=>`<div class="spoor"><span class="l">${l}</span>${Array.from({length:tot-van+1},(_,i)=>{const n=van+i;return `<i class="${n===op?'op':[4,6,8,tot].includes(n)?'dr':''}">${n}</i>`}).join('')}</div>`;
 $('fbspoor').innerHTML='<h3 style="margin-top:0">Sporen</h3>'+sp('G',0,9,1)+sp('T',1,9,3)+sp('D',1,10,2)+sp('I',0,10,0);
 // bediening: aanwijzen = uitleg, klikken = vergroten, dubbelklikken = doen

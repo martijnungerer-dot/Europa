@@ -1,19 +1,19 @@
 # Designsysteem Europa, eerste versie
 
-**Status:** voorstel van Claude (20-12-2026), op verzoek van Martijn. Geen besluit. Wijzigt niets in `regels/` of `data/`.
+**Status:** voorstel van Claude (20-12-2026), op verzoek van Martijn. Geen besluit. **GEWIJZIGD (20-12-2026, Martijn via chat):** geen donkere weergave, ook niet op het scherm; Barlow en de nieuwe familiekleuren zijn akkoord. Wijzigt niets in `regels/` of `data/`.
 **Afgeleid uit:** `ontwerp/digitaal-bord/mockup.html` (tweede opzet, met schuiven tussen hoofdbord en grid) en `ontwerp/digitaal-bord/voorstel.md`.
 **Voorbeeldblad:** `ontwerp/digitaal-bord/designsysteem.html`. Open het in een browser; het laat alle kleuren, iconen, kaarten en toestanden uit dit document zien.
 
 ## Waarvoor dit is
 
-Eén set afspraken over hoe Europa eruitziet en hoe je het bedient, zodat de mockup, de echte schermlaag (React, stap 1 van het voorstel) en later de printbestanden van het fysieke spel hetzelfde spel laten zien. De beeldstijl is van Europa zelf: ijs, lineae en de oceaan eronder. Van Dire Wolf nemen we alleen de opbouw van het scherm en de bediening over, niet het uiterlijk.
+Eén set afspraken over hoe Europa eruitziet en hoe je het bedient, zodat de mockup, de echte schermlaag (React, stap 1 van het voorstel) en later de printbestanden van het fysieke spel hetzelfde spel laten zien. De beeldstijl is van Europa zelf: licht als het ijs, met de oceaan eronder als diepte. Van Dire Wolf nemen we alleen de opbouw van het scherm en de bediening over, niet het uiterlijk.
 
 Vier uitgangspunten:
 
 1. **Betekenis eerst.** Een kleur, icoon of rand betekent overal hetzelfde. Goud betekent altijd "dit kan als hoofdactie", nooit iets anders.
 2. **Nooit alleen kleur.** Elke betekenis heeft ook een vorm of icoon. Dat helpt bij kleurenblindheid en is nodig op papier, waar een gloed niet bestaat.
-3. **Digitaal en fysiek gelijk.** Een kaart heeft op het scherm en op papier dezelfde opbouw. Wat op het scherm een gloed is (een toestand), is op tafel een fiche of een markering.
-4. **Rustig bord, duidelijke signalen.** Het bord zelf is donker en gedempt. Alleen wat je nu kunt doen of wat net veranderde, valt op.
+3. **Digitaal en fysiek gelijk.** Een kaart heeft op het scherm en op papier dezelfde opbouw en dezelfde kleuren. Wat op het scherm een gloed is (een toestand), is op tafel een fiche of een markering.
+4. **Licht en rustig bord, duidelijke signalen.** Het bord zelf is licht en gedempt; een donkere weergave is er niet (Martijn: "onaantrekkelijk om mee te spelen"). Alleen wat je nu kunt doen of wat net veranderde, valt op.
 
 ## 1. Kleuren
 
@@ -23,25 +23,25 @@ De kleuren vallen in drie groepen. Een kleur uit de ene groep wordt nooit gebrui
 
 | Naam | Waarde | Gebruik |
 |---|---|---|
-| `nacht` | `#0a1017` | Achtergrond van het scherm |
-| `paneel` | `#111a25` | Stroken en panelen (families, missie, tijdlijn) |
-| `kaart` | `#162231` | Kaarten en tegels |
-| `lijn` | `#26394d` | Randen en scheidingen |
-| `tekst` | `#dce8f1` | Gewone tekst (contrast 15:1 op `nacht`) |
-| `gedempt` | `#8198ab` | Bijzaken: categorie, uitleg, labels (6,4:1) |
-| `ijs` | `#9fd3e6` | Aanwijzen, focus, koppen in vensters (11,8:1) |
+| `tafel` | `#e9eef2` | Achtergrond van het scherm, lichtgrijs ijs |
+| `paneel` | `#f6f8fa` | Stroken en panelen (families, missie, tijdlijn) |
+| `kaart` | `#ffffff` | Kaarten en tegels |
+| `lijn` | `#c7d3dd` | Randen en scheidingen |
+| `tekst` | `#14202c` | Gewone tekst (contrast 16,5:1 op `kaart`) |
+| `gedempt` | `#5b6f80` | Bijzaken: categorie, uitleg, labels (5,2:1) |
+| `ijs` | `#1f6f99` | Aanwijzen, focus, koppen in vensters, open hyperlanes (5,5:1) |
 
 ### 1b. Signaalkleuren (wat er gebeurt)
 
 | Naam | Waarde | Betekenis | Vorm erbij |
 |---|---|---|---|
-| `hoofdactie` | `#e3b55a` (goud) | Dit kun je als hoofdactie doen; ook geld en de pot | Gloed met ruitje ◆ in de hoek |
-| `gridactie` | `#4ec9b4` (groenblauw) | Dit kun je als gridactie doen | Gloed met driehoekje ▲ in de hoek |
-| `gevaar` | `#e27d6c` (rood) | Verval, aanval, iets gaat verloren | Strip met schuine streep of gekruiste zwaarden |
-| `geschenk` | `#7ecb8f` (groen) | Geschenk bij verval, iets komt erbij | Strip met plusteken |
-| `safe haven` | `#8a7bd0` (violet) | Safe Haven op het grid | Schildje |
+| `hoofdactie` | `#a8740f` (goud), vlak `#f6e7c4` | Dit kun je als hoofdactie doen; ook geld en de pot | Rand met lichte goudrand eromheen en ruitje ◆ in de hoek |
+| `gridactie` | `#11806f` (groenblauw), vlak `#cdeee8` | Dit kun je als gridactie doen | Rand met lichte rand eromheen en driehoekje ▲ in de hoek |
+| `gevaar` | `#c0462f` (rood), vlak `#f6d9d3` | Verval, aanval, iets gaat verloren | Strip met schuine streep of gekruiste zwaarden |
+| `geschenk` | `#2c7f48` (groen) | Geschenk bij verval, iets komt erbij | Strip met plusteken |
+| `safe haven` | `#6a5bc0` (violet) | Safe Haven op het grid | Schildje |
 
-Contrast op `nacht`: goud 10:1, groenblauw 9,4:1, rood 6,7:1, groen 9,8:1. Alle signaalkleuren zijn dus ook leesbaar als tekst.
+Op een licht bord werkt een gloed slecht; daarom is "kan" een gekleurde rand met een lichte band in dezelfde kleur eromheen. Contrast op wit: goud 4,1:1, groenblauw 4,8:1, rood 5,1:1, groen 5,0:1. Ruim genoeg voor randen en iconen; gewone tekst blijft `tekst`.
 
 ### 1c. Identiteitskleuren (van wie het is)
 
@@ -49,13 +49,15 @@ Contrast op `nacht`: goud 10:1, groenblauw 9,4:1, rood 6,7:1, groen 9,8:1. Alle 
 
 | Familie | Richting | Nu in mockup | Voorstel | Symbool |
 |---|---|---|---|---|
-| Huis Halden | Ingenieur | blauw `#5fa8d3` | blauw `#5fa8d3` (blijft) | passer |
-| Huis Orsini | Econoom | goud `#d9a441` | **roze `#e06fae`** | weegschaal |
-| Huis Marek | Expansionist | rood `#d8705f` | **oranje `#ef8a3a`** | komeet |
-| Huis Lindqvist | Institutionalist | paars `#9c87d8` | paars `#9c87d8` (blijft) | zuil |
-| Huis Sarra | Diplomaat | (niet in mockup) | **wit `#e6ebef`** | duif |
+| Huis Halden | Ingenieur | blauw `#5fa8d3` | blauw `#2f86c0` | passer |
+| Huis Orsini | Econoom | goud `#d9a441` | **roze `#cc4790`** | weegschaal |
+| Huis Marek | Expansionist | rood `#d8705f` | **oranje `#d9661a`** | komeet |
+| Huis Lindqvist | Institutionalist | paars `#9c87d8` | paars `#7a62c8` | zuil |
+| Huis Sarra | Diplomaat | (niet in mockup) | **grafiet `#3b4450`** | duif |
 
-Waarom twee families een andere kleur krijgen: in de mockup lijkt Orsini (goud) op het signaal "hoofdactie" en Marek (rood) op "verval en aanval". Een gouden rand om de kaart van Orsini zou je dan lezen als "dit kan". Blauw, paars, roze, wit en oranje zijn ook gangbare kleuren voor speelstukken, dus het fysieke spel kan dezelfde set gebruiken.
+Alle familiekleuren zijn iets dieper gemaakt, zodat ze op een licht bord goed opvallen. Sarra werd in de eerste versie wit; op een licht bord valt wit weg, daarom grafiet (op tafel: zwarte speelstukken).
+
+Waarom twee families een andere kleur krijgen: in de mockup lijkt Orsini (goud) op het signaal "hoofdactie" en Marek (rood) op "verval en aanval". Een gouden rand om de kaart van Orsini zou je dan lezen als "dit kan". Blauw, paars, roze, grafiet (zwart) en oranje zijn ook gangbare kleuren voor speelstukken, dus het fysieke spel kan dezelfde set gebruiken.
 
 **Facties** zijn gedempt, zodat ze nooit met een familie of een signaal worden verward. Ze verschijnen als een band bovenaan de factiekaart en als klein merk op kaarten die bij een factie horen.
 
@@ -67,7 +69,7 @@ Waarom twee families een andere kleur krijgen: in de mockup lijkt Orsini (goud) 
 | De Prospecteerders | `#c98f6b` | kompas |
 | Het Technisch Gilde | `#a99bc4` | moersleutel |
 
-**Lagen van het grid** hebben een eigen tint op de laagstrook, van licht naar diep: Dokring `#3d5a50`, Strategische Zone `#2c4560`, Wilde Grens `#3a2f55`.
+**Lagen van het grid** hebben een eigen lichte tint op de laagstrook: Dokring `#dcebe5` (groenig), Strategische Zone `#dbe5f0` (blauwig), Wilde Grens `#e4def0` (violet).
 
 ## 2. Letters
 
@@ -94,10 +96,10 @@ Alle iconen zijn eenvoudige lijntekeningen op een raster van 24 bij 24, met een 
 |---|---|---|
 | Geld | munt met verticale streep | goud |
 | Materialen | blok (kubus) | grijsblauw |
-| Populatie (P) | poppetje | wit |
-| Invloed | zegel met drie stralen | paars-ijs |
-| Legitimiteit | schild | ijs |
-| VP | ster met vijf punten | wit op goud |
+| Populatie (P) | poppetje | tekstkleur (donker) |
+| Invloed | zegel met drie stralen | paars |
+| Legitimiteit | schild | ijsblauw |
+| VP | ster met vijf punten | goud |
 
 **Sporen** (G, T, D, I) staan in een **zeshoek**, zoals de ontwikkelingstokens:
 
@@ -132,7 +134,7 @@ Alle kaarten volgen dezelfde vijf zones. Niet elke kaart gebruikt ze allemaal.
 | **Eventkaart** | liggend, 88 × 63 mm | ① deck (Fase I, II, III); ② naam; rechts groot de waarde in een gouden munt met een pijl naar de pot; ④ effect, als het er een is. De actieve kaart op de tijdlijn heeft een gouden rand. |
 | **Factie** | staand, 63 × 88 mm | Brede band in de factiekleur met symbool en naam; daaronder de assen (bijv. "Technologie en invloed"); dan de beloningen per plaats (1e, 2e, 3e) als drie regels; onderaan de biedmunten 1, 3 en 5. |
 | **Infrastructuurtegel** | vierkant, 50 × 50 mm | Links een verticale strook met het level (L1 tot L4); ② naam; ③ bouwprijs en voorwaarde; ④ actie (met de activeringsprijs in een P- of geldicoon) of effect voor de kolonie; ⑤ factiemerk en het token dat bouwen oplevert. Een tegel die nog niet gebouwd is, staat op 55 % dekking. Eigenaar: een rondje in de familiekleur rechtsboven. |
-| **Hemellichaam en Safe Haven** | liggend, 88 × 63 mm | Midden de naam; aan de randen en hoeken acht hyperlane-merken (open = ijsblauwe streep, dicht = geen streep); de opbrengst voor de winnaar met een sterretje-icoon, de VP in een ster, het potinkomen met een kom-icoon. Een Safe Haven heeft een violet schildje en de ruil-, verval- en afkooptekst. |
+| **Hemellichaam en Safe Haven** | liggend, 88 × 63 mm | Midden de naam; aan de randen en hoeken acht hyperlane-merken (open = blauwe streep, dicht = geen streep); de opbrengst voor de winnaar met een sterretje-icoon, de VP in een ster, het potinkomen met een kom-icoon. Een Safe Haven heeft een violet schildje en de ruil-, verval- en afkooptekst. |
 | **Familiebord** | liggend, A5 (210 × 148 mm) | Kop in de familiekleur met symbool, naam en richting; links de middelen (rondjes); midden de vier sporen als rijen zeshoeken met gouden drempels (niveau 4, 6, 8 en de top); rechts de vlootplekken, het eenmalige effect (met een vakje voor "gebruikt") en de VP-teller. |
 
 **Draaien van hemellichamen (§11, twee standen).** Omdat een kaart een halve slag kan liggen, staat de naam twee keer, één keer op zijn kop, zoals bij een speelkaart. De opbrengst voor de winnaar en het potinkomen staan niet links en rechts maar met hun eigen icoon (ster en kom), zodat ze in beide standen goed te lezen zijn. Digitaal draait het spel alleen de hyperlane-merken mee; de tekst blijft rechtop. Een gedraaide kaart krijgt een klein pijltje ↻ in de hoek.
@@ -145,14 +147,14 @@ Elke toestand heeft een vast uiterlijk op het scherm en een vaste tegenhanger op
 |---|---|---|
 | **Gewoon** | Kaart met `lijn`-rand | Kaart ligt open |
 | **Aangewezen** | Rand in `ijs`, korte uitleg ernaast | n.v.t. |
-| **Kan** | Gloed in goud (hoofdactie) of groenblauw (gridactie), met ◆ of ▲ in de hoek | n.v.t. (de spelers zien het zelf) |
+| **Kan** | Rand met lichte band in goud (hoofdactie) of groenblauw (gridactie), met ◆ of ▲ in de hoek | n.v.t. (de spelers zien het zelf) |
 | **Kan niet** | Gewoon; pas gedimd (40 %) zodra je een actie gekozen hebt en dit daar niet bij past | n.v.t. |
 | **Gekozen** | Gevulde rand in de actiekleur, iets opgetild (schaduw), rest gedimd | Je wijst het aan of legt je hand erop |
 | **Bezet** | Rondje of vlag in de familiekleur met het familiesymbool | Fiche of vloot in de familiekleur erop |
 | **Gebruikt** | 45 % dekking en een vinkje; de kaart blijft op zijn plek | Kaart gedraaid (een kwartslag) of een gebruiktfiche erop |
-| **Afgedekt** | Achterkant met een ijs-arcering en een slotje; alleen het aantal is zichtbaar | Kaart dicht of achter het afdekscherm |
-| **Aanval** | Rode gloed met gekruiste zwaarden | n.v.t. |
-| **Nieuw** | Korte groenblauwe flits (1,2 s) bij iets wat net op het bord kwam | n.v.t. |
+| **Afgedekt** | Achterkant met een lichtblauwe arcering en een slotje; alleen het aantal is zichtbaar | Kaart dicht of achter het afdekscherm |
+| **Aanval** | Rode rand met lichte band en gekruiste zwaarden | n.v.t. |
+| **Nieuw** | Korte lichte groenblauwe flits (1,2 s) bij iets wat net op het bord kwam | n.v.t. |
 
 Toestanden kunnen samen voorkomen. De volgorde van voorrang is: afgedekt, gekozen, kan of aanval, gebruikt, bezet, gewoon. Bezet is een merk in de hoek en gaat daarom samen met elke andere toestand.
 
@@ -196,16 +198,20 @@ Overal hetzelfde, op elk bord, elke kaart en elk venster:
 ## 8. Fysiek spel
 
 - **Formaten:** kaarten 63 × 88 mm (pokerformaat, passend in standaardhoesjes); hemellichamen en events liggend; infrastructuur 50 × 50 mm; familiebord A5.
-- **Druk:** op papier wordt de donkere ondergrond een lichte variant (ijswit `#eef4f8` met donkere tekst), zodat het minder inkt kost en beter leesbaar is. Signaal-, familie- en factiekleuren blijven gelijk.
+- **Druk:** dezelfde lichte opbouw als op het scherm, met dezelfde kleuren. Een gloed of rand op het scherm wordt op tafel een fiche of markering (zie Toestanden).
 - **Snijrand** 3 mm rondom; tekst minstens 4 mm van de snijlijn.
 - **Fiches:** middelen rond (munten, 20 mm), ontwikkelingstokens zeshoekig (20 mm), vloten in de familiekleur.
 
-## Open vragen voor Martijn
+## Besloten en open (20-12-2026)
 
-1. **Familiekleuren.** Akkoord met Orsini roze en Marek oranje (in plaats van goud en rood), en Sarra wit? Zo botsen ze niet met de signalen voor hoofdactie en verval.
-2. **Lettertype.** Barlow (gratis, ook voor druk) of liever iets met meer karakter voor de kaartnamen?
-3. **Fysieke druk licht of donker.** Voorstel is licht voor druk en donker op het scherm, met dezelfde opbouw. Of wil je ook de kaarten donker?
-4. **Symbolen per familie en factie** (passer, weegschaal, komeet, zuil, duif; ruit, lamp, koepel, kompas, moersleutel). Zijn dit de goede, of heb je zelf beelden in gedachten?
+Martijn via chat:
+- **Licht, geen donker.** Ook het scherm wordt licht; verwerkt in dit document en het voorbeeldblad.
+- **Familiekleuren:** akkoord met roze voor Orsini en oranje voor Marek. Sarra wordt grafiet in plaats van wit, omdat wit wegvalt op een licht bord.
+- **Lettertype:** Barlow, akkoord.
+- **Familiesymbolen:** akkoord (passer, weegschaal, komeet, zuil, duif).
+
+Open:
+- **Factiesymbolen.** Martijn vraagt hoe de symbolen bij de factienamen horen. Koppeling en reden: De Corporatie = ruit (handel, waarde), De Denktank = lamp (ideeën, technologie), De Kolonistenraad = koepel (wonen onder de koepel, populatie), De Prospecteerders = kompas (verkennen, Deep Space), Het Technisch Gilde = moersleutel (vakmanschap). Het symbool staat altijd naast de naam (band van de factiekaart, merk op kaarten). Wacht op akkoord of andere keuze.
 
 ## Wat dit niet is
 
