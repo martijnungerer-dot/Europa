@@ -1,6 +1,6 @@
 # Voorstel: hemellichamen bezet houden in plaats van claimen en verdwijnen
 
-**Status:** voorstel, nog geen besluit. `regels/` en `data/` veranderen pas nadat Martijn kiest.
+**Status:** BESLOTEN (20-12-2026, Martijn via chat): alle vijf keuzes A, als TESTBASELINE verwerkt in §11, §5, §12, §2, §13, §15 en §18. `data/` verandert niet. Aanvulling bij het verwerken: een inname telt als claim voor kaarten, tegels en wetten die over een claim spreken; de bezettingsopbrengst niet.
 **Datum:** 20-12-2026. **Auteur:** Claude.
 **Aanleiding:** Martijn (20-12-2026, via chat), op de vraag of hemellichamen moeten blijven liggen en bezet gehouden worden voor inkomsten: "Ik denk dat dit een strategischer spel oplevert."
 **Raakt:** §11 (Claimen en opbrengst, Opbrengst per laag, het grid), §5 (statusfase stap 4 en 9), §12 (potwaarde), §2 (VP-bron Deep Space), §15 (opbrengstbanden), `ontwerp/rekenmodellen/vp-model.py`.

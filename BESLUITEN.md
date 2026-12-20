@@ -4,6 +4,7 @@ Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovena
 
 ## 2026-12-20
 
+- **Hemellichamen bezet houden (TESTBASELINE).** Hemellichamen in laag 2 en 3 verdwijnen niet meer na een claim maar blijven liggen. (K1) Je houdt een hemellichaam bezet met een vloot die blijft staan, ook in stap 9; schade verdwijnt wel. (K2) Bij een inname (de eerste keer of afgepakt) de opbrengst links op de kaart, inclusief actiebonus; elke volgende generatie bezetting een vaste bezettingsopbrengst van 2 geld (laag 2) of 4 geld (laag 3). (K3) VP bij inname, ook bij afpakken, één keer per speler per kaart. (K4) De pot krijgt 2 geld bij elke inname, niets voor bezetting. (K5) Het maximum per laag blijft; laag 2 loopt rond generatie 4 vol en het spel verschuift van verkennen naar veroveren. Een inname telt als claim voor kaarten, tegels en wetten; de bezettingsopbrengst niet. Gevolg: muren van hyperlanes blijven liggen. Verwerkt in §11, §5, §12, §2, §13, §15 en §18; `data/` verandert niet. Onderbouwing in `ontwerp/voorstel-hemellichamen-bezet-houden.md`. Gekozen door Martijn via chat (alle vijf A).
 - **Hemellichamen mogen worden gedraaid.** Wie een kaart op het grid legt, kiest hoe zij ligt; de hyperlanes draaien mee. Een kaart mag ook op een vakje dat niet aan een ander hemellichaam grenst, en mag worden gelegd om anderen dwars te zitten. Er zijn twee standen: rechtop of een halve slag gedraaid; dwars leggen kan niet. Dit vervangt "kaarten liggen rechtop" (eerder door Claude gekozen volgens het advies). Verwerkt in §11. De hyperlanes op de kaarten van laag 3 blijven zoals ze zijn (keuze B): de Phase Navigator, het Diepteboorstation en Verkenner Solveig bieden al een weg om dichte verbindingen heen. Geclaimde kaarten verdwijnen in de statusfase; niet-geclaimde kaarten blijven liggen en kunnen langer een muur zijn. In de testpartij letten op hoe vaak iemand vastloopt in laag 3 en of de Phase Navigator wordt gekocht; blijkt het te stroef, dan alsnog voorstel A. Onderbouwing in `ontwerp/voorstel-hyperlanes-nieuw-grid.md`. Besloten door Martijn via chat.
 
 ## 2026-12-15
@@ -64,7 +65,7 @@ Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovena
 
 ## Openstaande voorstellen
 
-- **Hemellichamen bezet houden** (20-12-2026): hemellichamen in laag 2 en 3 blijven liggen en leveren inkomen zolang je ze bezet houdt, in plaats van te verdwijnen bij een claim. Vijf keuzes (vloot of marker, opbrengst, VP, pot, maximum per laag) in `ontwerp/voorstel-hemellichamen-bezet-houden.md`. Wacht op Martijn.
+- Geen.
 
 ## Eerdere besluiten
 
