@@ -60,6 +60,10 @@ CORP_KAART = (0 + 2 * MATERIAAL + INVLOED + 3) / 4 + 3.75 / 4  # eigen effect + 
 EUROPA_VERENIGD = 2 * VP + 0.7 * 2 * VP  # +2 VP zeker, +2 VP met 70 % kans (aangenomen variant)
 
 
+# Regels: "nieuw" = §7 na de besluiten van 20-12-2026 (A1, B3, C1); "oud" = daarvoor.
+REGELS = "nieuw"
+
+
 def facties(gen=None):
     """Onderdelen per factie. gen=None: gemiddelde van generatie 1 t/m 4; gen=5: laatste generatie.
 
@@ -70,12 +74,16 @@ def facties(gen=None):
     g1 = g_tokens_waarde(5, TYPISCH_G[5], 1) if laatste else g_gemiddeld(1)
     g2 = g_tokens_waarde(5, TYPISCH_G[5], 2) if laatste else g_gemiddeld(2)
     bruikbaar = 0 if laatste else 1  # abilities en Acties voor de volgende biedfase
+    nieuw = REGELS == "nieuw"
+    # B3: VP-haak; in generatie 5 direct uitbetaald, anders bij gebruik (Prospecteerders: kans 70 %)
+    vp_corp = VP if nieuw else 0
+    vp_prosp = (VP if laatste else 0.7 * VP) if nieuw else 0
     return {
         "Corporatie": {
             "ability": 1 * bruikbaar,  # 3 geld = 1 invloed: koers gelijk aan §3, alleen flexibiliteit
             "direct": 4 * GELD + 2 * INVLOED,
             "indirect": g2,
-            "actie": max(CORP_KAART - HOOFDACTIE, 0) * bruikbaar,
+            "actie": max(CORP_KAART - HOOFDACTIE, 0) * bruikbaar + vp_corp,
         },
         "Denktank": {
             "ability": 2 * bruikbaar,  # kopen op een geblokkeerde tegel: situationeel
@@ -93,14 +101,14 @@ def facties(gen=None):
             "ability": 3 * bruikbaar,  # +1 snelheid op één gridactie per biedfase
             "direct": 2 * GELD + 2 * MATERIAAL,  # materialen ook in stap 7a nog bruikbaar
             "indirect": 2 * token,
-            "actie": max(5 - HOOFDACTIE, 0) * bruikbaar,  # Verkenningsmissie (2)
+            "actie": max(5 - HOOFDACTIE, 0) * bruikbaar + vp_prosp,  # Verkenningsmissie (2)
             "g_token": g1,
         },
         "Technisch Gilde": {
             "ability": 3 * bruikbaar,  # Noodreparatie
             "direct": token + INVLOEDSKAART * bruikbaar,
             "indirect": 0,
-            "actie": (4 + 3) * bruikbaar,  # Reparatie (±4) en Versnelde Bouw (±3)
+            "actie": (4 + 3 + (2 if nieuw else 0)) * bruikbaar,  # Reparatie (±4), Versnelde Bouw (±3); B3: + Herstructurering (±2)
         },
     }
 
@@ -113,12 +121,17 @@ def plaatsen(f, gen=None):
     laatste = gen == 5
     token = SPOOR_VP_PER_TOKEN if laatste else TOKEN
     een = d["ability"] + d["direct"] + d["indirect"] + d["actie"]
+    nieuw = REGELS == "nieuw"
     if f in ("Corporatie", "Denktank"):
         twee = max(d["direct"], d["indirect"], d["actie"], d["ability"])
         drie = d["ability"]
     elif f == "Kolonistenraad":
         vakbond = 0 if laatste else TIJDELIJKE_P - 3 * INVLOED  # 3 losse invloed voor 1 tijdelijke P
-        twee = max(token, vakbond)
+        if nieuw:  # A1: Direct en Indirect samen naar de 2e plaats
+            een -= d["direct"] + d["indirect"]
+            twee = max(d["direct"] + d["indirect"], vakbond)
+        else:
+            twee = max(token, vakbond)
         drie = max(INVLOED, vakbond)
     elif f == "Prospecteerders":
         vm1 = 0 if laatste else 1.5
@@ -145,7 +158,19 @@ def kosten(bod):
 
 
 def main():
-    global HOOFDACTIE
+    global HOOFDACTIE, REGELS
+    for regels in ("oud", "nieuw"):
+        REGELS = regels
+        print(f"\n===== Regels: {regels} =====\n")
+        tabellen()
+    print("\nGevoeligheid (regels nieuw):")
+    for h in (0, 3, 5):
+        HOOFDACTIE = h
+        print(f"  hoofdactie {h}: " + ", ".join(f"{f} {plaatsen(f)[0]:.0f} (bod 10 → {plaatsen(f)[0] / kosten(10):.1f}×)" for f in FACTIES))
+    HOOFDACTIE = 3
+
+
+def tabellen():
     print(f"Aannames: hoofdactie {HOOFDACTIE}, token {TOKEN} (gebruik {TOKEN_GEBRUIK} + spoor-VP {SPOOR_VP_PER_TOKEN}), invloedskaart {INVLOEDSKAART}, VP {VP}\n")
     print("Generatie 1 t/m 4 (gemiddeld):\n")
     print("| Factie | 1e plaats | 2e plaats | 3e plaats | 1e − 2e |")
@@ -173,12 +198,6 @@ def main():
     for f in FACTIES:
         a, b, c = plaatsen(f, 5)
         print(f"| {f} | {a:.0f} | {b:.0f} | {c:.0f} | {a / kosten(5):.1f}× |")
-
-    print("\nGevoeligheid 1e plaats voor de waarde van een hoofdactie:")
-    for h in (0, 3, 5):
-        HOOFDACTIE = h
-        print(f"  hoofdactie {h}: " + ", ".join(f"{f} {plaatsen(f)[0]:.0f} (bod 5 → {plaatsen(f)[0] / kosten(5):.1f}×)" for f in FACTIES))
-
 
 if __name__ == "__main__":
     main()

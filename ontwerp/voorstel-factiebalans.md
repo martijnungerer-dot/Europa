@@ -203,3 +203,17 @@ Martijn: A1 en C1 akkoord. Over B: "in dit systeem vallen alle andere kleine bon
 In beide gevallen betaalt een VP-haak in generatie 5 direct uit bij de factieresolutie. Bij B3 liggen de 1e plaatsen van Corporatie, Denktank, Kolonistenraad en Prospecteerders tussen 30 en 37; het Gilde staat in geld lager maar heeft de meeste macht over het bord.
 
 *Aanbeveling: B3.* **Besloten (Martijn, 20-12-2026): B3.**
+
+## 9. Stand na de besluiten (20-12-2026)
+
+Paragraaf 3 t/m 5 beschrijven de regels vóór 20-12-2026. Met A1, B3 en C1 (rekenmodel, `REGELS = "nieuw"`):
+
+| Factie | 1e plaats | 2e plaats | 3e plaats | Bij bod 10 | Generatie 5, bod 5 |
+|---|---|---|---|---|---|
+| Kolonistenraad | 37 | 9 | 3 | 2,3× | 3,8× |
+| Corporatie | 36 | 16 | 1 | 2,2× | 3,7× |
+| Denktank | 33 | 19 | 2 | 2,0× | 1,2× |
+| Prospecteerders | 30 | 9 | 7 | 1,9× | 2,4× |
+| Technisch Gilde | 21 | 7 | 3 | 1,3× | 0,3× |
+
+Vier facties liggen nu tussen 30 en 37. Het Gilde staat in geld lager; zijn waarde zit in macht over infrastructuur (maken of breken), die dit model niet meet. In generatie 5 zijn Kolonistenraad, Corporatie en Prospecteerders het bieden waard. Meten in de playtest: winnend bod per factie, en of het Gilde nog geboden wordt.
