@@ -88,6 +88,23 @@ POSITIES = {
     "Institutionalist": [0, 0, 0, 1, 1],
     "Diplomaat":        [0, 0, 1, 1, 1],
 }
+# Vlootladder (§11): aantal vloten bij (I, D). Een positie kost een vloot, dus de capaciteit is hooguit dit getal.
+VLOOTLADDER = [(10, 10, 5), (8, 7, 4), (6, 4, 3), (3, 2, 2)]
+START = {"G": 0, "T": 1, "D": 1, "I": 0}
+
+
+def vloten(i_niveau, d_niveau):
+    for i_min, d_min, aantal in VLOOTLADDER:
+        if i_niveau >= i_min and d_niveau >= d_min:
+            return aantal
+    return 1
+
+
+def niveau_in_gen(eind, spoor, g):
+    """Lineaire groei van het startniveau naar het eindniveau; g = 0 is generatie 1 (stand na die generatie)."""
+    return START[spoor] + (eind[spoor] - START[spoor]) * (g + 1) / GENS
+
+
 # Vanaf welke generatie (0 = gen 1) de route laag 3 kan bereiken (Reach 3: T >= 6 en D >= 4).
 REACH3_VANAF = {"Econoom": 9, "Expansionist": 2, "Institutionalist": 9, "Diplomaat": 9}
 # Extra vloten per generatie die de route gebruikt om posities van anderen af te pakken (alleen in variant 5c).
@@ -184,7 +201,7 @@ def nieuw_hemellichaam(laag, voorstel, rng):
     return {"laag": 3, "vp": vp, "geld": GELD_L3_VP if heeft_vp else GELD_L3_ZONDER, "houder": None, "gehad": set()}
 
 
-def deep_space_bezet(routes, g, grid, voorstel, rng, publiek, per_bron, stats):
+def deep_space_bezet(routes, g, grid, voorstel, rng, publiek, per_bron, stats, eind):
     """Eén generatie Deep Space in de stand "bezet". grid is een lijst hemellichamen die blijven liggen."""
     n = len(routes)
     for laag, nieuw, maximum in ((2, NIEUW_L2, MAX_L2), (3, NIEUW_L3, MAX_L3)):
@@ -193,15 +210,22 @@ def deep_space_bezet(routes, g, grid, voorstel, rng, publiek, per_bron, stats):
                 grid.append(nieuw_hemellichaam(laag, voorstel, rng))
     # Vlootcapaciteit: elke positie kost een vloot. Posities boven de capaciteit worden losgelaten
     # (de minst waardevolle eerst).
-    capaciteit = {i: round(POSITIES[r][g] * voorstel.get("posities_factor", 1.0))
-                  + (STROOPTOCHTEN[r][g] if voorstel.get("strooptochten") else 0) for i, r in enumerate(routes)}
+    # De vlootladder begrenst het totaal: de vloten van de vorige generatie (stand bij aanvang).
+    capaciteit = {}
+    for i, r in enumerate(routes):
+        wens = round(POSITIES[r][g] * voorstel.get("posities_factor", 1.0)) \
+            + (STROOPTOCHTEN[r][g] if voorstel.get("strooptochten") else 0)
+        if voorstel.get("vlootladder", True):
+            gv = max(0, g - 1)
+            wens = min(wens, vloten(niveau_in_gen(eind[i], "I", gv), niveau_in_gen(eind[i], "D", gv)))
+        capaciteit[i] = wens
     for i in range(n):
         eigen = sorted((h for h in grid if h["houder"] == i), key=lambda h: (h["laag"], h["vp"]))
         for h in eigen[:max(0, len(eigen) - capaciteit[i])]:
             h["houder"] = None
     vorige = {id(h): h["houder"] for h in grid}
     # Spelers zetten om de beurt één vloot in; militaire routes zijn wat vaker eerder.
-    wil = {i: round(POSITIES[r][g] * voorstel.get("posities_factor", 1.0)) for i, r in enumerate(routes)}
+    wil = {i: min(capaciteit[i], round(POSITIES[r][g] * voorstel.get("posities_factor", 1.0))) for i, r in enumerate(routes)}
     actief = True
     while actief:
         actief = False
@@ -285,6 +309,8 @@ def speel_tafel(routes, voorstel, rng, stats=None):
         niveaus = {}
         for t in TRACKS:
             gem, sd = END_LEVELS[r][t]
+            if t == "I" and r == "Expansionist" and voorstel.get("eind_i_expansionist"):
+                gem = voorstel["eind_i_expansionist"]
             niveaus[t] = max(0, min(TRACK_MAX[t], round(rng.gauss(gem, sd))))
         eind.append(niveaus)
 
@@ -315,9 +341,17 @@ def speel_tafel(routes, voorstel, rng, stats=None):
 
         # --- Deep Space
         if voorstel["ds_modus"] == "bezet":
-            deep_space_bezet(routes, g, grid, voorstel, rng, publiek, per_bron, stats)
+            deep_space_bezet(routes, g, grid, voorstel, rng, publiek, per_bron, stats, eind)
         potentieel2 = [(i, poisson(CLAIMS_L2[r][g], rng)) for i, r in enumerate(routes)]
         potentieel3 = [(i, poisson(CLAIMS_L3[r][g], rng)) for i, r in enumerate(routes)]
+        if voorstel.get("claims_vlootladder"):
+            # Elke vloot claimt hooguit één hemellichaam per generatie (claim in stap 4).
+            gv = max(0, g - 1)
+            for idx, (i, k3) in enumerate(potentieel3):
+                cap = vloten(niveau_in_gen(eind[i], "I", gv), niveau_in_gen(eind[i], "D", gv))
+                k3 = min(k3, cap)
+                potentieel3[idx] = (i, k3)
+                potentieel2[idx] = (i, min(potentieel2[idx][1], cap - k3))
         for laag, pot, cap in (((2, potentieel2, TAFEL_CAP_L2), (3, potentieel3, TAFEL_CAP_L3))
                                if voorstel["ds_modus"] == "claims" else ()):
             muntjes = [i for i, k in pot for _ in range(k)]
@@ -461,6 +495,10 @@ def varianten():
     v = {}
     base = VOORSTEL
     v["0. Voorstel"] = base
+    x = copy.deepcopy(base); x["claims_vlootladder"] = True
+    v["0a. Oud (claimen en verdwijnen), met de vlootladder als grens"] = x
+    x = copy.deepcopy(base); x["claims_vlootladder"] = True; x["eind_i_expansionist"] = 6
+    v["0a2. Als 0a, Expansionist investeert in I (eindniveau I 6)"] = x
     x = copy.deepcopy(base); x["ds_modus"] = "bezet"
     v["0b. Bezet houden (besluit 20-12-2026)"] = x
     x = copy.deepcopy(base); x["spoor_drempels"] = {}; x["spoor_max"] = 0
@@ -498,6 +536,10 @@ def varianten():
     # Gekozen door Martijn op 21-12-2026: 5b plus 1 geld voor de pot per bezette generatie.
     x = copy.deepcopy(b); x["vp_per_generatie"] = True; x["pot_per_bezetting"] = 1
     v["0c. Gekozen (21-12-2026): bezet + VP elke generatie + 1 potgeld per bezetting"] = x
+    y = copy.deepcopy(x); y["vlootladder"] = False
+    v["0d. Als 0c, zonder de vlootladder als grens (zoals de doorrekening van 21-12, eerste versie)"] = y
+    y = copy.deepcopy(x); y["eind_i_expansionist"] = 6
+    v["0e. Als 0c, Expansionist investeert in I (eindniveau I 6 in plaats van 3)"] = y
     # Mogelijke reparaties voor de Expansionist.
     x = copy.deepcopy(b); x["eind_vp"] = True
     v["5a. Bezet + VP nog een keer voor wie bij het einde bezet houdt"] = x
