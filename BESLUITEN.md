@@ -2,6 +2,10 @@
 
 Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovenaan. Voorstellen die nog niet zijn bevestigd staan onder "Openstaande voorstellen".
 
+## 2026-12-21
+
+- **Deep Space-VP en pot bij bezet houden (TESTBASELINE).** Wie een hemellichaam in laag 2 of 3 een volgende generatie bezet houdt, krijgt naast de bezettingsopbrengst (2 of 4 geld) opnieuw de VP op de kaart, en de pot krijgt 1 geld. De regel "VP één keer per speler per kaart" geldt alleen nog voor innames. Aanleiding: het VP-model liet zien dat de Expansionist met de regels van 20-12 van 24% naar 2% winkans zakte en de pot ongeveer 11 geld per partij misliep; met deze regel komt hij op 30% en de pot op ±22. Verwerkt in §11, §5, §2 en §12. Onderbouwing in `ontwerp/voorstel-hemellichamen-bezet-houden.md`, paragraaf 7. Gekozen door Martijn via chat.
+
 ## 2026-12-20
 
 - **Hemellichamen bezet houden (TESTBASELINE).** Hemellichamen in laag 2 en 3 verdwijnen niet meer na een claim maar blijven liggen. (K1) Je houdt een hemellichaam bezet met een vloot die blijft staan, ook in stap 9; schade verdwijnt wel. (K2) Bij een inname (de eerste keer of afgepakt) de opbrengst links op de kaart, inclusief actiebonus; elke volgende generatie bezetting een vaste bezettingsopbrengst van 2 geld (laag 2) of 4 geld (laag 3). (K3) VP bij inname, ook bij afpakken, één keer per speler per kaart. (K4) De pot krijgt 2 geld bij elke inname, niets voor bezetting. (K5) Het maximum per laag blijft; laag 2 loopt rond generatie 4 vol en het spel verschuift van verkennen naar veroveren. Een inname telt als claim voor kaarten, tegels en wetten; de bezettingsopbrengst niet. Gevolg: muren van hyperlanes blijven liggen. Verwerkt in §11, §5, §12, §2, §13, §15 en §18; `data/` verandert niet. Onderbouwing in `ontwerp/voorstel-hemellichamen-bezet-houden.md`. Gekozen door Martijn via chat (alle vijf A).
@@ -65,7 +69,7 @@ Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovena
 
 ## Openstaande voorstellen
 
-- **Deep Space-VP en terugkeer naar de basis** (21-12-2026): het VP-model laat zien dat bezet houden de Expansionist veel zwakker maakt (winkans 24% naar 2%) en de pot ongeveer 11 geld per partij kost. Voorstel: VP en 1 geld voor de pot elke generatie dat je een hemellichaam bezet houdt; en vloten blijven in stap 9 staan, met een gratis terugkeer naar keuze. `ontwerp/voorstel-hemellichamen-bezet-houden.md`, paragraaf 7 en 8. Wacht op Martijn.
+- **Terugkeer naar de basis** (21-12-2026): vloten blijven in stap 9 staan, met een gratis terugkeer naar keuze; vloten die in de Dokring claimden, gaan verplicht terug. `ontwerp/voorstel-hemellichamen-bezet-houden.md`, paragraaf 8. Wacht op Martijn.
 
 ## Eerdere besluiten
 

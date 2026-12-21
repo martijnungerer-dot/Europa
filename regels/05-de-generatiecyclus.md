@@ -30,7 +30,7 @@ Kernprincipe: **oogsten → betalen → bouwen → opruimen.**
 
 - 3\. **Ontwikkelingskaarten** — vervaleffecten van kaarten die nog in de rij liggen worden uitgevoerd (§14) en resterende verplichte activeringen afgehandeld; daarna verlopen alle kaarten van deze generatie.
 
-- 4\. **Deep Space** — claims worden definitief. In laag 2 en 3: bij een inname de opbrengst van de kaart en de VP naar de speler en de potwaarde naar de pot; wie een hemellichaam al de vorige generatie bezet hield, krijgt de bezettingsopbrengst (laag 2: 2 geld, laag 3: 4 geld). Alle hemellichamen blijven liggen en de vloten erop blijven staan; vloten die in de Dokring claimen, keren terug naar de basis (§11, GEWIJZIGD 20-12-2026). Safe Havens in laag 2 en 3 verdwijnen: eerst de bijdragenronde voor de gezamenlijke afkoop, en lukt die niet, dan het verval van de kaart (§11).
+- 4\. **Deep Space** — claims worden definitief. In laag 2 en 3: bij een inname de opbrengst van de kaart en de VP naar de speler en de potwaarde naar de pot; wie een hemellichaam al de vorige generatie bezet hield, krijgt de bezettingsopbrengst (laag 2: 2 geld, laag 3: 4 geld) en opnieuw de VP op de kaart, en de pot krijgt 1 geld (GEWIJZIGD 21-12-2026). Alle hemellichamen blijven liggen en de vloten erop blijven staan; vloten die in de Dokring claimen, keren terug naar de basis (§11, GEWIJZIGD 20-12-2026). Safe Havens in laag 2 en 3 verdwijnen: eerst de bijdragenronde voor de gezamenlijke afkoop, en lukt die niet, dan het verval van de kaart (§11).
 
 - 5\. **Inkomen** — geldspoor-inkomen aan spelers; rendabele infrastructuur aan de pot; eventkaarten die na ronde 5 nog op de tijdlijn liggen, worden in volgorde afgehandeld (§14).
 
