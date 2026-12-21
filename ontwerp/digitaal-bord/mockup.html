@@ -137,6 +137,7 @@ button:hover{border-color:var(--ijs)}button:disabled{opacity:.4;cursor:default}
 .keuze{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
 .keuze button{padding:18px;font-size:16px;text-align:left;border-width:2px}.keuze button small{display:block;color:var(--dim);font-size:12px;margin-top:4px}
 .keuze .h{border-color:var(--hoofd)}.keuze .g{border-color:var(--grid)}
+.standen{display:flex;gap:12px;margin-top:14px}.stand{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 10px;cursor:pointer}.stand .roos{grid-template-columns:repeat(3,12px);grid-template-rows:repeat(3,12px);gap:5px}
 .rijknop{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
 #toast{position:fixed;left:50%;bottom:122px;transform:translateX(-50%);background:#060b11;border:1px solid var(--hoofd);border-radius:8px;padding:8px 14px;z-index:70;display:none}
 </style>
@@ -177,7 +178,7 @@ const START_RIJ=[nver[0],verv[0],nver[9],nver[14],verv[2],nver[20],nver[26],verv
 const fase=d=>D.EV.filter(e=>e.deck===d).map(e=>e.id);
 let UNDO=[];
 let S={
- view:'hoofd',gen:1,ronde:2,beurt:0,volgorde:['halden','lindqvist','marek','orsini'],pot:11,hoofd:false,grid:false,extra:0,sel:null,munt:null,
+ om:{},view:'hoofd',gen:1,ronde:2,beurt:0,volgorde:['halden','lindqvist','marek','orsini'],pot:11,hoofd:false,grid:false,extra:0,sel:null,munt:null,
  fam:{
   halden:{naam:'Huis Halden',kort:'H',geld:14,mat:4,P:2,inv:1,leg:0,G:2,T:3,D:2,I:1,vp:3,snelheid:1,hand:['Lobbywerk','Noodfonds'],bezit:['Werktuigkundige'],gebruikt:false},
   lindqvist:{naam:'Huis Lindqvist',kort:'L',geld:12,mat:2,P:2,inv:2,leg:2,G:2,T:1,D:1,I:4,vp:6,snelheid:1,hand:['Steunbetuiging','Lobbywerk','Hoorzitting'],bezit:['Senator Voran'],gebruikt:false},
@@ -214,7 +215,11 @@ const neemHoofd=()=>{if(!S.hoofd)S.hoofd=true;else S.extra--};
 const sleutel=p=>p==='basis'?'basis':p[0]+','+p[1];
 const kaartOp=p=>p==='basis'?null:HM[S.cel[p[0]][p[1]]]||null;
 const vlotenOp=p=>S.vloten.filter(v=>sleutel(v.pos)===sleutel(p));
-const laneOpen=(p,d)=>{const k=kaartOp(p);return !k||k.lanes==='Alle 8'||k.lanes.split(/,\s*/).includes(d)};
+const ALLE=['NW','N','NO','W','O','ZW','Z','ZO'];
+// open verbindingen van een kaart; om = een halve slag gedraaid (§11: twee standen)
+const lanesVan=(h,om)=>{if(!h||h.lanes==='Alle 8')return ALLE;const l=h.lanes.split(/,\s*/);return om?l.map(d=>TEGEN[d]):l};
+const omOp=p=>!!S.om[sleutel(p)];
+const laneOpen=(p,d)=>lanesVan(kaartOp(p),omOp(p)).includes(d);
 const voldoet=(f,vw)=>[...String(vw).matchAll(/([TDGI])\s*≥\s*(\d+)/g)].every(m=>f[m[1]]>=+m[2]);
 const isVol=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
 function volledig(){
@@ -285,13 +290,14 @@ function beweeg(doel){
   const b=bereik(v)[sleutel(doel)];if(!b)return toast('Daar kan deze vloot nu niet komen.');
   if(b.aanval)return toast('Hier zou een gevecht beginnen. Gevechten zitten nog niet in deze mockup.');
   const k=kaartOp(doel),L=doel==='basis'?0:laagVan(doel[0]),naam=doel==='basis'?'de basis':k?k.naam:'een leeg vak in laag '+L;
-  const ga=ontdek=>doe(()=>{S.grid=true;const van=v.pos;v.pos=doel;S.sel=null;S.nieuw=null;
+  let gelegd=null;
+  const ga=ontdek=>{doe(()=>{S.grid=true;const van=v.pos;v.pos=doel;S.sel=null;S.nieuw=null;
     log(`${F().naam} beweegt een vloot naar ${naam}.`,'g');
     if(ontdek){const id=S.deck[L].shift(),h=HM[id];if(h.soort==='non-kaart'){log(`Ontdekking in laag ${L}: ${h.naam}. Het vak blijft leeg.`,'g');toast('Ontdekt: '+h.naam+'. '+(h.eff||'Het vak blijft leeg.'))}
-      else{S.cel[doel[0]][doel[1]]=id;S.nieuw=sleutel(doel);log(`${F().naam} ontdekt ${h.naam} in laag ${L}.`,'g')}}
+      else{S.cel[doel[0]][doel[1]]=id;delete S.om[sleutel(doel)];S.nieuw=sleutel(doel);gelegd=h;log(`${F().naam} ontdekt ${h.naam} in laag ${L}.`,'g')}}
     const nk=kaartOp(doel);
     if(nk&&nk.soort==='safe haven'&&sleutel(van)!==sleutel(doel)){S.extra++;log(`${F().naam} komt aan op de Safe Haven ${nk.naam} en krijgt een extra hoofdactie.`,'g')}
-    if(L===1&&nk&&nk.soort!=='safe haven'&&!S.claim[sleutel(doel)]){S.claim[sleutel(doel)]=cur();log(`${F().naam} claimt ${nk.naam} in de Dokring.`,'g')}},ontdek);
+    if(L===1&&nk&&nk.soort!=='safe haven'&&!S.claim[sleutel(doel)]){S.claim[sleutel(doel)]=cur();log(`${F().naam} claimt ${nk.naam} in de Dokring.`,'g')}},ontdek);if(gelegd)kiesStand(doel,gelegd)};
   if(!k&&L>=2&&S.deck[L].length)vraag('Ontdekken in laag '+L+'?',`Je vloot eindigt op een leeg vak. Je mag de bovenste kaart van het deck van laag ${L} omdraaien en hier neerleggen. Omdraaien kan niet worden teruggedraaid.`,
     [{t:'Bewegen en ontdekken',fn:()=>ga(true)},{t:'Alleen bewegen',fn:()=>{sluit();ga(false)}}]);
   else ga(false)}
@@ -317,7 +323,7 @@ function statusfase(){
    <h4>Ontwikkelingskaarten: verval</h4>${ver.length?ver.map(k=>`<div class="zone"><b>${esc(k.naam)}</b> lag nog in de rij. ${k.pos?'Geschenk':'Verval'}: ${esc(k.ver)}</div>`).join(''):'<p>Geen kaarten met een vervalstrip in de rij.</p>'}<p>Daarna verloopt de hele rij en komen er 9 nieuwe kaarten.</p>
    <h4>Deep Space: claims</h4>${cl.length?cl.map(x=>`<div class="zone">${dot(x.f)} ${esc(S.fam[x.f].naam)} claimt <b>${esc(x.k.naam)}</b>: ${esc(x.k.links)}${x.k.vp?' en '+x.k.vp+' VP':''}. 2 geld gaat naar de pot en het vak wordt weer leeg.</div>`).join(''):'<p>Niemand ligt als enige op een hemellichaam in laag 2 of 3.</p>'}<p>Alle vloten keren terug naar de basis.</p>
    <div class="rijknop"><button id="nwgen">Nieuwe generatie starten</button></div>`,true);
-  $('nwgen').onclick=()=>{cl.forEach(x=>{S.cel[x.p[0]][x.p[1]]=null;S.pot+=2;S.fam[x.f].vp+=x.k.vp});
+  $('nwgen').onclick=()=>{cl.forEach(x=>{S.cel[x.p[0]][x.p[1]]=null;delete S.om[sleutel(x.p)];S.pot+=2;S.fam[x.f].vp+=x.k.vp});
     while(S.tl.length)S.pot+=EV[S.tl.shift()].w;
     S.gen++;S.ronde=1;S.tl=S.evdeck.splice(0,5);S.rij=S.okdeck.splice(0,9);S.vloten.forEach(v=>v.pos='basis');S.claim={};for(const k in S.bod)S.bod[k]=[];
     log(`Generatie ${S.gen} begint: nieuwe tijdlijn, nieuwe rij, alle vloten in de basis.`,'h');sluit();render();beurtVenster()}}
@@ -333,6 +339,14 @@ function beurtVenster(ev){
 // ---------- vensters ----------
 function open(maat,html,vast){$('tip').style.display='none';const l=$('laag');l.innerHTML=`<div class="venster ${maat}">${vast?'':'<button class="sluit" data-sluit>×</button>'}${html}</div>`;l.classList.add('aan');l.dataset.vast=vast?1:''}
 function sluit(){$('laag').classList.remove('aan','dicht');$('laag').innerHTML=''}
+// §11: wie een kaart legt, kiest een van de twee standen. Kaarten die in beide standen gelijk zijn, slaan de vraag over.
+function kiesStand(p,h){
+  const s=sleutel(p),zelfde=lanesVan(h,false).slice().sort().join()===lanesVan(h,true).slice().sort().join();
+  if(zelfde)return;
+  const optie=(om,t)=>`<button class="stand" data-st="${om?1:0}"><b>${t}</b>${roos(h,om)}<span class="kl dim">${esc(ALLE.filter(d=>lanesVan(h,om).includes(d)).join(', '))}</span></button>`;
+  open('klein',`<h2>${esc(h.naam)}</h2><p>Hoe leg je deze kaart neer? De verbindingen draaien mee. Boven is van de Dokring af, onder is naar de Dokring toe.</p><div class="standen">${optie(false,'Rechtop')}${optie(true,'Halve slag gedraaid')}</div>`,true);
+  document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const om=b.dataset.st==='1';sluit();
+    if(om)doe(()=>{S.om[s]=true;log(`${F().naam} legt ${h.naam} een halve slag gedraaid.`,'g')});else render()})}
 function vraag(titel,tekst,knoppen){
   open('klein',`<h2>${esc(titel)}</h2><p>${esc(tekst)}</p><div class="rijknop"><button data-sluit>Annuleren</button>${knoppen.map((k,i)=>`<button data-vr="${i}" style="border-color:var(--hoofd)">${esc(k.t)}</button>`).join('')}</div>`,true);
   document.querySelectorAll('[data-vr]').forEach(b=>b.onclick=()=>{sluit();knoppen[+b.dataset.vr].fn()})}
@@ -390,7 +404,7 @@ function zoom0(k,id){
     ${h?(h.soort==='safe haven'?`<div class="chip" style="border-color:#8a7bd0">Safe Haven</div><h4>Bij aankomst</h4><div>Je doet direct een extra hoofdactie. Hier wordt niet gevochten.</div><h4>Ruil</h4><div>${esc(h.ruil)}</div>${h.ver?`<h4>Verval</h4><div>${esc(h.ver)} Afkopen met de hele tafel: ${esc(h.af)}.</div>`:'<div class="kl dim">In de Dokring blijft een Safe Haven het hele spel liggen.</div>'}`
       :`<h4>Opbrengst bij een claim</h4><div>${esc(h.links)}${h.vp?' en <b>'+h.vp+' VP</b>':''}</div><div class="kl dim">${L===1?'In de Dokring claimt wie het eerst aankomt. De kaart blijft liggen.':'Je claimt als je in de statusfase als enige hier ligt. De kaart verdwijnt en 2 geld gaat naar de pot.'}</div>`)
       :`<div>Hier ligt nog geen hemellichaam. Alle acht hyperlanes zijn open. ${L>=2?'Eindig je hier, dan mag je de bovenste kaart van het deck van laag '+L+' ontdekken.':''}</div>`}
-    <h4>Hyperlanes</h4><div>${h?esc(h.lanes):'Alle 8'}. Twee vakken zijn verbonden als beide kaarten de verbinding tonen.</div>
+    <h4>Hyperlanes</h4><div>${h?esc(lanesVan(h,omOp(p)).length===8?'Alle 8':ALLE.filter(d=>lanesVan(h,omOp(p)).includes(d)).join(', ')):'Alle 8'}${h&&omOp(p)?' (kaart ligt een halve slag gedraaid)':''}. Twee vakken zijn verbonden als beide kaarten de verbinding tonen.</div>
     <h4>Vloten hier</h4>${vl.map(v=>`<div>${dot(v.fam)} ${esc(S.fam[v.fam].naam)}: ${v.s.join(', ')}</div>`).join('')||'<span class="dim">Geen</span>'}
     ${S.claim[id]?`<div class="kl">Geclaimd door ${dot(S.claim[id])} ${esc(S.fam[S.claim[id]].naam)}.</div>`:''}
     ${doeRegel('Klik op een eigen vloot om hem te kiezen. Dubbelklik daarna op een oplichtend vak om erheen te bewegen. Dat is je gridactie.')}`)}
@@ -486,13 +500,13 @@ function tekenHoofd(){
    <div class="strook"><h3>Ontwikkelingskaarten <span style="text-transform:none;letter-spacing:0">Stapel: ${S.okdeck.length}. Een gekochte of afgekochte kaart wordt direct aangevuld. Verval gaat af in de statusfase.</span></h3><div class="rij" style="grid-template-columns:repeat(9,minmax(0,1fr))">${rij}</div></div>
    <div class="strook"><h3>Facties</h3><div class="rij" style="grid-template-columns:repeat(5,minmax(0,1fr))">${fac}</div></div>
    <div class="strook"><h3>Infrastructuur</h3><div id="infra">${[1,2,3,4].map(lv).join('')}</div></div>`}
-function roos(h){return `<div class="roos">${['NW','N','NO','W','','O','ZW','Z','ZO'].map(d=>d?`<i class="${!h||h.lanes==='Alle 8'||h.lanes.split(/,\s*/).includes(d)?'o':''}"></i>`:'<i class="m"></i>').join('')}</div>`}
+function roos(h,om){const l=lanesVan(h,om);return `<div class="roos">${['NW','N','NO','W','','O','ZW','Z','ZO'].map(d=>d?`<i class="${l.includes(d)?'o':''}"></i>`:'<i class="m"></i>').join('')}</div>`}
 function vlootHtml(v){return `<span class="vl ${S.sel===v.id?'sel':''} ${v.fam===cur()&&!S.grid&&!S.sel?'kan g':''}" style="--k:${KLEUR[v.fam]}" data-k="vl" data-i="${v.id}">${dot(v.fam)}${v.s.join(' ')}</span>`}
 function tekenGrid(){
   const v=selVloot(),B=v&&!S.grid?bereik(v):{};
   const cel=(r,c)=>{const h=kaartOp([r,c]),s=r+','+c,b=B[s];return `<div class="k cel ${h&&h.soort==='safe haven'?'sh':''} ${h?'':'leeg'} ${b?(b.aanval?'aanval':'kan g'):''} ${S.nieuw===s?'nieuw':''}" style="cursor:pointer" data-k="cel" data-i="${s}">
     <div class="in"><div class="nm">${h?esc(h.naam):'<span class="dim">leeg vak</span>'}</div>${h?`<div class="tx">${h.soort==='safe haven'?'Safe Haven':esc(h.links)}${h.vp?' · <b style="color:var(--hoofd)">'+h.vp+' VP</b>':''}</div>`:''}
-    <div class="vloten">${vlotenOp([r,c]).map(vlootHtml).join('')}${S.claim[s]?`<span class="chip">claim ${dot(S.claim[s])}</span>`:''}</div></div>${roos(h)}</div>`};
+    <div class="vloten">${vlotenOp([r,c]).map(vlootHtml).join('')}${S.claim[s]?`<span class="chip">claim ${dot(S.claim[s])}</span>`:''}</div></div>${roos(h,omOp([r,c]))}</div>`};
   const laag=(L,rijen)=>`<div class="laag"><div class="lab"><b>Laag ${L}</b>${LAAGNAAM[L]}<span>${L===1?'geen gevechten':L===2?'Reach 2':'Reach 3'}</span></div>
     <div class="cellen" style="grid-template-rows:repeat(${rijen.length},minmax(0,1fr))">${rijen.map(r=>[0,1,2].map(c=>cel(r,c)).join('')).join('')}</div>
     <div class="k deck" data-k="deck" data-i="${L}"><div class="kl">${L===1?'Dokringdeck':'Deck laag '+L}</div><b>${L===1?2:S.deck[L].length}</b><div class="kl dim">${L===1?'niet in het spel':'kaarten'}</div></div></div>`;

@@ -14,13 +14,13 @@ TESTBASELINE (15-12-2026) — De VP-bronnen en de eindtelling hieronder zijn een
 |---|---|---|
 | **Missiekaarten** (§8) | Linkerzijde 3/2/1 VP in volgorde van bijdrage; barometerbonus +1 VP per gevuld linkervakje | Statusfase stap 8 |
 | **Publieke Werken** (§9) | 1 VP per actie | Direct |
-| **Deep Space** (§11) | Hemellichaam in laag 2: 1 VP (op 11 van de 14 hemellichamen); laag 3: 3 VP (op 5 van de 6); Dokring: 0 VP | Bij de opbrengst in statusfase stap 4 |
+| **Deep Space** (§11) | Hemellichaam in laag 2: 1 VP (op 11 van de 14 hemellichamen); laag 3: 3 VP (op 5 van de 6); Dokring: 0 VP | Bij een inname in statusfase stap 4; één keer per speler per kaart, ook als je haar van een ander afpakt (GEWIJZIGD 20-12-2026) |
 | **Politiek** (§19) | +2 VP voor elke speler die op de aangenomen variant van een permanente-wetstemming stemde; +2 VP voor de initiatiefnemer van de stemronde | Direct na de stemronde (statusfase stap 7c) |
 | **Sporen** (familiebord) | Per spoor G, T, D en I: niveau 4 = 1 VP, niveau 6 = 2 VP, niveau 8 = 3 VP, top (G9, T9, D10, I10) = 4 VP. Alleen het hoogste bereikte niveau per spoor telt (niet cumulatief); maximaal 16 VP | Alleen bij de eindtelling |
 | **Facties** (§7) | 1 VP via de Corporatiekaart (Corporatie) en via een claim met een kaart uit de Verkenningsmissie (Prospecteerders); in generatie 5 direct bij de factieresolutie. Verder geen VP (GEWIJZIGD 20-12-2026, was 0 VP) | Bij het plaatsen of de opbrengst |
 
 - **Missiekaarten** — circa een derde van een winnende score. De collectieve as van het spel; volledig uitgewerkt in §8, met VP-ankerwaarde in §3.
-- **Deep Space** — een hemellichaam met VP levert minder overige opbrengst (laag 2: 1 VP plus 2 tot 4 geldwaarde, zonder VP 7 tot 8; §11). Punten verdringen zo inkomen, zodat VP-jacht een bewuste afweging blijft. De VP blijven bij de claimer.
+- **Deep Space** — een hemellichaam met VP levert minder overige opbrengst (laag 2: 1 VP plus 2 tot 4 geldwaarde, zonder VP 7 tot 8; §11). Punten verdringen zo inkomen, zodat VP-jacht een bewuste afweging blijft. De VP blijven bij wie ze heeft gekregen, ook als hij het hemellichaam later verliest; vasthouden levert geen nieuwe VP op, alleen de bezettingsopbrengst (§11).
 - **Politiek** — de initiatiefnemer krijgt de +2 VP ook als hij op een andere variant stemde; stemde hij op de aangenomen variant, dan krijgt hij in totaal 4 VP. Zonder stemronde in een generatie levert politiek geen VP op.
 - **Sporen** — structurele groei wordt aan het einde van het spel beloond. Elk familiebord toont de drempel-VP naast de sporen. In deze testversie hebben alle families dezelfde drempels; familie-eigen drempels zijn een optie bij het ontwerp van de familieborden (§4).
 
