@@ -128,22 +128,22 @@ Op verzoek van Martijn is `ontwerp/rekenmodellen/vp-model.py` uitgebreid met de 
 
 ### 7b. Correctie na de review: de vlootladder telt mee (21-12-2026)
 
-Codex wees erop dat het model meer posities toeliet dan de vlootladder (§11) geeft. Een tweede vloot vraagt I ≥ 3 én D ≥ 2, een derde I ≥ 6 én D ≥ 4. Het routeprofiel van de Expansionist eindigt op I 3, dus groeit hij in het model nauwelijks boven één vloot uit. Dat gold ook voor het **oude** model: daar claimde de Expansionist tot drie hemellichamen per generatie, terwijl één vloot er maar één per generatie kan claimen. De vergelijking hierboven (24% tegen 2%) was dus niet eerlijk: beide kanten gingen uit van te veel vloten, het oude model het meest.
+Codex wees erop dat het model meer posities en diepere lagen toeliet dan de vlootladder (§11) geeft. Een tweede vloot vraagt I ≥ 3 én D ≥ 2, een derde I ≥ 6 én D ≥ 4. Het routeprofiel van de Expansionist eindigt op I 3, dus groeit hij in het model nauwelijks boven één vloot uit. Dat gold ook voor het **oude** model: daar claimde de Expansionist tot drie hemellichamen per generatie, terwijl één vloot er maar één per generatie kan claimen. De vergelijking hierboven (24% tegen 2%) was dus niet eerlijk: beide kanten gingen uit van te veel vloten, het oude model het meest.
 
-Nu begrenst de vlootladder beide modellen (vloten volgens de spoorniveaus van de vorige generatie, lineair groeiend naar het eindniveau). Het routeprofiel is verder hetzelfde, met als tweede regel een Expansionist die tot I 6 investeert. Wat die investering kost, zit niet in het model; de opbrengst wel (meer vloten, meer spoor-VP).
+Nu begrenzen de vlootladder en Reach (laag 2: T ≥ 3 én D ≥ 2, laag 3: T ≥ 6 én D ≥ 4) beide modellen. De spoorniveaus groeien lineair naar het eindniveau en tellen zodra ze gehaald zijn (stand aan het einde van de generatie). Ook dit op aanwijzing van Codex; Martijn vroeg om de Reach-controle (21-12-2026). Het routeprofiel is verder hetzelfde, met als tweede regel een Expansionist die tot I 6 investeert. Wat die investering kost, zit niet in het model; de opbrengst wel (meer vloten, meer spoor-VP).
 
-| Variant (met vlootladder) | Deep Space-VP Expansionist | Winkans Expansionist | Pot uit hemellichamen per partij |
+| Variant (met vlootladder en Reach) | Deep Space-VP Expansionist | Winkans Expansionist | Pot uit hemellichamen per partij |
 |---|---|---|---|
-| Oud (claimen en verdwijnen), I 3 | 6,1 | 5% | 13,6 |
-| Bezet houden zoals gekozen (0c), I 3 | 4,9 | 2% | 16,1 |
-| Oud (claimen en verdwijnen), I 6 | 8,1 | 18% | 16,3 |
-| **Bezet houden zoals gekozen (0c), I 6** | **8,6** | **16%** | **18,4** |
+| Oud (claimen en verdwijnen), I 3 | 5,5 | 5% | 12,5 |
+| Bezet houden zoals gekozen (0c), I 3 | 5,2 | 3% | 14,0 |
+| Oud (claimen en verdwijnen), I 6 | 7,1 | 16% | 15,7 |
+| **Bezet houden zoals gekozen (0c), I 6** | **7,9** | **15%** | **17,3** |
 
 **Wat dit betekent.**
 
 - Met de gekozen regels (VP en 1 potgeld per bezette generatie) doet de Expansionist het **ongeveer even goed als onder de oude regels**, en de pot krijgt iets meer. De keuze van 21-12 houdt dus stand.
-- Het echte probleem zit ergens anders: een Expansionist die niet in I investeert, heeft te weinig vloten en wint vrijwel nooit, onder welke regels ook. Ook met I 6 blijft hij onder de andere routes (16 tot 18% tegen 36 tot 42% voor Econoom en Institutionalist). Dat is een vraag over de vlootladder (I + D, §11) en de VP-balans, niet over bezet houden. Voorstel: meten in de testpartij, en als het klopt een aparte taak maken (bijvoorbeeld de tweede vloot bij I ≥ 2, of D alleen voor de tweede vloot).
-- De tabellen in paragraaf 7 hierboven zijn zonder vlootladder gemaakt (variant 0d in het model) en blijven staan als gevoeligheid.
+- Het echte probleem zit ergens anders: een Expansionist die niet in I investeert, heeft te weinig vloten en wint vrijwel nooit, onder welke regels ook. Ook met I 6 blijft hij onder de andere routes (15 tot 16% tegen 36 tot 41% voor Econoom en Institutionalist). Dat is een vraag over de vlootladder (I + D, §11) en de VP-balans, niet over bezet houden. Voorstel: meten in de testpartij, en als het klopt een aparte taak maken (bijvoorbeeld de tweede vloot bij I ≥ 2, of D alleen voor de tweede vloot).
+- De tabellen in paragraaf 7 hierboven zijn zonder vlootladder en Reach gemaakt (variant 0d in het model) en blijven staan als gevoeligheid.
 
 ## 8. Vloten terug naar de basis in stap 9?
 

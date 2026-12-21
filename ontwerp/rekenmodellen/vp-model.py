@@ -105,6 +105,15 @@ def niveau_in_gen(eind, spoor, g):
     return START[spoor] + (eind[spoor] - START[spoor]) * (g + 1) / GENS
 
 
+def reach(t_niveau, d_niveau):
+    """Reach (§11): 2 bij T >= 3 en D >= 2, 3 bij T >= 6 en D >= 4."""
+    if t_niveau >= 6 and d_niveau >= 4:
+        return 3
+    if t_niveau >= 3 and d_niveau >= 2:
+        return 2
+    return 1
+
+
 # Vanaf welke generatie (0 = gen 1) de route laag 3 kan bereiken (Reach 3: T >= 6 en D >= 4).
 REACH3_VANAF = {"Econoom": 9, "Expansionist": 2, "Institutionalist": 9, "Diplomaat": 9}
 # Extra vloten per generatie die de route gebruikt om posities van anderen af te pakken (alleen in variant 5c).
@@ -211,12 +220,17 @@ def deep_space_bezet(routes, g, grid, voorstel, rng, publiek, per_bron, stats, e
     # Vlootcapaciteit: elke positie kost een vloot. Posities boven de capaciteit worden losgelaten
     # (de minst waardevolle eerst).
     # De vlootladder begrenst het totaal: de vloten van de vorige generatie (stand bij aanvang).
-    capaciteit = {}
+    capaciteit, bereik_laag = {}, {}
     for i, r in enumerate(routes):
+        if voorstel.get("vlootladder", True):
+            # Drempels gelden zodra de sporen ze halen: stand aan het einde van deze generatie.
+            bereik_laag[i] = reach(niveau_in_gen(eind[i], "T", g), niveau_in_gen(eind[i], "D", g))
+        else:
+            bereik_laag[i] = 3 if g >= REACH3_VANAF[r] else 2
         wens = round(POSITIES[r][g] * voorstel.get("posities_factor", 1.0)) \
             + (STROOPTOCHTEN[r][g] if voorstel.get("strooptochten") else 0)
         if voorstel.get("vlootladder", True):
-            gv = max(0, g - 1)
+            gv = g
             wens = min(wens, vloten(niveau_in_gen(eind[i], "I", gv), niveau_in_gen(eind[i], "D", gv)))
         capaciteit[i] = wens
     for i in range(n):
@@ -232,7 +246,7 @@ def deep_space_bezet(routes, g, grid, voorstel, rng, publiek, per_bron, stats, e
         for i in weighted_order(list(range(n)), [2.0 if routes[i] in MILITAIR else 1.0 for i in range(n)], rng):
             if sum(1 for h in grid if h["houder"] == i) >= wil[i]:
                 continue
-            bereik = [h for h in grid if h["laag"] == 2 or g >= REACH3_VANAF[routes[i]]]
+            bereik = [h for h in grid if h["laag"] <= bereik_laag[i]]
             vrij = [h for h in bereik if h["houder"] is None]
             if vrij:
                 doel = max(vrij, key=lambda h: (h["laag"], h["vp"], rng.random()))
@@ -259,7 +273,7 @@ def deep_space_bezet(routes, g, grid, voorstel, rng, publiek, per_bron, stats, e
                 if sum(1 for h in grid if h["houder"] == i) >= capaciteit[i]:
                     break
                 doelen = [h for h in grid if h["houder"] not in (None, i) and h["vp"] and i not in h["gehad"]
-                          and (h["laag"] == 2 or g >= REACH3_VANAF[r])]
+                          and h["laag"] <= bereik_laag[i]]
                 if not doelen:
                     break
                 doel = max(doelen, key=lambda h: (h["vp"], rng.random()))
@@ -345,11 +359,14 @@ def speel_tafel(routes, voorstel, rng, stats=None):
         potentieel2 = [(i, poisson(CLAIMS_L2[r][g], rng)) for i, r in enumerate(routes)]
         potentieel3 = [(i, poisson(CLAIMS_L3[r][g], rng)) for i, r in enumerate(routes)]
         if voorstel.get("claims_vlootladder"):
-            # Elke vloot claimt hooguit één hemellichaam per generatie (claim in stap 4).
-            gv = max(0, g - 1)
+            # Elke vloot claimt hooguit één hemellichaam per generatie (claim in stap 4), en alleen binnen Reach.
+            gv = g
             for idx, (i, k3) in enumerate(potentieel3):
                 cap = vloten(niveau_in_gen(eind[i], "I", gv), niveau_in_gen(eind[i], "D", gv))
-                k3 = min(k3, cap)
+                rl = reach(niveau_in_gen(eind[i], "T", gv), niveau_in_gen(eind[i], "D", gv))
+                k3 = min(k3, cap) if rl >= 3 else 0
+                if rl < 2:
+                    cap = 0
                 potentieel3[idx] = (i, k3)
                 potentieel2[idx] = (i, min(potentieel2[idx][1], cap - k3))
         for laag, pot, cap in (((2, potentieel2, TAFEL_CAP_L2), (3, potentieel3, TAFEL_CAP_L3))
@@ -496,7 +513,7 @@ def varianten():
     base = VOORSTEL
     v["0. Voorstel"] = base
     x = copy.deepcopy(base); x["claims_vlootladder"] = True
-    v["0a. Oud (claimen en verdwijnen), met de vlootladder als grens"] = x
+    v["0a. Oud (claimen en verdwijnen), met vlootladder en Reach als grens"] = x
     x = copy.deepcopy(base); x["claims_vlootladder"] = True; x["eind_i_expansionist"] = 6
     v["0a2. Als 0a, Expansionist investeert in I (eindniveau I 6)"] = x
     x = copy.deepcopy(base); x["ds_modus"] = "bezet"
@@ -537,7 +554,7 @@ def varianten():
     x = copy.deepcopy(b); x["vp_per_generatie"] = True; x["pot_per_bezetting"] = 1
     v["0c. Gekozen (21-12-2026): bezet + VP elke generatie + 1 potgeld per bezetting"] = x
     y = copy.deepcopy(x); y["vlootladder"] = False
-    v["0d. Als 0c, zonder de vlootladder als grens (zoals de doorrekening van 21-12, eerste versie)"] = y
+    v["0d. Als 0c, zonder vlootladder en Reach als grens (zoals de doorrekening van 21-12, eerste versie)"] = y
     y = copy.deepcopy(x); y["eind_i_expansionist"] = 6
     v["0e. Als 0c, Expansionist investeert in I (eindniveau I 6 in plaats van 3)"] = y
     # Mogelijke reparaties voor de Expansionist.
