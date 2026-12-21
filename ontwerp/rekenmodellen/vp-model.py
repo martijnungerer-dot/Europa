@@ -190,6 +190,14 @@ def deep_space_bezet(routes, g, grid, voorstel, rng, publiek, per_bron, stats):
         for _ in range(poisson(nieuw[g], rng)):
             if sum(1 for h in grid if h["laag"] == laag) < maximum:
                 grid.append(nieuw_hemellichaam(laag, voorstel, rng))
+    # Vlootcapaciteit: elke positie kost een vloot. Posities boven de capaciteit worden losgelaten
+    # (de minst waardevolle eerst).
+    capaciteit = {i: round(POSITIES[r][g] * voorstel.get("posities_factor", 1.0))
+                  + (STROOPTOCHTEN[r][g] if voorstel.get("strooptochten") else 0) for i, r in enumerate(routes)}
+    for i in range(n):
+        eigen = sorted((h for h in grid if h["houder"] == i), key=lambda h: (h["laag"], h["vp"]))
+        for h in eigen[:max(0, len(eigen) - capaciteit[i])]:
+            h["houder"] = None
     vorige = {id(h): h["houder"] for h in grid}
     # Spelers zetten om de beurt één vloot in; militaire routes zijn wat vaker eerder.
     wil = {i: round(POSITIES[r][g] * voorstel.get("posities_factor", 1.0)) for i, r in enumerate(routes)}
@@ -223,6 +231,8 @@ def deep_space_bezet(routes, g, grid, voorstel, rng, publiek, per_bron, stats):
     if voorstel.get("strooptochten"):
         for i, r in enumerate(routes):
             for _ in range(STROOPTOCHTEN[r][g]):
+                if sum(1 for h in grid if h["houder"] == i) >= capaciteit[i]:
+                    break
                 doelen = [h for h in grid if h["houder"] not in (None, i) and h["vp"] and i not in h["gehad"]
                           and (h["laag"] == 2 or g >= REACH3_VANAF[r])]
                 if not doelen:
@@ -254,12 +264,7 @@ def deep_space_bezet(routes, g, grid, voorstel, rng, publiek, per_bron, stats):
             publiek[i] += h["vp"]
             per_bron[i]["deepspace"] += h["vp"]
     stats["l2_vol"][g] += 1 if sum(1 for h in grid if h["laag"] == 2) >= MAX_L2 else 0
-    # Variant: bij de eindtelling krijgt wie een hemellichaam bezet houdt de VP nog een keer.
-    if g == GENS - 1 and voorstel.get("eind_vp"):
-        for h in grid:
-            if h["houder"] is not None:
-                publiek[h["houder"]] += h["vp"]
-                per_bron[h["houder"]]["deepspace"] += h["vp"]
+
 
 
 def speel_tafel(routes, voorstel, rng, stats=None):
@@ -364,6 +369,14 @@ def speel_tafel(routes, voorstel, rng, stats=None):
                 per_bron[w]["factie"] += voorstel["factie_vp"]
 
         publiek_na_gen.append(list(publiek))
+
+    # --- eindtelling: variant waarin wie een hemellichaam bezet houdt de VP nog een keer krijgt.
+    # Pas na de laatste publieke momentopname, net als de sporen.
+    if voorstel["ds_modus"] == "bezet" and voorstel.get("eind_vp"):
+        for h in grid:
+            if h["houder"] is not None:
+                publiek[h["houder"]] += h["vp"]
+                per_bron[h["houder"]]["deepspace"] += h["vp"]
 
     # --- eindtelling sporen
     totaal = list(publiek)

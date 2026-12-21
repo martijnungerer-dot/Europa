@@ -106,18 +106,18 @@ Op verzoek van Martijn is `ontwerp/rekenmodellen/vp-model.py` uitgebreid met de 
 
 **Wat er gebeurt.** Een vloot die een positie vasthoudt, kan niet nog een hemellichaam claimen. In het oude model claimde dezelfde vloot elke generatie een nieuwe kaart en pakte zij elke keer de VP; nu pakt zij de VP één keer en houdt daarna alleen nog geld vast. Het aantal innames halveert ongeveer, en daarmee de VP en het potgeld. Aanvallen op posities gebeuren in het model weinig (0,3 per partij), omdat er tot generatie 4 bijna altijd nog een vrij hemellichaam is. Meer posities per route (variant 4a) of meer aanvalslust (4c) verandert daar weinig aan.
 
-**Mogelijke reparaties**, zelfde tafels:
+**Mogelijke reparaties**, zelfde tafels (bij strooptochten blijft elke positie een vloot kosten, binnen de vlootladder):
 
 | Variant | Deep Space-VP Expansionist | Winkans Expansionist | Winnende score | Leider na gen 4 wint |
 |---|---|---|---|---|
 | 5a. VP nog een keer voor wie bij het einde bezet houdt | 9,5 | 14% | 30,0 | 71% |
 | **5b. VP elke generatie dat je het bezet houdt** | **12,6** | **30%** | **31,2** | **70%** |
-| 5c. Expansionist pakt actief VP-posities af (gedrag, geen regel) | 5,9 | 4% | 28,6 | 78% |
+| 5c. Expansionist pakt actief VP-posities af (gedrag, geen regel) | 5,8 | 4% | 28,6 | 78% |
 | 5d. VP op de kaarten omhoog (laag 2: 2, laag 3: 5) | 8,5 | 9% | 29,8 | 77% |
-| 5e. 5a en 5c samen | 11,8 | 29% | 29,9 | 61% |
+| 5e. 5a en 5c samen | 11,6 | 27% | 29,9 | 62% |
 
 - **5b** brengt de Expansionist terug op het oude niveau, hoe de spelers zich ook gedragen. Vasthouden wordt dan de motor van Deep Space-VP. Nadeel: een goed verdedigde positie levert elke generatie punten, dus wie vroeg sterk staat, kan zich ingraven.
-- **5e** geeft het spannendste verloop (de leider na generatie 4 wint maar 61%), maar alleen als de Expansionist echt op jacht gaat. Zonder dat gedrag (5a alleen) blijft hij op 14%.
+- **5e** geeft het spannendste verloop (de leider na generatie 4 wint maar 62%), maar alleen als de Expansionist echt op jacht gaat. Zonder dat gedrag (5a alleen) blijft hij op 14%.
 - **5d** vraagt een wijziging in `data/` en helpt minder.
 
 **De pot.** De pot krijgt ongeveer 11 geld per partij minder, ruim 2 per generatie. Dat vergroot het bedoelde tekort van 1 tot 3 geld (§15) merkbaar. Met **1 geld voor de pot per bezette generatie** (K4-C) komt er 9,9 bij en is de pot terug op ongeveer 22.
