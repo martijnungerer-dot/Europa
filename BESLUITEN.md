@@ -4,6 +4,7 @@ Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovena
 
 ## 2026-12-21
 
+- **Vloten blijven staan in stap 9 (TESTBASELINE).** Vloten keren aan het einde van de generatie niet meer verplicht terug naar de basis; in stap 9 mag elke speler elk van zijn vloten gratis terughalen. Vloten die in de Dokring claimen, keren in stap 4 verplicht terug. Reden: met de verplichte terugkeer haalt een vloot met snelheid 1 de achterste rij van laag 3 nooit (6 stappen, 5 gridacties per generatie), en het was inconsistent met bezet houden. In de testpartij letten op blijvende blokkades op lege vakjes. Verwerkt in §5 en §11. Onderbouwing in `ontwerp/voorstel-hemellichamen-bezet-houden.md`, paragraaf 8. Gekozen door Martijn via chat.
 - **Deep Space-VP en pot bij bezet houden (TESTBASELINE).** Wie een hemellichaam in laag 2 of 3 een volgende generatie bezet houdt, krijgt naast de bezettingsopbrengst (2 of 4 geld) opnieuw de VP op de kaart, en de pot krijgt 1 geld. De regel "VP één keer per speler per kaart" geldt alleen nog voor innames. Aanleiding: het VP-model liet zien dat de Expansionist met de regels van 20-12 van 24% naar 2% winkans zakte en de pot ongeveer 11 geld per partij misliep; met deze regel komt hij op 30% en de pot op ±22. Verwerkt in §11, §5, §2 en §12. Onderbouwing in `ontwerp/voorstel-hemellichamen-bezet-houden.md`, paragraaf 7. Gekozen door Martijn via chat.
 
 ## 2026-12-20
@@ -69,7 +70,7 @@ Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovena
 
 ## Openstaande voorstellen
 
-- **Terugkeer naar de basis** (21-12-2026): vloten blijven in stap 9 staan, met een gratis terugkeer naar keuze; vloten die in de Dokring claimden, gaan verplicht terug. `ontwerp/voorstel-hemellichamen-bezet-houden.md`, paragraaf 8. Wacht op Martijn.
+- Geen.
 
 ## Eerdere besluiten
 
