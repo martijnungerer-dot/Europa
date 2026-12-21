@@ -30,7 +30,7 @@ Een goedkoop schip (4 geldwaarde, §11) verdient zich daarmee terug in één cla
 
 | **Investering**                        | **Kosten**            | **Geldwaarde** |
 |----------------------------------------|-----------------------|----------------|
-| **Winnende factiebieding (richtpunt)** | ± 4–5 geld            | 4–5            |
+| **Winnende factiebieding (richtpunt)** | ± 8–12 geld (GEWIJZIGD 20-12-2026, was ± 4–5) | 8–12 |
 | **Infrastructuur L1 / L2 / L3 / L4**   | 4 / 8 / 12 / 16 gw    | 4–16           |
 | **Technologiefiche L1–L4**             | 4 / 8 / 12 / 16 geld  | 4–16           |
 | **Upgrade L1–L4**                      | 9 / 16 / 20 / 28      | 9–28           |
