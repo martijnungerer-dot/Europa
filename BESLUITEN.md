@@ -65,7 +65,7 @@ Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovena
 
 ## Openstaande voorstellen
 
-- Geen.
+- **Deep Space-VP en terugkeer naar de basis** (21-12-2026): het VP-model laat zien dat bezet houden de Expansionist veel zwakker maakt (winkans 24% naar 2%) en de pot ongeveer 11 geld per partij kost. Voorstel: VP en 1 geld voor de pot elke generatie dat je een hemellichaam bezet houdt; en vloten blijven in stap 9 staan, met een gratis terugkeer naar keuze. `ontwerp/voorstel-hemellichamen-bezet-houden.md`, paragraaf 7 en 8. Wacht op Martijn.
 
 ## Eerdere besluiten
 

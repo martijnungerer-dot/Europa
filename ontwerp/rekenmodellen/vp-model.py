@@ -14,7 +14,13 @@ Wat dit model NIET doet
 - De routeprofielen hieronder zijn AANNAMES, grotendeels afgeleid uit §15 (routebudgetten, streefprofielen).
   Ze zijn niet gevalideerd. Lees de uitkomsten daarom als verhoudingen en gevoeligheden, niet als balans.
 
-Gebruik: python3 vp_model.py [--tafels 20000] [--seed 1]
+Deep Space kent twee standen (VOORSTEL["ds_modus"]):
+- "claims": het oude model (tot 20-12-2026): een claim geeft VP en het hemellichaam verdwijnt.
+- "bezet": hemellichamen blijven liggen en worden bezet gehouden (besluit 20-12-2026, §11). Een inname geeft
+  de kaart en de VP (één keer per speler per kaart), vasthouden geeft 2 geld (laag 2) of 4 geld (laag 3)
+  per generatie. Posities kunnen worden afgepakt. Zie ontwerp/voorstel-hemellichamen-bezet-houden.md.
+
+Gebruik: python3 vp-model.py [--tafels 20000] [--seed 1] [--alleen-deep-space]
 Alleen de standaardbibliotheek is nodig.
 """
 import argparse
@@ -71,6 +77,40 @@ CLAIMS_L3 = {
 TAFEL_CAP_L2 = 4
 TAFEL_CAP_L3 = 2
 
+# ---- Deep Space in de stand "bezet" (besluit 20-12-2026). AANNAMES, niet gevalideerd.
+# Aantal vloten dat de route per generatie wil inzetten om hemellichamen in laag 2/3 vast te houden.
+# Afgeleid van de vlootladder (I + D, §11) en de eindniveaus hierboven; de rest van de vloten verkent,
+# beschermt of staat in de Dokring.
+POSITIES = {
+    "Econoom":          [0, 0, 1, 1, 1],
+    "Expansionist":     [0, 1, 2, 3, 3],
+    "Institutionalist": [0, 0, 0, 1, 1],
+    "Diplomaat":        [0, 0, 1, 1, 1],
+}
+# Vanaf welke generatie (0 = gen 1) de route laag 3 kan bereiken (Reach 3: T >= 6 en D >= 4).
+REACH3_VANAF = {"Econoom": 9, "Expansionist": 2, "Institutionalist": 9, "Diplomaat": 9}
+# Extra vloten per generatie die de route gebruikt om posities van anderen af te pakken (alleen in variant 5c).
+STROOPTOCHTEN = {
+    "Econoom":          [0, 0, 0, 0, 0],
+    "Expansionist":     [0, 0, 1, 1, 2],
+    "Institutionalist": [0, 0, 0, 0, 0],
+    "Diplomaat":        [0, 0, 0, 0, 0],
+}
+# Kans dat een vrije vloot een positie van een ander aanvalt als er geen vrij hemellichaam is.
+AANVAL_KANS = {"Econoom": 0.2, "Expansionist": 0.6, "Institutionalist": 0.1, "Diplomaat": 0.2}
+# Kans dat een aanval slaagt: basis, plus of min voor een route die op schepen en techs speelt.
+AANVAL_BASIS, MILITAIR_VOORDEEL = 0.5, 0.15
+MILITAIR = {"Expansionist"}
+# Nieuwe hemellichamen per generatie (Poisson): ontdekkingen uit voorstel-hemellichamen-decks.md §3
+# maal het aandeel hemellichamen in het deck (laag 2: 14/20, laag 3: 6/12).
+NIEUW_L2 = [0.2 * 0.7, 2.0 * 0.7, 3.5 * 0.7, 4.0 * 0.7, 4.0 * 0.7]
+NIEUW_L3 = [0.0, 0.3 * 0.5, 1.0 * 0.5, 1.8 * 0.5, 2.3 * 0.5]
+MAX_L2, MAX_L3 = 6, 9  # N + 2 en N + 5 bij 4 spelers
+# Geldwaarde van de kaartopbrengst bij inname (zonder VP), uit data/hemellichamen.csv en §15.
+GELD_L2_VP, GELD_L2_ZONDER, GELD_L3_VP, GELD_L3_ZONDER = 3.0, 7.5, 5.0, 13.0
+BEZETTING = {2: 2, 3: 4}
+POTWAARDE = 2
+
 # Politiek: open stemkracht = I-niveau; verborgen steun = losse invloed; legitimiteit +3 bij verbranden.
 VERBORGEN_STEUN = {"Econoom": 1.0, "Expansionist": 1.0, "Institutionalist": 2.0, "Diplomaat": 3.0}
 VERBRAND_KANS = {"Econoom": 0.0, "Expansionist": 0.0, "Institutionalist": 0.4, "Diplomaat": 0.2}
@@ -94,6 +134,8 @@ VOORSTEL = {
     "politiek": True, "stemronde_kans": 0.85, "stem_vp": 2, "initiatief_vp": 2,
     # Publieke Werken (bestaand, TESTBASELINE): 1 VP per besteed P.
     "pw": True,
+    # Deep Space: "claims" (oud) of "bezet" (besluit 20-12-2026).
+    "ds_modus": "claims",
     # Variant: 1 VP voor de 1e plaats op elke factie.
     "factie_vp": 0,
     # Missiekaart (bestaand): barometerbonus.
@@ -131,9 +173,101 @@ def spoor_vp(level, track, voorstel):
     return vp
 
 
-def speel_tafel(routes, voorstel, rng):
+def nieuw_hemellichaam(laag, voorstel, rng):
+    if laag == 2:
+        heeft_vp = rng.random() < voorstel["ds_l2_kans"]
+        return {"laag": 2, "vp": voorstel["ds_l2_vp"] if heeft_vp else 0,
+                "geld": GELD_L2_VP if heeft_vp else GELD_L2_ZONDER, "houder": None, "gehad": set()}
+    heeft_vp = rng.random() < 5 / 6
+    vp = (voorstel["ds_l3_vp_hoog"] if rng.random() < voorstel["ds_l3_kans_hoog"] else voorstel["ds_l3_vp"]) if heeft_vp else 0
+    return {"laag": 3, "vp": vp, "geld": GELD_L3_VP if heeft_vp else GELD_L3_ZONDER, "houder": None, "gehad": set()}
+
+
+def deep_space_bezet(routes, g, grid, voorstel, rng, publiek, per_bron, stats):
+    """Eén generatie Deep Space in de stand "bezet". grid is een lijst hemellichamen die blijven liggen."""
     n = len(routes)
-    bronnen = ["missie", "deepspace", "politiek", "publieke_werken", "factie", "spoor"]
+    for laag, nieuw, maximum in ((2, NIEUW_L2, MAX_L2), (3, NIEUW_L3, MAX_L3)):
+        for _ in range(poisson(nieuw[g], rng)):
+            if sum(1 for h in grid if h["laag"] == laag) < maximum:
+                grid.append(nieuw_hemellichaam(laag, voorstel, rng))
+    vorige = {id(h): h["houder"] for h in grid}
+    # Spelers zetten om de beurt één vloot in; militaire routes zijn wat vaker eerder.
+    wil = {i: round(POSITIES[r][g] * voorstel.get("posities_factor", 1.0)) for i, r in enumerate(routes)}
+    actief = True
+    while actief:
+        actief = False
+        for i in weighted_order(list(range(n)), [2.0 if routes[i] in MILITAIR else 1.0 for i in range(n)], rng):
+            if sum(1 for h in grid if h["houder"] == i) >= wil[i]:
+                continue
+            bereik = [h for h in grid if h["laag"] == 2 or g >= REACH3_VANAF[routes[i]]]
+            vrij = [h for h in bereik if h["houder"] is None]
+            if vrij:
+                doel = max(vrij, key=lambda h: (h["laag"], h["vp"], rng.random()))
+                doel["houder"] = i
+                actief = True
+                continue
+            wil[i] -= 1  # de vloot wordt hoe dan ook ingezet: aanvallen of iets anders doen
+            actief = True
+            vijand = [h for h in bereik if h["houder"] not in (None, i)]
+            if not vijand or rng.random() >= AANVAL_KANS[routes[i]] * voorstel.get("aanval_factor", 1.0):
+                continue
+            doel = max(vijand, key=lambda h: (h["laag"], h["vp"], rng.random()))
+            kans = AANVAL_BASIS + (MILITAIR_VOORDEEL if routes[i] in MILITAIR else 0) \
+                - (MILITAIR_VOORDEEL if routes[doel["houder"]] in MILITAIR else 0)
+            stats["aanvallen"] += 1
+            if rng.random() < kans:
+                doel["houder"] = i
+                stats["afgepakt"] += 1
+                wil[i] += 1
+    # Variant: stroop­tochten op posities met VP die de aanvaller nog niet heeft gehad.
+    if voorstel.get("strooptochten"):
+        for i, r in enumerate(routes):
+            for _ in range(STROOPTOCHTEN[r][g]):
+                doelen = [h for h in grid if h["houder"] not in (None, i) and h["vp"] and i not in h["gehad"]
+                          and (h["laag"] == 2 or g >= REACH3_VANAF[r])]
+                if not doelen:
+                    break
+                doel = max(doelen, key=lambda h: (h["vp"], rng.random()))
+                kans = AANVAL_BASIS + (MILITAIR_VOORDEEL if r in MILITAIR else 0) \
+                    - (MILITAIR_VOORDEEL if routes[doel["houder"]] in MILITAIR else 0)
+                stats["aanvallen"] += 1
+                if rng.random() < kans:
+                    doel["houder"] = i
+                    stats["afgepakt"] += 1
+    # Statusfase stap 4.
+    for h in grid:
+        i = h["houder"]
+        if i is None:
+            continue
+        if vorige[id(h)] == i:
+            per_bron[i]["ds_geld"] += BEZETTING[h["laag"]]
+            stats["bezettingen"] += 1
+            if voorstel.get("vp_per_generatie"):
+                publiek[i] += h["vp"]
+                per_bron[i]["deepspace"] += h["vp"]
+            continue
+        stats["innames"] += 1
+        per_bron[i]["ds_geld"] += h["geld"]
+        per_bron[i]["ds_pot"] += POTWAARDE
+        if i not in h["gehad"]:
+            h["gehad"].add(i)
+            publiek[i] += h["vp"]
+            per_bron[i]["deepspace"] += h["vp"]
+    stats["l2_vol"][g] += 1 if sum(1 for h in grid if h["laag"] == 2) >= MAX_L2 else 0
+    # Variant: bij de eindtelling krijgt wie een hemellichaam bezet houdt de VP nog een keer.
+    if g == GENS - 1 and voorstel.get("eind_vp"):
+        for h in grid:
+            if h["houder"] is not None:
+                publiek[h["houder"]] += h["vp"]
+                per_bron[h["houder"]]["deepspace"] += h["vp"]
+
+
+def speel_tafel(routes, voorstel, rng, stats=None):
+    n = len(routes)
+    grid = []
+    if stats is None:
+        stats = {"aanvallen": 0, "afgepakt": 0, "innames": 0, "bezettingen": 0, "l2_vol": [0] * GENS}
+    bronnen = ["missie", "deepspace", "politiek", "publieke_werken", "factie", "spoor", "ds_geld", "ds_pot"]
     publiek = [0.0] * n                               # alles behalve de sporen (tijdens het spel zichtbaar)
     per_bron = [{b: 0.0 for b in bronnen} for _ in range(n)]
     publiek_na_gen = []                               # publieke VP na elke generatie
@@ -173,9 +307,12 @@ def speel_tafel(routes, voorstel, rng):
             per_bron[i]["missie"] += vp
 
         # --- Deep Space
+        if voorstel["ds_modus"] == "bezet":
+            deep_space_bezet(routes, g, grid, voorstel, rng, publiek, per_bron, stats)
         potentieel2 = [(i, poisson(CLAIMS_L2[r][g], rng)) for i, r in enumerate(routes)]
         potentieel3 = [(i, poisson(CLAIMS_L3[r][g], rng)) for i, r in enumerate(routes)]
-        for laag, pot, cap in ((2, potentieel2, TAFEL_CAP_L2), (3, potentieel3, TAFEL_CAP_L3)):
+        for laag, pot, cap in (((2, potentieel2, TAFEL_CAP_L2), (3, potentieel3, TAFEL_CAP_L3))
+                               if voorstel["ds_modus"] == "claims" else ()):
             muntjes = [i for i, k in pot for _ in range(k)]
             rng.shuffle(muntjes)
             for i in muntjes[:cap]:
@@ -185,6 +322,9 @@ def speel_tafel(routes, voorstel, rng):
                     vp = voorstel["ds_l3_vp_hoog"] if rng.random() < voorstel["ds_l3_kans_hoog"] else voorstel["ds_l3_vp"]
                 publiek[i] += vp
                 per_bron[i]["deepspace"] += vp
+                per_bron[i]["ds_geld"] += (GELD_L2_VP if vp else GELD_L2_ZONDER) if laag == 2 else (GELD_L3_VP if vp else GELD_L3_ZONDER)
+                per_bron[i]["ds_pot"] += POTWAARDE
+                stats["innames"] += 1
 
         # --- politiek: stemronde over een wet
         if voorstel["politiek"] and rng.random() < voorstel["stemronde_kans"]:
@@ -247,10 +387,11 @@ def draai(voorstel, tafels, seed):
     totalen = {r: [] for r in ROUTES}
     winscores, marges = [], []
     leider_gen4_wint, leider_voor_eind_wint = 0, 0
+    stats = {"aanvallen": 0, "afgepakt": 0, "innames": 0, "bezettingen": 0, "l2_vol": [0] * GENS}
     for _ in range(tafels):
         routes = ROUTES[:]
         rng.shuffle(routes)
-        totaal, per_bron, na_gen = speel_tafel(routes, voorstel, rng)
+        totaal, per_bron, na_gen = speel_tafel(routes, voorstel, rng, stats)
         winnaars = uitslag(totaal)
         for w in winnaars:
             wins[routes[w]] += 1.0 / len(winnaars)
@@ -280,6 +421,7 @@ def draai(voorstel, tafels, seed):
         "marge_le4": sum(1 for m in marges if m <= 4) / tafels,
         "leider_gen4": leider_gen4_wint / tafels,
         "leider_voor_eind": leider_voor_eind_wint / tafels,
+        "ds": {k: (v / tafels if not isinstance(v, list) else [x / tafels for x in v]) for k, v in stats.items()},
     }
     return res
 
@@ -292,6 +434,11 @@ def tabel(titel, res):
         print(f"{r:<18}{100*res['win'][r]:>6.1f}{res['totaal'][r]:>8.1f}{res['sd'][r]:>6.1f}  " + "".join(f"{g.get(b,0):>9.1f}" for b in ["missie", "deepspace", "politiek", "publieke_werken", "factie", "spoor"]))
     print(f"winnende score gem {res['winscore_gem']:.1f} (p10 {res['winscore_p10']:.0f}, p90 {res['winscore_p90']:.0f}); "
           f"marge 1e-2e gem {res['marge_gem']:.1f}; marge <=2: {100*res['marge_le2']:.0f}%; <=4: {100*res['marge_le4']:.0f}%")
+    ds = res["ds"]
+    print("Deep Space-geld per partij (kaart + bezetting): " + ", ".join(f"{r} {res['gem'][r]['ds_geld']:.1f}" for r in ROUTES)
+          + f"; pot uit hemellichamen per partij {sum(res['gem'][r]['ds_pot'] for r in ROUTES):.1f}")
+    print(f"innames per partij {ds['innames']:.1f}; bezettingen (generaties vastgehouden) {ds['bezettingen']:.1f}; aanvallen op posities {ds['aanvallen']:.1f}, waarvan geslaagd {ds['afgepakt']:.1f}; "
+          f"laag 2 vol na gen 1-5: " + " / ".join(f"{100*x:.0f}%" for x in ds["l2_vol"]))
     print(f"publieke leider na gen 4 wint: {100*res['leider_gen4']:.0f}%; publieke leider vóór de eindtelling wint: {100*res['leider_voor_eind']:.0f}%")
 
 
@@ -299,6 +446,8 @@ def varianten():
     v = {}
     base = VOORSTEL
     v["0. Voorstel"] = base
+    x = copy.deepcopy(base); x["ds_modus"] = "bezet"
+    v["0b. Bezet houden (besluit 20-12-2026)"] = x
     x = copy.deepcopy(base); x["spoor_drempels"] = {}; x["spoor_max"] = 0
     v["1a. Zonder sporen-VP"] = x
     x = copy.deepcopy(base); x["ds_l2_vp"] = 0; x["ds_l3_vp"] = 0; x["ds_l3_vp_hoog"] = 0
@@ -323,6 +472,25 @@ def varianten():
     v["3b. Institutionalist heeft 50% meer geld"] = x
     x = copy.deepcopy(base); x["barometer"] = False
     v["3c. Zonder barometerbonus"] = x
+    # Gevoeligheid van het bezet houden.
+    b = copy.deepcopy(base); b["ds_modus"] = "bezet"
+    x = copy.deepcopy(b); x["posities_factor"] = 1.5
+    v["4a. Bezet: routes houden 50% meer posities vast"] = x
+    x = copy.deepcopy(b); x["aanval_factor"] = 0.0
+    v["4b. Bezet: niemand valt aan"] = x
+    x = copy.deepcopy(b); x["aanval_factor"] = 1.5
+    v["4c. Bezet: 50% meer aanvallen"] = x
+    # Mogelijke reparaties voor de Expansionist.
+    x = copy.deepcopy(b); x["eind_vp"] = True
+    v["5a. Bezet + VP nog een keer voor wie bij het einde bezet houdt"] = x
+    x = copy.deepcopy(b); x["vp_per_generatie"] = True
+    v["5b. Bezet + VP elke generatie dat je het houdt"] = x
+    x = copy.deepcopy(b); x["strooptochten"] = True
+    v["5c. Bezet + Expansionist pakt actief VP-posities af"] = x
+    x = copy.deepcopy(b); x["ds_l2_vp"] = 2; x["ds_l3_vp"] = 5; x["ds_l3_vp_hoog"] = 5
+    v["5d. Bezet + VP op de kaarten omhoog (laag 2: 2, laag 3: 5)"] = x
+    x = copy.deepcopy(b); x["eind_vp"] = True; x["strooptochten"] = True
+    v["5e. Bezet + 5a en 5c samen"] = x
     return v
 
 
@@ -330,8 +498,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tafels", type=int, default=20000)
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--alleen-deep-space", action="store_true", help="alleen de Deep Space-varianten")
     args = ap.parse_args()
     for titel, v in varianten().items():
+        if args.alleen_deep_space and not titel.startswith(("0", "4", "5")):
+            continue
         tabel(titel, draai(v, args.tafels, args.seed))
 
 
