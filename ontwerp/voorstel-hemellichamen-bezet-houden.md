@@ -1,6 +1,6 @@
 # Voorstel: hemellichamen bezet houden in plaats van claimen en verdwijnen
 
-**Status:** BESLOTEN (20-12-2026, Martijn via chat): alle vijf keuzes A, als TESTBASELINE verwerkt in §11, §5, §12, §2, §13, §15 en §18. `data/` verandert niet. Aanvulling bij het verwerken: een inname telt als claim voor kaarten, tegels en wetten die over een claim spreken; de bezettingsopbrengst niet.
+**Status:** paragraaf 1 tot 6 BESLOTEN (20-12-2026, Martijn via chat): alle vijf keuzes A, als TESTBASELINE verwerkt in §11, §5, §12, §2, §13, §15 en §18. `data/` verandert niet. Aanvulling bij het verwerken: een inname telt als claim voor kaarten, tegels en wetten die over een claim spreken; de bezettingsopbrengst niet. Paragraaf 7 (doorrekening): BESLOTEN 21-12-2026, Martijn koos de aanbeveling (VP en 1 geld voor de pot per bezette generatie), verwerkt in §11, §5, §2 en §12. Paragraaf 8 (terugkeer naar de basis): BESLOTEN 21-12-2026, Martijn koos A (blijven staan, gratis terug mag), verwerkt in §5 en §11.
 **Datum:** 20-12-2026. **Auteur:** Claude.
 **Aanleiding:** Martijn (20-12-2026, via chat), op de vraag of hemellichamen moeten blijven liggen en bezet gehouden worden voor inkomsten: "Ik denk dat dit een strategischer spel oplevert."
 **Raakt:** §11 (Claimen en opbrengst, Opbrengst per laag, het grid), §5 (statusfase stap 4 en 9), §12 (potwaarde), §2 (VP-bron Deep Space), §15 (opbrengstbanden), `ontwerp/rekenmodellen/vp-model.py`.
@@ -86,3 +86,79 @@ Na akkoord: verwerken in `regels/`, besluit in `BESLUITEN.md`, en het VP-model (
 
 1. Akkoord met de aanbeveling (alle vijf A)? Dan volstaat "ok".
 2. Zo niet: welke van K1 tot K5 wil je anders? K3 (wanneer de VP) en K1 (vloot of marker) maken het meeste verschil voor het gevoel van het spel.
+
+## 7. Doorrekening met het VP-model (21-12-2026)
+
+Op verzoek van Martijn is `ontwerp/rekenmodellen/vp-model.py` uitgebreid met de stand "bezet" (`python3 vp-model.py --tafels 20000 --seed 1 --alleen-deep-space`). Het model speelt geen echte partij: het laat elke route een aantal posities willen vasthouden (afgeleid van de vlootladder), voegt elke generatie nieuwe hemellichamen toe volgens de verwachte ontdekkingen, laat routes vrije hemellichamen innemen en, als er niets vrij is, posities van anderen aanvallen. Alle routegetallen zijn aannames. Lees de uitkomsten als richting.
+
+**Uitkomst bij de gekozen regels (K1 tot K5 A)**, 20.000 tafels:
+
+| | Oud (claimen en verdwijnen) | Bezet houden |
+|---|---|---|
+| Deep Space-VP Expansionist | 10,8 | **4,8** |
+| Winkans Expansionist | 24% | **2%** |
+| Winkans Econoom / Institutionalist / Diplomaat | 35 / 33 / 8% | 44 / 44 / 11% |
+| Innames (claims) per partij, hele tafel | 11,5 | 6,0 |
+| Deep Space-geld Expansionist per partij | 34 | 28 |
+| Geld voor de pot uit hemellichamen per partij | 23 | **12** |
+| Laag 2 vol na generatie 3 / 4 / 5 | n.v.t. | 21 / 67 / 91% |
+| Publieke leider na generatie 4 wint | 69% | 79% |
+
+**Wat er gebeurt.** Een vloot die een positie vasthoudt, kan niet nog een hemellichaam claimen. In het oude model claimde dezelfde vloot elke generatie een nieuwe kaart en pakte zij elke keer de VP; nu pakt zij de VP één keer en houdt daarna alleen nog geld vast. Het aantal innames halveert ongeveer, en daarmee de VP en het potgeld. Aanvallen op posities gebeuren in het model weinig (0,3 per partij), omdat er tot generatie 4 bijna altijd nog een vrij hemellichaam is. Meer posities per route (variant 4a) of meer aanvalslust (4c) verandert daar weinig aan.
+
+**Mogelijke reparaties**, zelfde tafels (bij strooptochten blijft elke positie een vloot kosten, binnen de vlootladder):
+
+| Variant | Deep Space-VP Expansionist | Winkans Expansionist | Winnende score | Leider na gen 4 wint |
+|---|---|---|---|---|
+| 5a. VP nog een keer voor wie bij het einde bezet houdt | 9,5 | 14% | 30,0 | 71% |
+| **5b. VP elke generatie dat je het bezet houdt** | **12,6** | **30%** | **31,2** | **70%** |
+| 5c. Expansionist pakt actief VP-posities af (gedrag, geen regel) | 5,8 | 4% | 28,6 | 78% |
+| 5d. VP op de kaarten omhoog (laag 2: 2, laag 3: 5) | 8,5 | 9% | 29,8 | 77% |
+| 5e. 5a en 5c samen | 11,6 | 27% | 29,9 | 62% |
+
+- **5b** brengt de Expansionist terug op het oude niveau, hoe de spelers zich ook gedragen. Vasthouden wordt dan de motor van Deep Space-VP. Nadeel: een goed verdedigde positie levert elke generatie punten, dus wie vroeg sterk staat, kan zich ingraven.
+- **5e** geeft het spannendste verloop (de leider na generatie 4 wint maar 62%), maar alleen als de Expansionist echt op jacht gaat. Zonder dat gedrag (5a alleen) blijft hij op 14%.
+- **5d** vraagt een wijziging in `data/` en helpt minder.
+
+**De pot.** De pot krijgt ongeveer 11 geld per partij minder, ruim 2 per generatie. Dat vergroot het bedoelde tekort van 1 tot 3 geld (§15) merkbaar. Met **1 geld voor de pot per bezette generatie** (K4-C) komt er 9,9 bij en is de pot terug op ongeveer 22.
+
+**Gekozen (21-12-2026), variant 0c in het model:** Expansionist 12,6 Deep Space-VP en 30% winkans; Econoom 35%, Institutionalist 27%, Diplomaat 8%; winnende score 31,2; pot uit hemellichamen 21,9 per partij.
+
+**Aanbeveling:** 5b plus 1 geld voor de pot per bezette generatie. Concreet: in stap 4 geeft een hemellichaam dat je al de vorige generatie bezet hield, de bezettingsopbrengst (2 of 4 geld), opnieuw de VP op de kaart, en 1 geld aan de pot. De VP-uitzondering "één keer per speler per kaart" geldt dan alleen voor de inname. In de testpartij meten of ingraven een probleem wordt.
+
+### 7b. Correctie na de review: de vlootladder telt mee (21-12-2026)
+
+Codex wees erop dat het model meer posities en diepere lagen toeliet dan de vlootladder (§11) geeft. Een tweede vloot vraagt I ≥ 3 én D ≥ 2, een derde I ≥ 6 én D ≥ 4. Het routeprofiel van de Expansionist eindigt op I 3, dus groeit hij in het model nauwelijks boven één vloot uit. Dat gold ook voor het **oude** model: daar claimde de Expansionist tot drie hemellichamen per generatie, terwijl één vloot er maar één per generatie kan claimen. De vergelijking hierboven (24% tegen 2%) was dus niet eerlijk: beide kanten gingen uit van te veel vloten, het oude model het meest.
+
+Nu begrenzen de vlootladder en Reach (laag 2: T ≥ 3 én D ≥ 2, laag 3: T ≥ 6 én D ≥ 4) beide modellen. De spoorniveaus groeien lineair naar het eindniveau en tellen zodra ze gehaald zijn (stand aan het einde van de generatie). Ook dit op aanwijzing van Codex; Martijn vroeg om de Reach-controle (21-12-2026). Het routeprofiel is verder hetzelfde, met als tweede regel een Expansionist die tot I 6 investeert. Wat die investering kost, zit niet in het model; de opbrengst wel (meer vloten, meer spoor-VP).
+
+| Variant (met vlootladder en Reach) | Deep Space-VP Expansionist | Winkans Expansionist | Pot uit hemellichamen per partij |
+|---|---|---|---|
+| Oud (claimen en verdwijnen), I 3 | 5,5 | 5% | 12,5 |
+| Bezet houden zoals gekozen (0c), I 3 | 5,2 | 3% | 14,0 |
+| Oud (claimen en verdwijnen), I 6 | 7,1 | 16% | 15,7 |
+| **Bezet houden zoals gekozen (0c), I 6** | **7,9** | **15%** | **17,3** |
+
+**Wat dit betekent.**
+
+- Met de gekozen regels (VP en 1 potgeld per bezette generatie) doet de Expansionist het **ongeveer even goed als onder de oude regels**, en de pot krijgt iets meer. De keuze van 21-12 houdt dus stand.
+- Het echte probleem zit ergens anders: een Expansionist die niet in I investeert, heeft te weinig vloten en wint vrijwel nooit, onder welke regels ook. Ook met I 6 blijft hij onder de andere routes (15 tot 16% tegen 36 tot 41% voor Econoom en Institutionalist). Dat is een vraag over de vlootladder (I + D, §11) en de VP-balans, niet over bezet houden. Voorstel: meten in de testpartij, en als het klopt een aparte taak maken (bijvoorbeeld de tweede vloot bij I ≥ 2, of D alleen voor de tweede vloot).
+- De tabellen in paragraaf 7 hierboven zijn zonder vlootladder en Reach gemaakt (variant 0d in het model) en blijven staan als gevoeligheid.
+
+## 8. Vloten terug naar de basis in stap 9?
+
+Martijn vroeg wat ik vind van de regel dat alle vloten elke generatie terug naar de basis gaan. Sinds 20-12-2026 blijven vloten die een hemellichaam bezet houden staan; alle andere vloten gaan nog terug.
+
+**Mijn mening: de verplichte terugkeer past niet meer.** Drie redenen:
+
+1. **Laag 3 wordt onbereikbaar voor wie nog niets heeft.** Van de basis naar de achterste rij van laag 3 zijn 6 stappen (Dokring, twee rijen laag 2, drie rijen laag 3). Met snelheid 1 en vijf gridacties per generatie haal je dat niet in één generatie, en de terugkeer zet je elke keer op nul. Alleen wie al een positie vasthoudt of snelheidsupgrades heeft, komt diep. Dat maakt het spel statischer dan bedoeld.
+2. **Het is inconsistent.** Een vloot op een hemellichaam blijft staan, een vloot één vakje verder (op weg, op een leeg vakje of op een Safe Haven) wordt teruggezet. Dat voelt willekeurig en is in het digitale bord lastig uit te leggen.
+3. **Positioneel spel vraagt dat je posities kunt opbouwen.** Een vloot als buffer voor je eigen hemellichaam, of op een flessenhals, hoort bij het spel dat Martijn zoekt.
+
+**Keuze:**
+
+- **A. Vloten blijven staan; in stap 9 mag je elke vloot gratis naar de basis halen (aanbevolen).** Niemand wordt gedwongen terug, maar wie wil herstellen of opnieuw wil beginnen, kan dat zonder gridacties. Vloten die in de Dokring hebben geclaimd, gaan wel verplicht terug, anders blijft dezelfde speler elke generatie als eerste op die kaart. Schade verdwijnt zoals nu in stap 9.
+- **B. Vloten blijven staan, zonder gratis terugkeer.** Het zuiverst: je vloot is waar je haar liet. Terug naar de basis kost bewegingen. Strenger voor wie ver weg zit.
+- **C. Zoals nu:** alleen vloten op een bezet hemellichaam blijven staan.
+
+**Risico bij A en B:** een vloot op een leeg vakje in laag 2 of 3 blokkeert dat vak (§11, blokkades), nu ook over generaties heen. Dat maakt flessenhalzen echt, maar kan het grid laten vastlopen. In de testpartij meten; als het misgaat, gaan vloten op een leeg vakje in stap 9 alsnog terug.

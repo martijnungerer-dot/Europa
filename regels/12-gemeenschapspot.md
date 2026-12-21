@@ -6,7 +6,7 @@ De gemeenschapspot is de collectieve schatkist van de kolonie; de stand is altij
 
 - **Eventkaarten** — de primaire bron; ontwerpdoel is dekking van 80–90% van de onderhoudskosten.
 
-- **Hemellichamen** — een hemellichaam in laag 2 en 3 geeft zijn **potwaarde** (2 geld, rechts op de kaart) aan de pot **bij elke inname** in stap 4: de eerste keer en elke keer dat een andere speler het overneemt (§11). Bezet houden levert de pot niets op; er is geen blijvend potinkomen per hemellichaam en geen aparte restwaarde. Dokringclaims leveren de pot niets. TESTBASELINE (15-12-2026, §13); GEWIJZIGD — was: structurele bijdrage bij claims plus volledige restwaarde. GEWIJZIGD (20-12-2026) — was: eenmalig, wanneer het hemellichaam van het bord gaat; hemellichamen blijven nu liggen.
+- **Hemellichamen** — een hemellichaam in laag 2 en 3 geeft zijn **potwaarde** (2 geld, rechts op de kaart) aan de pot **bij elke inname** in stap 4: de eerste keer en elke keer dat een andere speler het overneemt (§11). Daarnaast krijgt de pot **1 geld** voor elke generatie dat een speler een hemellichaam bezet houdt (GEWIJZIGD 21-12-2026). Er is geen aparte restwaarde. Dokringclaims leveren de pot niets. TESTBASELINE (15-12-2026, §13); GEWIJZIGD — was: structurele bijdrage bij claims plus volledige restwaarde. GEWIJZIGD (20-12-2026) — was: eenmalig, wanneer het hemellichaam van het bord gaat; hemellichamen blijven nu liggen.
 
 - **Rendabele infrastructuur** — maximaal 20% van de tegels sluist een deel van activatiekosten door.
 
