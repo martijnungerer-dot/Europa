@@ -122,6 +122,8 @@ Op verzoek van Martijn is `ontwerp/rekenmodellen/vp-model.py` uitgebreid met de 
 
 **De pot.** De pot krijgt ongeveer 11 geld per partij minder, ruim 2 per generatie. Dat vergroot het bedoelde tekort van 1 tot 3 geld (§15) merkbaar. Met **1 geld voor de pot per bezette generatie** (K4-C) komt er 9,9 bij en is de pot terug op ongeveer 22.
 
+**Gekozen (21-12-2026), variant 0c in het model:** Expansionist 12,6 Deep Space-VP en 30% winkans; Econoom 35%, Institutionalist 27%, Diplomaat 8%; winnende score 31,2; pot uit hemellichamen 21,9 per partij.
+
 **Aanbeveling:** 5b plus 1 geld voor de pot per bezette generatie. Concreet: in stap 4 geeft een hemellichaam dat je al de vorige generatie bezet hield, de bezettingsopbrengst (2 of 4 geld), opnieuw de VP op de kaart, en 1 geld aan de pot. De VP-uitzondering "één keer per speler per kaart" geldt dan alleen voor de inname. In de testpartij meten of ingraven een probleem wordt.
 
 ## 8. Vloten terug naar de basis in stap 9?

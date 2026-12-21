@@ -18,7 +18,8 @@ Deep Space kent twee standen (VOORSTEL["ds_modus"]):
 - "claims": het oude model (tot 20-12-2026): een claim geeft VP en het hemellichaam verdwijnt.
 - "bezet": hemellichamen blijven liggen en worden bezet gehouden (besluit 20-12-2026, §11). Een inname geeft
   de kaart en de VP (één keer per speler per kaart), vasthouden geeft 2 geld (laag 2) of 4 geld (laag 3)
-  per generatie. Posities kunnen worden afgepakt. Zie ontwerp/voorstel-hemellichamen-bezet-houden.md.
+  per generatie. Posities kunnen worden afgepakt. Variant 0c is de stand na het besluit van 21-12-2026:
+  ook bij bezetting opnieuw de VP, en 1 geld voor de pot per bezette generatie. Zie ontwerp/voorstel-hemellichamen-bezet-houden.md.
 
 Gebruik: python3 vp-model.py [--tafels 20000] [--seed 1] [--alleen-deep-space]
 Alleen de standaardbibliotheek is nodig.
@@ -252,6 +253,7 @@ def deep_space_bezet(routes, g, grid, voorstel, rng, publiek, per_bron, stats):
         if vorige[id(h)] == i:
             per_bron[i]["ds_geld"] += BEZETTING[h["laag"]]
             stats["bezettingen"] += 1
+            per_bron[i]["ds_pot"] += voorstel.get("pot_per_bezetting", 0)
             if voorstel.get("vp_per_generatie"):
                 publiek[i] += h["vp"]
                 per_bron[i]["deepspace"] += h["vp"]
@@ -493,6 +495,9 @@ def varianten():
     v["4b. Bezet: niemand valt aan"] = x
     x = copy.deepcopy(b); x["aanval_factor"] = 1.5
     v["4c. Bezet: 50% meer aanvallen"] = x
+    # Gekozen door Martijn op 21-12-2026: 5b plus 1 geld voor de pot per bezette generatie.
+    x = copy.deepcopy(b); x["vp_per_generatie"] = True; x["pot_per_bezetting"] = 1
+    v["0c. Gekozen (21-12-2026): bezet + VP elke generatie + 1 potgeld per bezetting"] = x
     # Mogelijke reparaties voor de Expansionist.
     x = copy.deepcopy(b); x["eind_vp"] = True
     v["5a. Bezet + VP nog een keer voor wie bij het einde bezet houdt"] = x
