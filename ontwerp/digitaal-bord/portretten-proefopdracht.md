@@ -1,28 +1,31 @@
-# Proefopdracht: drie portretten
+# Proefopdracht: portretten
 
-**Stand:** 22-12-2026. **Status:** voorstel van Claude, bij de keuze van Martijn voor portretten op de ontwikkelingskaarten. Nog niet uitgeprobeerd met een beeld-AI. Hoe de personen eruitzien, staat nergens vast; de details hieronder zijn een eerste invulling.
+**Stand:** 22-12-2026. **Status:** voorstel van Claude, bij de keuze van Martijn voor portretten op de ontwikkelingskaarten. Hoe de personen eruitzien, staat nergens vast; de details hieronder zijn een eerste invulling.
+
+## Wat de eerste proef leerde
+
+Martijn liet een beeld van Laboratoriumhoofd Dietz maken. Claude heeft het schilderij daaruit op de echte kaart gezet:
+
+![Proefportret van Dietz op de kaart](beeldverhaal/6-proefportret-dietz.png)
+
+- **Goed:** de geschilderde stijl, het koele licht, de koepel met de kolonie erachter en de kolf als enige warme kleur. De persoon blijft herkenbaar als de kaart klein is.
+- **Anders:** de beeld-AI maakte de hele kaart, met tekst. Laat hem alleen het schilderij maken. Kopband en tekst komen van ons, zodat ze op alle kaarten gelijk en goed leesbaar zijn.
+- **Let op:** het portret komt in een brede strook van 5 bij 2 of iets hoger. Alles wat telt, moet dus in het midden van de hoogte staan.
 
 ## Zo werkt het
 
-1. Open een AI die afbeeldingen maakt en begin een nieuw gesprek.
-2. Plak de tekst van portret 1 hieronder.
-3. Vraag daarna in hetzelfde gesprek om portret 2 en 3, zodat de stijl gelijk blijft.
-4. Zet de drie beelden in de projectchat. Claude plaatst ze op de echte kaarten, zodat je ze naast elkaar kunt beoordelen.
+1. Ga verder in het gesprek waarin Dietz is gemaakt, of voeg dat beeld toe als voorbeeld.
+2. Plak de tekst van één portret hieronder.
+3. Zet het beeld in de projectchat. Claude plaatst het op de echte kaart.
 
-Let bij het kiezen op drie dingen: horen de drie bij elkaar, herken je de persoon ook als de kaart klein is, en blijft de kaart rustig?
+## Handelsmagnaat Kesh (Magnaten)
 
-## Portret 1: Laboratoriumhoofd Dietz (Wetenschappers)
-
-> Maak een geschilderd portret voor een kaart in een bordspel. Het spel gaat over een kolonie onder het ijs van Jupiters maan Europa.
+> Maak een nieuw schilderij in precies dezelfde stijl als het portret van Dietz: dezelfde penseelvoering, hetzelfde zachte licht en dezelfde afstand tot de persoon. Maak alleen het schilderij: geen kaart, geen kader, geen tekst, geen iconen. Liggend beeld, verhouding 3 bij 2. Zet gezicht en handen in het midden van de hoogte, zodat boven en onder een strook weg kan.
 >
-> Stijl voor de hele reeks: digitaal geschilderd met zichtbare penseelstreken, zacht licht van linksboven, rustige kleuren, geloofwaardige mensen met een eigen karakter. Hoofd en schouders, rechts van het midden, kijkend naar de kijker. De achtergrond is eenvoudig en iets onscherp, met vaag de ribben van een glazen koepel onder water. Liggend beeld, verhouding 5 bij 2. Geen tekst, geen logo's, geen kader, geen neon. Geen bestaande personen en niet in de stijl van een bestaand spel of een bestaande kunstenaar.
+> Persoon: een rijke handelaar van rond de vijftig, zelfverzekerd en vriendelijk, in een goed gesneden donkere jas met een klein gouden sieraad, met een munt in de hand. Achtergrond: een handelskantoor onder een glazen koepel, met buiten het water en de kolonie. Het licht binnen is warm zandgeel.
+
+## Kapitein Voss (Kapiteins & Piraten)
+
+> Maak een nieuw schilderij in precies dezelfde stijl als het portret van Dietz: dezelfde penseelvoering, hetzelfde zachte licht en dezelfde afstand tot de persoon. Maak alleen het schilderij: geen kaart, geen kader, geen tekst, geen iconen. Liggend beeld, verhouding 3 bij 2. Zet gezicht en handen in het midden van de hoogte, zodat boven en onder een strook weg kan.
 >
-> Persoon: het hoofd van een laboratorium, rond de zestig, grijs haar in een knot, ronde bril, lichte labjas, met een glazen kolf in de hand. De achtergrond is lichtblauw tot blauwgroen.
-
-## Portret 2: Handelsmagnaat Kesh (Magnaten)
-
-> Maak in precies dezelfde stijl, uitsnede en lichtrichting: een rijke handelaar van rond de vijftig, zelfverzekerd en vriendelijk, in een goed gesneden donkere jas met een klein gouden sieraad. De achtergrond is warm zandgeel, met vaag dezelfde koepelribben.
-
-## Portret 3: Kapitein Voss (Kapiteins & Piraten)
-
-> Maak in precies dezelfde stijl, uitsnede en lichtrichting: een ruimtekapitein van rond de veertig met een verweerd gezicht en een versleten vliegersjack. De achtergrond is indigoblauw, met vaag een rond scheepsraam en een paar sterren.
+> Persoon: een ruimtekapitein van rond de veertig met een verweerd gezicht en een versleten vliegersjack, met een hand aan de stuurhendel. Achtergrond: de brug van een schip, met door het raam de ruimte en een paar sterren. De kleuren zijn indigoblauw.
