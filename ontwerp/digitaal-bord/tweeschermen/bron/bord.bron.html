@@ -599,7 +599,7 @@
 
     // ---- Regels die het bord controleert ----
     const heeftVloot = cel => cel.fleets.includes('Huis Halden');
-    const eigenVloten = () => getAllGridCells().filter(heeftVloot).length;
+    const eigenVloten = () => getAllGridCells().flatMap(c => c.fleets).filter(f => f === 'Huis Halden').length;
 
     // Aantal vloten via I en D (§11)
     function vlootlimiet() {
@@ -977,9 +977,16 @@
         sf.dataset.ready = '1';
       }
 
+      const vlootfiches = loc => loc.fleets.length ? `
+              <span class="absolute right-2 top-1/2 -translate-y-1/2 z-20 flex flex-col gap-0.5">
+                ${loc.fleets.map(f => `<span class="w-5 h-5 rounded-full text-white font-cond text-[10px] font-extrabold flex items-center justify-center shadow-md ring-2 ring-white"
+                  style="background:${FAMKLEUR[f]}" title="Vloot van ${f}">${f.replace('Huis ', '')[0]}</span>`).join('')}
+              </span>
+            ` : '';
+
       const renderCell = (loc, layer) => {
         const coords = getCellCoords(loc.id);
-        const isPlaceTarget = state.pendingDraw && state.pendingDraw.layer === layer && !loc.explored &&
+        const isPlaceTarget = state.pendingDraw && !state.pendingDraw.card.non && state.pendingDraw.layer === layer && !loc.explored &&
           (!state.pendingDraw.targetCellId || state.pendingDraw.targetCellId === loc.id);
         const reachableIds = state.movingFleetFrom ? getReachableNeighborIds(state.movingFleetFrom) : [];
         const isMoveTarget = reachableIds.includes(loc.id);
@@ -988,7 +995,8 @@
         if (!loc.explored) {
           const clickAction = isMoveTarget
             ? `moveFleetTo('${loc.id}')`
-            : (isPlaceTarget ? `placeDrawnBody('${loc.id}')` : `drawFromDeck(${layer}, '${loc.id}')`);
+            : (isPlaceTarget ? `placeDrawnBody('${loc.id}')`
+              : (heeftVloot(loc) ? `startFleetMove('${loc.id}')` : `drawFromDeck(${layer}, '${loc.id}')`));
 
           return `
             <div onclick="${clickAction}"
@@ -1001,13 +1009,14 @@
                     : 'border-dashed border-slate-400/35 hover:border-sky-300/70')
               }">
               ${renderHyperlaneSVG(null, true, coords, false)}
+              ${vlootfiches(loc)}
               ${isMoveTarget || isPlaceTarget ? `
                 <span class="relative z-10 font-cond text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-950/75 text-white border border-white/20 shadow">
                   ${isMoveTarget ? 'Ontdek' : 'Sleep of klik'}
                 </span>
               ` : `
                 <span class="relative z-10 font-cond text-[9px] font-semibold uppercase tracking-widest text-sky-200/0 group-hover:text-sky-100/90 transition px-1.5 py-0.5 rounded bg-slate-950/0 group-hover:bg-slate-950/55">
-                  + Ontdek
+                  ${heeftVloot(loc) ? 'Beweeg vloot' : '+ Ontdek'}
                 </span>
               `}
             </div>
@@ -1040,12 +1049,7 @@
             </div>
 
             <!-- Vloot-marker als rustig familiefiche (zonder pijl) -->
-            ${loc.fleets.length ? `
-              <span class="absolute right-2 top-1/2 -translate-y-1/2 z-20 flex flex-col gap-0.5">
-                ${loc.fleets.map(f => `<span class="w-5 h-5 rounded-full text-white font-cond text-[10px] font-extrabold flex items-center justify-center shadow-md ring-2 ring-white"
-                  style="background:${FAMKLEUR[f]}" title="Vloot van ${f}">${f.replace('Huis ', '')[0]}</span>`).join('')}
-              </span>
-            ` : ''}
+            ${vlootfiches(loc)}
           </div>
         `;
       };
@@ -1564,7 +1568,15 @@
       showToast(`Vloot van Huis Halden gelanceerd naar ${b.name}.`);
     }
 
+    // Een ontdekking moet eerst worden afgemaakt: de kaart is al gezien
+    const ontdekkingBezig = () => {
+      const bezig = !!(state.pendingDraw && state.pendingDraw.ontdekking);
+      if (bezig) showToast('Maak eerst je ontdekking af.');
+      return bezig;
+    };
+
     function startFleetMove(fromId) {
+      if (ontdekkingBezig()) return;
       closePopup();
       state.pendingDraw = null;
       state.movingFleetFrom = fromId;
@@ -1606,6 +1618,7 @@
     }
 
     function drawFromDeck(layer, targetCellId = null, ontdekking = false) {
+      if (ontdekkingBezig()) return;
       const key = layer === 2 ? 'layer2' : 'layer3';
       const poolKey = layer === 2 ? 'layer2Pool' : 'layer3Pool';
       const hasEmpty = state.deepSpace[key].some(c => !c.explored);
@@ -1831,7 +1844,7 @@
       const key = layer === 2 ? 'layer2' : 'layer3';
       const poolKey = layer === 2 ? 'layer2Pool' : 'layer3Pool';
       const cell = state.deepSpace[key].find(c => c.id === cellId);
-      if (!cell || cell.explored) return;
+      if (!cell || cell.explored || card.non) return;
       Object.assign(cell, {
         code: card.code,
         name: card.name,
