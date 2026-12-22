@@ -29,3 +29,15 @@
 Nieuw getekend, in `iconen/`: tijdelijke populatie, vaste populatie, token naar keuze (geld, technologie, Deep Space of invloed), upgrade, enginekaart, technologiefiche, schip, Reach, deze generatie, missiebarometer, ruilactie en potonderhoud.
 
 Opnieuw getekend: technologie en invloed. Die leken te veel op elkaar en op het tandwiel van de Ingenieurs. Invloed krijgt het wijnrood van het invloedspoor, omdat het oude paars gelijk was aan dat van Huis Lindqvist.
+
+## Vergelijking met Martijns eerdere symbolenblad
+
+Op 22-12-2026 vergeleken met "Symbolen en notatie" (iconenset v1, september) en met het bijgewerkte palet op zijn kaart van de Ambassadeur van Ganymedes. **Advies van Claude, nog niet gekozen.** De iconen in `iconen/` zijn nog niet aangepast.
+
+![Beide sets naast elkaar](beeldverhaal/11-symbolen-vergelijking.png)
+
+- **Overnemen van Martijns blad:** invloed (golven), legitimiteit (rozet), geld (planeet met banden als munt), verval, mag niet en infrastructuur.
+- **De nieuwe houden:** technologie, schip, pot, missiebarometer, deze generatie en token naar keuze.
+- **Gevolg:** Reach had ook golven en krijgt een pijl door drie lagen.
+- **Stijl:** wel Martijns vormen, maar met een dikkere lijn (2 in plaats van 1,5) en in een gekleurd rondje of zeshoek, zodat ze klein op het bord leesbaar blijven.
+- **Schrijfwijze:** beide sets gebruiken dezelfde tekens (→, ≥, +). Die blijven.
