@@ -4,6 +4,10 @@
 **Hoort bij:** `digitaal/ROADMAP.md` fase 3 tot en met 5, en `digitaal/README.md` ("Nog te kiezen").
 **Mockup:** `ontwerp/digitaal-bord/mockup.html` (open het bestand in een browser; geen installatie nodig).
 
+## GEWIJZIGD (23-12-2026): tweeschermen-prototype van Martijn
+
+Martijn heeft zelf een prototype gemaakt: "Dit is hoe ik het digitale bord wil." Het staat uitgewerkt in `tweeschermen/` en vervangt de schermopbouw en bediening hieronder. De technische keuzes (regelmotor, React, hot seat, ongedaan maken) blijven staan.
+
 ## GEWIJZIGD (15-12-2026): tweede opzet van de mockup
 
 Martijn heeft de eerste mockup afgekeurd en een nieuwe schermopbouw beschreven. `mockup.html` is opnieuw gebouwd; de eerste versie is vervallen en staat alleen nog in de git-geschiedenis. Waar de tekst verderop in dit voorstel iets anders zegt over de schermindeling (de tabel met Dire Wolf-patronen en keuze K3), geldt deze paragraaf. De technische keuzes (regelmotor, React, hot seat, ongedaan maken) blijven staan.

@@ -191,6 +191,8 @@ Overal hetzelfde, op elk bord, elke kaart en elk venster:
 
 ## 7. Schermindeling
 
+**GEWIJZIGD (23-12-2026):** het prototype van Martijn in `tweeschermen/` vervangt deze indeling, en ook "dubbelklikken = doen" uit §6: de knop in het vergrote venster voert de actie uit. De tekst hieronder beschrijft de vorige opzet.
+
 ```
 ┌───────────── bovenbalk: generatie · ronde · opdrachtregel · speelhulp · logboek · instellingen ─────────────┐
 ├─ families: vier of vijf even grote bordjes; je eigen familie staat als laatste en is gemarkeerd ───────────┤
