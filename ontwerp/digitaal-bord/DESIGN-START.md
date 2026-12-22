@@ -15,6 +15,7 @@
 | `ontwerp/digitaal-bord/designsysteem-tokens.json` | Dezelfde kleuren, letters en maten als gegevens, voor tools en code |
 | `ontwerp/digitaal-bord/beeldverhaal/` | Overzichtstekening (0), vier schetsen van het beeldverhaal per module en een kaart in drie versies (5), een proefportret op de kaart (6), de kaart met de nieuwe kopband (7), de gekozen kaartopbouw (8) en die kaart met een fotorealistisch portret (9), als PNG, met de bron in `bron/` |
 | `ontwerp/digitaal-bord/portretten-proefopdracht.md` | Tekst om proefportretten te laten maken door een beeld-AI, en wat de eerste proef leerde |
+| `ontwerp/digitaal-bord/kaarttekst-in-symbolen.md` | Voorstel: welke kaarten met symbolen kunnen, en de nieuwe symbolen (in `iconen/`) |
 | `ontwerp/digitaal-bord/mockup.html` | Klikbare mockup van het digitale bord (bediening en schermopbouw; nog in de oude, donkere kleuren) |
 | `ontwerp/digitaal-bord/voorstel.md` | Techniek en opbouw van het digitale bord (regelmotor, hot seat, ongedaan maken) |
 | `BESLUITEN.md` | Alle genomen besluiten |
