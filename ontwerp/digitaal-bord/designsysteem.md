@@ -71,7 +71,7 @@ Waarom twee families een andere kleur krijgen: in de mockup lijkt Orsini (goud) 
 
 **Lagen van het grid** (GEWIJZIGD 21-12-2026, Martijn koos optie C uit de schetsen in `beeldverhaal/`): hoe verder van Europa, hoe donkerder. Dokring `#dbe5f0` (licht), Strategische Zone `#5a6aa6`, Wilde Grens `#1b2150` (diep nachtblauw). De kaarten op het grid blijven wit en leesbaar. Dit is de enige plek waar het bord donker wordt; de diepte laat ook zien hoe ver een actie reikt.
 
-**Ontwikkelingskaarten** krijgen een gekleurde kopband per spoor (besluit 21-12-2026); het midden blijft wit. Acht specialisaties, vijf kleuren, onderscheiden door een symbool:
+**Ontwikkelingskaarten** krijgen een gekleurde kopband per spoor (besluit 21-12-2026); de tekstvlakken zijn bijna wit. Acht specialisaties, vijf kleuren, onderscheiden door een symbool:
 
 | Spoor | Kopband licht / donker | Specialisaties |
 |---|---|---|
@@ -102,17 +102,17 @@ De kaarttinten zijn lichter dan de familiekleuren en hebben altijd een symbool, 
 
 ## 3. Iconen
 
-Alle iconen zijn eenvoudige lijntekeningen op een raster van 24 bij 24, met een lijndikte van 2. Ze werken op 14 px op het scherm en op 4 mm op papier. Het voorbeeldblad bevat ze als SVG.
+Alle iconen zijn eenvoudige lijntekeningen op een raster van 24 bij 24, met een lijndikte van 2. Ze werken op 14 px op het scherm en op 4 mm op papier. De geldende tekeningen staan in `iconen/`; het voorbeeldblad (`designsysteem.html`) toont voor geld, invloed, legitimiteit en technologie nog de oude.
 
 **Middelen** staan in een **rondje**, zoals een munt of fiche:
 
 | Middel | Icoon | Kleur |
 |---|---|---|
-| Geld | munt met verticale streep | goud |
+| Geld | planeet met twee banden, als munt (besluit 22-12-2026) | goud |
 | Materialen | blok (kubus) | grijsblauw |
 | Populatie (P) | poppetje | tekstkleur (donker) |
-| Invloed | zegel met drie stralen | paars |
-| Legitimiteit | schild | ijsblauw |
+| Invloed | golven (besluit 22-12-2026) | wijnrood |
+| Legitimiteit | rozet (besluit 22-12-2026) | ijsblauw |
 | VP | ster met vijf punten | goud |
 
 **Sporen** (G, T, D, I) staan in een **zeshoek**, zoals de ontwikkelingstokens:
@@ -120,9 +120,9 @@ Alle iconen zijn eenvoudige lijntekeningen op een raster van 24 bij 24, met een 
 | Spoor | Icoon in de zeshoek |
 |---|---|
 | G, geld | munt |
-| T, technologie | tandwiel |
+| T, technologie | chip (besluit 22-12-2026) |
 | D, Deep Space | planeet met ring |
-| I, invloed | zegel |
+| I, invloed | golven (besluit 22-12-2026) |
 
 De regel is eenvoudig: rond is iets dat je uitgeeft, zeshoek is iets dat je ontwikkelt. Zo zie je meteen het verschil tussen "+1 invloed" en "+1 I-token".
 
@@ -144,7 +144,7 @@ Alle kaarten volgen dezelfde vijf zones. Niet elke kaart gebruikt ze allemaal.
 
 | Kaarttype | Vorm (digitaal en fysiek) | Wat waar staat |
 |---|---|---|
-| **Ontwikkelingskaart** | staand, 63 × 88 mm | ① categorie en factiemerk; ② naam en prijs in een gouden munt; ③ voorwaarde (bijv. T ≥ 3); ④ effect en tokens; ⑤ links de afkoopstrook (prijs min 2 → bonus), rechts een vervalstrip in rood met schuine streep of een geschenkstrip in groen met plus. Geen strip als de kaart geen verval heeft. |
+| **Ontwikkelingskaart** | staand, 63 × 88 mm | ① kopband in de spoorkleur met het symbool van de specialisatie, naam, voorwaarde (bijv. T ≥ 3) en prijs in een gouden munt; ② staand, fotorealistisch portret over de hele kaart; ③ factiemerk rechtsboven op het portret; ④ in een bijna wit vlak over het portret: effect en tokens; ⑤ links de afkoopstrook in symbolen (prijs min 2 → bonus), rechts een vervalstrip in rood met schuine streep of een geschenkstrip in groen met plus. Geen strip als de kaart geen verval heeft. |
 | **Eventkaart** | liggend, 88 × 63 mm | ① deck (Fase I, II, III); ② naam; rechts groot de waarde in een gouden munt met een pijl naar de pot; ④ effect, als het er een is. De actieve kaart op de tijdlijn heeft een gouden rand. |
 | **Factie** | staand, 63 × 88 mm | Brede band in de factiekleur met symbool en naam; daaronder de assen (bijv. "Technologie en invloed"); dan de beloningen per plaats (1e, 2e, 3e) als drie regels; onderaan de biedmunten 1, 3 en 5. |
 | **Infrastructuurtegel** | vierkant, 50 × 50 mm | Links een verticale strook met het level (L1 tot L4); ② naam; ③ bouwprijs en voorwaarde; ④ actie (met de activeringsprijs in een P- of geldicoon) of effect voor de kolonie; ⑤ factiemerk en het token dat bouwen oplevert. Een tegel die nog niet gebouwd is, staat op 55 % dekking. Eigenaar: een rondje in de familiekleur rechtsboven. |
@@ -227,7 +227,8 @@ Martijn via chat:
 Factiesymbolen (22-12-2026):
 - **De Kolonistenraad:** drie poppetjes, waarvan één vooraan (keuze van Martijn). Vervangt de koepel, die nu het beeld van de hele kolonie is.
 - **De Corporatie:** een geslepen diamant: platte bovenkant, facetten, punt naar beneden (keuze van Martijn). De silhouet verschilt van het platte ruitje voor de hoofdactie. Eerder overwogen: een muntteken in bitcoinstijl.
-- Denktank (lamp), Prospecteerders (kompas) en Technisch Gilde (moersleutel): ongewijzigd, nog niet expliciet bevestigd.
+- **Het Technisch Gilde:** moersleutel, opnieuw getekend als één dichte vorm (akkoord van Martijn).
+- Denktank (lamp) en Prospecteerders (kompas): ongewijzigd, nog niet expliciet bevestigd.
 
 ## Wat dit niet is
 

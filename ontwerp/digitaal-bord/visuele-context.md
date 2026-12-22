@@ -1,0 +1,162 @@
+# Europa: visuele context
+
+**Stand:** 22-12-2026. **Status:** voorstel van Claude, op verzoek van Martijn. Het bundelt wat Martijn heeft gezegd en gekozen, en benoemt wat nog schuurt of openstaat. Wijzigt niets in `regels/` of `data/`.
+**Leesversie om op te reageren:** https://claude.ai/artifact/BVqnNRXx1RynxG15J6LCP4. Dit bestand is leidend; opmerkingen uit de leesversie worden hier verwerkt.
+
+Europa is een licht, rustig bord dat je van de zeebodem tot in de diepe ruimte meeneemt: hoe verder van huis, hoe donkerder.
+
+De labels in dit document:
+
+- **Van jou:** Martijn bedacht of vroeg dit zelf.
+- **Akkoord:** Claude stelde het voor en Martijn vond het goed.
+- **Voorstel:** nog niet aan Martijn voorgelegd of nog niet beantwoord.
+
+## 1. Het spel in één beeld
+
+Alle onderdelen passen in één doorsnede van de maan Europa. Onderin wonen de families, daarboven ligt de kolonie, dan het ijs, en boven het ijs begint de ruimte.
+
+![Doorsnede van zeebodem tot diepe ruimte](beeldverhaal/0-overzicht.png)
+
+De losse verhalen per onderdeel komen van jou. Dat ze samen één doorsnede vormen, is een **voorstel**. Het helpt bij elke nieuwe keuze: vraag eerst waar iets zich bevindt, dan volgen kleur en achtergrond vanzelf.
+
+## 2. Wat jij wilt
+
+Je wilt een bord dat er aantrekkelijk en rustig uitziet, waarop het verhaal op de achtergrond zit en het spel vooraan staat. Dat is mijn lezing van deze uitspraken (ingekort, spelling aangepast):
+
+| Jouw woorden | Wat het betekent voor elk ontwerp |
+|---|---|
+| "Ik wil eigenlijk geen donker. Dat is onaantrekkelijk om mee te spelen." | Bord en kaarten zijn licht. Alleen de verre lagen van het grid zijn donker. |
+| "Beide versies precies hetzelfde." | Scherm en papier hebben dezelfde kleuren en opbouw. |
+| "Alle modules hun eigen verhaal laten vertellen." | Elk onderdeel heeft een eigen plek en achtergrond. |
+| "Blauwgroenig onderwater-koepelhabitat op de achtergrond, maar niet heel prominent." | De koepels zijn dunne lijnen achter de kaarten. |
+| "Het grid mag wel klassieke sci-fi deep space-kleuren hebben." | Nachtblauw en sterren horen op het grid. |
+| "Kaarten zou ik graag mee laten kleuren met hun specialisaties." | De kleur van de kopband vertelt wat voor kaart het is. |
+| "Ik denk dat het symbool en de kleur genoeg is." | Geen woord voor de specialisatie; naam, kosten en voorwaarde staan in de kopband. |
+| "Dit is de fotorealistische kwaliteit die ik zoek." | Portretten op ontwikkelingskaarten zijn fotorealistisch. |
+| "Uitleg is enkel wat het doet in het spel. Houd dit kort." | Weinig tekst op bord en kaart. |
+| Over Dire Wolf: "Ik had het niet over het design en de vibe." | Dune: Imperium is een voorbeeld voor de bediening, niet voor het uiterlijk. |
+
+## 3. Elk onderdeel zijn eigen verhaal
+
+| Onderdeel | Verhaal | Hoe het eruitziet | Label |
+|---|---|---|---|
+| Markt: tijdlijn, pot, ontwikkelingskaarten | Bovenop het ijs, waar iedereen langskomt | Bijna wit, zonder versiering | Akkoord |
+| Facties | Vijf machten onder één grote koepel | Dunne blauwgroene koepellijn achter de vijf kaarten | Van jou |
+| Infrastructuur L1 tot L4 | De kolonie die van iedereen is | Een kleine koepel per level, met gangen ertussen | Van jou; de gangen en de koepel per level: akkoord |
+| Buitenrand van het bord | De ijslaag om de kolonie heen | IJs dat zacht overloopt in de kleur van de Dokring, geen harde lijn | Van jou |
+| Familiebord | Een eigen homestead onder water, los van de stad | Een eigen koepel met een vlag in de familiekleur | Van jou |
+| Grid | Steeds verder van huis | Dokring licht, Strategische Zone schemerblauw, Wilde Grens nachtblauw; de kaarten blijven wit | Akkoord |
+| Missie | Een bouwproject dat vaak een poort naar buiten is | Links het ijs, rechts het doel, met de bijdragen als stappen ernaartoe | Van jou; de uitwerking in stappen: voorstel |
+| Noodprotocol | De kolonie loopt onder | Een ondergelopen koepel vult zich met water | Voorstel |
+
+Het Noodprotocol heeft nog geen beeld, terwijl de regels al spreken van "ondergelopen" tegels. Een koepel die volloopt, laat in één blik zien dat de kolonie in gevaar is.
+
+**Hoofdbord**
+
+![Schets van het hoofdbord](beeldverhaal/1-hoofdbord.png)
+
+**Grid** (optie C is gekozen)
+
+![Schets van het grid](beeldverhaal/2-grid.png)
+
+**Familiebord en missie**
+
+![Schets van familiebord en missie](beeldverhaal/4-familiebord-en-missie.png)
+
+**Ontwikkelingskaarten**
+
+![Schets van de kaarten](beeldverhaal/3-kaarten.png)
+
+**De ontwikkelingskaart met portret** (keuzes van jou, 22-12)
+
+- Personen krijgen een fotorealistisch portret dat de hele kaart vult. Het portret van Dietz hieronder is het voorbeeld voor de reeks.
+- De tekst staat in bijna witte vlakken over het onderste deel van het portret. Bij lange tekst schuift het vlak verder omhoog.
+- Afkopen staat er in symbolen, zonder woord. Dunne lijnen in dof goud maken de kaart af.
+- De naam van de specialisatie vervalt. Kleur en symbool zijn genoeg.
+- Naam, voorwaarde en kosten staan samen in de gekleurde kopband. Zo blijft er ruimte over voor het effect.
+
+![Dietz geschilderd, fotorealistisch en met een lange tekst](beeldverhaal/9-kaart-fotorealistisch.png)
+
+De drie stijlen waaruit je het portret koos, staan in `beeldverhaal/5-kaart-drie-versies.png`.
+
+Zo blijft het spel licht en rustig, ook met 51 beelden. Dit zijn **voorstellen**:
+
+- De kopband en de tekstvlakken blijven licht. Het factiemerk staat rechtsboven op het portret.
+- De achtergrond van een portret is liefst lichter dan die van Dietz, zodat negen kaarten naast elkaar niet te zwaar worden. In het beeld staan geen letters.
+- Het goud van de lijnen is doffer dan het goud dat "hoofdactie" betekent, zodat een lijn nooit op een signaal lijkt.
+- Alle portretten hebben dezelfde uitsnede (tot de heupen, met een rustig onderste deel voor de tekst), dezelfde lichtrichting en een eenvoudige achtergrond in de kleur van het spoor.
+- Vijf kaarten tonen geen enkele persoon: Contractarbeiders, Verstekelingen, Pioniersfamilie en Raadsdelegatie worden een groepje, Cryo-transport 'Aurora' een schip.
+- Het effect staat zoveel mogelijk in symbolen, met hoogstens een korte tekst (wens en symbolenkeuze van jou, 22-12). Alle 51 kaarten passen zo in de opmaak. Zie `kaarttekst-in-symbolen.md`.
+
+## 4. Kleur, vorm en letter
+
+Elke kleur heeft één taak, en elke betekenis heeft ook een vorm. De precieze waarden staan in `designsysteem-tokens.json`.
+
+| Groep | Karakter | Kleuren |
+|---|---|---|
+| Ondergrond | Licht en koel | Wit, ijsgrijs, lichtblauw; blauwgroen onder water |
+| Signalen | Helder, alleen als er iets kan of gebeurt | Goud = hoofdactie, groenblauw = gridactie, rood = verval en aanval, groen = geschenk, violet = Safe Haven |
+| Families | Vol en krachtig | Halden blauw, Orsini roze, Marek oranje, Lindqvist paars, Sarra grafiet |
+| Facties | Gedempt | Corporatie zandgoud, Denktank grijsblauw, Kolonistenraad zachtgroen, Prospecteerders koper, Technisch Gilde lila |
+| Ontwikkelingskaarten | Licht: gekleurde kopband, portret over de hele kaart | Geld geel, technologie lichtblauw, Deep Space indigo, invloed wijnrood, populatie groen |
+
+- **Vormen:** rond is iets dat je uitgeeft, een zeshoek is iets dat je ontwikkelt.
+- **Iconen:** eenvoudige lijntekeningen, allemaal even dik, leesbaar op 4 mm.
+- **Families:** passer, weegschaal, komeet, zuil en duif (akkoord).
+- **Facties:** drie poppetjes voor de Kolonistenraad en een geslepen diamant voor de Corporatie (van jou); een moersleutel voor het Technisch Gilde (akkoord); lamp en kompas voor de andere twee (nog niet bevestigd).
+- **Letter:** Barlow, koppen in de smalle variant (akkoord). Je gaf aan hier geen gevoel bij te hebben, dus dit kan later nog veranderen.
+
+## 5. Scherm en tafel
+
+Het uiterlijk is gelijk; alleen wat beweegt, verschilt. Een oplichtende rand op het scherm is op tafel een fiche of een markering.
+
+- **Scherm:** de families bovenaan, daaronder de missie, dan het hoofdbord links en het grid rechts met schuiven ertussen, en je kaarten onderin.
+- **Bediening:** aanwijzen geeft korte uitleg, klikken vergroot en dubbelklikken voert uit.
+- **Beweging:** kort, en alleen als er iets verandert.
+- **Tafel (voorstel):** kaarten van 63 × 88 mm, tegels van 50 × 50 mm en familieborden op A5.
+
+Voor deze onderdelen bestaat nog geen ontwerp: wetkaarten, invloedskaarten, Incentives, upgrades, technologiefiches, enginekaarten, kaartachterkanten en de doos.
+
+## 6. Wat nog schuurt
+
+Op deze punten spreekt het ontwerp zichzelf tegen. De adviezen zijn voorstellen.
+
+| Punt | Waarom het schuurt | Advies |
+|---|---|---|
+| Te veel paars | Het violet van een Safe Haven is bijna gelijk aan het paars van Huis Lindqvist, en het icoon voor invloed heeft precies dat paars. | Safe Haven herkenbaar maken aan een wit schild met ijsblauwe rand; het invloedicoon in het wijnrood van het invloedspoor. |
+| Weegschaal dubbel | Hij staat voor Huis Orsini en voor de specialisatie Politici. | Opgelost op 22-12: Orsini houdt de weegschaal; Politici krijgen een ronde tafel met poppetjes eromheen (idee van jou). |
+| Iconen leken op elkaar | Invloed, technologie en Ingenieurs zagen er alle drie uit als een zonnetje. | Opgelost op 22-12: invloed is nu golven en technologie een chip. |
+| Moersleutel onleesbaar | Het symbool van het Technisch Gilde viel in losse streepjes uiteen. | Opgelost op 22-12: opnieuw getekend als één dichte vorm (akkoord). |
+| Missie als poort | Van de zes missies gaan alleen het Ganymedes-Akkoord en het Buitenringkonvooi duidelijk naar buiten. De andere vier spelen in de kolonie. | Eén opbouw voor alle missies: links het ijs, rechts het doel. De poort alleen bij missies die naar buiten gaan. |
+| Mockup loopt achter | De klikbare mockup heeft nog de oude, donkere kleuren. | Bijwerken zodra deze context klopt. |
+
+## 7. Nog te kiezen
+
+De eerste vraag bepaalt het meest hoe de kaarten eruit gaan zien.
+
+1. **Wie of wat maakt de portretten?** Een beeld-AI is snel en goedkoop, een tekenaar geeft meer eenheid en eigenheid maar kost meer. Advies: nog twee proefportretten met een beeld-AI (Kesh en Voss) om te zien of het één reeks wordt, en pas daarna kiezen wie de rest maakt. De opdracht daarvoor staat klaar in `portretten-proefopdracht.md`.
+2. **Klopt de opbouw van de missie?** Zie het advies in paragraaf 6.
+3. **Zijn lamp en kompas goed** voor Denktank en Prospecteerders? Advies: ja.
+4. **Is de buitenrand licht of donker?** Je noemde eerst de donkerheid van de ruimte en later de kleur van de Dokring. Dit document volgt het laatste: licht.
+5. **Mag het generatieschip naar "Goede ideeën"?** Het staat nog nergens in de regels. Advies: ja.
+
+Wat je wilt overnemen van de kaart en de iconen die in Elyx zijn gemaakt, is een aparte vraag die nog loopt.
+
+## 8. Korte briefing voor elke nieuwe opdracht
+
+Geef deze tekst mee aan iedere AI, tekenaar of drukker die iets voor Europa maakt:
+
+> Europa is een strategisch bordspel over families die een kolonie bouwen onder het ijs van Jupiters maan Europa. Het bord is licht en rustig. Het verhaal zit op de achtergrond, het spel staat vooraan. Denk aan één doorsnede: onderin blauwgroen water met koepels in dunne lijnen, daarboven bijna wit ijs, en daarboven de ruimte, die donkerder wordt naarmate je verder van huis bent. Alleen de verre lagen van het grid zijn donker; kaarten zijn licht, met een gekleurde kopband en lichte tekstvlakken.
+>
+> Gebruik voor bord en iconen vlakke vormen en eenvoudige lijnen. Personen op ontwikkelingskaarten krijgen een staand, fotorealistisch portret over de hele kaart, met de tekst in bijna witte vlakken. Goud, groenblauw, rood en groen zijn signalen en nooit versiering. Families hebben volle kleuren, facties gedempte. Elke kleur krijgt ook een symbool. Letter: Barlow. Scherm en papier zijn gelijk.
+>
+> Niet doen: een donker thema, neon of gloed, tekst direct op een foto, de beeldstijl van Dune: Imperium of versiering die op een signaal lijkt.
+
+"Vlakke vormen en eenvoudige lijnen" is akkoord (15-12); het portret is gekozen op 22-12. De lijst "Niet doen" is een voorstel, afgeleid uit de besluiten.
+
+## 9. Bronnen
+
+- Afspraken in detail: `ontwerp/digitaal-bord/designsysteem.md` en `designsysteem-tokens.json`
+- Startpunt voor ontwerpwerk: `ontwerp/digitaal-bord/DESIGN-START.md`
+- Besluiten: `BESLUITEN.md`, en de gesprekken met Martijn van 15 tot en met 22-12-2026
+- Spelregels en kaartinhoud: `regels/` en `data/`

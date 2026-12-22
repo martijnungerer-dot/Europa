@@ -3,16 +3,20 @@
 **Voor wie:** Martijn, en iedere AI die aan het ontwerp van Europa werkt, ook de agent in Elyx.
 **Stand:** 22-12-2026. Alles hieronder is een voorstel in `ontwerp/`; besluiten van Martijn staan erbij met datum. Leidend voor de spelregels blijft `regels/`, voor de kaartinhoud `data/`.
 
-**Lees eerst:** `WERKAFSPRAKEN.md` (hoe we werken) en daarna dit bestand.
+**Lees eerst:** `WERKAFSPRAKEN.md` (hoe we werken), daarna `visuele-context.md` (wat Europa wil uitstralen) en dan dit bestand.
 
 ## 1. Waar alles staat
 
 | Bestand | Wat het is |
 |---|---|
+| `ontwerp/digitaal-bord/visuele-context.md` | Het grote plaatje: het verhaal, wat Martijn wil, wat nog schuurt, en een korte briefing om mee te geven |
 | `ontwerp/digitaal-bord/designsysteem.md` | De afspraken: kleuren, letters, iconen, opbouw per kaarttype, toestanden, bediening, schermindeling, fysiek spel |
 | `ontwerp/digitaal-bord/designsysteem.html` | Voorbeeldblad van het designsysteem; open in een browser |
 | `ontwerp/digitaal-bord/designsysteem-tokens.json` | Dezelfde kleuren, letters en maten als gegevens, voor tools en code |
-| `ontwerp/digitaal-bord/beeldverhaal/` | Vier schetsen van het beeldverhaal per module (PNG), met de bron in `bron/` |
+| `ontwerp/digitaal-bord/beeldverhaal/` | Overzichtstekening (0), vier schetsen van het beeldverhaal per module en een kaart in drie versies (5), een proefportret op de kaart (6), de kaart met de nieuwe kopband (7), de gekozen kaartopbouw (8) en die kaart met een fotorealistisch portret (9), als PNG, met de bron in `bron/` |
+| `ontwerp/digitaal-bord/portretten-proefopdracht.md` | Vaste mal en vijf proefprompts voor de portretten, om in Google Flow te plakken |
+| `ontwerp/digitaal-bord/kaarttekst-in-symbolen.md` | De gekozen symbolen (in `iconen/`) en hoe alle 51 kaarten ze gebruiken |
+| `ontwerp/digitaal-bord/kaarten/` | Alle ontwikkelingskaarten, automatisch gemaakt uit `data/` |
 | `ontwerp/digitaal-bord/mockup.html` | Klikbare mockup van het digitale bord (bediening en schermopbouw; nog in de oude, donkere kleuren) |
 | `ontwerp/digitaal-bord/voorstel.md` | Techniek en opbouw van het digitale bord (regelmotor, hot seat, ongedaan maken) |
 | `BESLUITEN.md` | Alle genomen besluiten |
@@ -48,13 +52,15 @@
 
 ## 3. Nog open (geen besluit)
 
-- **Factiesymbolen:** Kolonistenraad = drie poppetjes, één vooraan (Martijn, 22-12). Corporatie = geslepen diamant (Martijn, 22-12). Denktank lamp, Prospecteerders kompas en Technisch Gilde moersleutel nog niet expliciet bevestigd.
+- **Factiesymbolen:** Kolonistenraad = drie poppetjes, één vooraan (Martijn, 22-12). Corporatie = geslepen diamant (Martijn, 22-12). Technisch Gilde = nieuwe moersleutel (Martijn, 22-12). Denktank lamp en Prospecteerders kompas nog niet expliciet bevestigd.
 - **Kleur van de buitenrand:** het lichte blauw van de Dokring (zo staat het in de schets) of meer het donker van de Wilde Grens. Wacht op bevestiging van Martijn.
 - **Generatieschip:** idee voor een missie (de poort wordt een schip). Hoort eerst in de Airtable-tabel "Goede ideeën", niet in het ontwerp.
 - **Mockup bijwerken** naar de lichte kleuren en het designsysteem: nog niet gedaan.
-- **Illustraties:** wie en in welke stijl, nog niet gekozen.
+- **Illustraties:** ontwikkelingskaarten krijgen een portret (Martijn, 22-12; zie `visuele-context.md` §3). Wie of wat de portretten maakt en de precieze stijl zijn nog niet gekozen.
 
 ## 4. Verder werken in Elyx
+
+**Vervallen (22-12-2026):** Martijn heeft Elyx geprobeerd en gaat er niet mee verder. Het ontwerpwerk loopt via Claude. De tekst hieronder blijft staan ter informatie.
 
 Elyx is een ontwerpprogramma dat ontwerpen als tekstbestanden (`.elyx`) in de repository bewaart. Wat hieronder staat komt uit de documentatie van Elyx en is nog niet getest met deze repository.
 
