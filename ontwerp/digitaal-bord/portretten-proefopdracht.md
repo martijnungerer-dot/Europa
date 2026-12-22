@@ -10,7 +10,7 @@ Martijn liet een beeld van Laboratoriumhoofd Dietz maken. Claude heeft het schil
 
 - **Goed:** de geschilderde stijl, het koele licht, de koepel met de kolonie erachter en de kolf als enige warme kleur. De persoon blijft herkenbaar als de kaart klein is.
 - **Anders:** de beeld-AI maakte de hele kaart, met tekst. Laat hem alleen het schilderij maken. Kopband en tekst komen van ons, zodat ze op alle kaarten gelijk en goed leesbaar zijn.
-- **Let op:** het portret komt in een brede strook van 5 bij 2 of iets hoger. Alles wat telt, moet dus in het midden van de hoogte staan.
+- **Let op:** het portret komt in een liggend vak van ongeveer 5 bij 3 (keuze Martijn: groot beeld), met rechtsonder een klein factiemerk. Alles wat telt, moet dus in het midden van de hoogte staan.
 
 ## Zo werkt het
 

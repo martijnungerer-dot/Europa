@@ -5,6 +5,7 @@ Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovena
 ## 2026-12-22
 
 - **Ontwikkelingskaarten krijgen een portret.** Personen op ontwikkelingskaarten krijgen een beeld met licht en schaduw (versie C), in plaats van alleen een symbool (A) of een lijntekening (B). Wie of wat de portretten maakt, is nog open. Vergelijking in `ontwerp/digitaal-bord/beeldverhaal/5-kaart-drie-versies.png`; uitwerking in `ontwerp/digitaal-bord/visuele-context.md`, paragraaf 3. Gekozen door Martijn via chat.
+- **Groot portret en alles in de kopband.** Het portret beslaat ruim 40% van de ontwikkelingskaart. De naam van de specialisatie vervalt; kleur en symbool vertellen die. Naam, voorwaarde en kosten staan in de kopband. Voorbeeld in `ontwerp/digitaal-bord/beeldverhaal/7-kaart-nieuwe-kopband.png`. Gekozen en bedacht door Martijn via chat.
 
 ## 2026-12-21
 

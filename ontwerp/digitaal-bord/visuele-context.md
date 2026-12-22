@@ -31,6 +31,7 @@ Je wilt een bord dat er aantrekkelijk en rustig uitziet, waarop het verhaal op d
 | "Blauwgroenig onderwater-koepelhabitat op de achtergrond, maar niet heel prominent." | De koepels zijn dunne lijnen achter de kaarten. |
 | "Het grid mag wel klassieke sci-fi deep space-kleuren hebben." | Nachtblauw en sterren horen op het grid. |
 | "Kaarten zou ik graag mee laten kleuren met hun specialisaties." | De kleur van de kopband vertelt wat voor kaart het is. |
+| "Ik denk dat het symbool en de kleur genoeg is." | Geen woord voor de specialisatie; naam, kosten en voorwaarde staan in de kopband. |
 | Gekozen uit drie versies: "C: portret" | Personen op ontwikkelingskaarten krijgen een gezicht, met licht en schaduw. |
 | "Uitleg is enkel wat het doet in het spel. Houd dit kort." | Weinig tekst op bord en kaart. |
 | Over Dire Wolf: "Ik had het niet over het design en de vibe." | Dune: Imperium is een voorbeeld voor de bediening, niet voor het uiterlijk. |
@@ -66,18 +67,22 @@ Het Noodprotocol heeft nog geen beeld, terwijl de regels al spreken van "onderge
 
 ![Schets van de kaarten](beeldverhaal/3-kaarten.png)
 
-**Portretten op de ontwikkelingskaarten** (gekozen door jou, 22-12)
+**De ontwikkelingskaart met portret** (keuzes van jou, 22-12)
 
-Personen op ontwikkelingskaarten krijgen een portret met licht en schaduw: versie C hieronder. De schets toont de plek en de sfeer, niet de uiteindelijke kwaliteit.
+- Personen krijgen een geschilderd portret met licht en schaduw, op groot formaat: ruim 40% van de kaart.
+- De naam van de specialisatie vervalt. Kleur en symbool zijn genoeg.
+- Naam, voorwaarde en kosten staan samen in de gekleurde kopband. Daardoor blijft onder het portret alle ruimte over voor het effect.
 
-![Dezelfde kaart met alleen een symbool, een lijntekening en een portret](beeldverhaal/5-kaart-drie-versies.png)
+![De kaart van Dietz voor en na, en de kaart met de langste naam](beeldverhaal/7-kaart-nieuwe-kopband.png)
+
+De drie stijlen waaruit je het portret koos, staan in `beeldverhaal/5-kaart-drie-versies.png`.
 
 Zo blijft het spel licht en rustig, ook met 51 beelden. Dit zijn **voorstellen**:
 
-- Het portret blijft in zijn eigen vak. De kopband en het tekstvlak blijven licht, en er staat nooit tekst op het beeld.
+- Het portret blijft in zijn eigen vak. De kopband en het tekstvlak blijven licht. Op het portret staat alleen het factiemerk, rechtsonder.
 - Alle portretten hebben dezelfde uitsnede (hoofd en schouders), dezelfde lichtrichting en een eenvoudige achtergrond in de kleur van het spoor.
 - Vijf kaarten tonen geen enkele persoon: Contractarbeiders, Verstekelingen, Pioniersfamilie en Raadsdelegatie worden een groepje, Cryo-transport 'Aurora' een schip.
-- In deze proefopmaak past de tekst op 49 van de 51 kaarten bij de kleinste leesbare letter. Alleen Tycoon Vashti en Verkenner Solveig vragen een kortere tekst.
+- Bij het grote portret past de tekst op 49 van de 51 kaarten bij de kleinste leesbare letter. Alleen Tycoon Vashti en Verkenner Solveig vragen een kortere tekst. Chef-Werktuigbouw kost 9 geld of 1 populatie en heeft dus een dubbele prijs nodig in de kopband.
 
 ## 4. Kleur, vorm en letter
 
