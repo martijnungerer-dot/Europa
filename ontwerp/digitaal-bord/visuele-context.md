@@ -111,7 +111,10 @@ Op deze punten spreekt het ontwerp zichzelf tegen. De adviezen zijn voorstellen.
 
 De eerste vraag bepaalt het meest hoe het spel gaat voelen.
 
-1. **Krijgen kaarten een tekening?** Er zijn 51 ontwikkelingskaarten, vooral personen, maar de kaart heeft nu geen plek voor beeld. Mogelijk zijn alleen een symbool, een eenvoudige lijntekening in de stijl van de koepels, of een geschilderd portret. Advies: de lijntekening. Die past bij de rustige stijl en is voor 51 kaarten haalbaar. Beslis pas als je één kaart in alle drie de versies hebt gezien.
+1. **Krijgen kaarten een tekening?** Er zijn 51 ontwikkelingskaarten, vooral personen, maar de kaart heeft nu geen plek voor beeld. Mogelijk zijn alleen een symbool, een eenvoudige lijntekening in de stijl van de koepels, of een geschilderd portret. Advies: de lijntekening. Die past bij de rustige stijl en is voor 51 kaarten haalbaar. In deze proefopmaak past de tekst op 49 van de 51 kaarten bij de kleinste leesbare letter; alleen Tycoon Vashti en Verkenner Solveig vragen dan een kortere tekst.
+
+   ![Dezelfde kaart met alleen een symbool, een lijntekening en een portret](beeldverhaal/5-kaart-drie-versies.png)
+
 2. **Klopt de opbouw van de missie?** Zie het advies in paragraaf 6.
 3. **Zijn lamp, kompas en moersleutel goed** voor Denktank, Prospecteerders en Technisch Gilde? Advies: ja, met een nieuw getekende moersleutel.
 4. **Is de buitenrand licht of donker?** Je noemde eerst de donkerheid van de ruimte en later de kleur van de Dokring. Dit document volgt het laatste: licht.
