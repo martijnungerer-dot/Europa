@@ -28,9 +28,9 @@
     "sarra": { "kleur": "#3b4450", "symbool": "duif" }
   },
   "factie": {
-    "corporatie": { "kleur": "#c2ad62", "symbool": "ruit (open)" },
+    "corporatie": { "kleur": "#c2ad62", "symbool": "geslepen diamant" },
     "denktank": { "kleur": "#7fa9c9", "symbool": "lamp (open)" },
-    "kolonistenraad": { "kleur": "#8db38a", "symbool": "koepel (open)" },
+    "kolonistenraad": { "kleur": "#8db38a", "symbool": "drie poppetjes, één vooraan" },
     "prospecteerders": { "kleur": "#c98f6b", "symbool": "kompas (open)" },
     "technisch-gilde": { "kleur": "#a99bc4", "symbool": "moersleutel (open)" }
   },

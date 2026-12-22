@@ -63,9 +63,9 @@ Waarom twee families een andere kleur krijgen: in de mockup lijkt Orsini (goud) 
 
 | Factie | Waarde | Symbool |
 |---|---|---|
-| De Corporatie | `#c2ad62` | ruit |
+| De Corporatie | `#c2ad62` | geslepen diamant (Martijn, 22-12) |
 | De Denktank | `#7fa9c9` | lamp |
-| De Kolonistenraad | `#8db38a` | koepel |
+| De Kolonistenraad | `#8db38a` | drie poppetjes, één vooraan (Martijn, 22-12) |
 | De Prospecteerders | `#c98f6b` | kompas |
 | Het Technisch Gilde | `#a99bc4` | moersleutel |
 
@@ -224,8 +224,10 @@ Martijn via chat:
 - **Lettertype:** Barlow, akkoord.
 - **Familiesymbolen:** akkoord (passer, weegschaal, komeet, zuil, duif).
 
-Open:
-- **Factiesymbolen.** Martijn vraagt hoe de symbolen bij de factienamen horen. Koppeling en reden: De Corporatie = ruit (handel, waarde), De Denktank = lamp (ideeën, technologie), De Kolonistenraad = koepel (wonen onder de koepel, populatie), De Prospecteerders = kompas (verkennen, Deep Space), Het Technisch Gilde = moersleutel (vakmanschap). Het symbool staat altijd naast de naam (band van de factiekaart, merk op kaarten). Wacht op akkoord of andere keuze.
+Factiesymbolen (22-12-2026):
+- **De Kolonistenraad:** drie poppetjes, waarvan één vooraan (keuze van Martijn). Vervangt de koepel, die nu het beeld van de hele kolonie is.
+- **De Corporatie:** een geslepen diamant: platte bovenkant, facetten, punt naar beneden (keuze van Martijn). De silhouet verschilt van het platte ruitje voor de hoofdactie. Eerder overwogen: een muntteken in bitcoinstijl.
+- Denktank (lamp), Prospecteerders (kompas) en Technisch Gilde (moersleutel): ongewijzigd, nog niet expliciet bevestigd.
 
 ## Wat dit niet is
 
