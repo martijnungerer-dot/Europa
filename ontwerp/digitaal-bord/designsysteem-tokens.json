@@ -1,0 +1,75 @@
+{
+  "_uitleg": "Kleuren, letters en maten van het Europa-designsysteem, in machineleesbare vorm. Bron en uitleg: ontwerp/digitaal-bord/designsysteem.md. Stand 22-12-2026. Licht thema; er is geen donkere variant.",
+  "ondergrond": {
+    "tafel": "#e9eef2",
+    "paneel": "#f6f8fa",
+    "kaart": "#ffffff",
+    "lijn": "#c7d3dd",
+    "tekst": "#14202c",
+    "gedempt": "#5b6f80",
+    "ijs": "#1f6f99",
+    "ijslicht": "#d7e9f3"
+  },
+  "signaal": {
+    "hoofdactie": "#a8740f",
+    "hoofdactie-vlak": "#f6e7c4",
+    "gridactie": "#11806f",
+    "gridactie-vlak": "#cdeee8",
+    "gevaar": "#c0462f",
+    "gevaar-vlak": "#f6d9d3",
+    "geschenk": "#2c7f48",
+    "safe-haven": "#6a5bc0"
+  },
+  "familie": {
+    "halden": { "kleur": "#2f86c0", "symbool": "passer" },
+    "orsini": { "kleur": "#cc4790", "symbool": "weegschaal" },
+    "marek": { "kleur": "#d9661a", "symbool": "komeet" },
+    "lindqvist": { "kleur": "#7a62c8", "symbool": "zuil" },
+    "sarra": { "kleur": "#3b4450", "symbool": "duif" }
+  },
+  "factie": {
+    "corporatie": { "kleur": "#c2ad62", "symbool": "ruit (open)" },
+    "denktank": { "kleur": "#7fa9c9", "symbool": "lamp (open)" },
+    "kolonistenraad": { "kleur": "#8db38a", "symbool": "koepel (open)" },
+    "prospecteerders": { "kleur": "#c98f6b", "symbool": "kompas (open)" },
+    "technisch-gilde": { "kleur": "#a99bc4", "symbool": "moersleutel (open)" }
+  },
+  "kaartspoor": {
+    "_uitleg": "Kopband van ontwikkelingskaarten, per spoor (besluit 21-12-2026). Categorieën uit data/ontwikkelingskaarten.csv.",
+    "geld": { "licht": "#f3e7bd", "donker": "#7d6110", "categorieen": ["Magnaten"] },
+    "technologie": { "licht": "#d6ebf4", "donker": "#1d6a8c", "categorieen": ["Ingenieurs", "Wetenschappers"] },
+    "deep-space": { "licht": "#dde1f4", "donker": "#34408a", "categorieen": ["Kapiteins & Piraten", "Commandanten"] },
+    "invloed": { "licht": "#f0dbe5", "donker": "#86365e", "categorieen": ["Politici", "Diplomaten"] },
+    "populatie": { "licht": "#dcedd8", "donker": "#3a6e34", "categorieen": ["Kolonisten"] }
+  },
+  "gridlaag": {
+    "_uitleg": "Optie C: hoe verder van Europa, hoe donkerder (besluit 21-12-2026).",
+    "dokring": { "achtergrond": "#dbe5f0", "tekst": "#2b3a78", "lijn": "#9aa6d0" },
+    "strategische-zone": { "achtergrond": "#5a6aa6", "tekst": "#ffffff", "lijn": "#b8c2ea" },
+    "wilde-grens": { "achtergrond": "#1b2150", "tekst": "#d3daf5", "lijn": "#5b66a8" }
+  },
+  "koepel": { "lijn": "#9cc3d3", "vlak-boven": "#f6f8fa", "vlak-onder": "#cfe5e2", "tekst": "#1d6d68" },
+  "buitenrand": { "_uitleg": "Ijslaag rond het bord, zachte overgang; kleur voorlopig die van de Dokring (open, zie DESIGN-START.md).", "van": "#ffffff", "naar": "#dbe5f0" },
+  "letter": {
+    "kop": "Barlow Semi Condensed",
+    "romp": "Barlow",
+    "maten-scherm-px": { "titel": 22, "kaartnaam": 13, "kaartnaam-vergroot": 22, "label": 11, "tekst": 13, "klein": 11, "getal-min": 13, "getal-max": 30 },
+    "maten-print-pt": { "kaartnaam": 9, "label": 6.5, "tekst": 7, "minimum": 6.5 }
+  },
+  "maat": {
+    "tussenruimte-px": 6,
+    "binnenrand-px": 8,
+    "hoek-paneel-px": 8,
+    "hoek-kaart-px": 7,
+    "scherm-min-breedte-px": 1180
+  },
+  "formaat-mm": {
+    "ontwikkelingskaart": [63, 88],
+    "factie": [63, 88],
+    "eventkaart": [88, 63],
+    "hemellichaam": [88, 63],
+    "infrastructuur": [50, 50],
+    "familiebord": [210, 148],
+    "snijrand": 3
+  }
+}

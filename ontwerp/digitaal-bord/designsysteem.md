@@ -69,7 +69,21 @@ Waarom twee families een andere kleur krijgen: in de mockup lijkt Orsini (goud) 
 | De Prospecteerders | `#c98f6b` | kompas |
 | Het Technisch Gilde | `#a99bc4` | moersleutel |
 
-**Lagen van het grid** hebben een eigen lichte tint op de laagstrook: Dokring `#dcebe5` (groenig), Strategische Zone `#dbe5f0` (blauwig), Wilde Grens `#e4def0` (violet).
+**Lagen van het grid** (GEWIJZIGD 21-12-2026, Martijn koos optie C uit de schetsen in `beeldverhaal/`): hoe verder van Europa, hoe donkerder. Dokring `#dbe5f0` (licht), Strategische Zone `#5a6aa6`, Wilde Grens `#1b2150` (diep nachtblauw). De kaarten op het grid blijven wit en leesbaar. Dit is de enige plek waar het bord donker wordt; de diepte laat ook zien hoe ver een actie reikt.
+
+**Ontwikkelingskaarten** krijgen een gekleurde kopband per spoor (besluit 21-12-2026); het midden blijft wit. Acht specialisaties, vijf kleuren, onderscheiden door een symbool:
+
+| Spoor | Kopband licht / donker | Specialisaties |
+|---|---|---|
+| Geld (G) | `#f3e7bd` / `#7d6110` | Magnaten |
+| Technologie (T) | `#d6ebf4` / `#1d6a8c` | Ingenieurs, Wetenschappers |
+| Deep Space (D) | `#dde1f4` / `#34408a` | Kapiteins & Piraten, Commandanten |
+| Invloed (I) | `#f0dbe5` / `#86365e` | Politici, Diplomaten |
+| Populatie (P) | `#dcedd8` / `#3a6e34` | Kolonisten |
+
+De kaarttinten zijn lichter dan de familiekleuren en hebben altijd een symbool, zodat blauw en paars niet met Halden en Lindqvist worden verward.
+
+**Beeldverhaal per module** (besluiten 21-12-2026): zie `beeldverhaal/` en `DESIGN-START.md`. Kort: de kolonie onder het ijs als dunne koepellijnen achter de kaarten (facties onder één grote koepel, infrastructuur in kleine koepels), een ijslaag als buitenrand met een zachte overgang, het familiebord als eigen koepel (homestead) en de missie als poort naar buiten.
 
 ## 2. Letters
 
@@ -135,7 +149,7 @@ Alle kaarten volgen dezelfde vijf zones. Niet elke kaart gebruikt ze allemaal.
 | **Factie** | staand, 63 × 88 mm | Brede band in de factiekleur met symbool en naam; daaronder de assen (bijv. "Technologie en invloed"); dan de beloningen per plaats (1e, 2e, 3e) als drie regels; onderaan de biedmunten 1, 3 en 5. |
 | **Infrastructuurtegel** | vierkant, 50 × 50 mm | Links een verticale strook met het level (L1 tot L4); ② naam; ③ bouwprijs en voorwaarde; ④ actie (met de activeringsprijs in een P- of geldicoon) of effect voor de kolonie; ⑤ factiemerk en het token dat bouwen oplevert. Een tegel die nog niet gebouwd is, staat op 55 % dekking. Eigenaar: een rondje in de familiekleur rechtsboven. |
 | **Hemellichaam en Safe Haven** | liggend, 88 × 63 mm | Midden de naam; aan de randen en hoeken acht hyperlane-merken (open = blauwe streep, dicht = geen streep); de opbrengst voor de winnaar met een sterretje-icoon, de VP in een ster, het potinkomen met een kom-icoon. Een Safe Haven heeft een violet schildje en de ruil-, verval- en afkooptekst. |
-| **Familiebord** | liggend, A5 (210 × 148 mm) | Kop in de familiekleur met symbool, naam en richting; links de middelen (rondjes); midden de vier sporen als rijen zeshoeken met gouden drempels (niveau 4, 6, 8 en de top); rechts de vlootplekken, het eenmalige effect (met een vakje voor "gebruikt") en de VP-teller. |
+| **Familiebord** | liggend, A5 (210 × 148 mm) | Kop in de familiekleur met symbool, naam en richting; links de middelen (rondjes); midden de vier sporen als rijen zeshoeken met gouden drempels (niveau 4, 6, 8 en de top); rechts de vlootplekken, het eenmalige effect (met een vakje voor "gebruikt") en de VP-teller. Achtergrond: de eigen koepel van de familie (homestead), met een vlaggetje in de familiekleur. |
 
 **Draaien van hemellichamen (§11, twee standen).** Omdat een kaart een halve slag kan liggen, staat de naam twee keer, één keer op zijn kop, zoals bij een speelkaart. De opbrengst voor de winnaar en het potinkomen staan niet links en rechts maar met hun eigen icoon (ster en kom), zodat ze in beide standen goed te lezen zijn. Digitaal draait het spel alleen de hyperlane-merken mee; de tekst blijft rechtop. Een gedraaide kaart krijgt een klein pijltje ↻ in de hoek.
 
@@ -215,4 +229,4 @@ Open:
 
 ## Wat dit niet is
 
-Geen definitief grafisch ontwerp en geen illustraties. Het voorbeeldblad gebruikt alleen vormen, kleuren en eenvoudige iconen. Na akkoord passen we de mockup hierop aan en wordt dit de basis voor de schermlaag in stap 1.
+Geen definitief grafisch ontwerp en geen illustraties. Het voorbeeldblad gebruikt alleen vormen, kleuren en eenvoudige iconen. Het startpunt voor verder ontwerpwerk (ook in Elyx) is `DESIGN-START.md`. Na akkoord passen we de mockup hierop aan en wordt dit de basis voor de schermlaag in stap 1.

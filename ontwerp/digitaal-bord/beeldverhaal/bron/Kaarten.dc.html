@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Kaarten per specialisatie</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&amp;family=Barlow+Semi+Condensed:wght@600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width:1200px;height:470px;box-sizing:border-box;padding:32px 40px;background:#e9eef2;font-family:Barlow,sans-serif;color:#14202c;display:flex;flex-direction:column;gap:20px">
+  <div>
+    <h1 style="margin:0;font-family:'Barlow Semi Condensed',sans-serif;font-weight:700;font-size:30px">Kaarten kleuren mee met hun specialisatie</h1>
+    <p style="margin:4px 0 0;font-size:14px;color:#5b6f80;max-width:900px">Acht specialisaties, maar vijf kleuren: kaarten die bij hetzelfde spoor horen delen een kleur en verschillen in symbool. Zo blijft het aantal kleuren te onthouden.</p>
+  </div>
+  <div style="display:flex;gap:28px;align-items:flex-start">
+    <sc-for list="{{groepen}}" as="g" hint-placeholder-count="5">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <span style="font-family:'Barlow Semi Condensed',sans-serif;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:{{g.donker}}">{{g.spoor}}</span>
+        <div style="display:flex;gap:10px">
+          <sc-for list="{{g.kaarten}}" as="k" hint-placeholder-count="2">
+            <div style="width:116px;height:166px;border-radius:7px;background:#fff;border:1px solid #c7d3dd;overflow:hidden;display:flex;flex-direction:column">
+              <div style="background:{{g.licht}};border-bottom:3px solid {{g.donker}};padding:6px 8px;display:flex;justify-content:space-between;align-items:center">
+                <span style="font-size:11px;font-weight:600;color:{{g.donker}}">{{k.cat}}</span>
+                <span style="font-size:13px;font-weight:700;color:{{g.donker}}">{{k.sym}}</span>
+              </div>
+              <div style="padding:8px;display:flex;flex-direction:column;gap:6px;flex:1">
+                <span style="font-family:'Barlow Semi Condensed',sans-serif;font-weight:600;font-size:13px;line-height:1.2">{{k.naam}}</span>
+                <div style="height:5px;width:80%;background:#e4e9ee;border-radius:3px"></div>
+                <div style="height:5px;width:60%;background:#e4e9ee;border-radius:3px"></div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;font-size:13px;line-height:1.5">
+    <p style="margin:0"><b>Wat er gekleurd wordt:</b> alleen de kopband van de kaart. Het midden blijft wit, zodat de tekst leesbaar blijft en het bord rustig.</p>
+    <p style="margin:0"><b>Botsing om op te letten:</b> blauw en paars lijken op de familiekleuren van Halden en Lindqvist. Daarom zijn de kaarttinten lichter en hebben ze een symbool; families zijn altijd vol en verzadigd.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":470}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      groepen: [
+        { spoor: 'Geld (G)', licht: '#f3e7bd', donker: '#7d6110', kaarten: [{ cat: 'Magnaten', sym: '¤', naam: 'Marktspeculant' }] },
+        { spoor: 'Technologie (T)', licht: '#d6ebf4', donker: '#1d6a8c', kaarten: [{ cat: 'Ingenieurs', sym: '⚙', naam: 'Werktuigkundige' }, { cat: 'Wetenschappers', sym: '⚗', naam: 'Dr. Yuen' }] },
+        { spoor: 'Deep Space (D)', licht: '#dde1f4', donker: '#34408a', kaarten: [{ cat: 'Kapiteins & Piraten', sym: '⚓', naam: 'Smokkelaarsloods' }, { cat: 'Commandanten', sym: '⚔', naam: 'Squadron Leader Vray' }] },
+        { spoor: 'Invloed (I)', licht: '#f0dbe5', donker: '#86365e', kaarten: [{ cat: 'Politici', sym: '⚖', naam: 'Senator Voran' }, { cat: 'Diplomaten', sym: '✉', naam: 'Protocolchef' }] },
+        { spoor: 'Populatie (P)', licht: '#dcedd8', donker: '#3a6e34', kaarten: [{ cat: 'Kolonisten', sym: '⌂', naam: 'Contractarbeiders' }] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

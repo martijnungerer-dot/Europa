@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Grid in drie stijlen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&amp;family=Barlow+Semi+Condensed:wght@600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width:1200px;height:780px;box-sizing:border-box;padding:32px 40px;background:#e9eef2;font-family:Barlow,sans-serif;color:#14202c;display:flex;flex-direction:column;gap:18px">
+  <div>
+    <h1 style="margin:0;font-family:'Barlow Semi Condensed',sans-serif;font-weight:700;font-size:30px">Grid: drie manieren om deep space te laten zien</h1>
+    <p style="margin:4px 0 0;font-size:14px;color:#5b6f80">Steeds hetzelfde grid: Dokring onderaan (1 rij), laag 2 (2 rijen), laag 3 bovenaan (3 rijen). De kaarten zelf blijven licht en leesbaar.</p>
+  </div>
+  <div style="flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">
+    <sc-for list="{{panels}}" as="p" hint-placeholder-count="3">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:baseline;gap:8px">
+          <span style="font-family:'Barlow Semi Condensed',sans-serif;font-weight:700;font-size:22px">{{p.letter}}</span>
+          <span style="font-family:'Barlow Semi Condensed',sans-serif;font-weight:600;font-size:18px">{{p.titel}}</span>
+          <sc-if value="{{p.aanrader}}" hint-placeholder-val="{{false}}">
+            <span style="margin-left:auto;font-size:11px;font-weight:600;color:#11806f;border:1px solid #11806f;border-radius:10px;padding:1px 8px">gekozen</span>
+          </sc-if>
+        </div>
+        <div style="border-radius:10px;overflow:hidden;border:1px solid #c7d3dd;display:flex;flex-direction:column">
+          <sc-for list="{{p.lagen}}" as="l" hint-placeholder-count="3">
+            <div style="background:{{l.bg}};padding:8px 10px 10px;display:flex;flex-direction:column;gap:6px">
+              <span style="font-family:'Barlow Semi Condensed',sans-serif;font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:{{l.ink}}">{{l.naam}}</span>
+              <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+                <sc-for list="{{l.vakjes}}" as="v" hint-placeholder-count="3">
+                  <div style="height:38px;border-radius:6px;background:{{v.bg}};border:{{v.rand}}"></div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <p style="margin:0;font-size:13px;line-height:1.45;color:#14202c">{{p.uitleg}}</p>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":780}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const vak = (n, gevuld, leeg) => Array.from({ length: n * 3 }, (_, i) => (i % 3 === 1 || i === 0 ? gevuld : leeg));
+    const kaart = { bg: '#ffffff', rand: '1px solid #c7d3dd' };
+    const mk = (bg, ink, leeg) => ({ bg, ink, leeg });
+    const bouw = (lagen) => lagen.map((l) => ({ naam: l.naam, bg: l.bg, ink: l.ink, vakjes: vak(l.rijen, kaart, { bg: 'transparent', rand: '1px dashed ' + l.lijn }) }));
+    return {
+      panels: [
+        {
+          letter: 'A', titel: 'Donker venster', aanrader: false,
+          lagen: bouw([
+            { naam: 'Laag 3 · Wilde Grens', rijen: 3, bg: '#151a3a', ink: '#c9d2f0', lijn: '#4a5590' },
+            { naam: 'Laag 2 · Strategische Zone', rijen: 2, bg: '#151a3a', ink: '#c9d2f0', lijn: '#4a5590' },
+            { naam: 'Dokring', rijen: 1, bg: '#151a3a', ink: '#c9d2f0', lijn: '#4a5590' }
+          ]),
+          uitleg: 'Het hele grid is nachtblauw, als een raam in het ijs waardoor je de ruimte in kijkt. Het meest "klassieke sci-fi", maar het is wel een groot donker vlak naast het lichte hoofdbord.'
+        },
+        {
+          letter: 'B', titel: 'Lichte sterrenkaart', aanrader: false,
+          lagen: bouw([
+            { naam: 'Laag 3 · Wilde Grens', rijen: 3, bg: '#eef1f8', ink: '#2b3a78', lijn: '#9aa6d0' },
+            { naam: 'Laag 2 · Strategische Zone', rijen: 2, bg: '#eef1f8', ink: '#2b3a78', lijn: '#9aa6d0' },
+            { naam: 'Dokring', rijen: 1, bg: '#eef1f8', ink: '#2b3a78', lijn: '#9aa6d0' }
+          ]),
+          uitleg: 'Licht papier met lijnen in donker inktblauw, zoals een oude navigatiekaart. Past het best bij het lichte bord, maar voelt minder als "diepe ruimte".'
+        },
+        {
+          letter: 'C', titel: 'Hoe verder, hoe donkerder', aanrader: true,
+          lagen: bouw([
+            { naam: 'Laag 3 · Wilde Grens', rijen: 3, bg: '#1b2150', ink: '#d3daf5', lijn: '#5b66a8' },
+            { naam: 'Laag 2 · Strategische Zone', rijen: 2, bg: '#5a6aa6', ink: '#ffffff', lijn: '#b8c2ea' },
+            { naam: 'Dokring', rijen: 1, bg: '#dbe5f0', ink: '#2b3a78', lijn: '#9aa6d0' }
+          ]),
+          uitleg: 'De Dokring is nog licht, dicht bij Europa. Elke laag verder weg wordt donkerder, tot diep nachtblauw in de Wilde Grens. Je ziet meteen hoe ver je weg bent, en het donker blijft beperkt tot een deel van het grid.'
+        }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

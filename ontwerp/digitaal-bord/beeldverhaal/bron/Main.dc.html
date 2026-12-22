@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Hoofdbord met koepels</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&amp;family=Barlow+Semi+Condensed:wght@600;700&amp;display=swap">
+<style>
+body{margin:0}
+.lbl{font-family:'Barlow Semi Condensed',sans-serif;font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#5b6f80}
+</style>
+</helmet>
+<div style="width:1200px;height:680px;box-sizing:border-box;padding:32px 40px;background:#e9eef2;font-family:Barlow,sans-serif;color:#14202c;display:flex;flex-direction:column;gap:16px">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end">
+    <div>
+      <h1 style="margin:0;font-family:'Barlow Semi Condensed',sans-serif;font-weight:700;font-size:30px">Hoofdbord: het ijs boven, de koepels eronder</h1>
+      <p style="margin:4px 0 0;font-size:14px;color:#5b6f80">Schets. Bovenin de markt (tijdlijn, pot, ontwikkelingskaarten) op het lichte ijs. Onderin de kolonie: infrastructuur in kleine koepels, de facties onder één grote koepel. De rand is de ijslaag; naar buiten toe loopt die zacht over in de kleur van de Dokring, net als op het grid.</p>
+    </div>
+  </div>
+
+  <div style="flex:1;border-radius:18px;padding:0;display:flex">
+  <div style="position:relative;flex:1;border-radius:22px;padding:22px;background:radial-gradient(ellipse 75% 70% at 50% 50%,#ffffff 60%,#e8f0f6 82%,#dbe5f0 100%);box-shadow:0 0 36px 14px #dbe5f0;display:flex">
+    <svg aria-hidden="true" width="100%" height="100%" style="position:absolute;inset:0;opacity:.9">
+      <g fill="none" stroke="#9cc3d3" stroke-width="1">
+        <path d="M0 40 L22 52 L14 80 M0 300 L18 310 L10 340 L24 360"/>
+        <path d="M60 0 L72 11 L100 6 M420 0 L430 12 L470 8 L480 12 M820 0 L828 10 L860 11"/>
+        <path d="M1112 120 L1096 132 L1104 160 M1112 380 L1098 392"/>
+        <path d="M200 520 L210 508 L240 512 M700 520 L712 509 L748 513 L760 507"/>
+      </g>
+    </svg>
+  <div style="position:relative;flex:1;border-radius:8px;overflow:hidden;border:1px solid #b9cfdb;display:flex;flex-direction:column;background:#f6f8fa">
+    <div style="padding:14px 18px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;gap:10px;align-items:center">
+        <span class="lbl" style="width:90px">Tijdlijn</span>
+        <div style="flex:1;height:44px;border-radius:7px;background:#fff;border:1px solid #c7d3dd"></div>
+        <div style="width:110px;height:44px;border-radius:22px;background:#f6e7c4;border:1px solid #a8740f;display:flex;align-items:center;justify-content:center;font-family:'Barlow Semi Condensed',sans-serif;font-weight:700;color:#7a540a">Pot 24</div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <span class="lbl" style="width:90px">Markt</span>
+        <div style="flex:1;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px">
+          <sc-for list="{{cards}}" as="c" hint-placeholder-count="9">
+            <div style="height:96px;border-radius:7px;background:#fff;border:1px solid #c7d3dd;overflow:hidden">
+              <div style="height:14px;background:{{c.band}}"></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <div style="position:relative;flex:1;background:linear-gradient(180deg,#f6f8fa 0%,#e3f0ee 35%,#cfe5e2 100%);border-top:1px solid #c7d3dd">
+      <svg aria-hidden="true" width="1118" height="240" viewBox="0 0 1118 240" style="position:absolute;left:0;top:0;opacity:{{domeOpacity}}">
+        <g fill="none" stroke="#2f8c86" stroke-width="1.5">
+          <path d="M8 205 A262 190 0 0 1 532 205"/>
+          <path d="M40 205 A230 160 0 0 1 500 205" stroke-dasharray="3 6"/>
+          <path d="M270 15 L270 205 M140 45 L180 205 M400 45 L360 205"/>
+          <path d="M556 205 A66 150 0 0 1 688 205"/><path d="M698 205 A66 150 0 0 1 830 205"/><path d="M840 205 A66 150 0 0 1 972 205"/><path d="M982 205 A66 150 0 0 1 1114 205"/>
+          <path d="M532 190 L556 190 M688 190 L698 190 M830 190 L840 190 M972 190 L982 190" stroke-width="3"/>
+          <path d="M0 215 L1118 215"/>
+        </g>
+      </svg>
+
+      <div style="position:relative;display:flex;gap:24px;padding:18px 18px 0">
+        <div style="width:500px;display:flex;flex-direction:column;gap:8px">
+          <span class="lbl" style="color:#1d6d68">Facties · onder de grote koepel</span>
+          <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px">
+            <sc-for list="{{facties}}" as="f" hint-placeholder-count="5">
+              <div style="height:118px;border-radius:7px;background:#fff;border:1px solid #c7d3dd;overflow:hidden;display:flex;flex-direction:column">
+                <div style="height:26px;background:{{f.kleur}};padding:4px 6px;box-sizing:border-box;font-family:'Barlow Semi Condensed',sans-serif;font-weight:600;font-size:11px;color:#14202c">{{f.naam}}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+          <span class="lbl" style="color:#1d6d68">Infrastructuur · elke laag een eigen koepel, met gangen ertussen</span>
+          <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+            <sc-for list="{{lagen}}" as="l" hint-placeholder-count="4">
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <span style="font-family:'Barlow Semi Condensed',sans-serif;font-weight:700;font-size:13px;color:#1d6d68">{{l.naam}}</span>
+                <div style="height:44px;border-radius:7px;background:#fff;border:1px solid #c7d3dd"></div>
+                <div style="height:44px;border-radius:7px;background:#ffffffcc;border:1px solid #c7d3dd"></div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+      <p style="position:absolute;left:18px;bottom:12px;margin:0;font-size:12px;color:#1d6d68">De koepellijnen zijn dun en liggen achter de kaarten. Speel je, dan zie je kaarten; kijk je even rond, dan zie je de stad onder het ijs.</p>
+    </div>
+  </div>
+  </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"domeOpacity":{"editor":"range","min":0,"max":1,"step":0.05,"default":0.35,"section":"Sfeer"},"$preview":{"width":1200,"height":680}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const bands = ['#e3c766','#7fbcd8','#7fbcd8','#8792cf','#8792cf','#b0718f','#b0718f','#8cc08a','#e3c766'];
+    return {
+      domeOpacity: this.props.domeOpacity ?? 0.35,
+      cards: bands.map((b) => ({ band: b })),
+      facties: [
+        { naam: 'Corporatie', kleur: '#c2ad62' },
+        { naam: 'Denktank', kleur: '#7fa9c9' },
+        { naam: 'Kolonistenraad', kleur: '#8db38a' },
+        { naam: 'Prospecteerders', kleur: '#c98f6b' },
+        { naam: 'Techn. Gilde', kleur: '#a99bc4' }
+      ],
+      lagen: [{ naam: 'L1' }, { naam: 'L2' }, { naam: 'L3' }, { naam: 'L4' }]
+    };
+  }
+}
+</script>
+</body>
+</html>
