@@ -102,17 +102,17 @@ De kaarttinten zijn lichter dan de familiekleuren en hebben altijd een symbool, 
 
 ## 3. Iconen
 
-Alle iconen zijn eenvoudige lijntekeningen op een raster van 24 bij 24, met een lijndikte van 2. Ze werken op 14 px op het scherm en op 4 mm op papier. Het voorbeeldblad bevat ze als SVG.
+Alle iconen zijn eenvoudige lijntekeningen op een raster van 24 bij 24, met een lijndikte van 2. Ze werken op 14 px op het scherm en op 4 mm op papier. De geldende tekeningen staan in `iconen/`; het voorbeeldblad (`designsysteem.html`) toont voor geld, invloed, legitimiteit en technologie nog de oude.
 
 **Middelen** staan in een **rondje**, zoals een munt of fiche:
 
 | Middel | Icoon | Kleur |
 |---|---|---|
-| Geld | munt met verticale streep | goud |
+| Geld | planeet met twee banden, als munt (besluit 22-12-2026) | goud |
 | Materialen | blok (kubus) | grijsblauw |
 | Populatie (P) | poppetje | tekstkleur (donker) |
-| Invloed | zegel met drie stralen | paars |
-| Legitimiteit | schild | ijsblauw |
+| Invloed | golven (besluit 22-12-2026) | wijnrood |
+| Legitimiteit | rozet (besluit 22-12-2026) | ijsblauw |
 | VP | ster met vijf punten | goud |
 
 **Sporen** (G, T, D, I) staan in een **zeshoek**, zoals de ontwikkelingstokens:
@@ -120,9 +120,9 @@ Alle iconen zijn eenvoudige lijntekeningen op een raster van 24 bij 24, met een 
 | Spoor | Icoon in de zeshoek |
 |---|---|
 | G, geld | munt |
-| T, technologie | tandwiel |
+| T, technologie | chip (besluit 22-12-2026) |
 | D, Deep Space | planeet met ring |
-| I, invloed | zegel |
+| I, invloed | golven (besluit 22-12-2026) |
 
 De regel is eenvoudig: rond is iets dat je uitgeeft, zeshoek is iets dat je ontwikkelt. Zo zie je meteen het verschil tussen "+1 invloed" en "+1 I-token".
 

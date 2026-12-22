@@ -86,7 +86,7 @@ Zo blijft het spel licht en rustig, ook met 51 beelden. Dit zijn **voorstellen**
 - Het goud van de lijnen is doffer dan het goud dat "hoofdactie" betekent, zodat een lijn nooit op een signaal lijkt.
 - Alle portretten hebben dezelfde uitsnede (tot de heupen, met een rustig onderste deel voor de tekst), dezelfde lichtrichting en een eenvoudige achtergrond in de kleur van het spoor.
 - Vijf kaarten tonen geen enkele persoon: Contractarbeiders, Verstekelingen, Pioniersfamilie en Raadsdelegatie worden een groepje, Cryo-transport 'Aurora' een schip.
-- De tekst past op 46 van de 51 kaarten in de gewone letter. Premiejager Onyx en Koerier Renn passen met een iets kleinere letter; De Tinkerer, Tycoon Vashti en Verkenner Solveig vragen een kortere tekst. Chef-Werktuigbouw kost 9 geld of 1 populatie en heeft dus een dubbele prijs nodig in de kopband.
+- Het effect staat zoveel mogelijk in symbolen, met hoogstens een korte tekst (wens en symbolenkeuze van jou, 22-12). Alle 51 kaarten passen zo in de opmaak. Zie `kaarttekst-in-symbolen.md`.
 
 ## 4. Kleur, vorm en letter
 
@@ -125,8 +125,8 @@ Op deze punten spreekt het ontwerp zichzelf tegen. De adviezen zijn voorstellen.
 |---|---|---|
 | Te veel paars | Het violet van een Safe Haven is bijna gelijk aan het paars van Huis Lindqvist, en het icoon voor invloed heeft precies dat paars. | Safe Haven herkenbaar maken aan een wit schild met ijsblauwe rand; het invloedicoon in het wijnrood van het invloedspoor. |
 | Weegschaal dubbel | Hij staat voor Huis Orsini en voor de specialisatie Politici. | Orsini houdt de weegschaal; Politici krijgt een voorzittershamer. |
-| Iconen lijken op elkaar | Invloed, technologie en Ingenieurs zien er alle drie uit als een zonnetje. | Invloed en technologie opnieuw tekenen. |
-| Moersleutel onleesbaar | Het symbool van het Technisch Gilde valt in losse streepjes uiteen. | Opnieuw tekenen als één dichte vorm. |
+| Iconen leken op elkaar | Invloed, technologie en Ingenieurs zagen er alle drie uit als een zonnetje. | Opgelost op 22-12: invloed is nu golven en technologie een chip. |
+| Moersleutel onleesbaar | Het symbool van het Technisch Gilde viel in losse streepjes uiteen. | Opnieuw getekend als één dichte vorm; nog door jou te bekijken. |
 | Missie als poort | Van de zes missies gaan alleen het Ganymedes-Akkoord en het Buitenringkonvooi duidelijk naar buiten. De andere vier spelen in de kolonie. | Eén opbouw voor alle missies: links het ijs, rechts het doel. De poort alleen bij missies die naar buiten gaan. |
 | Mockup loopt achter | De klikbare mockup heeft nog de oude, donkere kleuren. | Bijwerken zodra deze context klopt. |
 
