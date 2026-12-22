@@ -2,6 +2,12 @@
 
 Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovenaan. Voorstellen die nog niet zijn bevestigd staan onder "Openstaande voorstellen".
 
+## 2026-12-22
+
+- **Open kaartteksten ingevuld (TESTBASELINE).** 4 tegels en 14 ontwikkelingskaarten hebben een volledige tekst. Tegels: Hooggerechtshof (één variant telt 3 stemkracht minder), Raffinaderij en Conglomeraat (2 geld extra per hemellichaam bij inname en bezetting), Diepteboorstation (regel voor een volle laag). Herontworpen: Corwin, Voran, Malbrec, Verstekelingen, Gouverneur. Verduidelijkt: Protocolchef, Chef-Werktuigbouw, Koerier Renn, Ceremoniemeester, Dahl. Aangepast aan bezet houden: Voss en De Zwarte Kaper, in de bewoording van Martijn. Bij verval van De Zwarte Kaper kiest de speler met de meeste invloed waar in laag 2 het piratenschip komt; eerder was dat het vakje het dichtst bij het midden (Martijn via chat). Voran en Malbrec krijgen weer een vervaleffect; het deck komt op 19 van 51 vervalkaarten. Verwerkt in `data/`, Bijlage A en C, §9, §14, §18 en §19. Gekozen door Martijn per tekst in het schema "Europa: open kaartteksten invullen".
+- **Systeemarchitect en Kesh: geen bijbetaling, wel een zwaardere eis (TESTBASELINE).** De kaartprijs (8 en 7 geld) is de volledige prijs voor de level 2-upgrade of level 1-enginekaart. De eis moet zo zwaar zijn dat je de kaart normaal pas in generatie 3 kunt kopen, en in generatie 2 alleen als je er vol op inzet. Besloten door Martijn via chat. De waarden T ≥ 4 en G ≥ 3 zijn door Claude gekozen op basis van de streefprofielen in §15; het is een inschatting die Martijn nog niet apart heeft bevestigd en later kan bijstellen.
+- **Uitgeputte sector (TESTBASELINE).** Twee exemplaren (laag 2 en laag 3), alleen in het deck zolang wet 11 in de variant Volledige robotisering geldt; na het trekken teruggeschud. Akkoord van Martijn in het schema.
+
 ## 2026-12-21
 
 - **Vloten blijven staan in stap 9 (TESTBASELINE).** Vloten keren aan het einde van de generatie niet meer verplicht terug naar de basis; in stap 9 mag elke speler elk van zijn vloten gratis terughalen. Vloten die in de Dokring claimen, keren in stap 4 verplicht terug. Reden: met de verplichte terugkeer haalt een vloot met snelheid 1 de achterste rij van laag 3 nooit (6 stappen, 5 gridacties per generatie), en het was inconsistent met bezet houden. In de testpartij letten op blijvende blokkades op lege vakjes. Verwerkt in §5 en §11. Onderbouwing in `ontwerp/voorstel-hemellichamen-bezet-houden.md`, paragraaf 8. Gekozen door Martijn via chat.

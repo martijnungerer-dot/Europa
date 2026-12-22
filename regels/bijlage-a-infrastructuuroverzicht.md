@@ -147,7 +147,7 @@ Categoriekleuren: **Combat** **Economisch** **Manipulatie (concepten)** **Popula
 | **Naam**              | **Voorwaarde** | **Systeembreed effect**                                                                                                            | **Persoonlijke winst**                                                                                        |
 |-----------------------|----------------|------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|
 | **Pompstation**       | T ≥ 1          | Kies 1 infrastructuurtegel; kan deze generatie niet onderlopen.                                                                    | Voer direct gratis de actie van die tegel uit.                                                                |
-| **Diepteboorstation** | T ≥ 1, D ≥ 1   | Kies een laagdeck (laag ≤ jouw Reach); het gekozen hemellichaam komt op een leeg vakje naar keuze in die laag. | Activering: 1 P en een hoofdactie. Trek 2 kaarten van het gekozen laagdeck en kies er 1 (twee non-kaarten: trek opnieuw 2). Neem één schip uit een vloot in de basis; het staat als eigen vloot direct op dat hemellichaam, buiten de beweging om en niet blokkeerbaar, ook boven je vlootlimiet (daarna §11, schepen boven de limiet). |
+| **Diepteboorstation** | T ≥ 1, D ≥ 1   | Kies een laagdeck (laag ≤ jouw Reach); het gekozen hemellichaam komt op een leeg vakje naar keuze in die laag. Ligt het maximum van die laag er al, leg de kaart dan over een hemellichaam in die laag waar geen vloot staat; de oude kaart gaat uit het spel. Kan ook dat niet, dan mag je deze laag niet kiezen. | Activering: 1 P en een hoofdactie. Trek 2 kaarten van het gekozen laagdeck en kies er 1 (twee non-kaarten: trek opnieuw 2). Neem één schip uit een vloot in de basis; het staat als eigen vloot direct op dat hemellichaam, buiten de beweging om en niet blokkeerbaar, ook boven je vlootlimiet (daarna §11, schepen boven de limiet). |
 
 **Standaard actietegel Level 1 (altijd in het spel)**
 
@@ -235,7 +235,7 @@ Categoriekleuren: **Combat** **Economisch** **Manipulatie (concepten)** **Popula
 <td>—</td>
 <td>—</td>
 <td><p>Deep Space Raffinage</p>
-<p>Hemellichamen in laag 2 geven jou +1 extra opbrengst</p>
+<p>Elk hemellichaam in laag 2 dat je in statusfase stap 4 inneemt of bezet houdt, levert jou 2 geld extra</p>
 <p><em>16 geld</em></p></td>
 </tr>
 <tr class="odd">
@@ -327,7 +327,7 @@ D ≥ 3</td>
 <td>—</td>
 <td>—</td>
 <td><p>Juridisch Vetorecht</p>
-<p>Blokkeer of forceer 1× per generatie een permanente wet (Kolonistenraad)</p>
+<p>1× per generatie, bij een wetstemming, nadat de gesloten inzetten zijn onthuld: kies één variant. Die telt 3 stemkracht minder.</p>
 <p><em>20 geld</em></p></td>
 </tr>
 </tbody>
@@ -387,7 +387,7 @@ D ≥ 3</td>
 <p><em>28 geld</em></p></td>
 <td>—</td>
 <td><p>Monopolie-positie</p>
-<p>1 geld korting per aankoop op de Scheepswerf, hemellichamen +1 opbrengst, afkopen ontwikkelingskaart −2 geld</p>
+<p>1 geld korting per aankoop op de Scheepswerf. Elk hemellichaam in laag 2 of 3 dat je in statusfase stap 4 inneemt of bezet houdt, levert jou 2 geld extra (stapelt met Deep Space Raffinage). Een ontwikkelingskaart afkopen kost jou 2 geld minder</p>
 <p><em>28 geld</em></p></td>
 </tr>
 </tbody>

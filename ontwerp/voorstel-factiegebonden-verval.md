@@ -61,7 +61,7 @@ De verzwakking geldt dus alleen in Europa: kaarten en tegels kopen of afkopen, i
 | **Herstructurering** (Gilde-actie) | Gebruiken | 3 | 1 geld extra aan de bank |
 | Werktuigkundige (OK-werktuigkundige) | Kopen / afkopen | 1 | 7 geld; afkopen 5 geld |
 | Chef-Werktuigbouw (OK-chef-werktuigbouw) | Kopen / afkopen | 1 | 10 geld, of 1 pop + 1 geld; afkopen 8 geld |
-| Systeemarchitect (OK-systeemarchitect) | Kopen / afkopen | 1 | 9 geld; afkopen 7 geld. De L2-upgrade voor 8 geld blijft 8 (regel C) |
+| Systeemarchitect (OK-systeemarchitect) | Kopen / afkopen | 1 | 9 geld; afkopen 7 geld. De L2-upgrade zit in de kaartprijs (GEWIJZIGD 22-12-2026) |
 | Hoofd Onderhoud (OK-hoofd-onderhoud) | Kopen / afkopen | 1 | 7 geld; afkopen 5 geld. De korting van 2 op activaties blijft heel (regel C) |
 | De Tinkerer (OK-de-tinkerer) | Kopen / afkopen | 1 | 9 geld; afkopen 7 geld |
 | Tinkerwerkplaats (van De Tinkerer, al gebouwd) | Activeren door een geraakte speler | 1 | Geen korting: de activering kost het normale bedrag |
@@ -121,6 +121,6 @@ Uitkomst: keuze 1 ja, keuze 2 ja ("goed opgelost"), keuze 3 vervangen door regel
 Generatie 2: Hermippe ligt in laag 2. Anna en Bas hebben een biedmarkering op het Technisch Gilde; Carla niet. De afkoop (3 geld) lukt niet: Carla zegt 0 toe. In generatie 3 zijn Anna en Bas verzwakt bij het Gilde.
 
 - Anna won het Gilde in generatie 2 en heeft Noodreparatie plus twee Gilde-acties. Noodreparatie kost haar 1 geld; Versnelde Bouw maakt de bouw 1 geld duurder.
-- Bas koopt de Systeemarchitect voor 9 geld in plaats van 8 en krijgt de L2-upgrade voor de gewone 8 geld.
+- Bas koopt de Systeemarchitect voor 9 geld in plaats van 8; de L2-upgrade zit bij die prijs in.
 - Carla gebruikt dezelfde tegels en kaarten zonder verschil.
 - In statusfase stap 9 van generatie 3 gaat de verzwakkingsmarker van het factiebord.
