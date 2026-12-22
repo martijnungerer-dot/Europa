@@ -154,7 +154,7 @@ EUROPA houdt voorlopig geen formeel politiek profiel, ideologiespoor, partijbind
 
 Wetten mogen alle systemen van de kolonie raken, behalve de eventrij. Zij mogen wel de politieke afhandeling beïnvloeden nadat een eventopbrengst aan de gemeenschapspot is toegevoegd.
 
-De werking hierboven is de leidende basis. De elf wetkaarten hieronder zijn testontwerpen. Kosten, opbrengsten en modifiers blijven voorlopig; herontwerp van Politici, invloedskaarten, Juridisch Vetorecht, Wetsblokkade, de tweede plaats van de Kolonistenraad en tijdelijke wetten valt buiten deze ontwerpstap.
+De werking hierboven is de leidende basis. De elf wetkaarten hieronder zijn testontwerpen. Kosten, opbrengsten en modifiers blijven voorlopig; herontwerp van invloedskaarten, Wetsblokkade, de tweede plaats van de Kolonistenraad en tijdelijke wetten valt buiten deze ontwerpstap. GEWIJZIGD (22-12-2026): Corwin, Voran, Malbrec (Bijlage C) en Juridisch Vetorecht (Hooggerechtshof, Bijlage A) zijn aan deze procedure aangepast. Zij veranderen stemkracht of de agenda, maar starten geen eigen stemronde en blokkeren nooit een hele wet.
 
 ## 19.2 Eerste set wetkaarten
 
@@ -564,4 +564,4 @@ Rechterpositie Volledige robotisering
 
 **Voorlopige stemmodifier.** +1
 
-Uitgeputte sectoren horen uitsluitend bij de Deep Space-laagdecks en raken de eventrij niet. Zij worden uit de laagdecks verwijderd zodra deze wet wordt vervangen.
+Uitgeputte sectoren horen uitsluitend bij de Deep Space-laagdecks en raken de eventrij niet. Zij worden uit de laagdecks verwijderd zodra deze wet wordt vervangen. GEWIJZIGD (22-12-2026): er zijn 2 exemplaren, één voor laag 2 en één voor laag 3 (`U2-01` en `U3-01` in `data/hemellichamen.csv`); de Dokring krijgt er geen. Treedt de wet in werking, schud dan elke kaart in haar laagdeck. Na het trekken wordt de kaart teruggeschud in het laagdeck. Zij telt als non-kaart.

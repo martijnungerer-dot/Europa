@@ -36,3 +36,5 @@ N3-01,Laag 3,non-kaart,Noodsignaal,,0,—,,,,,,"Voeg de bovenste eventkaart toe 
 N3-02,Laag 3,non-kaart,Verloren vracht,,0,—,,,,,,Leg de bovenste ontwikkelingskaart van de stapel extra open in de kaartenrij.,test,§11
 N3-03,Laag 3,non-kaart,Stilte,,0,—,,,,,,Blanco.,test,§11
 N3-04,Laag 3,non-kaart,Stilte,,0,—,,,,,,Blanco.,test,§11
+U2-01,Laag 2,wetkaart-extra,Uitgeputte sector,,0,—,,,,,,"Deze sector is leeggehaald. Plaats geen hemellichaam; je ontdekking eindigt zonder claimmogelijkheid. Het vakje blijft leeg en je vloot blijft staan. Schud deze kaart terug in het laagdeck. (Alleen in het deck zolang WK-11, variant Volledige robotisering, geldt.)",test,§19
+U3-01,Laag 3,wetkaart-extra,Uitgeputte sector,,0,—,,,,,,"Deze sector is leeggehaald. Plaats geen hemellichaam; je ontdekking eindigt zonder claimmogelijkheid. Het vakje blijft leeg en je vloot blijft staan. Schud deze kaart terug in het laagdeck. (Alleen in het deck zolang WK-11, variant Volledige robotisering, geldt.)",test,§19
