@@ -69,20 +69,23 @@ Het Noodprotocol heeft nog geen beeld, terwijl de regels al spreken van "onderge
 
 **De ontwikkelingskaart met portret** (keuzes van jou, 22-12)
 
-- Personen krijgen een geschilderd portret met licht en schaduw, op groot formaat: ruim 40% van de kaart.
+- Personen krijgen een geschilderd portret met licht en schaduw, dat de hele kaart vult.
+- De tekst staat in bijna witte vlakken over het onderste deel van het portret. Bij lange tekst schuift het vlak verder omhoog.
+- Afkopen staat er in symbolen, zonder woord. Dunne lijnen in dof goud maken de kaart af.
 - De naam van de specialisatie vervalt. Kleur en symbool zijn genoeg.
-- Naam, voorwaarde en kosten staan samen in de gekleurde kopband. Daardoor blijft onder het portret alle ruimte over voor het effect.
+- Naam, voorwaarde en kosten staan samen in de gekleurde kopband. Zo blijft er ruimte over voor het effect.
 
-![De kaart van Dietz voor en na, en de kaart met de langste naam](beeldverhaal/7-kaart-nieuwe-kopband.png)
+![Jouw oude kaart, de vorige versie en de gekozen mengvorm](beeldverhaal/8-kaart-mengvorm.png)
 
 De drie stijlen waaruit je het portret koos, staan in `beeldverhaal/5-kaart-drie-versies.png`.
 
 Zo blijft het spel licht en rustig, ook met 51 beelden. Dit zijn **voorstellen**:
 
-- Het portret blijft in zijn eigen vak. De kopband en het tekstvlak blijven licht. Op het portret staat alleen het factiemerk, rechtsonder.
-- Alle portretten hebben dezelfde uitsnede (hoofd en schouders), dezelfde lichtrichting en een eenvoudige achtergrond in de kleur van het spoor.
+- De kopband en de tekstvlakken blijven licht. Het factiemerk staat rechtsboven op het portret.
+- Het goud van de lijnen is doffer dan het goud dat "hoofdactie" betekent, zodat een lijn nooit op een signaal lijkt.
+- Alle portretten hebben dezelfde uitsnede (tot de heupen, met een rustig onderste deel voor de tekst), dezelfde lichtrichting en een eenvoudige achtergrond in de kleur van het spoor.
 - Vijf kaarten tonen geen enkele persoon: Contractarbeiders, Verstekelingen, Pioniersfamilie en Raadsdelegatie worden een groepje, Cryo-transport 'Aurora' een schip.
-- Bij het grote portret past de tekst op 49 van de 51 kaarten bij de kleinste leesbare letter. Alleen Tycoon Vashti en Verkenner Solveig vragen een kortere tekst. Chef-Werktuigbouw kost 9 geld of 1 populatie en heeft dus een dubbele prijs nodig in de kopband.
+- De tekst past op 46 van de 51 kaarten in de gewone letter. Premiejager Onyx en Koerier Renn passen met een iets kleinere letter; De Tinkerer, Tycoon Vashti en Verkenner Solveig vragen een kortere tekst. Chef-Werktuigbouw kost 9 geld of 1 populatie en heeft dus een dubbele prijs nodig in de kopband.
 
 ## 4. Kleur, vorm en letter
 
@@ -94,7 +97,7 @@ Elke kleur heeft één taak, en elke betekenis heeft ook een vorm. De precieze w
 | Signalen | Helder, alleen als er iets kan of gebeurt | Goud = hoofdactie, groenblauw = gridactie, rood = verval en aanval, groen = geschenk, violet = Safe Haven |
 | Families | Vol en krachtig | Halden blauw, Orsini roze, Marek oranje, Lindqvist paars, Sarra grafiet |
 | Facties | Gedempt | Corporatie zandgoud, Denktank grijsblauw, Kolonistenraad zachtgroen, Prospecteerders koper, Technisch Gilde lila |
-| Ontwikkelingskaarten | Licht: gekleurde kopband, portret in een eigen vak | Geld geel, technologie lichtblauw, Deep Space indigo, invloed wijnrood, populatie groen |
+| Ontwikkelingskaarten | Licht: gekleurde kopband, portret over de hele kaart | Geld geel, technologie lichtblauw, Deep Space indigo, invloed wijnrood, populatie groen |
 
 - **Vormen:** rond is iets dat je uitgeeft, een zeshoek is iets dat je ontwikkelt.
 - **Iconen:** eenvoudige lijntekeningen, allemaal even dik, leesbaar op 4 mm.
@@ -142,9 +145,9 @@ Wat je wilt overnemen van de kaart en de iconen die in Elyx zijn gemaakt, is een
 
 Geef deze tekst mee aan iedere AI, tekenaar of drukker die iets voor Europa maakt:
 
-> Europa is een strategisch bordspel over families die een kolonie bouwen onder het ijs van Jupiters maan Europa. Het bord is licht en rustig. Het verhaal zit op de achtergrond, het spel staat vooraan. Denk aan één doorsnede: onderin blauwgroen water met koepels in dunne lijnen, daarboven bijna wit ijs, en daarboven de ruimte, die donkerder wordt naarmate je verder van huis bent. Alleen de verre lagen van het grid zijn donker; kaarten zijn altijd wit met een gekleurde kopband.
+> Europa is een strategisch bordspel over families die een kolonie bouwen onder het ijs van Jupiters maan Europa. Het bord is licht en rustig. Het verhaal zit op de achtergrond, het spel staat vooraan. Denk aan één doorsnede: onderin blauwgroen water met koepels in dunne lijnen, daarboven bijna wit ijs, en daarboven de ruimte, die donkerder wordt naarmate je verder van huis bent. Alleen de verre lagen van het grid zijn donker; kaarten zijn licht, met een gekleurde kopband en lichte tekstvlakken.
 >
-> Gebruik voor bord en iconen vlakke vormen en eenvoudige lijnen. Personen op ontwikkelingskaarten krijgen een portret met licht en schaduw, in een eigen vak; de rest van de kaart blijft licht. Goud, groenblauw, rood en groen zijn signalen en nooit versiering. Families hebben volle kleuren, facties gedempte. Elke kleur krijgt ook een symbool. Letter: Barlow. Scherm en papier zijn gelijk.
+> Gebruik voor bord en iconen vlakke vormen en eenvoudige lijnen. Personen op ontwikkelingskaarten krijgen een staand portret met licht en schaduw over de hele kaart, met de tekst in bijna witte vlakken. Goud, groenblauw, rood en groen zijn signalen en nooit versiering. Families hebben volle kleuren, facties gedempte. Elke kleur krijgt ook een symbool. Letter: Barlow. Scherm en papier zijn gelijk.
 >
 > Niet doen: een donker thema, neon of gloed, fotorealistische achtergronden achter tekst, de beeldstijl van Dune: Imperium of versiering die op een signaal lijkt.
 

@@ -13,7 +13,7 @@
 | `ontwerp/digitaal-bord/designsysteem.md` | De afspraken: kleuren, letters, iconen, opbouw per kaarttype, toestanden, bediening, schermindeling, fysiek spel |
 | `ontwerp/digitaal-bord/designsysteem.html` | Voorbeeldblad van het designsysteem; open in een browser |
 | `ontwerp/digitaal-bord/designsysteem-tokens.json` | Dezelfde kleuren, letters en maten als gegevens, voor tools en code |
-| `ontwerp/digitaal-bord/beeldverhaal/` | Overzichtstekening (0), vier schetsen van het beeldverhaal per module en een kaart in drie versies (5), een proefportret op de kaart (6) en de kaart met de nieuwe kopband (7), als PNG, met de bron in `bron/` |
+| `ontwerp/digitaal-bord/beeldverhaal/` | Overzichtstekening (0), vier schetsen van het beeldverhaal per module en een kaart in drie versies (5), een proefportret op de kaart (6), de kaart met de nieuwe kopband (7) en de gekozen kaart (8), als PNG, met de bron in `bron/` |
 | `ontwerp/digitaal-bord/portretten-proefopdracht.md` | Tekst om proefportretten te laten maken door een beeld-AI, en wat de eerste proef leerde |
 | `ontwerp/digitaal-bord/mockup.html` | Klikbare mockup van het digitale bord (bediening en schermopbouw; nog in de oude, donkere kleuren) |
 | `ontwerp/digitaal-bord/voorstel.md` | Techniek en opbouw van het digitale bord (regelmotor, hot seat, ongedaan maken) |

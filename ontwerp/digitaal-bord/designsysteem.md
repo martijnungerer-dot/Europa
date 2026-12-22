@@ -71,7 +71,7 @@ Waarom twee families een andere kleur krijgen: in de mockup lijkt Orsini (goud) 
 
 **Lagen van het grid** (GEWIJZIGD 21-12-2026, Martijn koos optie C uit de schetsen in `beeldverhaal/`): hoe verder van Europa, hoe donkerder. Dokring `#dbe5f0` (licht), Strategische Zone `#5a6aa6`, Wilde Grens `#1b2150` (diep nachtblauw). De kaarten op het grid blijven wit en leesbaar. Dit is de enige plek waar het bord donker wordt; de diepte laat ook zien hoe ver een actie reikt.
 
-**Ontwikkelingskaarten** krijgen een gekleurde kopband per spoor (besluit 21-12-2026); het midden blijft wit. Acht specialisaties, vijf kleuren, onderscheiden door een symbool:
+**Ontwikkelingskaarten** krijgen een gekleurde kopband per spoor (besluit 21-12-2026); de tekstvlakken zijn bijna wit. Acht specialisaties, vijf kleuren, onderscheiden door een symbool:
 
 | Spoor | Kopband licht / donker | Specialisaties |
 |---|---|---|
@@ -144,7 +144,7 @@ Alle kaarten volgen dezelfde vijf zones. Niet elke kaart gebruikt ze allemaal.
 
 | Kaarttype | Vorm (digitaal en fysiek) | Wat waar staat |
 |---|---|---|
-| **Ontwikkelingskaart** | staand, 63 × 88 mm | ① kopband in de spoorkleur met het symbool van de specialisatie, naam, voorwaarde (bijv. T ≥ 3) en prijs in een gouden munt; ② portret; ③ factiemerk rechtsonder op het portret; ④ effect en tokens; ⑤ links de afkoopstrook (prijs min 2 → bonus), rechts een vervalstrip in rood met schuine streep of een geschenkstrip in groen met plus. Geen strip als de kaart geen verval heeft. |
+| **Ontwikkelingskaart** | staand, 63 × 88 mm | ① kopband in de spoorkleur met het symbool van de specialisatie, naam, voorwaarde (bijv. T ≥ 3) en prijs in een gouden munt; ② staand portret over de hele kaart; ③ factiemerk rechtsboven op het portret; ④ in een bijna wit vlak over het portret: effect en tokens; ⑤ links de afkoopstrook in symbolen (prijs min 2 → bonus), rechts een vervalstrip in rood met schuine streep of een geschenkstrip in groen met plus. Geen strip als de kaart geen verval heeft. |
 | **Eventkaart** | liggend, 88 × 63 mm | ① deck (Fase I, II, III); ② naam; rechts groot de waarde in een gouden munt met een pijl naar de pot; ④ effect, als het er een is. De actieve kaart op de tijdlijn heeft een gouden rand. |
 | **Factie** | staand, 63 × 88 mm | Brede band in de factiekleur met symbool en naam; daaronder de assen (bijv. "Technologie en invloed"); dan de beloningen per plaats (1e, 2e, 3e) als drie regels; onderaan de biedmunten 1, 3 en 5. |
 | **Infrastructuurtegel** | vierkant, 50 × 50 mm | Links een verticale strook met het level (L1 tot L4); ② naam; ③ bouwprijs en voorwaarde; ④ actie (met de activeringsprijs in een P- of geldicoon) of effect voor de kolonie; ⑤ factiemerk en het token dat bouwen oplevert. Een tegel die nog niet gebouwd is, staat op 55 % dekking. Eigenaar: een rondje in de familiekleur rechtsboven. |
