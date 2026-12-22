@@ -32,7 +32,7 @@ Je wilt een bord dat er aantrekkelijk en rustig uitziet, waarop het verhaal op d
 | "Het grid mag wel klassieke sci-fi deep space-kleuren hebben." | Nachtblauw en sterren horen op het grid. |
 | "Kaarten zou ik graag mee laten kleuren met hun specialisaties." | De kleur van de kopband vertelt wat voor kaart het is. |
 | "Ik denk dat het symbool en de kleur genoeg is." | Geen woord voor de specialisatie; naam, kosten en voorwaarde staan in de kopband. |
-| Gekozen uit drie versies: "C: portret" | Personen op ontwikkelingskaarten krijgen een gezicht, met licht en schaduw. |
+| "Dit is de fotorealistische kwaliteit die ik zoek." | Portretten op ontwikkelingskaarten zijn fotorealistisch. |
 | "Uitleg is enkel wat het doet in het spel. Houd dit kort." | Weinig tekst op bord en kaart. |
 | Over Dire Wolf: "Ik had het niet over het design en de vibe." | Dune: Imperium is een voorbeeld voor de bediening, niet voor het uiterlijk. |
 
@@ -69,19 +69,20 @@ Het Noodprotocol heeft nog geen beeld, terwijl de regels al spreken van "onderge
 
 **De ontwikkelingskaart met portret** (keuzes van jou, 22-12)
 
-- Personen krijgen een geschilderd portret met licht en schaduw, dat de hele kaart vult.
+- Personen krijgen een fotorealistisch portret dat de hele kaart vult. Het portret van Dietz hieronder is het voorbeeld voor de reeks.
 - De tekst staat in bijna witte vlakken over het onderste deel van het portret. Bij lange tekst schuift het vlak verder omhoog.
 - Afkopen staat er in symbolen, zonder woord. Dunne lijnen in dof goud maken de kaart af.
 - De naam van de specialisatie vervalt. Kleur en symbool zijn genoeg.
 - Naam, voorwaarde en kosten staan samen in de gekleurde kopband. Zo blijft er ruimte over voor het effect.
 
-![Jouw oude kaart, de vorige versie en de gekozen mengvorm](beeldverhaal/8-kaart-mengvorm.png)
+![Dietz geschilderd, fotorealistisch en met een lange tekst](beeldverhaal/9-kaart-fotorealistisch.png)
 
 De drie stijlen waaruit je het portret koos, staan in `beeldverhaal/5-kaart-drie-versies.png`.
 
 Zo blijft het spel licht en rustig, ook met 51 beelden. Dit zijn **voorstellen**:
 
 - De kopband en de tekstvlakken blijven licht. Het factiemerk staat rechtsboven op het portret.
+- De achtergrond van een portret is liefst lichter dan die van Dietz, zodat negen kaarten naast elkaar niet te zwaar worden. In het beeld staan geen letters.
 - Het goud van de lijnen is doffer dan het goud dat "hoofdactie" betekent, zodat een lijn nooit op een signaal lijkt.
 - Alle portretten hebben dezelfde uitsnede (tot de heupen, met een rustig onderste deel voor de tekst), dezelfde lichtrichting en een eenvoudige achtergrond in de kleur van het spoor.
 - Vijf kaarten tonen geen enkele persoon: Contractarbeiders, Verstekelingen, Pioniersfamilie en Raadsdelegatie worden een groepje, Cryo-transport 'Aurora' een schip.
@@ -133,7 +134,7 @@ Op deze punten spreekt het ontwerp zichzelf tegen. De adviezen zijn voorstellen.
 
 De eerste vraag bepaalt het meest hoe de kaarten eruit gaan zien.
 
-1. **Wie of wat maakt de portretten?** Een beeld-AI is snel en goedkoop, een tekenaar geeft meer eenheid en eigenheid maar kost meer. Advies: eerst drie proefportretten met een beeld-AI om de stijl te vinden, en pas daarna kiezen wie de hele reeks maakt. De opdracht daarvoor staat klaar in `portretten-proefopdracht.md`.
+1. **Wie of wat maakt de portretten?** Een beeld-AI is snel en goedkoop, een tekenaar geeft meer eenheid en eigenheid maar kost meer. Advies: nog twee proefportretten met een beeld-AI (Kesh en Voss) om te zien of het één reeks wordt, en pas daarna kiezen wie de rest maakt. De opdracht daarvoor staat klaar in `portretten-proefopdracht.md`.
 2. **Klopt de opbouw van de missie?** Zie het advies in paragraaf 6.
 3. **Zijn lamp, kompas en moersleutel goed** voor Denktank, Prospecteerders en Technisch Gilde? Advies: ja, met een nieuw getekende moersleutel.
 4. **Is de buitenrand licht of donker?** Je noemde eerst de donkerheid van de ruimte en later de kleur van de Dokring. Dit document volgt het laatste: licht.
@@ -147,9 +148,9 @@ Geef deze tekst mee aan iedere AI, tekenaar of drukker die iets voor Europa maak
 
 > Europa is een strategisch bordspel over families die een kolonie bouwen onder het ijs van Jupiters maan Europa. Het bord is licht en rustig. Het verhaal zit op de achtergrond, het spel staat vooraan. Denk aan één doorsnede: onderin blauwgroen water met koepels in dunne lijnen, daarboven bijna wit ijs, en daarboven de ruimte, die donkerder wordt naarmate je verder van huis bent. Alleen de verre lagen van het grid zijn donker; kaarten zijn licht, met een gekleurde kopband en lichte tekstvlakken.
 >
-> Gebruik voor bord en iconen vlakke vormen en eenvoudige lijnen. Personen op ontwikkelingskaarten krijgen een staand portret met licht en schaduw over de hele kaart, met de tekst in bijna witte vlakken. Goud, groenblauw, rood en groen zijn signalen en nooit versiering. Families hebben volle kleuren, facties gedempte. Elke kleur krijgt ook een symbool. Letter: Barlow. Scherm en papier zijn gelijk.
+> Gebruik voor bord en iconen vlakke vormen en eenvoudige lijnen. Personen op ontwikkelingskaarten krijgen een staand, fotorealistisch portret over de hele kaart, met de tekst in bijna witte vlakken. Goud, groenblauw, rood en groen zijn signalen en nooit versiering. Families hebben volle kleuren, facties gedempte. Elke kleur krijgt ook een symbool. Letter: Barlow. Scherm en papier zijn gelijk.
 >
-> Niet doen: een donker thema, neon of gloed, fotorealistische achtergronden achter tekst, de beeldstijl van Dune: Imperium of versiering die op een signaal lijkt.
+> Niet doen: een donker thema, neon of gloed, tekst direct op een foto, de beeldstijl van Dune: Imperium of versiering die op een signaal lijkt.
 
 "Vlakke vormen en eenvoudige lijnen" is akkoord (15-12); het portret is gekozen op 22-12. De lijst "Niet doen" is een voorstel, afgeleid uit de besluiten.
 
