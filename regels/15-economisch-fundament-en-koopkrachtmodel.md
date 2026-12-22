@@ -16,13 +16,13 @@ GEWIJZIGD — Elk G-ontwikkelingstoken verhoogt het spoor één stap. Inkomen wo
 
 G6 aan het einde van generatie 3 is een moeilijk maar realistisch doel: inkomen 12 is dan inzetbaar in generatie 4 en 5. G9 geeft maximaal 18 (2 × 9). De top vlakt af met stappen van 2. Geld geeft geen extra hoofdacties en omzeilt de limiet van twee persoonlijke infrastructuuraankopen niet.
 
-**Hemellichaam-opbrengsten (ordegrootte, aan de winnende speler)**
+**Hemellichaam-opbrengsten (ordegrootte, bij inname; GEWIJZIGD 20-12-2026: hemellichamen blijven liggen en geven daarna een bezettingsopbrengst, §11)**
 
 | **Laag**   | **Opbrengst speler** | **Extra**                                   |
 |------------|----------------------|---------------------------------------------|
 | **Laag 1** | ≈ 3–4 geldwaarde     | —                                           |
-| **Laag 2** | ≈ 6–8 geldwaarde     | +2 geld naar de pot                         |
-| **Laag 3** | ≈ 10–14 geldwaarde   | +2 geld naar de pot, plus unieke actiebonus |
+| **Laag 2** | ≈ 6–8 geldwaarde     | +2 geld naar de pot; daarna 2 geld per generatie bezetting |
+| **Laag 3** | ≈ 10–14 geldwaarde   | +2 geld naar de pot, plus unieke actiebonus; daarna 4 geld per generatie bezetting |
 
 Een goedkoop schip (4 geldwaarde, §11) verdient zich daarmee terug in één claim in de Dokring; een claim in laag 2 blijft winst, ook als je een goedkoop schip verliest (GEWIJZIGD 2-11-2026; oud: één schip van 8 geldwaarde in 2–3 laag-1-claims); laag 3 is de enige plek waar Deep Space écht rijk maakt.
 
@@ -30,7 +30,7 @@ Een goedkoop schip (4 geldwaarde, §11) verdient zich daarmee terug in één cla
 
 | **Investering**                        | **Kosten**            | **Geldwaarde** |
 |----------------------------------------|-----------------------|----------------|
-| **Winnende factiebieding (richtpunt)** | ± 4–5 geld            | 4–5            |
+| **Winnende factiebieding (richtpunt)** | ± 8–12 geld (GEWIJZIGD 20-12-2026, was ± 4–5) | 8–12 |
 | **Infrastructuur L1 / L2 / L3 / L4**   | 4 / 8 / 12 / 16 gw    | 4–16           |
 | **Technologiefiche L1–L4**             | 4 / 8 / 12 / 16 geld  | 4–16           |
 | **Upgrade L1–L4**                      | 9 / 16 / 20 / 28      | 9–28           |

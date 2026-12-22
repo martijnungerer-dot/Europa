@@ -35,6 +35,8 @@ Martijn heeft de eerste mockup afgekeurd en een nieuwe schermopbouw beschreven. 
 
 **Grid.** De gridopbouw in de mockup (drie breed, lagen boven elkaar met meerdere rijen) volgt §11 zoals die op 15-12-2026 is aangepast.
 
+**Toegevoegd (20-12-2026):** bij het ontdekken van een hemellichaam kiest de speler in een venster een van de twee standen (rechtop of een halve slag gedraaid, §11). Het venster toont per stand welke verbindingen open zijn. Kaarten die in beide standen gelijk zijn, slaan de vraag over.
+
 ## Waar het om gaat
 
 Martijn wil een werkend digitaal bord met familieborden, opgezet zoals Dire Wolf Digital de interface van zijn bordspelversies opzet (Dune: Imperium, Root en andere). Het gaat om de **opbouw en de bediening** van het scherm, niet om de beeldstijl. Naam, beeldtaal en kleuren blijven van Europa zelf.

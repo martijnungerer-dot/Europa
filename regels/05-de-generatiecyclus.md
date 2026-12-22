@@ -30,7 +30,7 @@ Kernprincipe: **oogsten → betalen → bouwen → opruimen.**
 
 - 3\. **Ontwikkelingskaarten** — vervaleffecten van kaarten die nog in de rij liggen worden uitgevoerd (§14) en resterende verplichte activeringen afgehandeld; daarna verlopen alle kaarten van deze generatie.
 
-- 4\. **Deep Space** — claims worden definitief; opbrengsten gaan naar speler én gemeenschapspot; geclaimde hemellichamen in laag 2 en 3 verdwijnen, hemellichamen in de Dokring blijven liggen; de claimende vloten keren terug naar de basis. Safe Havens in laag 2 en 3 verdwijnen: eerst de bijdragenronde voor de gezamenlijke afkoop, en lukt die niet, dan het verval van de kaart (§11).
+- 4\. **Deep Space** — claims worden definitief. In laag 2 en 3: bij een inname de opbrengst van de kaart en de VP naar de speler en de potwaarde naar de pot; wie een hemellichaam al de vorige generatie bezet hield, krijgt de bezettingsopbrengst (laag 2: 2 geld, laag 3: 4 geld) en opnieuw de VP op de kaart, en de pot krijgt 1 geld (GEWIJZIGD 21-12-2026). Alle hemellichamen blijven liggen en de vloten erop blijven staan; vloten die in de Dokring claimen, keren terug naar de basis (§11, GEWIJZIGD 20-12-2026). Safe Havens in laag 2 en 3 verdwijnen: eerst de bijdragenronde voor de gezamenlijke afkoop, en lukt die niet, dan het verval van de kaart (§11).
 
 - 5\. **Inkomen** — geldspoor-inkomen aan spelers; rendabele infrastructuur aan de pot; eventkaarten die na ronde 5 nog op de tijdlijn liggen, worden in volgorde afgehandeld (§14).
 
@@ -50,7 +50,7 @@ Kernprincipe: **oogsten → betalen → bouwen → opruimen.**
 
 - 8\. **Missie-uitkering** — VP volgens de barometer (§8).
 
-- 9\. Reset en voorbereiding — beschikbare P eerst precies naar de vaste voorraad; daarna ontvangt de winnaar van de Kolonistenraad +1 tijdelijke P voor de volgende biedfase. De nieuw aangenomen wet treedt nu in werking. Alle vloten keren terug naar de basis en alle resterende schade verdwijnt; bijdragescores en missiekaart worden opgeruimd; een nieuwe tijdlijn en kaartenrij worden voorbereid; beurtvolgorde wordt bepaald. Iedere familie trekt 1 invloedskaart, plus eventuele extra kaarten door speciale effecten. Handhaaf daarna de handlimiet van 5. Incentives vervallen niet (§14); alleen het plaatsingsrecht per generatie wordt hersteld.
+- 9\. Reset en voorbereiding — beschikbare P eerst precies naar de vaste voorraad; daarna ontvangt de winnaar van de Kolonistenraad +1 tijdelijke P voor de volgende biedfase. De nieuw aangenomen wet treedt nu in werking. Vloten blijven op het grid staan; elke speler mag elk van zijn vloten gratis naar de basis halen. Vloten die deze generatie in de Dokring hebben geclaimd, zijn al in stap 4 teruggekeerd (§11, GEWIJZIGD 21-12-2026; was: alle vloten keren terug, behalve vloten op een bezet hemellichaam). Alle resterende schade verdwijnt, ook bij vloten die blijven staan; bijdragescores en missiekaart worden opgeruimd; een nieuwe tijdlijn en kaartenrij worden voorbereid; beurtvolgorde wordt bepaald. Iedere familie trekt 1 invloedskaart, plus eventuele extra kaarten door speciale effecten. Handhaaf daarna de handlimiet van 5. Incentives vervallen niet (§14); alleen het plaatsingsrecht per generatie wordt hersteld.
 
 **Ontwerprationale**
 
