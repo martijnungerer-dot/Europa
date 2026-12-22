@@ -48,7 +48,7 @@
   "OK-magistraat-corwin": {"regel": "Vervang direct 1 van de 3 open wetkaarten door de bovenste van de stapel. {generatie} +2 stemkracht bij een wetstemming."},
   "OK-propagandist-ilva": {"rij": "+1 {legitimiteit} +1 {invloed}"},
   "OK-rechter-sebe": {"rij": "{generatie} {niet} {verval}", "regel": "op 1 kaart uit de rij, kies direct"},
-  "OK-senator-malbrec": {"rij": "+2 {legitimiteit}", "verval": {"regel": "Volgende generatie: elke ontdekking door een vloot: −1 {materiaal}"}},
+  "OK-senator-malbrec": {"rij": "+2 {legitimiteit}", "verval": {"regel": "Volgende generatie kost elke ontdekking door een vloot 1 {materiaal}"}},
   "OK-crisismanager-dahl": {"regel": "{generatie} Jij kiest als eerste bij het Noodprotocol.", "verval": {"regel": "Deze statusfase bescherm je alleen tegels die je deze generatie zelf activeerde."}},
   "OK-verkenner-solveig": {"rij": "+1 {schip} 2-2", "regel": "Trek 2 laag 3-kaarten, leg er 1 op een leeg vakje in laag 3 en zet dit schip (RCS Stuwers) erop, ook boven je vlootlimiet.", "verval": {"regel": "Bovenste laag 3-kaart op het lege vakje het dichtst bij het midden."}}
 }

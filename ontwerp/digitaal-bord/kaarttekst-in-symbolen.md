@@ -10,13 +10,13 @@ Alle kaarten met de volledige tekst eronder: `kaarten/ontwikkelingskaarten.html`
 
 | Soort | Aantal |
 |---|---|
-| Alleen symbolen | 12 |
-| Symbolen met een korte regel | 29 |
-| Een korte zin | 10, waarvan één (Magistraat Corwin) nog geen effect heeft |
+| Alleen symbolen | 11 |
+| Symbolen met een korte regel | 30 |
+| Een korte zin | 10 |
 
 - **Afkopen** staat op alle 51 kaarten in symbolen.
-- **Verval of geschenk** staat op 17 kaarten; op 8 daarvan volstaan symbolen.
-- **Nog open:** de tekst van Verstekelingen, Gouverneur van de Instroom, Senator Voran, Senator Malbrec en Magistraat Corwin staat zelf nog niet vast. Die kaarten zijn in de HTML gemarkeerd.
+- **Verval of geschenk** staat op 19 kaarten; op 8 daarvan volstaan symbolen.
+- **Kaartteksten:** bijgewerkt met de teksten die op 22-12-2026 zijn ingevuld (PR 52). Er staan geen kaartteksten meer open.
 
 ## Afspraken
 
