@@ -52,7 +52,7 @@
 
 ## 3. Nog open (geen besluit)
 
-- **Factiesymbolen:** Kolonistenraad = drie poppetjes, één vooraan (Martijn, 22-12). Corporatie = geslepen diamant (Martijn, 22-12). Denktank lamp, Prospecteerders kompas en Technisch Gilde moersleutel nog niet expliciet bevestigd.
+- **Factiesymbolen:** Kolonistenraad = drie poppetjes, één vooraan (Martijn, 22-12). Corporatie = geslepen diamant (Martijn, 22-12). Technisch Gilde = nieuwe moersleutel (Martijn, 22-12). Denktank lamp en Prospecteerders kompas nog niet expliciet bevestigd.
 - **Kleur van de buitenrand:** het lichte blauw van de Dokring (zo staat het in de schets) of meer het donker van de Wilde Grens. Wacht op bevestiging van Martijn.
 - **Generatieschip:** idee voor een missie (de poort wordt een schip). Hoort eerst in de Airtable-tabel "Goede ideeën", niet in het ontwerp.
 - **Mockup bijwerken** naar de lichte kleuren en het designsysteem: nog niet gedaan.

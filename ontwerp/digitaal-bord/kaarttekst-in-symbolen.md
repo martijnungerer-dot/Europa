@@ -36,7 +36,7 @@ Samengevoegd uit Martijns symbolenblad van september en de set van Claude (verde
 - **Gevolg:** Reach had ook golven en is nu een pijl door drie lagen. Het schild betekent alleen nog verdediging of Safe Haven.
 - **Stijl:** lijndikte 2, middelen in een gekleurd rondje en tokens in een zeshoek, zodat ze klein leesbaar blijven.
 
-Door Claude toegevoegd en nog niet door Martijn bekeken: geschenk (hetzelfde bakje als verval, met een plus), de voorzittershamer voor Politici in plaats van de weegschaal van Huis Orsini, en een hertekende moersleutel voor het Technisch Gilde.
+Daarna toegevoegd (22-12-2026): geschenk (hetzelfde bakje als verval, met een plus) en een hertekende moersleutel voor het Technisch Gilde, beide akkoord door Martijn. Politici krijgen een ronde tafel met poppetjes eromheen, een idee van Martijn. Een hamer hoort bij rechters, en de weegschaal is van Huis Orsini.
 
 ## Aanpassen
 

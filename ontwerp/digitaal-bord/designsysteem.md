@@ -227,7 +227,8 @@ Martijn via chat:
 Factiesymbolen (22-12-2026):
 - **De Kolonistenraad:** drie poppetjes, waarvan één vooraan (keuze van Martijn). Vervangt de koepel, die nu het beeld van de hele kolonie is.
 - **De Corporatie:** een geslepen diamant: platte bovenkant, facetten, punt naar beneden (keuze van Martijn). De silhouet verschilt van het platte ruitje voor de hoofdactie. Eerder overwogen: een muntteken in bitcoinstijl.
-- Denktank (lamp), Prospecteerders (kompas) en Technisch Gilde (moersleutel): ongewijzigd, nog niet expliciet bevestigd.
+- **Het Technisch Gilde:** moersleutel, opnieuw getekend als één dichte vorm (akkoord van Martijn).
+- Denktank (lamp) en Prospecteerders (kompas): ongewijzigd, nog niet expliciet bevestigd.
 
 ## Wat dit niet is
 

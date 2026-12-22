@@ -103,7 +103,7 @@ Elke kleur heeft één taak, en elke betekenis heeft ook een vorm. De precieze w
 - **Vormen:** rond is iets dat je uitgeeft, een zeshoek is iets dat je ontwikkelt.
 - **Iconen:** eenvoudige lijntekeningen, allemaal even dik, leesbaar op 4 mm.
 - **Families:** passer, weegschaal, komeet, zuil en duif (akkoord).
-- **Facties:** drie poppetjes voor de Kolonistenraad en een geslepen diamant voor de Corporatie (van jou); lamp, kompas en moersleutel voor de andere drie (nog niet bevestigd).
+- **Facties:** drie poppetjes voor de Kolonistenraad en een geslepen diamant voor de Corporatie (van jou); een moersleutel voor het Technisch Gilde (akkoord); lamp en kompas voor de andere twee (nog niet bevestigd).
 - **Letter:** Barlow, koppen in de smalle variant (akkoord). Je gaf aan hier geen gevoel bij te hebben, dus dit kan later nog veranderen.
 
 ## 5. Scherm en tafel
@@ -124,9 +124,9 @@ Op deze punten spreekt het ontwerp zichzelf tegen. De adviezen zijn voorstellen.
 | Punt | Waarom het schuurt | Advies |
 |---|---|---|
 | Te veel paars | Het violet van een Safe Haven is bijna gelijk aan het paars van Huis Lindqvist, en het icoon voor invloed heeft precies dat paars. | Safe Haven herkenbaar maken aan een wit schild met ijsblauwe rand; het invloedicoon in het wijnrood van het invloedspoor. |
-| Weegschaal dubbel | Hij staat voor Huis Orsini en voor de specialisatie Politici. | Orsini houdt de weegschaal; Politici krijgt een voorzittershamer. |
+| Weegschaal dubbel | Hij staat voor Huis Orsini en voor de specialisatie Politici. | Opgelost op 22-12: Orsini houdt de weegschaal; Politici krijgen een ronde tafel met poppetjes eromheen (idee van jou). |
 | Iconen leken op elkaar | Invloed, technologie en Ingenieurs zagen er alle drie uit als een zonnetje. | Opgelost op 22-12: invloed is nu golven en technologie een chip. |
-| Moersleutel onleesbaar | Het symbool van het Technisch Gilde viel in losse streepjes uiteen. | Opnieuw getekend als één dichte vorm; nog door jou te bekijken. |
+| Moersleutel onleesbaar | Het symbool van het Technisch Gilde viel in losse streepjes uiteen. | Opgelost op 22-12: opnieuw getekend als één dichte vorm (akkoord). |
 | Missie als poort | Van de zes missies gaan alleen het Ganymedes-Akkoord en het Buitenringkonvooi duidelijk naar buiten. De andere vier spelen in de kolonie. | Eén opbouw voor alle missies: links het ijs, rechts het doel. De poort alleen bij missies die naar buiten gaan. |
 | Mockup loopt achter | De klikbare mockup heeft nog de oude, donkere kleuren. | Bijwerken zodra deze context klopt. |
 
@@ -136,7 +136,7 @@ De eerste vraag bepaalt het meest hoe de kaarten eruit gaan zien.
 
 1. **Wie of wat maakt de portretten?** Een beeld-AI is snel en goedkoop, een tekenaar geeft meer eenheid en eigenheid maar kost meer. Advies: nog twee proefportretten met een beeld-AI (Kesh en Voss) om te zien of het één reeks wordt, en pas daarna kiezen wie de rest maakt. De opdracht daarvoor staat klaar in `portretten-proefopdracht.md`.
 2. **Klopt de opbouw van de missie?** Zie het advies in paragraaf 6.
-3. **Zijn lamp, kompas en moersleutel goed** voor Denktank, Prospecteerders en Technisch Gilde? Advies: ja, met een nieuw getekende moersleutel.
+3. **Zijn lamp en kompas goed** voor Denktank en Prospecteerders? Advies: ja.
 4. **Is de buitenrand licht of donker?** Je noemde eerst de donkerheid van de ruimte en later de kleur van de Dokring. Dit document volgt het laatste: licht.
 5. **Mag het generatieschip naar "Goede ideeën"?** Het staat nog nergens in de regels. Advies: ja.
 

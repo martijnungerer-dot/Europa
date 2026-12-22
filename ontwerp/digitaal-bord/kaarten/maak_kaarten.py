@@ -21,7 +21,7 @@ SPOREN = [
     ("Geld", "#f3e7bd", "#7d6110", {"Magnaten": "geld"}),
     ("Technologie", "#d6ebf4", "#1d6a8c", {"Ingenieurs": "tandwiel", "Wetenschappers": "kolf"}),
     ("Deep Space", "#dde1f4", "#34408a", {"Kapiteins & Piraten": "anker", "Commandanten": "zwaarden"}),
-    ("Invloed", "#f0dbe5", "#86365e", {"Politici": "hamer", "Diplomaten": "envelop"}),
+    ("Invloed", "#f0dbe5", "#86365e", {"Politici": "tafel", "Diplomaten": "envelop"}),
     ("Populatie", "#dcedd8", "#3a6e34", {"Kolonisten": "huis"}),
 ]
 FACTIES = {
