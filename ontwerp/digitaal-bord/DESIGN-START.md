@@ -3,16 +3,17 @@
 **Voor wie:** Martijn, en iedere AI die aan het ontwerp van Europa werkt, ook de agent in Elyx.
 **Stand:** 22-12-2026. Alles hieronder is een voorstel in `ontwerp/`; besluiten van Martijn staan erbij met datum. Leidend voor de spelregels blijft `regels/`, voor de kaartinhoud `data/`.
 
-**Lees eerst:** `WERKAFSPRAKEN.md` (hoe we werken) en daarna dit bestand.
+**Lees eerst:** `WERKAFSPRAKEN.md` (hoe we werken), daarna `visuele-context.md` (wat Europa wil uitstralen) en dan dit bestand.
 
 ## 1. Waar alles staat
 
 | Bestand | Wat het is |
 |---|---|
+| `ontwerp/digitaal-bord/visuele-context.md` | Het grote plaatje: het verhaal, wat Martijn wil, wat nog schuurt, en een korte briefing om mee te geven |
 | `ontwerp/digitaal-bord/designsysteem.md` | De afspraken: kleuren, letters, iconen, opbouw per kaarttype, toestanden, bediening, schermindeling, fysiek spel |
 | `ontwerp/digitaal-bord/designsysteem.html` | Voorbeeldblad van het designsysteem; open in een browser |
 | `ontwerp/digitaal-bord/designsysteem-tokens.json` | Dezelfde kleuren, letters en maten als gegevens, voor tools en code |
-| `ontwerp/digitaal-bord/beeldverhaal/` | Vier schetsen van het beeldverhaal per module (PNG), met de bron in `bron/` |
+| `ontwerp/digitaal-bord/beeldverhaal/` | Overzichtstekening (0) en vier schetsen van het beeldverhaal per module (PNG), met de bron in `bron/` |
 | `ontwerp/digitaal-bord/mockup.html` | Klikbare mockup van het digitale bord (bediening en schermopbouw; nog in de oude, donkere kleuren) |
 | `ontwerp/digitaal-bord/voorstel.md` | Techniek en opbouw van het digitale bord (regelmotor, hot seat, ongedaan maken) |
 | `BESLUITEN.md` | Alle genomen besluiten |
@@ -55,6 +56,8 @@
 - **Illustraties:** wie en in welke stijl, nog niet gekozen.
 
 ## 4. Verder werken in Elyx
+
+**Vervallen (22-12-2026):** Martijn heeft Elyx geprobeerd en gaat er niet mee verder. Het ontwerpwerk loopt via Claude. De tekst hieronder blijft staan ter informatie.
 
 Elyx is een ontwerpprogramma dat ontwerpen als tekstbestanden (`.elyx`) in de repository bewaart. Wat hieronder staat komt uit de documentatie van Elyx en is nog niet getest met deze repository.
 
