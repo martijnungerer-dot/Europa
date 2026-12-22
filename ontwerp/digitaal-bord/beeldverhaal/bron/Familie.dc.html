@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Familiebord en missie</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&amp;family=Barlow+Semi+Condensed:wght@600;700&amp;display=swap">
+<style>
+body{margin:0}
+.lbl{font-family:'Barlow Semi Condensed',sans-serif;font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+</style>
+</helmet>
+<div style="width:1200px;height:560px;box-sizing:border-box;padding:32px 40px;background:#e9eef2;font-family:Barlow,sans-serif;color:#14202c;display:flex;flex-direction:column;gap:18px">
+  <div>
+    <h1 style="margin:0;font-family:'Barlow Semi Condensed',sans-serif;font-weight:700;font-size:30px">Familiebord en missie</h1>
+    <p style="margin:4px 0 0;font-size:14px;color:#5b6f80">Het familiebord is je eigen homestead onder water. De missie is een poort naar buiten: van het ijs de ruimte in.</p>
+  </div>
+  <div style="display:flex;gap:32px;align-items:flex-start">
+
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <span class="lbl" style="color:#5b6f80">Familiebord · eigen homestead</span>
+      <div style="position:relative;width:600px;height:423px;border-radius:10px;overflow:hidden;border:1px solid #c7d3dd;background:linear-gradient(180deg,#ffffff 0%,#e8f3f2 55%,#d3e8e5 100%)">
+        <svg aria-hidden="true" width="600" height="423" viewBox="0 0 600 423" style="position:absolute;inset:0;opacity:{{domeOpacity}}">
+          <g fill="none" stroke="#2f8c86" stroke-width="1.5">
+            <path d="M330 400 A135 150 0 0 1 600 400"/>
+            <path d="M360 400 A105 118 0 0 1 570 400" stroke-dasharray="3 6"/>
+            <path d="M465 250 L465 400 M395 285 L420 400 M535 285 L510 400"/>
+            <path d="M300 385 L330 385 M300 400 L330 400"/>
+            <path d="M0 405 L600 405"/>
+          </g>
+          <path d="M465 250 L465 225 L488 232 L465 239" fill="{{familie}}" stroke="none"/>
+        </svg>
+        <div style="position:relative;height:54px;background:{{familie}};display:flex;align-items:center;gap:10px;padding:0 16px;color:#fff">
+          <span style="font-family:'Barlow Semi Condensed',sans-serif;font-weight:700;font-size:22px">Huis Halden</span>
+          <span style="font-size:13px;opacity:.9">Ingenieur</span>
+          <span style="margin-left:auto;font-family:'Barlow Semi Condensed',sans-serif;font-weight:700;font-size:20px">VP 0</span>
+        </div>
+        <div style="position:relative;display:flex;gap:18px;padding:14px 16px">
+          <div style="display:flex;flex-direction:column;gap:8px;width:90px">
+            <span class="lbl" style="color:#5b6f80">Middelen</span>
+            <sc-for list="{{middelen}}" as="m" hint-placeholder-count="5">
+              <div style="display:flex;align-items:center;gap:6px;font-size:12px"><span style="width:22px;height:22px;border-radius:11px;background:#fff;border:1.5px solid #5b6f80"></span>{{m}}</div>
+            </sc-for>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;width:250px">
+            <span class="lbl" style="color:#5b6f80">Sporen</span>
+            <sc-for list="{{sporen}}" as="s" hint-placeholder-count="4">
+              <div style="display:flex;align-items:center;gap:4px">
+                <span style="width:16px;font-family:'Barlow Semi Condensed',sans-serif;font-weight:700;font-size:13px">{{s}}</span>
+                <sc-for list="{{hex}}" as="h" hint-placeholder-count="9">
+                  <svg aria-hidden="true" width="22" height="24" viewBox="0 0 22 24"><path d="M11 1 L21 6.5 L21 17.5 L11 23 L1 17.5 L1 6.5 Z" fill="#fff" stroke="{{h.rand}}" stroke-width="1.5"/></svg>
+                </sc-for>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <p style="position:absolute;left:16px;bottom:22px;width:300px;margin:0;font-size:12px;line-height:1.45;color:#1d6d68">Rechtsonder je eigen koepel, met een sluis naar de gang. Het vlaggetje heeft de familiekleur. Elke familie krijgt dezelfde vorm in haar eigen kleur.</p>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px;flex:1">
+      <span class="lbl" style="color:#5b6f80">Missie · poort naar buiten</span>
+      <div style="position:relative;height:250px;border-radius:10px;overflow:hidden;border:1px solid #c7d3dd;background:linear-gradient(90deg,#f6f8fa 0%,#dbe5f0 35%,#5a6aa6 70%,#1b2150 100%)">
+        <svg aria-hidden="true" width="460" height="250" viewBox="0 0 460 250" style="position:absolute;right:0;top:0">
+          <ellipse cx="380" cy="125" rx="52" ry="92" fill="none" stroke="#d3daf5" stroke-width="3"/>
+          <ellipse cx="380" cy="125" rx="40" ry="76" fill="none" stroke="#8f9ce0" stroke-width="1" stroke-dasharray="2 5"/>
+          <g fill="#ffffff"><circle cx="420" cy="40" r="1.5"/><circle cx="440" cy="190" r="1"/><circle cx="330" cy="30" r="1"/><circle cx="445" cy="95" r="1.2"/></g>
+        </svg>
+        <div style="position:relative;padding:14px 16px;display:flex;flex-direction:column;gap:12px">
+          <span style="font-family:'Barlow Semi Condensed',sans-serif;font-weight:700;font-size:20px">Het Buitenringkonvooi</span>
+          <div style="display:flex;gap:8px">
+            <sc-for list="{{vakjes}}" as="v" hint-placeholder-count="4">
+              <div style="width:44px;height:44px;border-radius:7px;background:#ffffffe6;border:1px solid #9aa6d0"></div>
+            </sc-for>
+          </div>
+          <span style="font-size:12px;color:#2b3a78">Bijdragevakjes lopen als stappen naar de poort.</span>
+        </div>
+      </div>
+      <p style="margin:0;font-size:13px;line-height:1.5">Elke missie krijgt dezelfde opbouw: links het ijs (wat de kolonie inlegt), rechts het doel buiten Europa. Bij een missie over een generatieschip wordt de poort een schip; bij een akkoord met Ganymedes de maan zelf.</p>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"familie":{"editor":"color","default":"#2f86c0","options":["#2f86c0","#cc4790","#d9661a","#7a62c8","#3b4450"],"section":"Sfeer"},"domeOpacity":{"editor":"range","min":0,"max":1,"step":0.05,"default":0.4,"section":"Sfeer"},"$preview":{"width":1200,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const hex = Array.from({ length: 9 }, (_, i) => ({ rand: [3, 5, 7, 8].includes(i) ? '#a8740f' : '#9fb1bf' }));
+    return {
+      familie: this.props.familie ?? '#2f86c0',
+      domeOpacity: this.props.domeOpacity ?? 0.4,
+      middelen: ['Geld', 'Materialen', 'Populatie', 'Invloed', 'Legitimiteit'],
+      sporen: ['G', 'T', 'D', 'I'],
+      hex,
+      vakjes: [1, 2, 3, 4]
+    };
+  }
+}
+</script>
+</body>
+</html>
