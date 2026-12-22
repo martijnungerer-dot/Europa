@@ -2,6 +2,10 @@
 
 Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovenaan. Voorstellen die nog niet zijn bevestigd staan onder "Openstaande voorstellen".
 
+## 2026-12-22
+
+- **Ontwikkelingskaarten krijgen een portret.** Personen op ontwikkelingskaarten krijgen een beeld met licht en schaduw (versie C), in plaats van alleen een symbool (A) of een lijntekening (B). Wie of wat de portretten maakt, is nog open. Vergelijking in `ontwerp/digitaal-bord/beeldverhaal/5-kaart-drie-versies.png`; uitwerking in `ontwerp/digitaal-bord/visuele-context.md`, paragraaf 3. Gekozen door Martijn via chat.
+
 ## 2026-12-21
 
 - **Vloten blijven staan in stap 9 (TESTBASELINE).** Vloten keren aan het einde van de generatie niet meer verplicht terug naar de basis; in stap 9 mag elke speler elk van zijn vloten gratis terughalen. Vloten die in de Dokring claimen, keren in stap 4 verplicht terug. Reden: met de verplichte terugkeer haalt een vloot met snelheid 1 de achterste rij van laag 3 nooit (6 stappen, 5 gridacties per generatie), en het was inconsistent met bezet houden. In de testpartij letten op blijvende blokkades op lege vakjes. Verwerkt in §5 en §11. Onderbouwing in `ontwerp/voorstel-hemellichamen-bezet-houden.md`, paragraaf 8. Gekozen door Martijn via chat.

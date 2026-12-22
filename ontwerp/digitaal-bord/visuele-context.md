@@ -31,6 +31,7 @@ Je wilt een bord dat er aantrekkelijk en rustig uitziet, waarop het verhaal op d
 | "Blauwgroenig onderwater-koepelhabitat op de achtergrond, maar niet heel prominent." | De koepels zijn dunne lijnen achter de kaarten. |
 | "Het grid mag wel klassieke sci-fi deep space-kleuren hebben." | Nachtblauw en sterren horen op het grid. |
 | "Kaarten zou ik graag mee laten kleuren met hun specialisaties." | De kleur van de kopband vertelt wat voor kaart het is. |
+| Gekozen uit drie versies: "C: portret" | Personen op ontwikkelingskaarten krijgen een gezicht, met licht en schaduw. |
 | "Uitleg is enkel wat het doet in het spel. Houd dit kort." | Weinig tekst op bord en kaart. |
 | Over Dire Wolf: "Ik had het niet over het design en de vibe." | Dune: Imperium is een voorbeeld voor de bediening, niet voor het uiterlijk. |
 
@@ -65,6 +66,19 @@ Het Noodprotocol heeft nog geen beeld, terwijl de regels al spreken van "onderge
 
 ![Schets van de kaarten](beeldverhaal/3-kaarten.png)
 
+**Portretten op de ontwikkelingskaarten** (gekozen door jou, 22-12)
+
+Personen op ontwikkelingskaarten krijgen een portret met licht en schaduw: versie C hieronder. De schets toont de plek en de sfeer, niet de uiteindelijke kwaliteit.
+
+![Dezelfde kaart met alleen een symbool, een lijntekening en een portret](beeldverhaal/5-kaart-drie-versies.png)
+
+Zo blijft het spel licht en rustig, ook met 51 beelden. Dit zijn **voorstellen**:
+
+- Het portret blijft in zijn eigen vak. De kopband en het tekstvlak blijven licht, en er staat nooit tekst op het beeld.
+- Alle portretten hebben dezelfde uitsnede (hoofd en schouders), dezelfde lichtrichting en een eenvoudige achtergrond in de kleur van het spoor.
+- Vijf kaarten tonen geen enkele persoon: Contractarbeiders, Verstekelingen, Pioniersfamilie en Raadsdelegatie worden een groepje, Cryo-transport 'Aurora' een schip.
+- In deze proefopmaak past de tekst op 49 van de 51 kaarten bij de kleinste leesbare letter. Alleen Tycoon Vashti en Verkenner Solveig vragen een kortere tekst.
+
 ## 4. Kleur, vorm en letter
 
 Elke kleur heeft één taak, en elke betekenis heeft ook een vorm. De precieze waarden staan in `designsysteem-tokens.json`.
@@ -75,7 +89,7 @@ Elke kleur heeft één taak, en elke betekenis heeft ook een vorm. De precieze w
 | Signalen | Helder, alleen als er iets kan of gebeurt | Goud = hoofdactie, groenblauw = gridactie, rood = verval en aanval, groen = geschenk, violet = Safe Haven |
 | Families | Vol en krachtig | Halden blauw, Orsini roze, Marek oranje, Lindqvist paars, Sarra grafiet |
 | Facties | Gedempt | Corporatie zandgoud, Denktank grijsblauw, Kolonistenraad zachtgroen, Prospecteerders koper, Technisch Gilde lila |
-| Ontwikkelingskaarten | Licht, alleen de kopband | Geld geel, technologie lichtblauw, Deep Space indigo, invloed wijnrood, populatie groen |
+| Ontwikkelingskaarten | Licht: gekleurde kopband, portret in een eigen vak | Geld geel, technologie lichtblauw, Deep Space indigo, invloed wijnrood, populatie groen |
 
 - **Vormen:** rond is iets dat je uitgeeft, een zeshoek is iets dat je ontwikkelt.
 - **Iconen:** eenvoudige lijntekeningen, allemaal even dik, leesbaar op 4 mm.
@@ -109,12 +123,9 @@ Op deze punten spreekt het ontwerp zichzelf tegen. De adviezen zijn voorstellen.
 
 ## 7. Nog te kiezen
 
-De eerste vraag bepaalt het meest hoe het spel gaat voelen.
+De eerste vraag bepaalt het meest hoe de kaarten eruit gaan zien.
 
-1. **Krijgen kaarten een tekening?** Er zijn 51 ontwikkelingskaarten, vooral personen, maar de kaart heeft nu geen plek voor beeld. Mogelijk zijn alleen een symbool, een eenvoudige lijntekening in de stijl van de koepels, of een geschilderd portret. Advies: de lijntekening. Die past bij de rustige stijl en is voor 51 kaarten haalbaar. In deze proefopmaak past de tekst op 49 van de 51 kaarten bij de kleinste leesbare letter; alleen Tycoon Vashti en Verkenner Solveig vragen dan een kortere tekst.
-
-   ![Dezelfde kaart met alleen een symbool, een lijntekening en een portret](beeldverhaal/5-kaart-drie-versies.png)
-
+1. **Wie of wat maakt de portretten?** Een beeld-AI is snel en goedkoop, een tekenaar geeft meer eenheid en eigenheid maar kost meer. Advies: eerst drie proefportretten met een beeld-AI om de stijl te vinden, en pas daarna kiezen wie de hele reeks maakt. De opdracht daarvoor staat klaar in `portretten-proefopdracht.md`.
 2. **Klopt de opbouw van de missie?** Zie het advies in paragraaf 6.
 3. **Zijn lamp, kompas en moersleutel goed** voor Denktank, Prospecteerders en Technisch Gilde? Advies: ja, met een nieuw getekende moersleutel.
 4. **Is de buitenrand licht of donker?** Je noemde eerst de donkerheid van de ruimte en later de kleur van de Dokring. Dit document volgt het laatste: licht.
@@ -128,11 +139,11 @@ Geef deze tekst mee aan iedere AI, tekenaar of drukker die iets voor Europa maak
 
 > Europa is een strategisch bordspel over families die een kolonie bouwen onder het ijs van Jupiters maan Europa. Het bord is licht en rustig. Het verhaal zit op de achtergrond, het spel staat vooraan. Denk aan één doorsnede: onderin blauwgroen water met koepels in dunne lijnen, daarboven bijna wit ijs, en daarboven de ruimte, die donkerder wordt naarmate je verder van huis bent. Alleen de verre lagen van het grid zijn donker; kaarten zijn altijd wit met een gekleurde kopband.
 >
-> Gebruik vlakke vormen en eenvoudige lijnen. Goud, groenblauw, rood en groen zijn signalen en nooit versiering. Families hebben volle kleuren, facties gedempte. Elke kleur krijgt ook een symbool. Letter: Barlow. Scherm en papier zijn gelijk.
+> Gebruik voor bord en iconen vlakke vormen en eenvoudige lijnen. Personen op ontwikkelingskaarten krijgen een portret met licht en schaduw, in een eigen vak; de rest van de kaart blijft licht. Goud, groenblauw, rood en groen zijn signalen en nooit versiering. Families hebben volle kleuren, facties gedempte. Elke kleur krijgt ook een symbool. Letter: Barlow. Scherm en papier zijn gelijk.
 >
 > Niet doen: een donker thema, neon of gloed, fotorealistische achtergronden achter tekst, de beeldstijl van Dune: Imperium of versiering die op een signaal lijkt.
 
-"Vlakke vormen en eenvoudige lijnen" is akkoord (15-12). De lijst "Niet doen" is een voorstel, afgeleid uit de besluiten.
+"Vlakke vormen en eenvoudige lijnen" is akkoord (15-12); het portret is gekozen op 22-12. De lijst "Niet doen" is een voorstel, afgeleid uit de besluiten.
 
 ## 9. Bronnen
 

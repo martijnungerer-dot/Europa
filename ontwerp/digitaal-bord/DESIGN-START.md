@@ -14,6 +14,7 @@
 | `ontwerp/digitaal-bord/designsysteem.html` | Voorbeeldblad van het designsysteem; open in een browser |
 | `ontwerp/digitaal-bord/designsysteem-tokens.json` | Dezelfde kleuren, letters en maten als gegevens, voor tools en code |
 | `ontwerp/digitaal-bord/beeldverhaal/` | Overzichtstekening (0), vier schetsen van het beeldverhaal per module en een kaart in drie versies (5), als PNG, met de bron in `bron/` |
+| `ontwerp/digitaal-bord/portretten-proefopdracht.md` | Tekst om drie proefportretten te laten maken door een beeld-AI |
 | `ontwerp/digitaal-bord/mockup.html` | Klikbare mockup van het digitale bord (bediening en schermopbouw; nog in de oude, donkere kleuren) |
 | `ontwerp/digitaal-bord/voorstel.md` | Techniek en opbouw van het digitale bord (regelmotor, hot seat, ongedaan maken) |
 | `BESLUITEN.md` | Alle genomen besluiten |
@@ -53,7 +54,7 @@
 - **Kleur van de buitenrand:** het lichte blauw van de Dokring (zo staat het in de schets) of meer het donker van de Wilde Grens. Wacht op bevestiging van Martijn.
 - **Generatieschip:** idee voor een missie (de poort wordt een schip). Hoort eerst in de Airtable-tabel "Goede ideeën", niet in het ontwerp.
 - **Mockup bijwerken** naar de lichte kleuren en het designsysteem: nog niet gedaan.
-- **Illustraties:** wie en in welke stijl, nog niet gekozen.
+- **Illustraties:** ontwikkelingskaarten krijgen een portret (Martijn, 22-12; zie `visuele-context.md` §3). Wie of wat de portretten maakt en de precieze stijl zijn nog niet gekozen.
 
 ## 4. Verder werken in Elyx
 
