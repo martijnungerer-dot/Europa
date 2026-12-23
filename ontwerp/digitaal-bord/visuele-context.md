@@ -134,7 +134,7 @@ Op deze punten spreekt het ontwerp zichzelf tegen. De adviezen zijn voorstellen.
 
 De eerste vraag bepaalt het meest hoe de kaarten eruit gaan zien.
 
-1. **Wie of wat maakt de portretten?** Een beeld-AI is snel en goedkoop, een tekenaar geeft meer eenheid en eigenheid maar kost meer. Advies: nog twee proefportretten met een beeld-AI (Kesh en Voss) om te zien of het één reeks wordt, en pas daarna kiezen wie de rest maakt. De opdracht daarvoor staat klaar in `portretten-proefopdracht.md`.
+1. **Portretten: gekozen (23-12).** Martijn fotografeert familie, vrienden en mensen die graag in het spel willen, en maakt daar met een beeld-AI de portretten van. Eerst één proef met één persoon, om te zien of die herkenbaar blijft en bij Dietz past. Werkwijze: `portretten-proefopdracht.md`.
 2. **Klopt de opbouw van de missie?** Zie het advies in paragraaf 6.
 3. **Zijn lamp en kompas goed** voor Denktank en Prospecteerders? Advies: ja.
 4. **Is de buitenrand licht of donker?** Je noemde eerst de donkerheid van de ruimte en later de kleur van de Dokring. Dit document volgt het laatste: licht.
