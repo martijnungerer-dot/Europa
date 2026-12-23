@@ -40,7 +40,7 @@ N = aantal spelers. Het grid heeft **altijd 3 + 6 + 9 = 18 vakjes**, bij elk aan
 | Verdediger | **1-2** | 2 geld + 1 materiaal |
 | Elite | **2-2** | 4 geld + 1 materiaal |
 
-Bijzondere schepen (zoals 3-1, 1-3, 2-3 en de brute schepen **4-3** en **3-4**) komen alleen via kaarten. De brute schepen zijn alleen via de ontwikkelingsrij te krijgen (prijsband 11–13, §14). Schepen kosten geen onderhoud.
+Bijzondere schepen (zoals 3-1, 1-3, 2-3 en de brute schepen **4-3** en **3-4**) komen alleen via kaarten. De brute schepen zijn alleen via de ontwikkelingslijn te krijgen (prijsband 11–13, §14). Schepen kosten geen onderhoud.
 
 **Vloten.** Schepen staan altijd in een **vloot** van maximaal **3 schepen**.
 
@@ -179,7 +179,7 @@ TESTBASELINE (15-12-2026) — De kaarten staan in `data/hemellichamen.csv`; onde
 | **Laag 2** | 20 | 14 (11 met 1 VP) | 4 | 2 |
 | **Laag 3** | 12 | 6 (5 met 3 VP) | 2 | 4 |
 
-Non-kaarten voegen een ontwikkelingskaart of event toe aan de tijdlijn, of zijn blanco. Een event van een non-kaart komt direct achter de actieve eventkaart. Na een non-kaart blijft het vakje leeg en de vloot staat er; er wordt niet opnieuw getrokken. Het aandeel Safe Havens volgt uit het streefdoel van driekwart keer per generatie: met ongeveer 19 ontdekkingen per partij geeft deze samenstelling 0,73 per generatie.
+Non-kaarten voegen een ontwikkelingskaart toe aan de ontwikkelingslijn of een event aan de tijdlijn, of zijn blanco. Een ontwikkelingskaart van een non-kaart komt op plek 1; de kaart op plek 9 valt dan meteen, met verval (§14, GEWIJZIGD 24-12-2026). Een event van een non-kaart komt direct achter de actieve eventkaart. Na een non-kaart blijft het vakje leeg en de vloot staat er; er wordt niet opnieuw getrokken. Het aandeel Safe Havens volgt uit het streefdoel van driekwart keer per generatie: met ongeveer 19 ontdekkingen per partij geeft deze samenstelling 0,73 per generatie.
 
 - **Lege stapel:** wie zou moeten ontdekken, trekt niets. Er wordt niet geschud.
 - **"Trek 2, kies 1"** (zoals Verkenner Solveig en het Diepteboorstation): de niet-gekozen kaart gaat onder de stapel.
