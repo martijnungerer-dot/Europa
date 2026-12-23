@@ -109,8 +109,13 @@
     }
 
     /* Frosted glass paneel voor full-art kaarten */
-    .card-frost {
+    /* Over een portret iets dichter, anders is de tekst niet te lezen */
+    .frost-foto {
       background: rgba(244, 249, 252, 0.84);
+    }
+
+    .card-frost {
+      background: rgba(244, 249, 252, 0.68);
       backdrop-filter: blur(8px) saturate(135%);
       -webkit-backdrop-filter: blur(8px) saturate(135%);
       border-top: 1px solid rgba(255, 255, 255, 0.65);
@@ -284,17 +289,17 @@
             <div class="flex-[1.05] min-h-0 flex flex-col">
               <div class="flex items-center justify-between mb-1">
                 <span class="font-cond font-bold text-[10px] uppercase tracking-widest text-slate-600">De Markt op het IJs — Ontwikkelingskaarten</span>
-                <span class="text-[10px] text-slate-500" id="markt-avail-label"></span>
+                <span class="text-[10px] text-slate-500"><span id="markt-avail-label"></span> · <button onclick="schuifLijn()" class="font-semibold text-slate-600 hover:text-slate-900 underline decoration-dotted" title="Einde van de ronde: elke kaart schuift een plek op, de laatste valt van de lijn">Schuif de lijn ›</button></span>
               </div>
-              <div class="flex-1 grid gap-2 min-h-0" id="board-markt" style="grid-template-columns:repeat(9,minmax(0,1fr))">
-                <!-- 6 losse klikbare kaarten via JS -->
+              <div class="flex-1 grid gap-2 min-h-0" id="board-markt" style="grid-template-columns:repeat(3,minmax(0,0.5fr)) repeat(6,minmax(0,1fr))">
+                <!-- Schuivende lijn: plek 1-3 klein en alleen bekijken, plek 4-9 te koop -->
               </div>
             </div>
 
             <!-- D & E) KOLONIE-ZONE: FACTIES + INFRASTRUCTUUR ERONDER (4 LAGEN ONDER ELKAAR) -->
             <div class="flex-[2.05] min-h-0 flex flex-col justify-between gap-1.5 relative pt-1">
               <!-- Architecturale koepelbogen op de achtergrond -->
-              <svg class="pointer-events-none absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 1000 96" style="height:96px;bottom:auto">
+              <svg class="pointer-events-none absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 1000 260">
                 <!-- Grote koepel achter Facties -->
                 <path d="M 35 88 A 465 82 0 0 1 965 88" fill="rgba(240, 251, 253, 0.18)" stroke="#2c6e7a" stroke-width="1.3" stroke-opacity="0.45" />
                 <path d="M 500 6 L 500 88 M 270 22 L 300 88 M 730 22 L 700 88" stroke="#2c6e7a" stroke-width="0.9" stroke-opacity="0.22" stroke-dasharray="4 4" />
@@ -302,7 +307,7 @@
               </svg>
 
               <!-- D) FACTIES (onder de grote koepel) -->
-              <div class="relative z-10 h-[84px] shrink-0 flex flex-col">
+              <div class="relative z-10 h-[66px] shrink-0 flex flex-col">
                 <span class="font-cond font-bold text-[10px] uppercase tracking-widest text-[#113d4a] mb-0.5">Facties · Onder de Grote Koepel</span>
                 <div class="flex-1 grid grid-cols-5 gap-2 min-h-0" id="board-facties">
                   <!-- 5 losse klikbare factiekaarten via JS -->
@@ -785,9 +790,10 @@
     }
 
     function renderOpponents() {
-      const html = state.opponents.map(o => `
+      // Op het donkere Deep Space-scherm een wit vlak, anders zijn de namen niet te lezen
+      const html = vlak => state.opponents.map(o => `
         <div onclick="openPopup('opponent', '${o.id}')"
-          class="card-tactile cursor-pointer rounded-xl bg-white/95 border border-slate-300/90 px-2.5 py-2 flex flex-col gap-1">
+          class="card-tactile cursor-pointer rounded-xl ${vlak} border border-slate-300/90 px-2.5 py-2 flex flex-col gap-1">
           <div class="flex items-center justify-between gap-1">
             <div class="flex items-center gap-1.5 min-w-0">
               <span class="w-4 h-4 rounded-full text-white text-[10px] flex items-center justify-center shrink-0" style="background:${o.color}">${icoon(o.symbool, 11)}</span>
@@ -796,13 +802,13 @@
             <span class="font-cond font-extrabold text-[11px] px-1.5 py-0.2 rounded bg-slate-100 text-slate-800 shrink-0">${o.vp} VP</span>
           </div>
           <div class="text-[10px] text-slate-600 flex items-center justify-between">
-            <span class="flex items-center gap-1">${icoon('geld', 11)}${o.geld} ${icoon('materiaal', 11)}${o.mat}</span>
-            <span class="flex items-center gap-1">${icoon('populatie', 11)}${o.pop}</span>
+            <span>${o.geld}G · ${o.mat}M</span>
+            <span>${o.pop}P</span>
           </div>
         </div>
       `).join('');
-      document.getElementById('colony-opponents').innerHTML = html;
-      document.getElementById('space-opponents').innerHTML = html;
+      document.getElementById('colony-opponents').innerHTML = html('');
+      document.getElementById('space-opponents').innerHTML = html('bg-white/95');
     }
 
     function renderMissionBar() {
@@ -836,20 +842,30 @@
     function renderMarkt() {
       document.getElementById('markt-avail-label').textContent = `Nog ${state.marktStapel.length} in de stapel`;
 
-      document.getElementById('board-markt').innerHTML = state.market.map(c => {
+      document.getElementById('board-markt').innerHTML = state.market.map((c, i) => {
         const col = SPEC_COLORS[c.track];
+        if (i < KIJKPLEKKEN) return `
+          <div onclick="openPopup('card', '${c.id}')"
+            class="card-tactile cursor-pointer rounded-lg overflow-hidden flex flex-col justify-between relative border border-slate-300/90 my-5 opacity-80"
+            style="background:${kaartbeeld(c)};" title="${c.name} · nog alleen bekijken">
+            <div class="relative z-10 px-1.5 py-0.5 text-[9px] font-bold border-b border-black/10 truncate" style="background:${col.bg}; color:${col.fg};">${c.spec}</div>
+            <div class="relative z-10 card-frost px-1.5 py-1 mt-auto">
+              <div class="font-cond font-bold text-[10px] text-slate-900 leading-tight line-clamp-2">${c.name}</div>
+            </div>
+          </div>
+        `;
         return `
           <div onclick="openPopup('card', '${c.id}')"
             class="card-tactile cursor-pointer rounded-xl overflow-hidden flex flex-col justify-between relative border border-slate-300/90"
-            style="background:${kaartbeeld(c)};" title="${c.name}">
+            style="background:${kaartbeeld(c)};" title="${c.name}${korting(i) ? ' · 1 geld korting' : ''}">
             <div class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-white/25"></div>
             <div class="relative z-10 px-2 py-1 flex items-center justify-between text-[10px] font-bold border-b border-black/10"
               style="background:${col.bg}; color:${col.fg};">
               <span class="truncate">${c.spec}</span>
-              <span class="w-4 h-4 rounded-full gold-coin flex items-center justify-center text-[10px] font-extrabold shrink-0">${c.price}</span>
+              <span class="flex items-center gap-1 shrink-0">${korting(i) ? `<span class="line-through opacity-60">${c.price}</span>` : ''}<span class="w-4 h-4 rounded-full gold-coin flex items-center justify-center text-[10px] font-extrabold">${koopprijs(c)}</span></span>
             </div>
-            <div class="relative z-10 card-frost px-2 py-1 mt-auto">
-              <div class="font-cond font-bold text-[11px] text-slate-900 leading-tight line-clamp-2">${c.name}</div>
+            <div class="relative z-10 card-frost ${PORTRETTEN[c.id] ? 'frost-foto' : ''} px-2 py-1 mt-auto">
+              <div class="font-cond font-bold text-[11px] text-slate-900 leading-tight truncate">${c.name}</div>
               <div class="text-[9px] text-slate-700 truncate">${c.req}</div>
             </div>
           </div>
@@ -860,13 +876,13 @@
     function renderFacties() {
       document.getElementById('board-facties').innerHTML = state.factions.map(f => `
         <div onclick="openPopup('faction', '${f.id}')"
-          class="card-tactile cursor-pointer rounded-xl bg-white/95 border border-slate-300/90 overflow-hidden flex flex-col justify-between">
-          <div class="px-2 py-1 text-white font-cond font-bold text-[11px] truncate" style="background:${f.color}"><span class="flex items-center gap-1.5">${icoon(f.symbool, 13)}<span class="truncate">${f.short}</span></span></div>
+          class="card-tactile cursor-pointer rounded-xl border border-slate-300/90 overflow-hidden flex flex-col justify-between">
+          <div class="px-2 py-1 text-white font-cond font-bold text-[11px] truncate" style="background:${f.color}">${f.short}</div>
           <div class="px-2 py-1.5 flex items-center justify-between text-[10px]">
             <span class="text-slate-500 truncate">${f.as}</span>
             <span class="px-1.5 py-0.5 rounded-full font-extrabold shrink-0 ${
               f.bid > 0 ? 'gold-coin text-[10px]' : 'bg-slate-100 text-slate-400'
-            }">${f.bid > 0 ? 'jij ' + f.bid : '—'}</span>
+            }">${f.bid > 0 ? f.bid + 'G' : '—'}</span>
           </div>
         </div>
       `).join('');
@@ -923,7 +939,7 @@
           class="flex flex-col items-center group">
           <span class="w-9 h-9 rounded-full flex items-center justify-center font-cond font-extrabold text-xs border border-black/15 shadow-sm group-hover:scale-105 transition"
             style="background:${r.bg}; color:${r.fg};">${r.val}</span>
-          <span class="flex items-center gap-0.5 text-[9px] font-semibold text-slate-500 mt-0.5">${icoon(r.icoon, 10)}${r.label}</span>
+          <span class="text-[9px] font-semibold text-slate-500 mt-0.5">${r.label}</span>
         </button>
       `).join('');
 
@@ -955,11 +971,11 @@
       // Eenmalige eigenschap knop
       const abBtn = document.getElementById('halden-ability-btn');
       if (h.abilityUsed) {
-        abBtn.className = 'mt-1 w-full text-left px-2.5 py-1.5 rounded-lg border text-[10px] leading-tight font-semibold transition flex items-center justify-between gap-2 bg-slate-100 border-slate-300 text-slate-500 opacity-60';
-        abBtn.innerHTML = `<span>${h.ability}</span><span class="no-underline text-[10px] font-bold">Gebruikt</span>`;
+        abBtn.className = 'mt-1 w-full text-left px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold transition flex items-center justify-between gap-2 bg-slate-100 border-slate-300 text-slate-500 line-through';
+        abBtn.innerHTML = `<span title="${h.ability}">${h.kort}</span><span class="no-underline text-[10px] font-bold">Gebruikt</span>`;
       } else {
-        abBtn.className = 'mt-1 w-full text-left px-2.5 py-1.5 rounded-lg border text-[10px] leading-tight font-semibold transition flex items-center justify-between gap-2 bg-sky-50 border-sky-300 text-[#1d6a8c] hover:bg-sky-100';
-        abBtn.innerHTML = `<span>${h.ability}</span><span class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-emerald-600 text-white">Actief</span>`;
+        abBtn.className = 'mt-1 w-full text-left px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold transition flex items-center justify-between gap-2 bg-sky-50 border-sky-300 text-[#1d6a8c] hover:bg-sky-100';
+        abBtn.innerHTML = `<span title="${h.ability}">${h.kort}</span><span class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-emerald-600 text-white">Actief</span>`;
       }
     }
 
@@ -1088,8 +1104,11 @@
         if (!c) return;
         const col = SPEC_COLORS[c.track];
         const voldoet = voldoetAan(c.req);
-        const canBuy = state.halden.geld >= c.price && voldoet;
-        const canBuyout = state.halden.geld >= c.buyoutCost;
+        const plek = state.market.indexOf(c) + 1;
+        const kijken = plek <= KIJKPLEKKEN;
+        const prijs = koopprijs(c);
+        const canBuy = !kijken && state.halden.geld >= prijs && voldoet;
+        const canBuyout = !kijken && state.halden.geld >= c.buyoutCost;
 
         html = `
           <div class="rounded-2xl overflow-hidden border-2 border-white/80 shadow-2xl flex flex-col relative" style="background:${kaartbeeld(c)};">
@@ -1102,10 +1121,10 @@
             <!-- Full-art ruimte -->
             <div class="relative z-10" style="height:${PORTRETTEN[c.id] ? 230 : 128}px"></div>
             <!-- Zones 2-5: Frosted glass -->
-            <div class="relative z-10 card-frost p-4 flex flex-col gap-3">
+            <div class="relative z-10 card-frost ${PORTRETTEN[c.id] ? 'frost-foto' : ''} p-4 flex flex-col gap-3">
               <div class="flex items-start justify-between gap-2">
                 <h3 class="font-cond font-extrabold text-xl text-slate-950 leading-tight">${c.name}</h3>
-                <span class="w-9 h-9 rounded-full gold-coin flex items-center justify-center font-cond font-extrabold text-lg shrink-0">${c.price}</span>
+                <span class="w-9 h-9 rounded-full gold-coin flex items-center justify-center font-cond font-extrabold text-lg shrink-0">${prijs}</span>
               </div>
               <div class="flex items-center gap-1.5 text-xs font-bold text-slate-800">
                 <span class="w-4 h-4 hex-badge inline-block" style="background:${c.reqTrack && SPEC_COLORS[c.reqTrack] ? SPEC_COLORS[c.reqTrack].fg : '#64748b'}"></span>
@@ -1126,10 +1145,11 @@
                   <div class="mt-0.5">${c.footerText}</div>
                 </div>` : ''}
               </div>
+              <div class="text-[11px] font-semibold text-slate-600">Plek ${plek} van 9${kijken ? ' · nog alleen bekijken' : prijs < c.price ? ' · 1 geld korting' : ''}</div>
               <div class="grid grid-cols-2 gap-2 pt-1">
                 <button onclick="buyCard('${c.id}')" ${canBuy ? '' : 'disabled'}
                   class="py-2 rounded-xl font-cond font-extrabold text-sm transition ${canBuy ? 'bg-[#132330] hover:bg-[#1e374b] text-white shadow' : 'bg-slate-300 text-slate-500 cursor-not-allowed'}">
-                  Koop kaart (${c.price} G)
+                  Koop kaart (${prijs} G)
                 </button>
                 <button onclick="buyoutCard('${c.id}')" ${canBuyout ? '' : 'disabled'}
                   class="py-2 rounded-xl font-cond font-extrabold text-sm border transition ${canBuyout ? 'bg-white hover:bg-slate-50 text-slate-800 border-slate-400' : 'bg-slate-200 text-slate-400 border-slate-300 cursor-not-allowed'}">
@@ -1464,27 +1484,45 @@
       showToast(state.halden.abilityUsed ? 'Familie-eigenschap gebruikt.' : 'Familie-eigenschap weer actief.');
     }
 
-    // Gekochte en afgekochte kaarten worden direct vervangen (§14)
+    // Schuivende lijn (akkoord Martijn 23-12-2026, nog niet in regels/): plek 1-3 alleen bekijken,
+    // plek 4-9 kopen of afkopen, op plek 8 en 9 kost kopen 1 geld minder.
+    const KIJKPLEKKEN = 3;
+    function korting(i) { return i >= 7 ? 1 : 0; }
+    function koopprijs(c) { return Math.max(0, c.price - korting(state.market.indexOf(c))); }
+
+    // Na kopen of afkopen schuiven de kaarten erachter door en komt er vooraan een nieuwe bij
     function vervangKaart(id) {
-      const i = state.market.findIndex(x => x.id === id);
+      state.market.splice(state.market.findIndex(x => x.id === id), 1);
       const nieuw = state.marktStapel.shift();
-      if (nieuw) state.market[i] = nieuw; else state.market.splice(i, 1);
+      if (nieuw) state.market.unshift(nieuw);
+    }
+
+    // Einde van de ronde: alles schuift een plek op, de kaart op plek 9 valt van de lijn
+    function schuifLijn() {
+      if (state.market.length < 9 && !state.marktStapel.length) return showToast('De stapel is op.');
+      const weg = state.market.length >= 9 ? state.market.pop() : null;
+      const nieuw = state.marktStapel.shift();
+      if (nieuw) state.market.unshift(nieuw);
+      renderAll();
+      showToast(weg ? `${weg.name} valt van de lijn: verval voor één familie.` : 'De lijn schuift een plek op.');
     }
 
     function buyCard(id) {
       const c = state.market.find(x => x.id === id);
-      if (!c || !voldoetAan(c.req) || state.halden.geld < c.price) return;
-      state.halden.geld -= c.price;
+      if (!c) return;
+      const prijs = koopprijs(c);
+      if (state.market.indexOf(c) < KIJKPLEKKEN || !voldoetAan(c.req) || state.halden.geld < prijs) return;
+      state.halden.geld -= prijs;
       vervangKaart(id);
       renderAll();
       closePopup();
-      showToast(`${c.name} gekocht voor ${c.price} geld. Verwerk het effect zelf.`);
+      showToast(`${c.name} gekocht voor ${prijs} geld. Verwerk het effect zelf.`);
     }
 
     // Afkoopgeld gaat naar de pot; de kleine bonus gaat naar de speler (§12, §14)
     function buyoutCard(id) {
       const c = state.market.find(x => x.id === id);
-      if (!c || state.halden.geld < c.buyoutCost) return;
+      if (!c || state.market.indexOf(c) < KIJKPLEKKEN || state.halden.geld < c.buyoutCost) return;
       state.halden.geld -= c.buyoutCost;
       state.pot += c.buyoutCost;
       const [, n, wat] = c.buyout.match(/→ (\d+) (geld|invloed|materiaal|tech-token)/);

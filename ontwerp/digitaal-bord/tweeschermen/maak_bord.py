@@ -23,9 +23,10 @@ SPOOR = {
 TOKEN = {"Tech": "T", "Deep Space": "D", "Invloed": "I"}
 
 # Voorbeeldstand: wat er open ligt
-MARKT = ["OK-laboratoriumhoofd-dietz", "OK-investeerder-solari", "OK-admiraal-thessaly",
-         "OK-ambassadeur-van-ganymedes", "OK-cryo-transport-aurora", "OK-contractarbeiders",
-         "OK-systeemarchitect", "OK-pioniersfamilie", "OK-hoofd-onderhoud"]
+# De schuivende lijn, van plek 1 (nieuwste, alleen bekijken) tot plek 9 (valt er als eerste af)
+MARKT = ["OK-systeemarchitect", "OK-pioniersfamilie", "OK-hoofd-onderhoud",
+         "OK-laboratoriumhoofd-dietz", "OK-investeerder-solari", "OK-admiraal-thessaly",
+         "OK-ambassadeur-van-ganymedes", "OK-cryo-transport-aurora", "OK-contractarbeiders"]
 # Generatie 2: 3 kaarten Fase I en 2 kaarten Fase II (§14)
 TIJDLIJN = ["EV1-01", "EV1-02", "EV1-03", "EV2-01", "EV2-11"]
 MISSIE = "MI-het-buitenringkonvooi"
@@ -147,10 +148,13 @@ def maak_data():
 
     events = op_id("eventkaarten")
     tegels = op_id("infrastructuur")
+    kort = {"Huis Halden": "Eenmalig: -2 geld op infra", "Huis Orsini": "Eenmalig: ruil zonder ruilactie",
+            "Huis Marek": "Eenmalig: +1 snelheid", "Huis Lindqvist": "Eenmalig: win een gelijke stand",
+            "Huis Sarra": "Eenmalig: +1 stemkracht"}
     symbool = {"Huis Halden": "passer", "Huis Orsini": "weegschaal", "Huis Marek": "komeet",
                "Huis Lindqvist": "zuil", "Huis Sarra": "duif"}
     return {
-        "families": {r["naam"]: {"role": r["richting"], "ability": r["eenmalig_effect"].replace("Eén keer per spel", "Eenmalig"), "symbool": symbool[r["naam"]]}
+        "families": {r["naam"]: {"role": r["richting"], "ability": r["eenmalig_effect"].replace("Eén keer per spel", "Eenmalig"), "symbool": symbool[r["naam"]], "kort": kort[r["naam"]]}
                      for r in lees("familieborden")},
         "facties": {r["naam"]: {"as": r["hoofdspoor"], "axes": f"{r['hoofdspoor']} · {r['nevensporen']}"}
                     for r in FACTIES.values()},
@@ -179,9 +183,12 @@ def b64(pad):
 def letters():
     regels = []
     for familie, bestand, gewichten in [
-            ("Barlow", "barlow-latin-400-normal", "400 500"), ("Barlow", "barlow-latin-600-normal", "600 800"),
-            ("Barlow Semi Condensed", "barlow-semi-condensed-latin-600-normal", "500 600"),
-            ("Barlow Semi Condensed", "barlow-semi-condensed-latin-700-normal", "700 800")]:
+            ("Barlow", "barlow-latin-400-normal", "400"), ("Barlow", "barlow-latin-500-normal", "500"),
+            ("Barlow", "barlow-latin-600-normal", "600"), ("Barlow", "barlow-latin-700-normal", "700"),
+            ("Barlow Semi Condensed", "barlow-semi-condensed-latin-500-normal", "500"),
+            ("Barlow Semi Condensed", "barlow-semi-condensed-latin-600-normal", "600"),
+            ("Barlow Semi Condensed", "barlow-semi-condensed-latin-700-normal", "700"),
+            ("Barlow Semi Condensed", "barlow-semi-condensed-latin-800-normal", "800")]:
         data = b64(BORD / "kaarten" / "letters" / f"{bestand}.woff2")
         regels.append(f"@font-face{{font-family:'{familie}';font-weight:{gewichten};"
                       f"src:url(data:font/woff2;base64,{data}) format('woff2')}}")
