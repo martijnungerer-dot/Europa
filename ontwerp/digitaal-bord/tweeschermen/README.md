@@ -50,6 +50,10 @@ De markt is een schuivende lijn (akkoord van Martijn via chat, 23-12-2026). Dit 
 
 Het uiterlijk volgt het prototype zo precies mogelijk (wens van Martijn, 23-12-2026): dezelfde acht letterdiktes, de grote koepel over facties en infrastructuur, de lage factiestrook, doorzichtige vakken. Wijzig het uiterlijk niet zonder zijn akkoord. De kopband van een ontwikkelingskaart toont symbool, naam en prijs, zonder het woord voor de specialisatie (zijn keuze, 23-12-2026). Bewuste uitzonderingen: getekende symbolen in plaats van emoji, een wit vlak achter de tegenstanders op Deep Space en een dichter tekstvlak over een portret, alle drie voor de leesbaarheid.
 
+## Familiebord
+
+Een klik op je huisnaam in de balk onderaan opent je familiebord (keuze van Martijn, 23-12-2026): je middelen, je eenmalige effect en je vier sporen met wat elke stap oplevert. Het venster toont de stand van de balk; aanpassen doe je in de balk zelf. Reach staat op het Deep Space-spoor (D2, D4) en op het Technologiespoor (T3, T6), omdat je beide nodig hebt (§11). Beurt en statusfase staan hier bewust niet op; die horen op de player aid. De schepen van een vloot staan er ook niet op.
+
 ## Wat nog niet werkt
 
 Kaarteffecten, gevechten, beurten en de statusfase. Middelen en sporen zijn vrij aan te passen, decks vrij te trekken en tegels vrij te bouwen, om uit te proberen. Voor de hand met invloedskaarten, beurt beëindigen, ongedaan maken en de wetagenda heeft het prototype nog geen plek.
