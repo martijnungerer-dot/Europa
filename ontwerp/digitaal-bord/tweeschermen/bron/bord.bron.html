@@ -949,8 +949,8 @@
       document.getElementById('board-facties').innerHTML = state.factions.map(f => `
         <div onclick="openPopup('faction', '${f.id}')"
           class="card-tactile cursor-pointer rounded-xl border border-slate-300/90 overflow-hidden flex flex-col justify-between">
-          <div class="px-2 py-1 text-white font-cond font-bold text-[11px] truncate" style="background:${f.color}">${f.short}</div>
-          <div class="px-2 py-1.5 flex items-center justify-between text-[10px]">
+          <div class="px-2 py-0.5 shrink-0 text-white font-cond font-bold text-[11px] leading-[14px] truncate" style="background:${f.color}">${f.short}</div>
+          <div class="px-2 py-1 flex items-center justify-between text-[10px]">
             <span class="text-slate-500 truncate">${f.as}</span>
             <span class="px-1.5 py-0.5 rounded-full font-extrabold shrink-0 ${
               f.bid > 0 ? 'gold-coin text-[10px]' : 'bg-slate-100 text-slate-400'
