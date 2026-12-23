@@ -54,6 +54,14 @@ Het uiterlijk volgt het prototype zo precies mogelijk (wens van Martijn, 23-12-2
 
 Een klik op je huisnaam in de balk onderaan opent je familiebord (keuze van Martijn, 23-12-2026): je middelen, je eenmalige effect en je vier sporen met wat elke stap oplevert. Het venster toont de stand van de balk; aanpassen doe je in de balk zelf. Reach staat op het Deep Space-spoor (D2, D4) en op het Technologiespoor (T3, T6), omdat je beide nodig hebt (§11). Beurt en statusfase staan hier bewust niet op; die horen op de player aid. De schepen van een vloot staan er ook niet op.
 
+## Balk van het eigen huis
+
+Ingedeeld op verzoek van Martijn (24-12-2026): huisnaam en VP, middelen met de familie-eigenschap, de vier sporen onder elkaar, de hand met invloedskaarten als waaier, enginekaarten en gekochte personen, en de knoppen "Beurt beëindigen" en "Ongedaan maken".
+
+- De hand en de enginekaart zijn voorbeelden: de invloedskaarten zijn nog niet uitgeschreven (§14). Een gekochte persoon verschijnt wel echt bij "Enginekaarten en meer".
+- Ongedaan maken gaat stap voor stap terug, tot het moment waarop er nieuwe informatie kwam (een kaart van een stapel) of de beurt is beëindigd.
+- "Beurt beëindigen" doet verder nog niets: het bord kent geen beurten.
+
 ## Wat nog niet werkt
 
-Kaarteffecten, gevechten, beurten en de statusfase. Middelen en sporen zijn vrij aan te passen, decks vrij te trekken en tegels vrij te bouwen, om uit te proberen. Voor de hand met invloedskaarten, beurt beëindigen, ongedaan maken en de wetagenda heeft het prototype nog geen plek.
+Kaarteffecten, gevechten, beurten en de statusfase. Middelen en sporen zijn vrij aan te passen, decks vrij te trekken en tegels vrij te bouwen, om uit te proberen. Voor de wetagenda is nog geen plek.
