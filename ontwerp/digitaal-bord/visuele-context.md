@@ -130,15 +130,15 @@ Op deze punten spreekt het ontwerp zichzelf tegen. De adviezen zijn voorstellen.
 | Missie als poort | Van de zes missies gaan alleen het Ganymedes-Akkoord en het Buitenringkonvooi duidelijk naar buiten. De andere vier spelen in de kolonie. | Akkoord op 23-12: één opbouw voor alle missies, links het ijs, rechts het doel. De poort alleen bij missies die naar buiten gaan. |
 | Mockup loopt achter | De klikbare mockup heeft nog de oude, donkere kleuren. | Bijwerken zodra deze context klopt. |
 
-## 7. Nog te kiezen
+## 7. Gekozen op 23-12
 
-Punt 1 tot en met 4 zijn gekozen; alleen punt 5 wacht nog op antwoord.
+Alle vijf de punten zijn op 23-12 door Martijn gekozen.
 
 1. **Portretten: gekozen (23-12).** Martijn fotografeert familie, vrienden en mensen die graag in het spel willen, en maakt daar met een beeld-AI de portretten van. Eerst één proef met één persoon, om te zien of die herkenbaar blijft en bij Dietz past. Werkwijze: `portretten-proefopdracht.md`.
 2. **Opbouw van de missie: akkoord (23-12).** Eén opbouw voor alle missies, zie paragraaf 6.
 3. **Lamp en kompas: akkoord (23-12)** voor Denktank en Prospecteerders.
 4. **Buitenrand: licht (23-12).** De Dokring krijgt dezelfde kleur als de rand van het bord, met een ijzige achtergrond. Zo loopt het bord over in de ruimte.
-5. **Mag het generatieschip naar "Goede ideeën"?** Het staat nog nergens in de regels. Advies: ja.
+5. **Generatieschip: naar "Goede ideeën" (23-12).** Het was Martijns eerste idee voor het spel: een kolonie op Europa die materialen levert voor generatieschepen die rond Jupiter worden gebouwd.
 
 Wat je wilt overnemen van de kaart en de iconen die in Elyx zijn gemaakt, is een aparte vraag die nog loopt.
 
