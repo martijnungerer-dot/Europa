@@ -2,6 +2,10 @@
 
 Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovenaan. Voorstellen die nog niet zijn bevestigd staan onder "Openstaande voorstellen".
 
+## 2026-12-23
+
+- **Digitaal bord: tweeschermen-prototype van Martijn.** Martijn leverde een eigen prototype aan ("Dit is hoe ik het digitale bord wil"): Kolonie links en Deep Space rechts, wisselen via een kijkstrook of pijltjestoets, tegenstanders in een zijkolom, eigen familie als balk onderaan, en een klein venster met actieknoppen per kaart. Dit vervangt de schermopbouw en de bediening van de tweede opzet (15-12-2026). De techniekkeuzes blijven staan. Het prototype verandert geen spelregels: waar het afweek van `regels/` of `data/` zijn die gevolgd. Uitwerking in `ontwerp/digitaal-bord/tweeschermen/`. Gekozen door Martijn via chat.
+
 ## 2026-12-22
 
 - **Ontwikkelingskaarten krijgen een portret.** Personen op ontwikkelingskaarten krijgen een beeld met licht en schaduw (versie C), in plaats van alleen een symbool (A) of een lijntekening (B). Wie of wat de portretten maakt, is nog open. Vergelijking in `ontwerp/digitaal-bord/beeldverhaal/5-kaart-drie-versies.png`; uitwerking in `ontwerp/digitaal-bord/visuele-context.md`, paragraaf 3. Gekozen door Martijn via chat.

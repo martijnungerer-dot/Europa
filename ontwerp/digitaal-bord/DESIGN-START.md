@@ -17,7 +17,8 @@
 | `ontwerp/digitaal-bord/portretten-proefopdracht.md` | Vaste mal en vijf proefprompts voor de portretten, om in Google Flow te plakken |
 | `ontwerp/digitaal-bord/kaarttekst-in-symbolen.md` | De gekozen symbolen (in `iconen/`) en hoe alle 51 kaarten ze gebruiken |
 | `ontwerp/digitaal-bord/kaarten/` | Alle ontwikkelingskaarten, automatisch gemaakt uit `data/` |
-| `ontwerp/digitaal-bord/mockup.html` | Klikbare mockup van het digitale bord (bediening en schermopbouw; nog in de oude, donkere kleuren) |
+| `ontwerp/digitaal-bord/tweeschermen/` | **Het digitale bord zoals Martijn het wil (23-12-2026):** Kolonie links, Deep Space rechts. `bord.html` openen in een browser; uitleg in `README.md` |
+| `ontwerp/digitaal-bord/mockup.html` | VERVALLEN (23-12-2026): de tweede opzet van de mockup, vervangen door `tweeschermen/`. Blijft staan ter vergelijking |
 | `ontwerp/digitaal-bord/voorstel.md` | Techniek en opbouw van het digitale bord (regelmotor, hot seat, ongedaan maken) |
 | `BESLUITEN.md` | Alle genomen besluiten |
 | `data/*.csv` | Kaartinhoud: namen, prijzen, effecten. ID's veranderen nooit |
@@ -48,14 +49,14 @@
 **Bediening en scherm** (15 en 20-12)
 - Aanwijzen = korte uitleg, klikken = vergroten, dubbelklikken = doen. Geen aparte zetknop.
 - Bevestiging alleen bij nieuwe informatie (kaart van een stapel, ontdekking); de rest is binnen de beurt ongedaan te maken.
-- Families als strook bovenaan (eigen familie als laatste), missie daaronder, hoofdbord links en grid rechts met schuiven ertussen, hand onderin.
+- GEWIJZIGD (23-12-2026, prototype van Martijn): Kolonie links en Deep Space rechts, met een smalle kijkstrook om te wisselen; tegenstanders in een zijkolom; eigen familie als balk onder de Kolonie; knoppen in het vergrote venster voeren de actie uit. Was: families als strook bovenaan, hand onderin, dubbelklikken = doen.
 
 ## 3. Nog open (geen besluit)
 
 - **Factiesymbolen:** Kolonistenraad = drie poppetjes, één vooraan (Martijn, 22-12). Corporatie = geslepen diamant (Martijn, 22-12). Technisch Gilde = nieuwe moersleutel (Martijn, 22-12). Denktank lamp en Prospecteerders kompas nog niet expliciet bevestigd.
 - **Kleur van de buitenrand:** het lichte blauw van de Dokring (zo staat het in de schets) of meer het donker van de Wilde Grens. Wacht op bevestiging van Martijn.
 - **Generatieschip:** idee voor een missie (de poort wordt een schip). Hoort eerst in de Airtable-tabel "Goede ideeën", niet in het ontwerp.
-- **Mockup bijwerken** naar de lichte kleuren en het designsysteem: nog niet gedaan.
+- **Plek voor de hand, beurt beëindigen, ongedaan maken en de wetagenda** op het nieuwe bord: staan niet in het prototype van Martijn.
 - **Illustraties:** ontwikkelingskaarten krijgen een portret (Martijn, 22-12; zie `visuele-context.md` §3). Wie of wat de portretten maakt en de precieze stijl zijn nog niet gekozen.
 
 ## 4. Verder werken in Elyx

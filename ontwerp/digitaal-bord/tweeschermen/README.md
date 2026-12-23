@@ -1,0 +1,42 @@
+# Digitaal bord op twee schermen
+
+Gemaakt naar het prototype van Martijn (23-12-2026). Open `bord.html` in een browser; internet is niet nodig. Het is een klikbaar ontwerp, nog geen spel: er is geen regelmotor en er zijn geen beurten.
+
+| Bestand | Wat het is |
+|---|---|
+| `bord.html` | Het bord, automatisch gemaakt. Niet met de hand wijzigen |
+| `bron/bord.bron.html` | Opmaak en gedrag; hier wijzig je het bord |
+| `bron/prototype-martijn.html` | Het originele prototype, ongewijzigd |
+| `bron/tailwind.css` | Opmaakregels, gemaakt uit de bron |
+| `maak_bord.py` | Vult de bron met `data/`, de iconen, letters en portretten |
+
+## Opnieuw maken
+
+- Na een wijziging in `data/`, `iconen/` of `kaarten/portretten/`: `python3 maak_bord.py`.
+- Na een wijziging in de bron eerst, in deze map: `echo "@tailwind base;@tailwind components;@tailwind utilities;" | npx tailwindcss@3.4.19 -i - --content bron/bord.bron.html -o bron/tailwind.css --minify`, daarna het script.
+
+Een nieuw portret verschijnt vanzelf op het bord zodra het als `<kaart-ID>.jpg` in `kaarten/portretten/` staat.
+
+## Wat anders is dan in het prototype
+
+De opbouw, kleuren en bediening zijn gelijk gebleven. Alleen de inhoud volgt nu `regels/` en `data/`:
+
+| Onderdeel | Prototype | Nu | Waarom |
+|---|---|---|---|
+| Markt | 6 kaarten | 9, direct aangevuld | §5, §14 |
+| Missie | drempel 24, bijdrage 2 geld | drempel 28 bij 5 spelers; 12, 8, 4 en 4 geld | §8 |
+| Eventkaarten | verzonnen effecten, "potonderhoud" | effecten uit `data/`, waarde gaat naar de pot | §14 |
+| Facties | verzonnen beloningen | beloningen uit §7, bod is geheim | §6, §7 |
+| Infrastructuur | deels verzonnen tegels en prijzen | tegels uit `data/`: 9 op L1, 6 op L2, 3 op L3, 2 op L4 | §9 |
+| Afkopen | pot +3 | het hele afkoopbedrag naar de pot, bonus naar de speler | §12, §14 |
+| Sporen | alle tot 9 | D en I tot 10 | §3 |
+| Families | andere rollen en effecten | uit `data/familieborden.csv` | §4 |
+| Laagdecks | alleen hemellichamen | ook de non-kaarten | §11 |
+| Vloten | overal te plaatsen, één per vakje | vlootlimiet, Reach, samen in de Dokring | §11 |
+| Draaien | altijd | alleen bij het leggen | §11 |
+
+De stand op het bord (geld, sporen, vloten, wie wat bouwde) is een voorbeeld met 5 spelers. L3 en L4 hebben bij 5 spelers een plek meer dan er tegels in `data/` staan.
+
+## Wat nog niet werkt
+
+Kaarteffecten, gevechten, beurten en de statusfase. Middelen en sporen zijn vrij aan te passen, decks vrij te trekken en tegels vrij te bouwen, om uit te proberen. Voor de hand met invloedskaarten, beurt beëindigen, ongedaan maken en de wetagenda heeft het prototype nog geen plek.

@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Europa, digitaal bord</title>
+  <meta name="claude:search" content="Speelbord van het bordspel Europa op twee schermen: links de Kolonie met missie, tijdlijn, markt, facties en infrastructuur, rechts het Deep Space-grid. Klik op een kaart om te vergroten, kopen, bieden, bouwen of een vloot te bewegen. Klikbaar prototype, digital board game mockup.">
+  <style>/*__LETTERS__*/
+/*__TAILWIND__*/</style>
+  <style>
+    :root {
+      /* Specialisatiekleuren */
+      --geld-bg: #f3e7bd; --geld-fg: #7d6110;
+      --tech-bg: #d6ebf4; --tech-fg: #1d6a8c;
+      --ds-bg: #dde1f4; --ds-fg: #34408a;
+      --invloed-bg: #f0dbe5; --invloed-fg: #86365e;
+      --pop-bg: #dcedd8; --pop-fg: #3a6e34;
+
+      /* Familiekleuren */
+      --fam-halden: #1d6a8c;
+      --fam-halden-light: #2b7cb3;
+      --fam-orsini: #c74b85;
+      --fam-marek: #d97228;
+      --fam-lindqvist: #7b52ab;
+      --fam-sarra: #4a5568;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Barlow', sans-serif;
+      background: #e6eff4;
+      color: #162432;
+    }
+
+    .font-cond {
+      font-family: 'Barlow Semi Condensed', sans-serif;
+    }
+
+    /* Horizontale tweeschermen-slider */
+    #screens-track {
+      display: flex;
+      width: 200vw;
+      height: calc(100vh - 36px);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .screen-view {
+      width: 100vw;
+      height: 100%;
+      display: flex;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtiele levende achtergrondanimaties */
+    @keyframes causticShift {
+      0%, 100% { transform: translateX(0) skewX(-12deg); opacity: 0.22; }
+      50% { transform: translateX(2.5%) skewX(-8deg); opacity: 0.38; }
+    }
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.95; }
+    }
+    @keyframes portalPulse {
+      0%, 100% { box-shadow: 0 0 12px rgba(147, 197, 253, 0.25), inset 0 0 10px rgba(147, 197, 253, 0.2); }
+      50% { box-shadow: 0 0 22px rgba(147, 197, 253, 0.5), inset 0 0 16px rgba(147, 197, 253, 0.38); }
+    }
+
+    .caustic-ray { animation: causticShift 12s ease-in-out infinite; }
+    .caustic-ray-2 { animation: causticShift 16s ease-in-out infinite reverse; }
+    .star-dot { animation: starTwinkle 4.8s ease-in-out infinite; }
+    .portal-ring { animation: portalPulse 5s ease-in-out infinite; }
+
+    /* Tactiele kaarten & vakken */
+    .card-tactile {
+      box-shadow: 0 2px 7px rgba(15, 23, 42, 0.13), 0 1px 2px rgba(15, 23, 42, 0.08);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .card-tactile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 16px rgba(15, 23, 42, 0.2), 0 2px 4px rgba(15, 23, 42, 0.1);
+    }
+
+    .recessed-slot {
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.15), 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    /* Gouden munt */
+    .gold-coin {
+      background: radial-gradient(circle at 30% 30%, #fef0b8 0%, #e5be53 58%, #b3891d 100%);
+      border: 1.5px solid #8a6610;
+      color: #4a3504;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+    }
+
+    /* Zeshoek-vorm */
+    .hex-badge {
+      clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+    }
+
+    /* Frosted glass paneel voor full-art kaarten */
+    .card-frost {
+      background: rgba(244, 249, 252, 0.84);
+      backdrop-filter: blur(8px) saturate(135%);
+      -webkit-backdrop-filter: blur(8px) saturate(135%);
+      border-top: 1px solid rgba(255, 255, 255, 0.65);
+    }
+
+    /* Verval-arcering */
+    .verval-hatch {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(192, 57, 43, 0.12),
+        rgba(192, 57, 43, 0.12) 5px,
+        rgba(255, 255, 255, 0.6) 5px,
+        rgba(255, 255, 255, 0.6) 10px
+      );
+    }
+
+    /* Onverkende tegel — verfijnd sterrenkaart-raster i.p.v. zware arcering */
+    .unexplored-slot {
+      background: rgba(15, 23, 42, 0.16);
+      transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .unexplored-slot:hover {
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    /* Kaartstapel-schaduw voor Laag 2 & Laag 3 decks */
+    .deck-stack {
+      box-shadow:
+        0 2px 0 #1e293b,
+        0 4px 0 #334155,
+        0 8px 16px rgba(0, 0, 0, 0.35);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .deck-stack:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 3px 0 #1e293b,
+        0 6px 0 #334155,
+        0 12px 22px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Hyperlane-navigatielijnen */
+    .hl-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Vrijstaand middenkader voor gecentreerde kaartnaam zonder doorlopende lijnen */
+    .ds-core-pill {
+      background: #ffffff;
+      box-shadow: 0 0 0 3px #ffffff, 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Highlight wanneer je de zwevende kaart boven een leeg vakje sleept */
+    .drop-target-hover {
+      border-color: #34d399 !important;
+      background: rgba(16, 185, 129, 0.28) !important;
+      box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.85), inset 0 0 16px rgba(16, 185, 129, 0.25) !important;
+    }
+
+    /* Single-item Pop-up animatie */
+    #popup-backdrop {
+      transition: opacity 0.2s ease;
+    }
+    #popup-card {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    .popup-hidden {
+      pointer-events: none;
+      opacity: 0;
+    }
+    .popup-hidden #popup-card {
+      transform: translateY(14px) scale(0.95);
+      opacity: 0;
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(30, 58, 76, 0.28);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CLEAN SLIM TOP BAR (36px) -->
+  <header class="h-[36px] w-full bg-[#132330] text-slate-100 flex items-center justify-between px-4 border-b border-slate-700/80 z-30 relative">
+    <div class="flex items-center gap-2.5 text-xs">
+      <span class="w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_6px_#38bdf8]"></span>
+      <span class="font-cond font-bold tracking-wider text-slate-200">Generatie 2 · Ronde 3</span>
+      <span class="text-slate-600">|</span>
+      <span class="text-sky-200 font-medium">Actiefase — Kies een hoofdactie of gridactie</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button onclick="openPopup('logboek')" class="px-2.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200 border border-slate-600/80 transition">
+        Logboek
+      </button>
+      <button onclick="openPopup('speelhulp')" class="px-2.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200 border border-slate-600/80 transition">
+        Speelhulp
+      </button>
+    </div>
+  </header>
+
+  <!-- HORIZONTAL TWO-SCREEN SLIDER -->
+  <main id="screens-track">
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 1 (LEFT): DE KOLONIE (HOOFDBORD)                   -->
+    <!-- ========================================================= -->
+    <section class="screen-view" id="screen-colony">
+      <!-- Hoofdbord container met achtergrondverloop ijs -> onderwater -->
+      <div class="flex-1 h-full flex flex-col relative overflow-hidden"
+        style="background: linear-gradient(180deg, #f6fafc 0%, #edf4f8 36%, #cde3e8 54%, #9bc7d2 78%, #6ba3b5 100%);">
+
+        <!-- Subtiele lichtstralen in de kolonie-helft -->
+        <div class="caustic-ray pointer-events-none absolute top-[42%] left-[18%] w-40 h-[50%] bg-gradient-to-b from-white/30 via-cyan-100/10 to-transparent"></div>
+        <div class="caustic-ray-2 pointer-events-none absolute top-[44%] left-[64%] w-48 h-[50%] bg-gradient-to-b from-white/25 via-teal-100/10 to-transparent"></div>
+
+        <!-- Bovenste gedeelte: Linkerkolom Tegenstanders + Midden Hoofdbord -->
+        <div class="flex-1 flex min-h-0 relative z-10">
+
+          <!-- LEFT COLUMN: TEGENSTANDERS (verticaal gecentreerd met ruime tussenruimte) -->
+          <div class="w-[152px] shrink-0 h-full flex flex-col justify-center gap-3.5 px-2.5 py-2 border-r border-slate-300/50 bg-white/20 backdrop-blur-[1px]">
+            <div class="font-cond font-bold text-[10px] uppercase tracking-widest text-slate-500 text-center">Tegenstanders</div>
+            <div class="flex flex-col gap-3.5" id="colony-opponents">
+              <!-- 4 compacte tegenstander-pills via JS -->
+            </div>
+          </div>
+
+          <!-- CENTER MAIN BOARD (Vertical Stack: Missie -> Tijdlijn -> Markt -> Facties -> Infrastructuur) -->
+          <div class="flex-1 h-full flex flex-col px-3.5 py-2 gap-1.5 min-w-0 overflow-hidden">
+
+            <!-- A) MISSIE (Bovenaan, BOVEN de Tijdlijn) -->
+            <div onclick="openPopup('missie')"
+              class="card-tactile shrink-0 h-[44px] rounded-xl px-3.5 flex items-center justify-between gap-3 cursor-pointer border border-slate-300/90 relative overflow-hidden"
+              style="background: linear-gradient(100deg, #f4f8fb 0%, #e2edf5 44%, #3c5185 78%, #101935 100%);">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="text-[10px] font-cond font-bold uppercase tracking-widest px-1.5 py-0.5 rounded bg-slate-800/10 text-slate-700">Missie</span>
+                <span class="font-cond font-extrabold text-sm text-slate-900 truncate">Het Buitenringkonvooi</span>
+                <span class="text-[11px] font-semibold text-slate-600 hidden sm:inline" id="mission-barometer-text"></span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <!-- 4 bijdragevakjes -->
+                <div class="flex items-center gap-1.5" id="board-mission-slots"></div>
+                <!-- Subtiele ruimtepoort rechts -->
+                <div class="portal-ring w-6 h-8 rounded-full border border-sky-200/90 bg-indigo-950/60 flex items-center justify-center ml-1">
+                  <div class="w-2.5 h-4 rounded-full border border-dashed border-sky-300/70"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- B) TIJDLIJN & POT (Onder Missie) -->
+            <div class="shrink-0 h-[36px] flex items-center gap-2">
+              <span class="font-cond font-bold text-[10px] uppercase tracking-widest text-slate-500 shrink-0">Tijdlijn</span>
+              <div class="flex-1 grid grid-cols-5 gap-1.5 h-full" id="board-tijdlijn">
+                <!-- 5 klikbare eventkaarten via JS -->
+              </div>
+              <div class="shrink-0 h-full px-3 rounded-lg bg-[#f3e7bd] border-2 border-[#b3891d] flex items-center gap-1.5 shadow-sm">
+                <span class="font-cond font-bold text-[10px] uppercase tracking-wider text-[#7d6110]">Pot</span>
+                <span class="font-cond font-extrabold text-sm text-[#4a3504]" id="board-pot-val">24</span>
+              </div>
+            </div>
+
+            <!-- C) MARKT (Onder Tijdlijn) -->
+            <div class="flex-[1.05] min-h-0 flex flex-col">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-cond font-bold text-[10px] uppercase tracking-widest text-slate-600">De Markt op het IJs — Ontwikkelingskaarten</span>
+                <span class="text-[10px] text-slate-500" id="markt-avail-label"></span>
+              </div>
+              <div class="flex-1 grid gap-2 min-h-0" id="board-markt" style="grid-template-columns:repeat(9,minmax(0,1fr))">
+                <!-- 6 losse klikbare kaarten via JS -->
+              </div>
+            </div>
+
+            <!-- D & E) KOLONIE-ZONE: FACTIES + INFRASTRUCTUUR ERONDER (4 LAGEN ONDER ELKAAR) -->
+            <div class="flex-[2.05] min-h-0 flex flex-col justify-between gap-1.5 relative pt-1">
+              <!-- Architecturale koepelbogen op de achtergrond -->
+              <svg class="pointer-events-none absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 1000 96" style="height:96px;bottom:auto">
+                <!-- Grote koepel achter Facties -->
+                <path d="M 35 88 A 465 82 0 0 1 965 88" fill="rgba(240, 251, 253, 0.18)" stroke="#2c6e7a" stroke-width="1.3" stroke-opacity="0.45" />
+                <path d="M 500 6 L 500 88 M 270 22 L 300 88 M 730 22 L 700 88" stroke="#2c6e7a" stroke-width="0.9" stroke-opacity="0.22" stroke-dasharray="4 4" />
+                <line x1="20" y1="88" x2="980" y2="88" stroke="#2c6e7a" stroke-width="1.2" stroke-opacity="0.4" />
+              </svg>
+
+              <!-- D) FACTIES (onder de grote koepel) -->
+              <div class="relative z-10 h-[84px] shrink-0 flex flex-col">
+                <span class="font-cond font-bold text-[10px] uppercase tracking-widest text-[#113d4a] mb-0.5">Facties · Onder de Grote Koepel</span>
+                <div class="flex-1 grid grid-cols-5 gap-2 min-h-0" id="board-facties">
+                  <!-- 5 losse klikbare factiekaarten via JS -->
+                </div>
+              </div>
+
+              <!-- E) INFRASTRUCTUUR L1–L4 (STRIKT 4 LAGEN ONDER ELKAAR) -->
+              <div class="relative z-10 flex-1 min-h-0 flex flex-col">
+                <span class="font-cond font-bold text-[10px] uppercase tracking-widest text-[#113d4a] mb-0.5">Infrastructuur · 4 Lagen (L1–L4)</span>
+                <div class="flex-1 flex flex-col justify-between gap-1 min-h-0" id="board-infra">
+                  <!-- 4 verticale rijen (L1, L2, L3, L4) via JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ONDERKANT: EIGEN HUIS (HUIS HALDEN) — VOLLEDIGE BREEDTE & DIRECT INTERACTIEF -->
+        <div class="shrink-0 h-[116px] relative z-20 mx-3 mb-2 rounded-2xl bg-white/95 border-2 border-[#1d6a8c] shadow-lg overflow-hidden flex items-stretch">
+          <!-- Subtiele eigen koepel rechtsachter -->
+          <svg class="pointer-events-none absolute right-2 bottom-0 w-44 h-24 opacity-20" viewBox="0 0 200 110">
+            <path d="M 20 110 A 80 80 0 0 1 180 110" fill="none" stroke="#1d6a8c" stroke-width="2" />
+            <path d="M 100 30 L 100 110 M 60 40 L 72 110 M 140 40 L 128 110" stroke="#1d6a8c" stroke-width="1.2" stroke-dasharray="3 3" />
+            <polygon points="100,10 124,18 100,26" fill="#1d6a8c" />
+            <line x1="100" y1="10" x2="100" y2="30" stroke="#1d6a8c" stroke-width="1.5" />
+          </svg>
+
+          <!-- Links: Huisnaam & VP -->
+          <div class="w-[150px] shrink-0 bg-[#1d6a8c] text-white px-3.5 py-2.5 flex flex-col justify-between relative z-10">
+            <div>
+              <div class="font-cond font-bold text-[10px] uppercase tracking-widest text-sky-200">Eigen Homestead</div>
+              <div class="font-cond font-extrabold text-lg leading-tight">Huis Halden</div>
+              <div class="text-[11px] text-sky-100">Ingenieur</div>
+            </div>
+            <div class="flex items-center justify-between pt-1 border-t border-white/20">
+              <span class="font-cond font-extrabold text-sm text-amber-200" id="halden-vp">VP 0</span>
+              <span class="text-[10px] text-sky-100">klik +1 · rechts −1</span>
+            </div>
+          </div>
+
+          <!-- Middelen (klikbaar) -->
+          <div class="px-3.5 py-2 flex flex-col justify-center border-r border-slate-200 relative z-10 shrink-0">
+            <div class="font-cond font-bold text-[10px] uppercase tracking-widest text-slate-400 mb-1">Middelen</div>
+            <div class="flex items-center gap-2" id="halden-resources-bar"></div>
+          </div>
+
+          <!-- Sporen G/T/D/I (klikbare zeshoeken) -->
+          <div class="flex-1 px-3.5 py-1.5 flex flex-col justify-center gap-1 relative z-10 min-w-0">
+            <div class="grid grid-cols-2 gap-x-4 gap-y-1" id="halden-tracks-bar"></div>
+          </div>
+
+          <!-- Rechts: Eenmalige familie-eigenschap -->
+          <div class="w-[210px] shrink-0 px-3 py-2 border-l border-slate-200 flex flex-col justify-center relative z-10">
+            <div class="font-cond font-bold text-[10px] uppercase tracking-widest text-slate-400">Familie-eigenschap</div>
+            <button id="halden-ability-btn" onclick="toggleHaldenAbility()"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT EDGE PEEK STRIP: DEEP SPACE KIJKGAT (64px) -->
+      <aside onclick="switchScreen(1)" title="Klik om naar Deep Space te schuiven"
+        class="w-[64px] shrink-0 h-full cursor-pointer flex flex-col items-center justify-between py-3 px-1.5 text-white border-l border-slate-700/70 shadow-[-6px_0_18px_rgba(15,23,42,0.28)] hover:w-[74px] transition-all duration-200 relative z-30"
+        style="background: linear-gradient(180deg, #111936 0%, #243360 38%, #3d4f8a 68%, #dce6f2 100%);">
+        <div class="flex flex-col items-center gap-0.5 text-center">
+          <span class="text-lg leading-none text-sky-300">→</span>
+          <span class="font-cond font-extrabold text-[10px] uppercase tracking-widest text-sky-200 leading-tight">Deep Space</span>
+        </div>
+
+        <div class="flex flex-col items-center gap-2 w-full">
+          <div class="w-full rounded-lg bg-slate-950/65 border border-sky-400/35 p-1.5 text-center">
+            <div class="text-[8px] uppercase text-sky-300 font-bold">Missie</div>
+            <div class="font-cond font-extrabold text-xs text-white" id="peek-barometer"></div>
+          </div>
+          <div class="w-full rounded-lg bg-slate-900/55 border border-indigo-300/30 p-1.5 text-center">
+            <div class="text-[8px] uppercase text-indigo-200 font-bold">Laag 2</div>
+            <div class="text-[10px] text-white font-semibold" id="peek-l2-fleets">1 vloot</div>
+          </div>
+          <div class="w-full rounded-lg bg-white/85 border border-slate-300 p-1.5 text-center text-slate-800">
+            <div class="text-[8px] uppercase text-slate-600 font-bold">Dokring</div>
+            <div class="text-[10px] font-bold" id="peek-l1-fleets">1 vloot</div>
+          </div>
+        </div>
+
+        <div class="text-[9px] font-cond font-bold uppercase tracking-wider text-slate-700">Grid →</div>
+      </aside>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 2 (RIGHT): DEEP SPACE (GRID)                       -->
+    <!-- ========================================================= -->
+    <section class="screen-view" id="screen-space">
+      <!-- LEFT EDGE PEEK STRIP: DE KOLONIE KIJKGAT (64px) -->
+      <aside onclick="switchScreen(0)" title="Klik om terug naar De Kolonie te schuiven"
+        class="w-[64px] shrink-0 h-full cursor-pointer flex flex-col items-center justify-between py-3 px-1.5 border-r border-slate-400/50 shadow-[6px_0_18px_rgba(15,23,42,0.28)] hover:w-[74px] transition-all duration-200 relative z-30"
+        style="background: linear-gradient(180deg, #f3f8fb 0%, #cde3e8 48%, #6ba3b5 82%, #1d6a8c 100%);">
+        <div class="flex flex-col items-center gap-0.5 text-center">
+          <span class="text-lg leading-none text-sky-900">←</span>
+          <span class="font-cond font-extrabold text-[10px] uppercase tracking-widest text-slate-800 leading-tight">Kolonie</span>
+        </div>
+
+        <div class="flex flex-col items-center gap-2 w-full">
+          <div class="w-full rounded-lg bg-[#f3e7bd] border border-[#b3891d] p-1.5 text-center">
+            <div class="text-[8px] uppercase text-[#7d6110] font-bold">Pot</div>
+            <div class="font-cond font-extrabold text-sm text-[#4a3504]" id="peek-pot">24</div>
+          </div>
+          <div class="w-full rounded-lg bg-white/90 border border-slate-300 p-1.5 text-center">
+            <div class="text-[8px] uppercase text-slate-500 font-bold">Fase</div>
+            <div class="text-[9px] font-bold text-slate-800 leading-tight">Actie</div>
+          </div>
+          <div class="w-full rounded-lg bg-[#1d6a8c] text-white p-1.5 text-center shadow">
+            <div class="text-[8px] uppercase text-sky-100 font-bold">Halden</div>
+            <div class="text-[10px] font-bold" id="peek-halden-g">18 G</div>
+            <div class="text-[9px] text-sky-100" id="peek-halden-mpi">4M·2P·1I</div>
+          </div>
+        </div>
+
+        <div class="text-[9px] font-cond font-bold uppercase tracking-wider text-sky-100">← Terug</div>
+      </aside>
+
+      <!-- CENTER: VERTICAL 3-ZONE DEEP SPACE GRID (Optie C) + DECKS -->
+      <div class="flex-1 h-full flex flex-col overflow-hidden relative">
+
+        <!-- Banner wanneer een vloot via actieve hyperlanes beweegt -->
+        <div id="move-banner" class="hidden absolute top-2 left-1/2 -translate-x-1/2 z-40 px-3.5 py-1.5 rounded-full bg-emerald-700/95 text-white text-xs font-bold shadow-xl flex items-center gap-2.5 border border-emerald-300">
+          <span id="move-banner-text"></span>
+          <button onclick="cancelFleetMove()" class="px-2 py-0.5 rounded-full bg-slate-900/35 hover:bg-slate-900/55 text-[10px]">Stop</button>
+        </div>
+
+        <!-- LAAG 3 · WILDE GRENS (~46%) -->
+        <div class="h-[46%] px-4 py-2 flex flex-col justify-between relative overflow-hidden"
+          style="background: linear-gradient(180deg, #111936 0%, #1b2750 100%);">
+          <div class="pointer-events-none absolute inset-0 overflow-hidden" id="starfield"></div>
+          <div class="relative z-10 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="font-cond font-bold text-xs uppercase tracking-widest text-sky-200">Laag 3 · Wilde Grens</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-950/70 text-indigo-200 border border-indigo-400/30">Grootste opbrengst · 1–8 routes</span>
+            </div>
+            <span class="text-[10px] text-slate-400">Blauwe lijnen = aangesloten route · Klik tegel voor details</span>
+          </div>
+          <div class="relative z-10 flex-1 flex gap-2.5 mt-1.5 min-h-0">
+            <div class="flex-1 grid grid-cols-3 grid-rows-3 gap-1.5 min-h-0" id="ds-layer-3"></div>
+            <!-- LAAG 3 DECK -->
+            <div class="w-[82px] shrink-0 flex flex-col items-center justify-center">
+              <button onclick="drawFromDeck(3)" id="deck-btn-3"
+                class="deck-stack w-full h-[102px] rounded-xl bg-gradient-to-b from-[#1e2d5e] to-[#0f1733] border border-sky-400/45 p-2 flex flex-col items-center justify-between text-center cursor-pointer">
+                <span class="font-cond font-bold text-[9px] uppercase tracking-widest text-sky-300">Laag 3</span>
+                <div class="w-7 h-7 rounded-full border border-sky-300/50 bg-indigo-950/80 flex items-center justify-center text-sky-200 text-xs">✦</div>
+                <div>
+                  <div class="font-cond font-extrabold text-[11px] text-white leading-none">Deck</div>
+                  <div class="text-[9px] text-sky-200/80 mt-0.5" id="deck-count-3">4 kaarten</div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAAG 2 · STRATEGISCHE ZONE (~32%) -->
+        <div class="h-[32%] px-4 py-2 flex flex-col justify-between relative border-t border-indigo-300/20"
+          style="background: linear-gradient(180deg, #32447a 0%, #3d4f8a 100%);">
+          <div class="relative z-10 flex items-center justify-between">
+            <span class="font-cond font-bold text-xs uppercase tracking-widest text-blue-100">Laag 2 · Strategische Zone</span>
+            <span class="text-[10px] text-blue-200/80">5–8 routes</span>
+          </div>
+          <div class="relative z-10 flex-1 flex gap-2.5 mt-1.5 min-h-0">
+            <div class="flex-1 grid grid-cols-3 grid-rows-2 gap-1.5 min-h-0" id="ds-layer-2"></div>
+            <!-- LAAG 2 DECK -->
+            <div class="w-[82px] shrink-0 flex flex-col items-center justify-center">
+              <button onclick="drawFromDeck(2)" id="deck-btn-2"
+                class="deck-stack w-full h-[88px] rounded-xl bg-gradient-to-b from-[#3f5596] to-[#233261] border border-blue-200/50 p-2 flex flex-col items-center justify-between text-center cursor-pointer">
+                <span class="font-cond font-bold text-[9px] uppercase tracking-widest text-blue-100">Laag 2</span>
+                <div class="w-6 h-6 rounded-full border border-blue-200/50 bg-blue-950/60 flex items-center justify-center text-blue-100 text-[11px]">◈</div>
+                <div>
+                  <div class="font-cond font-extrabold text-[11px] text-white leading-none">Deck</div>
+                  <div class="text-[9px] text-blue-100/85 mt-0.5" id="deck-count-2">14 kaarten</div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAAG 1 · DOKRING (~22%) -->
+        <div class="h-[22%] px-4 py-2 flex flex-col justify-between relative border-t border-sky-200/80"
+          style="background: linear-gradient(180deg, #cddceb 0%, #dce6f2 100%);">
+          <div class="relative z-10 flex items-center justify-between">
+            <span class="font-cond font-bold text-xs uppercase tracking-widest text-slate-700">Laag 1 · Dokring</span>
+            <span class="text-[10px] text-slate-600">Neutraal terrein · Alle 8 routes open</span>
+          </div>
+          <div class="relative z-10 flex-1 flex gap-2.5 mt-1.5 min-h-0">
+            <div class="flex-1 grid grid-cols-3 gap-1.5 min-h-0" id="ds-layer-1"></div>
+            <div class="w-[82px] shrink-0 flex items-center justify-center text-center px-1">
+              <span class="text-[9px] font-cond font-semibold text-slate-500 leading-tight">Dokring ligt vast bij start</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: TEGENSTANDERS (verticaal gecentreerd, spiegelbeeld van Kolonie) -->
+      <div class="w-[152px] shrink-0 h-full flex flex-col justify-center gap-3.5 px-2.5 py-2 border-l border-slate-700/60 relative z-20"
+        style="background: linear-gradient(180deg, #111936 0%, #2a3b6e 58%, #cfddeb 100%);">
+        <div class="font-cond font-bold text-[10px] uppercase tracking-widest text-sky-200/90 text-center">Tegenstanders</div>
+        <div class="flex flex-col gap-3.5" id="space-opponents">
+          <!-- 4 compacte tegenstander-pills via JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- FLOATING DRAWN CARD (Sleep naar vakje, opzij of verklein) -->
+  <!-- ========================================================= -->
+  <div id="floating-draw-card" class="hidden fixed z-40 touch-none select-none"></div>
+
+  <!-- ========================================================= -->
+  <!-- SINGLE-ITEM FOCUS POP-UP (~360px - 440px, NOOIT FULLSCREEN) -->
+  <!-- ========================================================= -->
+  <div id="popup-backdrop" onclick="if(event.target === this) closePopup()"
+    class="popup-hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-[3px] flex items-center justify-center p-4">
+    <div id="popup-card" class="w-full max-w-[420px] max-h-[86vh] flex flex-col relative">
+      <!-- Dynamisch gevuld met 1 los element -->
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-all duration-300 bg-[#132330] text-white text-xs font-semibold px-4 py-2 rounded-full shadow-xl border border-sky-400/40"></div>
+
+  <script>
+    // =========================================================
+    // STATE
+    // =========================================================
+    // Inhoud uit data/ (kaarten, tegels, events, missie, hemellichamen); wordt ingevuld door maak_bord.py
+    const DATA = /*__DATA__*/{};
+    const ICONEN = /*__ICONEN__*/{};
+    const PORTRETTEN = /*__PORTRETTEN__*/{};
+
+    const SPOORMAX = { G: 9, T: 9, D: 10, I: 10 };
+    const FAMKLEUR = { 'Huis Halden': '#1d6a8c', 'Huis Orsini': '#c74b85', 'Huis Marek': '#d97228', 'Huis Lindqvist': '#7b52ab', 'Huis Sarra': '#4a5568' };
+
+    function icoon(naam, maat = 14) {
+      return `<svg class="shrink-0 inline-block" width="${maat}" height="${maat}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONEN[naam] || ''}</svg>`;
+    }
+
+    // Sfeerbeeld per spoor, tot de kaart een portret heeft
+    const SFEER = {
+      G: 'radial-gradient(circle at 64% 26%, #f5d276 0%, #8a641b 40%, #1d3540 78%, #0c1a22 100%)',
+      T: 'radial-gradient(circle at 68% 28%, #63d7ec 0%, #1d6a8c 42%, #0e3446 78%, #071922 100%)',
+      D: 'radial-gradient(circle at 60% 24%, #8aa2ff 0%, #34408a 42%, #131c3d 80%, #090d1f 100%)',
+      I: 'radial-gradient(circle at 62% 28%, #ee9ac1 0%, #86365e 42%, #2e1529 80%, #140a14 100%)',
+      P: 'radial-gradient(circle at 55% 26%, #94e2a2 0%, #2d6a4f 44%, #10322b 82%, #071916 100%)'
+    };
+    function kaartbeeld(c) {
+      return PORTRETTEN[c.id] ? `url(${PORTRETTEN[c.id]}) center 12% / cover` : SFEER[c.track];
+    }
+
+    const familie = (naam, extra) => ({ ...DATA.families[naam], name: naam, color: FAMKLEUR[naam], ...extra });
+
+    // VOORBEELDSTAND met 5 spelers. Alleen de standen zijn verzonnen; de inhoud komt uit DATA.
+    const state = {
+      screen: 0,
+      pot: 24,
+      activeEventIdx: 2, // ronde 3: de eerste twee kaarten zijn al naar de pot
+      pendingDraw: null, // { layer: 2|3, card: {...}, rotated: false, targetCellId?: string }
+      movingFleetFrom: null, // cellId van waaruit Huis Halden beweegt
+      logs: [
+        'Ronde 3 gestart · Actiefase geopend.',
+        'Huis Marek verplaatste een vloot naar Diepkern Sponde.',
+        'Huis Orsini en Huis Sarra hebben aan de missie bijgedragen.'
+      ],
+      mission: { ...DATA.missie, barometer: 20, slots: DATA.missie.vp.map((_, i) => i < 2) },
+      events: DATA.events,
+      halden: familie('Huis Halden', {
+        geld: 18, materialen: 4, populatie: 2, popMax: 2, invloed: 1, legitimiteit: 1, vp: 0,
+        abilityUsed: false, tracks: { G: 2, T: 3, D: 2, I: 3 }
+      }),
+      opponents: [
+        familie('Huis Orsini', { id: 'orsini', vp: 2, geld: 16, mat: 3, pop: '2/2', inv: 2, leg: 2, tracks: { G: 3, T: 3, D: 2, I: 1 }, used: false }),
+        familie('Huis Marek', { id: 'marek', vp: 3, geld: 15, mat: 4, pop: '2/2', inv: 1, leg: 1, tracks: { G: 1, T: 6, D: 4, I: 1 }, used: true }),
+        familie('Huis Lindqvist', { id: 'lindqvist', vp: 1, geld: 21, mat: 2, pop: '2/2', inv: 1, leg: 1, tracks: { G: 2, T: 2, D: 1, I: 3 }, used: false }),
+        familie('Huis Sarra', { id: 'sarra', vp: 2, geld: 14, mat: 5, pop: '3/3', inv: 2, leg: 2, tracks: { G: 1, T: 1, D: 1, I: 4 }, used: false })
+      ],
+      market: DATA.markt,
+      marktStapel: DATA.marktStapel,
+      // Beloningen: regels/07-facties.md
+      factions: [
+        { id: 'corp', name: 'De Corporatie', short: 'Corporatie', symbool: 'diamant', color: '#c4a455', bid: 3, r1: '+4 geld, +2 invloed, +2 G-tokens en een Corporatiekaart op de tijdlijn (1 VP)', r2: 'Kies één onderdeel van de 1e plaats of de basis ability', r3: 'Basis ability: 3 geld telt als 1 invloed' },
+        { id: 'denk', name: 'De Denktank', short: 'Denktank', symbool: 'lamp', color: '#5c8db0', bid: 0, r1: '+2 T-tokens, +1 I-token, +1 invloed, 1 invloedskaart en één Actie', r2: 'Kies één onderdeel van de 1e plaats of de basis ability', r3: 'Basis ability: koop op een geblokkeerde tegel' },
+        { id: 'kolo', name: 'De Kolonistenraad', short: 'Kolonistenraad', symbool: 'raad', color: '#6b9e6d', bid: 1, r1: '+1 tijdelijke P en Europa Verenigd: start een wetstemming', r2: '+1 invloed en +1 I-token, of 3 invloed voor +1 tijdelijke P', r3: '+1 invloed, of 3 invloed voor +1 tijdelijke P' },
+        { id: 'pros', name: 'De Prospecteerders', short: 'Prospecteerders', symbool: 'kompas', color: '#c47a4b', bid: 0, r1: '+2 geld, +2 materialen, +1 D-token, +1 T-token, Verkenningsmissie (2) en de ability', r2: 'De ability, plus +1 D-token of Verkenningsmissie (1)', r3: '+1 G-token, of de ability: één gridactie +1 snelheid' },
+        { id: 'gilde', name: 'Het Technisch Gilde', short: 'Techn. Gilde', symbool: 'sleutel', color: '#8c70ad', bid: 0, r1: '+1 T-token, 1 invloedskaart, 3 van de 4 Gilde-acties en Noodreparatie', r2: '1 Gilde-actie en Noodreparatie', r3: '+1 invloed, of Noodreparatie' }
+      ].map(f => ({ ...f, ...DATA.facties[f.name] })),
+      infra: DATA.infra,
+      decks: { layer2Pool: DATA.deck2, layer3Pool: DATA.deck3 },
+      deepSpace: DATA.grid
+    };
+
+    // ---- Regels die het bord controleert ----
+    const heeftVloot = cel => cel.fleets.includes('Huis Halden');
+    const eigenVloten = () => getAllGridCells().flatMap(c => c.fleets).filter(f => f === 'Huis Halden').length;
+
+    // Aantal vloten via I en D (§11)
+    function vlootlimiet() {
+      const { I, D } = state.halden.tracks;
+      return [[3, 2], [6, 4], [8, 7], [10, 10]].filter(([i, d]) => I >= i && D >= d).length + 1;
+    }
+
+    // Reach via T en D (§11)
+    function reach() {
+      const { T, D } = state.halden.tracks;
+      return T >= 6 && D >= 4 ? 3 : (T >= 3 && D >= 2 ? 2 : 1);
+    }
+
+    // Binnen Reach, en buiten de Dokring nooit twee eigen vloten op één vak
+    function magErheen(id) {
+      const cel = getAllGridCells().find(x => x.id === id);
+      return cel.layer <= reach() && (cel.layer === 1 || !heeftVloot(cel));
+    }
+
+    // 'T ≥ 3 D ≥ 2' of 'Legitimiteit ≥ 2'
+    function voldoetAan(tekst) {
+      return [...tekst.matchAll(/(Legitimiteit|[GTDI]) ≥ (\d+)/g)].every(([, wat, n]) =>
+        (wat === 'Legitimiteit' ? state.halden.legitimiteit : state.halden.tracks[wat]) >= +n);
+    }
+
+    const kort = b => b.safe ? 'Safe Haven' : b.yield.replace(/; bonus:.*/, ' + bonus');
+
+
+    const ALL_DIRS = ['N', 'NO', 'O', 'ZO', 'Z', 'ZW', 'W', 'NW'];
+    const MIRROR_DIR = { N: 'Z', Z: 'N', O: 'W', W: 'O', NO: 'ZW', ZW: 'NO', NW: 'ZO', ZO: 'NW' };
+    const DIR_OFFSET = {
+      N: [-1, 0], NO: [-1, 1], O: [0, 1], ZO: [1, 1],
+      Z: [1, 0], ZW: [1, -1], W: [0, -1], NW: [-1, -1]
+    };
+    const DIR_ENDPOINT = {
+      N: [50, 0], NO: [100, 0], O: [100, 50], ZO: [100, 100],
+      Z: [50, 100], ZW: [0, 100], W: [0, 50], NW: [0, 0]
+    };
+
+    function getAllGridCells() {
+      return [...state.deepSpace.layer3, ...state.deepSpace.layer2, ...state.deepSpace.layer1];
+    }
+
+    function getCellCoords(cellId) {
+      const [prefix, idxStr] = cellId.split('-');
+      const idx = parseInt(idxStr, 10);
+      if (prefix === 'l3') return { r: Math.floor(idx / 3), c: idx % 3 };
+      if (prefix === 'l2') return { r: 3 + Math.floor(idx / 3), c: idx % 3 };
+      return { r: 5, c: idx };
+    }
+
+    function getCellAt(r, c) {
+      if (r < 0 || r > 5 || c < 0 || c > 2) return null;
+      if (r < 3) return state.deepSpace.layer3[r * 3 + c];
+      if (r < 5) return state.deepSpace.layer2[(r - 3) * 3 + c];
+      return state.deepSpace.layer1[c];
+    }
+
+    function getOpenDirs(cell) {
+      if (!cell) return [];
+      return cell.explored ? (cell.lanes || []) : ALL_DIRS;
+    }
+
+    function isDirectionConnected(r, c, dir) {
+      const cell = getCellAt(r, c);
+      if (!cell) return false;
+      if (!getOpenDirs(cell).includes(dir)) return false;
+      const [dr, dc] = DIR_OFFSET[dir];
+      const neighbor = getCellAt(r + dr, c + dc);
+      if (!neighbor) return false;
+      return getOpenDirs(neighbor).includes(MIRROR_DIR[dir]);
+    }
+
+    function getReachableNeighborIds(cellId) {
+      const coords = getCellCoords(cellId);
+      const ids = [];
+      for (const dir of ALL_DIRS) {
+        if (isDirectionConnected(coords.r, coords.c, dir)) {
+          const [dr, dc] = DIR_OFFSET[dir];
+          const nb = getCellAt(coords.r + dr, coords.c + dc);
+          if (nb) ids.push(nb.id);
+        }
+      }
+      return ids.filter(id => magErheen(id));
+    }
+
+    // Tekent alleen strakke, gelijkmatig dunne hyperlane-lijnen tot vlak tegen het naamveld (geen pijlen of bolletjes)
+    function renderHyperlaneSVG(lanes, isEmpty = false, coords = null, isLarge = false) {
+      const activeDirs = isEmpty ? ALL_DIRS : (lanes || []);
+
+      const lines = activeDirs.map(dir => {
+        const [x2, y2] = DIR_ENDPOINT[dir];
+        const connected = coords ? isDirectionConnected(coords.r, coords.c, dir) : true;
+
+        if (isEmpty) {
+          const stroke = connected ? 'rgba(186, 230, 253, 0.34)' : 'rgba(148, 163, 184, 0.16)';
+          return `<line x1="50" y1="50" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="1" vector-effect="non-scaling-stroke" />`;
+        }
+
+        const stroke = connected ? '#0284c7' : '#cbd5e1';
+        const strokeW = isLarge ? (connected ? 1.5 : 1) : (connected ? 1.25 : 0.9);
+        const opacity = connected ? 0.85 : 0.7;
+
+        return `<line x1="50" y1="50" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${strokeW}" stroke-opacity="${opacity}" vector-effect="non-scaling-stroke" />`;
+      }).join('');
+
+      return `
+        <svg class="hl-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+          ${lines}
+        </svg>
+      `;
+    }
+
+    const SPEC_COLORS = {
+      G: { bg: '#f3e7bd', fg: '#7d6110' },
+      T: { bg: '#d6ebf4', fg: '#1d6a8c' },
+      D: { bg: '#dde1f4', fg: '#34408a' },
+      I: { bg: '#f0dbe5', fg: '#86365e' },
+      P: { bg: '#dcedd8', fg: '#3a6e34' }
+    };
+
+    // =========================================================
+    // NAVIGATION & FEEDBACK
+    // =========================================================
+    function switchScreen(idx) {
+      state.screen = idx;
+      document.getElementById('screens-track').style.transform = idx === 0 ? 'translateX(0)' : 'translateX(-100vw)';
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      state.logs.unshift(msg);
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.opacity = '1';
+      el.style.transform = 'translate(-50%, 0)';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translate(-50%, 8px)';
+      }, 2400);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const open = !document.getElementById('popup-backdrop').classList.contains('popup-hidden');
+      if (e.key === 'Escape' && open) {
+        closePopup();
+        return;
+      }
+      if (!open) {
+        if (e.key === 'ArrowRight') switchScreen(1);
+        if (e.key === 'ArrowLeft') switchScreen(0);
+      }
+    });
+
+    // =========================================================
+    // RENDER BOARD
+    // =========================================================
+    function renderAll() {
+      renderPeeks();
+      renderOpponents();
+      renderMissionBar();
+      renderTijdlijn();
+      renderMarkt();
+      renderFacties();
+      renderInfra();
+      renderHaldenBar();
+      renderDeepSpace();
+    }
+
+    function renderPeeks() {
+      const h = state.halden;
+      document.getElementById('board-pot-val').textContent = state.pot;
+      document.getElementById('peek-pot').textContent = state.pot;
+      document.getElementById('peek-halden-g').textContent = `${h.geld} G`;
+      document.getElementById('peek-halden-mpi').textContent = `${h.materialen}M·${h.populatie}P·${h.invloed}I`;
+      document.getElementById('peek-barometer').textContent = `${state.mission.barometer}/${state.mission.max}`;
+
+      const l1 = state.deepSpace.layer1.filter(x => heeftVloot(x)).length;
+      const l2 = state.deepSpace.layer2.filter(x => heeftVloot(x)).length;
+      document.getElementById('peek-l1-fleets').textContent = `${l1} ${l1 === 1 ? 'vloot' : 'vloten'}`;
+      document.getElementById('peek-l2-fleets').textContent = `${l2} ${l2 === 1 ? 'vloot' : 'vloten'}`;
+    }
+
+    function renderOpponents() {
+      const html = state.opponents.map(o => `
+        <div onclick="openPopup('opponent', '${o.id}')"
+          class="card-tactile cursor-pointer rounded-xl bg-white/95 border border-slate-300/90 px-2.5 py-2 flex flex-col gap-1">
+          <div class="flex items-center justify-between gap-1">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="w-4 h-4 rounded-full text-white text-[10px] flex items-center justify-center shrink-0" style="background:${o.color}">${icoon(o.symbool, 11)}</span>
+              <span class="font-cond font-bold text-xs text-slate-900 truncate">${o.name.replace('Huis ', '')}</span>
+            </div>
+            <span class="font-cond font-extrabold text-[11px] px-1.5 py-0.2 rounded bg-slate-100 text-slate-800 shrink-0">${o.vp} VP</span>
+          </div>
+          <div class="text-[10px] text-slate-600 flex items-center justify-between">
+            <span class="flex items-center gap-1">${icoon('geld', 11)}${o.geld} ${icoon('materiaal', 11)}${o.mat}</span>
+            <span class="flex items-center gap-1">${icoon('populatie', 11)}${o.pop}</span>
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('colony-opponents').innerHTML = html;
+      document.getElementById('space-opponents').innerHTML = html;
+    }
+
+    function renderMissionBar() {
+      document.getElementById('mission-barometer-text').textContent = `Barometer ${state.mission.barometer} / ${state.mission.max}`;
+      document.getElementById('board-mission-slots').innerHTML = state.mission.slots.map((done, i) => `
+        <span title="Bijdragevakje ${i + 1}: ${state.mission.vp[i]} VP voor ${state.mission.vp[i] * 4} geld" class="w-6 h-6 rounded-md border text-[11px] font-cond font-extrabold flex items-center justify-center ${
+          done ? 'bg-emerald-500 border-emerald-200 text-white shadow-sm' : 'bg-white/85 border-slate-300 text-slate-500'
+        }">${done ? '✓' : state.mission.vp[i]}</span>
+      `).join('');
+    }
+
+    function renderTijdlijn() {
+      document.getElementById('board-tijdlijn').innerHTML = state.events.map((ev, idx) => {
+        const active = idx === state.activeEventIdx;
+        return `
+          <div onclick="openPopup('event', '${ev.id}')"
+            class="card-tactile cursor-pointer rounded-lg px-2 flex items-center justify-between text-[11px] border ${
+              active
+                ? 'bg-[#fef9e7] border-[#c89a22] ring-1 ring-[#e5be53]/60 font-bold text-slate-900'
+                : (idx < state.activeEventIdx ? 'bg-white/50 border-dashed border-slate-300 text-slate-400' : 'bg-white/85 border-slate-300/90 text-slate-600')
+            }">
+            <span class="truncate">${ev.name}</span>
+            <span class="ml-1 shrink-0 w-4 h-4 rounded-full text-[10px] font-extrabold flex items-center justify-center ${
+              active ? 'bg-[#c89a22] text-white' : 'bg-slate-200 text-slate-700'
+            }">${idx < state.activeEventIdx ? '✓' : ev.cost}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderMarkt() {
+      document.getElementById('markt-avail-label').textContent = `Nog ${state.marktStapel.length} in de stapel`;
+
+      document.getElementById('board-markt').innerHTML = state.market.map(c => {
+        const col = SPEC_COLORS[c.track];
+        return `
+          <div onclick="openPopup('card', '${c.id}')"
+            class="card-tactile cursor-pointer rounded-xl overflow-hidden flex flex-col justify-between relative border border-slate-300/90"
+            style="background:${kaartbeeld(c)};" title="${c.name}">
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-white/25"></div>
+            <div class="relative z-10 px-2 py-1 flex items-center justify-between text-[10px] font-bold border-b border-black/10"
+              style="background:${col.bg}; color:${col.fg};">
+              <span class="truncate">${c.spec}</span>
+              <span class="w-4 h-4 rounded-full gold-coin flex items-center justify-center text-[10px] font-extrabold shrink-0">${c.price}</span>
+            </div>
+            <div class="relative z-10 card-frost px-2 py-1 mt-auto">
+              <div class="font-cond font-bold text-[11px] text-slate-900 leading-tight line-clamp-2">${c.name}</div>
+              <div class="text-[9px] text-slate-700 truncate">${c.req}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderFacties() {
+      document.getElementById('board-facties').innerHTML = state.factions.map(f => `
+        <div onclick="openPopup('faction', '${f.id}')"
+          class="card-tactile cursor-pointer rounded-xl bg-white/95 border border-slate-300/90 overflow-hidden flex flex-col justify-between">
+          <div class="px-2 py-1 text-white font-cond font-bold text-[11px] truncate" style="background:${f.color}"><span class="flex items-center gap-1.5">${icoon(f.symbool, 13)}<span class="truncate">${f.short}</span></span></div>
+          <div class="px-2 py-1.5 flex items-center justify-between text-[10px]">
+            <span class="text-slate-500 truncate">${f.as}</span>
+            <span class="px-1.5 py-0.5 rounded-full font-extrabold shrink-0 ${
+              f.bid > 0 ? 'gold-coin text-[10px]' : 'bg-slate-100 text-slate-400'
+            }">${f.bid > 0 ? 'jij ' + f.bid : '—'}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderInfra() {
+      const levels = ['L1', 'L2', 'L3', 'L4'];
+      document.getElementById('board-infra').innerHTML = levels.map(lvl => {
+        const items = state.infra.filter(i => i.level === lvl);
+        return `
+          <div class="flex-1 flex items-center gap-1.5 min-h-0 px-1.5 py-0.5 rounded-lg bg-white/30 border border-[#2c6e7a]/25 relative">
+            <span class="w-6 shrink-0 font-cond font-extrabold text-[10px] text-center py-0.5 rounded bg-[#1d6a8c] text-white shadow-sm">${lvl}</span>
+            <div class="flex-1 grid gap-1.5 h-full min-h-0" style="grid-template-columns: repeat(${items.length}, minmax(0, 1fr));">
+              ${items.map(inf => `
+                <div onclick="openPopup('infra', '${inf.id}')"
+                  class="card-tactile cursor-pointer rounded-md px-2 py-0.5 flex ${lvl === 'L1' && !inf.built ? 'flex-col items-start justify-center gap-0' : 'items-center justify-between gap-1'} border min-w-0 overflow-hidden ${
+                    inf.built
+                      ? 'bg-white/95 border-emerald-500/80 opacity-100'
+                      : 'bg-white/90 border-slate-300/90 opacity-60 hover:opacity-95'
+                  }">
+                  <div class="flex items-center gap-1.5 min-w-0 max-w-full">
+                    ${inf.built
+                      ? `<span class="w-2.5 h-2.5 rounded-full shrink-0 border border-white shadow-sm" style="background:${inf.ownerColor}" title="${inf.owner === 'Kolonie' ? 'Ankertegel van de kolonie' : 'Gebouwd door ' + inf.owner}"></span>`
+                      : `<span class="w-2.5 h-2.5 rounded-full shrink-0 border border-dashed border-slate-400"></span>`
+                    }
+                    <span class="font-cond font-bold text-[10px] text-slate-900 leading-tight line-clamp-2" title="${inf.name}">${inf.name}</span>
+                  </div>
+                  <span class="text-[9px] font-bold shrink-0 ${lvl === 'L1' && !inf.built ? 'pl-4 leading-none' : ''} ${inf.built ? 'text-emerald-700' : 'text-amber-800'}">
+                    ${inf.built ? '✓' : `${inf.costG}G ${inf.costM}M`}
+                  </span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderHaldenBar() {
+      const h = state.halden;
+      document.getElementById('halden-vp').textContent = `VP ${h.vp}`;
+
+      // Klikbare circulaire middelen
+      const resList = [
+        { key: 'geld', icoon: 'geld', label: 'Geld', val: h.geld, bg: '#f3e7bd', fg: '#7d6110' },
+        { key: 'materialen', icoon: 'materiaal', label: 'Mat.', val: h.materialen, bg: '#e2e8f0', fg: '#334155' },
+        { key: 'populatie', icoon: 'populatie', label: 'Pop.', val: `${h.populatie}/${h.popMax}`, bg: '#dcedd8', fg: '#3a6e34' },
+        { key: 'invloed', icoon: 'invloed', label: 'Invl.', val: h.invloed, bg: '#f0dbe5', fg: '#86365e' },
+        { key: 'legitimiteit', icoon: 'legitimiteit', label: 'Leg.', val: h.legitimiteit, bg: '#e0f2fe', fg: '#0369a1' }
+      ];
+      document.getElementById('halden-resources-bar').innerHTML = resList.map(r => `
+        <button onclick="adjustResource('${r.key}', 1)" oncontextmenu="event.preventDefault(); adjustResource('${r.key}', -1)"
+          title="Klik +1 · Rechtsklik -1"
+          class="flex flex-col items-center group">
+          <span class="w-9 h-9 rounded-full flex items-center justify-center font-cond font-extrabold text-xs border border-black/15 shadow-sm group-hover:scale-105 transition"
+            style="background:${r.bg}; color:${r.fg};">${r.val}</span>
+          <span class="flex items-center gap-0.5 text-[9px] font-semibold text-slate-500 mt-0.5">${icoon(r.icoon, 10)}${r.label}</span>
+        </button>
+      `).join('');
+
+      // Interactieve zeshoek-sporen (0-9, gouden drempels op 4, 6, 8 en de top)
+      const drempels = k => [4, 6, 8, SPOORMAX[k]];
+      document.getElementById('halden-tracks-bar').innerHTML = ['G', 'T', 'D', 'I'].map(k => {
+        const col = SPEC_COLORS[k];
+        const val = h.tracks[k];
+        return `
+          <div class="flex items-center gap-1.5">
+            <span class="w-4 font-cond font-extrabold text-xs" style="color:${col.fg}">${k}</span>
+            <div class="flex-1 flex items-center gap-1 min-w-0">
+              ${Array.from({ length: SPOORMAX[k] }, (_, i) => i + 1).map(n => {
+                const filled = n <= val;
+                const isGold = drempels(k).includes(n);
+                return `
+                  <button onclick="setHaldenTrack('${k}', ${n})" title="Spoor ${k} niveau ${n}"
+                    class="flex-1 max-w-[24px] min-w-0 h-6 hex-badge flex items-center justify-center font-cond font-extrabold text-[10px] transition hover:scale-110"
+                    style="background:${filled ? col.fg : (isGold ? '#f3e7bd' : '#e2e8f0')}; color:${filled ? '#ffffff' : (isGold ? '#7d6110' : '#475569')};">
+                    ${n}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Eenmalige eigenschap knop
+      const abBtn = document.getElementById('halden-ability-btn');
+      if (h.abilityUsed) {
+        abBtn.className = 'mt-1 w-full text-left px-2.5 py-1.5 rounded-lg border text-[10px] leading-tight font-semibold transition flex items-center justify-between gap-2 bg-slate-100 border-slate-300 text-slate-500 opacity-60';
+        abBtn.innerHTML = `<span>${h.ability}</span><span class="no-underline text-[10px] font-bold">Gebruikt</span>`;
+      } else {
+        abBtn.className = 'mt-1 w-full text-left px-2.5 py-1.5 rounded-lg border text-[10px] leading-tight font-semibold transition flex items-center justify-between gap-2 bg-sky-50 border-sky-300 text-[#1d6a8c] hover:bg-sky-100';
+        abBtn.innerHTML = `<span>${h.ability}</span><span class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-emerald-600 text-white">Actief</span>`;
+      }
+    }
+
+    function renderDeepSpace() {
+      const sf = document.getElementById('starfield');
+      if (!sf.dataset.ready) {
+        let stars = '';
+        for (let i = 0; i < 40; i++) {
+          const x = (i * 29 + 7) % 98;
+          const y = (i * 19 + 11) % 94;
+          const sz = i % 3 === 0 ? 2.2 : 1.4;
+          stars += `<span class="star-dot absolute rounded-full bg-sky-100" style="left:${x}%;top:${y}%;width:${sz}px;height:${sz}px;animation-delay:${(i % 6) * 0.6}s"></span>`;
+        }
+        sf.innerHTML = stars;
+        sf.dataset.ready = '1';
+      }
+
+      const vlootfiches = loc => loc.fleets.length ? `
+              <span class="absolute right-2 top-1/2 -translate-y-1/2 z-20 flex flex-col gap-0.5">
+                ${loc.fleets.map(f => `<span class="w-5 h-5 rounded-full text-white font-cond text-[10px] font-extrabold flex items-center justify-center shadow-md ring-2 ring-white"
+                  style="background:${FAMKLEUR[f]}" title="Vloot van ${f}">${f.replace('Huis ', '')[0]}</span>`).join('')}
+              </span>
+            ` : '';
+
+      const renderCell = (loc, layer) => {
+        const coords = getCellCoords(loc.id);
+        const isPlaceTarget = state.pendingDraw && !state.pendingDraw.card.non && state.pendingDraw.layer === layer && !loc.explored &&
+          (!state.pendingDraw.targetCellId || state.pendingDraw.targetCellId === loc.id);
+        const reachableIds = state.movingFleetFrom ? getReachableNeighborIds(state.movingFleetFrom) : [];
+        const isMoveTarget = reachableIds.includes(loc.id);
+        const isMoveOrigin = state.movingFleetFrom === loc.id;
+
+        if (!loc.explored) {
+          const clickAction = isMoveTarget
+            ? `moveFleetTo('${loc.id}')`
+            : (isPlaceTarget ? `placeDrawnBody('${loc.id}')`
+              : (heeftVloot(loc) ? `startFleetMove('${loc.id}')` : `drawFromDeck(${layer}, '${loc.id}')`));
+
+          return `
+            <div onclick="${clickAction}"
+              ${isPlaceTarget ? `data-drop-cell="${loc.id}" data-drop-layer="${layer}"` : ''}
+              class="unexplored-slot group cursor-pointer rounded-xl border relative flex items-center justify-center overflow-hidden ${
+                isMoveTarget
+                  ? 'border-emerald-300 ring-2 ring-emerald-400/80 bg-emerald-500/20 text-white animate-pulse'
+                  : (isPlaceTarget
+                    ? 'border-sky-300 ring-2 ring-sky-400/80 bg-sky-500/20 text-white'
+                    : 'border-dashed border-slate-400/35 hover:border-sky-300/70')
+              }">
+              ${renderHyperlaneSVG(null, true, coords, false)}
+              ${vlootfiches(loc)}
+              ${isMoveTarget || isPlaceTarget ? `
+                <span class="relative z-10 font-cond text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-950/75 text-white border border-white/20 shadow">
+                  ${isMoveTarget ? 'Ontdek' : 'Sleep of klik'}
+                </span>
+              ` : `
+                <span class="relative z-10 font-cond text-[9px] font-semibold uppercase tracking-widest text-sky-200/0 group-hover:text-sky-100/90 transition px-1.5 py-0.5 rounded bg-slate-950/0 group-hover:bg-slate-950/55">
+                  ${heeftVloot(loc) ? 'Beweeg vloot' : '+ Ontdek'}
+                </span>
+              `}
+            </div>
+          `;
+        }
+
+        const clickAction = isMoveTarget ? `moveFleetTo('${loc.id}')` : `openPopup('body', '${loc.id}')`;
+
+        return `
+          <div onclick="${clickAction}"
+            class="card-tactile cursor-pointer rounded-xl bg-white/95 border relative flex items-center justify-center overflow-hidden px-3 py-1 ${
+              isMoveOrigin
+                ? 'border-emerald-500 ring-2 ring-emerald-400'
+                : (isMoveTarget
+                  ? 'border-emerald-400 ring-2 ring-emerald-400 bg-emerald-50/95'
+                  : (loc.safe ? 'border-sky-400 ring-1 ring-sky-300/80' : 'border-slate-300/90'))
+            }">
+            ${renderHyperlaneSVG(loc.lanes, false, coords, false)}
+
+            <!-- Gecentreerde kaartkern: volledig vrij van hyperlane-lijnen -->
+            <div class="ds-core-pill relative z-10 max-w-[74%] px-2.5 py-1 rounded-lg border ${loc.safe ? 'border-sky-200' : 'border-slate-200/80'} flex flex-col items-center text-center">
+              <div class="flex items-center justify-center gap-1 max-w-full">
+                ${loc.safe ? `<span class="text-sky-600 shrink-0" title="Safe Haven">${icoon('schild', 12)}</span>` : ''}
+                <span class="font-cond font-bold text-[11px] text-slate-900 leading-tight truncate">${loc.name}</span>
+              </div>
+              <div class="flex items-center justify-center gap-1.5 mt-0.5 max-w-full">
+                <span class="text-[9px] font-medium text-slate-500 truncate" title="${loc.yield}">${kort(loc)}</span>
+                ${loc.vp ? `<span class="text-[9px] font-cond font-extrabold text-amber-700 bg-amber-50 px-1 rounded border border-amber-200/80 shrink-0">${loc.vp}VP</span>` : ''}
+              </div>
+            </div>
+
+            <!-- Vloot-marker als rustig familiefiche (zonder pijl) -->
+            ${vlootfiches(loc)}
+          </div>
+        `;
+      };
+
+      document.getElementById('ds-layer-3').innerHTML = state.deepSpace.layer3.map(l => renderCell(l, 3)).join('');
+      document.getElementById('ds-layer-2').innerHTML = state.deepSpace.layer2.map(l => renderCell(l, 2)).join('');
+      document.getElementById('ds-layer-1').innerHTML = state.deepSpace.layer1.map(l => renderCell(l, 1)).join('');
+
+      document.getElementById('deck-count-2').textContent = `${state.decks.layer2Pool.length} kaarten`;
+      document.getElementById('deck-count-3').textContent = `${state.decks.layer3Pool.length} kaarten`;
+
+      renderFloatingDrawCard();
+
+      const moveBanner = document.getElementById('move-banner');
+      if (state.movingFleetFrom) {
+        moveBanner.classList.remove('hidden');
+        const origin = getAllGridCells().find(x => x.id === state.movingFleetFrom);
+        const count = getReachableNeighborIds(state.movingFleetFrom).length;
+        document.getElementById('move-banner-text').textContent =
+          `Vloot vanaf ${origin ? origin.name : ''}: kies een groen vakje met aangesloten hyperlane (${count} bereikbaar).`;
+      } else {
+        moveBanner.classList.add('hidden');
+      }
+    }
+
+    // =========================================================
+    // SINGLE-ITEM POP-UP SYSTEM (~380-420px, NEVER FULLSCREEN)
+    // =========================================================
+    function openPopup(type, id = null) {
+      const cardEl = document.getElementById('popup-card');
+      cardEl.className = `w-full ${type === 'opponent' ? 'max-w-[1080px]' : 'max-w-[420px]'} max-h-[86vh] flex flex-col relative`;
+      let html = '';
+
+      if (type === 'card') {
+        const c = state.market.find(x => x.id === id);
+        if (!c) return;
+        const col = SPEC_COLORS[c.track];
+        const voldoet = voldoetAan(c.req);
+        const canBuy = state.halden.geld >= c.price && voldoet;
+        const canBuyout = state.halden.geld >= c.buyoutCost;
+
+        html = `
+          <div class="rounded-2xl overflow-hidden border-2 border-white/80 shadow-2xl flex flex-col relative" style="background:${kaartbeeld(c)};">
+            <button onclick="closePopup()" class="absolute top-2.5 right-2.5 z-20 w-7 h-7 rounded-full bg-slate-900/60 hover:bg-slate-900/80 text-white text-xs font-bold flex items-center justify-center">✕</button>
+            <!-- Zone 1: Kopband -->
+            <div class="relative z-10 px-4 py-2.5 flex items-center justify-between pr-12 border-b border-black/15" style="background:${col.bg}; color:${col.fg};">
+              <span class="font-cond font-extrabold text-sm tracking-wide">${c.spec}</span>
+              ${c.faction ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-white/60">${c.faction}</span>` : ''}
+            </div>
+            <!-- Full-art ruimte -->
+            <div class="relative z-10" style="height:${PORTRETTEN[c.id] ? 230 : 128}px"></div>
+            <!-- Zones 2-5: Frosted glass -->
+            <div class="relative z-10 card-frost p-4 flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-cond font-extrabold text-xl text-slate-950 leading-tight">${c.name}</h3>
+                <span class="w-9 h-9 rounded-full gold-coin flex items-center justify-center font-cond font-extrabold text-lg shrink-0">${c.price}</span>
+              </div>
+              <div class="flex items-center gap-1.5 text-xs font-bold text-slate-800">
+                <span class="w-4 h-4 hex-badge inline-block" style="background:${c.reqTrack && SPEC_COLORS[c.reqTrack] ? SPEC_COLORS[c.reqTrack].fg : '#64748b'}"></span>
+                <span>${c.req}</span>
+                ${voldoet ? '' : '<span class="px-1.5 py-0.5 rounded bg-red-50 text-red-700 border border-red-300">nog niet gehaald</span>'}
+              </div>
+              <p class="text-sm font-medium text-slate-900 leading-snug">${c.effect}</p>
+              ${c.prijsP ? `<p class="text-xs font-semibold text-slate-700">Of betaal ${c.prijsP} populatie in plaats van geld (nog niet op dit bord).</p>` : ''}
+              <div class="grid grid-cols-12 gap-2 items-stretch">
+                <div class="col-span-5 rounded-lg bg-white/85 border border-slate-300 p-2 text-xs leading-tight">
+                  <div class="font-bold text-slate-600">Afkopen</div>
+                  <div class="text-slate-900 font-semibold mt-0.5">${c.buyout}</div>
+                </div>
+                ${c.footerText ? `<div class="col-span-7 rounded-lg p-2 text-xs leading-tight border ${
+                  c.footerType === 'verval' ? 'verval-hatch border-red-400 text-red-950' : 'bg-emerald-50/90 border-emerald-500/70 text-emerald-950'
+                }">
+                  <div class="font-bold ${c.footerType === 'verval' ? 'text-red-700' : 'text-emerald-700'}">${c.footerType === 'verval' ? 'Verval' : '+ Geschenk'}</div>
+                  <div class="mt-0.5">${c.footerText}</div>
+                </div>` : ''}
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <button onclick="buyCard('${c.id}')" ${canBuy ? '' : 'disabled'}
+                  class="py-2 rounded-xl font-cond font-extrabold text-sm transition ${canBuy ? 'bg-[#132330] hover:bg-[#1e374b] text-white shadow' : 'bg-slate-300 text-slate-500 cursor-not-allowed'}">
+                  Koop kaart (${c.price} G)
+                </button>
+                <button onclick="buyoutCard('${c.id}')" ${canBuyout ? '' : 'disabled'}
+                  class="py-2 rounded-xl font-cond font-extrabold text-sm border transition ${canBuyout ? 'bg-white hover:bg-slate-50 text-slate-800 border-slate-400' : 'bg-slate-200 text-slate-400 border-slate-300 cursor-not-allowed'}">
+                  Afkopen (${c.buyoutCost} G)
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (type === 'faction') {
+        const f = state.factions.find(x => x.id === id);
+        if (!f) return;
+        html = `
+          <div class="rounded-2xl bg-white border-2 border-slate-300 shadow-2xl overflow-hidden">
+            <div class="px-4 py-3 text-white flex items-center justify-between" style="background:${f.color}">
+              <div>
+                <h3 class="font-cond font-extrabold text-xl leading-tight">${f.name}</h3>
+                <div class="text-xs opacity-90">${f.axes}</div>
+              </div>
+              <button onclick="closePopup()" class="w-7 h-7 rounded-full bg-black/20 hover:bg-black/35 text-white text-xs font-bold">✕</button>
+            </div>
+            <div class="p-4 space-y-3">
+              <div class="space-y-1.5 text-xs">
+                <div class="flex justify-between p-2 rounded-lg bg-amber-50 border border-amber-200"><strong class="text-amber-900">1e plaats</strong><span class="text-right pl-3">${f.r1}</span></div>
+                <div class="flex justify-between p-2 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-slate-700">2e plaats</strong><span class="text-right pl-3">${f.r2}</span></div>
+                <div class="flex justify-between p-2 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-slate-500">3e plaats</strong><span class="text-right pl-3">${f.r3}</span></div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-between">
+                <span class="text-xs font-bold uppercase text-slate-500">Jouw bod · geheim</span>
+                <span class="font-cond font-extrabold text-xl text-slate-900">${f.bid} Geld</span>
+              </div>
+              <p class="text-[11px] text-slate-500">Een bod is een hoofdactie: één munt van 1, 3 of 5. De tafel ziet hoeveel je biedt, niet op welke factie. De 2e plaats vraagt een totaalbod van minstens 3.</p>
+              <div class="grid grid-cols-3 gap-2">
+                ${[1, 3, 5].map(amt => `
+                  <button onclick="bidOnFaction('${f.id}', ${amt})" class="py-2 rounded-xl gold-coin font-cond font-extrabold text-sm hover:brightness-95 active:scale-95 transition">
+                    Bied +${amt} G
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (type === 'infra') {
+        const inf = state.infra.find(x => x.id === id);
+        if (!inf) return;
+        const canBuild = !inf.built && voldoetAan(inf.req) && state.halden.geld >= inf.costG && state.halden.materialen >= inf.costM;
+        html = `
+          <div class="rounded-2xl bg-white border-2 border-[#1d6a8c] shadow-2xl overflow-hidden">
+            <div class="px-4 py-3 bg-[#1d6a8c] text-white flex items-center justify-between">
+              <div>
+                <span class="text-[10px] font-cond font-bold uppercase tracking-widest bg-white/20 px-1.5 py-0.5 rounded">${inf.level} · Infrastructuur</span>
+                <h3 class="font-cond font-extrabold text-xl mt-0.5">${inf.name}</h3>
+              </div>
+              <button onclick="closePopup()" class="w-7 h-7 rounded-full bg-black/20 hover:bg-black/35 text-white text-xs font-bold">✕</button>
+            </div>
+            <div class="p-4 space-y-3 text-sm">
+              <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                <div class="p-2 rounded-lg bg-slate-50 border border-slate-200"><div class="text-slate-500">Kosten</div><strong class="text-slate-900">${inf.costG}G · ${inf.costM}M</strong></div>
+                <div class="p-2 rounded-lg bg-slate-50 border border-slate-200"><div class="text-slate-500">Vereiste</div><strong class="text-slate-900">${inf.req}</strong></div>
+                <div class="p-2 rounded-lg bg-slate-50 border border-slate-200"><div class="text-slate-500">Token</div><strong class="text-[#1d6a8c]">${inf.token}</strong></div>
+              </div>
+              <div class="space-y-1.5 overflow-y-auto custom-scroll" style="max-height:34vh">
+                ${inf.delen.map(d => `<div class="text-xs text-slate-700 bg-sky-50/70 p-2.5 rounded-xl border border-sky-200"><strong class="text-[#1d6a8c]">${d[0]}</strong><div class="mt-0.5">${d[1]}</div></div>`).join('')}
+              </div>
+              <p class="text-[11px] text-slate-500">${inf.built ? (inf.owner === 'Kolonie' ? 'Ankertegel: ligt vanaf de start op het bord.' : 'Gebouwd door ' + inf.owner + '.') : 'Bouwen gebeurt in de statusfase, met hoogstens 2 tegels per generatie.'}</p>
+              <button onclick="buildInfra('${inf.id}')" ${canBuild ? '' : 'disabled'}
+                class="w-full py-2.5 rounded-xl font-cond font-extrabold text-sm transition ${
+                  inf.built ? 'bg-emerald-100 text-emerald-800' : (canBuild ? 'bg-[#132330] hover:bg-[#1e374b] text-white shadow' : 'bg-slate-200 text-slate-400 cursor-not-allowed')
+                }">
+                ${inf.built ? 'Al gebouwd ✓' : `Bouwen (${inf.costG} G & ${inf.costM} M)`}
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (type === 'opponent') {
+        const o = state.opponents.find(x => x.id === id);
+        if (!o) return;
+        const resList = [
+          { label: 'Geld', val: o.geld, bg: '#f3e7bd', fg: '#7d6110' },
+          { label: 'Mat.', val: o.mat, bg: '#e2e8f0', fg: '#334155' },
+          { label: 'Pop.', val: o.pop, bg: '#dcedd8', fg: '#3a6e34' },
+          { label: 'Invl.', val: o.inv, bg: '#f0dbe5', fg: '#86365e' },
+          { label: 'Leg.', val: o.leg, bg: '#e0f2fe', fg: '#0369a1' }
+        ];
+        const drempels = k => [4, 6, 8, SPOORMAX[k]];
+        html = `
+          <div class="relative rounded-2xl bg-white/95 border-2 shadow-2xl overflow-hidden flex flex-col md:flex-row items-stretch" style="border-color:${o.color}">
+            <button onclick="closePopup()" class="absolute top-2.5 right-2.5 z-30 w-7 h-7 rounded-full bg-slate-900/15 hover:bg-slate-900/30 text-slate-700 text-xs font-bold flex items-center justify-center transition">✕</button>
+
+            <!-- Eigen koepel rechtsachter in familiekleur -->
+            <svg class="pointer-events-none absolute right-2 bottom-0 w-44 h-24 opacity-20" viewBox="0 0 200 110">
+              <path d="M 20 110 A 80 80 0 0 1 180 110" fill="none" stroke="${o.color}" stroke-width="2" />
+              <path d="M 100 30 L 100 110 M 60 40 L 72 110 M 140 40 L 128 110" stroke="${o.color}" stroke-width="1.2" stroke-dasharray="3 3" />
+              <polygon points="100,10 124,18 100,26" fill="${o.color}" />
+              <line x1="100" y1="10" x2="100" y2="30" stroke="${o.color}" stroke-width="1.5" />
+            </svg>
+
+            <!-- Links: Huisnaam & VP (identiek aan Huis Halden) -->
+            <div class="md:w-[160px] shrink-0 text-white px-3.5 py-3 flex flex-col justify-between relative z-10" style="background:${o.color}">
+              <div>
+                <div class="font-cond font-bold text-[10px] uppercase tracking-widest text-white/80">Homestead</div>
+                <div class="font-cond font-extrabold text-lg leading-tight flex items-center gap-1.5">
+                  <span>${icoon(o.symbool, 18)}</span>
+                  <span>${o.name}</span>
+                </div>
+                <div class="text-[11px] text-white/90">${o.role}</div>
+              </div>
+              <div class="flex items-center justify-between pt-2 mt-2 border-t border-white/25">
+                <span class="font-cond font-extrabold text-sm text-amber-200">VP ${o.vp}</span>
+                <span class="text-[10px] text-white/80">Tegenstander</span>
+              </div>
+            </div>
+
+            <!-- Middelen (ronde fiches) -->
+            <div class="px-4 py-3 flex flex-col justify-center border-b md:border-b-0 md:border-r border-slate-200 relative z-10 shrink-0">
+              <div class="font-cond font-bold text-[10px] uppercase tracking-widest text-slate-400 mb-1.5">Middelen</div>
+              <div class="flex items-center gap-2">
+                ${resList.map(r => `
+                  <div class="flex flex-col items-center">
+                    <span class="w-9 h-9 rounded-full flex items-center justify-center font-cond font-extrabold text-xs border border-black/15 shadow-sm"
+                      style="background:${r.bg}; color:${r.fg};">${r.val}</span>
+                    <span class="text-[9px] font-semibold text-slate-500 mt-0.5">${r.label}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Sporen G/T/D/I (9 zeshoeken met gouden drempels) -->
+            <div class="flex-1 px-4 py-3 flex flex-col justify-center gap-1.5 relative z-10 min-w-0">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5">
+                ${['G', 'T', 'D', 'I'].map(k => {
+                  const col = SPEC_COLORS[k];
+                  const val = o.tracks[k];
+                  return `
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-4 font-cond font-extrabold text-xs" style="color:${col.fg}">${k}</span>
+                      <div class="flex-1 flex items-center gap-1 min-w-0">
+                        ${Array.from({ length: SPOORMAX[k] }, (_, i) => i + 1).map(n => {
+                          const filled = n <= val;
+                          const isGold = drempels(k).includes(n);
+                          return `
+                            <span class="flex-1 max-w-[24px] min-w-0 h-6 hex-badge flex items-center justify-center font-cond font-extrabold text-[10px]"
+                              style="background:${filled ? col.fg : (isGold ? '#f3e7bd' : '#e2e8f0')}; color:${filled ? '#ffffff' : (isGold ? '#7d6110' : '#475569')};">
+                              ${n}
+                            </span>
+                          `;
+                        }).join('')}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Rechts: Eenmalige familie-eigenschap -->
+            <div class="md:w-[220px] shrink-0 px-3.5 py-3 pr-9 border-t md:border-t-0 md:border-l border-slate-200 flex flex-col justify-center relative z-10">
+              <div class="font-cond font-bold text-[10px] uppercase tracking-widest text-slate-400">Familie-eigenschap</div>
+              <div class="mt-1.5 px-2.5 py-2 rounded-lg border text-[11px] font-semibold flex flex-col gap-1.5 ${
+                o.used ? 'bg-slate-100 border-slate-300 text-slate-500' : 'bg-slate-50 border-slate-300 text-slate-800'
+              }">
+                <span class="${o.used ? 'opacity-60' : ''}">${o.ability}</span>
+                <span class="self-start text-[10px] font-bold px-1.5 py-0.5 rounded ${
+                  o.used ? 'bg-slate-200 text-slate-500' : 'bg-emerald-600 text-white'
+                }">${o.used ? 'Gebruikt' : 'Actief'}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (type === 'event') {
+        const ev = state.events.find(x => x.id === id);
+        if (!ev) return;
+        html = `
+          <div class="rounded-2xl bg-white border-2 border-[#c89a22] shadow-2xl overflow-hidden">
+            <div class="px-4 py-3 bg-[#fef9e7] border-b border-[#e5be53] flex items-center justify-between">
+              <div>
+                <span class="text-[10px] font-cond font-bold uppercase tracking-widest text-[#7d6110]">${ev.deck} · Eventkaart</span>
+                <h3 class="font-cond font-extrabold text-xl text-slate-900">${ev.name}</h3>
+              </div>
+              <button onclick="closePopup()" class="w-7 h-7 rounded-full bg-black/10 hover:bg-black/20 text-slate-800 text-xs font-bold">✕</button>
+            </div>
+            <div class="p-4 space-y-3">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full gold-coin font-cond font-extrabold text-xs">Naar de pot: ${ev.cost} geld</div>
+              <p class="text-sm text-slate-700 leading-relaxed">${ev.desc}</p>
+            </div>
+          </div>
+        `;
+      } else if (type === 'missie') {
+        const m = state.mission;
+        html = `
+          <div class="rounded-2xl overflow-hidden border-2 border-white/80 shadow-2xl bg-white">
+            <div class="p-4 text-white flex items-center justify-between" style="background: linear-gradient(110deg, #1d6a8c 0%, #3d4f8a 55%, #111936 100%);">
+              <div>
+                <span class="text-[10px] font-cond font-bold uppercase tracking-widest text-sky-200">Missie · Poort naar Buiten</span>
+                <h3 class="font-cond font-extrabold text-xl">${m.name}</h3>
+              </div>
+              <button onclick="closePopup()" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/30 text-white text-xs font-bold">✕</button>
+            </div>
+            <div class="p-4 space-y-3">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-700">
+                <span>Missiebarometer</span>
+                <span>${m.barometer} / ${m.max}</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-sky-500 to-indigo-600" style="width:${Math.min(100, (m.barometer / m.max) * 100)}%"></div>
+              </div>
+              <div class="space-y-2 pt-1">
+                ${m.versnellers.map(v => `
+                  <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                    <div class="flex justify-between items-center gap-2 font-bold text-slate-900"><span>${v.name}</span>
+                      <button onclick="koopVersneller('${v.name}')" class="shrink-0 px-2 py-1 rounded-lg gold-coin font-cond text-[11px]">${v.prijs} geld</button></div>
+                    <p class="text-slate-600 mt-0.5">${v.desc}</p>
+                  </div>
+                `).join('')}
+              </div>
+              <p class="text-[11px] text-slate-500">Haalt de barometer ${m.max}, dan geeft elk gevuld bijdragevakje 1 VP extra. Al het missiegeld gaat naar de pot.</p>
+              <button onclick="contributeMission()" class="w-full py-2.5 rounded-xl bg-[#132330] hover:bg-[#1e374b] text-white font-cond font-extrabold text-sm shadow transition">
+                ${m.slots.includes(false) ? `Bijdragen: ${m.vp[m.slots.indexOf(false)] * 4} geld voor ${m.vp[m.slots.indexOf(false)]} VP en 1 legitimiteit` : 'Alle bijdragevakjes zijn gevuld'}
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (type === 'body') {
+        const allBodies = getAllGridCells();
+        const b = allBodies.find(x => x.id === id);
+        if (!b || !b.explored) return;
+        const coords = getCellCoords(b.id);
+        const activeConnections = ALL_DIRS.filter(d => isDirectionConnected(coords.r, coords.c, d));
+        const hasHaldenFleet = heeftVloot(b);
+        const magLanceren = b.layer === 1 && eigenVloten() < vlootlimiet();
+
+        html = `
+          <div class="rounded-2xl bg-white border-2 border-indigo-400 shadow-2xl overflow-hidden">
+            <div class="px-4 py-3 bg-[#111936] text-white flex items-center justify-between">
+              <div>
+                <span class="text-[10px] font-cond font-bold uppercase tracking-widest text-sky-300">Deep Space · Laag ${b.layer} ${b.code ? '· ' + b.code : ''}</span>
+                <h3 class="font-cond font-extrabold text-xl flex items-center gap-2">
+                  <span>${b.name}</span>
+                  ${b.rotated ? '<span class="text-sm px-1.5 py-0.2 rounded bg-sky-500/30 text-sky-200 border border-sky-400/50">↻ 180°</span>' : ''}
+                </h3>
+              </div>
+              <button onclick="closePopup()" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/30 text-white text-xs font-bold">✕</button>
+            </div>
+            <div class="p-4 space-y-3 text-xs">
+              <!-- Grote visuele kaartweergave met vrij midden en kompasrichtingen -->
+              <div class="relative mx-auto w-full h-[176px] rounded-2xl border-2 ${b.safe ? 'border-sky-400 bg-sky-50/50' : 'border-slate-300 bg-white'} p-4 flex flex-col items-center justify-center text-center shadow-inner overflow-hidden">
+                ${renderHyperlaneSVG(b.lanes, false, coords, true)}
+                <div class="ds-core-pill relative z-10 max-w-[68%] rounded-xl px-4 py-2.5 border ${b.safe ? 'border-sky-300' : 'border-slate-200'} shadow-sm">
+                  ${b.safe ? '<span class="inline-block mb-0.5 px-2 py-0.5 rounded-full bg-sky-50 border border-sky-300 text-sky-700 font-bold text-[10px]">Safe Haven</span>' : ''}
+                  <div class="font-cond font-extrabold text-lg text-slate-900 leading-tight">${b.name}</div>
+                  <div class="text-[11px] font-semibold text-slate-600 mt-0.5">${kort(b)}</div>
+                </div>
+              </div>
+
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-[11px]">
+                <div><strong class="text-slate-700">Open op kaart (${b.lanes.length}/8):</strong> <span class="text-slate-900 font-semibold">${b.lanes.join(' · ')}</span></div>
+                <div><strong class="text-sky-700">Aangesloten buren (${activeConnections.length}):</strong> <span class="text-sky-900 font-semibold">${activeConnections.length ? activeConnections.join(' · ') : 'Geen (route afgesloten)'}</span></div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="p-2 rounded-lg bg-slate-50 border border-slate-200"><div class="text-slate-500">Opbrengst</div><strong class="text-slate-900">${b.safe ? "—" : b.yield}</strong></div>
+                <div class="p-2 rounded-lg bg-slate-50 border border-slate-200"><div class="text-slate-500">VP</div><strong class="text-amber-700">${b.vp} VP</strong></div>
+                <div class="p-2 rounded-lg bg-slate-50 border border-slate-200"><div class="text-slate-500">Pot</div><strong class="text-slate-900">${b.pot}</strong></div>
+              </div>
+
+              ${b.safe ? `<div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200 text-[11px] space-y-1">
+                <div><strong>Aankomst:</strong> direct een extra hoofdactie.</div>
+                <div><strong>Ruil hier:</strong> ${b.ruil}.</div>
+                ${b.verval ? `<div><strong>Verval:</strong> ${b.verval}. Samen afkopen: ${b.afkoop}.</div>` : ''}
+              </div>` : ''}
+              <div class="text-[11px] text-slate-600">${b.fleets.length ? 'Hier: ' + b.fleets.map(f => 'vloot van ' + f).join(', ') + '.' : 'Hier staat geen vloot.'}</div>
+              ${hasHaldenFleet
+                ? `<button onclick="startFleetMove('${b.id}')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-cond font-extrabold text-sm shadow transition">Beweeg vloot ▲</button>`
+                : (b.layer === 1 ? `<button onclick="claimBody('${b.id}')" ${magLanceren ? '' : 'disabled'} class="w-full py-2.5 rounded-xl font-cond font-extrabold text-sm transition ${magLanceren ? 'bg-indigo-700 hover:bg-indigo-800 text-white shadow' : 'bg-slate-200 text-slate-500 cursor-not-allowed'}">${magLanceren ? 'Lanceer vloot hierheen ▲' : `Je hebt je maximum van ${vlootlimiet()} vloten`}</button>` : '')
+              }
+            </div>
+          </div>
+        `;
+      } else if (type === 'logboek') {
+        html = `
+          <div class="rounded-2xl bg-white border border-slate-300 shadow-2xl overflow-hidden">
+            <div class="px-4 py-3 bg-[#132330] text-white flex items-center justify-between">
+              <h3 class="font-cond font-extrabold text-lg">Logboek</h3>
+              <button onclick="closePopup()" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/30 text-white text-xs font-bold">✕</button>
+            </div>
+            <div class="p-4 space-y-2 max-h-[320px] overflow-y-auto custom-scroll text-xs">
+              ${state.logs.map(l => `<div class="p-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-700">${l}</div>`).join('')}
+            </div>
+          </div>
+        `;
+      } else if (type === 'speelhulp') {
+        html = `
+          <div class="rounded-2xl bg-white border border-slate-300 shadow-2xl overflow-hidden">
+            <div class="px-4 py-3 bg-[#132330] text-white flex items-center justify-between">
+              <h3 class="font-cond font-extrabold text-lg">Speelhulp · Bediening</h3>
+              <button onclick="closePopup()" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/30 text-white text-xs font-bold">✕</button>
+            </div>
+            <div class="p-4 space-y-2 text-xs text-slate-700">
+              <p><strong>Wisselen tussen Kolonie & Deep Space:</strong> Klik op de smalle zijstrook rechts/links of gebruik de pijltjestoetsen <kbd class="px-1 bg-slate-200 rounded">←</kbd> / <kbd class="px-1 bg-slate-200 rounded">→</kbd>.</p>
+              <p><strong>Vergroten:</strong> Klik op een losse kaart, factie, infrastructuurtegel, tegenstander of hemellichaam om alleen dat element te openen.</p>
+              <p><strong>Huis Halden:</strong> Pas middelen direct onderaan aan (klik +1, rechtsklik -1) en klik op zeshoeken om je sporen te verzetten.</p>
+              <p><strong>Vloot bewegen:</strong> Klik op een kaart met je vloot en kies Beweeg vloot. Groene vakjes zijn bereikbaar. Eindig je op een leeg vakje, dan ontdek je de bovenste kaart van dat laagdeck.</p>
+              <p><strong>Voorbeeldstand:</strong> kaarten en prijzen zijn echt; middelen, sporen en vloten zijn verzonnen. Kaarteffecten en gevechten voert dit bord nog niet uit.</p>
+            </div>
+          </div>
+        `;
+      }
+
+      cardEl.innerHTML = html;
+      document.getElementById('popup-backdrop').classList.remove('popup-hidden');
+    }
+
+    function closePopup() {
+      document.getElementById('popup-backdrop').classList.add('popup-hidden');
+    }
+
+    // =========================================================
+    // INTERACTIEVE ACTIES
+    // =========================================================
+    function adjustResource(key, delta) {
+      state.halden[key] = Math.max(0, state.halden[key] + delta);
+      renderAll();
+    }
+
+    function setHaldenTrack(track, level) {
+      state.halden.tracks[track] = state.halden.tracks[track] === level ? level - 1 : level;
+      renderAll();
+    }
+
+    function toggleHaldenAbility() {
+      state.halden.abilityUsed = !state.halden.abilityUsed;
+      renderAll();
+      showToast(state.halden.abilityUsed ? 'Familie-eigenschap gebruikt.' : 'Familie-eigenschap weer actief.');
+    }
+
+    // Gekochte en afgekochte kaarten worden direct vervangen (§14)
+    function vervangKaart(id) {
+      const i = state.market.findIndex(x => x.id === id);
+      const nieuw = state.marktStapel.shift();
+      if (nieuw) state.market[i] = nieuw; else state.market.splice(i, 1);
+    }
+
+    function buyCard(id) {
+      const c = state.market.find(x => x.id === id);
+      if (!c || !voldoetAan(c.req) || state.halden.geld < c.price) return;
+      state.halden.geld -= c.price;
+      vervangKaart(id);
+      renderAll();
+      closePopup();
+      showToast(`${c.name} gekocht voor ${c.price} geld. Verwerk het effect zelf.`);
+    }
+
+    // Afkoopgeld gaat naar de pot; de kleine bonus gaat naar de speler (§12, §14)
+    function buyoutCard(id) {
+      const c = state.market.find(x => x.id === id);
+      if (!c || state.halden.geld < c.buyoutCost) return;
+      state.halden.geld -= c.buyoutCost;
+      state.pot += c.buyoutCost;
+      const [, n, wat] = c.buyout.match(/→ (\d+) (geld|invloed|materiaal|tech-token)/);
+      const h = state.halden;
+      if (wat === 'geld') h.geld += +n;
+      if (wat === 'invloed') h.invloed += +n;
+      if (wat === 'materiaal') h.materialen += +n;
+      if (wat === 'tech-token') h.tracks.T = Math.min(SPOORMAX.T, h.tracks.T + +n);
+      vervangKaart(id);
+      renderAll();
+      closePopup();
+      showToast(`${c.name} afgekocht: pot +${c.buyoutCost}, jij +${n} ${wat}.`);
+    }
+
+    function bidOnFaction(id, amt) {
+      const f = state.factions.find(x => x.id === id);
+      if (!f || state.halden.geld < amt) {
+        showToast('Onvoldoende geld voor dit bod.');
+        return;
+      }
+      state.halden.geld -= amt;
+      f.bid += amt;
+      renderAll();
+      openPopup('faction', id);
+      showToast(`Huis Halden biedt ${amt} geld.`);
+    }
+
+    function buildInfra(id) {
+      const inf = state.infra.find(x => x.id === id);
+      if (!inf || inf.built || !voldoetAan(inf.req)) return;
+      if (state.halden.geld < inf.costG || state.halden.materialen < inf.costM) return;
+      state.halden.geld -= inf.costG;
+      state.halden.materialen -= inf.costM;
+      inf.built = true;
+      inf.owner = 'Huis Halden';
+      inf.ownerColor = '#1d6a8c';
+      inf.tokens.forEach(k => { state.halden.tracks[k] = Math.min(SPOORMAX[k], state.halden.tracks[k] + 1); });
+      renderAll();
+      closePopup();
+      showToast(`${inf.name} (${inf.level}) gebouwd door Huis Halden!`);
+    }
+
+    function betaalMissie(bedrag) {
+      if (state.halden.geld < bedrag) { showToast(`Je hebt ${bedrag} geld nodig.`); return false; }
+      state.halden.geld -= bedrag;
+      state.pot += bedrag;
+      state.mission.barometer = Math.min(state.mission.max, state.mission.barometer + bedrag);
+      return true;
+    }
+
+    // Linkerkant: 4 geld per VP, vakjes op volgorde, 1 legitimiteit (§8). VP volgen in de statusfase.
+    function contributeMission() {
+      const i = state.mission.slots.indexOf(false);
+      if (i === -1) return;
+      const vp = state.mission.vp[i];
+      if (!betaalMissie(vp * 4)) return;
+      state.mission.slots[i] = true;
+      state.halden.legitimiteit += 1;
+      renderAll();
+      openPopup('missie');
+      showToast(`Bijgedragen: ${vp * 4} geld, ${vp} VP in de statusfase.`);
+    }
+
+    // Rechterkant: versneller, geen VP (§8)
+    function koopVersneller(naam) {
+      const v = state.mission.versnellers.find(x => x.name === naam);
+      if (!betaalMissie(v.prijs)) return;
+      if (v.token) state.halden.tracks[v.token] = Math.min(SPOORMAX[v.token], state.halden.tracks[v.token] + 1);
+      renderAll();
+      openPopup('missie');
+      showToast(`${v.name} gekozen voor ${v.prijs} geld.${v.token ? '' : ' Verwerk het effect zelf.'}`);
+    }
+
+    function claimBody(id) {
+      const all = getAllGridCells();
+      const b = all.find(x => x.id === id);
+      if (!b || b.layer !== 1 || eigenVloten() >= vlootlimiet()) return;
+      b.fleets.push('Huis Halden');
+      renderAll();
+      closePopup();
+      showToast(`Vloot van Huis Halden gelanceerd naar ${b.name}.`);
+    }
+
+    // Een ontdekking moet eerst worden afgemaakt: de kaart is al gezien
+    const ontdekkingBezig = () => {
+      const bezig = !!(state.pendingDraw && state.pendingDraw.ontdekking);
+      if (bezig) showToast('Maak eerst je ontdekking af.');
+      return bezig;
+    };
+
+    function startFleetMove(fromId) {
+      if (ontdekkingBezig()) return;
+      closePopup();
+      state.pendingDraw = null;
+      state.movingFleetFrom = fromId;
+      renderDeepSpace();
+    }
+
+    function cancelFleetMove() {
+      state.movingFleetFrom = null;
+      renderDeepSpace();
+    }
+
+    function moveFleetTo(targetId) {
+      if (!state.movingFleetFrom) return;
+      const all = getAllGridCells();
+      const origin = all.find(x => x.id === state.movingFleetFrom);
+      const target = all.find(x => x.id === targetId);
+      if (!origin || !target) return;
+
+      // Controleer of bestemming een vijandelijke vloot buiten de Dokring bevat
+      if (target.fleets.length && !target.safe && target.layer > 1) {
+        showToast(`Hier volgt een gevecht met ${target.fleets[0]}. Gevechten werken nog niet op dit bord.`);
+        state.movingFleetFrom = null;
+        renderDeepSpace();
+        return;
+      }
+
+      origin.fleets.splice(origin.fleets.indexOf('Huis Halden'), 1);
+      target.fleets.push('Huis Halden');
+      state.movingFleetFrom = null;
+
+      if (!target.explored) {
+        // Ontdekken: eindig op een leeg vakje -> trek bovenste kaart van het laagdeck en kies 0° of 180°
+        showToast(`Vloot bereikt leeg vakje in Laag ${target.layer} — kies oriëntatie (0° of 180°) voor de ontdekte kaart.`);
+        drawFromDeck(target.layer, target.id, true);
+      } else {
+        showToast(`Vloot van Huis Halden bewoog via actieve hyperlane naar ${target.name}.`);
+      }
+      renderAll();
+    }
+
+    function drawFromDeck(layer, targetCellId = null, ontdekking = false) {
+      if (ontdekkingBezig()) return;
+      const key = layer === 2 ? 'layer2' : 'layer3';
+      const poolKey = layer === 2 ? 'layer2Pool' : 'layer3Pool';
+      const hasEmpty = state.deepSpace[key].some(c => !c.explored);
+      if (!hasEmpty) {
+        showToast(`Geen lege vakjes meer in Laag ${layer}.`);
+        return;
+      }
+      if (state.decks[poolKey].length === 0) {
+        showToast(`Het Laag ${layer} Deck is leeg.`);
+        return;
+      }
+      state.movingFleetFrom = null;
+      const card = state.decks[poolKey][0];
+      state.pendingDraw = {
+        layer,
+        rotated: false,
+        minimized: false,
+        pos: null,
+        targetCellId,
+        ontdekking,
+        card: { ...card, lanes: [...card.lanes] }
+      };
+      renderDeepSpace();
+    }
+
+    function rotatePendingDraw() {
+      if (!state.pendingDraw) return;
+      state.pendingDraw.card.lanes = state.pendingDraw.card.lanes.map(d => MIRROR_DIR[d] || d);
+      state.pendingDraw.rotated = !state.pendingDraw.rotated;
+      renderDeepSpace();
+    }
+
+    function toggleMinimizeDraw() {
+      if (!state.pendingDraw) return;
+      state.pendingDraw.minimized = !state.pendingDraw.minimized;
+      renderFloatingDrawCard();
+    }
+
+    // Zwevende volledige kaart (sleep naar leeg vakje, parkeer opzij of verklein)
+    function renderFloatingDrawCard() {
+      const el = document.getElementById('floating-draw-card');
+      if (!state.pendingDraw) {
+        el.classList.add('hidden');
+        el.innerHTML = '';
+        return;
+      }
+
+      const { layer, card, rotated, minimized, pos, ontdekking } = state.pendingDraw;
+      el.classList.remove('hidden');
+
+      if (pos) {
+        el.style.left = `${pos.x}px`;
+        el.style.top = `${pos.y}px`;
+        el.style.transform = 'none';
+      } else {
+        el.style.left = '50%';
+        el.style.top = '50%';
+        el.style.transform = 'translate(-50%, -50%)';
+      }
+
+      // Non-kaart: geen hemellichaam, alleen een effect; het vakje blijft leeg (§11)
+      if (card.non) {
+        el.innerHTML = `
+          <div class="w-[330px] rounded-2xl bg-white border-2 border-sky-400 shadow-2xl overflow-hidden">
+            <div class="px-3.5 py-2.5 bg-[#111936] text-white">
+              <span class="text-[10px] font-cond font-bold uppercase tracking-widest text-sky-300">Getrokken · Laag ${layer} · ${card.code}</span>
+              <div class="font-cond font-extrabold text-base leading-tight">${card.name}</div>
+            </div>
+            <div class="p-3.5 space-y-2.5 text-xs text-slate-700">
+              <p>${card.effect === 'Blanco.' ? 'Hier is niets. Het vakje blijft leeg.' : card.effect}</p>
+              <button onclick="legNonKaartAf()" class="w-full py-2 rounded-xl bg-[#132330] text-white font-cond font-extrabold text-sm">Leg af</button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (minimized) {
+        el.innerHTML = `
+          <div onpointerdown="startDragDrawCard(event)"
+            class="cursor-grab active:cursor-grabbing rounded-2xl bg-[#111936]/95 text-white border-2 border-sky-400/80 shadow-2xl px-3 py-2 flex items-center gap-2.5 backdrop-blur-md">
+            <div class="w-11 h-8 rounded-md bg-white border border-sky-300 relative overflow-hidden shrink-0">
+              ${renderHyperlaneSVG(card.lanes, false, null, false)}
+            </div>
+            <div class="min-w-0">
+              <div class="font-cond font-extrabold text-xs leading-tight truncate max-w-[140px]">${card.name}</div>
+              <div class="text-[10px] text-sky-300">Laag ${layer} · Sleep naar vakje</div>
+            </div>
+            <button onclick="rotatePendingDraw()" title="Draai 180°"
+              class="px-2 py-1 rounded-lg bg-sky-500 hover:bg-sky-400 text-white font-cond font-extrabold text-[11px]">↻</button>
+            <button onclick="toggleMinimizeDraw()" title="Vergroot kaart"
+              class="px-2 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-[11px] font-bold">⤢</button>
+            ${ontdekking ? '' : `<button onclick="cancelDraw()" title="Annuleer"
+              class="px-1.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px]">✕</button>`}
+          </div>
+        `;
+        return;
+      }
+
+      el.innerHTML = `
+        <div onpointerdown="startDragDrawCard(event)"
+          class="w-[330px] cursor-grab active:cursor-grabbing rounded-2xl bg-white border-2 border-sky-400 shadow-[0_20px_50px_rgba(15,23,42,0.5)] overflow-hidden">
+          <!-- Kopbalk (sleephendel + verkleinen + sluiten) -->
+          <div class="px-3.5 py-2.5 bg-[#111936] text-white flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <span class="text-[10px] font-cond font-bold uppercase tracking-widest text-sky-300">Getrokken · Laag ${layer} ${card.code ? '· ' + card.code : ''}</span>
+              <div class="font-cond font-extrabold text-base leading-tight truncate">${card.name}</div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="toggleMinimizeDraw()" title="Verklein om het grid te bekijken"
+                class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/30 text-white text-sm font-bold flex items-center justify-center">—</button>
+              ${ontdekking ? '' : `<button onclick="cancelDraw()" title="Annuleer"
+                class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/30 text-white text-xs font-bold flex items-center justify-center">✕</button>`}
+            </div>
+          </div>
+
+          <div class="p-3.5 space-y-2.5 text-xs">
+            <!-- Volledige kaartweergave met lijnen tot vlak tegen het naamveld -->
+            <div class="relative w-full h-[156px] rounded-xl border-2 ${card.safe ? 'border-sky-400 bg-sky-50/40' : 'border-slate-300 bg-white'} p-3 flex items-center justify-center text-center shadow-inner overflow-hidden">
+              ${renderHyperlaneSVG(card.lanes, false, null, true)}
+              <div class="ds-core-pill relative z-10 max-w-[70%] rounded-xl px-3.5 py-2 border ${card.safe ? 'border-sky-300' : 'border-slate-200'}">
+                ${card.safe ? '<span class="inline-block mb-0.5 px-2 py-0.2 rounded-full bg-sky-50 border border-sky-300 text-sky-700 font-bold text-[10px]">Safe Haven</span>' : ''}
+                <div class="font-cond font-extrabold text-base text-slate-900 leading-tight">${card.name}</div>
+                <div class="text-[11px] font-semibold text-slate-600 mt-0.5">${kort(card)}</div>
+              </div>
+            </div>
+
+            <!-- Kaartgegevens -->
+            <div class="grid grid-cols-3 gap-1.5 text-center text-[11px]">
+              <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200"><div class="text-slate-500 text-[10px]">Routes</div><strong class="text-slate-900">${card.lanes.length}/8 open</strong></div>
+              <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200"><div class="text-slate-500 text-[10px]">VP</div><strong class="text-amber-700">${card.vp} VP</strong></div>
+              <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200"><div class="text-slate-500 text-[10px]">Pot</div><strong class="text-slate-900">${card.pot}</strong></div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <button onclick="rotatePendingDraw()"
+                class="flex-1 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 font-cond font-extrabold text-sm transition">
+                Draai 180° ↻ (${rotated ? '180°' : '0°'})
+              </button>
+              <button onclick="toggleMinimizeDraw()"
+                class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-cond font-bold text-xs transition">
+                Verklein
+              </button>
+            </div>
+
+            <div id="drag-drop-hint" class="text-[11px] text-center text-slate-500 bg-slate-50 border border-slate-200 rounded-lg py-1.5 px-2">
+              Sleep deze kaart naar een leeg vakje in Laag ${layer}, of sleep hem opzij om het grid te bekijken.
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Pointer-drag voor zwevende kaart: vrij opzij slepen OF loslaten op een leeg vakje
+    let dragCtx = null;
+    function startDragDrawCard(e) {
+      if (e.target.closest('button')) return;
+      if (!state.pendingDraw) return;
+      const el = document.getElementById('floating-draw-card');
+      const rect = el.getBoundingClientRect();
+
+      state.pendingDraw.pos = { x: rect.left, y: rect.top };
+      el.style.left = `${rect.left}px`;
+      el.style.top = `${rect.top}px`;
+      el.style.transform = 'none';
+
+      dragCtx = {
+        offsetX: e.clientX - rect.left,
+        offsetY: e.clientY - rect.top,
+        hoveredCellId: null
+      };
+
+      window.addEventListener('pointermove', onDragDrawCard);
+      window.addEventListener('pointerup', endDragDrawCard);
+    }
+
+    function onDragDrawCard(e) {
+      if (!dragCtx || !state.pendingDraw) return;
+      const el = document.getElementById('floating-draw-card');
+      const nx = e.clientX - dragCtx.offsetX;
+      const ny = e.clientY - dragCtx.offsetY;
+      state.pendingDraw.pos = { x: nx, y: ny };
+      el.style.left = `${nx}px`;
+      el.style.top = `${ny}px`;
+
+      // Controleer of de cursor boven een geldig leeg vakje hangt
+      document.querySelectorAll('.drop-target-hover').forEach(node => node.classList.remove('drop-target-hover'));
+      const under = document.elementsFromPoint(e.clientX, e.clientY);
+      const slot = under.find(node => node.dataset && node.dataset.dropCell && Number(node.dataset.dropLayer) === state.pendingDraw.layer);
+      const hint = document.getElementById('drag-drop-hint');
+
+      if (slot) {
+        slot.classList.add('drop-target-hover');
+        dragCtx.hoveredCellId = slot.dataset.dropCell;
+        if (hint) {
+          hint.textContent = 'Laat los om de kaart op dit vakje te plaatsen!';
+          hint.className = 'text-[11px] text-center font-bold text-emerald-800 bg-emerald-50 border border-emerald-300 rounded-lg py-1.5 px-2';
+        }
+      } else {
+        dragCtx.hoveredCellId = null;
+        if (hint) {
+          hint.textContent = `Sleep deze kaart naar een leeg vakje in Laag ${state.pendingDraw.layer}, of sleep hem opzij om het grid te bekijken.`;
+          hint.className = 'text-[11px] text-center text-slate-500 bg-slate-50 border border-slate-200 rounded-lg py-1.5 px-2';
+        }
+      }
+    }
+
+    function endDragDrawCard() {
+      if (!dragCtx) return;
+      const dropId = dragCtx.hoveredCellId;
+      document.querySelectorAll('.drop-target-hover').forEach(node => node.classList.remove('drop-target-hover'));
+      window.removeEventListener('pointermove', onDragDrawCard);
+      window.removeEventListener('pointerup', endDragDrawCard);
+      dragCtx = null;
+
+      if (dropId) {
+        placeDrawnBody(dropId);
+      }
+    }
+
+    function placeDrawnBody(cellId) {
+      if (!state.pendingDraw) return;
+      const { layer, card, rotated } = state.pendingDraw;
+      const key = layer === 2 ? 'layer2' : 'layer3';
+      const poolKey = layer === 2 ? 'layer2Pool' : 'layer3Pool';
+      const cell = state.deepSpace[key].find(c => c.id === cellId);
+      if (!cell || cell.explored || card.non) return;
+      Object.assign(cell, {
+        code: card.code,
+        name: card.name,
+        safe: !!card.safe,
+        explored: true,
+        rotated,
+        yield: card.yield,
+        vp: card.vp,
+        pot: card.pot,
+        lanes: [...card.lanes],
+        ruil: card.ruil,
+        verval: card.verval,
+        afkoop: card.afkoop
+      });
+      state.decks[poolKey].shift();
+      state.pendingDraw = null;
+      renderAll();
+      showToast(`${card.name} (${rotated ? '180° gedraaid' : 'rechtop'}) geplaatst in Laag ${layer}!`);
+    }
+
+    function legNonKaartAf() {
+      const { layer, card } = state.pendingDraw;
+      state.decks[layer === 2 ? 'layer2Pool' : 'layer3Pool'].shift();
+      state.pendingDraw = null;
+      renderAll();
+      showToast(`${card.name} afgelegd.`);
+    }
+
+    function cancelDraw() {
+      state.pendingDraw = null;
+      renderDeepSpace();
+    }
+
+    window.onload = function () {
+      renderAll();
+    };
+  </script>
+</body>
+</html>
