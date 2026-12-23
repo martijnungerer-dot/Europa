@@ -69,7 +69,7 @@ Waarom twee families een andere kleur krijgen: in de mockup lijkt Orsini (goud) 
 | De Prospecteerders | `#c98f6b` | kompas |
 | Het Technisch Gilde | `#a99bc4` | moersleutel |
 
-**Lagen van het grid** (GEWIJZIGD 21-12-2026, Martijn koos optie C uit de schetsen in `beeldverhaal/`): hoe verder van Europa, hoe donkerder. Dokring `#dbe5f0` (licht), Strategische Zone `#5a6aa6`, Wilde Grens `#1b2150` (diep nachtblauw). De kaarten op het grid blijven wit en leesbaar. Dit is de enige plek waar het bord donker wordt; de diepte laat ook zien hoe ver een actie reikt.
+**Lagen van het grid** (GEWIJZIGD 21-12-2026, Martijn koos optie C uit de schetsen in `beeldverhaal/`): hoe verder van Europa, hoe donkerder. Dokring `#dbe5f0` (licht en ijzig, dezelfde kleur als de buitenrand van het bord; Martijn 23-12-2026), Strategische Zone `#5a6aa6`, Wilde Grens `#1b2150` (diep nachtblauw). De kaarten op het grid blijven wit en leesbaar. Dit is de enige plek waar het bord donker wordt; de diepte laat ook zien hoe ver een actie reikt.
 
 **Ontwikkelingskaarten** krijgen een gekleurde kopband per spoor (besluit 21-12-2026); de tekstvlakken zijn bijna wit. Acht specialisaties, vijf kleuren, onderscheiden door een symbool:
 

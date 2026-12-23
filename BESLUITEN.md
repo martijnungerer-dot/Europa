@@ -4,6 +4,7 @@ Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovena
 
 ## 2026-12-23
 
+- **Buitenrand en Dokring hebben dezelfde lichte kleur.** De achtergrond van de Dokring is ijzig, zodat de rand van het bord en de Dokring in elkaar overlopen. Gekozen door Martijn in de visuele context.
 - **Factiesymbolen compleet.** Lamp voor de Denktank en kompas voor de Prospecteerders. Akkoord van Martijn in de visuele context.
 - **Eén opbouw voor alle missies.** Links het ijs, rechts het doel, met de bijdragen als stappen ernaartoe. De poort staat alleen bij missies die naar buiten gaan, nu het Ganymedes-Akkoord en het Buitenringkonvooi. Voorstel van Claude, akkoord van Martijn in de visuele context.
 - **Echte mensen op de kaarten.** Martijn is van plan foto's te maken van familie, vrienden en mensen die graag in het spel willen, en daar met een beeld-AI de portretten van te maken. Werkwijze (voorstel van Claude) in `ontwerp/digitaal-bord/portretten-proefopdracht.md`. Gemeld door Martijn in de visuele context.

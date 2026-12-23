@@ -43,9 +43,9 @@ Je wilt een bord dat er aantrekkelijk en rustig uitziet, waarop het verhaal op d
 | Markt: tijdlijn, pot, ontwikkelingskaarten | Bovenop het ijs, waar iedereen langskomt | Bijna wit, zonder versiering | Akkoord |
 | Facties | Vijf machten onder één grote koepel | Dunne blauwgroene koepellijn achter de vijf kaarten | Van jou |
 | Infrastructuur L1 tot L4 | De kolonie die van iedereen is | Een kleine koepel per level, met gangen ertussen | Van jou; de gangen en de koepel per level: akkoord |
-| Buitenrand van het bord | De ijslaag om de kolonie heen | IJs dat zacht overloopt in de kleur van de Dokring, geen harde lijn | Van jou |
+| Buitenrand van het bord | De ijslaag om de kolonie heen | Licht ijs in dezelfde kleur als de Dokring, met een zachte overgang | Van jou |
 | Familiebord | Een eigen homestead onder water, los van de stad | Een eigen koepel met een vlag in de familiekleur | Van jou |
-| Grid | Steeds verder van huis | Dokring licht, Strategische Zone schemerblauw, Wilde Grens nachtblauw; de kaarten blijven wit | Akkoord |
+| Grid | Steeds verder van huis | Dokring licht en ijzig, net als de rand van het bord; Strategische Zone schemerblauw, Wilde Grens nachtblauw; de kaarten blijven wit | Akkoord |
 | Missie | Een bouwproject dat vaak een poort naar buiten is | Links het ijs, rechts het doel, met de bijdragen als stappen ernaartoe | Van jou; de uitwerking in stappen: akkoord |
 | Noodprotocol | De kolonie loopt onder | Een ondergelopen koepel vult zich met water | Voorstel |
 
@@ -132,12 +132,12 @@ Op deze punten spreekt het ontwerp zichzelf tegen. De adviezen zijn voorstellen.
 
 ## 7. Nog te kiezen
 
-Punt 1 tot en met 3 zijn gekozen; de andere twee wachten nog op antwoord.
+Punt 1 tot en met 4 zijn gekozen; alleen punt 5 wacht nog op antwoord.
 
 1. **Portretten: gekozen (23-12).** Martijn fotografeert familie, vrienden en mensen die graag in het spel willen, en maakt daar met een beeld-AI de portretten van. Eerst één proef met één persoon, om te zien of die herkenbaar blijft en bij Dietz past. Werkwijze: `portretten-proefopdracht.md`.
 2. **Opbouw van de missie: akkoord (23-12).** Eén opbouw voor alle missies, zie paragraaf 6.
 3. **Lamp en kompas: akkoord (23-12)** voor Denktank en Prospecteerders.
-4. **Is de buitenrand licht of donker?** Je noemde eerst de donkerheid van de ruimte en later de kleur van de Dokring. Dit document volgt het laatste: licht.
+4. **Buitenrand: licht (23-12).** De Dokring krijgt dezelfde kleur als de rand van het bord, met een ijzige achtergrond. Zo loopt het bord over in de ruimte.
 5. **Mag het generatieschip naar "Goede ideeën"?** Het staat nog nergens in de regels. Advies: ja.
 
 Wat je wilt overnemen van de kaart en de iconen die in Elyx zijn gemaakt, is een aparte vraag die nog loopt.
