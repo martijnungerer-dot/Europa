@@ -1,7 +1,7 @@
 # Europa design: startpunt
 
-**Voor wie:** Martijn, en iedere AI die aan het ontwerp van Europa werkt, ook de agent in Elyx.
-**Stand:** 22-12-2026. Alles hieronder is een voorstel in `ontwerp/`; besluiten van Martijn staan erbij met datum. Leidend voor de spelregels blijft `regels/`, voor de kaartinhoud `data/`.
+**Voor wie:** Martijn, en iedere AI die aan het ontwerp van Europa werkt.
+**Stand:** 23-12-2026. Alles hieronder is een voorstel in `ontwerp/`; besluiten van Martijn staan erbij met datum. Leidend voor de spelregels blijft `regels/`, voor de kaartinhoud `data/`.
 
 **Lees eerst:** `WERKAFSPRAKEN.md` (hoe we werken), daarna `visuele-context.md` (wat Europa wil uitstralen) en dan dit bestand.
 
@@ -59,30 +59,7 @@
 - **Plek voor de hand, beurt beëindigen, ongedaan maken en de wetagenda** op het nieuwe bord: staan niet in het prototype van Martijn.
 - **Illustraties:** ontwikkelingskaarten krijgen een portret (Martijn, 22-12; zie `visuele-context.md` §3). De stijl is fotorealistisch; Martijn maakt ze met een beeld-AI uit foto's van familie, vrienden en andere mensen die mee willen doen (23-12).
 
-## 4. Verder werken in Elyx
-
-**Vervallen (22-12-2026):** Martijn heeft Elyx geprobeerd en gaat er niet mee verder. Het ontwerpwerk loopt via Claude. De tekst hieronder blijft staan ter informatie.
-
-Elyx is een ontwerpprogramma dat ontwerpen als tekstbestanden (`.elyx`) in de repository bewaart. Wat hieronder staat komt uit de documentatie van Elyx en is nog niet getest met deze repository.
-
-**Eenmalig op Windows**
-1. Installeer [Git voor Windows](https://git-scm.com/download/win) als dat er nog niet is, en meld je één keer aan bij GitHub (bijvoorbeeld door de repository één keer te klonen; Git vraagt dan om in te loggen). Elyx gebruikt die aanmelding.
-2. Installeer Elyx met de Windows-installer van [elyx.design](https://elyx.design).
-3. Kies in Elyx **Open an Elyx project** > **Clone Repository…**, plak `https://github.com/martijnungerer-dot/Europa`, kies een map op je computer en klik op **Clone Repository**.
-4. Elyx biedt aan het project in te richten (**Set Up Elyx**). Een agent leest dan de repository en zet de Elyx-bestanden klaar ([uitleg](https://elyx.design/docs/projects/creating-projects)).
-
-**Let op bij het inrichten**
-- Elyx maakt volgens de documentatie onder meer `elyx.json`, de mappen `controls`, `blocks`, `screens` en `resources`, `tokens/colors.elyx` en een `AGENTS.md`. Deze repository heeft al een `AGENTS.md` met de werkafspraken. Laat die staan; komt er Elyx-tekst bij, dan liever onderaan dan in plaats van.
-- Werk op een eigen branch, bijvoorbeeld `martijn/elyx`, nooit op `main`. Na een sessie: een pull request, zoals bij al het andere werk.
-- Elyx leest ook `AGENTS.md`; de werkafspraken gelden dus ook voor de agent in Elyx.
-
-**Eerste opdracht voor de agent in Elyx (om te plakken)**
-
-> Lees `WERKAFSPRAKEN.md` en `ontwerp/digitaal-bord/DESIGN-START.md`. Zet de kleuren, letters en maten uit `ontwerp/digitaal-bord/designsysteem-tokens.json` over naar Elyx-tokens. Bouw daarna de ontwikkelingskaart uit `designsysteem.md` §4 na als component, met de kopband per spoor uit het tokensbestand. Werk in het Nederlands, verander niets in `regels/` of `data/`, en vraag mij bij elke keuze die niet in deze bestanden staat.
-
-**Handige volgorde daarna**, telkens één onderdeel: de kaarttypes uit §4 van het designsysteem, dan het familiebord, dan het hoofdbord met de koepels, dan het grid. Bij elk onderdeel eerst kijken naar de schets in `beeldverhaal/`.
-
-## 5. Regels voor iedere AI die hier ontwerpt
+## 4. Regels voor iedere AI die hier ontwerpt
 
 - Alles in het Nederlands.
 - Nooit committen of pushen naar `main`; werk op een branch en open een pull request.

@@ -234,4 +234,4 @@ Factiesymbolen (22-12-2026):
 
 ## Wat dit niet is
 
-Geen definitief grafisch ontwerp en geen illustraties. Het voorbeeldblad gebruikt alleen vormen, kleuren en eenvoudige iconen. Het startpunt voor verder ontwerpwerk (ook in Elyx) is `DESIGN-START.md`. Na akkoord passen we de mockup hierop aan en wordt dit de basis voor de schermlaag in stap 1.
+Geen definitief grafisch ontwerp en geen illustraties. Het voorbeeldblad gebruikt alleen vormen, kleuren en eenvoudige iconen. Het startpunt voor verder ontwerpwerk is `DESIGN-START.md`. Na akkoord passen we de mockup hierop aan en wordt dit de basis voor de schermlaag in stap 1.

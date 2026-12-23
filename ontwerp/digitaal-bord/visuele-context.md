@@ -140,7 +140,7 @@ Alle vijf de punten zijn op 23-12 door Martijn gekozen.
 4. **Buitenrand: licht (23-12).** De Dokring krijgt dezelfde kleur als de rand van het bord, met een ijzige achtergrond. Zo loopt het bord over in de ruimte.
 5. **Generatieschip: naar "Goede ideeën" (23-12).** Het was Martijns eerste idee voor het spel: een kolonie op Europa die materialen levert voor generatieschepen die rond Jupiter worden gebouwd.
 
-Wat je wilt overnemen van de kaart en de iconen die in Elyx zijn gemaakt, is een aparte vraag die nog loopt.
+Uit het werk in Elyx hoeft niets meer mee: alle iconen daarvan staan al in onze eigen set, een deel in een nieuwere versie (23-12).
 
 ## 8. Korte briefing voor elke nieuwe opdracht
 
