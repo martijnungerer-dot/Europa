@@ -843,6 +843,7 @@
       document.getElementById('markt-avail-label').textContent = `Nog ${state.marktStapel.length} in de stapel`;
 
       document.getElementById('board-markt').innerHTML = state.market.map((c, i) => {
+        if (!c) return `<div class="rounded-xl border border-dashed border-slate-300/80 ${i < KIJKPLEKKEN ? 'my-5' : ''}"></div>`;
         const col = SPEC_COLORS[c.track];
         if (i < KIJKPLEKKEN) return `
           <div onclick="openPopup('card', '${c.id}')"
@@ -1100,7 +1101,7 @@
       let html = '';
 
       if (type === 'card') {
-        const c = state.market.find(x => x.id === id);
+        const c = state.market.find(x => x && x.id === id);
         if (!c) return;
         const col = SPEC_COLORS[c.track];
         const voldoet = voldoetAan(c.req);
@@ -1492,23 +1493,22 @@
 
     // Na kopen of afkopen schuiven de kaarten erachter door en komt er vooraan een nieuwe bij
     function vervangKaart(id) {
-      state.market.splice(state.market.findIndex(x => x.id === id), 1);
-      const nieuw = state.marktStapel.shift();
-      if (nieuw) state.market.unshift(nieuw);
+      state.market.splice(state.market.findIndex(x => x && x.id === id), 1);
+      state.market.unshift(state.marktStapel.shift() || null);
     }
 
     // Einde van de ronde: alles schuift een plek op, de kaart op plek 9 valt van de lijn
     function schuifLijn() {
-      if (state.market.length < 9 && !state.marktStapel.length) return showToast('De stapel is op.');
-      const weg = state.market.length >= 9 ? state.market.pop() : null;
-      const nieuw = state.marktStapel.shift();
-      if (nieuw) state.market.unshift(nieuw);
+      // Is de stapel op, dan blijft de plek vooraan leeg en schuift de rest gewoon door
+      if (!state.market.some(Boolean)) return showToast('De lijn is leeg.');
+      const weg = state.market.pop();
+      state.market.unshift(state.marktStapel.shift() || null);
       renderAll();
       showToast(weg ? `${weg.name} valt van de lijn: verval voor één familie.` : 'De lijn schuift een plek op.');
     }
 
     function buyCard(id) {
-      const c = state.market.find(x => x.id === id);
+      const c = state.market.find(x => x && x.id === id);
       if (!c) return;
       const prijs = koopprijs(c);
       if (state.market.indexOf(c) < KIJKPLEKKEN || !voldoetAan(c.req) || state.halden.geld < prijs) return;
@@ -1521,7 +1521,7 @@
 
     // Afkoopgeld gaat naar de pot; de kleine bonus gaat naar de speler (§12, §14)
     function buyoutCard(id) {
-      const c = state.market.find(x => x.id === id);
+      const c = state.market.find(x => x && x.id === id);
       if (!c || state.market.indexOf(c) < KIJKPLEKKEN || state.halden.geld < c.buyoutCost) return;
       state.halden.geld -= c.buyoutCost;
       state.pot += c.buyoutCost;
