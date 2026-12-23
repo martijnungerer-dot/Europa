@@ -132,7 +132,7 @@ Op deze punten spreekt het ontwerp zichzelf tegen. De adviezen zijn voorstellen.
 
 ## 7. Nog te kiezen
 
-De eerste vraag bepaalt het meest hoe de kaarten eruit gaan zien.
+Punt 1 is gekozen; de andere vier wachten nog op antwoord.
 
 1. **Portretten: gekozen (23-12).** Martijn fotografeert familie, vrienden en mensen die graag in het spel willen, en maakt daar met een beeld-AI de portretten van. Eerst één proef met één persoon, om te zien of die herkenbaar blijft en bij Dietz past. Werkwijze: `portretten-proefopdracht.md`.
 2. **Klopt de opbouw van de missie?** Zie het advies in paragraaf 6.
