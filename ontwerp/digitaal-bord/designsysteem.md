@@ -37,7 +37,7 @@ De kleuren vallen in drie groepen. Een kleur uit de ene groep wordt nooit gebrui
 |---|---|---|---|
 | `hoofdactie` | `#a8740f` (goud), vlak `#f6e7c4` | Dit kun je als hoofdactie doen; ook geld en de pot | Rand met lichte goudrand eromheen en ruitje ◆ in de hoek |
 | `gridactie` | `#11806f` (groenblauw), vlak `#cdeee8` | Dit kun je als gridactie doen | Rand met lichte rand eromheen en driehoekje ▲ in de hoek |
-| `gevaar` | `#c0462f` (rood), vlak `#f6d9d3` | Verval, aanval, iets gaat verloren | Strip met schuine streep of gekruiste zwaarden |
+| `gevaar` | `#c0462f` (rood), vlak `#f6d9d3` | Verval, aanval, iets gaat verloren | Strip met schuine streep of een vizier |
 | `geschenk` | `#2c7f48` (groen) | Geschenk bij verval, iets komt erbij | Strip met plusteken |
 | `safe haven` | `#6a5bc0` (violet) | Safe Haven op het grid | Schildje |
 
@@ -126,7 +126,7 @@ Alle iconen zijn eenvoudige lijntekeningen op een raster van 24 bij 24, met een 
 
 De regel is eenvoudig: rond is iets dat je uitgeeft, zeshoek is iets dat je ontwikkelt. Zo zie je meteen het verschil tussen "+1 invloed" en "+1 I-token".
 
-**Overige iconen:** hoofdactie (ruitje), gridactie (driehoekje), vloot (pijlpunt), aanval en verdediging (zwaard en schild, als "3-4"), snelheid (dubbele chevron), hyperlane (streep vanuit de rand), pot (kom), deck (stapel), slot (afgedekt), vinkje (gebruikt), oog (openbaar), half oog (geheim).
+**Overige iconen:** hoofdactie (ruitje), gridactie (driehoekje), vloot (pijlpunt), aanval (rond vizier) en verdediging (schild), allebei met het getal erin (besluit 23-12-2026), snelheid (dubbele chevron), hyperlane (streep vanuit de rand), pot (kom), deck (stapel), slot (afgedekt), vinkje (gebruikt), oog (openbaar), half oog (geheim).
 
 ## 4. Opbouw per kaarttype
 
@@ -144,7 +144,7 @@ Alle kaarten volgen dezelfde vijf zones. Niet elke kaart gebruikt ze allemaal.
 
 | Kaarttype | Vorm (digitaal en fysiek) | Wat waar staat |
 |---|---|---|
-| **Ontwikkelingskaart** | staand, 63 × 88 mm | ① kopband in de spoorkleur met het symbool van de specialisatie, naam, voorwaarde (bijv. T ≥ 3) en prijs in een gouden munt; ② staand, fotorealistisch portret over de hele kaart; ③ factiemerk rechtsboven op het portret; ④ in een bijna wit vlak over het portret: effect en tokens; ⑤ links de afkoopstrook in symbolen (prijs min 2 → bonus), rechts een vervalstrip in rood met schuine streep of een geschenkstrip in groen met plus. Geen strip als de kaart geen verval heeft. |
+| **Ontwikkelingskaart** | staand, 63 × 88 mm | ① kopband in de spoorkleur met het symbool van de specialisatie, naam, voorwaarde (bijv. T ≥ 3) en prijs in een gouden munt; ② staand, fotorealistisch portret over de hele kaart; ③ factiemerk rechtsboven op het portret; ④ in een vlak over het portret: effect en tokens. De tint zegt wanneer het werkt: wit is meteen, lichtgrijs met een zandloper is deze generatie, donkerder grijs met een oneindigteken is blijvend. Een dikke donkere rand met twee poppetjes betekent: raakt ook andere families (besluit 23-12-2026); ⑤ links de afkoopstrook in symbolen (prijs min 2 → bonus), rechts een vervalstrip in rood met schuine streep of een geschenkstrip in groen met plus. Geen strip als de kaart geen verval heeft. |
 | **Eventkaart** | liggend, 88 × 63 mm | ① deck (Fase I, II, III); ② naam; rechts groot de waarde in een gouden munt met een pijl naar de pot; ④ effect, als het er een is. De actieve kaart op de tijdlijn heeft een gouden rand. |
 | **Factie** | staand, 63 × 88 mm | Brede band in de factiekleur met symbool en naam; daaronder de assen (bijv. "Technologie en invloed"); dan de beloningen per plaats (1e, 2e, 3e) als drie regels; onderaan de biedmunten 1, 3 en 5. |
 | **Infrastructuurtegel** | vierkant, 50 × 50 mm | Links een verticale strook met het level (L1 tot L4); ② naam; ③ bouwprijs en voorwaarde; ④ actie (met de activeringsprijs in een P- of geldicoon) of effect voor de kolonie; ⑤ factiemerk en het token dat bouwen oplevert. Een tegel die nog niet gebouwd is, staat op 55 % dekking. Eigenaar: een rondje in de familiekleur rechtsboven. |
@@ -167,7 +167,7 @@ Elke toestand heeft een vast uiterlijk op het scherm en een vaste tegenhanger op
 | **Bezet** | Rondje of vlag in de familiekleur met het familiesymbool | Fiche of vloot in de familiekleur erop |
 | **Gebruikt** | 45 % dekking en een vinkje; de kaart blijft op zijn plek | Kaart gedraaid (een kwartslag) of een gebruiktfiche erop |
 | **Afgedekt** | Achterkant met een lichtblauwe arcering en een slotje; alleen het aantal is zichtbaar | Kaart dicht of achter het afdekscherm |
-| **Aanval** | Rode rand met lichte band en gekruiste zwaarden | n.v.t. |
+| **Aanval** | Rode rand met lichte band en een vizier | n.v.t. |
 | **Nieuw** | Korte lichte groenblauwe flits (1,2 s) bij iets wat net op het bord kwam | n.v.t. |
 
 Toestanden kunnen samen voorkomen. De volgorde van voorrang is: afgedekt, gekozen, kan of aanval, gebruikt, bezet, gewoon. Bezet is een merk in de hoek en gaat daarom samen met elke andere toestand.

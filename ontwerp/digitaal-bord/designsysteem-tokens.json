@@ -42,6 +42,13 @@
     "invloed": { "licht": "#f0dbe5", "donker": "#86365e", "categorieen": ["Politici", "Diplomaten"] },
     "populatie": { "licht": "#dcedd8", "donker": "#3a6e34", "categorieen": ["Kolonisten"] }
   },
+  "effectvak": {
+    "_uitleg": "Vak met het effect op een ontwikkelingskaart: hoe donkerder, hoe langer het werkt (besluit 23-12-2026). De rand 'anderen' betekent: raakt ook andere families.",
+    "meteen": { "vlak": "#ffffff", "lijn": "#b39a5c" },
+    "generatie": { "vlak": "#eceff2", "lijn": "#76838f", "strook": "#76838f", "symbool": "zandloper" },
+    "blijvend": { "vlak": "#cdd4db", "lijn": "#2b3743", "strook": "#2b3743", "symbool": "oneindigteken" },
+    "anderen": { "lijn": "#14202c", "symbool": "twee poppetjes" }
+  },
   "gridlaag": {
     "_uitleg": "Optie C: hoe verder van Europa, hoe donkerder (besluit 21-12-2026).",
     "dokring": { "achtergrond": "#dbe5f0", "tekst": "#2b3a78", "lijn": "#9aa6d0" },

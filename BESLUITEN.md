@@ -4,6 +4,7 @@ Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovena
 
 ## 2026-12-23
 
+- **Kaartsymbolen: vizier, ruimtehelm, rand en grijze tinten.** Aanval is een rond vizier met het getal erin en verdediging een schild met het getal erin; het zwaard vervalt. Commandanten krijgen een ruimtehelm. De tint van het effectvak zegt wanneer het werkt: wit is meteen, lichtgrijs deze generatie, donkerder grijs blijvend. Een donkere rand met twee poppetjes staat om een vak dat ook andere families raakt. Uitwerking in `ontwerp/digitaal-bord/kaarttekst-in-symbolen.md`. Gekozen door Martijn via chat.
 - **Naam in de kopband, ook op het digitale bord.** Ontwikkelingskaarten tonen op het bord symbool, naam en prijs in de kopband, net als de kaart van 22-12; het woord voor de specialisatie vervalt. Voor de rest van de indeling is Martijns bord in `ontwerp/digitaal-bord/tweeschermen/` leidend. Gekozen door Martijn via chat.
 - **Buitenrand en Dokring hebben dezelfde lichte kleur.** De achtergrond van de Dokring is ijzig, zodat de rand van het bord en de Dokring in elkaar overlopen. Gekozen door Martijn in de visuele context.
 - **Factiesymbolen compleet.** Lamp voor de Denktank en kompas voor de Prospecteerders. Akkoord van Martijn in de visuele context.

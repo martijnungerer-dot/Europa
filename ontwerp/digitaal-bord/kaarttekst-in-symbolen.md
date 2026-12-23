@@ -1,6 +1,6 @@
 # Kaarttekst in symbolen
 
-**Stand:** 22-12-2026. **Besluit van Martijn:** zoveel mogelijk symbolen op de ontwikkelingskaarten, met de set hieronder. **Voorstel van Claude:** hoe elke kaart het precies zegt. Wijzigt niets in `data/` of `regels/`: het effect blijft gelijk, alleen de weergave verandert.
+**Stand:** 23-12-2026. **Besluit van Martijn:** zoveel mogelijk symbolen op de ontwikkelingskaarten, met de set hieronder. **Voorstel van Claude:** hoe elke kaart het precies zegt. Wijzigt niets in `data/` of `regels/`: het effect blijft gelijk, alleen de weergave verandert.
 
 ![Alle 51 kaarten](beeldverhaal/12-alle-kaarten.png)
 
@@ -23,7 +23,7 @@ Alle kaarten met de volledige tekst eronder: `kaarten/ontwikkelingskaarten.html`
 1. Een kaart gebruikt symbolen als je hem met de symbolen uit het overzicht kunt lezen. Zodra je moet raden, komt er een korte zin.
 2. Liefst één rij symbolen en één korte regel per effect.
 3. De volledige tekst blijft bestaan: op het scherm bij aanwijzen, op tafel op een overzichtskaart per speler. De korte tekst laat bijzonderheden weg, zoals wat er bij gelijke afstand gebeurt. De volledige tekst is leidend.
-4. "Gekocht:" en "direct" vervallen, want bijna elk effect gebeurt bij aankoop. Een zandloper betekent: geldt deze hele generatie.
+4. "Gekocht:" en "direct" vervallen, want bijna elk effect gebeurt bij aankoop. Wanneer een effect werkt, zie je aan het vak (zie hieronder).
 
 ## De symbolen
 
@@ -38,9 +38,32 @@ Samengevoegd uit Martijns symbolenblad van september en de set van Claude (verde
 
 Daarna toegevoegd (22-12-2026): geschenk (hetzelfde bakje als verval, met een plus) en een hertekende moersleutel voor het Technisch Gilde, beide akkoord door Martijn. Politici krijgen een ronde tafel met poppetjes eromheen, een idee van Martijn. Een hamer hoort bij rechters, en de weegschaal is van Huis Orsini.
 
+Gekozen op 23-12-2026 (Martijn):
+
+- **Aanval:** een rond vizier met het getal erin, bijvoorbeeld 3 of +1. Verdediging krijgt het getal in het schild. Een schip "3-4" is dus een vizier met 3 en een schild met 4. Het zwaard vervalt, want het past niet bij sciencefiction.
+- **Commandanten:** een ruimtehelm in plaats van gekruiste zwaarden.
+
+## Wanneer een effect werkt en wie het raakt
+
+De tint van het effectvak zegt wanneer het werkt. Hoe donkerder, hoe langer (keuze van Martijn, 23-12-2026).
+
+| Vak | Betekenis | Kaarten |
+|---|---|---|
+| Wit | Meteen, bij het kopen | 27 |
+| Lichtgrijs met zandloper | Deze generatie | 23 |
+| Donkerder grijs met oneindigteken | Blijvend | 3 |
+
+Hoofd Onderhoud en Magistraat Corwin doen twee dingen op een ander moment. Zij hebben twee vakken en tellen dus dubbel.
+
+**Raakt ook andere families:** een dikke donkere rand met twee poppetjes, om precies dat vak. Nu bij De Tinkerer, Tycoon Vashti, Koerier Renn en de Bergingskapitein. De rand kan ook om een vervalvak; het huidige verval krijgt hem nog niet, omdat het nieuwe verval nog wordt uitgedacht.
+
+![De keuzes van 23-12, gekozen: tinten B](beeldverhaal/13-kaartsymbolen-keuzes.png)
+
+**Nog open:** De Zwarte Kaper geeft "1× per biedfase +2 aanval". In `data/` staat niet of dat één generatie duurt of blijvend is. Hij staat nu op deze generatie.
+
 ## Aanpassen
 
 - **Prijs, naam of voorwaarde:** in `data/ontwikkelingskaarten.csv`.
-- **Symbolen of korte tekst:** in `kaarten/kaartweergave.json`. Verandert een effect in `data/`, pas dan ook dit bestand aan.
+- **Symbolen of korte tekst:** in `kaarten/kaartweergave.json`. Verandert een effect in `data/`, pas dan ook dit bestand aan. Bovenaan het bestand staat hoe je het moment en de rand opgeeft.
 - **Portret:** zet het bestand met het kaart-ID in `kaarten/portretten/`, bijvoorbeeld `OK-kapitein-voss.png`.
 - Draai daarna `python3 ontwerp/digitaal-bord/kaarten/maak_kaarten.py`.
