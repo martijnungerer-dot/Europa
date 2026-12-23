@@ -849,7 +849,7 @@
           <div onclick="openPopup('card', '${c.id}')"
             class="card-tactile cursor-pointer rounded-lg overflow-hidden flex flex-col justify-between relative border border-slate-300/90 my-5 opacity-80"
             style="background:${kaartbeeld(c)};" title="${c.name} · nog alleen bekijken">
-            <div class="relative z-10 px-1.5 py-0.5 text-[9px] font-bold border-b border-black/10 truncate" style="background:${col.bg}; color:${col.fg};">${c.spec}</div>
+            <div class="relative z-10 px-1.5 py-0.5 flex border-b border-black/10" style="background:${col.bg}; color:${col.fg};" title="${c.spec}">${icoon(c.ico, 11)}</div>
             <div class="relative z-10 card-frost px-1.5 py-1 mt-auto">
               <div class="font-cond font-bold text-[10px] text-slate-900 leading-tight line-clamp-2">${c.name}</div>
             </div>
@@ -862,11 +862,10 @@
             <div class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-white/25"></div>
             <div class="relative z-10 px-2 py-1 flex items-center justify-between text-[10px] font-bold border-b border-black/10"
               style="background:${col.bg}; color:${col.fg};">
-              <span class="truncate">${c.spec}</span>
+              <span class="flex items-center gap-1 min-w-0 font-cond text-[11px]" title="${c.spec}">${icoon(c.ico, 12)}<span class="truncate">${c.name}</span></span>
               <span class="flex items-center gap-1 shrink-0">${korting(i) ? `<span class="line-through opacity-60">${c.price}</span>` : ''}<span class="w-4 h-4 rounded-full gold-coin flex items-center justify-center text-[10px] font-extrabold">${koopprijs(c)}</span></span>
             </div>
             <div class="relative z-10 card-frost ${PORTRETTEN[c.id] ? 'frost-foto' : ''} px-2 py-1 mt-auto">
-              <div class="font-cond font-bold text-[11px] text-slate-900 leading-tight truncate">${c.name}</div>
               <div class="text-[9px] text-slate-700 truncate">${c.req}</div>
             </div>
           </div>
@@ -1116,18 +1115,15 @@
             <button onclick="closePopup()" class="absolute top-2.5 right-2.5 z-20 w-7 h-7 rounded-full bg-slate-900/60 hover:bg-slate-900/80 text-white text-xs font-bold flex items-center justify-center">✕</button>
             <!-- Zone 1: Kopband -->
             <div class="relative z-10 px-4 py-2.5 flex items-center justify-between pr-12 border-b border-black/15" style="background:${col.bg}; color:${col.fg};">
-              <span class="font-cond font-extrabold text-sm tracking-wide">${c.spec}</span>
+              <span class="flex items-center gap-2 min-w-0 font-cond font-extrabold text-lg leading-tight" title="${c.spec}">${icoon(c.ico, 18)}<span>${c.name}</span></span>
               ${c.faction ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-white/60">${c.faction}</span>` : ''}
             </div>
             <!-- Full-art ruimte -->
             <div class="relative z-10" style="height:${PORTRETTEN[c.id] ? 230 : 128}px"></div>
             <!-- Zones 2-5: Frosted glass -->
             <div class="relative z-10 card-frost ${PORTRETTEN[c.id] ? 'frost-foto' : ''} p-4 flex flex-col gap-3">
-              <div class="flex items-start justify-between gap-2">
-                <h3 class="font-cond font-extrabold text-xl text-slate-950 leading-tight">${c.name}</h3>
-                <span class="w-9 h-9 rounded-full gold-coin flex items-center justify-center font-cond font-extrabold text-lg shrink-0">${prijs}</span>
-              </div>
               <div class="flex items-center gap-1.5 text-xs font-bold text-slate-800">
+                <span class="order-last ml-auto w-9 h-9 rounded-full gold-coin flex items-center justify-center font-cond font-extrabold text-lg shrink-0">${prijs}</span>
                 <span class="w-4 h-4 hex-badge inline-block" style="background:${c.reqTrack && SPEC_COLORS[c.reqTrack] ? SPEC_COLORS[c.reqTrack].fg : '#64748b'}"></span>
                 <span>${c.req}</span>
                 ${voldoet ? '' : '<span class="px-1.5 py-0.5 rounded bg-red-50 text-red-700 border border-red-300">nog niet gehaald</span>'}

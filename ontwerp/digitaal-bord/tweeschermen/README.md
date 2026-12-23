@@ -48,7 +48,7 @@ De markt is een schuivende lijn (akkoord van Martijn via chat, 23-12-2026). Dit 
 
 ## Uiterlijk
 
-Het uiterlijk volgt het prototype zo precies mogelijk (wens van Martijn, 23-12-2026): dezelfde acht letterdiktes, de grote koepel over facties en infrastructuur, de lage factiestrook, doorzichtige vakken. Wijzig het uiterlijk niet zonder zijn akkoord. Bewuste uitzonderingen: getekende symbolen in plaats van emoji, een wit vlak achter de tegenstanders op Deep Space en een dichter tekstvlak over een portret, alle drie voor de leesbaarheid.
+Het uiterlijk volgt het prototype zo precies mogelijk (wens van Martijn, 23-12-2026): dezelfde acht letterdiktes, de grote koepel over facties en infrastructuur, de lage factiestrook, doorzichtige vakken. Wijzig het uiterlijk niet zonder zijn akkoord. De kopband van een ontwikkelingskaart toont symbool, naam en prijs, zonder het woord voor de specialisatie (zijn keuze, 23-12-2026). Bewuste uitzonderingen: getekende symbolen in plaats van emoji, een wit vlak achter de tegenstanders op Deep Space en een dichter tekstvlak over een portret, alle drie voor de leesbaarheid.
 
 ## Wat nog niet werkt
 
