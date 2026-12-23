@@ -83,7 +83,7 @@ Waarom twee families een andere kleur krijgen: in de mockup lijkt Orsini (goud) 
 
 De kaarttinten zijn lichter dan de familiekleuren en hebben altijd een symbool, zodat blauw en paars niet met Halden en Lindqvist worden verward.
 
-**Beeldverhaal per module** (besluiten 21-12-2026): zie `beeldverhaal/` en `DESIGN-START.md`. Kort: de kolonie onder het ijs als dunne koepellijnen achter de kaarten (facties onder één grote koepel, infrastructuur in kleine koepels), een ijslaag als buitenrand met een zachte overgang, het familiebord als eigen koepel (homestead) en de missie als poort naar buiten.
+**Beeldverhaal per module** (besluiten 21-12-2026): zie `beeldverhaal/` en `DESIGN-START.md`. Kort: de kolonie onder het ijs als dunne koepellijnen achter de kaarten (facties onder één grote koepel, infrastructuur in kleine koepels), een ijslaag als buitenrand met een zachte overgang, het familiebord als eigen koepel (homestead) en de missie als bouwproject van het ijs naar het doel (een poort alleen bij missies die naar buiten gaan; akkoord 23-12-2026).
 
 ## 2. Letters
 

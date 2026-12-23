@@ -4,6 +4,7 @@ Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovena
 
 ## 2026-12-23
 
+- **Eén opbouw voor alle missies.** Links het ijs, rechts het doel, met de bijdragen als stappen ernaartoe. De poort staat alleen bij missies die naar buiten gaan, nu het Ganymedes-Akkoord en het Buitenringkonvooi. Voorstel van Claude, akkoord van Martijn in de visuele context.
 - **Echte mensen op de kaarten.** Martijn is van plan foto's te maken van familie, vrienden en mensen die graag in het spel willen, en daar met een beeld-AI de portretten van te maken. Werkwijze (voorstel van Claude) in `ontwerp/digitaal-bord/portretten-proefopdracht.md`. Gemeld door Martijn in de visuele context.
 - **Digitaal bord: tweeschermen-prototype van Martijn.** Martijn leverde een eigen prototype aan ("Dit is hoe ik het digitale bord wil"): Kolonie links en Deep Space rechts, wisselen via een kijkstrook of pijltjestoets, tegenstanders in een zijkolom, eigen familie als balk onderaan, en een klein venster met actieknoppen per kaart. Dit vervangt de schermopbouw en de bediening van de tweede opzet (15-12-2026). De techniekkeuzes blijven staan. Het prototype verandert geen spelregels: waar het afweek van `regels/` of `data/` zijn die gevolgd. Uitwerking in `ontwerp/digitaal-bord/tweeschermen/`. Gekozen door Martijn via chat.
 

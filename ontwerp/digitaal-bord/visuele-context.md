@@ -46,7 +46,7 @@ Je wilt een bord dat er aantrekkelijk en rustig uitziet, waarop het verhaal op d
 | Buitenrand van het bord | De ijslaag om de kolonie heen | IJs dat zacht overloopt in de kleur van de Dokring, geen harde lijn | Van jou |
 | Familiebord | Een eigen homestead onder water, los van de stad | Een eigen koepel met een vlag in de familiekleur | Van jou |
 | Grid | Steeds verder van huis | Dokring licht, Strategische Zone schemerblauw, Wilde Grens nachtblauw; de kaarten blijven wit | Akkoord |
-| Missie | Een bouwproject dat vaak een poort naar buiten is | Links het ijs, rechts het doel, met de bijdragen als stappen ernaartoe | Van jou; de uitwerking in stappen: voorstel |
+| Missie | Een bouwproject dat vaak een poort naar buiten is | Links het ijs, rechts het doel, met de bijdragen als stappen ernaartoe | Van jou; de uitwerking in stappen: akkoord |
 | Noodprotocol | De kolonie loopt onder | Een ondergelopen koepel vult zich met water | Voorstel |
 
 Het Noodprotocol heeft nog geen beeld, terwijl de regels al spreken van "ondergelopen" tegels. Een koepel die volloopt, laat in één blik zien dat de kolonie in gevaar is.
@@ -127,15 +127,15 @@ Op deze punten spreekt het ontwerp zichzelf tegen. De adviezen zijn voorstellen.
 | Weegschaal dubbel | Hij staat voor Huis Orsini en voor de specialisatie Politici. | Opgelost op 22-12: Orsini houdt de weegschaal; Politici krijgen een ronde tafel met poppetjes eromheen (idee van jou). |
 | Iconen leken op elkaar | Invloed, technologie en Ingenieurs zagen er alle drie uit als een zonnetje. | Opgelost op 22-12: invloed is nu golven en technologie een chip. |
 | Moersleutel onleesbaar | Het symbool van het Technisch Gilde viel in losse streepjes uiteen. | Opgelost op 22-12: opnieuw getekend als één dichte vorm (akkoord). |
-| Missie als poort | Van de zes missies gaan alleen het Ganymedes-Akkoord en het Buitenringkonvooi duidelijk naar buiten. De andere vier spelen in de kolonie. | Eén opbouw voor alle missies: links het ijs, rechts het doel. De poort alleen bij missies die naar buiten gaan. |
+| Missie als poort | Van de zes missies gaan alleen het Ganymedes-Akkoord en het Buitenringkonvooi duidelijk naar buiten. De andere vier spelen in de kolonie. | Akkoord op 23-12: één opbouw voor alle missies, links het ijs, rechts het doel. De poort alleen bij missies die naar buiten gaan. |
 | Mockup loopt achter | De klikbare mockup heeft nog de oude, donkere kleuren. | Bijwerken zodra deze context klopt. |
 
 ## 7. Nog te kiezen
 
-Punt 1 is gekozen; de andere vier wachten nog op antwoord.
+Punt 1 en 2 zijn gekozen; de andere drie wachten nog op antwoord.
 
 1. **Portretten: gekozen (23-12).** Martijn fotografeert familie, vrienden en mensen die graag in het spel willen, en maakt daar met een beeld-AI de portretten van. Eerst één proef met één persoon, om te zien of die herkenbaar blijft en bij Dietz past. Werkwijze: `portretten-proefopdracht.md`.
-2. **Klopt de opbouw van de missie?** Zie het advies in paragraaf 6.
+2. **Opbouw van de missie: akkoord (23-12).** Eén opbouw voor alle missies, zie paragraaf 6.
 3. **Zijn lamp en kompas goed** voor Denktank en Prospecteerders? Advies: ja.
 4. **Is de buitenrand licht of donker?** Je noemde eerst de donkerheid van de ruimte en later de kleur van de Dokring. Dit document volgt het laatste: licht.
 5. **Mag het generatieschip naar "Goede ideeën"?** Het staat nog nergens in de regels. Advies: ja.

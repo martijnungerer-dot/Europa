@@ -43,7 +43,7 @@
 - Hoofdbord: boven de markt op het lichte ijs (tijdlijn, pot, ontwikkelingskaarten); onder de kolonie onder water. De facties liggen onder één grote koepel, de infrastructuur in kleine koepels per level. De koepels zijn dunne lijnen achter de kaarten, niet prominent.
 - Buitenrand van het bord: een ijslaag met een zachte overgang, geen harde rand.
 - Familiebord: de eigen koepel van de familie onder water (homestead), met een vlaggetje in de familiekleur.
-- Missie: een bouwproject en een poort naar buiten, van het ijs de ruimte in.
+- Missie: een bouwproject. Eén opbouw voor alle missies: links het ijs, rechts het doel, met de bijdragen als stappen. De poort alleen bij missies die naar buiten gaan (Martijn, 23-12).
 - Grid: klassieke deep space-kleuren, oplopend in diepte per laag.
 
 **Bediening en scherm** (15 en 20-12)
