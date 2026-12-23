@@ -50,6 +50,14 @@ De markt is een schuivende lijn (akkoord van Martijn via chat, 23-12-2026). Dit 
 
 Het uiterlijk volgt het prototype zo precies mogelijk (wens van Martijn, 23-12-2026): dezelfde acht letterdiktes, de grote koepel over facties en infrastructuur, de lage factiestrook, doorzichtige vakken. Wijzig het uiterlijk niet zonder zijn akkoord. De kopband van een ontwikkelingskaart toont symbool, naam en prijs, zonder het woord voor de specialisatie (zijn keuze, 23-12-2026). Bewuste uitzonderingen: getekende symbolen in plaats van emoji, een wit vlak achter de tegenstanders op Deep Space en een dichter tekstvlak over een portret, alle drie voor de leesbaarheid.
 
+## Balk van het eigen huis
+
+Ingedeeld op verzoek van Martijn (24-12-2026): huisnaam en VP, middelen met de familie-eigenschap, de vier sporen onder elkaar, de hand met invloedskaarten als waaier, enginekaarten en gekochte personen, en de knoppen "Beurt beëindigen" en "Ongedaan maken".
+
+- De hand en de enginekaart zijn voorbeelden: de invloedskaarten zijn nog niet uitgeschreven (§14). Een gekochte persoon verschijnt wel echt bij "Enginekaarten en meer".
+- Ongedaan maken gaat stap voor stap terug, tot het moment waarop er nieuwe informatie kwam (een kaart van een stapel) of de beurt is beëindigd.
+- "Beurt beëindigen" doet verder nog niets: het bord kent geen beurten.
+
 ## Wat nog niet werkt
 
-Kaarteffecten, gevechten, beurten en de statusfase. Middelen en sporen zijn vrij aan te passen, decks vrij te trekken en tegels vrij te bouwen, om uit te proberen. Voor de hand met invloedskaarten, beurt beëindigen, ongedaan maken en de wetagenda heeft het prototype nog geen plek.
+Kaarteffecten, gevechten, beurten en de statusfase. Middelen en sporen zijn vrij aan te passen, decks vrij te trekken en tegels vrij te bouwen, om uit te proberen. Voor de wetagenda is nog geen plek.
