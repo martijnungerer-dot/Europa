@@ -40,16 +40,15 @@
 - Grid: hoe verder van Europa, hoe donkerder (Dokring licht, Wilde Grens nachtblauw), optie C (21-12).
 
 **Beeldverhaal per module** (21-12, schetsen in `beeldverhaal/`)
-- Hoofdbord: boven de markt op het lichte ijs (tijdlijn, pot, ontwikkelingskaarten); onder de kolonie onder water. De facties liggen onder één grote koepel, de infrastructuur in kleine koepels per level. De koepels zijn dunne lijnen achter de kaarten, niet prominent.
+- Hoofdbord: boven de markt op het lichte ijs (tijdlijn, pot, ontwikkelingskaarten); onder de kolonie onder water. De facties en de infrastructuur (vier stroken, L1 tot L4) liggen onder één grote koepel: een dunne lijn, niet prominent (bord van Martijn, 23-12).
 - Buitenrand van het bord: een ijslaag met een zachte overgang, geen harde rand.
 - Familiebord: de eigen koepel van de familie onder water (homestead), met een vlaggetje in de familiekleur.
 - Missie: een bouwproject. Eén opbouw voor alle missies: links het ijs, rechts het doel, met de bijdragen als stappen. De poort alleen bij missies die naar buiten gaan (Martijn, 23-12).
 - Grid: klassieke deep space-kleuren, oplopend in diepte per laag.
 
-**Bediening en scherm** (15 en 20-12)
-- Aanwijzen = korte uitleg, klikken = vergroten, dubbelklikken = doen. Geen aparte zetknop.
+**Bediening en scherm** (23-12, het bord van Martijn is leidend)
 - Bevestiging alleen bij nieuwe informatie (kaart van een stapel, ontdekking); de rest is binnen de beurt ongedaan te maken.
-- GEWIJZIGD (23-12-2026, prototype van Martijn): Kolonie links en Deep Space rechts, met een smalle kijkstrook om te wisselen; tegenstanders in een zijkolom; eigen familie als balk onder de Kolonie; knoppen in het vergrote venster voeren de actie uit. Was: families als strook bovenaan, hand onderin, dubbelklikken = doen.
+- Kolonie links en Deep Space rechts, met een smalle kijkstrook om te wisselen; tegenstanders in een zijkolom; eigen familie als balk onder de Kolonie; klikken opent een klein venster en de knop daarin voert de actie uit. Uitleg in `designsysteem.md` §6 en §7.
 
 ## 3. Nog open (geen besluit)
 

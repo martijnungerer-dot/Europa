@@ -1,7 +1,7 @@
 # Designsysteem Europa, eerste versie
 
 **Status:** voorstel van Claude (20-12-2026), op verzoek van Martijn. Geen besluit. **GEWIJZIGD (20-12-2026, Martijn via chat):** geen donkere weergave, ook niet op het scherm; Barlow en de nieuwe familiekleuren zijn akkoord. Wijzigt niets in `regels/` of `data/`.
-**Afgeleid uit:** `ontwerp/digitaal-bord/mockup.html` (tweede opzet, met schuiven tussen hoofdbord en grid) en `ontwerp/digitaal-bord/voorstel.md`.
+**Afgeleid uit:** `ontwerp/digitaal-bord/mockup.html` (tweede opzet, vervallen; voor de indeling is `tweeschermen/` leidend) en `ontwerp/digitaal-bord/voorstel.md`.
 **Voorbeeldblad:** `ontwerp/digitaal-bord/designsysteem.html`. Open het in een browser; het laat alle kleuren, iconen, kaarten en toestanden uit dit document zien.
 
 ## Waarvoor dit is
@@ -83,7 +83,7 @@ Waarom twee families een andere kleur krijgen: in de mockup lijkt Orsini (goud) 
 
 De kaarttinten zijn lichter dan de familiekleuren en hebben altijd een symbool, zodat blauw en paars niet met Halden en Lindqvist worden verward.
 
-**Beeldverhaal per module** (besluiten 21-12-2026): zie `beeldverhaal/` en `DESIGN-START.md`. Kort: de kolonie onder het ijs als dunne koepellijnen achter de kaarten (facties onder één grote koepel, infrastructuur in kleine koepels), een ijslaag als buitenrand met een zachte overgang, het familiebord als eigen koepel (homestead) en de missie als bouwproject van het ijs naar het doel (een poort alleen bij missies die naar buiten gaan; akkoord 23-12-2026).
+**Beeldverhaal per module** (besluiten 21-12-2026): zie `beeldverhaal/` en `DESIGN-START.md`. Kort: de kolonie onder het ijs als dunne koepellijnen achter de kaarten (facties onder één grote koepel, de infrastructuur in vier stroken onder dezelfde koepel), een ijslaag als buitenrand met een zachte overgang, het familiebord als eigen koepel (homestead) en de missie als bouwproject van het ijs naar het doel (een poort alleen bij missies die naar buiten gaan; akkoord 23-12-2026).
 
 ## 2. Letters
 
@@ -178,38 +178,35 @@ Overal hetzelfde, op elk bord, elke kaart en elk venster:
 
 | Handeling | Muis | Aanraken | Toetsenbord | Wat er gebeurt |
 |---|---|---|---|---|
-| **Uitleg** | aanwijzen | lang drukken | tab | Eén of twee regels: alleen wat het in het spel doet |
-| **Vergroten** | klikken | tikken | enter | Kaart op een derde van het scherm, bord (missie, familiebord, logboek) op driekwart, met de volledige uitleg |
-| **Doen** | dubbelklikken | dubbeltikken | enter in het vergrote venster | De actie wordt uitgevoerd; er is geen aparte zetknop |
+| **Vergroten** | klikken | tikken | enter | Een klein venster met alleen dat onderdeel en de volledige uitleg |
+| **Doen** | klik op de knop in het venster | tik op de knop | enter op de knop | De actie wordt uitgevoerd |
 | **Sluiten** | klik naast het venster | tik naast het venster | escape | Terug naar het bord |
-| **Schuiven** | klik op de kleine weergave | vegen | pijltje links of rechts | Tussen hoofdbord en grid |
+| **Wisselen** | klik op de smalle strook | tik op de strook | pijltje links of rechts | Tussen Kolonie en Deep Space |
 
 - **Bevestiging** vraagt het spel alleen als er nieuwe informatie vrijkomt: een kaart van een stapel, een ontdekt hemellichaam. Het venster zegt dan wat er niet terug kan.
 - **Ongedaan maken** kan binnen je eigen beurt voor al het andere.
-- **Teksten bij uitleg** beschrijven wat iets doet, niet hoe je het bedient. De bediening staat onderaan het vergrote venster in een gestippeld kader.
+- **Teksten bij uitleg** beschrijven wat iets doet, niet hoe je het bedient. De bediening staat in de speelhulp.
 - **Beweging** is kort: 0,35 s voor schuiven, 0,7 s voor een kaart die van de tijdlijn naar de pot gaat, 1,2 s voor de flits. Niets beweegt zonder dat er iets veranderde.
 
 ## 7. Schermindeling
 
-**GEWIJZIGD (23-12-2026):** het prototype van Martijn in `tweeschermen/` vervangt deze indeling, en ook "dubbelklikken = doen" uit §6: de knop in het vergrote venster voert de actie uit. De tekst hieronder beschrijft de vorige opzet.
+**Leidend (23-12-2026):** het bord van Martijn in `tweeschermen/`. Dit vervangt de vorige indeling met de families bovenaan en de hand onderin.
 
 ```
-┌───────────── bovenbalk: generatie · ronde · opdrachtregel · speelhulp · logboek · instellingen ─────────────┐
-├─ families: vier of vijf even grote bordjes; je eigen familie staat als laatste en is gemarkeerd ───────────┤
-├─ missie: bijdragevakjes · barometer · versnellers ──────────────────────────────────────────────────────────┤
-│                                                                                                             │
-│   ◄ hoofdbord (links)                          │ kleine weergave │                     grid (rechts) ►      │
-│   tijdlijn + pot · 9 ontwikkelingskaarten      │ van het andere  │   laag 3 · laag 2 · Dokring · bases      │
-│   facties · infrastructuur L1 tot L4           │ bord            │   met het deck rechts van elke laag      │
-│                                                                                                             │
-├─ onderbalk: stand van hoofd- en gridactie │ invloedskaarten (hand, midden) │ ongedaan maken · beurt einde ─┤
-└─────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+KOLONIE (links)                                              DEEP SPACE (rechts)
+┌ bovenbalk: generatie · ronde · fase · logboek · speelhulp ┐ ┌ bovenbalk: gelijk                               ┐
+│ tegen-  │ missie                                │ strook  │ │ strook  │ laag 3 · Wilde Grens       + deck │ tegen-  │
+│ standers│ tijdlijn · pot                        │ naar    │ │ naar    │ laag 2 · Strategische Zone + deck │ standers│
+│         │ markt: 3 klein bekijken, 6 te koop    │ Deep    │ │ Kolonie │ laag 1 · Dokring                  │         │
+│         │ facties                               │ Space   │ │         │                                   │         │
+│         │ infrastructuur L1 tot L4              │         │ │         │                                   │         │
+├─ eigen huis: middelen · sporen · eigenschap ────┤         │ │         │                                   │         │
+└───────────────────────────────────────────────────────────┘ └─────────────────────────────────────────────────┘
 ```
 
-- **Eén bord tegelijk groot.** Het hoofdbord ligt links, het grid rechts. Je schuift ertussen; het andere bord blijft als kleine weergave in beeld.
-- **Vaste plekken.** Families boven, hand onder, hulp rechtsboven. Niets verspringt als je van bord wisselt.
-- **Beurtvenster** midden op het scherm aan het begin van een beurt, met "Sinds je vorige beurt" en de keuze op welk bord je begint.
-- **Ruimte.** Tussenruimte 6 px tussen stroken, binnenrand 8 px, hoeken 8 px (panelen) en 7 px (kaarten). Het scherm is gemaakt voor minimaal 1180 px breed; smaller volgt later.
+- **Eén scherm tegelijk groot.** Van het andere blijft een smalle strook met de belangrijkste stand in beeld.
+- **Markt.** De schuivende lijn van negen (akkoord van Martijn op de opzet, 23-12) loopt vooruit op `regels/` §14, dat nog negen gelijke kaarten kent. Het bord krijgt de lijn via PR 54; tot dan toont het negen gelijke kaarten.
+- **Nog geen plek:** de hand met invloedskaarten, beurt beëindigen, ongedaan maken en de wetagenda.
 
 ## 8. Fysiek spel
 
