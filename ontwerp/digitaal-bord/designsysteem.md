@@ -205,7 +205,7 @@ KOLONIE (links)                                              DEEP SPACE (rechts)
 ```
 
 - **Eén scherm tegelijk groot.** Van het andere blijft een smalle strook met de belangrijkste stand in beeld.
-- **Markt.** De schuivende lijn van negen loopt vooruit op `regels/`; zie de README in `tweeschermen/`.
+- **Markt.** De schuivende lijn van negen (akkoord van Martijn op de opzet, 23-12) loopt vooruit op `regels/` §14, dat nog negen gelijke kaarten kent. Het bord krijgt de lijn via PR 54; tot dan toont het negen gelijke kaarten.
 - **Nog geen plek:** de hand met invloedskaarten, beurt beëindigen, ongedaan maken en de wetagenda.
 
 ## 8. Fysiek spel

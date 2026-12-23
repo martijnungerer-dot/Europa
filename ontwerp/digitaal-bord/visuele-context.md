@@ -112,7 +112,7 @@ Het uiterlijk is gelijk; alleen wat beweegt, verschilt. Een oplichtende rand op 
 
 - **Scherm: jouw bord is leidend** (23-12, zie `tweeschermen/`). Er zijn twee schermen naast elkaar: Kolonie links en Deep Space rechts. Van het andere scherm blijft een smalle strook in beeld; daarmee wissel je.
 - **Kolonie:** van boven naar beneden de missie, de tijdlijn met de pot, de markt, de facties, de infrastructuur en je eigen huis als balk onderaan. De tegenstanders staan links.
-- **Markt:** een schuivende lijn van negen ontwikkelingskaarten: drie klein om te bekijken en zes om te kopen.
+- **Markt:** een schuivende lijn van negen ontwikkelingskaarten: drie klein om te bekijken en zes om te kopen. Dit loopt vooruit op de regels: `regels/` §14 kent nu nog negen gelijke kaarten, en het bord krijgt de lijn via PR 54.
 - **Deep Space:** Wilde Grens boven, Strategische Zone in het midden, Dokring onder. De tegenstanders staan rechts.
 - **Bediening:** klikken opent een klein venster, en de knop daarin voert de actie uit. Met de pijltjestoetsen of de strook wissel je van scherm.
 - **Nog geen plek:** je hand, beurt beëindigen, ongedaan maken en de wetagenda.
