@@ -103,7 +103,7 @@ Elke kleur heeft één taak, en elke betekenis heeft ook een vorm. De precieze w
 - **Vormen:** rond is iets dat je uitgeeft, een zeshoek is iets dat je ontwikkelt.
 - **Iconen:** eenvoudige lijntekeningen, allemaal even dik, leesbaar op 4 mm.
 - **Families:** passer, weegschaal, komeet, zuil en duif (akkoord).
-- **Facties:** drie poppetjes voor de Kolonistenraad en een geslepen diamant voor de Corporatie (van jou); een moersleutel voor het Technisch Gilde (akkoord); lamp en kompas voor de andere twee (nog niet bevestigd).
+- **Facties:** drie poppetjes voor de Kolonistenraad en een geslepen diamant voor de Corporatie (van jou); een moersleutel voor het Technisch Gilde, een lamp voor de Denktank en een kompas voor de Prospecteerders (akkoord).
 - **Letter:** Barlow, koppen in de smalle variant (akkoord). Je gaf aan hier geen gevoel bij te hebben, dus dit kan later nog veranderen.
 
 ## 5. Scherm en tafel
@@ -132,11 +132,11 @@ Op deze punten spreekt het ontwerp zichzelf tegen. De adviezen zijn voorstellen.
 
 ## 7. Nog te kiezen
 
-Punt 1 en 2 zijn gekozen; de andere drie wachten nog op antwoord.
+Punt 1 tot en met 3 zijn gekozen; de andere twee wachten nog op antwoord.
 
 1. **Portretten: gekozen (23-12).** Martijn fotografeert familie, vrienden en mensen die graag in het spel willen, en maakt daar met een beeld-AI de portretten van. Eerst één proef met één persoon, om te zien of die herkenbaar blijft en bij Dietz past. Werkwijze: `portretten-proefopdracht.md`.
 2. **Opbouw van de missie: akkoord (23-12).** Eén opbouw voor alle missies, zie paragraaf 6.
-3. **Zijn lamp en kompas goed** voor Denktank en Prospecteerders? Advies: ja.
+3. **Lamp en kompas: akkoord (23-12)** voor Denktank en Prospecteerders.
 4. **Is de buitenrand licht of donker?** Je noemde eerst de donkerheid van de ruimte en later de kleur van de Dokring. Dit document volgt het laatste: licht.
 5. **Mag het generatieschip naar "Goede ideeën"?** Het staat nog nergens in de regels. Advies: ja.
 
