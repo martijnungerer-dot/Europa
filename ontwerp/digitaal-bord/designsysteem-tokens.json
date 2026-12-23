@@ -49,7 +49,7 @@
     "wilde-grens": { "achtergrond": "#1b2150", "tekst": "#d3daf5", "lijn": "#5b66a8" }
   },
   "koepel": { "lijn": "#9cc3d3", "vlak-boven": "#f6f8fa", "vlak-onder": "#cfe5e2", "tekst": "#1d6d68" },
-  "buitenrand": { "_uitleg": "Ijslaag rond het bord, zachte overgang; kleur voorlopig die van de Dokring (open, zie DESIGN-START.md).", "van": "#ffffff", "naar": "#dbe5f0" },
+  "buitenrand": { "_uitleg": "Ijslaag rond het bord, zachte overgang; dezelfde kleur als de Dokring (besluit Martijn, 23-12-2026).", "van": "#ffffff", "naar": "#dbe5f0" },
   "letter": {
     "kop": "Barlow Semi Condensed",
     "romp": "Barlow",

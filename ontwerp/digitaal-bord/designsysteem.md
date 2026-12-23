@@ -69,7 +69,7 @@ Waarom twee families een andere kleur krijgen: in de mockup lijkt Orsini (goud) 
 | De Prospecteerders | `#c98f6b` | kompas |
 | Het Technisch Gilde | `#a99bc4` | moersleutel |
 
-**Lagen van het grid** (GEWIJZIGD 21-12-2026, Martijn koos optie C uit de schetsen in `beeldverhaal/`): hoe verder van Europa, hoe donkerder. Dokring `#dbe5f0` (licht), Strategische Zone `#5a6aa6`, Wilde Grens `#1b2150` (diep nachtblauw). De kaarten op het grid blijven wit en leesbaar. Dit is de enige plek waar het bord donker wordt; de diepte laat ook zien hoe ver een actie reikt.
+**Lagen van het grid** (GEWIJZIGD 21-12-2026, Martijn koos optie C uit de schetsen in `beeldverhaal/`): hoe verder van Europa, hoe donkerder. Dokring `#dbe5f0` (licht en ijzig, dezelfde kleur als de buitenrand van het bord; Martijn 23-12-2026), Strategische Zone `#5a6aa6`, Wilde Grens `#1b2150` (diep nachtblauw). De kaarten op het grid blijven wit en leesbaar. Dit is de enige plek waar het bord donker wordt; de diepte laat ook zien hoe ver een actie reikt.
 
 **Ontwikkelingskaarten** krijgen een gekleurde kopband per spoor (besluit 21-12-2026); de tekstvlakken zijn bijna wit. Acht specialisaties, vijf kleuren, onderscheiden door een symbool:
 
@@ -83,7 +83,7 @@ Waarom twee families een andere kleur krijgen: in de mockup lijkt Orsini (goud) 
 
 De kaarttinten zijn lichter dan de familiekleuren en hebben altijd een symbool, zodat blauw en paars niet met Halden en Lindqvist worden verward.
 
-**Beeldverhaal per module** (besluiten 21-12-2026): zie `beeldverhaal/` en `DESIGN-START.md`. Kort: de kolonie onder het ijs als dunne koepellijnen achter de kaarten (facties onder één grote koepel, infrastructuur in kleine koepels), een ijslaag als buitenrand met een zachte overgang, het familiebord als eigen koepel (homestead) en de missie als poort naar buiten.
+**Beeldverhaal per module** (besluiten 21-12-2026): zie `beeldverhaal/` en `DESIGN-START.md`. Kort: de kolonie onder het ijs als dunne koepellijnen achter de kaarten (facties onder één grote koepel, infrastructuur in kleine koepels), een ijslaag als buitenrand met een zachte overgang, het familiebord als eigen koepel (homestead) en de missie als bouwproject van het ijs naar het doel (een poort alleen bij missies die naar buiten gaan; akkoord 23-12-2026).
 
 ## 2. Letters
 
@@ -230,8 +230,8 @@ Factiesymbolen (22-12-2026):
 - **De Kolonistenraad:** drie poppetjes, waarvan één vooraan (keuze van Martijn). Vervangt de koepel, die nu het beeld van de hele kolonie is.
 - **De Corporatie:** een geslepen diamant: platte bovenkant, facetten, punt naar beneden (keuze van Martijn). De silhouet verschilt van het platte ruitje voor de hoofdactie. Eerder overwogen: een muntteken in bitcoinstijl.
 - **Het Technisch Gilde:** moersleutel, opnieuw getekend als één dichte vorm (akkoord van Martijn).
-- Denktank (lamp) en Prospecteerders (kompas): ongewijzigd, nog niet expliciet bevestigd.
+- Denktank (lamp) en Prospecteerders (kompas): akkoord van Martijn op 23-12-2026.
 
 ## Wat dit niet is
 
-Geen definitief grafisch ontwerp en geen illustraties. Het voorbeeldblad gebruikt alleen vormen, kleuren en eenvoudige iconen. Het startpunt voor verder ontwerpwerk (ook in Elyx) is `DESIGN-START.md`. Na akkoord passen we de mockup hierop aan en wordt dit de basis voor de schermlaag in stap 1.
+Geen definitief grafisch ontwerp en geen illustraties. Het voorbeeldblad gebruikt alleen vormen, kleuren en eenvoudige iconen. Het startpunt voor verder ontwerpwerk is `DESIGN-START.md`. Na akkoord passen we de mockup hierop aan en wordt dit de basis voor de schermlaag in stap 1.

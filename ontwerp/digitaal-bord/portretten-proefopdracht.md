@@ -111,6 +111,41 @@ Alleen de foto: geen kaart, kader, iconen, letters, cijfers, logo's of naamplaat
 
 De camera-instellingen komen uit Martijns eerdere kaart van de Ambassadeur van Ganymedes: wel een camera en lens noemen, niet de woorden "photorealistic" of "8k", want die gaven een te glad beeld.
 
+## Met foto's van echte mensen
+
+**Plan van Martijn (23-12-2026):** hij fotografeert familie, vrienden en mensen die graag in het spel willen, en maakt daar met AI de portretten van. **Voorstel van Claude:** de werkwijze hieronder, nog niet getest.
+
+**Begin met één persoon.** Blijft die herkenbaar en past het beeld bij Dietz, dan volgt de rest.
+
+**De foto maken**
+
+- Staand, van hoofd tot heup, met ruimte boven het hoofd.
+- Zacht daglicht van opzij, bijvoorbeeld bij een raam. Geen flits en geen filter.
+- Een effen achtergrond, zonder andere mensen in beeld.
+- Steeds dezelfde afstand. Met een telefoon liefst 2× zoom, want dichtbij met de gewone lens vervormt een gezicht.
+- Drie foto's per persoon: recht vooruit, iets naar links en iets naar rechts gedraaid.
+- Laat de persoon alvast iets vasthouden op borsthoogte, zoals op de kaart.
+
+**Toestemming**
+
+- Vraag iedereen vooraf schriftelijk akkoord, ook per app. Noem daarin dat de foto naar een AI-dienst gaat, dat het beeld met AI wordt aangepast, op welke kaart het komt en dat het spel misschien gepubliceerd of verkocht wordt.
+- Laat iedereen het eindbeeld en de rol zien voordat het op de kaart komt. Niet iedereen wil een piraat of propagandist zijn.
+- Alleen volwassenen. Kinderen op de Pioniersfamilie verzint de AI zelf.
+- Zet de losse foto's niet in de repo, alleen het goedgekeurde kaartbeeld.
+
+**De prompt**
+
+Voeg twee beelden toe: eerst de foto van de persoon, daarna de lichte Dietz. Gebruik de vaste mal met twee wijzigingen, want die vraagt nu juist om een verzonnen persoon.
+
+Vervang de eerste alinea door:
+
+```text
+Beeld 1 is de persoon. Houd het gezicht, de leeftijd, de lichaamsbouw en het haar precies zoals op beeld 1, zodat de persoon herkenbaar blijft. Maak het gezicht niet gladder, jonger of mooier.
+Beeld 2 is het voorbeeld voor de fotostijl. Neem daaruit alleen de camera-afstand, de scherpte en het zachte licht over; niet de persoon, de kleding of de plek.
+```
+
+Beschrijf bij `Persoon` alleen kleding, houding en voorwerp, geen leeftijd of uiterlijk. Haal in de laatste regel `Geen bestaande persoon.` weg.
+
 ## Waar we op letten bij de proef
 
 - Is het licht even helder op alle vijf?
