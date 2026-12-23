@@ -133,7 +133,7 @@ Op deze punten spreekt het ontwerp zichzelf tegen. De adviezen zijn voorstellen.
 | Moersleutel onleesbaar | Het symbool van het Technisch Gilde viel in losse streepjes uiteen. | Opgelost op 22-12: opnieuw getekend als één dichte vorm (akkoord). |
 | Missie als poort | Van de zes missies gaan alleen het Ganymedes-Akkoord en het Buitenringkonvooi duidelijk naar buiten. De andere vier spelen in de kolonie. | Akkoord op 23-12: één opbouw voor alle missies, links het ijs, rechts het doel. De poort alleen bij missies die naar buiten gaan. |
 | Mockup liep achter | De klikbare mockup had nog de oude, donkere kleuren. | Opgelost op 23-12: vervangen door jouw bord in twee schermen. |
-| Kopband van de ontwikkelingskaart | Op jouw bord staat de specialisatie in de kopband en de naam onderaan. Op de kaart die je op 22-12 koos, staat de naam in de kopband en vervalt de specialisatie. | Nog te kiezen. Advies: ook op het bord de naam in de kopband, want kleur en symbool vertellen de specialisatie al. |
+| Kopband van de ontwikkelingskaart | Op jouw bord stond de specialisatie in de kopband en de naam onderaan. Op de kaart die je op 22-12 koos, staat de naam in de kopband en vervalt de specialisatie. | Gekozen op 23-12: ook op het bord de naam in de kopband. Kleur en symbool vertellen de specialisatie al. |
 
 ## 7. Gekozen op 23-12
 
