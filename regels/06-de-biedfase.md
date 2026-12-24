@@ -19,7 +19,9 @@ GEPARKEERD — Gesloten factie-acties uitvoeren: een aparte, verborgen hoofdacti
 
 **Open acties (direct zichtbaar en direct effect)**
 
-- Ontwikkelingskaart kopen of afkopen (§14; gekochte en afgekochte kaarten worden direct vervangen).
+- Ontwikkelingskaart kopen of afkopen, alleen van plek 4 t/m 9 van de ontwikkelingslijn (§14; de lijn schuift direct door en wordt aangevuld, GEWIJZIGD 24-12-2026).
+
+- Een logé wegsturen: één gevallen personage dat bij je is ingetrokken gaat naar de aflegstapel (§14, GEWIJZIGD 24-12-2026).
 
 - Infrastructuur activeren met geld/materialen, of een populatie-actie op infrastructuur uitvoeren (§9).
 

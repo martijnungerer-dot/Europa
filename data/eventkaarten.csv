@@ -7,7 +7,7 @@ EV1-05,Fase I,Ertsvracht,4,,test,§14
 EV1-06,Fase I,Proefboring,3,,test,§14
 EV1-07,Fase I,Kleine meevaller,1,,test,§14
 EV1-08,Fase I,Handelskonvooi,3,"Tot het einde van de volgende ronde mag iedere speler één keer 1 materiaal van de pot kopen voor 2 geld in plaats van 3. Dit telt niet als ruilactie.",test,§14
-EV1-09,Fase I,Wervingsgolf,2,"Leg de twee meest linkse kaarten van de ontwikkelingsrij op de aflegstapel (zonder verval) en vul de rij aan.",test,§14
+EV1-09,Fase I,Wervingsgolf,2,"Leg de kaarten op plek 8 en 9 van de ontwikkelingslijn op de aflegstapel, zonder verval. De lijn schuift door en wordt aangevuld. Daarna valt aan het einde van de ronde gewoon de kaart op plek 9.",test,§14
 EV1-10,Fase I,Hulpzending,2,"Iedere speler zonder materialen ontvangt 1 materiaal van de bank.",test,§14
 EV1-11,Fase I,Nieuwe signalen,3,"Draai de bovenste kaart van het laag-2-deck open en leg hem terug bovenop het deck. Wie daar als eerste ontdekt, weet wat er ligt.",test,§14
 EV1-12,Fase I,Ruisstorm,4,,test,§14
@@ -22,7 +22,7 @@ EV2-08,Fase II,Vrachtcontract,3,"Iedere speler die deze generatie al aan de miss
 EV2-09,Fase II,Komeetsignaal,4,"De speler met het hoogste D-spoor bekijkt de bovenste 2 kaarten van het laag-2-deck en legt ze in zelfgekozen volgorde terug. Bij gelijke stand: de eerste in beurtvolgorde.",test,§14
 EV2-10,Fase II,Herstelploeg,3,"Herstel kosteloos één ondergelopen infrastructuurtegel met het laagste level (bij keuze: de eerste in beurtvolgorde kiest). Ligt er geen ondergelopen tegel, dan geen effect.",test,§14
 EV2-11,Fase II,Handelsdag,5,"Tot het einde van de volgende ronde mag iedere speler één keer 1 materiaal van de pot kopen voor 2 geld in plaats van 3. Dit telt niet als ruilactie.",test,§14
-EV2-12,Fase II,Talentenstroom,4,"Leg de twee meest linkse kaarten van de ontwikkelingsrij op de aflegstapel (zonder verval) en vul de rij aan.",test,§14
+EV2-12,Fase II,Talentenstroom,4,"Leg de kaarten op plek 8 en 9 van de ontwikkelingslijn op de aflegstapel, zonder verval. De lijn schuift door en wordt aangevuld. Daarna valt aan het einde van de ronde gewoon de kaart op plek 9.",test,§14
 EV3-01,Fase III,Exportboom,6,,test,§14
 EV3-02,Fase III,Bloeiende markt,5,,test,§14
 EV3-03,Fase III,Volle dokken,5,,test,§14

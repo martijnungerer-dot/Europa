@@ -22,7 +22,7 @@ S2-01,Laag 2,safe haven,Vrijplaats Mneme,,0,—,Alle 8,"Techs 1 tegen 1, zonder 
 S2-02,Laag 2,safe haven,Markt van Eukelade,,0,—,"N, O, ZO, Z, ZW, W, NW","Geld, materialen en losse invloed, tot 3 eenheden per kant",collectief,Marktcrash: elke speler verliest 1 materiaal (als hij er een heeft),3 geld,Extra hoofdactie bij aankomst (§11),test,§11
 S2-03,Laag 2,safe haven,Schuilhaven Hermippe,,0,—,"NO, O, ZO, ZW, W, NW",Invloedskaarten 1 tegen 1,factiegebonden: FA-technisch-gilde,Verraden schuilplaats: het Technisch Gilde is de volgende generatie verzwakt voor iedereen met een biedmarkering erop,3 geld,Extra hoofdactie bij aankomst (§11),test,§11
 S2-04,Laag 2,safe haven,Werfhaven Aitne,,0,—,"N, NO, O, Z, ZW",Schepen 1 tegen 1 tussen vloten hier (zonder tech; schade gaat mee),factiegebonden: FA-prospecteerders,Mislukt experiment: de Prospecteerders zijn de volgende generatie verzwakt voor iedereen met een biedmarkering erop,3 geld,Extra hoofdactie bij aankomst (§11),test,§11
-N2-01,Laag 2,non-kaart,Verdwaalde koerier,,0,—,,,,,,Leg de bovenste ontwikkelingskaart van de stapel extra open in de kaartenrij; hij verloopt met de rest van de rij.,test,§11
+N2-01,Laag 2,non-kaart,Verdwaalde koerier,,0,—,,,,,,"Leg de bovenste ontwikkelingskaart van de stapel op plek 1 van de ontwikkelingslijn. Alles schuift één plek op en de kaart op plek 9 valt meteen, met verval (§14).",test,§11
 N2-02,Laag 2,non-kaart,Lege baan,,0,—,,,,,,Blanco.,test,§11
 H3-01,Laag 3,hemellichaam,Diepkern Sponde,1 ontwikkelingstoken naar keuze; bonus: +1 persoonlijke infrastructuuraankoop in stap 7 van deze statusfase,3,2 geld,"Z, ZW, W, O",,,,,,test,§11
 H3-02,Laag 3,hemellichaam,IJsreus Kore,2 materialen; bonus: volgende generatie één factiebod van 1 zonder hoofdactie,3,2 geld,"Z, ZO, ZW, O, W",,,,,,test,§11
@@ -33,7 +33,7 @@ H3-06,Laag 3,hemellichaam,Moederader Megaclite,6 geld + 2 materialen + 1 ontwikk
 S3-01,Laag 3,safe haven,Zwarte Markt van Kalyke,,0,—,"Z, ZW, ZO, W, O","Techs 1 tegen 1, plus bij dezelfde ruil tot 3 geld bijbetalen",lokaal,"Wordt een piratenbasis: elke vloot op Kalyke verliest 1 schip (eigenaar kiest), en op het vakje komt tot het einde van de volgende generatie een piratenschip 4-3",6 geld,Extra hoofdactie bij aankomst (§11),test,§11
 S3-02,Laag 3,safe haven,Observatorium Herse,,0,—,"N, NW, W, ZW, Z, ZO, O",Gekochte ontwikkelingskaarten 1 tegen 1 (geen personen met een schip),collectief,Instorting: de gemeenschapspot verliest 5 geld,5 geld,Extra hoofdactie bij aankomst (§11),test,§11
 N3-01,Laag 3,non-kaart,Noodsignaal,,0,—,,,,,,"Voeg de bovenste eventkaart toe aan de tijdlijn, direct achter de actieve eventkaart.",test,§11
-N3-02,Laag 3,non-kaart,Verloren vracht,,0,—,,,,,,Leg de bovenste ontwikkelingskaart van de stapel extra open in de kaartenrij.,test,§11
+N3-02,Laag 3,non-kaart,Verloren vracht,,0,—,,,,,,"Leg de bovenste ontwikkelingskaart van de stapel op plek 1 van de ontwikkelingslijn. Alles schuift één plek op en de kaart op plek 9 valt meteen, met verval (§14).",test,§11
 N3-03,Laag 3,non-kaart,Stilte,,0,—,,,,,,Blanco.,test,§11
 N3-04,Laag 3,non-kaart,Stilte,,0,—,,,,,,Blanco.,test,§11
 U2-01,Laag 2,wetkaart-extra,Uitgeputte sector,,0,—,,,,,,"Deze sector is leeggehaald. Plaats geen hemellichaam; je ontdekking eindigt zonder claimmogelijkheid. Het vakje blijft leeg en je vloot blijft staan. Schud deze kaart terug in het laagdeck. (Alleen in het deck zolang WK-11, variant Volledige robotisering, geldt.)",test,§19

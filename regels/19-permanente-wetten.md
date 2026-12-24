@@ -470,11 +470,11 @@ Linkerpositie Open vestigingsbeleid
 
 Middenpositie Gereguleerde toelating
 
-**Effect.** Drie vaste plaatsen in de ontwikkelingsrij gelden als toegelaten vestigingsplaatsen. Iedere familie mag eenmaal per generatie, wanneer zij een kaart van zo'n plaats koopt, +1 tijdelijke P ontvangen. Andere ontwikkelingskaarten kunnen normaal worden gekocht, maar leveren via deze wet geen P op.
+**Effect.** Plek 4, 5 en 6 van de ontwikkelingslijn gelden als toegelaten vestigingsplaatsen (GEWIJZIGD 24-12-2026; was: drie vaste plaatsen in de rij). Iedere familie mag eenmaal per generatie, wanneer zij een kaart van zo'n plaats koopt, +1 tijdelijke P ontvangen. Andere ontwikkelingskaarten kunnen normaal worden gekocht, maar leveren via deze wet geen P op.
 
 **Voordeel.** De kolonie laat gecontroleerd nieuwe bewoners toe.
 
-**Nadeel.** De beschikbare verblijfsplaatsen sturen welke personen aantrekkelijk zijn en veroorzaken competitie in de rij.
+**Nadeel.** De beschikbare verblijfsplaatsen sturen welke personen aantrekkelijk zijn en veroorzaken competitie op de lijn.
 
 **Voorlopige stemmodifier.** +2
 
@@ -482,7 +482,7 @@ Rechterpositie Immigratiestop
 
 **Effect.** Ontwikkelingskaarten die tijdelijke P of een verhoging van de vaste P-voorraad geven, kunnen niet worden gekocht en alleen worden afgekocht. Voor het kopen van iedere andere ontwikkelingskaart besteedt de koper daarnaast 1 losse invloed. Het afkopen van een ontwikkelingskaart kost 2 geld minder, tot het normale minimum van 2.
 
-**Voordeel.** De kolonie kan personen en dreigingen goedkoop uit de rij verwijderen.
+**Voordeel.** De kolonie kan personen en dreigingen goedkoop van de lijn verwijderen.
 
 **Nadeel.** Bevolkingsgroei via personen stopt en toegang tot externe deskundigen wordt politiek duurder.
 

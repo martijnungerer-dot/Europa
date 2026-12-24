@@ -35,6 +35,7 @@ Verwerkt in `regels/`/`data/` (als TESTBASELINE of besluit): beurtvolgorde en In
 Open:
 
 - Restpunten uit PR 33: bordlay-out van de familieborden (fysieke voorraden, gebruiksmarkeringen, capaciteit); §5 stap 7b noemt "daartoe bevoegde factie-acties" voor collectieve aanschaf, maar geen factie heeft zo'n Actie; eventdeck, hemellichamen en familieborden meten in playtest en simulatie (vooral de dekking van het eventdeck bij tafels die veel investeren).
+- Eventkaarten: grotere verhalen en effecten schrijven, passend bij de schuivende ontwikkelingslijn (besluit 24-12-2026, §14).
 - Personen en ketencomponenten (Bijlage D).
 - Airtable bijwerken voor de laatste fase.
 - Een volgende fase richting regelmotor en browserversie.
