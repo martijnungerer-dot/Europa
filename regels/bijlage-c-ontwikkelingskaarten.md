@@ -144,7 +144,7 @@ GEWIJZIGD (24-12-2026, Martijn via chat) — TESTBASELINE. Elk van de 51 persona
 | **Commodore Rhea**, de beschermvrouwe | Held | D achteraan | Ze zamelt in voor de konvooien. Betaal 2 geld aan de pot. |
 | **Smokkelaarsloods**, de gids | Held | D achteraan | In je volgende gridactie heeft je vloot +1 snelheid. |
 | **Bergingskapitein**, de aasgier | Rat | D vooraan | Verlies 1 materiaal. |
-| **De Zwarte Kaper**, de kaper | Rat | Meeste invloed kiest | Trek de bovenste laag-2-kaart. De speler met de meeste invloed (I-spoor plus losse invloed; bij gelijke stand de hoogste positie in de beurtvolgorde) legt die op een leeg vakje naar keuze in laag 2, mét piratenschip. Is er in laag 2 geen plaats meer voor een kaart, trek dan geen kaart: die speler plaatst het piratenschip op een vakje naar keuze in laag 2 waar geen vloot staat. Piratenschip: 4-3. |
+| **De Zwarte Kaper**, de kaper | Rat | I vooraan kiest | Trek de bovenste laag-2-kaart. De speler die vooraan staat op het I-spoor (bij gelijke stand wie het eerst komt in de beurtvolgorde; losse invloed telt niet mee) legt die op een leeg vakje naar keuze in laag 2, mét piratenschip. Is er in laag 2 geen plaats meer voor een kaart, trek dan geen kaart: die speler plaatst het piratenschip op een vakje naar keuze in laag 2 waar geen vloot staat. Piratenschip: 4-3. |
 | **Premiejager Onyx**, de sluipmoordenaar | Rat | Laatste Politicus of Magnaat op de lijn | Dat personage gaat naar de aflegstapel, zonder eigen verval. Ligt er geen op de lijn, dan mist Onyx. |
 | **Verkenner Solveig**, de ontdekker | Held | D achteraan | Trek de bovenste laag-3-kaart en leg die op een leeg vakje naar keuze in laag 3, zonder schip. Is laag 3 vol, dan gebeurt er niets. |
 
@@ -204,4 +204,4 @@ GEWIJZIGD (24-12-2026, Martijn via chat) — TESTBASELINE. Elk van de 51 persona
 | **Kolonel Reyk**, de muiter | Rat | D vooraan | Kies: betaal 3 geld soldij of verlies 1 schip naar jouw keuze. |
 | **Veteraan Kade**, de beschermengel | Held | D achteraan | Hij komt bij je liggen. Zet hem één keer in: negeer 1 schade. |
 
-De Zwarte Kaper en Premiejager Onyx zoeken geen familie op een spoor. Het piratenschip van een Kaper die in ronde 5 valt, blijft tot het einde van de volgende generatie liggen, net als andere gevallen personages. Bountyhunter HQ, de tegel die Onyx eerder bij verval neerlegde, vervalt.
+De Zwarte Kaper bezoekt geen familie: wie vooraan staat op het I-spoor kiest alleen waar het piratenschip komt. Premiejager Onyx zoekt geen familie op een spoor. Het piratenschip van een Kaper die in ronde 5 valt, blijft tot het einde van de volgende generatie liggen, net als andere gevallen personages. Bountyhunter HQ, de tegel die Onyx eerder bij verval neerlegde, vervalt.
