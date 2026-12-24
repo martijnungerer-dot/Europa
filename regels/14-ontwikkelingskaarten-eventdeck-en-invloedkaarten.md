@@ -69,7 +69,7 @@ Elke kaart op de lijn kent drie uitkomsten: **gekocht** (de koper krijgt het eff
 - **Held:** zoekt de familie die achteraan staat op dat spoor en geeft haar meestal iets.
 - **Uitzonderingen op geven en kosten:** drie ratten geven iets en drie helden kosten iets (Bijlage C). Zij zoeken op dezelfde manier.
 - **Gelijke stand:** de familie die het eerst komt in de beurtvolgorde, bij ratten én bij helden. Er zijn geen andere regels per generatie.
-- **Een andere zoekregel** op de kaart gaat voor: de Verstekelingen zoeken de familie met de minste beschikbare P, De Zwarte Kaper laat de familie met de meeste invloed kiezen, en Premiejager Onyx zoekt een personage op de lijn.
+- **Een andere zoekregel** op de kaart gaat voor: de Verstekelingen zoeken de familie met de minste beschikbare P, De Zwarte Kaper laat de familie die vooraan staat op het I-spoor kiezen (GEWIJZIGD 24-12-2026: losse invloed telt niet meer mee), en Premiejager Onyx zoekt een personage op de lijn.
 
 **Zo werkt het bezoek**
 
