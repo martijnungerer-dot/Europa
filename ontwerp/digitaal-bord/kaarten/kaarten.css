@@ -59,3 +59,18 @@ h3{margin:0;font:600 19px "Barlow Semi Condensed",sans-serif;color:#14202c;white
 .verval{border-color:#c0462f;color:#c0462f;background:repeating-linear-gradient(135deg,#fbeae6 0 5px,#fff 5px 11px)}
 .geschenk{border-color:#2c7f48;color:#2c7f48;background:#e6f4ea}
 @media print{body{padding:0;background:none}figcaption,.intro,.legenda,h1,h2{display:none}figure{break-inside:avoid}}
+
+/* Wanneer het effect werkt: hoe donkerder het vak, hoe langer (besluit 23-12-2026) */
+.effect{display:flex;padding:0}
+.effect>div{flex:1;min-width:0;padding:11px 12px 10px}
+.tijd{flex:none;width:34px;padding:0 5px;color:#fff;display:grid;place-items:center;border-radius:5px 0 0 5px}
+.effect.gen{background:#eceff2;border-color:#76838f}.gen .tijd{background:#76838f}
+.effect.blijf{background:#cdd4db;border-color:#2b3743}.blijf .tijd{background:#2b3743}
+/* Raakt ook andere families */
+.effect.anderen,.lot.anderen{position:relative;border:3px solid #14202c;border-radius:9px}
+.wieook{position:absolute;right:10px;top:-15px;width:34px;height:26px;padding:2px 6px;background:#14202c;color:#fff;border-radius:7px}
+/* Aanval en verdediging met het getal erin */
+.getal{width:38px;height:38px}.lot .getal{width:32px;height:32px}.legenda .getal{width:34px;height:34px}
+.getal svg{overflow:visible;fill:#fff;stroke:#14202c;stroke-width:2.8;stroke-linejoin:round}
+.getal text{fill:#14202c;stroke:none;text-anchor:middle;font-family:"Barlow Semi Condensed",sans-serif;font-weight:700}
+.legenda .effect{width:84px;height:38px;flex:none}

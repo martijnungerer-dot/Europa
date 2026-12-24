@@ -87,6 +87,7 @@ Zo blijft het spel licht en rustig, ook met 51 beelden. Dit zijn **voorstellen**
 - Alle portretten hebben dezelfde uitsnede (tot de heupen, met een rustig onderste deel voor de tekst), dezelfde lichtrichting en een eenvoudige achtergrond in de kleur van het spoor.
 - Vijf kaarten tonen geen enkele persoon: Contractarbeiders, Verstekelingen, Pioniersfamilie en Raadsdelegatie worden een groepje, Cryo-transport 'Aurora' een schip.
 - Het effect staat zoveel mogelijk in symbolen, met hoogstens een korte tekst (wens en symbolenkeuze van jou, 22-12). Alle 51 kaarten passen zo in de opmaak. Zie `kaarttekst-in-symbolen.md`.
+- De tint van het effectvak zegt wanneer het werkt: wit is meteen, lichtgrijs is deze generatie, donkerder grijs is blijvend. Een donkere rand met twee poppetjes betekent dat het ook andere families raakt (jouw keuze, 23-12).
 
 ## 4. Kleur, vorm en letter
 
