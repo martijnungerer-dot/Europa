@@ -1,0 +1,27 @@
+# Draait de tests van de regelmotor. Ook bij wijzigingen in data/, want de motor leest die bestanden.
+name: Regelmotor
+
+on:
+  pull_request:
+    paths: ["digitaal/motor/**", "data/**", ".github/workflows/regelmotor.yml"]
+  push:
+    branches: [main]
+    paths: ["digitaal/motor/**", "data/**", ".github/workflows/regelmotor.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: digitaal/motor
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run controle

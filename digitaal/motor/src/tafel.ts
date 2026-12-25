@@ -1,0 +1,160 @@
+import type { Inhoud, Voorwaarde } from "./inhoud.ts";
+import { SPOREN, type Baat, type Spoor } from "./opbrengst.ts";
+import type { Familie, Gebeurtenis, Staat, Stap, Vraag } from "./staat.ts";
+import { Toeval } from "./toeval.ts";
+
+export const RONDES = 5;
+export const GENERATIES = 5;
+export const LIJN = 9;
+export const HANDLIMIET = 5;
+export const TOP: Record<Spoor, number> = { G: 9, T: 9, D: 10, I: 10 };
+
+export class Regelfout extends Error {}
+
+/** De werktafel tijdens één zet: de nieuwe staat plus wat er gebeurde. */
+export class Tafel {
+  readonly staat: Staat;
+  readonly inhoud: Inhoud;
+  readonly gebeurtenissen: Gebeurtenis[] = [];
+  onthuld = false;
+
+  constructor(staat: Staat, inhoud: Inhoud) {
+    this.staat = staat;
+    this.inhoud = inhoud;
+  }
+
+  familie(id: string): Familie {
+    const familie = this.staat.families[id];
+    if (!familie) throw new Regelfout(`Onbekende familie: ${id}`);
+    return familie;
+  }
+
+  kaart(id: string) {
+    return this.inhoud.ontwikkelingskaarten.get(id)!;
+  }
+
+  tegel(id: string) {
+    return this.inhoud.tegels.get(id)!;
+  }
+
+  huis(id: string): string {
+    return this.inhoud.families.find((f) => f.id === id)!.naam;
+  }
+
+  factie(id: string): string {
+    return this.inhoud.facties.find((f) => f.id === id)!.naam;
+  }
+
+  meld(soort: string, tekst: string, speler?: string): void {
+    this.gebeurtenissen.push(speler ? { soort, tekst, speler } : { soort, tekst });
+  }
+
+  fluister(soort: string, tekst: string, speler: string): void {
+    this.gebeurtenissen.push({ soort, tekst, speler, alleenVoor: speler });
+  }
+
+  /** Een kaarttekst die geldt, maar die de motor nog niet kan uitvoeren. */
+  meldOpen(waar: string, tekst: string, speler?: string): void {
+    this.meld("open-effect", `${waar}: "${tekst}" (voert de motor nog niet uit)`, speler);
+  }
+
+  schud<T>(lijst: readonly T[]): T[] {
+    const toeval = new Toeval(this.staat.toeval);
+    const uit = toeval.schud(lijst);
+    this.staat.toeval = toeval.stand;
+    return uit;
+  }
+
+  eerst(...stappen: Stap[]): void {
+    this.staat.stappen.unshift(...stappen);
+  }
+
+  vraag(vraag: Vraag): void {
+    this.staat.vraag = vraag;
+  }
+
+  token(speler: string, spoor: Spoor, aantal: number): void {
+    const sporen = this.familie(speler).sporen;
+    sporen[spoor] = Math.min(TOP[spoor], sporen[spoor] + aantal);
+  }
+
+  /** Middelen uit de bank. Tokens naar keuze worden een vraag aan de speler. */
+  geef(speler: string, baten: readonly Baat[], waarvoor: string): void {
+    const familie = this.familie(speler);
+    const keuzes: Stap[] = [];
+    for (const baat of baten) {
+      if (baat.soort === "token") this.token(speler, baat.spoor, baat.aantal);
+      else if (baat.soort === "keuzetoken") {
+        keuzes.push({ doe: "kies-token", speler, uit: baat.uit, aantal: baat.aantal });
+      } else familie[baat.soort] += baat.aantal;
+    }
+    this.eerst(...keuzes);
+    this.meld("ontvangst", `${this.huis(speler)} ontvangt ${beschrijf(baten)} (${waarvoor})`, speler);
+  }
+
+  /** Verlies door een kaart: wie niet alles heeft, geeft wat hij heeft (§14). */
+  neem(speler: string, baten: readonly Baat[], naarPot: boolean, waarvoor: string): void {
+    const familie = this.familie(speler);
+    for (const baat of baten) {
+      if (baat.soort === "token" || baat.soort === "keuzetoken") throw new Error("Verlies van tokens bestaat niet");
+      const echt = Math.min(familie[baat.soort], baat.aantal);
+      familie[baat.soort] -= echt;
+      if (naarPot && baat.soort === "geld") this.staat.pot += echt;
+      this.meld("verlies", `${this.huis(speler)} verliest ${echt} ${NAMEN[baat.soort]} (${waarvoor})`, speler);
+    }
+  }
+
+  tekort(speler: string, voorwaarde: Voorwaarde): string | null {
+    const familie = this.familie(speler);
+    for (const spoor of SPOREN) {
+      const nodig = voorwaarde[spoor] ?? 0;
+      if (familie.sporen[spoor] < nodig) return `Je hebt ${spoor} ≥ ${nodig} nodig; je hebt ${spoor} ${familie.sporen[spoor]}`;
+    }
+    const nodig = voorwaarde.legitimiteit ?? 0;
+    return familie.legitimiteit < nodig ? `Je hebt ${nodig} legitimiteit nodig; je hebt ${familie.legitimiteit}` : null;
+  }
+
+  trekKaart(): string {
+    const s = this.staat;
+    if (s.ontwikkelstapel.length === 0) {
+      s.ontwikkelstapel = this.schud(s.aflegstapel);
+      s.aflegstapel = [];
+    }
+    const kaart = s.ontwikkelstapel.shift();
+    if (!kaart) throw new Error("De ontwikkelingskaarten zijn op");
+    this.onthuld = true;
+    return kaart;
+  }
+
+  /** Nieuwe kaarten komen op plek 1; alles schuift op (§14). */
+  vulLijnAan(): void {
+    while (this.staat.lijn.length < LIJN) this.staat.lijn.unshift(this.trekKaart());
+  }
+
+  actieveLevels(): number {
+    return this.staat.tegels.filter((t) => t.actief).reduce((som, t) => som + this.tegel(t.id).level, 0);
+  }
+
+  zetTegel(id: string, actief: boolean): void {
+    this.staat.tegels.find((t) => t.id === id)!.actief = actief;
+  }
+}
+
+const NAMEN = {
+  geld: "geld",
+  materialen: "materialen",
+  invloed: "losse invloed",
+  legitimiteit: "legitimiteit",
+  invloedskaarten: "invloedskaart(en)",
+  P: "tijdelijke P",
+};
+
+export function beschrijf(baten: readonly Baat[]): string {
+  return baten
+    .map((b) => {
+      if (b.soort === "token") return `${b.aantal} ${b.spoor}-token`;
+      if (b.soort === "keuzetoken") return `${b.aantal} token naar keuze`;
+      return `${b.aantal} ${NAMEN[b.soort]}`;
+    })
+    .join(" en ");
+}

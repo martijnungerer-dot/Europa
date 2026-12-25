@@ -1,0 +1,299 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import type { Keuze, Munt, Staat } from "../src/staat.ts";
+import { begin, beantwoord, HALDEN, inhoud, LINDQVIST, motor, naarStatusfase, ORSINI, SARRA } from "./hulp.ts";
+
+/** Zet de staat vlak voor de statusfase: de laatste beurt van ronde 5, zonder events en met een onschuldige lijn. */
+function laatsteBeurt(pas: (s: Staat) => void = () => {}, families?: string[]): Staat {
+  let s = begin(families);
+  while (s.ronde < 5 || s.beurt!.speler !== s.beurtvolgorde.at(-1)) {
+    s = motor.doe(s, { soort: "beeindig-beurt", speler: s.beurt!.speler }).staat;
+  }
+  s.pot = 0;
+  s.tijdlijn = [{ kaart: "EV1-07", plaatser: null }]; // 1 geld
+  s.lijn[8] = "OK-smokkelaarsloods"; // verval zonder middelen
+  for (const f of Object.values(s.families)) Object.assign(f, { geld: 10, materialen: 2, invloed: 0, legitimiteit: 0, bezoek: [] });
+  pas(s);
+  return s;
+}
+const bied = (s: Staat, speler: string, factie: string, ...munten: Munt[]) =>
+  s.families[speler]!.biedingen.push(...munten.map((munt) => ({ factie: `FA-${factie}`, munt })));
+const antwoord = (s: Staat, keuze: Keuze) => motor.doe(s, { soort: "antwoord", speler: s.vraag!.speler, keuze }).staat;
+const tot = (s: Staat, soort: string) => {
+  while (s.vraag && s.vraag.soort !== soort) s = antwoord(s, s.vraag.opties.includes("pas") ? "pas" : s.vraag.opties[0]!);
+  return s;
+};
+
+test("§7 rangorde: totaalbod, dan I-spoor plus losse invloed, dan beurtvolgorde", () => {
+  const s = laatsteBeurt((x) => {
+    bied(x, ORSINI, "prospecteerders", 3);
+    bied(x, HALDEN, "prospecteerders", 1, 3);
+    bied(x, LINDQVIST, "prospecteerders", 3);
+    bied(x, SARRA, "prospecteerders", 3);
+    x.families[SARRA]!.sporen.I = 1;
+    x.families[SARRA]!.invloed = 1;
+  });
+  const na = naarStatusfase(s);
+  assert.deepEqual(na.rangorde["FA-prospecteerders"], [HALDEN, SARRA, ORSINI]);
+});
+
+test("§7: een 2e plaats met minder dan 3 geld wordt een 3e plaats; de volgende krijgt niets", () => {
+  const na = naarStatusfase(laatsteBeurt((x) => {
+    bied(x, ORSINI, "corporatie", 5);
+    bied(x, HALDEN, "corporatie", 1, 1);
+    bied(x, LINDQVIST, "corporatie", 1);
+  }));
+  assert.deepEqual(na.rangorde["FA-corporatie"], [ORSINI, null, HALDEN]);
+});
+
+test("§7 Corporatie: 1e krijgt alles, 2e kiest één onderdeel", () => {
+  let na = naarStatusfase(laatsteBeurt((x) => {
+    bied(x, ORSINI, "corporatie", 5);
+    bied(x, HALDEN, "corporatie", 3);
+  }));
+  const eerste = na.families[ORSINI]!;
+  assert.deepEqual([eerste.geld, eerste.invloed, eerste.sporen.G], [14, 2, 2]);
+  assert.deepEqual(eerste.acties, ["corporatiekaart"]);
+  assert.deepEqual(eerste.abilities, ["FA-corporatie"]);
+  assert.deepEqual([na.vraag!.soort, na.vraag!.speler, na.vraag!.opties.length], ["factiekeuze", HALDEN, 4]);
+  na = antwoord(na, "indirect");
+  assert.equal(na.families[HALDEN]!.sporen.G, 2);
+  assert.deepEqual(na.families[HALDEN]!.abilities, []);
+});
+
+test("§7 Kolonistenraad: 1e geen losse invloed; Vrienden in de Vakbond kost 3 invloed en P komt na de reset", () => {
+  let na = naarStatusfase(laatsteBeurt((x) => {
+    bied(x, ORSINI, "kolonistenraad", 5);
+    bied(x, HALDEN, "kolonistenraad", 3);
+    x.families[HALDEN]!.invloed = 3;
+    x.pot = 50;
+  }));
+  assert.deepEqual([na.families[ORSINI]!.invloed, na.families[ORSINI]!.acties], [0, ["europa-verenigd"]]);
+  na = antwoord(na, "vakbond");
+  assert.deepEqual([na.families[HALDEN]!.invloed, na.families[HALDEN]!.P], [0, 2]);
+  na = tot(na, "beurtvolgorde");
+  assert.deepEqual([na.families[ORSINI]!.P, na.families[HALDEN]!.P, na.families[LINDQVIST]!.P], [3, 3, 2]);
+});
+
+test("§7 Vakbond is geen optie zonder 3 losse invloed", () => {
+  const na = naarStatusfase(laatsteBeurt((x) => {
+    bied(x, ORSINI, "kolonistenraad", 5);
+    bied(x, HALDEN, "kolonistenraad", 3);
+    x.pot = 50;
+  }));
+  assert.equal(na.families[HALDEN]!.sporen.I, 1);
+});
+
+test("§7 Gilde: de 1e plaats kiest 3 van de 4 acties", () => {
+  const na = naarStatusfase(laatsteBeurt((x) => bied(x, ORSINI, "technisch-gilde", 1)));
+  assert.equal(na.vraag!.opties.length, 4);
+  const keuze = na.vraag!.opties[0] as string;
+  assert.equal(antwoord(na, keuze).families[ORSINI]!.acties.length, 3);
+});
+
+test("§15 inkomen volgens de tabel van het G-spoor", () => {
+  const na = tot(naarStatusfase(laatsteBeurt((x) => {
+    x.families[ORSINI]!.sporen.G = 5;
+    x.families[HALDEN]!.sporen.G = 9;
+    x.pot = 50;
+  })), "aanschaf");
+  assert.deepEqual([na.families[ORSINI]!.geld, na.families[HALDEN]!.geld, na.families[SARRA]!.geld], [19, 28, 10]);
+});
+
+test("§13 geen tekort: 5 + vaste P + levels wordt betaald, verlaging telt mee", () => {
+  const na = tot(naarStatusfase(laatsteBeurt((x) => {
+    x.pot = 20;
+    x.onderhoudsverlaging = 3;
+  })), "aanschaf");
+  assert.equal(na.pot, 21 - (5 + 8 + 3 - 3));
+  assert.equal(na.noodtoestand, false);
+});
+
+test("§13 crisis: hoogste bijdrage, Gilde en I-spoor wijzen om beurten aan; beschermen kost level + 1", () => {
+  let na = naarStatusfase(laatsteBeurt((x) => {
+    x.tegels.push({ id: "IN-wapendepot-l2", actief: true }, { id: "IN-datacentrum-l1", actief: true });
+    x.pot = 13; // verschuldigd 5+8+6 = 19, beschikbaar 14, tekort 5
+    x.missie.links = [SARRA];
+    x.families[SARRA]!.bijdrage = 12;
+    bied(x, HALDEN, "technisch-gilde", 1);
+    x.families[ORSINI]!.sporen.I = 4;
+  }));
+  na = tot(na, "aanwijzen");
+  assert.equal(na.vraag!.speler, SARRA);
+  na = antwoord(na, "IN-wapendepot-l2");
+  assert.equal(na.vraag!.speler, HALDEN);
+  na = antwoord(na, "IN-datacentrum-l1");
+  assert.equal(na.vraag!.speler, ORSINI);
+  na = antwoord(na, "IN-pompstation-l1");
+  assert.equal(na.vraag!.speler, SARRA);
+  na = antwoord(na, "IN-scheepswerf-l1");
+  assert.deepEqual([na.vraag!.soort, na.vraag!.speler, na.pot], ["beschermen", ORSINI, 0]);
+  const gilde = na.families[HALDEN]!.geld;
+  na = antwoord(na, "IN-wapendepot-l2");
+  assert.equal(na.families[ORSINI]!.geld, 10 - 3);
+  assert.equal(na.families[HALDEN]!.geld, gilde + 1);
+  na = tot(na, "aanschaf");
+  assert.deepEqual(na.tegels.filter((t) => !t.actief).map((t) => t.id).sort(), ["IN-datacentrum-l1", "IN-pompstation-l1", "IN-scheepswerf-l1"]);
+  assert.equal(na.noodtoestand, false);
+});
+
+test("§13 aanwijzen: niet hoger dan het resterende tekort, anders het laagste level", () => {
+  const na = tot(naarStatusfase(laatsteBeurt((x) => {
+    x.tegels = [{ id: "IN-wapendepot-l2", actief: true }, { id: "IN-hooggerechtshof-l3", actief: true }];
+    x.pot = 16; // verschuldigd 18, beschikbaar 17, tekort 1
+  })), "beschermen");
+  assert.deepEqual(na.vraag!.opties, ["pas", "IN-wapendepot-l2"]);
+});
+
+test("§13 catastrofe: alles loopt onder en de marker ligt; een tweede keer is collectief verlies", () => {
+  const eerste = tot(naarStatusfase(laatsteBeurt()), "aanschaf");
+  assert.equal(eerste.noodtoestand, true);
+  assert.ok(eerste.tegels.every((t) => !t.actief));
+  const tweede = naarStatusfase(laatsteBeurt((x) => { x.noodtoestand = true; }));
+  assert.equal(tweede.fase, "einde");
+  assert.deepEqual(tweede.uitslag, { verloren: true, stand: [] });
+  assert.deepEqual(motor.zetten(tweede), []);
+});
+
+test("§13 overschot: marker weg en de pot herstelt voor level + 2, tegels kosten dan geen onderhoud", () => {
+  const na = tot(naarStatusfase(laatsteBeurt((x) => {
+    x.noodtoestand = true;
+    x.tegels[0]!.actief = false;
+    x.pot = 5 + 8 + 2 + 3 - 1;
+  })), "aanschaf");
+  assert.deepEqual([na.noodtoestand, na.pot, na.tegels.every((t) => t.actief)], [false, 0, true]);
+});
+
+test("§5 stap 7a: voorwaarde, prijs, tokens tellen direct en hooguit 2 tegels per familie", () => {
+  let na = tot(naarStatusfase(laatsteBeurt((x) => {
+    x.pot = 50;
+    x.aanbod = ["IN-datacentrum-l1", "IN-sensorpost-l1", "IN-raffinaderij-l2", "IN-mediastation-l1"];
+    Object.assign(x.families[ORSINI]!, { geld: 20, materialen: 9 });
+  })), "aanschaf");
+  assert.equal(na.vraag!.speler, ORSINI);
+  assert.deepEqual(na.vraag!.opties, ["pas", "IN-datacentrum-l1", "IN-sensorpost-l1", "IN-mediastation-l1"]);
+  na = antwoord(na, "IN-datacentrum-l1");
+  assert.deepEqual([na.families[ORSINI]!.geld, na.families[ORSINI]!.materialen, na.families[ORSINI]!.sporen.T], [18, 8, 2]);
+  assert.equal(na.vraag!.speler, HALDEN);
+  for (let i = 0; i < 3; i++) na = antwoord(na, "pas");
+  na = antwoord(na, "IN-sensorpost-l1");
+  // Orsini heeft er nu 2 en wordt niet meer gevraagd; de anderen mogen nog.
+  const gevraagd = new Set<string>();
+  while (na.vraag?.soort === "aanschaf") {
+    gevraagd.add(na.vraag.speler);
+    na = antwoord(na, "pas");
+  }
+  assert.deepEqual([...gevraagd], [HALDEN, LINDQVIST, SARRA]);
+  assert.equal(na.tegels.length, 5);
+});
+
+test("§8 uitkering: 3/2/1 VP, en +1 per vakje als de barometer de drempel haalt", () => {
+  const maak = (barometer: number) => tot(naarStatusfase(laatsteBeurt((x) => {
+    x.pot = 50;
+    Object.assign(x.missie, { links: [SARRA, ORSINI], barometer });
+  })), "beurtvolgorde");
+  const zonder = maak(23);
+  assert.deepEqual([zonder.families[SARRA]!.vp, zonder.families[ORSINI]!.vp], [3, 2]);
+  const met = maak(24);
+  assert.deepEqual([met.families[SARRA]!.vp, met.families[ORSINI]!.vp], [4, 3]);
+});
+
+test("§5 stap 9: P terug naar vast, 1 invloedskaart met handlimiet 5, nieuwe missie en tijdlijn", () => {
+  const na = tot(naarStatusfase(laatsteBeurt((x) => {
+    x.pot = 50;
+    x.families[ORSINI]!.P = 4;
+    x.families[HALDEN]!.P = 0;
+    x.families[HALDEN]!.invloedskaarten = 5;
+    x.families[ORSINI]!.kaarten = ["OK-dr-yuen"];
+    x.families[ORSINI]!.bezoek = [
+      { kaart: "OK-astrofysica-chen", generatie: 1, ronde: 2, loge: false },
+      { kaart: "OK-wapensmid", generatie: 1, ronde: 5, loge: false },
+    ];
+  })), "beurtvolgorde");
+  const f = na.families[ORSINI]!;
+  assert.deepEqual([na.generatie, f.P, na.families[HALDEN]!.P], [2, 2, 2]);
+  assert.deepEqual([f.invloedskaarten, na.families[HALDEN]!.invloedskaarten], [3, 5]);
+  assert.deepEqual(f.kaarten, []);
+  assert.ok(na.aflegstapel.includes("OK-dr-yuen") && na.aflegstapel.includes("OK-astrofysica-chen"));
+  assert.ok(f.bezoek.some((b) => b.kaart === "OK-wapensmid"));
+  assert.deepEqual([na.missie.links, na.missie.barometer, na.onderhoudsverlaging, f.ruilacties], [[], 0, 0, 0]);
+  const decks = na.tijdlijn.map((e) => inhoud.events.get(e.kaart)!.deck).sort();
+  assert.deepEqual(decks, ["Fase I", "Fase I", "Fase I", "Fase II", "Fase II"]);
+});
+
+test("§5 beurtvolgorde: minste invloed kiest eerst; een bezette plek schuift door", () => {
+  let na = tot(naarStatusfase(laatsteBeurt((x) => {
+    x.pot = 50;
+    x.families[ORSINI]!.sporen.I = 3;
+    x.families[HALDEN]!.sporen.I = 1;
+  })), "beurtvolgorde");
+  // Gelijke stand Lindqvist en Sarra (0): wie hoger stond, wint en kiest dus later.
+  assert.equal(na.vraag!.speler, SARRA);
+  na = antwoord(na, { plek: 1 });
+  assert.equal(na.vraag!.speler, LINDQVIST);
+  na = antwoord(na, { plek: 1 }); // Sarra naar 2
+  assert.equal(na.vraag!.speler, HALDEN);
+  na = antwoord(na, { plek: 1 }); // Lindqvist naar 2, Sarra naar 3
+  assert.equal(na.vraag!.speler, ORSINI);
+  na = antwoord(na, { plek: 2 }); // Lindqvist naar 3, Sarra naar 4
+  assert.deepEqual(na.beurtvolgorde, [HALDEN, ORSINI, LINDQVIST, SARRA]);
+  assert.deepEqual([na.fase, na.ronde, na.beurt!.speler], ["biedfase", 1, HALDEN]);
+});
+
+test("§5 beurtvolgorde: zijn beide kanten even ver, dan kiest de plaatser de richting", () => {
+  let na = tot(naarStatusfase(laatsteBeurt((x) => { x.pot = 50; })), "beurtvolgorde");
+  na = antwoord(na, { plek: 2 });
+  assert.deepEqual(na.vraag!.opties, [
+    { plek: 1 }, { plek: 2, richting: "naar voren" }, { plek: 2, richting: "naar achteren" }, { plek: 3 }, { plek: 4 },
+  ]);
+});
+
+test("§2 eindtelling na generatie 5: spoor-VP, en Acties met een VP-haak direct", () => {
+  const s = laatsteBeurt((x) => {
+    x.generatie = 5;
+    x.pot = 60;
+    bied(x, SARRA, "corporatie", 1);
+    x.families[ORSINI]!.sporen = { G: 5, T: 9, D: 8, I: 3 }; // 1 + 4 + 3 + 0
+    x.families[HALDEN]!.vp = 8;
+  });
+  const na = beantwoord(naarStatusfase(s), (x) => (x.vraag!.opties.includes("pas") ? "pas" : x.vraag!.opties[0]!));
+  assert.equal(na.fase, "einde");
+  assert.equal(na.families[SARRA]!.vp, 1);
+  assert.deepEqual(na.uitslag!.stand.map((r) => [r.speler, r.vp, r.spoorVp]), [
+    [ORSINI, 8, 8], // gelijk met Halden, meer spoor-VP
+    [HALDEN, 8, 0],
+    [SARRA, 1, 0],
+    [LINDQVIST, 0, 0],
+  ]);
+});
+
+test("§2 gelijkspel: eerst de meeste VP uit politiek, dan pas de spoor-VP", () => {
+  const na = beantwoord(naarStatusfase(laatsteBeurt((x) => {
+    x.generatie = 5;
+    x.pot = 60;
+    x.families[ORSINI]!.sporen.G = 4; // 1 spoor-VP
+    Object.assign(x.families[SARRA]!, { vp: 1, vpPolitiek: 1 });
+  })), (x) => (x.vraag!.opties.includes("pas") ? "pas" : x.vraag!.opties[0]!));
+  assert.deepEqual(na.uitslag!.stand.slice(0, 2).map((r) => r.speler), [SARRA, ORSINI]);
+});
+
+test("§13 beschermen: beschermt de winnaar van het Gilde zelf, dan gaat zijn extra geld naar de pot", () => {
+  let na = tot(naarStatusfase(laatsteBeurt((x) => {
+    x.pot = 14; // verschuldigd 16, beschikbaar 15, tekort 1
+    bied(x, ORSINI, "technisch-gilde", 1);
+  })), "beschermen");
+  assert.equal(na.vraag!.speler, ORSINI);
+  na = tot(antwoord(na, na.vraag!.opties[1]!), "aanschaf");
+  assert.deepEqual([na.families[ORSINI]!.geld, na.pot], [10 - 2, 1]);
+  assert.ok(na.tegels.every((t) => t.actief));
+});
+
+test("§14 tijdlijn: samenstelling per generatie volgens de tabel, en een leeg deck wordt vervangen door het hogere", () => {
+  const decks = (generatie: number, pas: (s: Staat) => void = () => {}) =>
+    tot(naarStatusfase(laatsteBeurt((x) => { x.generatie = generatie - 1; x.pot = 60; pas(x); })), "beurtvolgorde")
+      .tijdlijn.map((e) => inhoud.events.get(e.kaart)!.deck.replace("Fase ", "")).sort();
+  assert.deepEqual(decks(3), ["I", "II", "II", "II", "III"]);
+  assert.deepEqual(decks(4), ["II", "II", "II", "III", "III"]);
+  assert.deepEqual(decks(5), ["II", "III", "III", "III", "III"]);
+  assert.deepEqual(decks(3, (x) => { x.eventdecks["Fase I"] = []; }), ["II", "II", "II", "II", "III"]);
+});

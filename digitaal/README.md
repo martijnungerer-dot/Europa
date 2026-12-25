@@ -2,6 +2,8 @@
 
 Doel: een speelbare computerversie van Europa, **vóór** het fysieke prototype (besluit 9-11-2026, zie `BESLUITEN.md`).
 
+De regelmotor staat in [`motor/`](motor/README.md); het ontwerp van het bord in `ontwerp/digitaal-bord/`.
+
 ## Waarom eerst digitaal
 
 - **Snel wijzigen.** Een andere prijs of regel is één aanpassing; er hoeft niets opnieuw te worden geprint.
