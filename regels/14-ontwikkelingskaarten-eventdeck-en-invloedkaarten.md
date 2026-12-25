@@ -2,7 +2,26 @@
 
 **Ontwikkelingskaarten**
 
-Ontwikkelingskaarten zijn personen die normaal één generatie impact hebben. Rij van 9 open kaarten; kopen of afkopen als open actie; gekochte en afgekochte kaarten worden direct vervangen. Expliciete blijvende effecten blijven bestaan zoals de kaart vermeldt. Personen mogen regels doorbreken, evenals expliciet ontworpen invloedskaarten. Personen en de Kolonistenraad zijn naast de vaste basis de P-bronnen.
+Ontwikkelingskaarten zijn personen die normaal één generatie impact hebben. Zij liggen op een schuivende lijn van 9 open kaarten; kopen of afkopen is een open actie. Expliciete blijvende effecten blijven bestaan zoals de kaart vermeldt. Personen mogen regels doorbreken, evenals expliciet ontworpen invloedskaarten. Personen en de Kolonistenraad zijn naast de vaste basis de P-bronnen.
+
+**De ontwikkelingslijn**
+
+GEWIJZIGD (24-12-2026), Martijn via chat — TESTBASELINE. *De losse rij van 9 kaarten, die elke generatie werd vervangen, is nu een schuivende lijn, net als de tijdlijn.* De tijdlijn vertelt de grote gebeurtenissen die de hele kolonie raken; de ontwikkelingslijn is de sterrencast: kleine, persoonlijke gebeurtenissen.
+
+Er liggen altijd 9 personages open op een rij. Nieuwe kaarten komen op plek 1 en schuiven naar plek 9.
+
+| **Plek** | **Wat kun je ermee?** |
+|---|---|
+| 1 t/m 3 | Alleen bekijken: niet kopen, afkopen of reserveren |
+| 4 t/m 7 | Kopen, afkopen of reserveren voor de normale prijs |
+| 8 en 9 | Kopen met 1 geld korting; afkopen en reserveren voor de normale prijs |
+| Na plek 9 | Het personage valt: zijn verval gebeurt |
+
+- **Einde van elke ronde:** na de tijdlijn valt de kaart op plek 9 en doet zijn verval. Daarna schuift alles op en komt er een nieuwe kaart op plek 1. Er valt dus elke ronde precies één personage; wegkopen bepaalt alleen wie. De volledige volgorde staat in §5.
+- **Kopen, afkopen of reserveren:** de kaarten erachter (op de lagere plekken) schuiven direct door en op plek 1 komt een nieuwe kaart. De lijn is altijd vol.
+- **Extra kaart** (bijvoorbeeld een non-kaart, §11): die komt op plek 1. Alles schuift op en de kaart op plek 9 valt meteen, met verval.
+- **Tussen generaties** blijft de lijn liggen. Er wordt niets in één keer opgeruimd.
+- **De korting** op plek 8 en 9 geldt alleen voor een koopprijs in geld. Wie een kaart reserveert, haalt hem van de lijn en krijgt later alleen de korting van de reservering.
 
 **Kaartanatomie**
 
@@ -16,37 +35,55 @@ Ontwikkelingskaarten zijn personen die normaal één generatie impact hebben. Ri
 
 - **Afkoopstrip** — de afkoopprijs en de kleine afkoopbonus.
 
+- **Verval** — of het personage een rat of een held is, wie hij zoekt en wat er gebeurt als hij valt. Elke kaart heeft dit.
+
 - **Leesbaarheidsregel:** van de drie inhoudsvelden (effect, tokens, blijvend voordeel) zijn er maximaal twee gevuld — elke kaart blijft in één oogopslag leesbaar.
 
 **Kopen en afkopen**
 
 - **Kopen:** betaal de koopprijs — het geld gaat naar de bank. Prijsbanden (baseline): klein 3–4, middel 5–7, groot 8–10, zeer groot 11–13 (alleen kaarten met een brute schip 4-3 of 3-4; GEWIJZIGD 2-11-2026). Kaarten met populatietokens zitten in de hoogste band (1 populatie = 9 geldwaarde).
 
-- **Afkopen:** betaal koopprijs − 2 (minimum 2), verwijder de kaart uit de rij en ontvang de afkoopbonus. **Afkoopgeld gaat naar de gemeenschapspot** — thematisch betaalt de kolonie het personage om te vertrekken.
+- **Afkopen:** betaal koopprijs − 2 (minimum 2), haal de kaart van de lijn en ontvang de afkoopbonus. **Afkoopgeld gaat naar de gemeenschapspot** — thematisch betaalt de kolonie het personage om te vertrekken.
 
 - **De afkoopbonus** is klein (±1–2 geldwaarde) en thematisch het spiegelbeeld van de kaart: de piraat uitleveren geeft invloed, de magnaat ontmaskeren geeft geld.
 
 - **Gating werkt asymmetrisch:** een kaart met een spoorvoorwaarde die je niet haalt kun je niet kopen, maar wél afkopen — denial blijft altijd beschikbaar.
 
-- **Reserveren (generieke definitie):** de kaart gaat opzij bij de speler met een marker en de rij wordt direct aangevuld. Alleen de reserverende speler mag de kaart deze generatie nog kopen, tegen de vermelde korting. Een gereserveerde kaart ligt niet in de rij en triggert dus géén vervaleffect — arresteren is daarmee de derde manier om een dreiging te neutraliseren. Niet-gekochte reserveringen verlopen aan het einde van de generatie zonder verval.
+- **Reserveren (generieke definitie):** de kaart (van plek 4 t/m 9) gaat opzij bij de speler met een marker en de lijn schuift direct door. Alleen de reserverende speler mag de kaart deze generatie nog kopen, tegen de vermelde korting. Een gereserveerde kaart ligt niet op de lijn en triggert dus géén vervaleffect — arresteren is daarmee de derde manier om een dreiging te neutraliseren. Niet-gekochte reserveringen verlopen aan het einde van de generatie zonder verval.
 
 - **Gezamenlijk afkopen** is bewust géén basisregel (Europa vermijdt expliciete onderhandelmechanieken); het kan later als Europa-wet worden geïntroduceerd via de Kolonistenraad of een Politicus-kaart.
 
 **Deckdoorvoer**
 
-Verlopen rijkaarten (statusfase stap 3), verlopen gekochte kaarten en verlopen reserveringen gaan naar de aflegstapel van het ontwikkelingsdeck. Afgekochte kaarten gaan definitief uit het spel: de dreiging is afgewend en keert niet terug. Is de trekstapel leeg op een moment dat de rij moet worden aangevuld, dan wordt de aflegstapel geschud tot nieuwe trekstapel. Kaarten die zo opnieuw verschijnen zijn reguliere kaarten; hun vervalstrip geldt opnieuw.
+Gevallen personages, verlopen gekochte kaarten en verlopen reserveringen gaan naar de aflegstapel van het ontwikkelingsdeck. Een gevallen personage ligt eerst nog bij de familie die hij bezocht (zie hieronder). Afgekochte kaarten gaan definitief uit het spel: de dreiging is afgewend en keert niet terug. Is de trekstapel leeg op een moment dat de lijn moet worden aangevuld, dan wordt de aflegstapel geschud tot nieuwe trekstapel. Kaarten die zo opnieuw verschijnen zijn reguliere kaarten; hun verval geldt opnieuw.
 
-**Het vervaleffect (vastgesteld 6-7-2026)**
+**Het verval**
 
-Elke kaart in de rij kent drie uitkomsten: **gekocht** (koper krijgt het effect), **afgekocht** (kaart verwijderd, kleine bonus, dreiging afgewend) of **genegeerd**. Bij circa **30% van het deck** heeft genegeerd een gevolg: het vervaleffect — negatief (een dreiging manifesteert zich) of positief (een geschenk aan de kolonie), dwars door alle acht categorieën heen.
+GEWIJZIGD (24-12-2026), Martijn via chat — TESTBASELINE. *Eerder had ongeveer 30% van het deck (19 van de 51 kaarten) een verval, vaak voor de hele kolonie, dat in statusfase stap 3 gebeurde voor elke kaart die nog in de rij lag (2–3 per generatie). Nu heeft elke kaart een verval, valt er elke ronde één en raakt het verval één familie.* De oude teksten staan in `ontwerp/oude-vervaleffecten.md`.
 
-- **Trigger:** statusfase stap 3 — voor elke kaart met een vervalstrip die dan nog in de rij ligt. Dit vult het haakje in dat al sinds A1 bestond ('niet gebruikte ontwikkelingskaarten worden geactiveerd als dit vereist is').
+Elke kaart op de lijn kent drie uitkomsten: **gekocht** (de koper krijgt het effect), **afgekocht** (kaart uit het spel, kleine bonus, dreiging afgewend) of **gevallen** (het verval gebeurt). Kopen, afkopen of reserveren voorkomt het verval van die kaart. Wat elk personage doet als hij valt, staat in Bijlage C.
 
-- Kopen, afkopen of reserveren haalt een dreiging uit de rij en voorkomt daarmee haar verval. Afkopen verwijdert de kaart definitief; reserveren alleen voor deze generatie. Dit behoudt het collectieve dilemma: wie betaalt om de dreiging af te wenden?
+**Wie krijgt bezoek?** Een gevallen personage zoekt één familie. Op de kaart staat bij welk spoor hij hoort: G, T, D of I.
 
-- **Op de kaart:** een vervalstrip naast de afkoopstrip; deze telt niet mee voor de max-2-regel van de inhoudsvelden.
+- **Rat:** zoekt de familie die vooraan staat op dat spoor en kost haar meestal iets.
+- **Held:** zoekt de familie die achteraan staat op dat spoor en geeft haar meestal iets.
+- **Uitzonderingen op geven en kosten:** drie ratten geven iets en drie helden kosten iets (Bijlage C). Zij zoeken op dezelfde manier.
+- **Gelijke stand:** de familie die het eerst komt in de beurtvolgorde, bij ratten én bij helden. Er zijn geen andere regels per generatie.
+- **Een andere zoekregel** op de kaart gaat voor: de Verstekelingen zoeken de familie met de minste beschikbare P, De Zwarte Kaper laat de familie die vooraan staat op het I-spoor kiezen (GEWIJZIGD 24-12-2026: losse invloed telt niet meer mee), en Premiejager Onyx zoekt een personage op de lijn.
 
-- **Vervalratio: 30% van het deck (vastgesteld 6-7-2026).** GEWIJZIGD (22-12-2026): met het nieuwe verval van Voran en Malbrec hebben 19 van de 51 kaarten een vervalstrip (37%); 30% blijft het richtpunt, in de playtest beoordelen of het te veel is. Rekensom: GEWIJZIGD (31-10-2026) — bij 4 spelers × 5 hoofdacties (plus eventuele extra hoofdacties via Safe Havens) passeren ±15–18 kaarten door de rij van 9 per generatie, waarvan er ±9 aan het einde blijven liggen (oude rekensom: 4 × 7 acties, ±20 kaarten). Bij 30% vervalkaarten in het deck geeft dat **2–3 vervaleffecten per generatie**, met minder aankopen eerder richting 3. TESTBASELINE — Verval is een belangrijke spelmechaniek; meten in de test en pas ingrijpen als het te veel is (besluit 4-11-2026) — elk een gebeurtenis waar spelers samen op reageren, niet achtergrondruis. Hoger verschuift de rij van markt naar brandweerkazerne.
+**Zo werkt het bezoek**
+
+- **De kaart ligt bij je** tot het einde van de generatie (statusfase stap 9), zodat niemand een effect voor later vergeet. Een kaart uit ronde 5 blijft de hele volgende generatie liggen. Is de kaart weg, dan vervalt een effect dat nog niet is gebruikt.
+- **Direct uitvoeren,** tenzij de kaart een later moment noemt ("je volgende …", "in de komende statusfase", "zet hem één keer in").
+- **Kun je niet alles betalen,** dan geef je wat je hebt. Geld gaat naar de bank, tenzij de kaart "aan de pot" zegt.
+- **Bij een keuze** kiest de bezochte familie. Zij mag niets kiezen wat zij niet kan betalen; kan zij geen van beide betalen, dan geeft zij het geld dat zij heeft.
+- **Logés.** Trekt een rat bij je in, dan betaal je vanaf het einde van de volgende ronde elke ronde 1 geld. Hij blijft tot je hem met een hoofdactie wegstuurt of tot zijn kaart wordt opgeruimd. Je kunt meer logés tegelijk hebben; elke rat wegsturen kost een eigen hoofdactie.
+- **Doorsturen** (Verstekelingen en Handelsraad-lid). De Verstekelingen gaan naar de volgende familie in de beurtvolgorde; na de laatste begin je weer vooraan. Elke familie krijgt ze hooguit één keer aangeboden en betaalt 1 geld minder dan de vorige: 5, 4, 3, 2 (bij vijf families daarna 1). Vallen ze in ronde 5, dan komt de tijdelijke P in statusfase stap 9, na de reset. Het Handelsraad-lid mag je naar elke familie sturen die hem nog niet had; is die er niet, dan houd je hem.
+- **Premiejager Onyx** raakt de Politicus of Magnaat op de hoogste plek van de lijn. Die kaart gaat naar de aflegstapel zonder verval, daarna wordt de lijn aangevuld tot 9. Ligt er geen, dan mist Onyx.
+- **Rechter Sebe** gekocht: alle ratten slaan jouw familie deze generatie over, ook bij doorsturen en ook de ratten die iets geven. Logés die al bij je waren, blijven. De Zwarte Kaper bezoekt geen familie en valt hier dus buiten.
+- **Laatste ronde van het spel:** een verval dat pas na het spel zou werken, mist.
+
+**Verwachting** (simulatie van 8.000 partijen met 4 families, aanname: 1 tot 2 aankopen of afkopen per ronde): elke familie krijgt gemiddeld 1,2 keer bezoek per generatie, en in ongeveer 10% van de generaties krijgt één familie drie of meer nadelen. Over een hele partij scheelt het verval een familie gemiddeld hooguit ongeveer 4 geld. Alleen de playtest kan dit bevestigen.
 
 **De acht categorieën**
 
@@ -85,7 +122,7 @@ TESTBASELINE (15-12-2026) — Het eventdeck groeit mee met de kolonie. De kaarte
 - **Gebruikte eventkaarten** gaan uit het spel; er is geen herhaling binnen een partij.
 - **Extra eventkaart** (bijvoorbeeld Noodsignaal N3-01, §11): trek de bovenste kaart van het hoogste fasedeck dat deze generatie op de tijdlijn ligt. Is dat deck leeg, neem dan het eerstvolgende lagere deck.
 - **Leeg fasedeck bij de voorbereiding:** trek de ontbrekende kaarten uit het eerstvolgende hogere deck, of als dat er niet is, uit het eerstvolgende lagere deck.
-- **Restkaarten.** Liggen er aan het einde van ronde 5 nog eventkaarten op de tijdlijn (doordat er kaarten zijn toegevoegd), dan worden ze in statusfase stap 5 in volgorde alsnog afgehandeld: waarde naar de pot, effect uitvoeren. Zo staat hun geld in de pot vóór het onderhoud. Een effect dat alleen in de biedfase iets doet (de ontwikkelingsrij, die in stap 3 al is opgeruimd, of een voordeel "tot het einde van de volgende ronde"), vervalt bij een restkaart; dan telt alleen de waarde.
+- **Restkaarten.** Liggen er aan het einde van ronde 5 nog eventkaarten op de tijdlijn (doordat er kaarten zijn toegevoegd), dan worden ze in statusfase stap 5 in volgorde alsnog afgehandeld: waarde naar de pot, effect uitvoeren. Zo staat hun geld in de pot vóór het onderhoud. Een effect dat alleen in de biedfase iets doet (een effect op de ontwikkelingslijn, of een voordeel "tot het einde van de volgende ronde"), vervalt bij een restkaart; dan telt alleen de waarde.
 - **Effecten.** Ongeveer een derde van de kaarten heeft naast de waarde een klein effect. Effecten raken nooit het onderhoud of het Noodprotocol zelf; ze zijn een kleine prikkel om te bijdragen, te ontdekken of te herstellen.
 
 **Corporatiekaarten.** De winnaar van de Corporatie mag als Actie (§7) een Corporatiekaart in de tijdlijn leggen, direct achter de actieve eventkaart. Trek de bovenste van het Corporatiestapeltje (4 kaarten, waarde 3–5); de waarde gaat naar de pot zodra de kaart actief wordt, en het effect (meestal een kleine opbrengst voor de plaatser) wordt dan uitgevoerd. Een gebruikte Corporatiekaart gaat terug onder het stapeltje. GEWIJZIGD (20-12-2026): wie de kaart legt, krijgt direct 1 VP (§7).
@@ -98,7 +135,7 @@ GEWIJZIGD — Het I-spoor maakt gewenste bordacties aantrekkelijk voor andere fa
 | **Onderdeel** | **Huidige regel**                                                                                                                                                                            |
 |---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Plaatsen      | Gratis, op ieder moment tijdens je eigen beurt, in elke fase; ook tijdens de statusfase. Geen eerste-beurtregel, passende hoofdactie of afwachten van eerdere vervulling vereist.            |
-| Doel          | Eén specifieke actie op het gezamenlijke bord: infrastructuur, openbare personenrij, missie links/rechts, factie of Deep Space. Geen actie op een persoonlijke kaart van een andere familie. |
+| Doel          | Eén specifieke actie op het gezamenlijke bord: infrastructuur, openbare ontwikkelingslijn, missie links/rechts, factie of Deep Space. Geen actie op een persoonlijke kaart van een andere familie. |
 | Deelnemers    | De plaatser wijst één, meerdere of alle andere families aan. Alleen die families kunnen het contract innen; deelname is vrijwillig.                                                          |
 | Inzet         | Minstens 1 geld. Inzet 0 is verboden. Een bovengrens is nog niet vastgesteld.                                                                                                                |
 | Vervullen     | Een toegelaten familie voert de gevraagde actie uit volgens de normale kosten en voorwaarden en krijgt de inzet plus de kaartbonus. Basis: inzet +2, dus inzet 3 betaalt 5.                  |

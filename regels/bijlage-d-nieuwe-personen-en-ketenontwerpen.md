@@ -38,7 +38,7 @@ De persoon geeft de bevoegdheid of trigger, de tactische kaart levert het eenmal
 
 ## Kapiteins met een brute schip — voorstel (besluit 4-11-2026)
 
-De brute schepen 4-3 en 3-4 komen alleen via de ontwikkelingsrij (§11). Voss (3-4) en Rhea (4-3) staan in Bijlage C. Twee extra kandidaten, prijsband "zeer groot" (11–13 geld):
+De brute schepen 4-3 en 3-4 komen alleen via de ontwikkelingslijn (§11). Voss (3-4) en Rhea (4-3) staan in Bijlage C. Twee extra kandidaten, prijsband "zeer groot" (11–13 geld):
 
 | **Kaart** | **Schip** | **Effect** | **Prijs** |
 |---|---|---|---|

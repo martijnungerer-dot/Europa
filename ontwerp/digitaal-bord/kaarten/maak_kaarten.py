@@ -20,7 +20,7 @@ DATA = HIER.parents[2] / "data" / "ontwikkelingskaarten.csv"
 SPOREN = [
     ("Geld", "#f3e7bd", "#7d6110", {"Magnaten": "geld"}),
     ("Technologie", "#d6ebf4", "#1d6a8c", {"Ingenieurs": "tandwiel", "Wetenschappers": "kolf"}),
-    ("Deep Space", "#dde1f4", "#34408a", {"Kapiteins & Piraten": "anker", "Commandanten": "zwaarden"}),
+    ("Deep Space", "#dde1f4", "#34408a", {"Kapiteins & Piraten": "anker", "Commandanten": "helm"}),
     ("Invloed", "#f0dbe5", "#86365e", {"Politici": "tafel", "Diplomaten": "envelop"}),
     ("Populatie", "#dcedd8", "#3a6e34", {"Kolonisten": "huis"}),
 ]
@@ -50,11 +50,22 @@ LEGENDA = [
     ("geld", "geld"), ("materiaal", "materiaal"), ("populatie", "populatie"), ("tijdelijk", "tijdelijke populatie"),
     ("vast", "vaste populatie"), ("invloed", "invloed"), ("legitimiteit", "legitimiteit"), ("G", "geldtoken"),
     ("T", "technologietoken"), ("D", "Deep Space-token"), ("I", "invloedtoken"), ("?", "token naar keuze"),
-    ("generatie", "deze generatie"), ("schip", "schip"), ("vloot", "vloot"), ("zwaard", "aanval"), ("schild", "verdediging"),
+    ("schip", "schip"), ("vloot", "vloot"), ("aanval:3", "aanval 3"), ("verdediging:4", "verdediging 4"),
     ("reach", "Reach"), ("fiche", "technologiefiche"), ("upgrade", "upgrade"), ("engine", "enginekaart"), ("kaart", "kaart"),
     ("infrastructuur", "infrastructuur"), ("ruil", "ruilactie"), ("pot", "pot"), ("onderhoud", "potonderhoud"),
     ("barometer", "missiebarometer"), ("niet", "mag niet"), ("verval", "verval: niet gekocht"), ("geschenk", "geschenk: niet gekocht"),
 ]
+# Wanneer een effect werkt: naam van het moment -> (opmaakklasse, symbool, uitleg).
+MOMENTEN = {
+    "meteen": ("", None, "werkt meteen"),
+    "generatie": ("gen", "generatie", "deze generatie"),
+    "blijvend": ("blijf", "blijvend", "blijvend"),
+}
+# Het getal staat in het vizier (aanval) of in het schild (verdediging).
+GETALVORM = {
+    "aanval": '<circle cx="18" cy="18" r="13.2"/><path d="M18 0v7M18 29v7M0 18h7M29 18h7"/>',
+    "verdediging": '<path d="M18 1.5l14.5 5v11c0 8.5-6 14-14.5 17-8.5-3-14.5-8.5-14.5-17v-11z"/>',
+}
 AFKOOP = {"geld": "geld", "materiaal": "materiaal", "invloed": "invloed", "tech-token": "T"}
 
 
@@ -63,7 +74,16 @@ def icoon(naam):
     return svg.replace("<svg ", '<svg aria-hidden="true" ', 1)
 
 
+def getalteken(soort, getal):
+    maat, y = (21, 25.6) if len(getal) == 1 else (17, 24.1)
+    return (f'<i class="getal"><svg role="img" aria-label="{soort} {getal}" viewBox="0 0 36 36">{GETALVORM[soort]}'
+            f'<text x="18" y="{y}" font-size="{maat}">{getal}</text></svg></i>')
+
+
 def symbool(naam):
+    soort, _, getal = naam.partition(":")
+    if soort in GETALVORM:
+        return getalteken(soort, getal)
     if naam in ZESHOEK:
         kleur, ico = ZESHOEK[naam]
         return f'<i class="hex" style="background:{kleur}">{icoon(ico)}</i>'
@@ -106,6 +126,31 @@ def blok(w):
     return uit
 
 
+def rand(w):
+    """Klasse en merkje voor een vak dat ook andere families raakt."""
+    return (" anderen", f'<span class="wieook">{icoon("anderen")}</span>') if w.get("anderen") else ("", "")
+
+
+def effectvak(klasse, ico, inhoud, anderen=("", "")):
+    strook = f'<span class="tijd">{icoon(ico)}</span>' if ico else ""
+    klassen = " ".join(x for x in ("effect", klasse, anderen[0].strip()) if x)
+    return f'<div class="{klassen}">{anderen[1]}{strook}<div>{inhoud}</div></div>'
+
+
+def effecten(w):
+    uit = ""
+    for vak in w.get("vakken", [w]):
+        klasse, ico, _ = MOMENTEN[vak.get("moment", "meteen")]
+        uit += effectvak(klasse, ico, blok(vak), rand(vak))
+    return uit
+
+
+def legenda_vakken():
+    delen = [(effectvak(k, ico, ""), t) for k, ico, t in MOMENTEN.values()]
+    delen.append((effectvak("", None, "", rand({"anderen": True})), "raakt ook andere families"))
+    return "".join(f"<span>{vak}{t}</span>" for vak, t in delen)
+
+
 def voorwaarde(tekst):
     if tekst in ("", "—"):
         return ""
@@ -139,7 +184,8 @@ def kaart(r, w, licht, donker, ico):
     lot = ""
     for soort in ("verval", "geschenk"):
         if soort in w:
-            lot = f'<div class="lot {soort}">{symbool(soort)}<div>{blok(w[soort])}</div></div>'
+            extra, merkje = rand(w[soort])
+            lot = f'<div class="lot {soort}{extra}">{merkje}{symbool(soort)}<div>{blok(w[soort])}</div></div>'
     merk = ""
     if r["factie"]:
         f_ico, f_kleur = FACTIES[r["factie"]]
@@ -149,7 +195,7 @@ def kaart(r, w, licht, donker, ico):
     return f"""<figure id="{r['id']}">
 <div class="kaart">{portret(r['id'], licht, donker)}
 <header style="background:{licht};color:{donker};box-shadow:inset 0 -3px 0 {donker},0 1px 0 #b39a5c">{icoon(ico)}<h3>{html.escape(r['naam'])}</h3>{voorwaarde(r['voorwaarde'])}<span class="prijs">{prijs(r['prijs'])}</span></header>
-{merk}<div class="panelen"><div class="effect">{blok(w)}</div><div class="onder"><div class="afkoop">{afkoop(r['afkoop'])}</div>{lot}</div></div></div>
+{merk}<div class="panelen">{effecten(w)}<div class="onder"><div class="afkoop">{afkoop(r['afkoop'])}</div>{lot}</div></div></div>
 <figcaption>{open_}{html.escape(volledig)}</figcaption></figure>"""
 
 
@@ -177,7 +223,7 @@ def main():
         groep = [r for c in categorieen for r in rijen if r["categorie"] == c]
         kaarten = "".join(kaart(r, weergave[r["id"]], licht, donker, categorieen[r["categorie"]]) for r in groep)
         delen.append(f'<section><h2 style="color:{donker}">{spoor} <span>{len(groep)} kaarten</span></h2><div class="raster">{kaarten}</div></section>')
-    legenda = "".join(f"<span>{symbool(n)}{t}</span>" for n, t in LEGENDA)
+    legenda = legenda_vakken() + "".join(f"<span>{symbool(n)}{t}</span>" for n, t in LEGENDA)
     stijl = (HIER / "kaarten.css").read_text(encoding="utf8")
     pagina = f"""<!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

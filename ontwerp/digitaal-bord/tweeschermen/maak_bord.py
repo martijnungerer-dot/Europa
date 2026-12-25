@@ -67,9 +67,8 @@ FACTIES = op_id("facties")
 
 
 def ontwikkelingskaart(r):
-    effect, *rest = re.split(r"\s*VERVAL\s*", r["effect"], maxsplit=1)
-    voet = rest[0] if rest else ""
-    positief = voet.startswith("(positief)")
+    effect = r["effect"]
+    positief = r["verval_soort"] == "geeft"
     tokens = leeg(r["tokens"])
     prijs = re.match(r"(\d+)(?: of (\d+) pop)?$", r["prijs"])
     return {
@@ -80,7 +79,7 @@ def ontwikkelingskaart(r):
         "faction": FACTIES[r["factie"]]["naam"] if r["factie"] else "",
         "effect": effect + (f" Tokens: {tokens}." if tokens else ""),
         "buyout": r["afkoop"], "footerType": "geschenk" if positief else "verval",
-        "footerText": re.sub(r"^(\(positief\))?:?\s*", "", voet),
+        "footerText": r["verval"],
     }
 
 

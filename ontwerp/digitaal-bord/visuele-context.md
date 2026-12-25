@@ -41,17 +41,17 @@ Je wilt een bord dat er aantrekkelijk en rustig uitziet, waarop het verhaal op d
 | Onderdeel | Verhaal | Hoe het eruitziet | Label |
 |---|---|---|---|
 | Markt: tijdlijn, pot, ontwikkelingskaarten | Bovenop het ijs, waar iedereen langskomt | Bijna wit, zonder versiering | Akkoord |
-| Facties | Vijf machten onder één grote koepel | Dunne blauwgroene koepellijn achter de vijf kaarten | Van jou |
-| Infrastructuur L1 tot L4 | De kolonie die van iedereen is | Een kleine koepel per level, met gangen ertussen | Van jou; de gangen en de koepel per level: akkoord |
-| Buitenrand van het bord | De ijslaag om de kolonie heen | IJs dat zacht overloopt in de kleur van de Dokring, geen harde lijn | Van jou |
+| Facties | Vijf machten onder één grote koepel | Dunne blauwgroene koepellijn die over de facties en de infrastructuur loopt | Van jou |
+| Infrastructuur L1 tot L4 | De kolonie die van iedereen is | Vier stroken, L1 tot L4, onder dezelfde grote koepel | Van jou (jouw bord, 23-12); vervangt de kleine koepel per level |
+| Buitenrand van het bord | De ijslaag om de kolonie heen | Licht ijs in dezelfde kleur als de Dokring, met een zachte overgang | Van jou |
 | Familiebord | Een eigen homestead onder water, los van de stad | Een eigen koepel met een vlag in de familiekleur | Van jou |
-| Grid | Steeds verder van huis | Dokring licht, Strategische Zone schemerblauw, Wilde Grens nachtblauw; de kaarten blijven wit | Akkoord |
-| Missie | Een bouwproject dat vaak een poort naar buiten is | Links het ijs, rechts het doel, met de bijdragen als stappen ernaartoe | Van jou; de uitwerking in stappen: voorstel |
+| Grid | Steeds verder van huis | Dokring licht en ijzig, net als de rand van het bord; Strategische Zone schemerblauw, Wilde Grens nachtblauw; de kaarten blijven wit | Akkoord |
+| Missie | Een bouwproject dat vaak een poort naar buiten is | Links het ijs, rechts het doel, met de bijdragen als stappen ernaartoe | Van jou; de uitwerking in stappen: akkoord |
 | Noodprotocol | De kolonie loopt onder | Een ondergelopen koepel vult zich met water | Voorstel |
 
 Het Noodprotocol heeft nog geen beeld, terwijl de regels al spreken van "ondergelopen" tegels. Een koepel die volloopt, laat in één blik zien dat de kolonie in gevaar is.
 
-**Hoofdbord**
+**Hoofdbord** (deze schets laat de sfeer zien; voor de indeling is jouw bord leidend)
 
 ![Schets van het hoofdbord](beeldverhaal/1-hoofdbord.png)
 
@@ -87,6 +87,7 @@ Zo blijft het spel licht en rustig, ook met 51 beelden. Dit zijn **voorstellen**
 - Alle portretten hebben dezelfde uitsnede (tot de heupen, met een rustig onderste deel voor de tekst), dezelfde lichtrichting en een eenvoudige achtergrond in de kleur van het spoor.
 - Vijf kaarten tonen geen enkele persoon: Contractarbeiders, Verstekelingen, Pioniersfamilie en Raadsdelegatie worden een groepje, Cryo-transport 'Aurora' een schip.
 - Het effect staat zoveel mogelijk in symbolen, met hoogstens een korte tekst (wens en symbolenkeuze van jou, 22-12). Alle 51 kaarten passen zo in de opmaak. Zie `kaarttekst-in-symbolen.md`.
+- De tint van het effectvak zegt wanneer het werkt: wit is meteen, lichtgrijs is deze generatie, donkerder grijs is blijvend. Een donkere rand met twee poppetjes betekent dat het ook andere families raakt (jouw keuze, 23-12).
 
 ## 4. Kleur, vorm en letter
 
@@ -103,15 +104,19 @@ Elke kleur heeft één taak, en elke betekenis heeft ook een vorm. De precieze w
 - **Vormen:** rond is iets dat je uitgeeft, een zeshoek is iets dat je ontwikkelt.
 - **Iconen:** eenvoudige lijntekeningen, allemaal even dik, leesbaar op 4 mm.
 - **Families:** passer, weegschaal, komeet, zuil en duif (akkoord).
-- **Facties:** drie poppetjes voor de Kolonistenraad en een geslepen diamant voor de Corporatie (van jou); een moersleutel voor het Technisch Gilde (akkoord); lamp en kompas voor de andere twee (nog niet bevestigd).
+- **Facties:** drie poppetjes voor de Kolonistenraad en een geslepen diamant voor de Corporatie (van jou); een moersleutel voor het Technisch Gilde, een lamp voor de Denktank en een kompas voor de Prospecteerders (akkoord).
 - **Letter:** Barlow, koppen in de smalle variant (akkoord). Je gaf aan hier geen gevoel bij te hebben, dus dit kan later nog veranderen.
 
 ## 5. Scherm en tafel
 
 Het uiterlijk is gelijk; alleen wat beweegt, verschilt. Een oplichtende rand op het scherm is op tafel een fiche of een markering.
 
-- **Scherm:** de families bovenaan, daaronder de missie, dan het hoofdbord links en het grid rechts met schuiven ertussen, en je kaarten onderin.
-- **Bediening:** aanwijzen geeft korte uitleg, klikken vergroot en dubbelklikken voert uit.
+- **Scherm: jouw bord is leidend** (23-12, zie `tweeschermen/`). Er zijn twee schermen naast elkaar: Kolonie links en Deep Space rechts. Van het andere scherm blijft een smalle strook in beeld; daarmee wissel je.
+- **Kolonie:** van boven naar beneden de missie, de tijdlijn met de pot, de markt, de facties, de infrastructuur en je eigen huis als balk onderaan. De tegenstanders staan links.
+- **Markt:** een schuivende lijn van negen ontwikkelingskaarten: drie klein om te bekijken en zes om te kopen. Dit loopt vooruit op de regels: `regels/` §14 kent nu nog negen gelijke kaarten, en het bord krijgt de lijn via PR 54.
+- **Deep Space:** Wilde Grens boven, Strategische Zone in het midden, Dokring onder. De tegenstanders staan rechts.
+- **Bediening:** klikken opent een klein venster, en de knop daarin voert de actie uit. Met de pijltjestoetsen of de strook wissel je van scherm.
+- **Nog geen plek:** je hand, beurt beëindigen, ongedaan maken en de wetagenda.
 - **Beweging:** kort, en alleen als er iets verandert.
 - **Tafel (voorstel):** kaarten van 63 × 88 mm, tegels van 50 × 50 mm en familieborden op A5.
 
@@ -127,20 +132,21 @@ Op deze punten spreekt het ontwerp zichzelf tegen. De adviezen zijn voorstellen.
 | Weegschaal dubbel | Hij staat voor Huis Orsini en voor de specialisatie Politici. | Opgelost op 22-12: Orsini houdt de weegschaal; Politici krijgen een ronde tafel met poppetjes eromheen (idee van jou). |
 | Iconen leken op elkaar | Invloed, technologie en Ingenieurs zagen er alle drie uit als een zonnetje. | Opgelost op 22-12: invloed is nu golven en technologie een chip. |
 | Moersleutel onleesbaar | Het symbool van het Technisch Gilde viel in losse streepjes uiteen. | Opgelost op 22-12: opnieuw getekend als één dichte vorm (akkoord). |
-| Missie als poort | Van de zes missies gaan alleen het Ganymedes-Akkoord en het Buitenringkonvooi duidelijk naar buiten. De andere vier spelen in de kolonie. | Eén opbouw voor alle missies: links het ijs, rechts het doel. De poort alleen bij missies die naar buiten gaan. |
-| Mockup loopt achter | De klikbare mockup heeft nog de oude, donkere kleuren. | Bijwerken zodra deze context klopt. |
+| Missie als poort | Van de zes missies gaan alleen het Ganymedes-Akkoord en het Buitenringkonvooi duidelijk naar buiten. De andere vier spelen in de kolonie. | Akkoord op 23-12: één opbouw voor alle missies, links het ijs, rechts het doel. De poort alleen bij missies die naar buiten gaan. |
+| Mockup liep achter | De klikbare mockup had nog de oude, donkere kleuren. | Opgelost op 23-12: vervangen door jouw bord in twee schermen. |
+| Kopband van de ontwikkelingskaart | Op jouw bord stond de specialisatie in de kopband en de naam onderaan. Op de kaart die je op 22-12 koos, staat de naam in de kopband en vervalt de specialisatie. | Gekozen op 23-12: ook op het bord de naam in de kopband. Kleur en symbool vertellen de specialisatie al. |
 
-## 7. Nog te kiezen
+## 7. Gekozen op 23-12
 
-De eerste vraag bepaalt het meest hoe de kaarten eruit gaan zien.
+Alle vijf de punten zijn op 23-12 door Martijn gekozen.
 
-1. **Wie of wat maakt de portretten?** Een beeld-AI is snel en goedkoop, een tekenaar geeft meer eenheid en eigenheid maar kost meer. Advies: nog twee proefportretten met een beeld-AI (Kesh en Voss) om te zien of het één reeks wordt, en pas daarna kiezen wie de rest maakt. De opdracht daarvoor staat klaar in `portretten-proefopdracht.md`.
-2. **Klopt de opbouw van de missie?** Zie het advies in paragraaf 6.
-3. **Zijn lamp en kompas goed** voor Denktank en Prospecteerders? Advies: ja.
-4. **Is de buitenrand licht of donker?** Je noemde eerst de donkerheid van de ruimte en later de kleur van de Dokring. Dit document volgt het laatste: licht.
-5. **Mag het generatieschip naar "Goede ideeën"?** Het staat nog nergens in de regels. Advies: ja.
+1. **Portretten: gekozen (23-12).** Martijn fotografeert familie, vrienden en mensen die graag in het spel willen, en maakt daar met een beeld-AI de portretten van. Eerst één proef met één persoon, om te zien of die herkenbaar blijft en bij Dietz past. Werkwijze: `portretten-proefopdracht.md`.
+2. **Opbouw van de missie: akkoord (23-12).** Eén opbouw voor alle missies, zie paragraaf 6.
+3. **Lamp en kompas: akkoord (23-12)** voor Denktank en Prospecteerders.
+4. **Buitenrand: licht (23-12).** De Dokring krijgt dezelfde kleur als de rand van het bord, met een ijzige achtergrond. Zo loopt het bord over in de ruimte.
+5. **Generatieschip: naar "Goede ideeën" (23-12).** Het was Martijns eerste idee voor het spel: een kolonie op Europa die materialen levert voor generatieschepen die rond Jupiter worden gebouwd.
 
-Wat je wilt overnemen van de kaart en de iconen die in Elyx zijn gemaakt, is een aparte vraag die nog loopt.
+Uit het werk in Elyx hoeft niets meer mee: alle iconen daarvan staan al in onze eigen set, een deel in een nieuwere versie (23-12).
 
 ## 8. Korte briefing voor elke nieuwe opdracht
 

@@ -10,7 +10,7 @@ De gemeenschapspot is de collectieve schatkist van de kolonie; de stand is altij
 
 - **Rendabele infrastructuur** — maximaal 20% van de tegels sluist een deel van activatiekosten door.
 
-- **Spelers** — missiekaart-bijdragen, afkoop van ontwikkelingskaarten (afkoopgeld vloeit in de pot, §14) en ruil (1× per biedfase; invloed die de pot ingaat, gaat verloren).
+- **Spelers** — missiekaart-bijdragen, afkoop van ontwikkelingskaarten (afkoopgeld vloeit in de pot, §14), het verval van enkele personages (alleen als de kaart "aan de pot" zegt, §14, GEWIJZIGD 24-12-2026) en ruil (1× per biedfase; invloed die de pot ingaat, gaat verloren).
 
 **Uitgaven (onderhoud per statusfase)**
 
