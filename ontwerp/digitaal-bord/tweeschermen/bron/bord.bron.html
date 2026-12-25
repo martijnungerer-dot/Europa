@@ -115,12 +115,10 @@
     }
 
     .handkaart {
-      transform: rotate(var(--hoek));
-      transform-origin: 50% 120%;
       transition: transform 0.18s ease;
     }
     .handkaart:hover {
-      transform: rotate(0deg) translateY(-72px) scale(1.12);
+      transform: translateY(-62px);
       z-index: 20 !important;
     }
 
@@ -379,12 +377,12 @@
           </div>
 
           <!-- Enginekaarten en andere zaken -->
-          <div class="w-[270px] shrink-0 px-3 py-2 flex flex-col border-r border-slate-200 relative z-10">
+          <div class="w-[236px] shrink-0 px-3 py-2 flex flex-col border-r border-slate-200 relative z-10">
             <div class="flex items-center justify-between">
-              <span class="font-cond font-bold text-[10px] uppercase tracking-widest text-slate-400">Enginekaarten en meer</span>
+              <span class="font-cond font-bold text-[10px] uppercase tracking-widest text-slate-400">Eigen kaarten</span>
               <button onclick="openPopup('bezit')" class="text-[10px] font-semibold text-slate-600 underline decoration-dotted">alles bekijken ›</button>
             </div>
-            <div class="flex-1 flex items-stretch gap-1.5 mt-1 min-h-0" id="halden-engine"></div>
+            <div class="flex-1 flex items-stretch gap-2 mt-1 min-h-0" id="halden-engine"></div>
           </div>
 
           <!-- Beurtknoppen -->
@@ -614,7 +612,9 @@
           { id: 'iv2', naam: 'Noodherstel', moment: 'Infrastructuur', effect: 'Herstel direct 1 ondergelopen tegel.' },
           { id: 'iv3', naam: 'Nieuwe Grens', moment: 'Ontdekken', effect: 'Ontdek een hemellichaam. Niemand claimt het.' }
         ],
-        engine: [{ naam: 'Efficiënte Aandrijving', effect: '1 geld korting per aankoop op de Scheepswerf.' }],
+        engine: [{ naam: 'Efficiënte Aandrijving', effect: '1 geld korting per aankoop op de Scheepswerf.' },
+          { naam: 'Industriële Extractie', effect: 'Elke claim van je vloten levert 2 geld extra.' },
+          { naam: 'Predictive Analysis', effect: 'Bekijk de bovenste ontwikkelingskaart vóór aankoop.' }],
         personen: []
       }),
       opponents: [
@@ -825,6 +825,14 @@
       renderAll();
       showToast('Beurt beëindigd. Dit bord kent nog geen beurten; de stand blijft staan.');
     }
+    // Sleep een handkaart op een andere om hem op die plek te leggen
+    function verplaatsHandkaart(id, opId) {
+      const hand = state.halden.hand, van = hand.findIndex(x => x.id === id), naar = hand.findIndex(x => x.id === opId);
+      if (van < 0 || naar < 0 || van === naar) return;
+      hand.splice(naar, 0, hand.splice(van, 1)[0]);
+      renderAll();
+    }
+
     function speelHandkaart(id) {
       const h = state.halden, k = h.hand.find(x => x.id === id);
       if (!k) return;
@@ -1015,37 +1023,43 @@
         </button>
       `).join('');
 
-      // Hand als waaier: de kaarten overlappen, zakken weg in de onderrand en komen omhoog bij aanwijzen
+      // Hand rechtop als tabbladen: van elke kaart steekt de bovenkant uit de onderrand, aanwijzen haalt hem omhoog
       document.getElementById('halden-hand-teller').textContent = `${h.hand.length} van ${HANDLIMIET}`;
-      const stap = Math.min(66, 150 / Math.max(1, h.hand.length - 1));
-      document.getElementById('halden-hand').innerHTML = h.hand.map((k, i) => {
-        const m = (h.hand.length - 1) / 2, hoek = (i - m) * Math.min(7, 20 / Math.max(1, h.hand.length - 1)), zak = Math.abs(i - m) * 7;
-        return `
-        <div onclick="openPopup('handkaart', '${k.id}')" class="handkaart absolute w-[104px] h-[150px] rounded-xl border border-slate-400/80 bg-white shadow-lg overflow-hidden flex flex-col cursor-pointer"
-          style="left:calc(50% - 52px + ${(i - m) * stap}px); top:${-8 + zak}px; --hoek:${hoek}deg; z-index:${i + 1}">
+      const breedte = document.getElementById('halden-hand').clientWidth || 300;
+      const stap = Math.min(110, (breedte - 104) / Math.max(1, h.hand.length - 1));
+      document.getElementById('halden-hand').innerHTML = h.hand.map((k, i) => `
+        <div onclick="openPopup('handkaart', '${k.id}')" draggable="true" title="Sleep om je hand te ordenen"
+          ondragstart="event.dataTransfer.setData('text/hand', '${k.id}'); event.dataTransfer.effectAllowed = 'move'"
+          ondragover="event.preventDefault()" ondrop="event.preventDefault(); verplaatsHandkaart(event.dataTransfer.getData('text/hand'), '${k.id}')"
+          class="handkaart absolute w-[104px] h-[150px] rounded-t-xl rounded-b-md border border-slate-400/80 bg-white shadow-md overflow-hidden flex flex-col cursor-pointer"
+          style="left:${i * stap}px; top:6px; z-index:${i + 1}">
           <div class="px-2 py-1 flex items-center gap-1 text-[10px] font-bold border-b border-black/10" style="background:#f0dbe5;color:#86365e">${icoon('invloed', 11)}<span class="truncate">${k.naam}</span></div>
           <div class="h-[50px] shrink-0" style="background:${INVLOEDBEELD}"></div>
           <div class="px-2 py-1.5 flex-1">
             <div class="text-[9px] font-bold uppercase tracking-wide text-slate-500">${k.moment}</div>
             <div class="text-[10px] text-slate-800 leading-tight mt-0.5">${k.effect}</div>
           </div>
-        </div>`;
-      }).join('');
+        </div>`).join('');
 
-      // Enginekaarten en de personen die je deze generatie kocht
-      const eigen = [...h.engine.map(e => ({ kop: 'Engine', naam: e.naam, regel: e.effect, bg: '#d6ebf4', fg: '#1d6a8c' })),
-        ...h.personen.map(c => ({ kop: 'Persoon', naam: c.name, regel: 'Deze generatie', bg: SPEC_COLORS[c.track].bg, fg: SPEC_COLORS[c.track].fg }))];
-      const toon = eigen.length > 3 ? eigen.slice(0, 2) : eigen;
-      document.getElementById('halden-engine').innerHTML = toon.map(k => `
-        <div onclick="openPopup('bezit')" class="card-tactile cursor-pointer flex-1 max-w-[112px] min-w-0 rounded-lg border border-slate-300/90 overflow-hidden flex flex-col bg-white">
-          <div class="px-1.5 py-0.5 text-[9px] font-bold truncate border-b border-black/10" style="background:${k.bg};color:${k.fg}">${k.kop}</div>
-          <div class="px-1.5 py-1 flex-1 flex flex-col justify-between min-h-0">
-            <div class="font-cond font-bold text-[11px] text-slate-900 leading-tight">${k.naam}</div>
-            <div class="text-[9px] text-slate-600 leading-tight line-clamp-2">${k.regel}</div>
+      // Enginekaarten en gekochte personen: twee stapels, van elke kaart blijft de kopregel zichtbaar
+      const stapel = (titel, kaarten, bg, fg) => {
+        const toon = kaarten.slice(-4), meer = kaarten.length - toon.length;
+        return `
+        <div onclick="openPopup('bezit')" class="flex-1 min-w-0 flex flex-col cursor-pointer">
+          <div class="flex items-center justify-between text-[9px] font-bold uppercase tracking-wide text-slate-500"><span>${titel}</span><span>${kaarten.length}</span></div>
+          <div class="flex-1 relative mt-0.5">
+            ${toon.length ? toon.map((k, i) => `
+              <div class="stapelkaart absolute left-0 right-0 h-[64px] rounded-lg border border-slate-300/90 bg-white shadow-sm overflow-hidden" style="top:${i * 15}px; z-index:${i + 1}">
+                <div class="px-1.5 py-0.5 text-[9px] font-bold truncate border-b border-black/10" style="background:${k.bg || bg};color:${k.fg || fg}">${k.naam}</div>
+                <div class="px-1.5 py-1 text-[9px] text-slate-600 leading-tight line-clamp-3">${k.regel}</div>
+              </div>`).join('') : '<div class="absolute inset-0 rounded-lg border border-dashed border-slate-300"></div>'}
+            ${meer > 0 ? `<span class="absolute -top-0.5 right-1 z-10 px-1 rounded bg-slate-700 text-white text-[9px] font-bold">+${meer}</span>` : ''}
           </div>
-        </div>`).join('')
-        + (eigen.length > 3 ? `<button onclick="openPopup('bezit')" class="flex-1 max-w-[112px] min-w-0 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 font-cond font-bold text-sm text-slate-600">+${eigen.length - 2}</button>`
-          : Array.from({ length: 3 - eigen.length }, () => '<div class="flex-1 max-w-[112px] min-w-0 rounded-lg border border-dashed border-slate-300"></div>').join(''));
+        </div>`;
+      };
+      document.getElementById('halden-engine').innerHTML =
+        stapel('Engine', h.engine.map(e => ({ naam: e.naam, regel: e.effect })), '#d6ebf4', '#1d6a8c') +
+        stapel('Personen', h.personen.map(c => ({ naam: c.name, regel: 'Deze generatie', bg: SPEC_COLORS[c.track].bg, fg: SPEC_COLORS[c.track].fg })), '#f3e7bd', '#7d6110');
       document.getElementById('undo-btn').disabled = !historie.length;
 
       // Interactieve zeshoek-sporen (0-9, gouden drempels op 4, 6, 8 en de top)

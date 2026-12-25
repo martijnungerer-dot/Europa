@@ -52,9 +52,9 @@ Het uiterlijk volgt het prototype zo precies mogelijk (wens van Martijn, 23-12-2
 
 ## Balk van het eigen huis
 
-Ingedeeld op verzoek van Martijn (24-12-2026): huisnaam en VP, middelen met de familie-eigenschap, de vier sporen onder elkaar, de hand met invloedskaarten als waaier, enginekaarten en gekochte personen, en de knoppen "Beurt beëindigen" en "Ongedaan maken".
+Ingedeeld op verzoek van Martijn (24-12-2026): huisnaam en VP, middelen met de familie-eigenschap, de vier sporen onder elkaar, de hand met invloedskaarten rechtop als tabbladen (25-12: geen waaier; slepen om te ordenen), twee stapels voor enginekaarten en gekochte personen, en de knoppen "Beurt beëindigen" en "Ongedaan maken".
 
-- De hand en de enginekaart zijn voorbeelden: de invloedskaarten zijn nog niet uitgeschreven (§14). Een gekochte persoon verschijnt wel echt bij "Enginekaarten en meer".
+- De hand en de enginekaarten zijn voorbeelden: de invloedskaarten zijn nog niet uitgeschreven (§14). Een gekochte persoon verschijnt wel echt bij "Enginekaarten en meer".
 - Ongedaan maken gaat stap voor stap terug, tot het moment waarop er nieuwe informatie kwam (een kaart van een stapel) of de beurt is beëindigd.
 - "Beurt beëindigen" doet verder nog niets: het bord kent geen beurten.
 
