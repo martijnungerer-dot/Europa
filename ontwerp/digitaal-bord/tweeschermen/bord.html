@@ -812,11 +812,17 @@
     const INVLOEDBEELD = 'radial-gradient(circle at 60% 30%, #f0a9cf 0%, #7a2c55 50%, #2a1730 100%)';
     let historie = [], vorigeStand = null;
     const standNu = () => JSON.stringify({ ...state, logs: null, screen: 0 });
-    function geenTerug() { historie = []; vorigeStand = null; }
+    function toonOngedaan() { const k = document.getElementById('undo-btn'); if (k) k.disabled = !historie.length; }
+    // Het nieuwe beginpunt is de stand zodra de lopende actie klaar is
+    function geenTerug() {
+      historie = []; vorigeStand = null; toonOngedaan();
+      queueMicrotask(() => { if (!vorigeStand) vorigeStand = standNu(); });
+    }
     function onthoudStand() {
       const nu = standNu();
       if (vorigeStand && nu !== vorigeStand) historie.push(vorigeStand);
       vorigeStand = nu;
+      toonOngedaan();
     }
     function ongedaanMaken() {
       if (!historie.length) return;
@@ -1067,7 +1073,6 @@
       document.getElementById('halden-engine').innerHTML =
         stapel('Engine', h.engine.map(e => ({ naam: e.naam, regel: e.effect })), '#d6ebf4', '#1d6a8c') +
         stapel('Personen', h.personen.map(c => ({ naam: c.name, regel: 'Deze generatie', bg: SPEC_COLORS[c.track].bg, fg: SPEC_COLORS[c.track].fg })), '#f3e7bd', '#7d6110');
-      document.getElementById('undo-btn').disabled = !historie.length;
 
       // Interactieve zeshoek-sporen (0-9, gouden drempels op 4, 6, 8 en de top)
       const drempels = k => [4, 6, 8, SPOORMAX[k]];
@@ -1106,6 +1111,7 @@
     }
 
     function renderDeepSpace() {
+      onthoudStand();
       const sf = document.getElementById('starfield');
       if (!sf.dataset.ready) {
         let stars = '';
@@ -2073,6 +2079,7 @@
 
     function cancelDraw() {
       state.pendingDraw = null;
+      geenTerug();
       renderDeepSpace();
     }
 
