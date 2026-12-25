@@ -42,6 +42,8 @@ export class Motor {
       const keuze = vraag.opties.find((o) => zelfde(o, zet.keuze));
       if (keuze === undefined) throw new Regelfout("Die keuze kan niet");
       beantwoordVraag(tafel, keuze);
+      // De keuze van een tegenstander in jouw beurt is nieuwe informatie; terugdraaien mag dan niet meer.
+      if (staat.beurt && staat.beurt.speler !== vraag.speler) tafel.onthuld = true;
     } else {
       if (zet.soort === "antwoord") throw new Regelfout("Er staat geen vraag open");
       voerBeurtzetUit(tafel, zet);
@@ -51,16 +53,19 @@ export class Motor {
 
   /** De staat zoals deze speler hem mag zien. */
   zicht(staat: Staat, kijker: string): Zicht {
-    const { zaad: _z, toeval: _t, stappen: _s, ontwikkelstapel, eventdecks, missiestapel, families, ...open } = structuredClone(staat);
+    const { zaad: _z, toeval: _t, stappen: _s, ontwikkelstapel, eventdecks, missiestapel, laagdecks, families, vraag, ...open } = structuredClone(staat);
     return {
       ...open,
       ontwikkelstapel: ontwikkelstapel.length,
       eventdecks: Object.fromEntries(Object.entries(eventdecks).map(([deck, kaarten]) => [deck, kaarten.length])),
       missiestapel: missiestapel.length,
+      laagdecks: { "2": laagdecks["2"].length, "3": laagdecks["3"].length },
+      vraag: vraag?.geheim && vraag.speler !== kijker ? { ...vraag, opties: [] } : vraag,
       families: Object.fromEntries(
         Object.entries(families).map(([id, familie]) => {
           const geheim = id !== kijker && !staat.biedingenOpen;
-          return [id, { ...familie, biedingen: familie.biedingen.map((b) => (geheim ? { factie: null, munt: b.munt } : b)) }];
+          const verkenning = familie.verkenning.map((k) => (id === kijker ? k : { ...k, kaart: null }));
+          return [id, { ...familie, verkenning, biedingen: familie.biedingen.map((b) => (geheim ? { factie: null, munt: b.munt } : b)) }];
         }),
       ),
     };
@@ -75,5 +80,5 @@ export class Motor {
 function zelfde(a: unknown, b: unknown): boolean {
   if (typeof a !== "object" || typeof b !== "object" || !a || !b) return a === b;
   const [x, y] = [a as Record<string, unknown>, b as Record<string, unknown>];
-  return Object.keys({ ...x, ...y }).every((k) => x[k] === y[k]);
+  return Object.keys({ ...x, ...y }).every((k) => zelfde(x[k], y[k]));
 }
