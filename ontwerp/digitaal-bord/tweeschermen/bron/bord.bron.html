@@ -104,6 +104,34 @@
     }
 
     /* Zeshoek-vorm */
+    /* Familiebord */
+    .fb { max-height: 86vh; overflow: auto; color: #14202c; }
+    .fb-kop { display: flex; align-items: center; gap: 8px 14px; padding: 12px 18px; color: #fff; }
+    .fb-huis { white-space: nowrap; font-size: 26px; font-weight: 700; line-height: 1; }
+    .fb-rol { font-size: 15px; font-weight: 500; }
+    .fb-eenmalig { display: flex; flex: 0 1 auto; min-width: 0; max-width: 580px; line-height: 1.2; align-items: center; gap: 8px; padding: 5px 8px 5px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.16); font-size: 14px; font-weight: 500; }
+    .fb-eenmalig b { white-space: nowrap; }
+    .fb-vak { flex: none; width: 24px; height: 24px; border: 2px dashed #fff; border-radius: 6px; display: grid; place-items: center; font-weight: 800; }
+    .fb-middelen { display: flex; gap: 8px; margin-left: auto; }
+    .fb-middel { display: flex; align-items: center; gap: 5px; padding: 3px 12px 3px 6px; border-radius: 20px; background: #fff; color: #14202c; font-size: 20px; font-weight: 700; }
+    .fb-sporen { min-width: 900px; padding: 20px 18px 12px; }
+    .fb-spoor { display: grid; grid-template-columns: 150px repeat(10, 1fr); margin-bottom: 4px; }
+    .fb-naam { display: flex; align-items: center; gap: 9px; height: 64px; font-size: 16px; font-weight: 600; }
+    .fb-naam .hex-badge { display: grid; place-items: center; width: 36px; height: 32px; background: var(--k); color: #fff; }
+    .fb-stap { text-align: center; }
+    .fb-hex, .fb-hex > div { clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+    .fb-hex { width: 74px; height: 64px; margin: auto; padding: 2px; background: #c7d3dd; }
+    .fb-hex > div { display: flex; align-items: center; justify-content: center; gap: 1px; width: 100%; height: 100%; background: #fff; color: #66788a; font-size: 18px; font-weight: 600; white-space: pre; }
+    .fb-dubbel { display: flex; align-items: center; gap: 4px; font-size: 16px; }
+    .fb-dubbel > span { display: flex; align-items: center; }
+    .fb-op .fb-hex, .fb-op .fb-hex > div { background: var(--k); }
+    .fb-op .fb-hex > div { color: #fff; }
+    .fb-nu .fb-hex { padding: 5px; background: #14202c; }
+    .fb-nr { font-size: 14px; line-height: 18px; color: #5b6f80; }
+    .fb-nu .fb-nr { color: #14202c; font-weight: 700; }
+    .fb-vp { height: 20px; font-size: 14px; line-height: 20px; font-weight: 600; color: #66788a; }
+    .fb-vp.fb-aan { color: #7f5609; }
+
     .hex-badge {
       clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
     }
@@ -344,7 +372,8 @@
           </svg>
 
           <!-- Links: Huisnaam & VP -->
-          <div class="w-[150px] shrink-0 bg-[#1d6a8c] text-white px-3.5 py-2.5 flex flex-col justify-between relative z-10 rounded-l-[14px]">
+          <div role="button" tabindex="0" title="Open je familiebord" onclick="openPopup('familiebord')" onkeydown="if (event.key === 'Enter') openPopup('familiebord')"
+            class="w-[150px] shrink-0 bg-[#1d6a8c] text-white px-3.5 py-2.5 flex flex-col justify-between relative z-10 rounded-l-[14px] cursor-pointer">
             <div>
               <div class="font-cond font-bold text-[10px] uppercase tracking-widest text-sky-200">Eigen Homestead</div>
               <div class="font-cond font-extrabold text-lg leading-tight">Huis Halden</div>
@@ -1103,6 +1132,54 @@
       }
     }
 
+    // ---- Familiebord (venster achter een klik op je huisnaam) ----
+    // Wat elke stap van een spoor oplevert: regels/ §3, §10, §11 en §15
+    const vlootteken = n => icoon('vloot', 18) + n;
+    const reachteken = n => icoon('reach', 16) + n;
+    const dubbel = (a, b) => `<span class="fb-dubbel">${a}<span>${b}</span></span>`;
+    const SPOREN = [
+      { k: 'G', naam: 'Geld', icoon: 'geld', stap: Object.fromEntries([1, 2, 4, 6, 9, 12, 14, 16, 18].map((geld, i) => [i + 1, `+${geld}`])) },
+      { k: 'T', naam: 'Technologie', icoon: 'tech', stap: { 1: 'L1', 2: icoon('fiche', 20), 3: dubbel('L2', reachteken(2)), 5: icoon('upgrade', 20), 6: dubbel('L3', reachteken(3)), 8: '2×' + icoon('upgrade', 20), 9: 'L4' } },
+      // Op D2 en D4 geldt het getal voor Reach en voor het aantal vloten
+      { k: 'D', naam: 'Deep Space', icoon: 'deepspace', stap: { 2: icoon('reach', 18) + vlootteken(2), 4: icoon('reach', 18) + vlootteken(3), 7: vlootteken(4), 10: vlootteken(5) } },
+      { k: 'I', naam: 'Invloed', icoon: 'invloed', stap: { 3: vlootteken(2), 6: vlootteken(3), 8: vlootteken(4), 10: vlootteken(5) } }
+    ];
+
+    function familiebordHTML() {
+      const h = state.halden;
+      const middelen = [
+        ['geld', h.geld, '#7f5609'], ['materiaal', h.materialen, '#4d6478'], ['populatie', h.populatie, '#14202c'],
+        ['invloed', h.invloed, '#86365e'], ['legitimiteit', h.legitimiteit, '#2f6f8a']
+      ].map(([naam, aantal, kleur]) => `<span class="fb-middel"><span style="color:${kleur}">${icoon(naam, 24)}</span>${aantal}</span>`).join('');
+
+      const sporen = SPOREN.map(({ k, naam, icoon: teken, stap }) => {
+        const nu = h.tracks[k];
+        const punten = { 4: 1, 6: 2, 8: 3, [SPOORMAX[k]]: 4 };
+        const behaald = Math.max(0, ...Object.keys(punten).map(Number).filter(n => n <= nu));
+        const stappen = Array.from({ length: SPOORMAX[k] }, (_, i) => i + 1).map(n => `
+          <div class="fb-stap ${n <= nu ? 'fb-op' : ''} ${n === nu ? 'fb-nu' : ''}">
+            <div class="fb-hex"><div>${stap[n] || ''}</div></div>
+            <div class="fb-nr">${n}</div>
+            <div class="fb-vp ${n === behaald ? 'fb-aan' : ''}">${punten[n] ? `★ ${punten[n]}` : ''}</div>
+          </div>`).join('');
+        return `
+          <div class="fb-spoor" style="--k:${SPEC_COLORS[k].fg}">
+            <div class="fb-naam"><span class="hex-badge">${icoon(teken, 20)}</span>${naam}</div>${stappen}
+          </div>`;
+      }).join('');
+
+      return `
+        <div class="fb rounded-2xl bg-white shadow-2xl overflow-hidden font-cond">
+          <div class="fb-kop" style="background:${h.color}">
+            <span class="fb-huis">${h.name}</span><span class="fb-rol">${h.role}</span>
+            <span class="fb-eenmalig"><b>1× per spel</b><span>${h.ability.replace(/^Eenmalig: |\.$/g, '')}</span><span class="fb-vak">${h.abilityUsed ? '✕' : ''}</span></span>
+            <span class="fb-middelen">${middelen}</span>
+            <button onclick="closePopup()" title="Sluiten" class="w-7 h-7 rounded-full bg-white/20 hover:bg-white/35 text-white text-xs font-bold flex items-center justify-center transition">✕</button>
+          </div>
+          <div class="fb-sporen">${sporen}</div>
+        </div>`;
+    }
+
     function renderDeepSpace() {
       onthoudStand();
       const sf = document.getElementById('starfield');
@@ -1221,7 +1298,7 @@
     // =========================================================
     function openPopup(type, id = null) {
       const cardEl = document.getElementById('popup-card');
-      cardEl.className = `w-full ${type === 'opponent' ? 'max-w-[1080px]' : 'max-w-[420px]'} max-h-[86vh] flex flex-col relative`;
+      cardEl.className = `w-full ${{ opponent: 'max-w-[1080px]', familiebord: 'max-w-[1360px]' }[type] || 'max-w-[420px]'} max-h-[86vh] flex flex-col relative`;
       let html = '';
 
       if (type === 'card') {
@@ -1346,6 +1423,8 @@
             </div>
           </div>
         `;
+      } else if (type === 'familiebord') {
+        html = familiebordHTML();
       } else if (type === 'opponent') {
         const o = state.opponents.find(x => x.id === id);
         if (!o) return;
@@ -1605,7 +1684,7 @@
             <div class="p-4 space-y-2 text-xs text-slate-700">
               <p><strong>Wisselen tussen Kolonie & Deep Space:</strong> Klik op de smalle zijstrook rechts/links of gebruik de pijltjestoetsen <kbd class="px-1 bg-slate-200 rounded">←</kbd> / <kbd class="px-1 bg-slate-200 rounded">→</kbd>.</p>
               <p><strong>Vergroten:</strong> Klik op een losse kaart, factie, infrastructuurtegel, tegenstander of hemellichaam om alleen dat element te openen.</p>
-              <p><strong>Huis Halden:</strong> Pas middelen direct onderaan aan (klik +1, rechtsklik -1) en klik op zeshoeken om je sporen te verzetten.</p>
+              <p><strong>Huis Halden:</strong> Pas middelen direct onderaan aan (klik +1, rechtsklik -1) en klik op zeshoeken om je sporen te verzetten. Klik op je huisnaam om je familiebord te openen.</p>
               <p><strong>Vloot bewegen:</strong> Klik op een kaart met je vloot en kies Beweeg vloot. Groene vakjes zijn bereikbaar. Eindig je op een leeg vakje, dan ontdek je de bovenste kaart van dat laagdeck.</p>
               <p><strong>Voorbeeldstand:</strong> kaarten en prijzen zijn echt; middelen, sporen en vloten zijn verzonnen. Kaarteffecten en gevechten voert dit bord nog niet uit.</p>
             </div>
