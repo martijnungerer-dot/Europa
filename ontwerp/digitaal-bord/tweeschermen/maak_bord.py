@@ -25,7 +25,7 @@ TOKEN = {"Tech": "T", "Deep Space": "D", "Invloed": "I"}
 # Voorbeeldstand: wat er open ligt
 # Symbool in de kopband, gelijk aan kaarten/maak_kaarten.py
 KOPSYMBOOL = {"Magnaten": "geld", "Ingenieurs": "tandwiel", "Wetenschappers": "kolf", "Kapiteins & Piraten": "anker",
-              "Commandanten": "zwaarden", "Politici": "tafel", "Diplomaten": "envelop", "Kolonisten": "huis"}
+              "Commandanten": "helm", "Politici": "tafel", "Diplomaten": "envelop", "Kolonisten": "huis"}
 # De schuivende lijn, van plek 1 (nieuwste, alleen bekijken) tot plek 9 (valt er als eerste af)
 MARKT = ["OK-systeemarchitect", "OK-pioniersfamilie", "OK-hoofd-onderhoud",
          "OK-laboratoriumhoofd-dietz", "OK-investeerder-solari", "OK-admiraal-thessaly",
