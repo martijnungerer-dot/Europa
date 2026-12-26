@@ -2207,6 +2207,8 @@
       }, 650);
     });
     document.addEventListener('mousedown', verbergUitleg);
+    document.documentElement.addEventListener('mouseleave', verbergUitleg);
+    window.addEventListener('blur', verbergUitleg);
     document.addEventListener('scroll', verbergUitleg, true);
 
     window.onload = function () {
