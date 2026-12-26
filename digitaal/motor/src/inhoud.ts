@@ -1,5 +1,5 @@
 import { leesCsv, type Rij } from "./csv.ts";
-import { leesOpbrengst, leesVerval, type Baat, type Spoor, type Verval } from "./opbrengst.ts";
+import { leesBaat, leesOpbrengst, leesVerval, type Baat, type Spoor, type Verval } from "./opbrengst.ts";
 
 export type Voorwaarde = Partial<Record<Spoor | "legitimiteit", number>>;
 
@@ -63,6 +63,42 @@ export interface Familiebord {
   naam: string;
   starttekst: string;
   startbonus: Baat[] | null;
+  /** Eén keer per spel +1 snelheid bij een gridactie. */
+  snelheid: boolean;
+}
+
+export type Richting = "N" | "NO" | "O" | "ZO" | "Z" | "ZW" | "W" | "NW";
+const RICHTINGEN: Richting[] = ["N", "NO", "O", "ZO", "Z", "ZW", "W", "NW"];
+
+/** De unieke bonus van een hemellichaam in laag 3. */
+export type Laagbonus = "aanschaf" | "bod" | "gridactie" | "invloedskaart" | "schip";
+const LAAGBONUS: Record<string, Laagbonus> = {
+  "+1 persoonlijke infrastructuuraankoop in stap 7 van deze statusfase": "aanschaf",
+  "volgende generatie één factiebod van 1 zonder hoofdactie": "bod",
+  "volgende generatie één extra gridactie in ronde 1": "gridactie",
+  "trek direct 1 extra invloedskaart (handlimiet 5 blijft)": "invloedskaart",
+  "neem gratis 1 basisschip (2-1 of 1-2), dat de volgende generatie in de Dokring komt": "schip",
+};
+
+export interface Hemellichaam {
+  id: string;
+  /** Laag 1 is de Dokring. */
+  laag: 1 | 2 | 3;
+  soort: "hemellichaam" | "safe haven" | "non-kaart";
+  naam: string;
+  links: Baat[];
+  /** Delen van de opbrengst die de motor nog niet kan uitvoeren. */
+  open: string[];
+  bonus: Laagbonus | null;
+  vp: number;
+  potwaarde: number;
+  /** Actieve hyperlanes als de kaart rechtop ligt. */
+  lanes: Richting[];
+  verval: string;
+  /** De factie die geraakt wordt bij factiegebonden verval. */
+  factie: string | null;
+  afkoop: number;
+  effecttekst: string;
 }
 
 export interface Factie {
@@ -77,6 +113,7 @@ export interface Inhoud {
   missies: Missie[];
   facties: Factie[];
   families: Familiebord[];
+  hemellichamen: Map<string, Hemellichaam>;
 }
 
 export const BESTANDEN = [
@@ -87,6 +124,7 @@ export const BESTANDEN = [
   "missiechassis.csv",
   "facties.csv",
   "familieborden.csv",
+  "hemellichamen.csv",
 ] as const;
 
 export function leesVoorwaarde(tekst: string): Voorwaarde {
@@ -190,6 +228,36 @@ function leesMissie(rij: Rij, chassis: Map<string, Rij>): Missie {
   };
 }
 
+function leesHemellichaam(rij: Rij): Hemellichaam {
+  const id = rij.id!;
+  const laag = ({ Dokring: 1, "Laag 2": 2, "Laag 3": 3 } as const)[rij.deck as "Dokring"];
+  const soort = rij.soort as Hemellichaam["soort"];
+  if (!laag || !["hemellichaam", "safe haven", "non-kaart"].includes(soort)) throw new Error(`Onbekend deck of soort bij ${id}`);
+  const [links, bonustekst] = rij.links!.split("; bonus: ");
+  const bonus = bonustekst ? LAAGBONUS[bonustekst] : null;
+  if (bonus === undefined) throw new Error(`Onleesbare bonus bij ${id}: "${bonustekst}"`);
+  // Wie een hemellichaam claimt, kiest daar niet voor per deel: wat leesbaar is krijgt hij, de rest blijft open.
+  const delen = links === "" ? [] : links!.split(" + ").map((tekst) => ({ tekst, baat: leesBaat(tekst) }));
+  const lanes = rij.hyperlanes_open === "Alle 8" ? RICHTINGEN : rij.hyperlanes_open!.split(", ").filter(Boolean);
+  if (!lanes.every((r) => RICHTINGEN.includes(r as Richting))) throw new Error(`Onleesbare hyperlanes bij ${id}`);
+  return {
+    id,
+    laag,
+    soort,
+    naam: rij.naam!,
+    links: delen.flatMap(({ baat }) => baat ?? []),
+    open: delen.filter(({ baat }) => !baat).map(({ tekst }) => tekst),
+    bonus,
+    vp: Number(rij.vp),
+    potwaarde: rij.rechts === "—" ? 0 : Number(lees(/^(\d+) geld$/, rij.rechts!, id)[1]),
+    lanes: lanes as Richting[],
+    verval: rij.verval!,
+    factie: /^factiegebonden: (.+)$/.exec(rij.verval_soort!)?.[1] ?? null,
+    afkoop: rij.afkoop ? Number(lees(/^(\d+) geld$/, rij.afkoop, id)[1]) : 0,
+    effecttekst: rij.effect!,
+  };
+}
+
 function opId<T extends { id: string }>(lijst: T[]): Map<string, T> {
   const uit = new Map(lijst.map((x) => [x.id, x]));
   if (uit.size !== lijst.length) throw new Error("Dubbel ID in data/");
@@ -216,6 +284,9 @@ export function laadInhoud(bestanden: Record<string, string>): Inhoud {
       naam: r.naam!,
       starttekst: r.startbonus!,
       startbonus: leesOpbrengst(r.startbonus!.replace(/ \(start [^)]*\)$/, "")),
+      snelheid: /één gridactie geeft je vloot \+1 snelheid/.test(r.eenmalig_effect!),
     })),
+    // Kaarten die alleen bij een wet in het deck komen, doen mee zodra de motor wetten kent (§19).
+    hemellichamen: opId(rijen("hemellichamen.csv").filter((r) => r.soort !== "wetkaart-extra").map(leesHemellichaam)),
   };
 }

@@ -1,19 +1,12 @@
 import { barometerdrempel, vpOpPositie } from "./biedfase.ts";
 import { beloon, bieders, kiesBeloning, plaatsen } from "./facties.ts";
 import { betaalLoges, laatVallen } from "./lijn.ts";
+import { herstelSchepen, resetVloten, RUIMTESTAPPEN } from "./deepspace.ts";
 import type { Spoor } from "./opbrengst.ts";
 import { SPOREN } from "./opbrengst.ts";
 import { beurtvolgordeStap, maakTijdlijn, onthulMissie } from "./opzet.ts";
-import type { Keuze, Stap, Vraag } from "./staat.ts";
+import type { Afhandeling, Keuze, Plekkeuze, Stap, StapVan } from "./staat.ts";
 import { GENERATIES, HANDLIMIET, RONDES, TOP, type Tafel } from "./tafel.ts";
-
-type StapVan<D extends Stap["doe"]> = Extract<Stap, { doe: D }>;
-
-interface Afhandeling<S extends Stap> {
-  /** Voert de stap uit, of geeft een vraag terug die eerst beantwoord moet worden. */
-  voer(tafel: Tafel, stap: S): Omit<Vraag, "soort"> | void;
-  antwoord?(tafel: Tafel, stap: S, keuze: Keuze, speler: string): void;
-}
 
 const PAS = "pas";
 const INKOMEN = [0, 1, 2, 4, 6, 9, 12, 14, 16, 18];
@@ -36,7 +29,7 @@ function afstand(plekken: (string | null)[], van: number, stap: 1 | -1): number 
 }
 
 /** Zet een familie op een plek; wie er staat schuift door naar de dichtstbijzijnde lege plek. */
-function plaats(plekken: (string | null)[], speler: string, keuze: Exclude<Keuze, string>): (string | null)[] {
+function plaats(plekken: (string | null)[], speler: string, keuze: Plekkeuze): (string | null)[] {
   const i = keuze.plek - 1;
   const uit = [...plekken];
   const stap = keuze.richting
@@ -135,7 +128,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       opties: plekopties(plekken),
     }),
     antwoord(tafel, { wachtend, plekken }, keuze) {
-      const nieuw = plaats(plekken, wachtend[0]!, keuze as Exclude<Keuze, string>);
+      const nieuw = plaats(plekken, wachtend[0]!, keuze as Plekkeuze);
       if (wachtend.length > 1) return tafel.eerst({ doe: "beurtvolgorde", wachtend: wachtend.slice(1), plekken: nieuw });
       const s = tafel.staat;
       s.beurtvolgorde = nieuw as string[];
@@ -162,7 +155,10 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
   },
   beurt: {
     voer(tafel, { speler }) {
-      tafel.staat.beurt = { speler, hoofdacties: 1, gridacties: 1 };
+      const { bonussen } = tafel.familie(speler);
+      const extra = tafel.staat.ronde === 1 && bonussen.includes("gridactie") ? 1 : 0;
+      tafel.staat.beurt = { speler, hoofdacties: 1, gridacties: 1 + extra, snelheid: 0 };
+      herstelSchepen(tafel, speler);
     },
   },
   tijdlijn: {
@@ -180,17 +176,21 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       s.fase = "statusfase";
       // Niet-gebruikte Acties vervallen nu; abilities golden tot en met de biedfase (§6, §7).
       for (const familie of Object.values(s.families)) Object.assign(familie, { acties: [], abilities: [] });
-      // Stap 4 (Deep Space) komt hier tussen zodra het grid in de motor zit.
       tafel.eerst(
+        ...s.beurtvolgorde.map((speler): Stap => ({ doe: "vloot-weg", speler })),
         { doe: "onthulling" },
         { doe: "facties" },
         { doe: "kaarten-op" },
+        { doe: "deep-space" },
+        { doe: "safe-havens" },
         { doe: "inkomen" },
         { doe: "onderhoud" },
         { doe: "aanschaf", beurt: 0, passen: 0, gekocht: {} },
         { doe: "wetten" },
         { doe: "missie" },
-        { doe: s.generatie < GENERATIES ? "reset" : "eindtelling" },
+        ...(s.generatie < GENERATIES
+          ? [...s.beurtvolgorde.map((speler): Stap => ({ doe: "terugkeer", speler })), { doe: "reset" } as const]
+          : [{ doe: "eindtelling" } as const]),
       );
     },
   },
@@ -239,7 +239,8 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
     antwoord(tafel, stap, keuze) {
       tafel.token(stap.speler, keuze as Spoor, 1);
       tafel.meld("ontwikkeling", `${tafel.huis(stap.speler)} kiest 1 stap op het ${keuze as string}-spoor`, stap.speler);
-      if (stap.aantal > 1) tafel.eerst({ ...stap, aantal: stap.aantal - 1 });
+      const uit = stap.verschillend ? stap.uit.filter((spoor) => spoor !== keuze) : stap.uit;
+      if (stap.aantal > 1) tafel.eerst({ ...stap, uit, aantal: stap.aantal - 1 });
     },
   },
   "kaarten-op": {
@@ -349,7 +350,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       const { beurtvolgorde } = tafel.staat;
       if (passen >= beurtvolgorde.length) return;
       const speler = beurtvolgorde[beurt % beurtvolgorde.length]!;
-      const mag = (gekocht[speler] ?? 0) < MAX_AANSCHAF ? koopbareTegels(tafel, speler) : [];
+      const mag = (gekocht[speler] ?? 0) < MAX_AANSCHAF + tafel.familie(speler).extraAanschaf ? koopbareTegels(tafel, speler) : [];
       return { speler, tekst: "Koop een infrastructuurtegel, of pas", opties: [PAS, ...mag] };
     },
     antwoord(tafel, { beurt, passen, gekocht }, keuze, speler) {
@@ -390,6 +391,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
   reset: {
     voer(tafel) {
       const s = tafel.staat;
+      resetVloten(tafel);
       for (const familie of Object.values(s.families)) {
         const blijft = familie.bezoek.filter((b) => b.generatie === s.generatie && b.ronde === RONDES);
         s.aflegstapel.push(...familie.bezoek.filter((b) => !blijft.includes(b)).map((b) => b.kaart));
@@ -400,6 +402,10 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
           biedingen: [],
           bijdrage: 0,
           ruilacties: 0,
+          extraAanschaf: 0,
+          bonussen: familie.straks,
+          straks: [],
+          gebruikt: familie.gebruikt.filter((x) => x === "familiebord"),
           invloedskaarten: Math.min(HANDLIMIET, familie.invloedskaarten + 1),
         });
       }
@@ -411,9 +417,13 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       tafel.meld("generatie", `Generatie ${s.generatie} begint`);
       onthulMissie(tafel);
       maakTijdlijn(tafel);
-      tafel.eerst(beurtvolgordeStap(s));
+      const schepen = s.beurtvolgorde.flatMap((speler) =>
+        tafel.familie(speler).bonussen.filter((b) => b === "schip").map((): Stap => ({ doe: "schip", speler })),
+      );
+      tafel.eerst(...schepen, beurtvolgordeStap(s));
     },
   },
+  ...RUIMTESTAPPEN,
   eindtelling: { voer: (tafel) => eindig(tafel, false) },
 };
 
@@ -424,8 +434,8 @@ export function gaVerder(tafel: Tafel): void {
   const s = tafel.staat;
   while (!s.vraag) {
     const stap = s.stappen[0];
-    // Tijdens een beurt lopen alleen keuzes door die bij een zet in die beurt horen.
-    if (!stap || (s.beurt && stap.doe !== "kies-token")) return;
+    // Tijdens een beurt lopen alleen stappen door die bij een zet in die beurt horen.
+    if (!stap || (s.beurt && (stap.doe === "beurt" || stap.doe === "tijdlijn"))) return;
     s.stappen.shift();
     const vraag = vind(stap).voer(tafel, stap);
     if (!vraag) continue;
