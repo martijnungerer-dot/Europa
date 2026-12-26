@@ -74,7 +74,7 @@ Elke kaart op de lijn kent drie uitkomsten: **gekocht** (de koper krijgt het eff
 **Zo werkt het bezoek**
 
 - **De kaart ligt bij je** tot het einde van de generatie (statusfase stap 9), zodat niemand een effect voor later vergeet. Een kaart uit ronde 5 blijft de hele volgende generatie liggen. Is de kaart weg, dan vervalt een effect dat nog niet is gebruikt.
-- **Direct uitvoeren,** tenzij de kaart een later moment noemt ("je volgende …", "in de komende statusfase", "zet hem één keer in").
+- **Direct uitvoeren,** tenzij de kaart een later moment noemt ("je volgende …", "in de komende statusfase", "zet hem één keer in"). "Geen gridactie" op Kapitein Voss geldt alleen voor je eerstvolgende gridactie; daarna is het uitgewerkt.
 - **Kun je niet alles betalen,** dan geef je wat je hebt. Geld gaat naar de bank, tenzij de kaart "aan de pot" zegt.
 - **Bij een keuze** kiest de bezochte familie. Zij mag niets kiezen wat zij niet kan betalen; kan zij geen van beide betalen, dan geeft zij het geld dat zij heeft.
 - **Intrekken.** Trekt een rat bij je in, dan betaal je vanaf het einde van de volgende ronde elke ronde 1 geld. Dat gaat vanzelf en kost geen actie. Hij blijft tot je hem met een hoofdactie wegstuurt of tot zijn kaart wordt opgeruimd. Er kunnen er meer tegelijk bij je zijn; elke rat wegsturen kost een eigen hoofdactie. Dat staat ook op de kaart.

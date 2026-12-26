@@ -31,7 +31,7 @@
   "OK-investeerder-solari": {"rij": "{G} {G} {G}", "verval": {"rij": "+3 {geld}"}},
   "OK-monopolist-vance": {"moment": "generatie", "rij": "[2] → 1 {materiaal} | 1 {invloed} → [3]", "regel": "zonder limiet binnen je ruilactie", "verval": {"rij": "−3 {geld} of −1 {invloed}"}},
   "OK-tycoon-vashti": {"moment": "blijvend", "anderen": true, "regel": "Leg de Vashti Fabriek neer: een tweede Scheepswerf voor iedereen, 1 {geld} goedkoper per aankoop. Koopt een ander er, dan krijg jij 1 {geld}.", "verval": {"rij": "−2 {geld}"}},
-  "OK-handelsraad-lid": {"moment": "generatie", "rij": "+1 {ruil}", "regel": "een tweede ruilactie met de pot", "verval": {"anderen": true, "rij": "−4 {geld}", "regel": "Of leg 2 {geld} op de kaart en stuur hem door. Wie hem houdt, krijgt wat erop ligt."}},
+  "OK-handelsraad-lid": {"moment": "generatie", "rij": "+1 {ruil}", "regel": "een tweede ruilactie met de pot", "verval": {"anderen": true, "rij": "−4 {geld}", "regel": "Of leg er 2 {geld} op en stuur hem naar wie hem nog niet had. Wie hem houdt, krijgt wat erop ligt."}},
   "OK-koerier-renn": {"moment": "blijvend", "anderen": true, "rij": "[2] → 1 {kaart}", "regel": "Leg de Koeriersdienst (L1) neer: 1× per biedfase trekt iemand zo een invloedskaart. Het geld is voor jou; zelf betaal je niets.", "verval": {"rij": "+1 {invloedskaart}"}},
   "OK-dr-yuen": {"rij": "{?} {?}", "verval": {"rij": "+1 {invloed}"}},
   "OK-kwantumfysicus-aldric": {"rij": "{T} {D}", "verval": {"rij": "{oog} 2 {kaart}", "regel": "ontwikkelingskaarten; leg terug in jouw volgorde"}},
