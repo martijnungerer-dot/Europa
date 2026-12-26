@@ -23,7 +23,7 @@ De opbouw, kleuren en bediening zijn gelijk gebleven. Alleen de inhoud volgt nu 
 
 | Onderdeel | Prototype | Nu | Waarom |
 |---|---|---|---|
-| Markt | 6 kaarten | schuivende lijn van 9: 3 kleine om te bekijken, 6 te koop | zie "Loopt vooruit op de regels" |
+| Markt | 6 kaarten | schuivende lijn van 9: 3 kleine om te bekijken, 6 te koop | zie "De schuivende lijn" |
 | Missie | drempel 24, bijdrage 2 geld | drempel 28 bij 5 spelers; 12, 8, 4 en 4 geld | §8 |
 | Eventkaarten | verzonnen effecten, "potonderhoud" | effecten uit `data/`, waarde gaat naar de pot | §14 |
 | Facties | verzonnen beloningen | beloningen uit §7, bod is geheim | §6, §7 |
@@ -37,13 +37,13 @@ De opbouw, kleuren en bediening zijn gelijk gebleven. Alleen de inhoud volgt nu 
 
 De stand op het bord (geld, sporen, vloten, wie wat bouwde) is een voorbeeld met 5 spelers. L3 en L4 hebben bij 5 spelers een plek meer dan er tegels in `data/` staan.
 
-## Loopt vooruit op de regels
+## De schuivende lijn
 
-De markt is een schuivende lijn (akkoord van Martijn via chat, 23-12-2026). Dit staat nog **niet** in `regels/` of `data/`; het regelvoorstel wordt apart uitgewerkt.
+De markt volgt §14 (besluit 24-12-2026).
 
 - Plek 1 tot en met 3: klein, alleen bekijken. Plek 4 tot en met 9: kopen of afkopen. Op plek 8 en 9 kost kopen 1 geld minder.
-- "Schuif de lijn" (rechtsboven de markt) speelt het einde van een ronde na: alles schuift een plek op en de kaart op plek 9 valt eraf. Het verval dat daarbij hoort, is nog in bespreking en zit er niet in.
-- Nog niet bevestigd: na kopen of afkopen schuiven de kaarten erachter door en komt er op plek 1 een nieuwe bij. Het bord doet dit al.
+- Na kopen of afkopen schuiven de kaarten erachter door en komt er op plek 1 een nieuwe bij.
+- "Schuif de lijn" (rechtsboven de markt) speelt het einde van een ronde na: de kaart op plek 9 valt en het bord vertelt wie bezoek krijgt en wat er gebeurt. Het bord voert dat verval nog niet uit.
 - De tijdlijn gebruikt de bestaande eventkaarten uit `data/`.
 
 ## Uiterlijk

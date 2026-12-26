@@ -2,6 +2,10 @@
 
 Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovenaan. Voorstellen die nog niet zijn bevestigd staan onder "Openstaande voorstellen".
 
+## 2026-12-27
+
+- **Geen "logé" meer.** Een personage dat bij je intrekt, krijgt geen aparte naam. Op de kaart staat dat wegsturen een hoofdactie kost; het betalen gaat vanzelf. In de besluiten van 24-12-2026 hieronder heet zo'n personage nog een logé. Verwerkt in `data/ontwikkelingskaarten.csv`, §5, §6, §14, §18 en Bijlage C. Gekozen door Martijn via chat.
+
 ## 2026-12-24
 
 - **De Zwarte Kaper: alleen het Invloedspoor telt (TESTBASELINE).** Valt De Zwarte Kaper, dan kiest de speler die vooraan staat op het I-spoor waar het piratenschip komt. Eerder telde losse invloed mee. Zo werkt de kaart als de andere en klopt de zeshoek op de kaart. Dit vervangt op dit punt de regel van 22-12 en de zin "De tekst van De Zwarte Kaper blijft gelijk" hieronder. Verwerkt in §14, Bijlage C en `data/ontwikkelingskaarten.csv`. Gekozen door Martijn via chat.

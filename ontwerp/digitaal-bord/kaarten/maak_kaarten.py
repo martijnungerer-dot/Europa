@@ -3,6 +3,7 @@
 Gebruik: python3 ontwerp/digitaal-bord/kaarten/maak_kaarten.py
 
 - Naam, prijs, voorwaarde, afkopen en factie komen uit data/ontwikkelingskaarten.csv.
+- Wie bij verval bezoek krijgt en of dat iets kost of geeft, komt ook daaruit.
 - Symbolen en korte teksten komen uit kaartweergave.json.
 - Een portret verschijnt vanzelf als portretten/<kaart-ID>.jpg, .png of .webp bestaat.
 """
@@ -53,7 +54,10 @@ LEGENDA = [
     ("schip", "schip"), ("vloot", "vloot"), ("aanval:3", "aanval 3"), ("verdediging:4", "verdediging 4"),
     ("reach", "Reach"), ("fiche", "technologiefiche"), ("upgrade", "upgrade"), ("engine", "enginekaart"), ("kaart", "kaart"),
     ("infrastructuur", "infrastructuur"), ("ruil", "ruilactie"), ("pot", "pot"), ("onderhoud", "potonderhoud"),
-    ("barometer", "missiebarometer"), ("niet", "mag niet"), ("verval", "verval: niet gekocht"), ("geschenk", "geschenk: niet gekocht"),
+    ("barometer", "missiebarometer"), ("niet", "mag niet"), ("verval", "verval dat iets kost"), ("geschenk", "verval dat iets geeft"),
+    ("vooraan", "wie vooraan staat op dit spoor"), ("achteraan", "wie achteraan staat op dit spoor"),
+    ("volgende", "de eerstvolgende keer"), ("koffer", "trekt bij je in"), ("oog", "bekijken of openleggen"),
+    ("snelheid", "snelheid"), ("invloedskaart", "invloedskaart"),
 ]
 # Wanneer een effect werkt: naam van het moment -> (opmaakklasse, symbool, uitleg).
 MOMENTEN = {
@@ -70,6 +74,7 @@ AFKOOP = {"geld": "geld", "materiaal": "materiaal", "invloed": "invloed", "tech-
 
 
 def icoon(naam):
+    naam = {"magnaat": "geld"}.get(naam, naam)  # Magnaten dragen het geldsymbool in de kopband
     svg = (ICONEN / f"{naam}.svg").read_text(encoding="utf8").strip()
     return svg.replace("<svg ", '<svg aria-hidden="true" ', 1)
 
@@ -114,7 +119,8 @@ def rij(tekst):
         elif re.fullmatch(r"L\d", deel):
             delen.append(f'<b class="level">{deel}</b>')
         else:
-            delen.append(f"<b>{html.escape(deel)}</b>")
+            klein = ' class="klein"' if deel.isalpha() else ""
+            delen.append(f"<b{klein}>{html.escape(deel)}</b>")
     return '<div class="rij">' + "".join(delen) + "</div>"
 
 
@@ -180,12 +186,22 @@ def portret(kaart_id, licht, donker):
     return f'<div class="portret leeg" style="background:{licht};color:{donker}">portret volgt</div>'
 
 
+def zoekt(tekst):
+    """Wie krijgt bezoek als het personage valt: het spoor en een trapje, of niets als de tekst het zegt."""
+    if tekst == "minste beschikbare P":
+        return symbool("populatie") + symbool("achteraan")
+    m = re.match(r"([GTDI]) (vooraan|achteraan)", tekst)
+    return symbool(m[1]) + symbool(m[2]) if m else ""
+
+
+def vervalvak(r, w):
+    soort = "geschenk" if r["verval_soort"] == "geeft" else "verval"
+    extra, merkje = rand(w)
+    return (f'<div class="lot {soort}{extra}">{merkje}<div class="wie"><span class="soort">{symbool(soort)}</span>'
+            f'{zoekt(r["zoekt"])}</div><div>{blok(w)}</div></div>')
+
+
 def kaart(r, w, licht, donker, ico):
-    lot = ""
-    for soort in ("verval", "geschenk"):
-        if soort in w:
-            extra, merkje = rand(w[soort])
-            lot = f'<div class="lot {soort}{extra}">{merkje}{symbool(soort)}<div>{blok(w[soort])}</div></div>'
     merk = ""
     if r["factie"]:
         f_ico, f_kleur = FACTIES[r["factie"]]
@@ -195,8 +211,8 @@ def kaart(r, w, licht, donker, ico):
     return f"""<figure id="{r['id']}">
 <div class="kaart">{portret(r['id'], licht, donker)}
 <header style="background:{licht};color:{donker};box-shadow:inset 0 -3px 0 {donker},0 1px 0 #b39a5c">{icoon(ico)}<h3>{html.escape(r['naam'])}</h3>{voorwaarde(r['voorwaarde'])}<span class="prijs">{prijs(r['prijs'])}</span></header>
-{merk}<div class="panelen">{effecten(w)}<div class="onder"><div class="afkoop">{afkoop(r['afkoop'])}</div>{lot}</div></div></div>
-<figcaption>{open_}{html.escape(volledig)}</figcaption></figure>"""
+{merk}<div class="panelen">{effecten(w)}<div class="onder"><div class="afkoop">{afkoop(r['afkoop'])}</div>{vervalvak(r, w["verval"])}</div></div></div>
+<figcaption>{open_}{html.escape(volledig)}<br><b>Verval, {html.escape(r["bijnaam"])}</b> ({r["kant"]}, {html.escape(r["zoekt"])}): {html.escape(r["verval"])}</figcaption></figure>"""
 
 
 def letters():
