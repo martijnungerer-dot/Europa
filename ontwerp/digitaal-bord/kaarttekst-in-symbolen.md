@@ -15,7 +15,7 @@ Alle kaarten met de volledige tekst eronder: `kaarten/ontwikkelingskaarten.html`
 | Een korte zin | 11 |
 
 - **Afkopen** staat op alle 51 kaarten in symbolen.
-- **Verval** staat sinds 24-12-2026 op alle 51 kaarten: 36 met alleen symbolen, 11 met een korte regel en 4 met een korte zin.
+- **Verval** staat sinds 24-12-2026 op alle 51 kaarten: 37 met alleen symbolen, 11 met een korte regel en 3 met een korte zin.
 - **Kaartteksten:** bijgewerkt met de teksten die op 22-12-2026 zijn ingevuld (PR 52). Er staan geen kaartteksten meer open.
 
 ## Afspraken
@@ -63,9 +63,11 @@ Hoofd Onderhoud en Magistraat Corwin doen twee dingen op een ander moment. Zij h
 
 ## Verval: wie krijgt bezoek en wat gebeurt er
 
-Bovenaan het vervalvak staat wie bezoek krijgt: het spoor en een trapje met een pionnetje op de hoogste trede (vooraan) of de laagste (achteraan). Daaronder staat wat er gebeurt. Een rood vak kost iets, een groen vak geeft iets. Bij Premiejager Onyx staat er geen spoor, want hij zoekt een personage op de lijn.
+Eerst staat er wie bezoek krijgt: het spoor met een pijl omhoog tot een streep (wie het verst staat) of een pijl omlaag (wie het minst ver staat). Na de dubbele punt staat wat er gebeurt. Een apart vervalsymbool is niet nodig, want de kleur van het vak zegt het al (keuzes van Martijn, 24-12-2026). Een rood vak kost iets, een groen vak geeft iets. Bij Premiejager Onyx staat er geen spoor, want hij zoekt een personage op de lijn.
 
-Nieuwe symbolen (voorstel van Claude, 27-12-2026): vooraan, achteraan, de eerstvolgende keer, trekt bij je in (koffer), bekijken of openleggen (oog), snelheid en invloedskaart.
+Gekozen door Martijn op 24-12-2026: de twee pijlen, de gridactie (schip in een raster), de laag 2-kaart met acht streepjes en het piratenschip. Bij De Zwarte Kaper staat alles in symbolen; wie het vakje kiest, staat in §14.
+
+Nog een voorstel van Claude (27-12-2026): de eerstvolgende keer, trekt bij je in (koffer), bekijken of openleggen (oog), snelheid en invloedskaart.
 
 Trekt iemand bij je in, dan staat op de kaart dat wegsturen een hoofdactie kost. Betalen gaat vanzelf (keuze van Martijn, 27-12-2026).
 

@@ -5,6 +5,7 @@ Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovena
 ## 2026-12-27
 
 - **Geen "logé" meer.** Een personage dat bij je intrekt, krijgt geen aparte naam. Op de kaart staat dat wegsturen een hoofdactie kost; het betalen gaat vanzelf. In de besluiten van 24-12-2026 hieronder heet zo'n personage nog een logé. Verwerkt in `data/ontwikkelingskaarten.csv`, §5, §6, §14, §18 en Bijlage C. Gekozen door Martijn via chat.
+- **Vervalvak in symbolen** (keuzes van Martijn, 24-12-2026, nu op alle ontwikkelingskaarten). Een pijl omhoog tot een streep is wie het verst staat, omlaag wie het minst ver staat. Na een dubbele punt volgt het effect. Geen apart vervalsymbool, want de kleur van het vak zegt het al. Zie `ontwerp/digitaal-bord/kaarttekst-in-symbolen.md`.
 
 ## 2026-12-24
 

@@ -54,8 +54,8 @@ LEGENDA = [
     ("schip", "schip"), ("vloot", "vloot"), ("aanval:3", "aanval 3"), ("verdediging:4", "verdediging 4"),
     ("reach", "Reach"), ("fiche", "technologiefiche"), ("upgrade", "upgrade"), ("engine", "enginekaart"), ("kaart", "kaart"),
     ("infrastructuur", "infrastructuur"), ("ruil", "ruilactie"), ("pot", "pot"), ("onderhoud", "potonderhoud"),
-    ("barometer", "missiebarometer"), ("niet", "mag niet"), ("verval", "verval dat iets kost"), ("geschenk", "verval dat iets geeft"),
-    ("vooraan", "wie vooraan staat op dit spoor"), ("achteraan", "wie achteraan staat op dit spoor"),
+    ("barometer", "missiebarometer"), ("niet", "mag niet"), ("gridactie", "gridactie"), ("laag2kaart", "bovenste laag 2-kaart"), ("piraat", "piratenschip"),
+    ("vooraan", "wie het verst staat op dit spoor"), ("achteraan", "wie het minst ver staat op dit spoor"),
     ("volgende", "de eerstvolgende keer"), ("koffer", "trekt bij je in"), ("oog", "bekijken of openleggen"),
     ("snelheid", "snelheid"), ("invloedskaart", "invloedskaart"),
 ]
@@ -154,6 +154,8 @@ def effecten(w):
 def legenda_vakken():
     delen = [(effectvak(k, ico, ""), t) for k, ico, t in MOMENTEN.values()]
     delen.append((effectvak("", None, "", rand({"anderen": True})), "raakt ook andere families"))
+    delen += [(f'<div class="effect {k}"><div></div></div>', t) for k, t in
+              (("verval", "verval dat iets kost"), ("geschenk", "verval dat iets geeft"))]
     return "".join(f"<span>{vak}{t}</span>" for vak, t in delen)
 
 
@@ -187,7 +189,7 @@ def portret(kaart_id, licht, donker):
 
 
 def zoekt(tekst):
-    """Wie krijgt bezoek als het personage valt: het spoor en een trapje, of niets als de tekst het zegt."""
+    """Wie krijgt bezoek als het personage valt: het spoor en een pijl, of niets als de tekst het zegt."""
     if tekst == "minste beschikbare P":
         return symbool("populatie") + symbool("achteraan")
     m = re.match(r"([GTDI]) (vooraan|achteraan)", tekst)
@@ -197,8 +199,9 @@ def zoekt(tekst):
 def vervalvak(r, w):
     soort = "geschenk" if r["verval_soort"] == "geeft" else "verval"
     extra, merkje = rand(w)
-    return (f'<div class="lot {soort}{extra}">{merkje}<div class="wie"><span class="soort">{symbool(soort)}</span>'
-            f'{zoekt(r["zoekt"])}</div><div>{blok(w)}</div></div>')
+    doel = zoekt(r["zoekt"])
+    wie = f'<div class="wie">{doel}<b>:</b></div>' if doel else ""
+    return (f'<div class="lot {soort}{extra}">{merkje}{wie}<div>{blok(w)}</div></div>')
 
 
 def kaart(r, w, licht, donker, ico):
