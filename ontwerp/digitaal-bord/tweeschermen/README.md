@@ -62,6 +62,10 @@ Ingedeeld op verzoek van Martijn (24-12-2026): huisnaam en VP, middelen met de f
 - Ongedaan maken gaat stap voor stap terug, tot het moment waarop er nieuwe informatie kwam (een kaart van een stapel) of de beurt is beëindigd.
 - "Beurt beëindigen" doet verder nog niets: het bord kent geen beurten.
 
+## Uitleg bij symbolen
+
+Blijf je ruim een halve seconde boven een symbool hangen, dan verschijnt wat het betekent (wens van Martijn, 26-12-2026). De teksten staan in de lijst `UITLEG` in `bron/bord.bron.html`, per naam van het icoon. Een nieuw icoon in `iconen/` krijgt daar een regel bij; zonder regel verschijnt er niets. Voor iets wat geen icoon is (een prijs, een spoorletter) zet je `data-uitleg="..."` op het element.
+
 ## Wat nog niet werkt
 
 Kaarteffecten, gevechten, beurten en de statusfase. Middelen en sporen zijn vrij aan te passen, decks vrij te trekken en tegels vrij te bouwen, om uit te proberen. Voor de wetagenda is nog geen plek.
