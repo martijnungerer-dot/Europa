@@ -1,6 +1,6 @@
 # Kaarttekst in symbolen
 
-**Stand:** 23-12-2026. **Besluit van Martijn:** zoveel mogelijk symbolen op de ontwikkelingskaarten, met de set hieronder. **Voorstel van Claude:** hoe elke kaart het precies zegt. Wijzigt niets in `data/` of `regels/`: het effect blijft gelijk, alleen de weergave verandert.
+**Stand:** 27-12-2026. **Besluit van Martijn:** zoveel mogelijk symbolen op de ontwikkelingskaarten, met de set hieronder. **Voorstel van Claude:** hoe elke kaart het precies zegt. Wijzigt niets in `data/` of `regels/`: het effect blijft gelijk, alleen de weergave verandert.
 
 ![Alle 51 kaarten](beeldverhaal/12-alle-kaarten.png)
 
@@ -11,11 +11,11 @@ Alle kaarten met de volledige tekst eronder: `kaarten/ontwikkelingskaarten.html`
 | Soort | Aantal |
 |---|---|
 | Alleen symbolen | 11 |
-| Symbolen met een korte regel | 30 |
-| Een korte zin | 10 |
+| Symbolen met een korte regel | 29 |
+| Een korte zin | 11 |
 
 - **Afkopen** staat op alle 51 kaarten in symbolen.
-- **Verval of geschenk** staat op 19 kaarten; op 8 daarvan volstaan symbolen.
+- **Verval** staat sinds 24-12-2026 op alle 51 kaarten: 37 met alleen symbolen, 11 met een korte regel en 3 met een korte zin.
 - **Kaartteksten:** bijgewerkt met de teksten die op 22-12-2026 zijn ingevuld (PR 52). Er staan geen kaartteksten meer open.
 
 ## Afspraken
@@ -55,11 +55,21 @@ De tint van het effectvak zegt wanneer het werkt. Hoe donkerder, hoe langer (keu
 
 Hoofd Onderhoud en Magistraat Corwin doen twee dingen op een ander moment. Zij hebben twee vakken en tellen dus dubbel.
 
-**Raakt ook andere families:** een dikke donkere rand met twee poppetjes, om precies dat vak. Nu bij De Tinkerer, Tycoon Vashti, Koerier Renn en de Bergingskapitein. De rand kan ook om een vervalvak; het huidige verval krijgt hem nog niet, omdat het nieuwe verval nog wordt uitgedacht.
+**Raakt ook andere families:** een dikke donkere rand met twee poppetjes, om precies dat vak. Nu bij De Tinkerer, Tycoon Vashti, Koerier Renn en de Bergingskapitein. De rand staat ook om het vervalvak van de Verstekelingen en het Handelsraad-lid, omdat die naar een andere familie kunnen worden doorgestuurd.
 
 ![De keuzes van 23-12, gekozen: tinten B](beeldverhaal/13-kaartsymbolen-keuzes.png)
 
 **Nog open:** De Zwarte Kaper geeft "1× per biedfase +2 aanval". In `data/` staat niet of dat één generatie duurt of blijvend is. Hij staat nu op deze generatie.
+
+## Verval: wie krijgt bezoek en wat gebeurt er
+
+Eerst staat er wie bezoek krijgt: het spoor met een pijl omhoog tot een streep (wie het verst staat) of een pijl omlaag (wie het minst ver staat). Na de dubbele punt staat wat er gebeurt. Een apart vervalsymbool is niet nodig, want de kleur van het vak zegt het al (keuzes van Martijn, 24-12-2026). Een rood vak kost iets, een groen vak geeft iets. Bij Premiejager Onyx staat er geen spoor, want hij zoekt een personage op de lijn.
+
+Gekozen door Martijn op 24-12-2026: de twee pijlen, de gridactie (schip in een raster), de laag 2-kaart met acht streepjes en het piratenschip. Bij De Zwarte Kaper staat alles in symbolen; wie het vakje kiest, staat in §14.
+
+Nog een voorstel van Claude (27-12-2026): de eerstvolgende keer, trekt bij je in (koffer), bekijken of openleggen (oog), snelheid en invloedskaart.
+
+Trekt iemand bij je in, dan staat op de kaart dat wegsturen een hoofdactie kost. Betalen gaat vanzelf (keuze van Martijn, 27-12-2026).
 
 ## Aanpassen
 

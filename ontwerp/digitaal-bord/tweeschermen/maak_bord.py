@@ -79,7 +79,7 @@ def ontwikkelingskaart(r):
         "faction": FACTIES[r["factie"]]["naam"] if r["factie"] else "",
         "effect": effect + (f" Tokens: {tokens}." if tokens else ""),
         "buyout": r["afkoop"], "footerType": "geschenk" if positief else "verval",
-        "footerText": r["verval"],
+        "footerText": r["verval"], "zoekt": r["zoekt"],
     }
 
 

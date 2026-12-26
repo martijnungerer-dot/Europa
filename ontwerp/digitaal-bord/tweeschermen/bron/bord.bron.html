@@ -612,6 +612,10 @@
       barometer: 'Missiebarometer', niet: 'Mag niet', verval: 'Verval: gebeurt als niemand de kaart koopt',
       geschenk: 'Geschenk: gebeurt als niemand de kaart koopt', generatie: 'Werkt deze generatie', blijvend: 'Werkt blijvend',
       anderen: 'Raakt ook andere families',
+      vooraan: 'Wie het verst staat op dit spoor', achteraan: 'Wie het minst ver staat op dit spoor',
+      volgende: 'De eerstvolgende keer', koffer: 'Trekt bij je in', oog: 'Bekijken of openleggen',
+      snelheid: 'Snelheid', invloedskaart: 'Invloedskaart', gridactie: 'Gridactie',
+      laag2kaart: 'Bovenste kaart van laag 2', piraat: 'Piratenschip',
       tandwiel: 'Ingenieurs', kolf: 'Wetenschappers', anker: 'Kapiteins en piraten', helm: 'Commandanten',
       tafel: 'Politici', envelop: 'Diplomaten', huis: 'Kolonisten',
       diamant: 'De Corporatie', lamp: 'De Denktank', raad: 'De Kolonistenraad', kompas: 'De Prospecteerders', sleutel: 'Het Technisch Gilde',
@@ -664,7 +668,7 @@
         ],
         engine: [{ naam: 'Efficiënte Aandrijving', effect: '1 geld korting per aankoop op de Scheepswerf.' },
           { naam: 'Industriële Extractie', effect: 'Elke claim van je vloten levert 2 geld extra.' },
-          { naam: 'Predictive Analysis', effect: 'Bekijk de bovenste ontwikkelingskaart vóór aankoop.' }],
+          { naam: 'Predictive Analysis', effect: 'Je mag ook de kaart op plek 3 van de lijn kopen.' }],
         personen: []
       }),
       opponents: [
@@ -1361,7 +1365,7 @@
                 ${c.footerText ? `<div class="col-span-7 rounded-lg p-2 text-xs leading-tight border ${
                   c.footerType === 'verval' ? 'verval-hatch border-red-400 text-red-950' : 'bg-emerald-50/90 border-emerald-500/70 text-emerald-950'
                 }">
-                  <div class="font-bold ${c.footerType === 'verval' ? 'text-red-700' : 'text-emerald-700'}">${c.footerType === 'verval' ? 'Verval' : '+ Geschenk'}</div>
+                  <div class="font-bold ${c.footerType === 'verval' ? 'text-red-700' : 'text-emerald-700'}">${c.footerType === 'verval' ? 'Verval' : '+ Geschenk'} · ${c.zoekt}</div>
                   <div class="mt-0.5">${c.footerText}</div>
                 </div>` : ''}
               </div>
@@ -1740,7 +1744,7 @@
       showToast(state.halden.abilityUsed ? 'Familie-eigenschap gebruikt.' : 'Familie-eigenschap weer actief.');
     }
 
-    // Schuivende lijn (akkoord Martijn 23-12-2026, nog niet in regels/): plek 1-3 alleen bekijken,
+    // Schuivende lijn (§14): plek 1-3 alleen bekijken,
     // plek 4-9 kopen of afkopen, op plek 8 en 9 kost kopen 1 geld minder.
     const KIJKPLEKKEN = 3;
     function korting(i) { return i >= 7 ? 1 : 0; }
@@ -1761,7 +1765,7 @@
       state.market.unshift(state.marktStapel.shift() || null);
       geenTerug();
       renderAll();
-      showToast(weg ? `${weg.name} valt van de lijn: verval voor één familie.` : 'De lijn schuift een plek op.');
+      showToast(weg ? `Van de lijn: ${weg.name} (${weg.zoekt}). ${weg.footerText}` : 'De lijn schuift een plek op.');
     }
 
     function buyCard(id) {
