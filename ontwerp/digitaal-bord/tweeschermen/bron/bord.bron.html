@@ -380,7 +380,7 @@
               <div class="text-[11px] text-sky-100">Ingenieur</div>
             </div>
             <div class="flex items-center justify-between pt-1 border-t border-white/20">
-              <span class="font-cond font-extrabold text-sm text-amber-200" id="halden-vp">VP 0</span>
+              <span data-uitleg="Overwinningspunten" class="font-cond font-extrabold text-sm text-amber-200" id="halden-vp">VP 0</span>
               <span class="text-[10px] text-sky-100">klik +1 · rechts −1</span>
             </div>
           </div>
@@ -586,6 +586,7 @@
   </div>
 
   <!-- TOAST -->
+  <div id="uitleg" class="fixed z-[70] pointer-events-none opacity-0 transition-opacity duration-150 bg-[#132330] text-white text-[11px] font-semibold px-2.5 py-1.5 rounded-lg shadow-xl border border-sky-400/40 max-w-[240px]"></div>
   <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-all duration-300 bg-[#132330] text-white text-xs font-semibold px-4 py-2 rounded-full shadow-xl border border-sky-400/40"></div>
 
   <script>
@@ -600,8 +601,32 @@
     const SPOORMAX = { G: 9, T: 9, D: 10, I: 10 };
     const FAMKLEUR = { 'Huis Halden': '#1d6a8c', 'Huis Orsini': '#c74b85', 'Huis Marek': '#d97228', 'Huis Lindqvist': '#7b52ab', 'Huis Sarra': '#4a5568' };
 
+    // Uitleg per symbool: verschijnt als je er even boven blijft hangen (wens van Martijn, 26-12-2026)
+    const UITLEG = {
+      geld: 'Geld', materiaal: 'Materiaal', populatie: 'Populatie: je mensen', tijdelijk: 'Tijdelijke populatie: alleen deze generatie',
+      vast: 'Vaste populatie: je vaste voorraad', invloed: 'Invloed', legitimiteit: 'Legitimiteit',
+      tech: 'Technologie', deepspace: 'Deep Space', keuze: 'Naar keuze',
+      schip: 'Schip', vloot: 'Vloot: tot 3 schepen samen', vizier: 'Aanval', schild: 'Verdediging', reach: 'Reach: hoe ver je vloten mogen komen',
+      fiche: 'Technologiefiche', upgrade: 'Upgrade', engine: 'Enginekaart: blijvend voordeel', kaart: 'Kaart', deck: 'Stapel kaarten',
+      infrastructuur: 'Infrastructuur', ruil: 'Ruilactie', pot: 'De pot: geld van de hele kolonie', onderhoud: 'Potonderhoud',
+      barometer: 'Missiebarometer', niet: 'Mag niet', verval: 'Verval: gebeurt als niemand de kaart koopt',
+      geschenk: 'Geschenk: gebeurt als niemand de kaart koopt', generatie: 'Werkt deze generatie', blijvend: 'Werkt blijvend',
+      anderen: 'Raakt ook andere families',
+      vooraan: 'Wie het verst staat op dit spoor', achteraan: 'Wie het minst ver staat op dit spoor',
+      volgende: 'De eerstvolgende keer', koffer: 'Trekt bij je in', oog: 'Bekijken of openleggen',
+      snelheid: 'Snelheid', invloedskaart: 'Invloedskaart', gridactie: 'Gridactie',
+      laag2kaart: 'Bovenste kaart van laag 2', piraat: 'Piratenschip',
+      tandwiel: 'Ingenieurs', kolf: 'Wetenschappers', anker: 'Kapiteins en piraten', helm: 'Commandanten',
+      tafel: 'Politici', envelop: 'Diplomaten', huis: 'Kolonisten',
+      diamant: 'De Corporatie', lamp: 'De Denktank', raad: 'De Kolonistenraad', kompas: 'De Prospecteerders', sleutel: 'Het Technisch Gilde',
+      passer: 'Huis Halden', weegschaal: 'Huis Orsini', komeet: 'Huis Marek', zuil: 'Huis Lindqvist', duif: 'Huis Sarra',
+      G: 'Geldspoor', T: 'Technologiespoor', D: 'Deep Space-spoor', I: 'Invloedspoor',
+      prijs: 'Prijs in geld', vp: 'Overwinningspunten'
+    };
+    const uitleg = naam => UITLEG[naam] ? ` data-uitleg="${UITLEG[naam]}"` : '';
+
     function icoon(naam, maat = 14) {
-      return `<svg class="shrink-0 inline-block" width="${maat}" height="${maat}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONEN[naam] || ''}</svg>`;
+      return `<svg class="shrink-0 inline-block" width="${maat}" height="${maat}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${uitleg(naam)}><rect width="24" height="24" stroke="none" fill="transparent"/>${ICONEN[naam] || ''}</svg>`;
     }
 
     // Sfeerbeeld per spoor, tot de kaart een portret heeft
@@ -914,7 +939,7 @@
               <span class="w-4 h-4 rounded-full text-white text-[10px] flex items-center justify-center shrink-0" style="background:${o.color}">${icoon(o.symbool, 11)}</span>
               <span class="font-cond font-bold text-xs text-slate-900 truncate">${o.name.replace('Huis ', '')}</span>
             </div>
-            <span class="font-cond font-extrabold text-[11px] px-1.5 py-0.2 rounded bg-slate-100 text-slate-800 shrink-0">${o.vp} VP</span>
+            <span data-uitleg="Overwinningspunten" class="font-cond font-extrabold text-[11px] px-1.5 py-0.2 rounded bg-slate-100 text-slate-800 shrink-0">${o.vp} VP</span>
           </div>
           <div class="text-[10px] text-slate-600 flex items-center justify-between">
             <span>${o.geld}G · ${o.mat}M</span>
@@ -978,7 +1003,7 @@
             <div class="relative z-10 px-2 py-1 flex items-center justify-between text-[10px] font-bold border-b border-black/10"
               style="background:${col.bg}; color:${col.fg};">
               <span class="flex items-center gap-1 min-w-0 font-cond text-[11px]" title="${c.spec}">${icoon(c.ico, 12)}<span class="truncate">${c.name}</span></span>
-              <span class="flex items-center gap-1 shrink-0">${korting(i) ? `<span class="line-through opacity-60">${c.price}</span>` : ''}<span class="w-4 h-4 rounded-full gold-coin flex items-center justify-center text-[10px] font-extrabold">${koopprijs(c)}</span></span>
+              <span class="flex items-center gap-1 shrink-0">${korting(i) ? `<span class="line-through opacity-60">${c.price}</span>` : ''}<span data-uitleg="Prijs in geld" class="w-4 h-4 rounded-full gold-coin flex items-center justify-center text-[10px] font-extrabold">${koopprijs(c)}</span></span>
             </div>
             <div class="relative z-10 card-frost ${PORTRETTEN[c.id] ? 'frost-foto' : ''} px-2 py-1 mt-auto">
               <div class="text-[9px] text-slate-700 truncate">${c.req}</div>
@@ -1103,7 +1128,7 @@
         const val = h.tracks[k];
         return `
           <div class="flex items-center gap-1.5">
-            <span class="w-4 font-cond font-extrabold text-xs" style="color:${col.fg}">${k}</span>
+            <span class="w-4 font-cond font-extrabold text-xs" style="color:${col.fg}"${uitleg(k)}>${k}</span>
             <div class="flex-1 flex items-center gap-1 min-w-0">
               ${Array.from({ length: SPOORMAX[k] }, (_, i) => i + 1).map(n => {
                 const filled = n <= val;
@@ -1262,7 +1287,7 @@
               </div>
               <div class="flex items-center justify-center gap-1.5 mt-0.5 max-w-full">
                 <span class="text-[9px] font-medium text-slate-500 truncate" title="${loc.yield}">${kort(loc)}</span>
-                ${loc.vp ? `<span class="text-[9px] font-cond font-extrabold text-amber-700 bg-amber-50 px-1 rounded border border-amber-200/80 shrink-0">${loc.vp}VP</span>` : ''}
+                ${loc.vp ? `<span data-uitleg="Overwinningspunten voor wie dit hemellichaam inneemt" class="text-[9px] font-cond font-extrabold text-amber-700 bg-amber-50 px-1 rounded border border-amber-200/80 shrink-0">${loc.vp}VP</span>` : ''}
               </div>
             </div>
 
@@ -1325,8 +1350,8 @@
             <!-- Zones 2-5: Frosted glass -->
             <div class="relative z-10 card-frost ${PORTRETTEN[c.id] ? 'frost-foto' : ''} p-4 flex flex-col gap-3">
               <div class="flex items-center gap-1.5 text-xs font-bold text-slate-800">
-                <span class="order-last ml-auto w-9 h-9 rounded-full gold-coin flex items-center justify-center font-cond font-extrabold text-lg shrink-0">${prijs}</span>
-                <span class="w-4 h-4 hex-badge inline-block" style="background:${c.reqTrack && SPEC_COLORS[c.reqTrack] ? SPEC_COLORS[c.reqTrack].fg : '#64748b'}"></span>
+                <span data-uitleg="Prijs in geld" class="order-last ml-auto w-9 h-9 rounded-full gold-coin flex items-center justify-center font-cond font-extrabold text-lg shrink-0">${prijs}</span>
+                <span data-uitleg="${UITLEG[c.reqTrack] ? 'Voorwaarde op het ' + UITLEG[c.reqTrack].toLowerCase() : 'Voorwaarde om te kopen'}" class="w-4 h-4 hex-badge inline-block" style="background:${c.reqTrack && SPEC_COLORS[c.reqTrack] ? SPEC_COLORS[c.reqTrack].fg : '#64748b'}"></span>
                 <span>${c.req}</span>
                 ${voldoet ? '' : '<span class="px-1.5 py-0.5 rounded bg-red-50 text-red-700 border border-red-300">nog niet gehaald</span>'}
               </div>
@@ -1486,7 +1511,7 @@
                   const val = o.tracks[k];
                   return `
                     <div class="flex items-center gap-1.5">
-                      <span class="w-4 font-cond font-extrabold text-xs" style="color:${col.fg}">${k}</span>
+                      <span class="w-4 font-cond font-extrabold text-xs" style="color:${col.fg}"${uitleg(k)}>${k}</span>
                       <div class="flex-1 flex items-center gap-1 min-w-0">
                         ${Array.from({ length: SPOORMAX[k] }, (_, i) => i + 1).map(n => {
                           const filled = n <= val;
@@ -2154,6 +2179,34 @@
       geenTerug();
       renderDeepSpace();
     }
+
+    // Uitleg bij symbolen: na ruim een halve seconde stilhangen, weg zodra de muis verder gaat
+    let uitlegTimer = null, uitlegDoel = null;
+    function verbergUitleg() {
+      clearTimeout(uitlegTimer);
+      uitlegDoel = null;
+      document.getElementById('uitleg').style.opacity = '0';
+    }
+    document.addEventListener('mouseover', e => {
+      const doel = e.target.closest ? e.target.closest('[data-uitleg]') : null;
+      if (doel === uitlegDoel) return;
+      verbergUitleg();
+      if (!doel) return;
+      uitlegDoel = doel;
+      uitlegTimer = setTimeout(() => {
+        if (!doel.isConnected) return;
+        const el = document.getElementById('uitleg'), r = doel.getBoundingClientRect();
+        el.textContent = doel.dataset.uitleg;
+        const b = el.offsetWidth, h = el.offsetHeight;
+        el.style.left = Math.max(6, Math.min(window.innerWidth - b - 6, r.left + r.width / 2 - b / 2)) + 'px';
+        el.style.top = (r.top - h - 6 < 6 ? r.bottom + 6 : r.top - h - 6) + 'px';
+        el.style.opacity = '1';
+      }, 650);
+    });
+    document.addEventListener('mousedown', verbergUitleg);
+    document.documentElement.addEventListener('mouseleave', verbergUitleg);
+    window.addEventListener('blur', verbergUitleg);
+    document.addEventListener('scroll', verbergUitleg, true);
 
     window.onload = function () {
       renderAll();
