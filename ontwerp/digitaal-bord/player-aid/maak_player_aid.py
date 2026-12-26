@@ -31,7 +31,7 @@ voor = (blok(1, "hf", f"<h3>◆ 1 hoofdactie</h3><ul>{li(hoofd)}</ul>")
 achter = (blok(6, "", status)
   + '<div class="twee">' + blok(7, "l", f"<h3>{ic('reach')}Reach</h3>" + trap([(1, "start"), (2, hx("T", 3) + hx("D", 2)), (3, hx("T", 6) + hx("D", 4))]) + f'<p class="bw">Bouwen: <span>{hx("T", 1)} L1,</span> <span>{hx("T", 3)} L2,</span> <span>{hx("T", 6)} L3,</span> <span>{hx("T", 9)} L4</span></p>')
   + blok(8, "l", f"<h3>{ic('vloot')}Vloten</h3>" + trap([(1, "start"), (2, hx("I", 3) + hx("D", 2)), (3, hx("I", 6) + hx("D", 4)), (4, hx("I", 8) + hx("D", 7)), (5, hx("I", 10) + hx("D", 10))])) + "</div>"
-  + blok(9, "", f'<table>{rij("Geldspoor", range(1, 10))}{rij("Inkomen", ink)}{rij("Punten aan het einde", [vp.get(i, "") for i in range(1, 10)])}</table><p class="kl">De punten gelden op elk spoor. Bij Deep Space en Invloed is de top 10.</p>'))
+  + blok(9, "", f'<table>{rij("Geldspoor", range(1, 10))}{rij("Inkomen", ink)}{rij("Punten aan het einde", [vp.get(i, "") for i in range(1, 10)])}</table><p class="kl">De punten gelden op elk spoor. Bij Deep Space en Invloed krijg je de 4 punten pas op 10.</p>'))
 stappen = [
  ["Zo loop je erdoorheen", "Klik op een onderdeel van de kaart, of gebruik Volgende. Hier lees je dan wat het betekent."],
  ["Hoofdactie", "In elke beurt kies je er precies één. Kaarten koop je alleen van plek 4 tot en met 9 van de lijn. Bieden doe je met een munt van 1, 3 of 5; op welke factie blijft geheim tot de statusfase."],
