@@ -2,6 +2,10 @@
 
 Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovenaan. Voorstellen die nog niet zijn bevestigd staan onder "Openstaande voorstellen".
 
+## 2026-12-27
+
+- **Eén player aid, voor iedereen gelijk.** Elke speler krijgt een kaart met op de voorkant de beurt, het einde van de ronde en de kleuren op de kaarten, en op de achterkant de statusfase, Reach, vloten, inkomen en punten. Een personage bij je familie wegsturen staat niet op de player aid maar op de kaart zelf; het betalen ervoor gaat vanzelf. Uitwerking in `ontwerp/digitaal-bord/player-aid/`. Gekozen door Martijn via chat.
+
 ## 2026-12-24
 
 - **De Zwarte Kaper: alleen het Invloedspoor telt (TESTBASELINE).** Valt De Zwarte Kaper, dan kiest de speler die vooraan staat op het I-spoor waar het piratenschip komt. Eerder telde losse invloed mee. Zo werkt de kaart als de andere en klopt de zeshoek op de kaart. Dit vervangt op dit punt de regel van 22-12 en de zin "De tekst van De Zwarte Kaper blijft gelijk" hieronder. Verwerkt in §14, Bijlage C en `data/ontwikkelingskaarten.csv`. Gekozen door Martijn via chat.
