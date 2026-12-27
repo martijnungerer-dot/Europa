@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Staat } from "../src/staat.ts";
-import { begin, beantwoord, doe, HALDEN, inhoud, LINDQVIST, MAREK, motor, naarStatusfase, ORSINI, pas, SARRA } from "./hulp.ts";
+import { begin, beantwoord, doe, HALDEN, inhoud, LINDQVIST, motor, naarStatusfase, ORSINI, pas, SARRA } from "./hulp.ts";
 
 const redenVan = (staat: Staat, zet: object) =>
   motor.zetten(staat).find((z) => Object.entries(zet).every(([k, v]) => JSON.stringify((z.zet as never)[k]) === JSON.stringify(v)))?.reden;
@@ -266,11 +266,6 @@ test("§7 Corporatiekaart: direct achter het actieve event, 1 VP, effect voor de
   assert.equal(na.pot, pot + 3);
   assert.equal(na.families[ORSINI]!.geld, 25);
   assert.equal(na.eventdecks.Corporatie!.at(-1), "EC-04");
-});
-
-test("Huis Marek: startschip staat als open punt gemeld tot Deep Space in de motor zit", () => {
-  const uit = motor.nieuwSpel({ zaad: "m", families: [MAREK, ORSINI, HALDEN] });
-  assert.ok(uit.gebeurtenissen.some((g) => g.soort === "open-effect" && g.tekst.includes("schip")));
 });
 
 test("na ronde 5 begint de statusfase", () => {

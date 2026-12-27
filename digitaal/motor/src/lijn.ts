@@ -1,6 +1,6 @@
 import type { Ontwikkelingskaart } from "./inhoud.ts";
 import type { Spoor } from "./opbrengst.ts";
-import { LIJN, type Tafel } from "./tafel.ts";
+import type { Tafel } from "./tafel.ts";
 
 /** De familie met de hoogste waarde; bij gelijke stand de eerste in de beurtvolgorde (§14). */
 function eerste(tafel: Tafel, waarde: (id: string) => number): string {
@@ -22,7 +22,7 @@ export function zoekFamilie(tafel: Tafel, kaart: Ontwikkelingskaart): string | n
 /** De kaart op plek 9 valt en doet zijn verval; aanvullen is een aparte stap (§5, §14). */
 export function laatVallen(tafel: Tafel): void {
   const s = tafel.staat;
-  const id = s.lijn.splice(LIJN - 1, 1)[0]!;
+  const id = s.lijn.pop()!;
   const kaart = tafel.kaart(id);
 
   if (kaart.zoekt === "laatste Politicus of Magnaat op de lijn") {

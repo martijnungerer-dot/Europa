@@ -1,4 +1,5 @@
-import type { Inhoud } from "./inhoud.ts";
+import { DOKRING, leegVak, VAKKEN } from "./grid.ts";
+import type { Hemellichaam, Inhoud } from "./inhoud.ts";
 import type { Familie, Staat, Stap } from "./staat.ts";
 import { Regelfout, Tafel } from "./tafel.ts";
 import { Toeval } from "./toeval.ts";
@@ -41,6 +42,12 @@ export function nieuweFamilie(id: string): Familie {
     bijdrage: 0,
     ruilacties: 0,
     latereP: 0,
+    werf: [],
+    verkenning: [],
+    gebruikt: [],
+    bonussen: [],
+    straks: [],
+    extraAanschaf: 0,
   };
 }
 
@@ -58,6 +65,17 @@ export function maakTijdlijn(tafel: Tafel): void {
   });
   s.tijdlijn = tafel.schud(getrokken).map((kaart) => ({ kaart, plaatser: null }));
   tafel.onthuld = true;
+}
+
+/** Een extra event komt uit het hoogste fasedeck van deze generatie, anders het eerstvolgende lagere (§14). */
+export function trekExtraEvent(tafel: Tafel): void {
+  const s = tafel.staat;
+  const hoogste = TIJDLIJN[s.generatie - 1]!.findLastIndex((aantal) => aantal > 0);
+  const deck = FASEN.slice(0, hoogste + 1).reverse().map((fase) => s.eventdecks[fase]!).find((d) => d.length > 0);
+  if (!deck) return;
+  const kaart = deck.shift()!;
+  s.tijdlijn.splice(1, 0, { kaart, plaatser: null });
+  tafel.meld("event", `${tafel.inhoud.events.get(kaart)!.naam} komt op de tijdlijn`);
 }
 
 export function onthulMissie(tafel: Tafel): void {
@@ -112,6 +130,12 @@ export function zetOp(inhoud: Inhoud, opties: Spelopties): Tafel {
     rangorde: {},
     gildevolgorde: [],
     uitslag: null,
+    grid: Array.from({ length: VAKKEN }, () => leegVak()),
+    laagdecks: { "2": [], "3": [] },
+    hemelWeg: [],
+    vloten: [],
+    gevecht: null,
+    teller: 1,
   };
   const tafel = new Tafel(staat, inhoud);
 
@@ -123,6 +147,13 @@ export function zetOp(inhoud: Inhoud, opties: Spelopties): Tafel {
   maakTijdlijn(tafel);
   staat.missiestapel = tafel.schud(inhoud.missies.map((m) => m.id));
   onthulMissie(tafel);
+
+  const deck = (laag: Hemellichaam["laag"]) =>
+    tafel.schud([...inhoud.hemellichamen.values()].filter((h) => h.laag === laag).map((h) => h.id));
+  const dokring = deck(1);
+  for (const vak of DOKRING) staat.grid[vak] = leegVak(dokring.shift()!);
+  staat.hemelWeg = dokring;
+  staat.laagdecks = { "2": deck(2), "3": deck(3) };
 
   const n = families.length;
   [n + 4 - ANKERS.length, n + 1, n - 1, n - 2].forEach((plekken, i) => {

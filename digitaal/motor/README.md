@@ -36,17 +36,21 @@ partij.maakOngedaan();
 | Missie links en rechts, barometer | §8 |
 | Onderhoud en het hele Noodprotocol, met aanwijzen, beschermen en herstellen | §13 |
 | Tegels kopen in de statusfase | §5, §9 |
+| Deep Space: grid van 18 vakjes, laagdecks, Reach, vlootlimiet, Scheepswerf, bewegen over hyperlanes, ontdekken en kaarten draaien, non-kaarten | §11 |
+| Gevechten: schade verdelen, terugtrekken, cascade, doorbraak, herstel | §11 |
+| Claims, inname, bezetting en de bonussen van laag 3; Safe Havens met extra hoofdactie, samen afkopen en verval | §11, §12 |
+| Prospecteerders (ability en Verkenningsmissie), Deep Space Integratie, startschip en snelheid van Huis Marek | §4, §7, §11 |
 | Eindtelling en gelijkspel | §2 |
 | Ongedaan maken binnen de beurt, opslaan en terugspelen | besluit K3b |
 
 ## Wat nog niet werkt
 
-- **Deep Space** (§11): grid, vloten, ontdekken, gevechten, claims en Safe Havens. Een beurt telt al wel een gridactie. Huis Marek krijgt zijn startschip dus nog niet.
+- **Deep Space, de rest** (§11): ruilen op een Safe Haven, factiegebonden verval ("1 minder goed", de motor meldt het als `open-effect`), het technologiefiche van Labowrak Praxidike, en alles wat van kaarten, upgrades en technologiefiches komt, zoals bijzondere schepen en het piratenschip van De Zwarte Kaper. Van de Safe Haven-piraten werkt het piratenschip wel.
 - **Tegels gebruiken**: P-tegels, upgrades, technologiefiches en enginekaarten (§9, §10), en daarmee de technische subacties.
 - **Wetten** (§19): de varianten staan alleen als tekst in de regels, niet in `data/`.
-- **Kaartteksten als effect.** De motor leest eenvoudige teksten ("+2 invloed", "Verlies 2 geld aan…") zelf uit `data/`. Nu lukt dat bij 10 van de 51 koopeffecten, 27 van de 51 vervalteksten, 7 van de 12 versnellers en 26 van de 38 eventkaarten. De rest wacht op een vaste vorm voor effecten (ROADMAP fase 3).
-- **Factie-acties**, behalve de Corporatiekaart, en de basis abilities: de motor houdt bij wie ze heeft, maar voert ze niet uit.
-- **Eenmalige effecten van de familieborden** (§4).
+- **Kaartteksten als effect.** De motor leest eenvoudige teksten ("+2 invloed", "Verlies 2 geld aan…") zelf uit `data/`. Nu lukt dat bij 10 van de 51 koopeffecten, 27 van de 51 vervalteksten, 8 van de 12 versnellers en 26 van de 38 eventkaarten. De rest wacht op een vaste vorm voor effecten (ROADMAP fase 3).
+- **De overige factie-acties en basis abilities**: de motor houdt bij wie ze heeft, maar voert ze niet uit. Wel klaar: de Corporatiekaart, Verkenningsmissie, Deep Space Integratie en de ability van de Prospecteerders.
+- **Eenmalige effecten van de familieborden** (§4), behalve de snelheid van Huis Marek.
 - **Incentives** (§14, zie vraag 3) en **invloedskaarten**: alleen het aantal wordt bijgehouden.
 
 De motor doet nooit alsof: een kaart of versneller waarvan hij het effect niet kan uitvoeren, is niet te koop (afkopen kan wel). Een verval- of eventtekst die hij niet kan uitvoeren, meldt hij als `open-effect`.
@@ -67,3 +71,8 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 8 | Wie mag met potgeld tegels kopen in stap 7b? Geen enkele factie heeft die actie (§5, §7). | Stap 7b wordt overgeslagen |
 | 9 | Welke koopvoorwaarde hebben de P-tegels? In `data/` staat alleen de voorwaarde om ze te gebruiken. | De gewone voorwaarde van het level (T ≥ 1 of T ≥ 3) |
 | 10 | Liggen de tegels die in dit spel te koop zijn vanaf het begin open (§9)? | Ja, geloot bij de opzet |
+| 11 | Een Safe Haven in laag 2 of 3 verdwijnt terwijl er vloten van meer families liggen, of er komt een piratenschip op het vakje. Waar gaan die vloten heen (§11)? | Allemaal terug naar de basis; een vloot die er alleen ligt, blijft staan |
+| 12 | Telt een vloot die je net in de Dokring koopt als aangekomen, zodat zij daar kan claimen zonder te bewegen (§11)? | Ja |
+| 13 | Mag je een vloot splitsen in twee vloten, en mag je schepen wisselen tussen vloten in de basis (§11)? | Nee; een nieuwe vloot ontstaat alleen met schepen van de Scheepswerf, en wisselen kan alleen op het grid |
+| 14 | Geeft terugtrekken naar een Safe Haven ook de extra hoofdactie (§11)? | Nee |
+| 15 | Blokkeert een vloot van een ander op een Safe Haven in laag 2 of 3 de doorgang (§11)? Er wordt daar niet gevochten, maar alleen de Dokring is als uitzondering genoemd. | Ja; er eindigen mag wel |

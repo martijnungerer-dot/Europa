@@ -85,8 +85,10 @@ export class Tafel {
     for (const baat of baten) {
       if (baat.soort === "token") this.token(speler, baat.spoor, baat.aantal);
       else if (baat.soort === "keuzetoken") {
-        keuzes.push({ doe: "kies-token", speler, uit: baat.uit, aantal: baat.aantal });
-      } else familie[baat.soort] += baat.aantal;
+        const { uit, aantal, verschillend } = baat;
+        keuzes.push({ doe: "kies-token", speler, uit, aantal, ...(verschillend && { verschillend }) });
+      } else if (baat.soort === "schip") keuzes.push({ doe: "schip", speler });
+      else familie[baat.soort] += baat.aantal;
     }
     this.eerst(...keuzes);
     this.meld("ontvangst", `${this.huis(speler)} ontvangt ${beschrijf(baten)} (${waarvoor})`, speler);
@@ -96,7 +98,7 @@ export class Tafel {
   neem(speler: string, baten: readonly Baat[], naarPot: boolean, waarvoor: string): void {
     const familie = this.familie(speler);
     for (const baat of baten) {
-      if (baat.soort === "token" || baat.soort === "keuzetoken") throw new Error("Verlies van tokens bestaat niet");
+      if (baat.soort === "token" || baat.soort === "keuzetoken" || baat.soort === "schip") throw new Error("Dit verlies bestaat niet");
       const echt = Math.min(familie[baat.soort], baat.aantal);
       familie[baat.soort] -= echt;
       if (naarPot && baat.soort === "geld") this.staat.pot += echt;
@@ -153,6 +155,7 @@ export function beschrijf(baten: readonly Baat[]): string {
   return baten
     .map((b) => {
       if (b.soort === "token") return `${b.aantal} ${b.spoor}-token`;
+      if (b.soort === "schip") return "1 schip";
       if (b.soort === "keuzetoken") return `${b.aantal} token naar keuze`;
       return `${b.aantal} ${NAMEN[b.soort]}`;
     })

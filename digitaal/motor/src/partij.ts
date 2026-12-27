@@ -4,7 +4,7 @@ import type { Gebeurtenis, Staat, Zet } from "./staat.ts";
 import { Regelfout } from "./tafel.ts";
 
 /** Ophogen als dezelfde zetten door een wijziging in de motor iets anders opleveren. */
-export const MOTORVERSIE = 1;
+export const MOTORVERSIE = 2;
 
 export interface OpgeslagenPartij {
   versie: number;
