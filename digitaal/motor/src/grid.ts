@@ -1,6 +1,7 @@
 import type { Hemellichaam, Richting } from "./inhoud.ts";
 import type { Schip, Vak, Vloot } from "./staat.ts";
 import type { Tafel } from "./tafel.ts";
+import { som } from "./techniek.ts";
 
 /** Het grid (§11): 6 rijen van 3. Vakje 0 t/m 2 is de Dokring, 3 t/m 8 laag 2, 9 t/m 17 laag 3. */
 const BREEDTE = 3;
@@ -76,7 +77,8 @@ export const eigenVlootOp = (tafel: Tafel, vloot: Vloot, vak: number) =>
 
 export function reach(tafel: Tafel, speler: string): 1 | 2 | 3 {
   const { T, D } = tafel.familie(speler).sporen;
-  return T >= 6 && D >= 4 ? 3 : T >= 3 && D >= 2 ? 2 : 1;
+  const eigen = T >= 6 && D >= 4 ? 3 : T >= 3 && D >= 2 ? 2 : 1;
+  return Math.min(3, eigen + som(tafel, speler, "reach")) as 1 | 2 | 3;
 }
 
 /** Hoeveel kaarten er tegelijk in een laag liggen (§11). */

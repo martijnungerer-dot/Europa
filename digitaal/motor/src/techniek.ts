@@ -1,3 +1,4 @@
+import { koopeffect } from "./personages.ts";
 import type { Schip, Staat } from "./staat.ts";
 import type { Tafel } from "./tafel.ts";
 
@@ -20,6 +21,16 @@ export interface Doorlopend {
   plek3?: number;
   naWinst?: number;
   mandaat?: number;
+  /** Alleen van gekochte personages, dus voor één generatie (Bijlage C). */
+  negeerAlsVerdediger?: number;
+  reach?: number;
+  blokkades?: number;
+  berging?: number;
+  gelijkspel?: number;
+  ruilacties?: number;
+  voorwaardekorting?: number;
+  activeringskorting?: number;
+  zonderRatten?: number;
 }
 export type Ficheactie = "stuwers" | "navigator" | "blokkade" | "drone" | "decoy" | "schild" | "torpedo" | "emp";
 export type Werking = { soort: "doorlopend"; geeft: Doorlopend } | { soort: "fiche"; actie: Ficheactie; aantal: number };
@@ -95,13 +106,15 @@ export function leesTechniek(veld: string, soort: Techniek["soort"], tegel: stri
   return [{ id: `${tegel}:${soort}`, soort, tegel, level, tekst, prijs: Number(gelezen[2]), werking }];
 }
 
-/** De som van een blijvend voordeel over alle upgrades en enginekaarten van deze familie. */
+/** De som van een blijvend voordeel over alle upgrades, enginekaarten en gekochte personages van deze familie. */
 export function som(tafel: Tafel, speler: string | null, wat: keyof Doorlopend): number {
   if (!speler) return 0;
-  return tafel.familie(speler).techniek.reduce((totaal, id) => {
+  const { techniek, kaarten } = tafel.familie(speler);
+  const vanTechniek = techniek.map((id) => {
     const werking = tafel.inhoud.techniek.get(id)!.werking;
-    return totaal + (werking?.soort === "doorlopend" ? (werking.geeft[wat] ?? 0) : 0);
-  }, 0);
+    return werking?.soort === "doorlopend" ? werking.geeft[wat] : 0;
+  });
+  return [...vanTechniek, ...kaarten.map((id) => koopeffect(tafel, id)?.geeft?.[wat])].reduce<number>((totaal, n) => totaal + (n ?? 0), 0);
 }
 
 /** Wat het ongebruikte fiche op dit schip kan, of null. */

@@ -1,22 +1,45 @@
-import type { Ontwikkelingskaart } from "./inhoud.ts";
+import type { Hemellichaam, Ontwikkelingskaart } from "./inhoud.ts";
+import { trekExtraEvent } from "./opzet.ts";
 import type { Spoor } from "./opbrengst.ts";
+import { vervaleffect } from "./personages.ts";
 import type { Tafel } from "./tafel.ts";
+import { som } from "./techniek.ts";
 
 /** De familie met de hoogste waarde; bij gelijke stand de eerste in de beurtvolgorde (§14). */
-function eerste(tafel: Tafel, waarde: (id: string) => number): string {
-  const volgorde = tafel.staat.beurtvolgorde;
+function eerste(volgorde: string[], waarde: (id: string) => number): string {
   return volgorde.reduce((beste, id) => (waarde(id) > waarde(beste) ? id : beste));
 }
 
 /** Wie krijgt bezoek van dit personage? null als de kaart een eigen regel heeft. */
 export function zoekFamilie(tafel: Tafel, kaart: Ontwikkelingskaart): string | null {
+  // Wie Rechter Sebe kocht, krijgt deze generatie geen rat op bezoek.
+  const volgorde = tafel.staat.beurtvolgorde.filter((id) => kaart.kant !== "rat" || som(tafel, id, "zonderRatten") === 0);
   const spoor = /^([GTDI]) (vooraan|achteraan)$/.exec(kaart.zoekt);
   if (spoor) {
     const richting = spoor[2] === "vooraan" ? 1 : -1;
-    return eerste(tafel, (id) => richting * tafel.familie(id).sporen[spoor[1] as Spoor]);
+    return eerste(volgorde, (id) => richting * tafel.familie(id).sporen[spoor[1] as Spoor]);
   }
-  if (kaart.zoekt === "minste beschikbare P") return eerste(tafel, (id) => -tafel.familie(id).P);
+  if (kaart.zoekt === "minste beschikbare P") return eerste(volgorde, (id) => -tafel.familie(id).P);
   return null;
+}
+
+/** De kaart ligt bij deze familie tot het einde van de generatie (§14). */
+export function neemBezoek(tafel: Tafel, speler: string, kaart: string): void {
+  const { generatie, ronde } = tafel.staat;
+  const loge = tafel.kaart(kaart).verval?.soort === "loge";
+  tafel.familie(speler).bezoek.push({ kaart, generatie, ronde, loge, wacht: vervaleffect(tafel, kaart)?.wacht !== undefined });
+}
+
+/** Een getrokken non-kaart gaat uit het spel en doet wat erop staat (§11). */
+export function voerNonKaart(tafel: Tafel, speler: string, { id, naam, effecttekst }: Hemellichaam): void {
+  const s = tafel.staat;
+  s.hemelWeg.push(id);
+  if (/ontwikkelingskaart/.test(effecttekst)) {
+    s.lijn.unshift(tafel.trekKaart());
+    tafel.eerst({ doe: "lijn-aanvullen" });
+    laatVallen(tafel);
+  } else if (/eventkaart/.test(effecttekst)) trekExtraEvent(tafel);
+  else if (!/^Blanco/.test(effecttekst)) tafel.meldOpen(naam, effecttekst, speler);
 }
 
 /** De kaart op plek 9 valt en doet zijn verval; aanvullen is een aparte stap (§5, §14). */
@@ -40,9 +63,11 @@ export function laatVallen(tafel: Tafel): void {
     return tafel.meldOpen(`${kaart.naam} valt`, kaart.vervaltekst);
   }
   const { verval } = kaart;
-  tafel.familie(speler).bezoek.push({ kaart: id, generatie: s.generatie, ronde: s.ronde, loge: verval?.soort === "loge" });
+  const eigen = vervaleffect(tafel, id);
+  if (!eigen?.zwerft) neemBezoek(tafel, speler, id);
   tafel.meld("verval", `${kaart.naam} valt en bezoekt ${tafel.huis(speler)}`, speler);
-  if (!verval) tafel.meldOpen(kaart.naam, kaart.vervaltekst, speler);
+  if (eigen) eigen.voer?.(tafel, speler, id);
+  else if (!verval) tafel.meldOpen(kaart.naam, kaart.vervaltekst, speler);
   else if (verval.soort === "krijg") tafel.geef(speler, verval.baten, kaart.naam);
   else if (verval.soort === "verlies") tafel.neem(speler, verval.baten, verval.naarPot, kaart.naam);
   else if (verval.soort === "keuze") tafel.eerst({ doe: "boete", speler, kaart: id, opties: verval.opties });

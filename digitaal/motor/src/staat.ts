@@ -90,6 +90,8 @@ export interface Bezoek {
   generatie: number;
   ronde: number;
   loge: boolean;
+  /** Het effect van deze kaart komt nog, op een later moment. */
+  wacht: boolean;
 }
 
 export interface Schip {
@@ -140,6 +142,8 @@ export interface Gevecht {
   /** Extra aanval in deze ronde, en schepen met een schild in deze ronde. */
   extra: { aanvaller: number; verdediger: number };
   schild: string[];
+  /** Schade die een kant deze ronde extra negeert. */
+  dekking: { aanvaller: number; verdediger: number };
   /** Extra verdediging in dit gevecht, per schip. */
   decoy: Record<string, number>;
   /** Schepen waarvan het fiche dit gevecht niet werkt. */
@@ -212,7 +216,7 @@ export type Stap =
   | { doe: "onthulling" | "facties" | "kaarten-op" | "inkomen" | "onderhoud" | "wetten" | "missie" | "reset" | "eindtelling" }
   | { doe: "beloon"; speler: string; factie: string; plaats: number }
   | { doe: "factiekeuze"; speler: string; factie: string; plaats: number; opties: string[] }
-  | { doe: "kies-token"; speler: string; uit: Spoor[]; aantal: number; verschillend?: true }
+  | { doe: "kies-token"; speler: string; uit: Spoor[]; aantal: number; verschillend?: true; hooguit?: number; gekozen?: Spoor[] }
   | { doe: "aanwijzen"; posities: string[]; beurt: number; rest: number; aangewezen: string[] }
   | { doe: "beschermen"; wachtend: string[]; aangewezen: string[] }
   | { doe: "pot-herstel"; posities: string[]; beurt: number }
@@ -230,12 +234,19 @@ export type Stap =
   | { doe: "gratis-fiche"; speler: string; level: number; aantal: number }
   | { doe: "gevechtsinzet"; kant: "aanvaller" | "verdediger" }
   | { doe: "commando"; vloot: string }
+  | { doe: "gratis-techniek"; speler: string; soort: "upgrade" | "engine"; level: number }
+  /** De kaart zwerft tot een familie hem neemt. */
+  | { doe: "opvang"; kaart: string; wachtend: string[]; prijs: number }
+  | { doe: "lading"; kaart: string; speler: string; gehad: string[]; geld: number }
+  | { doe: "heel-vloot" | "voorspel" | "bekijk-laag"; speler: string }
+  | { doe: "sabotage"; speler: string; kaart: string }
   | { doe: "boete"; speler: string; kaart: string; opties: Boete[] }
   | { doe: "gevechtsronde" | "treffen" | "ronde-einde" | "deep-space" | "safe-havens" }
   | { doe: "schade"; vloot: string; aantal: number }
   | { doe: "terugtocht"; kant: "aanvaller" | "verdediger"; verplicht: boolean }
   | { doe: "doorbraak"; vloot: string; vak: number; over: number; snelheid: number }
-  | { doe: "schip" | "vloot-weg" | "terugkeer"; speler: string }
+  | { doe: "schip"; speler: string; waarden?: string }
+  | { doe: "vloot-weg" | "terugkeer"; speler: string }
   | { doe: "verkenning"; speler: string; laag: 2 | 3; kaarten: string[]; vp: boolean }
   | { doe: "toezegging"; vak: number; wachtend: string[]; toegezegd: Record<string, number> }
   | { doe: "verlies-schip"; vloot: string }

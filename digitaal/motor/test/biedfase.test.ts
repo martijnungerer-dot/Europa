@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Staat } from "../src/staat.ts";
-import { begin, beantwoord, doe, HALDEN, inhoud, LINDQVIST, motor, naarStatusfase, ORSINI, pas, SARRA } from "./hulp.ts";
+import { begin, beantwoord, doe, HALDEN, inhoud, LINDQVIST, motor, naarStatusfase, ORSINI, pas, SARRA, volgendeBeurt } from "./hulp.ts";
 
 const redenVan = (staat: Staat, zet: object) =>
   motor.zetten(staat).find((z) => Object.entries(zet).every(([k, v]) => JSON.stringify((z.zet as never)[k]) === JSON.stringify(v)))?.reden;
@@ -47,7 +47,7 @@ test("§6: vijf rondes, elke familie één beurt per ronde in beurtvolgorde", ()
   const beurten: string[] = [];
   while (s.beurt) {
     beurten.push(`${s.ronde}:${s.beurt.speler}`);
-    s = pas(s).staat;
+    s = volgendeBeurt(s);
   }
   const volgorde = [ORSINI, HALDEN, LINDQVIST, SARRA];
   assert.deepEqual(beurten, [1, 2, 3, 4, 5].flatMap((r) => volgorde.map((f) => `${r}:${f}`)));
@@ -171,7 +171,7 @@ test("§12 ruilen: koersen, hooguit 3 conversies en 1 ruilactie per biedfase", (
   s = doe(s, { soort: "ruil", speler: ORSINI, conversies: ["materiaal-verkopen", "materiaal-kopen", "invloed-voor-geld"] });
   const f = s.families[ORSINI]!;
   assert.deepEqual([f.geld, f.materialen, f.invloed, s.pot], [22 + 2 - 3 + 2, 2, 0, 10 - 2 + 3 - 2]);
-  for (let i = 0; i < 4; i++) s = pas(s).staat;
+  for (let i = 0; i < 4; i++) s = volgendeBeurt(s);
   assert.match(redenVan(s, { soort: "ruil" })!, /één keer per biedfase/);
   assert.throws(() => doe(begin(), { soort: "ruil", speler: ORSINI, conversies: Array(4).fill("materiaal-kopen") }), /3/);
   assert.throws(() => doe(begin(), { soort: "ruil", speler: ORSINI, conversies: [] }), /1 tot en met 3/);

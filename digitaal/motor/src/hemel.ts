@@ -1,7 +1,8 @@
-import { kaartOp, laagVan, maakSchip, maakVloot, maximum, MAX_VLOTEN, noem, verwijderVloot, vlotenVan } from "./grid.ts";
+import { kaartOp, laagVan, leegVak, maakSchip, maakVloot, maximum, MAX_VLOTEN, noem, verwijderVloot, vlotenVan } from "./grid.ts";
 import { boorschepen } from "./ptegels.ts";
 import type { Afhandeling, Plaatswijze, StapVan, Vloot } from "./staat.ts";
 import type { Tafel } from "./tafel.ts";
+import { voorraad } from "./techniek.ts";
 
 /** Vakjes waar een kaart buiten de beweging om mag komen (§9, Bijlage C). */
 export function hemelplekken(tafel: Tafel, laag: 2 | 3, wijze: Plaatswijze): number[] {
@@ -70,7 +71,10 @@ export const HEMELSTAPPEN: { [D in Hemelstap]: Afhandeling<StapVan<D>> } = {
     antwoord(tafel, { speler, kaart, schip }, keuze) {
       const { vak } = keuze as { vak: number };
       const oud = tafel.staat.grid[vak]!.kaart;
-      if (oud) tafel.staat.hemelWeg.push(oud);
+      if (oud) {
+        tafel.staat.hemelWeg.push(oud);
+        tafel.staat.grid[vak] = leegVak();
+      }
       tafel.eerst({ doe: "leg-kaart", speler, vak, vloot: null, kaart, verkend: null });
       if (schip) tafel.staat.stappen.splice(1, 0, { doe: "land", speler, vak, schip });
     },
@@ -78,7 +82,9 @@ export const HEMELSTAPPEN: { [D in Hemelstap]: Afhandeling<StapVan<D>> } = {
   land: {
     voer(tafel, { speler, vak, schip }) {
       if (schip === "basis") return { speler, tekst: "Welk schip uit de basis komt hier?", opties: boorschepen(tafel, speler) };
-      const nieuw = { ...maakSchip(tafel, schip.waarden), fiche: schip.fiche };
+      // TESTAANNAME: is het fiche op, dan komt het schip zonder (README, vraag 28).
+      const fiche = schip.fiche && voorraad(tafel, tafel.inhoud.techniek.get(schip.fiche)!) > 0 ? schip.fiche : null;
+      const nieuw = { ...maakSchip(tafel, schip.waarden), fiche };
       if (vlotenVan(tafel, speler).length < MAX_VLOTEN) return land(tafel, speler, vak, maakVloot(tafel, speler, vak, [nieuw]));
       tafel.familie(speler).werf.push(nieuw);
       tafel.meld("scheepswerf", `${tafel.huis(speler)} heeft al ${MAX_VLOTEN} vloten; het schip gaat naar de Scheepswerf`, speler);

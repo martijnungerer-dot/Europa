@@ -1,10 +1,13 @@
 import { barometerdrempel, brengNaarDokring, haalVanLijn, vpOpPositie, werfleveringen } from "./biedfase.ts";
 import { beloon, bieders, kiesBeloning, plaatsen } from "./facties.ts";
-import { betaalLoges, laatVallen } from "./lijn.ts";
+import { betaalLoges, laatVallen, neemBezoek } from "./lijn.ts";
 import { herstelSchepen, resetVloten, RUIMTESTAPPEN } from "./deepspace.ts";
-import { maakSchip } from "./grid.ts";
+import { maakSchip, vlotenVan, vlootVan } from "./grid.ts";
 import { HEMELSTAPPEN } from "./hemel.ts";
 import { vervul } from "./incentives.ts";
+import {
+  gratisTechniek, ladingnaar, laatGridactieVervallen, neemOp, verbruik, wachtend,
+} from "./personages.ts";
 import type { Boete, Spoor } from "./opbrengst.ts";
 import { SPOREN } from "./opbrengst.ts";
 import { beurtvolgordeStap, maakTijdlijn, onthulMissie } from "./opzet.ts";
@@ -16,6 +19,9 @@ import { eigenSchepen, som, voorraad } from "./techniek.ts";
 const PAS = "pas";
 const KLAAR = "klaar";
 const NIET = "niet";
+const NEEM_OP = "opnemen";
+const STUUR_DOOR = "doorsturen";
+const HOUD = "houden";
 const WERF = "IN-scheepswerf-l1";
 const MAX_WEGLEGGEN = 3;
 const INKOMEN = [0, 1, 2, 4, 6, 9, 12, 14, 16, 18];
@@ -169,6 +175,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       const { bonussen } = tafel.familie(speler);
       const extra = tafel.staat.ronde === 1 && bonussen.includes("gridactie") ? 1 : 0;
       tafel.staat.beurt = { speler, hoofdacties: 1, gridacties: 1 + extra, snelheid: 0, commando: false };
+      laatGridactieVervallen(tafel, speler);
       herstelSchepen(tafel, speler);
     },
   },
@@ -251,8 +258,10 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
     antwoord(tafel, stap, keuze) {
       tafel.token(stap.speler, keuze as Spoor, 1);
       tafel.meld("ontwikkeling", `${tafel.huis(stap.speler)} kiest 1 stap op het ${keuze as string}-spoor`, stap.speler);
-      const uit = stap.verschillend ? stap.uit.filter((spoor) => spoor !== keuze) : stap.uit;
-      if (stap.aantal > 1) tafel.eerst({ ...stap, uit, aantal: stap.aantal - 1 });
+      const gekozen = [...(stap.gekozen ?? []), keuze as Spoor];
+      const hooguit = stap.verschillend ? 1 : (stap.hooguit ?? Infinity);
+      const uit = stap.uit.filter((spoor) => gekozen.filter((x) => x === spoor).length < hooguit);
+      if (stap.aantal > 1) tafel.eerst({ ...stap, uit, aantal: stap.aantal - 1, gekozen });
     },
   },
   "kaarten-op": {
@@ -333,8 +342,8 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
     },
   },
   beschermen: {
-    voer(tafel, { wachtend, aangewezen }) {
-      const speler = wachtend[0];
+    voer(tafel, { wachtend: rij, aangewezen }) {
+      const speler = rij[0];
       if (!speler) {
         for (const id of aangewezen) {
           tafel.zetTegel(id, false);
@@ -342,6 +351,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
         }
         return;
       }
+      if (wachtend(tafel, speler, "geen-bescherming").length > 0) return tafel.eerst({ doe: "beschermen", wachtend: rij.slice(1), aangewezen });
       const betaalbaar = aangewezen.filter((id) => tafel.familie(speler).geld >= tafel.tegel(id).level + 1);
       return { speler, tekst: "Bescherm een aangewezen tegel voor level + 1 geld, of pas", opties: [PAS, ...betaalbaar] };
     },
@@ -406,6 +416,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
     voer(tafel) {
       const s = tafel.staat;
       resetVloten(tafel);
+      for (const speler of s.beurtvolgorde) verbruik(tafel, speler, "geen-bescherming");
       for (const familie of Object.values(s.families)) {
         const blijft = familie.bezoek.filter((b) => b.generatie === s.generatie && b.ronde === RONDES);
         s.aflegstapel.push(...familie.bezoek.filter((b) => !blijft.includes(b)).map((b) => b.kaart));
@@ -515,6 +526,100 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       eigenSchepen(tafel, speler).find((x) => x.id === schip)!.fiche = fiche;
       tafel.meld("fiche", `${tafel.huis(speler)} krijgt gratis: ${tafel.inhoud.techniek.get(fiche)!.tekst}`, speler);
       if (stap.aantal > 1) tafel.eerst({ ...stap, aantal: stap.aantal - 1 });
+    },
+  },
+  "gratis-techniek": {
+    voer: (tafel, { speler, soort, level }) => ({
+      speler,
+      tekst: `Welke ${soort === "upgrade" ? "upgrade" : "enginekaart"} van level ${level} krijg je gratis?`,
+      opties: gratisTechniek(tafel, speler, soort, level),
+    }),
+    antwoord(tafel, { speler }, keuze) {
+      tafel.familie(speler).techniek.push(keuze as string);
+      tafel.meld("techniek", `${tafel.huis(speler)} krijgt gratis: ${tafel.inhoud.techniek.get(keuze as string)!.tekst}`, speler);
+    },
+  },
+  /** De Verstekelingen gaan langs de families tot iemand ze opneemt. */
+  opvang: {
+    voer(tafel, { kaart, wachtend: rij, prijs }) {
+      const speler = rij[0];
+      if (speler) {
+        const opties = tafel.familie(speler).geld >= prijs ? [NEEM_OP, STUUR_DOOR] : [STUUR_DOOR];
+        return { speler, tekst: `Neem je ${tafel.kaart(kaart).naam} op voor ${prijs} geld en 1 tijdelijke P?`, opties };
+      }
+      tafel.staat.aflegstapel.push(kaart);
+      tafel.meld("verval", `Niemand neemt ${tafel.kaart(kaart).naam} op; ze vertrekken`);
+    },
+    antwoord(tafel, { kaart, wachtend: rij, prijs }, keuze, speler) {
+      if (keuze === NEEM_OP) return neemOp(tafel, speler, kaart, prijs);
+      tafel.eerst({ doe: "opvang", kaart, wachtend: rij.slice(1), prijs: prijs - 1 });
+    },
+  },
+  /** De lading van het Handelsraad-lid: houden, of met 2 geld erop doorsturen. */
+  lading: {
+    voer: (tafel, stap) => ({
+      speler: stap.speler,
+      tekst: `Houd je de lading voor 4 geld (er ligt ${stap.geld} geld op), of leg je er 2 geld op en stuur je haar door?`,
+      opties: [HOUD, ...ladingnaar(tafel, stap)],
+    }),
+    antwoord(tafel, { kaart, gehad, geld }, keuze, speler) {
+      const { naam } = tafel.kaart(kaart);
+      if (keuze === HOUD) {
+        tafel.neem(speler, [{ soort: "geld", aantal: 4 }], false, naam);
+        if (geld > 0) tafel.geef(speler, [{ soort: "geld", aantal: geld }], naam);
+        return neemBezoek(tafel, speler, kaart);
+      }
+      tafel.familie(speler).geld -= 2;
+      tafel.meld("verval", `${tafel.huis(speler)} legt 2 geld op ${naam} en stuurt hem naar ${tafel.huis(keuze as string)}`, speler);
+      tafel.eerst({ doe: "lading", kaart, speler: keuze as string, gehad: [...gehad, keuze as string], geld: geld + 2 });
+    },
+  },
+  "heel-vloot": {
+    voer: (tafel, { speler }) => ({
+      speler,
+      tekst: "Van welke vloot gaat alle schade weg?",
+      opties: vlotenVan(tafel, speler).filter((v) => v.schepen.some((x) => x.schade > 0)).map((v) => v.id),
+    }),
+    antwoord(tafel, { speler }, keuze) {
+      for (const schip of vlootVan(tafel, keuze as string)!.schepen) schip.schade = 0;
+      tafel.meld("herstel", `Alle schade van een vloot van ${tafel.huis(speler)} is weg`, speler);
+    },
+  },
+  sabotage: {
+    voer: (tafel, { speler }) => ({ speler, tekst: "Welk schip krijgt 1 schade?", opties: eigenSchepen(tafel, speler).map((x) => x.id) }),
+    antwoord(tafel, { speler, kaart }, keuze) {
+      const schip = eigenSchepen(tafel, speler).find((x) => x.id === keuze)!;
+      if (schip.schade + 1 >= schip.verdediging) return tafel.neem(speler, [{ soort: "geld", aantal: 2 }], false, tafel.kaart(kaart).naam);
+      schip.schade += 1;
+      tafel.meld("schade", `Een schip ${schip.aanval}-${schip.verdediging} van ${tafel.huis(speler)} krijgt 1 schade`, speler);
+    },
+  },
+  voorspel: {
+    voer(tafel, { speler }) {
+      const s = tafel.staat;
+      if (s.ontwikkelstapel.length < 2) {
+        s.ontwikkelstapel.push(...tafel.schud(s.aflegstapel));
+        s.aflegstapel = [];
+      }
+      const [een, twee] = s.ontwikkelstapel;
+      if (!een || !twee) return;
+      tafel.onthuld = true;
+      return { speler, tekst: "In welke volgorde leg je de bovenste twee kaarten terug? De eerste ligt bovenop", opties: [`${een} + ${twee}`, `${twee} + ${een}`], geheim: true };
+    },
+    antwoord(tafel, _, keuze) {
+      tafel.staat.ontwikkelstapel.splice(0, 2, ...(keuze as string).split(" + "));
+    },
+  },
+  "bekijk-laag": {
+    voer(tafel, { speler }) {
+      const opties = ([2, 3] as const).filter((laag) => tafel.staat.laagdecks[laag].length > 0).map((laag) => ({ laag }));
+      if (opties.length > 0) return { speler, tekst: "Van welk laagdeck bekijk je de bovenste kaart?", opties };
+    },
+    antwoord(tafel, { speler }, keuze) {
+      const { laag } = keuze as { laag: 2 | 3 };
+      tafel.onthuld = true;
+      tafel.meld("verkenning", `${tafel.huis(speler)} bekijkt de bovenste kaart van laag ${laag}`, speler);
+      tafel.fluister("verkenning", `Bovenop laag ${laag} ligt ${tafel.inhoud.hemellichamen.get(tafel.staat.laagdecks[laag][0]!)!.naam}`, speler);
     },
   },
   /** Onderhandelingsmandaat: de factie wordt gekozen aan het einde van de biedfase (README, vraag 21). */

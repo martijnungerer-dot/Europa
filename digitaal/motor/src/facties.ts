@@ -111,7 +111,7 @@ export function bieders(tafel: Tafel, factie: string): { speler: string; bod: nu
     .map((speler) => {
       const f = tafel.familie(speler);
       const bod = f.biedingen.filter((b) => b.factie === factie).reduce((som, b) => som + b.munt, 0);
-      return { speler, bod, invloed: f.sporen.I + f.invloed + (f.mandaat === factie ? som(tafel, speler, "mandaat") : 0) };
+      return { speler, bod, invloed: f.sporen.I + f.invloed + som(tafel, speler, "gelijkspel") + (f.mandaat === factie ? som(tafel, speler, "mandaat") : 0) };
     })
     .filter((f) => f.bod > 0)
     .sort((a, b) => b.bod - a.bod || b.invloed - a.invloed)

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { test } from "node:test";
 import { Partij } from "../src/partij.ts";
 import type { Staat } from "../src/staat.ts";
 import { HALDEN, inhoud, LINDQVIST, MAREK, motor, ORSINI, SARRA, willekeurig } from "./hulp.ts";
@@ -59,9 +60,10 @@ export function bewaakt(s: Staat): void {
   bewaakTechniek(s);
   assert.ok(s.pot >= 0);
   // Kiest iemand bij een verval, dan wordt de lijn pas daarna aangevuld (§5).
-  const wachtOpAanvullen = s.stappen.some((x) => x.doe === "lijn-aanvullen") && !s.stappen.some((x) => x.doe === "verval");
-  assert.equal(s.lijn.length, wachtOpAanvullen ? 8 : 9);
+  const volgende = s.stappen.find((x) => x.doe === "lijn-aanvullen" || x.doe === "verval");
+  assert.ok(s.lijn.length === 9 || (volgende?.doe === "lijn-aanvullen" && s.lijn.length === 8), "de lijn is vol");
   const kaarten = [...s.lijn, ...s.ontwikkelstapel, ...s.aflegstapel, ...s.uitSpel];
+  for (const stap of s.stappen) if (stap.doe === "opvang" || stap.doe === "lading") kaarten.push(stap.kaart);
   for (const f of Object.values(s.families)) {
     for (const veld of ["geld", "materialen", "invloed", "legitimiteit", "P", "vp"] as const) assert.ok(f[veld] >= 0, veld);
     assert.ok(f.sporen.G <= 9 && f.sporen.T <= 9 && f.sporen.D <= 10 && f.sporen.I <= 10);
@@ -72,4 +74,24 @@ export function bewaakt(s: Staat): void {
   assert.deepEqual([...s.beurtvolgorde].sort(), Object.keys(s.families).sort());
   // Er is altijd precies één ding aan de hand: een beurt, een vraag of het einde.
   assert.ok(s.vraag ? s.vraag.opties.length > 1 : s.beurt !== null || s.fase === "einde");
+}
+
+/** Partijen waarin elke familie veel vloten en geld heeft; in twee bestanden, zodat ze naast elkaar lopen. */
+export function vloten(van: number, tot: number): void {
+  test(`willekeurige partijen ${van} tot ${tot} met veel vloten: het hele grid en de personages komen aan bod en blijven kloppen`, () => {
+    const gezien = new Set<string>();
+    for (let i = van; i < tot; i++) {
+      const { logboek } = speelUit(`ruimte-${i}`, ALLE.slice(0, 3 + (i % 3)), bewaakt, (s) => {
+        for (const f of Object.values(s.families)) {
+          Object.assign(f, { geld: 200, materialen: 60 });
+          Object.assign(f.sporen, { T: 6, D: 7, I: 8 });
+        }
+        s.pot = 300;
+      });
+      for (const g of logboek) gezien.add(g.soort);
+    }
+    for (const soort of ["ontdekking", "gevecht", "gesneuveld", "terugtocht", "claim", "inname", "bezetting", "safe-haven", "piraat", "landing", "verval", "incentive"]) {
+      assert.ok(gezien.has(soort), `${soort} komt voor`);
+    }
+  });
 }

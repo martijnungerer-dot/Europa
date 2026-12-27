@@ -15,6 +15,8 @@ export interface Ontwikkelingskaart {
   effecttekst: string;
   /** Alles wat de koper krijgt, of null als de motor het effect nog niet kan uitvoeren. */
   opbrengst: Baat[] | null;
+  /** Het tokenveld apart, voor kaarten met een bijzonder effect. */
+  tokens: Baat[];
   afkoopprijs: number;
   afkoopbonus: Baat[];
   kant: "rat" | "held";
@@ -158,7 +160,9 @@ function leesKaart(rij: Rij): Ontwikkelingskaart {
   if (!afkoopbonus) throw new Error(`Onleesbare afkoopbonus bij ${id}: "${rij.afkoop}"`);
   if (rij.kant !== "rat" && rij.kant !== "held") throw new Error(`Onbekende kant bij ${id}: "${rij.kant}"`);
   // Het effectveld en het tokenveld gelden samen; "—" betekent dat het veld leeg is.
-  const delen = [rij.effect!, rij.tokens!].filter((t) => t !== "—" && t !== "").map(leesOpbrengst);
+  const leesVeld = (veld: string) => (veld === "—" || veld === "" ? [] : leesOpbrengst(veld));
+  const [effect, tokens] = [leesVeld(rij.effect!), leesVeld(rij.tokens!)];
+  if (!tokens) throw new Error(`Onleesbare tokens bij ${id}: "${rij.tokens}"`);
   return {
     id,
     naam: rij.naam!,
@@ -167,7 +171,8 @@ function leesKaart(rij: Rij): Ontwikkelingskaart {
     prijsP: prijs[2] ? Number(prijs[2]) : null,
     voorwaarde: leesVoorwaarde(rij.voorwaarde!),
     effecttekst: rij.effect!,
-    opbrengst: delen.every((d) => d !== null) ? delen.flat() : null,
+    opbrengst: effect && [...effect, ...tokens],
+    tokens,
     afkoopprijs: Number(afkoop[1]),
     afkoopbonus,
     kant: rij.kant,

@@ -1,5 +1,6 @@
 import { hemellagen } from "./hemel.ts";
 import { vervul } from "./incentives.ts";
+import { activeringsprijs, betaalActivering } from "./personages.ts";
 import { MAX_VLOTEN, reach, vlotenVan } from "./grid.ts";
 import type { Tafel } from "./tafel.ts";
 
@@ -49,9 +50,11 @@ export function weigerPTegel(tafel: Tafel, speler: string, tegel: string): strin
   if (!opBord) return "Deze tegel is niet in het spel";
   if (!opBord.actief) return "Deze tegel is ondergelopen";
   if (tafel.staat.bezet.includes(tegel)) return "Deze tegel is deze biedfase al gebruikt";
+  const toeslag = activeringsprijs(tafel, speler, 0, false);
   return (
     tafel.tekort(speler, tafel.tegel(tegel).gebruik!) ??
     (tafel.familie(speler).P < 1 ? "Dit kost 1 P; je hebt er 0" : null) ??
+    (tafel.familie(speler).geld < toeslag ? `Dit kost nu ook ${toeslag} geld; je hebt er ${tafel.familie(speler).geld}` : null) ??
     ACTIES[tegel]!.weiger?.(tafel, speler) ??
     null
   );
@@ -59,6 +62,7 @@ export function weigerPTegel(tafel: Tafel, speler: string, tegel: string): strin
 
 export function gebruikPTegel(tafel: Tafel, speler: string, tegel: string): void {
   tafel.familie(speler).P -= 1;
+  betaalActivering(tafel, speler, 0, false);
   tafel.staat.bezet.push(tegel);
   tafel.meld("p-tegel", `${tafel.huis(speler)} gebruikt ${tafel.tegel(tegel).naam} voor 1 P`, speler);
   vervul(tafel, speler, { soort: "tegel", actie: "gebruiken", tegel });

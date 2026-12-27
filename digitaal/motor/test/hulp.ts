@@ -32,8 +32,15 @@ export function pas(staat: Staat): Uitkomst {
 }
 
 /** Iedereen past tot de statusfase begint; stopt bij de eerste vraag. */
+/** Beëindigt de beurt en beantwoordt wat er bij het verval gevraagd wordt, tot de volgende beurt of de statusfase. */
+export function volgendeBeurt(staat: Staat): Staat {
+  staat = pas(staat).staat;
+  while (staat.fase === "biedfase" && staat.vraag) staat = antwoord(staat, staat.vraag.opties[0]!);
+  return staat;
+}
+
 export function naarStatusfase(staat: Staat): Staat {
-  while (staat.beurt) staat = pas(staat).staat;
+  while (staat.beurt) staat = volgendeBeurt(staat);
   return staat;
 }
 

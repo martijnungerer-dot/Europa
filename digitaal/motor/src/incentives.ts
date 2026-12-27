@@ -11,21 +11,45 @@ const recht = (tafel: Tafel, speler: string) => INCENTIVEDREMPELS.filter((I) => 
 const zelfde = (a: Incentivedoel, b: Incentivedoel) =>
   a.soort === b.soort && Object.entries(a).every(([sleutel, waarde]) => (b as Record<string, unknown>)[sleutel] === waarde);
 
+const heeftGebruik = (tafel: Tafel, tegel: string) =>
+  tafel.tegel(tegel).gebruik !== null || (["upgrade", "fiche", "engine"] as const).some((soort) => tafel.inhoud.techniek.has(`${tegel}:${soort}`));
+
+/** Ligt dit doel nu op het gezamenlijke bord? */
+function opBord(tafel: Tafel, doel: Incentivedoel): boolean {
+  const { aanbod, tegels, lijn, grid } = tafel.staat;
+  switch (doel?.soort) {
+    case "tegel": {
+      if (doel.actie === "kopen") return aanbod.includes(doel.tegel);
+      const tegel = tegels.find((t) => t.id === doel.tegel);
+      if (!tegel) return false;
+      return tegel.actief ? doel.actie === "gebruiken" && heeftGebruik(tafel, tegel.id) : doel.actie === "herstellen";
+    }
+    case "kaart":
+      return lijn.includes(doel.kaart) && ["kopen", "afkopen"].includes(doel.actie);
+    case "missie":
+      return ["links", "rechts"].includes(doel.kant);
+    case "factie":
+      return tafel.inhoud.facties.some((f) => f.id === doel.factie);
+    case "vakje":
+      return Number.isInteger(doel.vak) && grid[doel.vak] !== undefined;
+    default:
+      return false;
+  }
+}
+
 /** Alles op het gezamenlijke bord waar nu om gevraagd kan worden. */
 export function doelen(tafel: Tafel): Incentivedoel[] {
   const { aanbod, tegels, lijn, grid } = tafel.staat;
-  const heeftGebruik = (id: string) => tafel.tegel(id).gebruik !== null || [...tafel.inhoud.techniek.values()].some((t) => t.tegel === id);
-  return [
-    ...aanbod.map((tegel): Incentivedoel => ({ soort: "tegel", actie: "kopen", tegel })),
-    ...tegels.map(({ id, actief }): Incentivedoel => ({ soort: "tegel", actie: actief ? "gebruiken" : "herstellen", tegel: id })).filter(
-      (doel) => doel.soort === "tegel" && (doel.actie === "herstellen" || heeftGebruik(doel.tegel)),
-    ),
-    ...lijn.flatMap((kaart) => (["kopen", "afkopen"] as const).map((actie): Incentivedoel => ({ soort: "kaart", actie, kaart }))),
+  const alles: Incentivedoel[] = [
+    ...aanbod.map((tegel) => ({ soort: "tegel" as const, actie: "kopen" as const, tegel })),
+    ...tegels.map(({ id, actief }) => ({ soort: "tegel" as const, actie: actief ? ("gebruiken" as const) : ("herstellen" as const), tegel: id })),
+    ...lijn.flatMap((kaart) => (["kopen", "afkopen"] as const).map((actie) => ({ soort: "kaart" as const, actie, kaart }))),
     { soort: "missie", kant: "links" },
     { soort: "missie", kant: "rechts" },
-    ...tafel.inhoud.facties.map(({ id }): Incentivedoel => ({ soort: "factie", factie: id })),
-    ...[...grid.keys()].map((vak): Incentivedoel => ({ soort: "vakje", vak })),
+    ...tafel.inhoud.facties.map(({ id }) => ({ soort: "factie" as const, factie: id })),
+    ...[...grid.keys()].map((vak) => ({ soort: "vakje" as const, vak })),
   ];
+  return alles.filter((doel) => opBord(tafel, doel));
 }
 
 export function weigerIncentive(tafel: Tafel, speler: string, doel: Incentivedoel, deelnemers: string[], inzet: number): string | null {
@@ -39,7 +63,7 @@ export function weigerIncentive(tafel: Tafel, speler: string, doel: Incentivedoe
   if (inzet > tafel.familie(speler).geld) return `Dit kost ${inzet} geld; je hebt er ${tafel.familie(speler).geld}`;
   if (!Array.isArray(deelnemers) || deelnemers.length === 0 || new Set(deelnemers).size !== deelnemers.length) return "Wijs minstens één andere familie aan";
   if (!deelnemers.every((id) => id !== speler && s.beurtvolgorde.includes(id))) return "Wijs alleen andere families in dit spel aan";
-  return doel && doelen(tafel).some((x) => zelfde(x, doel)) ? null : "Dit doel ligt niet op het gezamenlijke bord";
+  return opBord(tafel, doel) ? null : "Dit doel ligt niet op het gezamenlijke bord";
 }
 
 export function plaatsIncentive(tafel: Tafel, speler: string, doel: Incentivedoel, deelnemers: string[], inzet: number): void {

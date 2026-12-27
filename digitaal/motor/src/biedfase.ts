@@ -3,6 +3,7 @@ import {
   bereik, DOKRING, eigenVlootOp, laagVan, maakSchip, maakVloot, MAX_SCHEPEN, reach, VAKKEN, verwijderVloot, vlotenVan, vlootlimiet, vlootVan,
 } from "./grid.ts";
 import { doelen, magOpenBieden, plaatsIncentive, vervul, weigerIncentive } from "./incentives.ts";
+import { activeringsprijs, betaalActivering, koopeffect, verbruik, wachtend } from "./personages.ts";
 import { gebruikPTegel, isPTegel, weigerPTegel } from "./ptegels.ts";
 import type { Conversie, MogelijkeZet, Scheepstype, Schip, Vloot, Zet } from "./staat.ts";
 import { Regelfout, type Tafel } from "./tafel.ts";
@@ -94,6 +95,10 @@ const eigenVloot = (tafel: Tafel, speler: string, id: string) => {
 const inDokring = (vloot: Vloot) => vloot.vak !== null && laagVan(vloot.vak) === 1;
 const naastElkaar = (a: Vloot, b: Vloot) =>
   a.vak !== null && b.vak !== null && (aangrenzend(a.vak, b.vak) || (a.vak === b.vak && inDokring(a)));
+/** De snelheid in deze gridactie, met de Prospecteerders, het familiebord en de Smokkelaarsloods. */
+const gridsnelheid = (tafel: Tafel, speler: string) =>
+  vlootsnelheid(tafel, speler) + tafel.staat.beurt!.snelheid + wachtend(tafel, speler, "grid-sneller").length;
+const moetOpenBieden = (tafel: Tafel, speler: string) => wachtend(tafel, speler, "bod-open").length > 0;
 const heeftSnelheidsbord = (tafel: Tafel, speler: string) => tafel.inhoud.families.find((f) => f.id === speler)!.snelheid;
 
 function deelverzamelingen<T>(lijst: T[]): T[][] {
@@ -147,15 +152,21 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
   bied: {
     paragraaf: "§6",
     kost: ({ gratis }) => (gratis ? null : "hoofdactie"),
-    kandidaten: (tafel, speler) =>
-      tafel.inhoud.facties.flatMap(({ id }) => [
-        ...([1, 3, 5] as const).map((munt) => ({ soort: "bied" as const, speler, factie: id, munt })),
-        ...(tafel.familie(speler).bonussen.includes("bod") ? [{ soort: "bied" as const, speler, factie: id, munt: 1 as const, gratis: true as const }] : []),
-        ...(magOpenBieden(tafel, speler, id) ? [{ soort: "bied" as const, speler, factie: id, munt: 5 as const, open: true as const }] : []),
-      ]),
+    kandidaten: (tafel, speler) => {
+      const moetOpen = moetOpenBieden(tafel, speler) ? { open: true as const } : {};
+      return tafel.inhoud.facties.flatMap(({ id }) => [
+        ...([1, 3, 5] as const).map((munt) => ({ soort: "bied" as const, speler, factie: id, munt, ...moetOpen })),
+        ...(tafel.familie(speler).bonussen.includes("bod") ? [{ soort: "bied" as const, speler, factie: id, munt: 1 as const, gratis: true as const, ...moetOpen }] : []),
+        ...(!moetOpen.open && magOpenBieden(tafel, speler, id) ? [{ soort: "bied" as const, speler, factie: id, munt: 5 as const, open: true as const }] : []),
+      ]);
+    },
     weiger(tafel, { speler, factie, munt, gratis, open }) {
-      if (open && !magOpenBieden(tafel, speler, factie)) return "Een open bod doe je alleen voor een Incentive op deze factie";
-      if (open && munt !== 5) return "Een open bod is een munt van 5";
+      if (moetOpenBieden(tafel, speler)) {
+        if (!open) return "Je volgende factiebod leg je open neer";
+      } else if (open) {
+        if (!magOpenBieden(tafel, speler, factie)) return "Een open bod doe je alleen voor een Incentive op deze factie";
+        if (munt !== 5) return "Een open bod is een munt van 5";
+      }
       if (gratis && (munt !== 1 || !tafel.familie(speler).bonussen.includes("bod"))) return "Je hebt geen bod van 1 zonder hoofdactie";
       if (!tafel.inhoud.facties.some((f) => f.id === factie)) return "Onbekende factie";
       if (![1, 3, 5].includes(munt)) return "Bied met een munt van 1, 3 of 5";
@@ -166,9 +177,11 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       if (gratis) familie.bonussen.splice(familie.bonussen.indexOf("bod"), 1);
       familie.geld -= munt;
       familie.biedingen.push({ factie, munt, ...(open && { open }) });
+      verbruik(tafel, speler, "bod-open");
       if (open) {
         tafel.meld("bod", `${tafel.huis(speler)} biedt open ${munt} geld op ${tafel.factie(factie)}`, speler);
-        return vervul(tafel, speler, { soort: "factie", factie });
+        if (munt === 5) vervul(tafel, speler, { soort: "factie", factie });
+        return;
       }
       tafel.meld("bod", `${tafel.huis(speler)} biedt ${munt} geld op een geheime factie`, speler);
       tafel.fluister("eigen-bod", `Je biedt ${munt} geld op ${tafel.factie(factie)}`, speler);
@@ -187,25 +200,31 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       const plek = gereserveerd(tafel, speler, kaart) ? null : weigerPlek(tafel, kaart, voordeel(tafel, speler, "plek3") > 0 ? 2 : 3);
       if (plek) return plek;
       const { voorwaarde, opbrengst, prijsP } = tafel.kaart(kaart);
+      const effect = koopeffect(tafel, kaart);
       const familie = tafel.familie(speler);
       if (betaal !== "geld" && betaal !== "P") return "Betaal met geld of P";
       if (betaal === "P" && !prijsP) return "Deze kaart is niet met P te koop";
       return (
-        tafel.tekort(speler, voorwaarde) ??
+        tafel.tekort(speler, voorwaarde, voordeel(tafel, speler, "voorwaardekorting")) ??
         (betaal === "P" ? genoeg(familie.P, prijsP!, "P") : genoeg(familie.geld, koopprijs(tafel, speler, kaart), "geld")) ??
-        (opbrengst ? null : "De motor kan het effect van deze kaart nog niet uitvoeren")
+        (opbrengst || effect ? null : "De motor kan het effect van deze kaart nog niet uitvoeren") ??
+        effect?.weiger?.(tafel, speler) ??
+        null
       );
     },
     voer(tafel, { speler, kaart, betaal }) {
       const familie = tafel.familie(speler);
-      const { naam, opbrengst, prijsP } = tafel.kaart(kaart);
+      const { naam, opbrengst, tokens, prijsP } = tafel.kaart(kaart);
       if (betaal === "P") familie.P -= prijsP!;
       else familie.geld -= koopprijs(tafel, speler, kaart);
       familie.kaarten.push(kaart);
       tafel.meld("koop", `${tafel.huis(speler)} koopt ${naam}`, speler);
       if (gereserveerd(tafel, speler, kaart)) familie.reserveringen = familie.reserveringen.filter((k) => k !== kaart);
       else haalVanLijn(tafel, kaart);
-      tafel.geef(speler, opbrengst!, naam);
+      const effect = koopeffect(tafel, kaart);
+      const baten = effect ? [...(effect.baten ?? []), ...tokens] : opbrengst!;
+      if (baten.length > 0) tafel.geef(speler, baten, naam);
+      effect?.voer?.(tafel, speler);
       vervul(tafel, speler, { soort: "kaart", actie: "kopen", kaart });
     },
   },
@@ -291,7 +310,8 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     kandidaten: (_, speler) => RUILEN.map((conversies) => ({ soort: "ruil", speler, conversies })),
     weiger(tafel, { speler, conversies }) {
       const familie = tafel.familie(speler);
-      if (familie.ruilacties >= 1) return "Ruilen met de pot mag één keer per biedfase";
+      const maximum = 1 + voordeel(tafel, speler, "ruilacties");
+      if (familie.ruilacties >= maximum) return `Ruilen met de pot mag ${maximum === 1 ? "één" : maximum} keer per biedfase`;
       if (!Array.isArray(conversies) || conversies.length < 1 || conversies.length > 3) return "Een ruilactie heeft 1 tot en met 3 conversies";
       if (!conversies.every((c) => CONVERSIES.includes(c))) return "Onbekende ruil";
       const koersen = conversies.map((c) => KOERSEN[c]);
@@ -374,7 +394,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       if (!tegel) return "Deze tegel is niet in het spel";
       if (!tegel.actief) return "Deze tegel is ondergelopen";
       // TESTAANNAME: voor een aankoop telt alleen de T-drempel van het level (README, vraag 17).
-      const tekort = tafel.tekort(speler, { T: LEVELDREMPEL[techniek.level - 1]! });
+      const tekort = tafel.tekort(speler, { T: LEVELDREMPEL[techniek.level - 1]! }, techniek.soort === "fiche" ? voordeel(tafel, speler, "voorwaardekorting") : 0);
       if (tekort) return tekort;
       if (!techniek.werking) return "De motor kan het effect van deze aankoop nog niet uitvoeren";
       if (subactie) {
@@ -391,13 +411,13 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
         if (familie.techniek.includes(id)) return "Je hebt deze al";
         if (tafel.staat.bezet.includes(id) && !kanDenktank(tafel, speler)) return "Deze is deze biedfase al verkocht";
       }
-      return voorraad(tafel, techniek) < 1 ? "De voorraad is op" : genoeg(familie.geld, techniek.prijs, "geld");
+      return voorraad(tafel, techniek) < 1 ? "De voorraad is op" : genoeg(familie.geld, activeringsprijs(tafel, speler, techniek.prijs, true), "geld");
     },
     voer(tafel, { speler, techniek: id, schip, subactie }) {
       const { soort, tegel, prijs, tekst } = tafel.inhoud.techniek.get(id)!;
       const familie = tafel.familie(speler);
       const s = tafel.staat;
-      familie.geld -= prijs;
+      const betaald = betaalActivering(tafel, speler, prijs, true);
       if (subactie) familie.subacties += 1;
       if (soort === "fiche") eigenSchepen(tafel, speler).find((x) => x.id === schip)!.fiche = id;
       else {
@@ -406,7 +426,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
         s.verkocht[id] = (s.verkocht[id] ?? 0) + 1;
         familie.techniek.push(id);
       }
-      tafel.meld("techniek", `${tafel.huis(speler)} koopt voor ${prijs} geld: ${tekst}`, speler);
+      tafel.meld("techniek", `${tafel.huis(speler)} koopt voor ${betaald} geld: ${tekst}`, speler);
       vervul(tafel, speler, { soort: "tegel", actie: "gebruiken", tegel });
     },
   },
@@ -477,7 +497,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       if (!inzet.every((schip) => schip && heeftReisfiche(tafel, schip))) return "Dit schip heeft geen technologiefiche voor een beweging";
       const stuwers = fiches.filter((_, i) => ficheVan(tafel, inzet[i]!)!.actie === "stuwers");
       if (stuwers.length > 1) return "Eén keer RCS Stuwers per beweging is genoeg";
-      const stappen = vlootsnelheid(tafel, speler) + tafel.staat.beurt!.snelheid;
+      const stappen = gridsnelheid(tafel, speler);
       const kan = (met: string[]) => bereik(tafel, vloot, stappen, reishulp(tafel, vloot, met)).has(doel);
       if (fiches.length === stuwers.length && kan([])) return null;
       const overbodig = fiches.some((x) => !stuwers.includes(x) && kan(fiches.filter((y) => y !== x)));
@@ -487,7 +507,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     voer(tafel, { speler, vloot: id, doel, fiches = [] }) {
       const beurt = tafel.staat.beurt!;
       const vloot = eigenVloot(tafel, speler, id)!;
-      const snelheid = vlootsnelheid(tafel, speler) + beurt.snelheid;
+      const snelheid = gridsnelheid(tafel, speler);
       const hulp = reishulp(tafel, vloot, fiches);
       for (const schip of vloot.schepen) if (fiches.includes(schip.id)) verbruikFiche(tafel, speler, schip);
       beurt.snelheid = 0;
@@ -706,4 +726,6 @@ export function voerBeurtzetUit(tafel: Tafel, zet: Beurtzet): void {
   if (kost === "hoofdactie") beurt.hoofdacties -= 1;
   if (kost === "gridactie") beurt.gridacties -= 1;
   handeling.voer(tafel, zet);
+  // Ook de extra beweging met RCS Stuwers is een gridactie.
+  if (kost === "gridactie" || zet.soort === "beweeg") verbruik(tafel, zet.speler, "grid-sneller");
 }
