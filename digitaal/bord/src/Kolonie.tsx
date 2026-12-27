@@ -6,7 +6,7 @@ export function Kolonie() {
   const { zicht, zetten, open } = useBlad();
   const kan = kanHier(zetten);
   const missie = inhoud.missies.find((m) => m.id === zicht.missie.id)!;
-  const eind = zicht.beurtvolgorde.length;
+  const vakjes = zicht.beurtvolgorde.length - 1; // §8
   return (
     <div className="kolonie">
       <button className={`missie kader ${kan.has("missie") ? "kan" : ""}`} onClick={() => open("missie")}>
@@ -14,7 +14,7 @@ export function Kolonie() {
         <b>{missie.naam}</b>
         <span className="zacht">Barometer {zicht.missie.barometer}</span>
         <span className="vakjes">
-          {Array.from({ length: eind }, (_, i) => {
+          {Array.from({ length: vakjes }, (_, i) => {
             const wie = zicht.missie.links[i];
             return (
               <i key={i} className={wie ? "vol" : ""} style={wie ? { background: HUIS[wie]!.kleur } : undefined} title={wie ? huis(inhoud, wie) : "Vrije plek"}>
