@@ -14,8 +14,8 @@ Alle kaarten met de volledige tekst eronder: `kaarten/ontwikkelingskaarten.html`
 | Symbolen met een korte regel | 29 |
 | Een korte zin | 11 |
 
-- **Afkopen** staat op alle 51 kaarten in symbolen.
-- **Verval** staat sinds 24-12-2026 op alle 51 kaarten: 37 met alleen symbolen, 11 met een korte regel en 3 met een korte zin.
+- **Afkopen** staat op alle kaarten in symbolen.
+- **Verval** staat sinds 24-12-2026 op alle toenmalige 51 kaarten: 37 met alleen symbolen, 11 met een korte regel en 3 met een korte zin.
 - **Kaartteksten:** bijgewerkt met de teksten die op 22-12-2026 zijn ingevuld (PR 52). Er staan geen kaartteksten meer open.
 
 ## Afspraken
