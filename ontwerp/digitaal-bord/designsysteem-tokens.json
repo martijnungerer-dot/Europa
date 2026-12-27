@@ -72,10 +72,10 @@
   },
   "formaat-mm": {
     "ontwikkelingskaart": [63, 88],
-    "factie": [63, 88],
+    "factie": [88, 63],
     "eventkaart": [88, 63],
     "hemellichaam": [88, 63],
-    "infrastructuur": [50, 50],
+    "infrastructuur": [68, 44],
     "familiebord": [210, 148],
     "snijrand": 3
   }
