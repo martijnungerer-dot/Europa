@@ -464,3 +464,20 @@ test("schade verdelen: een drone en een gewoon schip 1-1 zijn een andere keuze",
   assert.equal(s.vraag!.speler, ORSINI);
   assert.equal(s.vraag!.opties.length, 3);
 });
+
+test("schade verdelen: een schip dat door EMP is geraakt is een andere keuze dan hetzelfde schip met een werkend fiche", () => {
+  let s = begin();
+  sporen(s, ORSINI, 3, 2);
+  const schild = [...inhoud.techniek.values()].find((t) => /^Schildgenerator/.test(t.tekst))!.id;
+  const emp = [...inhoud.techniek.values()].find((t) => /^EMP/.test(t.tekst))!.id;
+  const a = vloot(s, ORSINI, vak(1, 1), "2-9");
+  van(s, a)!.schepen[0]!.fiche = emp;
+  const v = vloot(s, HALDEN, vak(2, 1), "1-2", "1-2");
+  for (const x of van(s, v)!.schepen) x.fiche = schild;
+  const [, tweede] = van(s, v)!.schepen;
+  s = ga(s, a, vak(2, 1));
+  s = antwoord(s, { inzet: van(s, a)!.schepen[0]!.id, doel: tweede!.id });
+  s = antwoord(s, "klaar");
+  assert.equal(s.vraag!.soort, "schade");
+  assert.equal(s.vraag!.opties.length, 3);
+});

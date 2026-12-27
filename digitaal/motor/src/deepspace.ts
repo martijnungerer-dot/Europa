@@ -91,7 +91,7 @@ function verdelingen(gevecht: Gevecht, vloot: Vloot, schade: number): Record<str
   };
   const gezien = new Set<string>();
   return verdeel(schepen, Math.min(schade, ruimte(schepen))).filter((verdeling) => {
-    const sleutel = schepen.map((x) => `${x.aanval}-${rest(x)}-${x.schade}-${x.fiche}-${x.drone}:${verdeling[x.id] ?? 0}`).sort().join();
+    const sleutel = schepen.map((x) => `${x.aanval}-${rest(x)}-${x.schade}-${x.fiche}-${x.drone}-${gevecht.emp.includes(x.id)}:${verdeling[x.id] ?? 0}`).sort().join();
     return !gezien.has(sleutel) && gezien.add(sleutel);
   });
 }
