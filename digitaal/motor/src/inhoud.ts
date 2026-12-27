@@ -1,4 +1,5 @@
 import { leesCsv, type Rij } from "./csv.ts";
+import { leesTechniek, type Techniek } from "./techniek.ts";
 import { leesBaat, leesOpbrengst, leesVerval, type Baat, type Spoor, type Verval } from "./opbrengst.ts";
 
 export type Voorwaarde = Partial<Record<Spoor | "legitimiteit", number>>;
@@ -29,6 +30,8 @@ export interface Tegel {
   aanschafGeld: number;
   aanschafMaterialen: number;
   voorwaarde: Voorwaarde;
+  /** De voorwaarde om de actie voor P te gebruiken; null als de tegel die niet heeft. */
+  gebruik: Voorwaarde | null;
   tokens: Baat[];
 }
 
@@ -109,6 +112,8 @@ export interface Factie {
 export interface Inhoud {
   ontwikkelingskaarten: Map<string, Ontwikkelingskaart>;
   tegels: Map<string, Tegel>;
+  /** Upgrades, technologiefiches en enginekaarten, op `<tegel>:<soort>`. */
+  techniek: Map<string, Techniek>;
   events: Map<string, Event>;
   missies: Missie[];
   facties: Factie[];
@@ -192,6 +197,7 @@ function leesTegel(rij: Rij): Tegel {
     aanschafGeld: Number(prijs[1]),
     aanschafMaterialen: Number(prijs[2]),
     voorwaarde: leesVoorwaarde(rij.koopvoorwaarde || `T ≥ ${drempel}`),
+    gebruik: rij.voorwaarde ? leesVoorwaarde(rij.voorwaarde) : null,
     tokens,
   };
 }
@@ -276,6 +282,13 @@ export function laadInhoud(bestanden: Record<string, string>): Inhoud {
   return {
     ontwikkelingskaarten: opId(kaarten),
     tegels: opId(rijen("infrastructuur.csv").map(leesTegel)),
+    techniek: opId(
+      rijen("infrastructuur.csv").flatMap((r) => [
+        ...leesTechniek(r.upgrade!, "upgrade", r.id!, Number(r.level)),
+        ...leesTechniek(r.technologiefiche!, "fiche", r.id!, Number(r.level)),
+        ...leesTechniek(r.enginekaart!, "engine", r.id!, Number(r.level)),
+      ]),
+    ),
     events: opId(rijen("eventkaarten.csv").map(leesEvent)),
     missies: rijen("missiekaarten.csv").map((r) => leesMissie(r, chassis)),
     facties: rijen("facties.csv").map((r) => ({ id: r.id!, naam: r.naam! })),

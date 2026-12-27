@@ -1,0 +1,75 @@
+import assert from "node:assert/strict";
+import { Partij } from "../src/partij.ts";
+import type { Staat } from "../src/staat.ts";
+import { HALDEN, inhoud, LINDQVIST, MAREK, motor, ORSINI, SARRA, willekeurig } from "./hulp.ts";
+
+export const ALLE = [ORSINI, HALDEN, MAREK, LINDQVIST, SARRA];
+
+export function speelUit(zaad: string, families: string[], controle: (s: Staat) => void = () => {}, vooraf: (s: Staat) => void = () => {}): Partij {
+  const partij = Partij.nieuw(motor, { zaad, families });
+  vooraf(partij.staat);
+  const kies = willekeurig(zaad);
+  for (let i = 0; partij.staat.fase !== "einde"; i++) {
+    assert.ok(i < 5000, "partij eindigt niet");
+    partij.doe(kies(partij.staat));
+    controle(partij.staat);
+  }
+  return partij;
+}
+
+/** De regels van §11 die na elke zet moeten kloppen. */
+function bewaakGrid(s: Staat): void {
+  const opStapel = s.stappen.flatMap((stap) => (stap.doe === "leg-kaart" || stap.doe === "plaats-hemel" ? [stap.kaart] : []));
+  const hand = Object.values(s.families).flatMap((f) => f.verkenning.map((k) => k.kaart));
+  const kaarten = [...s.grid.flatMap((v) => v.kaart ?? []), ...s.laagdecks["2"], ...s.laagdecks["3"], ...s.hemelWeg, ...hand, ...opStapel];
+  assert.deepEqual(kaarten.sort(), [...inhoud.hemellichamen.keys()].sort(), "elke hemellichaamkaart ligt op precies één plek");
+  const n = s.beurtvolgorde.length;
+  assert.ok(s.grid.slice(3, 9).filter((v) => v.kaart).length <= Math.min(6, n + 2));
+  assert.ok(s.grid.slice(9).filter((v) => v.kaart).length <= Math.min(9, n + 5));
+  for (const v of s.vloten) {
+    assert.ok(v.schepen.length >= 1 && v.schepen.length <= 3);
+    if (!s.gevecht) assert.ok(v.schepen.every((x) => x.schade < x.verdediging), "een gesneuveld schip blijft niet liggen");
+  }
+  for (const f of Object.values(s.families)) {
+    const vloten = s.vloten.filter((v) => v.eigenaar === f.id);
+    assert.ok(vloten.length <= 5);
+    const diep = vloten.filter((v) => v.vak !== null && v.vak >= 3).map((v) => v.vak);
+    assert.equal(new Set(diep).size, diep.length, "twee eigen vloten samen mag alleen in de Dokring");
+  }
+  if (s.gevecht) return;
+  s.grid.forEach((vak, i) => {
+    if (i < 3 || (vak.kaart && inhoud.hemellichamen.get(vak.kaart)!.soort === "safe haven")) return;
+    assert.ok(s.vloten.filter((v) => v.vak === i).length <= 1, "vijandige vloten liggen nooit samen buiten een gevecht");
+  });
+}
+
+/** De regels van §9 en §10 die na elke zet moeten kloppen. */
+function bewaakTechniek(s: Staat): void {
+  const n = s.beurtvolgorde.length;
+  const fiches = [...s.vloten.flatMap((v) => v.schepen), ...Object.values(s.families).flatMap((f) => f.werf)].flatMap((x) => x.fiche ?? []);
+  for (const t of inhoud.techniek.values()) {
+    const weg = t.soort === "fiche" ? fiches.filter((x) => x === t.id).length : (s.verkocht[t.id] ?? 0);
+    assert.ok(weg <= Math.max(1, n - t.level), `voorraad van ${t.id}`);
+  }
+  for (const f of Object.values(s.families)) assert.equal(new Set(f.techniek).size, f.techniek.length, "dezelfde upgrade niet twee keer");
+  assert.equal(new Set(s.bezet).size, s.bezet.length);
+}
+
+export function bewaakt(s: Staat): void {
+  bewaakTechniek(s);
+  assert.ok(s.pot >= 0);
+  // Kiest iemand bij een verval, dan wordt de lijn pas daarna aangevuld (§5).
+  const wachtOpAanvullen = s.stappen.some((x) => x.doe === "lijn-aanvullen") && !s.stappen.some((x) => x.doe === "verval");
+  assert.equal(s.lijn.length, wachtOpAanvullen ? 8 : 9);
+  const kaarten = [...s.lijn, ...s.ontwikkelstapel, ...s.aflegstapel, ...s.uitSpel];
+  for (const f of Object.values(s.families)) {
+    for (const veld of ["geld", "materialen", "invloed", "legitimiteit", "P", "vp"] as const) assert.ok(f[veld] >= 0, veld);
+    assert.ok(f.sporen.G <= 9 && f.sporen.T <= 9 && f.sporen.D <= 10 && f.sporen.I <= 10);
+    kaarten.push(...f.kaarten, ...f.reserveringen, ...f.bezoek.map((b) => b.kaart));
+  }
+  assert.deepEqual(kaarten.sort(), [...inhoud.ontwikkelingskaarten.keys()].sort(), "elke kaart ligt op precies één plek");
+  bewaakGrid(s);
+  assert.deepEqual([...s.beurtvolgorde].sort(), Object.keys(s.families).sort());
+  // Er is altijd precies één ding aan de hand: een beurt, een vraag of het einde.
+  assert.ok(s.vraag ? s.vraag.opties.length > 1 : s.beurt !== null || s.fase === "einde");
+}

@@ -71,14 +71,21 @@ test("opbrengst: een tekst die maar half te lezen is, geldt als onleesbaar", () 
   assert.equal(leesOpbrengst("Direct +1 tijdelijke P en +1 invloed (resource). In statusfase stap 9, na de reset, nog eens +1 tijdelijke P."), null);
 });
 
-test("verval: geven, verliezen, aan de pot en logés", () => {
+test("verval: geven, verliezen, aan de pot, intrekken en kiezen", () => {
   assert.deepEqual(leesVerval("Hij fluistert de machtigste iets in. Krijg 1 losse invloed."), {
     soort: "krijg", baten: [{ soort: "invloed", aantal: 1 }],
   });
   assert.deepEqual(leesVerval("Betaal 2 geld aan de pot."), { soort: "verlies", baten: [{ soort: "geld", aantal: 2 }], naarPot: true });
   assert.deepEqual(leesVerval("Verlies 2 geld aan een vormfout."), { soort: "verlies", baten: [{ soort: "geld", aantal: 2 }], naarPot: false });
-  assert.deepEqual(leesVerval("Hij trekt bij je in. Aan het einde van elke ronde betaal je 1 geld, tot je hem met een hoofdactie wegstuurt."), { soort: "loge" });
-  assert.equal(leesVerval("Kies: betaal 2 geld of lever 1 materiaal in."), null);
+  assert.deepEqual(leesVerval("Hij trekt bij je in. Je betaalt vanzelf 1 geld aan het einde van elke ronde. Wegsturen kost een hoofdactie."), { soort: "loge" });
+  assert.deepEqual(leesVerval("Kies: betaal 2 geld aan de pot of verlies 1 losse invloed."), {
+    soort: "keuze",
+    opties: [
+      { baat: { soort: "geld", aantal: 2 }, naarPot: true },
+      { baat: { soort: "invloed", aantal: 1 }, naarPot: false },
+    ],
+  });
+  assert.equal(leesVerval("Kies: betaal 3 geld soldij of verlies 1 schip naar jouw keuze."), null);
   assert.equal(leesVerval("Haal alle schade van één van je vloten. Heb je geen schade, krijg dan 2 geld."), null);
 });
 

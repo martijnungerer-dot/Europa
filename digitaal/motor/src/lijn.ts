@@ -45,13 +45,14 @@ export function laatVallen(tafel: Tafel): void {
   if (!verval) tafel.meldOpen(kaart.naam, kaart.vervaltekst, speler);
   else if (verval.soort === "krijg") tafel.geef(speler, verval.baten, kaart.naam);
   else if (verval.soort === "verlies") tafel.neem(speler, verval.baten, verval.naarPot, kaart.naam);
+  else if (verval.soort === "keuze") tafel.eerst({ doe: "boete", speler, kaart: id, opties: verval.opties });
 }
 
-/** Logés kosten 1 geld per ronde, vanaf de ronde na hun komst (§14). */
+/** Personages die zijn ingetrokken kosten 1 geld per ronde, vanaf de ronde na hun komst (§14). */
 export function betaalLoges(tafel: Tafel): void {
   for (const speler of tafel.staat.beurtvolgorde) {
     for (const { kaart, loge } of tafel.familie(speler).bezoek) {
-      if (loge) tafel.neem(speler, [{ soort: "geld", aantal: 1 }], false, `logé ${tafel.kaart(kaart).naam}`);
+      if (loge) tafel.neem(speler, [{ soort: "geld", aantal: 1 }], false, `${tafel.kaart(kaart).naam} is ingetrokken`);
     }
   }
 }

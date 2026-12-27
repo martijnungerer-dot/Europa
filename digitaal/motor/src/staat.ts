@@ -1,5 +1,5 @@
 import type { Laagbonus } from "./inhoud.ts";
-import type { Spoor } from "./opbrengst.ts";
+import type { Boete, Spoor } from "./opbrengst.ts";
 import type { Tafel } from "./tafel.ts";
 
 export type Munt = 1 | 3 | 5;
@@ -13,6 +13,11 @@ export type Keuze =
   | Plekkeuze
   | { vak: number }
   | { geld: number }
+  | { laag: 2 | 3 }
+  /** Een schip met een technologiefiche (of een kaart) die in deze gevechtsronde meedoet. */
+  | { inzet: string; doel?: string }
+  | { schip: string; fiche: string }
+  | { vloot: string; vak: number | null; koop: Scheepstype[] }
   | { schade: Record<string, number> }
   | { schip: string; vloot: string; vak: number | null };
 
@@ -29,7 +34,12 @@ export type Zet =
   | { soort: "loge-wegsturen"; speler: string; kaart: string }
   | { soort: "herstel"; speler: string; tegel: string }
   | { soort: "legitimiteit-omzetten"; speler: string }
-  | { soort: "beweeg"; speler: string; vloot: string; doel: number | "basis" }
+  /** `fiches`: schepen in deze vloot die hun technologiefiche voor deze beweging gebruiken. */
+  | { soort: "beweeg"; speler: string; vloot: string; doel: number | "basis"; fiches?: string[] }
+  | { soort: "dronehangar"; speler: string; schip: string }
+  /** `schip` alleen bij een technologiefiche: het schip dat het fiche krijgt. */
+  | { soort: "koop-techniek"; speler: string; techniek: string; schip: string | null; subactie: boolean }
+  | { soort: "p-tegel"; speler: string; tegel: string }
   | { soort: "snelheid"; speler: string; bron: "FA-prospecteerders" | "familiebord" }
   /** Koop schepen en haal schepen terug, samen hooguit 3, voor één vloot in de Dokring. */
   | { soort: "scheepswerf"; speler: string; vloot: string; vak: number | null; koop: Scheepstype[]; terug: string[] }
@@ -62,6 +72,10 @@ export interface Schip {
   aanval: number;
   verdediging: number;
   schade: number;
+  /** Ongebruikt technologiefiche. */
+  fiche: string | null;
+  /** Verdwijnt aan het einde van de generatie. */
+  drone: boolean;
 }
 
 export interface Vloot {
@@ -74,6 +88,8 @@ export interface Vloot {
   aankomst: number;
   /** Een piratenschip vertrekt aan het einde van deze generatie. */
   tot: number | null;
+  /** Door een kaart of tegel geplaatst; mag boven de vlootlimiet blijven staan. */
+  extra: boolean;
   schepen: Schip[];
 }
 
@@ -96,7 +112,19 @@ export interface Gevecht {
   verdediger: string;
   /** Stappen die elke kant nog kan terugtrekken. */
   terug: { aanvaller: number; verdediger: number };
+  /** Extra aanval in deze ronde, en schepen met een schild in deze ronde. */
+  extra: { aanvaller: number; verdediger: number };
+  schild: string[];
+  /** Extra verdediging in dit gevecht, per schip. */
+  decoy: Record<string, number>;
+  /** Schepen waarvan het fiche dit gevecht niet werkt. */
+  emp: string[];
 }
+
+/** Waar een kaart buiten een beweging om mag komen. */
+export type Plaatswijze = "leeg" | "zonder-schip" | "leeg-of-over" | "leeg-anders-over";
+/** Het schip dat meekomt: uit de basis naar keuze, of een nieuw schip. */
+export type Meekomer = "basis" | { waarden: string; fiche: string | null };
 
 export interface Verkend {
   kaart: string;
@@ -140,6 +168,14 @@ export interface Familie {
   bonussen: Laagbonus[];
   straks: Laagbonus[];
   extraAanschaf: number;
+  /** Upgrades en enginekaarten. */
+  techniek: string[];
+  /** Gebruikte technische subacties in deze generatie. */
+  subacties: number;
+  /** Ontwikkelingskaarten die alleen deze familie deze generatie mag kopen, met 2 geld korting. */
+  reserveringen: string[];
+  /** De factie waar het Onderhandelingsmandaat geldt. */
+  mandaat: string | null;
 }
 
 export type Stap =
@@ -156,8 +192,19 @@ export type Stap =
   | { doe: "aanschaf"; beurt: number; passen: number; gekocht: Record<string, number> }
   | { doe: "aankomst"; vloot: string }
   | { doe: "ontdek"; vloot: string; opties: string[] }
-  | { doe: "leg-kaart"; vloot: string; kaart: string; verkend: string | null }
-  | { doe: "gevechtsronde" | "ronde-einde" | "deep-space" | "safe-havens" }
+  | { doe: "leg-kaart"; speler: string; vak: number; vloot: string | null; kaart: string; verkend: string | null }
+  | { doe: "boorlaag"; speler: string; lagen: (2 | 3)[] }
+  | { doe: "kies-hemel"; speler: string; laag: 2 | 3; kaarten: string[]; wijze: Plaatswijze; schip: Meekomer | null }
+  | { doe: "plaats-hemel"; speler: string; laag: 2 | 3; kaart: string; wijze: Plaatswijze; schip: Meekomer | null }
+  | { doe: "land"; speler: string; vak: number; schip: Meekomer }
+  | { doe: "pompstation" | "gratis-werf" | "reserveer" | "mandaat"; speler: string }
+  | { doe: "pompactie"; speler: string; tegel: string }
+  | { doe: "wegleggen"; speler: string; gekozen: string[] }
+  | { doe: "gratis-fiche"; speler: string; level: number; aantal: number }
+  | { doe: "gevechtsinzet"; kant: "aanvaller" | "verdediger" }
+  | { doe: "commando"; vloot: string }
+  | { doe: "boete"; speler: string; kaart: string; opties: Boete[] }
+  | { doe: "gevechtsronde" | "treffen" | "ronde-einde" | "deep-space" | "safe-havens" }
   | { doe: "schade"; vloot: string; aantal: number }
   | { doe: "terugtocht"; kant: "aanvaller" | "verdediger"; verplicht: boolean }
   | { doe: "doorbraak"; vloot: string; vak: number; over: number; snelheid: number }
@@ -197,7 +244,7 @@ export interface Staat {
   ronde: number;
   fase: "voorbereiding" | "biedfase" | "statusfase" | "einde";
   beurtvolgorde: string[];
-  beurt: { speler: string; hoofdacties: number; gridacties: number; snelheid: number } | null;
+  beurt: { speler: string; hoofdacties: number; gridacties: number; snelheid: number; commando: boolean } | null;
   vraag: Vraag | null;
   /** Wat de motor hierna doet; de eerste stap is aan de beurt. */
   stappen: Stap[];
@@ -216,6 +263,12 @@ export interface Staat {
   missiestapel: string[];
   tegels: { id: string; actief: boolean }[];
   aanbod: string[];
+  /** Tegels die deze generatie niet kunnen onderlopen. */
+  beschermd: string[];
+  /** P-tegels die deze biedfase gebruikt zijn, en upgrades en enginekaarten die deze biedfase verkocht zijn. */
+  bezet: string[];
+  /** Hoeveel er van elke upgrade en enginekaart uit de voorraad weg zijn. */
+  verkocht: Record<string, number>;
   biedingenOpen: boolean;
   /** Per factie plaats 1 t/m 3 van de laatste factieresolutie. */
   rangorde: Record<string, (string | null)[]>;
