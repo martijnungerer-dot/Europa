@@ -118,7 +118,7 @@ Het uiterlijk is gelijk; alleen wat beweegt, verschilt. Een oplichtende rand op 
 - **Bediening:** klikken opent een klein venster, en de knop daarin voert de actie uit. Met de pijltjestoetsen of de strook wissel je van scherm.
 - **Nog geen plek:** je hand, beurt beëindigen, ongedaan maken en de wetagenda.
 - **Beweging:** kort, en alleen als er iets verandert.
-- **Tafel (voorstel):** kaarten van 63 × 88 mm, infrastructuurtegels liggend van 68 × 44 mm (besluit 27-12-2026) en familieborden op A5.
+- **Tafel (voorstel):** kaarten van 63 × 88 mm (events, hemellichamen en facties liggend), infrastructuurtegels liggend van 68 × 44 mm (besluit 27-12-2026) en familieborden op A5.
 
 Voor deze onderdelen bestaat nog geen ontwerp: wetkaarten, invloedskaarten, Incentives, upgrades, technologiefiches, enginekaarten, kaartachterkanten en de doos.
 
