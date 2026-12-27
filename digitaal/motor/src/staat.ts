@@ -1,0 +1,355 @@
+import type { Laagbonus } from "./inhoud.ts";
+import type { Boete, Spoor } from "./opbrengst.ts";
+import type { Tafel } from "./tafel.ts";
+
+export type Munt = 1 | 3 | 5;
+export type Conversie = "materiaal-verkopen" | "materiaal-kopen" | "invloed-voor-geld" | "invloed-voor-materiaal";
+export type Scheepstype = "2-1" | "1-2" | "2-2";
+export type Verkenningsmissie = "verkenningsmissie-1" | "verkenningsmissie-2";
+/** Een plek in de beurtvolgorde. */
+export type Plekkeuze = { plek: number; richting?: "naar voren" | "naar achteren" };
+export type Keuze =
+  | string
+  | Plekkeuze
+  | { vak: number }
+  | { geld: number }
+  | { laag: 2 | 3 }
+  /** Een schip met een technologiefiche (of een kaart) die in deze gevechtsronde meedoet. */
+  | { inzet: string; doel?: string }
+  | { schip: string; fiche: string }
+  | { vloot: string; vak: number | null; koop: Scheepstype[] }
+  | { schade: Record<string, number> }
+  | { schip: string; vloot: string; vak: number | null };
+
+/** De ene actie op het gezamenlijke bord waar een Incentive om vraagt (§14). */
+export type Incentivedoel =
+  | { soort: "tegel"; actie: "kopen" | "gebruiken" | "herstellen"; tegel: string }
+  | { soort: "kaart"; actie: "kopen" | "afkopen"; kaart: string }
+  | { soort: "missie"; kant: "links" | "rechts" }
+  /** Een open bod van 5 op deze factie. */
+  | { soort: "factie"; factie: string }
+  /** Een vloot laten aankomen op dit vakje van het grid. */
+  | { soort: "vakje"; vak: number };
+
+export interface Incentive {
+  id: string;
+  eigenaar: string;
+  doel: Incentivedoel;
+  /** Alleen deze families kunnen het contract innen. */
+  deelnemers: string[];
+  inzet: number;
+  /** Ligt vast bij het plaatsen. */
+  bonus: number;
+}
+
+/** Alles wat een speler kan doen, als gegevens. Een partij is een lijst zetten. */
+export type Zet =
+  | { soort: "bied"; speler: string; factie: string; munt: Munt; gratis?: true; open?: true }
+  | { soort: "koop-kaart"; speler: string; kaart: string; betaal: "geld" | "P" }
+  | { soort: "koop-af"; speler: string; kaart: string }
+  | { soort: "missie-links"; speler: string }
+  | { soort: "missie-rechts"; speler: string; versneller: number }
+  | { soort: "publieke-werken"; speler: string }
+  | { soort: "ruil"; speler: string; conversies: Conversie[] }
+  | { soort: "corporatiekaart"; speler: string }
+  | { soort: "loge-wegsturen"; speler: string; kaart: string }
+  | { soort: "herstel"; speler: string; tegel: string }
+  | { soort: "legitimiteit-omzetten"; speler: string }
+  /** `fiches`: schepen in deze vloot die hun technologiefiche voor deze beweging gebruiken. */
+  | { soort: "beweeg"; speler: string; vloot: string; doel: number | "basis"; fiches?: string[] }
+  | { soort: "dronehangar"; speler: string; schip: string }
+  /** `schip` alleen bij een technologiefiche: het schip dat het fiche krijgt. */
+  | { soort: "koop-techniek"; speler: string; techniek: string; schip: string | null; subactie: boolean }
+  | { soort: "p-tegel"; speler: string; tegel: string }
+  | { soort: "snelheid"; speler: string; bron: "FA-prospecteerders" | "familiebord" }
+  /** Koop schepen en haal schepen terug, samen hooguit 3, voor één vloot in de Dokring. */
+  | { soort: "scheepswerf"; speler: string; vloot: string; vak: number | null; koop: Scheepstype[]; terug: string[] }
+  | { soort: "vloot-wisselen"; speler: string; van: string; naar: string; geef: string[]; neem: string[] }
+  | { soort: "verkenningsmissie"; speler: string; missie: Verkenningsmissie; laag: 2 | 3 }
+  | { soort: "incentive"; speler: string; doel: Incentivedoel; deelnemers: string[]; inzet: number }
+  | { soort: "incentive-weg"; speler: string; incentive: string }
+  | { soort: "beeindig-beurt"; speler: string }
+  | { soort: "antwoord"; speler: string; keuze: Keuze };
+
+export interface MogelijkeZet {
+  zet: Zet;
+  /** null als de zet mag, anders waarom niet. */
+  reden: string | null;
+  paragraaf: string;
+}
+
+export interface Bod {
+  factie: string;
+  munt: Munt;
+  /** De factie is openbaar. */
+  open?: true;
+}
+
+export interface Bezoek {
+  kaart: string;
+  generatie: number;
+  ronde: number;
+  loge: boolean;
+  /** Het effect van deze kaart komt nog, op een later moment. */
+  wacht: boolean;
+}
+
+export interface Schip {
+  id: string;
+  aanval: number;
+  verdediging: number;
+  schade: number;
+  /** Ongebruikt technologiefiche. */
+  fiche: string | null;
+  /** Verdwijnt aan het einde van de generatie. */
+  drone: boolean;
+}
+
+export interface Vloot {
+  id: string;
+  /** null is een piratenschip. */
+  eigenaar: string | null;
+  /** Nummer van het vakje op het grid, of null in de basis. */
+  vak: number | null;
+  /** Volgnummer; in de Dokring claimt de laagste. */
+  aankomst: number;
+  /** Een piratenschip vertrekt aan het einde van deze generatie. */
+  tot: number | null;
+  /** Door een kaart of tegel geplaatst; mag boven de vlootlimiet blijven staan. */
+  extra: boolean;
+  schepen: Schip[];
+}
+
+export interface Vak {
+  kaart: string | null;
+  /** De kaart ligt een halve slag gedraaid. */
+  gedraaid: boolean;
+  /** Wie dit hemellichaam in de vorige statusfase bezet hield. */
+  bezetter: string | null;
+  /** Wie de VP bij inname al een keer kreeg. */
+  ingenomen: string[];
+  /** Wie 1 VP extra krijgt bij inname, door een Verkenningsmissie. */
+  verkend: string | null;
+}
+
+export interface Gevecht {
+  vak: number;
+  ronde: number;
+  aanvaller: string;
+  verdediger: string;
+  /** Stappen die elke kant nog kan terugtrekken. */
+  terug: { aanvaller: number; verdediger: number };
+  /** Extra aanval in deze ronde, en schepen met een schild in deze ronde. */
+  extra: { aanvaller: number; verdediger: number };
+  schild: string[];
+  /** Schade die een kant deze ronde extra negeert. */
+  dekking: { aanvaller: number; verdediger: number };
+  /** Extra verdediging in dit gevecht, per schip. */
+  decoy: Record<string, number>;
+  /** Schepen waarvan het fiche dit gevecht niet werkt. */
+  emp: string[];
+}
+
+/** Waar een kaart buiten een beweging om mag komen. */
+export type Plaatswijze = "leeg" | "zonder-schip" | "leeg-of-over" | "leeg-anders-over";
+/** Het schip dat meekomt: uit de basis naar keuze, of een nieuw schip. */
+export type Meekomer = "basis" | { waarden: string; fiche: string | null };
+
+export interface Verkend {
+  kaart: string;
+  laag: 2 | 3;
+  vp: boolean;
+}
+
+export interface Familie {
+  id: string;
+  sporen: Record<Spoor, number>;
+  geld: number;
+  materialen: number;
+  invloed: number;
+  legitimiteit: number;
+  /** Alleen het aantal: de kaarten zelf zijn nog niet ontworpen (§14). */
+  invloedskaarten: number;
+  vasteP: number;
+  P: number;
+  vp: number;
+  vpPolitiek: number;
+  biedingen: Bod[];
+  /** Gekochte ontwikkelingskaarten van deze generatie. */
+  kaarten: string[];
+  /** Gevallen personages die bij deze familie liggen. */
+  bezoek: Bezoek[];
+  /** Gewonnen factie-acties en abilities voor de huidige of eerstvolgende biedfase. */
+  acties: string[];
+  abilities: string[];
+  /** Betaald aan de linkerkant van de missie in deze generatie. */
+  bijdrage: number;
+  ruilacties: number;
+  /** Tijdelijke P die in stap 9 na de reset komt. */
+  latereP: number;
+  /** Schepen op de Scheepswerf. */
+  werf: Schip[];
+  /** Geheime kaarten uit een Verkenningsmissie. */
+  verkenning: Verkend[];
+  /** Eenmalige dingen die al gebruikt zijn; het familiebord geldt voor het hele spel. */
+  gebruikt: string[];
+  /** Bonussen van laag 3 voor deze en voor de volgende generatie. */
+  bonussen: Laagbonus[];
+  straks: Laagbonus[];
+  extraAanschaf: number;
+  /** Upgrades en enginekaarten. */
+  techniek: string[];
+  /** Gebruikte technische subacties in deze generatie. */
+  subacties: number;
+  /** Ontwikkelingskaarten die alleen deze familie deze generatie mag kopen, met 2 geld korting. */
+  reserveringen: string[];
+  /** De factie waar het Onderhandelingsmandaat geldt. */
+  mandaat: string | null;
+  /** Geplaatste Incentives in deze generatie. */
+  incentives: number;
+}
+
+export type Stap =
+  | { doe: "beurtvolgorde"; wachtend: string[]; plekken: (string | null)[] }
+  | { doe: "beurt"; nummer: number; speler: string }
+  | { doe: "ronde" | "tijdlijn" | "loges" | "verval" | "lijn-aanvullen" | "statusfase" }
+  | { doe: "onthulling" | "facties" | "kaarten-op" | "inkomen" | "onderhoud" | "wetten" | "missie" | "reset" | "eindtelling" }
+  | { doe: "beloon"; speler: string; factie: string; plaats: number }
+  | { doe: "factiekeuze"; speler: string; factie: string; plaats: number; opties: string[] }
+  | { doe: "kies-token"; speler: string; uit: Spoor[]; aantal: number; verschillend?: true; hooguit?: number; gekozen?: Spoor[] }
+  | { doe: "aanwijzen"; posities: string[]; beurt: number; rest: number; aangewezen: string[] }
+  | { doe: "beschermen"; wachtend: string[]; aangewezen: string[] }
+  | { doe: "pot-herstel"; posities: string[]; beurt: number }
+  | { doe: "aanschaf"; beurt: number; passen: number; gekocht: Record<string, number> }
+  | { doe: "aankomst"; vloot: string }
+  | { doe: "ontdek"; vloot: string; opties: string[] }
+  | { doe: "leg-kaart"; speler: string; vak: number; vloot: string | null; kaart: string; verkend: string | null }
+  | { doe: "boorlaag"; speler: string; lagen: (2 | 3)[] }
+  | { doe: "kies-hemel"; speler: string; laag: 2 | 3; kaarten: string[]; wijze: Plaatswijze; schip: Meekomer | null }
+  | { doe: "plaats-hemel"; speler: string; laag: 2 | 3; kaart: string; wijze: Plaatswijze; schip: Meekomer | null }
+  | { doe: "land"; speler: string; vak: number; schip: Meekomer }
+  | { doe: "pompstation" | "gratis-werf" | "reserveer" | "mandaat"; speler: string }
+  | { doe: "pompactie"; speler: string; tegel: string }
+  | { doe: "wegleggen"; speler: string; gekozen: string[] }
+  | { doe: "gratis-fiche"; speler: string; level: number; aantal: number }
+  | { doe: "gevechtsinzet"; kant: "aanvaller" | "verdediger" }
+  | { doe: "commando"; vloot: string }
+  | { doe: "gratis-techniek"; speler: string; soort: "upgrade" | "engine"; level: number }
+  /** De kaart zwerft tot een familie hem neemt. */
+  | { doe: "opvang"; kaart: string; wachtend: string[]; prijs: number }
+  | { doe: "lading"; kaart: string; speler: string; gehad: string[]; geld: number }
+  | { doe: "heel-vloot" | "voorspel" | "bekijk-laag"; speler: string }
+  | { doe: "sabotage"; speler: string; kaart: string }
+  | { doe: "boete"; speler: string; kaart: string; opties: Boete[] }
+  | { doe: "gevechtsronde" | "treffen" | "ronde-einde" | "deep-space" | "safe-havens" }
+  | { doe: "schade"; vloot: string; aantal: number }
+  | { doe: "terugtocht"; kant: "aanvaller" | "verdediger"; verplicht: boolean }
+  | { doe: "doorbraak"; vloot: string; vak: number; over: number; snelheid: number }
+  | { doe: "schip"; speler: string; waarden?: string }
+  | { doe: "vloot-weg" | "terugkeer"; speler: string }
+  | { doe: "verkenning"; speler: string; laag: 2 | 3; kaarten: string[]; vp: boolean }
+  | { doe: "toezegging"; vak: number; wachtend: string[]; toegezegd: Record<string, number> }
+  | { doe: "verlies-schip"; vloot: string }
+  | { doe: "piraat"; vak: number; schip: string };
+
+export type StapVan<D extends Stap["doe"]> = Extract<Stap, { doe: D }>;
+
+export interface Afhandeling<S extends Stap> {
+  /** Voert de stap uit, of geeft een vraag terug die eerst beantwoord moet worden. */
+  voer(tafel: Tafel, stap: S): Omit<Vraag, "soort"> | void;
+  antwoord?(tafel: Tafel, stap: S, keuze: Keuze, speler: string): void;
+}
+
+/** Een keuze die een speler moet maken voordat het spel verder kan. */
+export interface Vraag {
+  soort: Stap["doe"];
+  speler: string;
+  tekst: string;
+  opties: Keuze[];
+  /** Alleen de speler zelf mag de opties zien. */
+  geheim?: boolean;
+}
+
+export interface Uitslag {
+  verloren: boolean;
+  stand: { speler: string; vp: number; spoorVp: number }[];
+}
+
+export interface Staat {
+  zaad: string;
+  toeval: number;
+  generatie: number;
+  ronde: number;
+  fase: "voorbereiding" | "biedfase" | "statusfase" | "einde";
+  beurtvolgorde: string[];
+  beurt: { speler: string; hoofdacties: number; gridacties: number; snelheid: number; commando: boolean } | null;
+  vraag: Vraag | null;
+  /** Wat de motor hierna doet; de eerste stap is aan de beurt. */
+  stappen: Stap[];
+  families: Record<string, Familie>;
+  pot: number;
+  onderhoudsverlaging: number;
+  noodtoestand: boolean;
+  tijdlijn: { kaart: string; plaatser: string | null }[];
+  eventdecks: Record<string, string[]>;
+  /** lijn[0] is plek 1, lijn[8] is plek 9. */
+  lijn: string[];
+  ontwikkelstapel: string[];
+  aflegstapel: string[];
+  uitSpel: string[];
+  missie: { id: string; links: string[]; barometer: number };
+  missiestapel: string[];
+  tegels: { id: string; actief: boolean }[];
+  aanbod: string[];
+  /** Tegels die deze generatie niet kunnen onderlopen. */
+  beschermd: string[];
+  /** P-tegels die deze biedfase gebruikt zijn, en upgrades en enginekaarten die deze biedfase verkocht zijn. */
+  bezet: string[];
+  /** Hoeveel er van elke upgrade en enginekaart uit de voorraad weg zijn. */
+  verkocht: Record<string, number>;
+  incentives: Incentive[];
+  biedingenOpen: boolean;
+  /** Per factie plaats 1 t/m 3 van de laatste factieresolutie. */
+  rangorde: Record<string, (string | null)[]>;
+  /** Iedereen die op het Technisch Gilde bood, van hoog naar laag (§13). */
+  gildevolgorde: string[];
+  uitslag: Uitslag | null;
+  /** 18 vakjes: 0 t/m 2 de Dokring, 3 t/m 8 laag 2, 9 t/m 17 laag 3; per rij van links naar rechts. */
+  grid: Vak[];
+  laagdecks: { "2": string[]; "3": string[] };
+  /** Hemellichaamkaarten die niet meer meedoen. */
+  hemelWeg: string[];
+  vloten: Vloot[];
+  gevecht: Gevecht | null;
+  /** Volgnummer voor nieuwe schepen en vloten en voor de volgorde van aankomst. */
+  teller: number;
+}
+
+export interface Gebeurtenis {
+  soort: string;
+  tekst: string;
+  speler?: string;
+  /** Alleen deze speler mag de gebeurtenis zien. */
+  alleenVoor?: string;
+}
+
+export interface Uitkomst {
+  staat: Staat;
+  gebeurtenissen: Gebeurtenis[];
+  /** Er kwam nieuwe informatie vrij; terugdraaien mag dan niet meer. */
+  onthuld: boolean;
+}
+
+/** Een factie van een tegenstander is null zolang de biedingen geheim zijn. */
+export type Zicht = Omit<
+  Staat,
+  "zaad" | "toeval" | "stappen" | "ontwikkelstapel" | "eventdecks" | "missiestapel" | "families" | "laagdecks"
+> & {
+  ontwikkelstapel: number;
+  eventdecks: Record<string, number>;
+  missiestapel: number;
+  laagdecks: { "2": number; "3": number };
+  families: Record<string, Omit<Familie, "biedingen" | "verkenning"> & {
+    verkenning: (Omit<Verkend, "kaart"> & { kaart: string | null })[];
+    biedingen: { factie: string | null; munt: Munt; open?: true }[] }>;
+};
