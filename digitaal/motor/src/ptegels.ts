@@ -1,6 +1,7 @@
+import { bezet, heropener, isDicht, weigerTegel } from "./bordpersonages.ts";
 import { hemellagen } from "./hemel.ts";
 import { vervul } from "./incentives.ts";
-import { activeringsprijs, betaalActivering } from "./personages.ts";
+import { activeringsprijs, betaalActivering, draaiOm } from "./personages.ts";
 import { MAX_VLOTEN, reach, vlotenVan } from "./grid.ts";
 import type { Tafel } from "./tafel.ts";
 
@@ -43,14 +44,16 @@ const ACTIES: Record<string, Actie> = {
 
 export const isPTegel = (tegel: string) => Object.hasOwn(ACTIES, tegel);
 
-/** Mag deze familie de actie van deze P-tegel nu gebruiken (§9)? */
-export function weigerPTegel(tafel: Tafel, speler: string, tegel: string): string | null {
+/** Mag deze familie de actie van deze P-tegel nu gebruiken (§9)? Amara heropent een tegel alleen als hoofdactie. */
+export function weigerPTegel(tafel: Tafel, speler: string, tegel: string, hoofdactie: boolean): string | null {
   if (!isPTegel(tegel)) return "Deze tegel heeft geen actie voor P";
   const opBord = tafel.staat.tegels.find((t) => t.id === tegel);
   if (!opBord) return "Deze tegel is niet in het spel";
   if (!opBord.actief) return "Deze tegel is ondergelopen";
-  if (tafel.staat.bezet.includes(tegel)) return "Deze tegel is deze biedfase al gebruikt";
-  const toeslag = activeringsprijs(tafel, speler, 0, false);
+  const amara = weigerTegel(tafel, tegel);
+  if (amara) return amara;
+  if (isDicht(tafel, tegel, tegel) && !(hoofdactie && heropener(tafel, speler, tegel))) return "Deze tegel is deze biedfase al gebruikt";
+  const toeslag = activeringsprijs(tafel, speler, tegel, 0, false);
   return (
     tafel.tekort(speler, tafel.tegel(tegel).gebruik!) ??
     (tafel.familie(speler).P < 1 ? "Dit kost 1 P; je hebt er 0" : null) ??
@@ -61,9 +64,10 @@ export function weigerPTegel(tafel: Tafel, speler: string, tegel: string): strin
 }
 
 export function gebruikPTegel(tafel: Tafel, speler: string, tegel: string): void {
+  if (isDicht(tafel, tegel, tegel)) draaiOm(tafel, speler, heropener(tafel, speler, tegel)!);
   tafel.familie(speler).P -= 1;
-  betaalActivering(tafel, speler, 0, false);
-  tafel.staat.bezet.push(tegel);
+  betaalActivering(tafel, speler, tegel, 0, false);
+  bezet(tafel, speler, tegel);
   tafel.meld("p-tegel", `${tafel.huis(speler)} gebruikt ${tafel.tegel(tegel).naam} voor 1 P`, speler);
   vervul(tafel, speler, { soort: "tegel", actie: "gebruiken", tegel });
   ACTIES[tegel]!.voer(tafel, speler);

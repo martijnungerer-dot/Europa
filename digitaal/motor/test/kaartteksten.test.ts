@@ -28,9 +28,9 @@ function vecht(kaart: string, eigen: string[], vijand: string[], vooraf: (s: Sta
   return ga(s, a, vak(2, 1));
 }
 
-test("de kleur van het verval volgt uit verval_soort: 30 rood, 21 groen", () => {
+test("de kleur van het verval volgt uit verval_soort: 34 rood, 22 groen", () => {
   const kleuren = [...inhoud.ontwikkelingskaarten.values()].map((k) => k.kleur);
-  assert.deepEqual([kleuren.filter((k) => k === "rood").length, kleuren.filter((k) => k === "groen").length], [30, 21]);
+  assert.deepEqual([kleuren.filter((k) => k === "rood").length, kleuren.filter((k) => k === "groen").length], [34, 22]);
 });
 
 test("Gouverneur kost geld én materiaal; de Ambassadeur geeft drie dingen", () => {
@@ -184,16 +184,8 @@ test("De Zwarte Kaper valt: wie vooraan staat op I legt de laag-2-kaart met een 
   assert.deepEqual([s.vraag!.speler, s.vraag!.opties.length], [HALDEN, 5], "niet op het vakje met een vloot");
   s = beantwoord(antwoord(s, { vak: vak(2, 1) }));
   assert.equal(s.grid[vak(2, 1)]!.kaart, "H2-01");
-  assert.deepEqual(piraten(s).map((v) => [v.vak, v.schepen[0]!.aanval, v.schepen[0]!.verdediging, v.tot]), [[vak(2, 1), 4, 3, 1]]);
+  assert.deepEqual(piraten(s).map((v) => [v.vak, v.schepen[0]!.aanval, v.schepen[0]!.verdediging, v.tot]), [[vak(2, 1), 4, 3, null]]);
   assert.deepEqual([VIER.flatMap((id) => f(s, id).bezoek), s.aflegstapel.includes("OK-de-zwarte-kaper")], [[], true]);
-});
-
-test("De Zwarte Kaper in ronde 5: het piratenschip blijft tot het einde van de volgende generatie", () => {
-  const s = kaper((x) => {
-    x.ronde = 5;
-    x.stappen = x.stappen.map((y) => (y.doe === "ronde" ? { doe: "statusfase" } : y));
-  });
-  assert.equal(piraten(antwoord(antwoord(s, { vak: vak(2, 1) }), "rechtop"))[0]!.tot, 2);
 });
 
 test("De Zwarte Kaper bij een volle laag 2: geen kaart, alleen een piratenschip waar geen vloot staat", () => {

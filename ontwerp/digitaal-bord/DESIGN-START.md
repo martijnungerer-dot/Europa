@@ -15,7 +15,7 @@
 | `ontwerp/digitaal-bord/designsysteem-tokens.json` | Dezelfde kleuren, letters en maten als gegevens, voor tools en code |
 | `ontwerp/digitaal-bord/beeldverhaal/` | Overzichtstekening (0), vier schetsen van het beeldverhaal per module en een kaart in drie versies (5), een proefportret op de kaart (6), de kaart met de nieuwe kopband (7), de gekozen kaartopbouw (8) en die kaart met een fotorealistisch portret (9), als PNG, met de bron in `bron/` |
 | `ontwerp/digitaal-bord/portretten-proefopdracht.md` | Vaste mal en vijf proefprompts voor de portretten, om in Google Flow te plakken |
-| `ontwerp/digitaal-bord/kaarttekst-in-symbolen.md` | De gekozen symbolen (in `iconen/`) en hoe alle 51 kaarten ze gebruiken |
+| `ontwerp/digitaal-bord/kaarttekst-in-symbolen.md` | De gekozen symbolen (in `iconen/`) en hoe de ontwikkelingskaarten ze gebruiken |
 | `ontwerp/digitaal-bord/kaarten/` | Alle ontwikkelingskaarten, automatisch gemaakt uit `data/` |
 | `ontwerp/digitaal-bord/tweeschermen/` | **Het digitale bord zoals Martijn het wil (23-12-2026):** Kolonie links, Deep Space rechts. `bord.html` openen in een browser; uitleg in `README.md` |
 | `ontwerp/digitaal-bord/mockup.html` | VERVALLEN (23-12-2026): de tweede opzet van de mockup, vervangen door `tweeschermen/`. Blijft staan ter vergelijking |

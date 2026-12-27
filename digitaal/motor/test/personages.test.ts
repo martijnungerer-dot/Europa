@@ -235,7 +235,7 @@ test("gratis technologie: fiches op schepen, upgrades en enginekaarten buiten vo
   s = antwoord(s, s.vraag!.opties[0]!);
   assert.equal(inhoud.techniek.get(schipVan(s, s.vloten[0]!.id).fiche!)!.level, 2);
   const bay = "IN-engineering-bay-l1:upgrade";
-  s = koop("OK-chef-werktuigbouw", (x) => ((x.bezet = [bay]), (x.verkocht[bay] = 3)));
+  s = koop("OK-chef-werktuigbouw", (x) => ((x.bezet = { [bay]: [HALDEN] }), (x.verkocht[bay] = 3)));
   s = antwoord(s, bay);
   assert.deepEqual([f(s).techniek, s.verkocht[bay]], [[bay], 3]);
   const niveaus = (kaart: string) => koop(kaart).vraag!.opties.map((o) => inhoud.techniek.get(o as string)!).map((t) => `${t.soort}${t.level}`);

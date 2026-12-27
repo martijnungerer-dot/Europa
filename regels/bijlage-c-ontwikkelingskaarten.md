@@ -40,7 +40,7 @@ V21 — Structurele P betekent vaste voorraad, maximaal 3; tijdelijke P mag daar
 | **De Zwarte Kaper** | 8 | — | 1×: +2 aanval voor één schip in één gevechtsronde. | 4-3 | 8 → 1 I-token |
 | **Premiejager Onyx** | 6 | — | Reserveer 1 kaart van plek 4 t/m 9 van de ontwikkelingslijn; alleen jij mag hem later deze generatie kopen, met 2 geld korting | — | 5 → 1 I-token |
 
-Piratenschip (baseline, GEWIJZIGD 10-11-2026): een 4-3, blokkeert zijn vak voor iedereen en verdedigt tegen elke aanvaller. Wie het verslaat, claimt het hemellichaam eronder direct — dreiging én prijs in één. Het piratenschip verdwijnt aan het einde van de generatie; viel de Kaper in ronde 5, dan aan het einde van de volgende generatie. Spelersschepen blijven na de generatie in bezit, zoals gekochte schepen (§11).
+Piratenschip (baseline, GEWIJZIGD 10-11-2026): een 4-3, blokkeert zijn vak voor iedereen en verdedigt tegen elke aanvaller. Wie het verslaat, claimt het hemellichaam eronder direct — dreiging én prijs in één. GEWIJZIGD (27-12-2026): het piratenschip van de Kaper blijft liggen tot een vloot het verslaat (was: tot het einde van de generatie). Wegsturen met blokjes kan niet. Spelersschepen blijven na de generatie in bezit, zoals gekochte schepen (§11).
 
 Politici — Senator Voran; nog vijf ontwerpen staan verderop. GEWIJZIGD (22-12-2026): Corwin, Voran en Malbrec zijn aangepast aan §19. Het verval van Voran en Malbrec is een kaarteffect voor één familie, geen wet en zonder stemming (GEWIJZIGD 24-12-2026).
 
@@ -109,6 +109,18 @@ Politici — Senator Voran; nog vijf ontwerpen staan verderop. GEWIJZIGD (22-12-
 |-----------------------|-----------|---------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------|
 | **Verkenner Solveig** | 10 | D ≥ 3 | Trek 2 laag-3-kaarten, kies er 1 en plaats hem op een leeg vakje naar keuze in laag 3. Schip: 2-2 met RCS Stuwers. Solveig plaatst dit schip als vloot op het nieuwe hemellichaam, ook als je al aan je vlootlimiet zit (daarna §11, schepen boven de limiet). | 5 → 1 D-token |
 
+**Personages die op het bord blijven liggen (27-12-2026)**
+
+TOEGEVOEGD (27-12-2026) — TESTBASELINE. Martijn vroeg om meer kaarten zoals De Zwarte Kaper: zelf niet bijzonder sterk, wel lastig door hun afkoopprijs en verval, en met langere tijd effect op het spel. Hij koos ervoor deze vijf toe te voegen aan de 51 bestaande kaarten. Teksten en getallen zijn een voorstel van Claude. De regels voor het liggen en de blokjes staan in §14.
+
+| **Kaart** | **Categorie** | **Prijs** | **Voorwaarde** | **Effect** | **Tokens** | **Afkoop → bonus** |
+|---|---|---|---|---|---|---|
+| **Ploegbaas Mei Tanaka** | Kolonisten | 5 | — | Kies: herstel gratis 1 ondergelopen tegel, of krijg 2 materialen. | — | 5 → 1 T-token |
+| **Sluismeester Kaan** | Ingenieurs | 7 | — | 1 techtoken + 1 materiaal. | — | 8 → 1 G-token |
+| **Noor Haddad** | Diplomaten | 7 | — | +1 legitimiteitstoken en +1 invloedskaart. | — | 9 → 1 T-token |
+| **Livia Castellane** | Magnaten | 7 | — | 1×, na de onthulling en vóór de factieresolutie: +2 op je totaalbod bij één factie waar je 1e, 2e of 3e staat (§7). | — | 8 → 1 D-token |
+| **Amara Diallo** | Politici | 6 | — | 1×: gebruik een tegel die deze biedfase al door een ander is gebruikt. Dat is je gewone hoofdactie; kosten, voorwaarden en voorraad blijven gelden. | — | 8 → 1 I-token |
+
 **Wat deze kaarten neerleggen**
 
 GEWIJZIGD (27-12-2026) — TESTBASELINE. De kaart zegt alleen wat je plaatst; deze tekst staat op de tegel of het fiche.
@@ -127,7 +139,7 @@ Veteraan Kade (besloten 27-12-2026): je haalt het schip weg vóór stap 4 van de
 
 **De cast: wat gebeurt er als niemand hen koopt**
 
-GEWIJZIGD (24-12-2026, Martijn via chat) — TESTBASELINE. Elk van de 51 personages heeft nu een verval; dit vervangt de vervalteksten die eerder op 19 kaarten stonden (de oude teksten staan in `ontwerp/oude-vervaleffecten.md`). De tabellen hierboven beschrijven alleen wat je krijgt als je de kaart koopt. Een personage dat van plek 9 valt, zoekt één familie op volgens §14. GEWIJZIGD (27-12-2026): de woorden "rat" en "held" vervallen. Wat iets kost is **rood verval** (30 kaarten, met De Zwarte Kaper en Onyx), wat iets geeft is **groen verval** (21 kaarten). De kolom "Zoekt" zegt bij wie het gebeurt. De tabel is gelijk aan de kolommen `bijnaam`, `zoekt` en `verval` in `data/ontwikkelingskaarten.csv`; de kleur volgt uit `verval_soort`.
+GEWIJZIGD (24-12-2026, Martijn via chat) — TESTBASELINE. Elk personage heeft nu een verval; dit vervangt de vervalteksten die eerder op 19 kaarten stonden (de oude teksten staan in `ontwerp/oude-vervaleffecten.md`). De tabellen hierboven beschrijven alleen wat je krijgt als je de kaart koopt. Een personage dat van plek 9 valt, zoekt één familie op volgens §14. GEWIJZIGD (27-12-2026): de woorden "rat" en "held" vervallen. Wat iets kost is **rood verval** (34 kaarten, met De Zwarte Kaper, Onyx en vier personages die op het bord blijven liggen), wat iets geeft is **groen verval** (22 kaarten). De kolom "Zoekt" zegt bij wie het gebeurt. De tabel is gelijk aan de kolommen `bijnaam`, `zoekt` en `verval` in `data/ontwikkelingskaarten.csv`; de kleur volgt uit `verval_soort`.
 
 *Kolonisten*
 
@@ -220,4 +232,14 @@ GEWIJZIGD (24-12-2026, Martijn via chat) — TESTBASELINE. Elk van de 51 persona
 | **Kolonel Reyk**, de muiter | Rood | D vooraan | Kies: betaal 3 geld soldij of verlies 1 schip naar jouw keuze. |
 | **Veteraan Kade**, de beschermengel | Groen | D achteraan | Plaats een Noodschild-fiche op een schip zonder tech. |
 
-De Zwarte Kaper bezoekt geen familie: wie vooraan staat op het I-spoor kiest alleen waar het piratenschip komt. Premiejager Onyx zoekt geen familie op een spoor. Het piratenschip van een Kaper die in ronde 5 valt, blijft tot het einde van de volgende generatie liggen, net als andere gevallen personages. Bountyhunter HQ, de tegel die Onyx eerder bij verval neerlegde, vervalt.
+*Personages die op het bord blijven liggen*
+
+| **Kaart** | **Verval** | **Zoekt** | **Wat gebeurt er** |
+|---|---|---|---|
+| **Ploegbaas Mei Tanaka**, de nachtploeg | Groen | T achteraan kiest | Leg Mei op een actieve tegel. Die tegel sluit niet meer na gebruik: iedereen mag hem gebruiken, ook als hij deze biedfase al gebruikt is. |
+| **Sluismeester Kaan**, de sluiswachter | Rood | T vooraan kiest | Kies level 1 of level 2. Elke activatie en elke aankoop op een tegel van dat level kost 1 geld extra, aan de pot. Weg na 1 blokje: die familie krijgt 1 materiaal. |
+| **Noor Haddad**, de verslaggever | Rood | ligt bij de facties | Noor ligt bij de facties. Elke familie kan bij de factieresolutie hooguit 1 factie winnen. Haal je meer 1e plaatsen, kies er dan één; bij de andere krijg je de beloning van de 2e plaats. Weg na 3 blokjes: elke familie met een blokje krijgt 1 legitimiteitstoken. |
+| **Livia Castellane**, de erfgename | Rood | G vooraan kiest | Leg Livia bij een factie. Zij doet daar bij de factieresolutie mee met een bod van 6; de plaats die zij haalt, is bezet. Weg na 2 blokjes: elke familie met een blokje krijgt 1 invloedskaart. |
+| **Amara Diallo**, de wijkoudste | Rood | G achteraan kiest | Leg Amara op een actieve tegel. Niemand kan die tegel gebruiken. Weg na 2 blokjes van 2 verschillende families: de laatste gebruikt de tegel meteen, zonder extra hoofdactie; de andere krijgt 1 losse invloed. |
+
+De Zwarte Kaper bezoekt geen familie: wie vooraan staat op het I-spoor kiest alleen waar het piratenschip komt. Premiejager Onyx zoekt geen familie op een spoor. Zijn piratenschip blijft liggen tot het is verslagen (GEWIJZIGD 27-12-2026). Bountyhunter HQ, de tegel die Onyx eerder bij verval neerlegde, vervalt.

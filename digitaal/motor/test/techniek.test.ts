@@ -60,7 +60,7 @@ test("§10 upgrade kopen: prijs, hoofdactie, één verkoop per biedfase, niet tw
   assert.match(reden(s, koop(`${BAY}:upgrade`))!, /al/);
   s.beurt!.speler = HALDEN;
   assert.match(reden(s, { ...koop(`${BAY}:upgrade`), speler: HALDEN } as Zet)!, /deze biedfase/);
-  s.bezet = [];
+  s.bezet = {};
   assert.equal(reden(s, { ...koop(`${BAY}:upgrade`), speler: HALDEN } as Zet), null);
   s.verkocht[`${BAY}:upgrade`] = 3; // 4 families, level 1
   assert.match(reden(s, { ...koop(`${BAY}:upgrade`), speler: HALDEN } as Zet)!, /voorraad/);
@@ -78,7 +78,7 @@ test("§10: kopen kan alleen bij een werkende tegel in het spel, met T voor dat 
 
 test("§7 Denktank: één keer per biedfase kopen wat al verkocht is", () => {
   const s = tafel();
-  s.bezet = [`${BAY}:upgrade`];
+  s.bezet = { [`${BAY}:upgrade`]: [HALDEN] };
   assert.match(reden(s, koop(`${BAY}:upgrade`))!, /deze biedfase/);
   f(s).abilities = ["FA-denktank"];
   const na = doe(s, koop(`${BAY}:upgrade`));
@@ -91,7 +91,7 @@ test("§10 technologiefiche: op een schip zonder fiche, niet first-come, wel beg
   const a = vloot(s, ORSINI, null, "2-1", "2-1");
   const [x, y] = van(s, a)!.schepen.map((z) => z.id) as [string, string];
   s = doe(s, koop(`${BAY}:fiche`, { schip: x }));
-  assert.deepEqual([f(s).geld, schipVan(s, a).fiche, s.bezet], [96, `${BAY}:fiche`, []]);
+  assert.deepEqual([f(s).geld, schipVan(s, a).fiche, s.bezet], [96, `${BAY}:fiche`, {}]);
   s = volgendeBeurt(s);
   assert.match(reden(s, koop(`${BAY}:fiche`, { schip: x }))!, /al een technologiefiche/);
   assert.equal(reden(s, koop(`${BAY}:fiche`, { schip: y })), null);
@@ -340,7 +340,7 @@ test("§9 P-tegels: 1 P en een hoofdactie, één keer per biedfase, met hun eige
   s.beurt!.hoofdacties = 1;
   assert.match(reden(s, gebruik("IN-onderhoudscorps-l2"))!, /deze biedfase/);
   assert.match(reden(s, gebruik(BAY))!, /geen actie/);
-  assert.deepEqual(statusfase(s).bezet, []);
+  assert.deepEqual(statusfase(s).bezet, {});
 });
 
 test("§9 Pompstation: de gekozen tegel kan niet onderlopen en zijn actie is gratis, met zijn P-kost", () => {
@@ -351,7 +351,7 @@ test("§9 Pompstation: de gekozen tegel kan niet onderlopen en zijn actie is gra
   s = antwoord(s, "IN-onderhoudscorps-l2");
   assert.deepEqual([s.beschermd, f(s).P, s.vraag!.opties], [["IN-onderhoudscorps-l2"], 4, ["niet", "gebruiken"]]);
   s = antwoord(s, "gebruiken");
-  assert.deepEqual([f(s).P, s.onderhoudsverlaging, s.bezet], [3, 4, ["IN-pompstation-l1", "IN-onderhoudscorps-l2"]]);
+  assert.deepEqual([f(s).P, s.onderhoudsverlaging, Object.keys(s.bezet)], [3, 4, ["IN-pompstation-l1", "IN-onderhoudscorps-l2"]]);
 });
 
 test("§9 Pompstation op de Scheepswerf: 3 schepen zonder geld, materialen of gridactie", () => {

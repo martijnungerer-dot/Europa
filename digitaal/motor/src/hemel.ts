@@ -1,7 +1,7 @@
 import { kaartOp, laagVan, leegVak, maakSchip, maakVloot, maximum, MAX_VLOTEN, neemSchip, noem, vlotenVan } from "./grid.ts";
 import { boorschepen } from "./ptegels.ts";
 import type { Afhandeling, Plaatswijze, StapVan, Vloot } from "./staat.ts";
-import { RONDES, type Tafel } from "./tafel.ts";
+import type { Tafel } from "./tafel.ts";
 import { voorraad } from "./techniek.ts";
 
 /** Vakjes waar een kaart buiten de beweging om mag komen (§9, Bijlage C). */
@@ -42,11 +42,10 @@ function land(tafel: Tafel, speler: string, vak: number, vloot: Vloot): void {
   tafel.meld("landing", `${tafel.huis(speler)} zet een schip op ${noem(vak)}`, speler);
 }
 
-/** Een piratenschip blokkeert zijn vakje tot het einde van generatie `tot` (Bijlage C). */
-export function plaatsPiraat(tafel: Tafel, vak: number, waarden: string, tot: number): void {
+/** Een piratenschip blokkeert zijn vakje tot het einde van generatie `tot`, of tot het verslagen is (Bijlage C). */
+export function plaatsPiraat(tafel: Tafel, vak: number, waarden: string, tot: number | null): void {
   maakVloot(tafel, null, vak, [maakSchip(tafel, waarden)], tot);
-  const generatie = tot > tafel.staat.generatie ? "de volgende" : "deze";
-  tafel.meld("piraat", `Er ligt een piratenschip ${waarden} op ${noem(vak)}, tot het einde van ${generatie} generatie`);
+  tafel.meld("piraat", `Er ligt een piratenschip ${waarden} op ${noem(vak)}, tot ${tot === null ? "het verslagen is" : "het einde van de volgende generatie"}`);
 }
 
 /** Het piratenschip van De Zwarte Kaper. */
@@ -102,7 +101,7 @@ export const HEMELSTAPPEN: { [D in Hemelstap]: Afhandeling<StapVan<D>> } = {
   },
   land: {
     voer(tafel, { speler, vak, schip }) {
-      if (schip === "piraat") return plaatsPiraat(tafel, vak, KAPERSCHIP, tafel.staat.generatie + (tafel.staat.ronde === RONDES ? 1 : 0));
+      if (schip === "piraat") return plaatsPiraat(tafel, vak, KAPERSCHIP, null);
       if (schip === "basis") return { speler, tekst: "Welk schip uit de basis komt hier?", opties: boorschepen(tafel, speler) };
       // TESTAANNAME: is het fiche op, dan komt het schip zonder (README, vraag 28).
       const fiche = schip.fiche && voorraad(tafel, tafel.inhoud.techniek.get(schip.fiche)!) > 0 ? schip.fiche : null;
