@@ -37,7 +37,7 @@ V21 — Structurele P betekent vaste voorraad, maximaal 3; tijdelijke P mag daar
 | **Commodore Rhea** | 11 | — | Schip: 4-3. Rhea brengt een 4-3 mee, in een vloot naar keuze in de Dokring | — | 5 → 1 I-token |
 | **Smokkelaarsloods** | 7 | D ≥ 1 | Deze generatie, 1× per ronde: al je vloten passeren in deze ronde blokkades zonder te vechten. | — | 5 → 1 G-token |
 | **Bergingskapitein** | 6 | — | Deze generatie, 1× per ronde, na een gevecht: krijg 1 materiaal per schip dat daarin is gesneuveld (van elke speler). | — | 5 → 1 G-token |
-| **De Zwarte Kaper** | 7 | — | 1×: +2 aanval voor één schip in één gevechtsronde. | 4-3 | 5 → 1 I-token |
+| **De Zwarte Kaper** | 7 | — | 1×: +2 aanval voor één schip in één gevechtsronde. | 4-3 | 7 → 1 I-token |
 | **Premiejager Onyx** | 6 | — | Reserveer 1 kaart van plek 4 t/m 9 van de ontwikkelingslijn; alleen jij mag hem later deze generatie kopen, met 2 geld korting | — | 5 → 1 I-token |
 
 Piratenschip (baseline, GEWIJZIGD 10-11-2026): een 4-3, blokkeert zijn vak voor iedereen en verdedigt tegen elke aanvaller. Wie het verslaat, claimt het hemellichaam eronder direct — dreiging én prijs in één. Het piratenschip verdwijnt aan het einde van de generatie; viel de Kaper in ronde 5, dan aan het einde van de volgende generatie. Spelersschepen blijven na de generatie in bezit, zoals gekochte schepen (§11).
