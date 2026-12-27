@@ -37,7 +37,7 @@ V21 — Structurele P betekent vaste voorraad, maximaal 3; tijdelijke P mag daar
 | **Commodore Rhea** | 11 | — | Schip: 4-3. Rhea brengt een 4-3 mee, in een vloot naar keuze in de Dokring | — | 5 → 1 I-token |
 | **Smokkelaarsloods** | 7 | D ≥ 1 | Deze generatie, 1× per ronde: al je vloten passeren in deze ronde blokkades zonder te vechten. | — | 5 → 1 G-token |
 | **Bergingskapitein** | 6 | — | Deze generatie, 1× per ronde, na een gevecht: krijg 1 materiaal per schip dat daarin is gesneuveld (van elke speler). | — | 5 → 1 G-token |
-| **De Zwarte Kaper** | 7 | — | 1×: +2 aanval voor één schip in één gevechtsronde. | 4-3 | 7 → 1 I-token |
+| **De Zwarte Kaper** | 8 | — | 1×: +2 aanval voor één schip in één gevechtsronde. | 4-3 | 8 → 1 I-token |
 | **Premiejager Onyx** | 6 | — | Reserveer 1 kaart van plek 4 t/m 9 van de ontwikkelingslijn; alleen jij mag hem later deze generatie kopen, met 2 geld korting | — | 5 → 1 I-token |
 
 Piratenschip (baseline, GEWIJZIGD 10-11-2026): een 4-3, blokkeert zijn vak voor iedereen en verdedigt tegen elke aanvaller. Wie het verslaat, claimt het hemellichaam eronder direct — dreiging én prijs in één. GEWIJZIGD (27-12-2026): het piratenschip van de Kaper blijft liggen tot een vloot het verslaat (was: tot het einde van de generatie). Wegsturen met blokjes kan niet. Spelersschepen blijven na de generatie in bezit, zoals gekochte schepen (§11).
@@ -52,7 +52,7 @@ Politici — Senator Voran; nog vijf ontwerpen staan verderop. GEWIJZIGD (22-12-
 
 | **Kaart**                     | **Prijs** | **Voorwaarde**   | **Gekocht**                                                                                                                                                                                                  | **Afkoop → bonus** |
 |-------------------------------|-----------|------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------|
-| **Gezant Mira** | 6 | — | Bij de komende factieresolutie: kies één factie en plaats je marker daar 1 plaats hoger. | 5 → 1 I-token |
+| **Gezant Mira** | 6 | — | Bij de komende factieresolutie: kies één factie waar je 2e of 3e staat en plaats je marker daar 1 plaats hoger (2e telt als 1e, 3e als 2e). | 5 → 1 I-token |
 | **Protocolchef** | 6 | — | 1×: plaats in één biedactie twee munten, op twee verschillende facties. Je betaalt beide munten. | 5 → 1 I-token |
 | **Consul Baret** | 6 | — | Bij de komende resolutie: ontvang de basis ability van één factie naar keuze waarin je níét in de top 3 eindigde (actief in de volgende biedfase) | 5 → 1 G-token |
 | **Dubbelagent** | 5 | — | 1×, na de onthulling en vóór de factieresolutie: verplaats één van je eigen geplaatste munten naar een andere factie. | 5 → 1 T-token |
@@ -91,7 +91,7 @@ Politici — Senator Voran; nog vijf ontwerpen staan verderop. GEWIJZIGD (22-12-
 | **Wapeningenieur Baas** | 9 | T ≥ 2 | Plaats gratis 1 L2-technologiefiche op een schip zonder tech | 5 → 1 T-token |
 | **Admiraal Thessaly** | 7 | D ≥ 2 | Deze generatie, 1× per ronde: +2 aanval voor elke vloot met 3 schepen. | 5 → 1 D-token |
 | **Kolonel Reyk** | 5 | — | 1×: +2 aanval voor één schip in één gevechtsronde. | 5 → 1 G-token |
-| **Veteraan Kade** | 7 | — | 1×, tijdens een gevecht: verplaats één van je schepen van de grid naar de basis. | 5 → 1 I-token |
+| **Veteraan Kade** | 7 | — | 1×, tijdens een gevecht, vóór het verdelen van de schade: verplaats één van je schepen van de grid naar de basis. | 5 → 1 I-token |
 
 **Politici — vervolg (vastgesteld 6-7-2026)**
 
@@ -135,7 +135,7 @@ GEWIJZIGD (27-12-2026) — TESTBASELINE. De kaart zegt alleen wat je plaatst; de
 
 Noodschild en Richtlaser zijn niet te koop. Ze volgen de regels voor technologiefiches (§10): hooguit één per schip en weg na gebruik. Heb je geen schip zonder tech, dan mis je het fiche.
 
-OPEN — Veteraan Kade: het moment in het gevecht waarop je het schip weghaalt (voor of na het verdelen van de schade) en of schade op het schip blijft. De Zwarte Kaper en Kolonel Reyk hebben hetzelfde effect; hun prijs verschilt (7 en 5).
+Veteraan Kade (besloten 27-12-2026): je haalt het schip weg vóór stap 4 van de gevechtsronde (§11), dus vóór het verdelen van de schade. Schade die al op het schip lag, blijft liggen. De Zwarte Kaper en Kolonel Reyk hebben hetzelfde effect; hun prijs verschilt (8 en 5).
 
 **De cast: wat gebeurt er als niemand hen koopt**
 

@@ -51,7 +51,7 @@ Er liggen altijd 9 personages open op een rij. Nieuwe kaarten komen op plek 1 en
 
 - **Afkopen:** GEWIJZIGD (27-12-2026), Martijn via chat — TESTBASELINE. *Was: koopprijs − 2 met een kleine bonus.* Betaal de afkoopprijs op de kaart, meestal 5 geld, haal de kaart van de lijn en zet een stap op het spoor dat op de kaart staat. **Afkoopgeld gaat naar de gemeenschapspot** — thematisch betaalt de kolonie het personage om te vertrekken.
 
-- **Het spoor hoeft niet bij de categorie te passen,** en prijzen hoeven niet gelijk te zijn: asymmetrie hoort bij het spel. Xenobioloog Petra kost 3 om af te kopen, De Zwarte Kaper 7 en de personages die op het bord blijven liggen 5 tot 9.
+- **Het spoor hoeft niet bij de categorie te passen,** en prijzen hoeven niet gelijk te zijn: asymmetrie hoort bij het spel. Xenobioloog Petra kost 3 om af te kopen, De Zwarte Kaper 8, net zoveel als kopen, en de personages die op het bord blijven liggen 5 tot 9.
 
 - **Gating werkt asymmetrisch:** een kaart met een spoorvoorwaarde die je niet haalt kun je niet kopen, maar wél afkopen — denial blijft altijd beschikbaar.
 

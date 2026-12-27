@@ -24,7 +24,7 @@
 
 ## Prijzen
 
-- Afkopen kost meestal 5 geld en geeft een stap op een spoor. Afwijken mag: Petra kost 3, De Zwarte Kaper 7.
+- Afkopen kost meestal 5 geld en geeft een stap op een spoor. Afwijken mag: Petra kost 3, De Zwarte Kaper 8.
 - Het spoor hoeft niet bij de categorie te passen, en prijzen hoeven niet gelijk te zijn. Asymmetrie hoort bij het spel.
 
 ## De kaarten
