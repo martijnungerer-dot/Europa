@@ -12,8 +12,8 @@ function eerste(volgorde: string[], waarde: (id: string) => number): string {
 
 /** Wie krijgt bezoek van dit personage? null als de kaart een eigen regel heeft. */
 export function zoekFamilie(tafel: Tafel, kaart: Ontwikkelingskaart): string | null {
-  // Wie Rechter Sebe kocht, krijgt deze generatie geen rat op bezoek.
-  const volgorde = tafel.staat.beurtvolgorde.filter((id) => kaart.kant !== "rat" || som(tafel, id, "zonderRatten") === 0);
+  // Wie Rechter Sebe kocht, krijgt deze generatie geen rood verval.
+  const volgorde = tafel.staat.beurtvolgorde.filter((id) => kaart.kleur !== "rood" || som(tafel, id, "zonderRood") === 0);
   const spoor = /^([GTDI]) (vooraan|achteraan)$/.exec(kaart.zoekt);
   if (spoor) {
     const richting = spoor[2] === "vooraan" ? 1 : -1;
@@ -21,6 +21,16 @@ export function zoekFamilie(tafel: Tafel, kaart: Ontwikkelingskaart): string | n
   }
   if (kaart.zoekt === "minste beschikbare P") return eerste(volgorde, (id) => -tafel.familie(id).P);
   return null;
+}
+
+/**
+ * Alle families vanaf deze, naar links aan tafel (§14). De plaatsen aan tafel zijn de volgorde
+ * waarin de families bij de opzet zijn opgegeven; zo staan ze ook in de staat.
+ */
+export function naarLinks(tafel: Tafel, speler: string): string[] {
+  const plaatsen = Object.keys(tafel.staat.families);
+  const begin = plaatsen.indexOf(speler);
+  return [...plaatsen.slice(begin), ...plaatsen.slice(0, begin)];
 }
 
 /** De kaart ligt bij deze familie tot het einde van de generatie (§14). */
@@ -55,6 +65,15 @@ export function laatVallen(tafel: Tafel): void {
     const geraakt = s.lijn.splice(doelwit, 1)[0]!;
     s.aflegstapel.push(geraakt);
     return tafel.meld("verval", `${kaart.naam} valt en haalt ${tafel.kaart(geraakt).naam} van de lijn`);
+  }
+
+  if (kaart.zoekt === "I vooraan kiest") {
+    // De Zwarte Kaper bezoekt niemand; losse invloed telt niet mee (Bijlage C).
+    s.aflegstapel.push(id);
+    const kiezer = eerste(s.beurtvolgorde, (f) => tafel.familie(f).sporen.I);
+    tafel.meld("verval", `${kaart.naam} valt; ${tafel.huis(kiezer)} kiest waar het piratenschip komt`, kiezer);
+    const effect = vervaleffect(tafel, id);
+    return effect ? effect.voer!(tafel, kiezer, id) : tafel.meldOpen(`${kaart.naam} valt`, kaart.vervaltekst);
   }
 
   const speler = zoekFamilie(tafel, kaart);

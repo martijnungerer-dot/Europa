@@ -36,6 +36,7 @@ export function nieuweFamilie(id: string): Familie {
     vpPolitiek: 0,
     biedingen: [],
     kaarten: [],
+    getapt: [],
     bezoek: [],
     acties: [],
     abilities: [],

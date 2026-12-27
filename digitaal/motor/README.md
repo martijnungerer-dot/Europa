@@ -20,6 +20,8 @@ motor.zicht(partij.staat, "FB-02");   // wat Huis Halden mag zien
 partij.maakOngedaan();
 ```
 
+De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst staat, zit links van je.
+
 - **Staat.** De hele stand staat in één object dat je als JSON kunt opslaan. `motor.doe` geeft een nieuwe staat en laat de oude heel.
 - **Vraag.** Moet een speler iets kiezen buiten een gewone zet om (beurtvolgorde, factiebeloning, tegel kopen), dan staat dat in `staat.vraag` met alle geldige antwoorden.
 - **Zaad.** Hetzelfde zaad en dezelfde zetten geven altijd hetzelfde spel.
@@ -31,8 +33,8 @@ partij.maakOngedaan();
 |---|---|
 | Opzet voor 3 tot en met 5 families, beurtvolgorde kiezen, 5 generaties van 5 rondes | §5, §6 |
 | Bieden met geheime factie, rangorde, minimumbod voor plaats 2, beloningen en keuzes | §6, §7 |
-| Ontwikkelingslijn: kopen, afkopen, doorschuiven en vallen; het verval van 48 van de 51 personages, ook wat pas later gebeurt of langs meer families gaat | §14, Bijlage C |
-| Koopeffecten van 37 van de 51 personages | §14, Bijlage C |
+| Ontwikkelingslijn: kopen, afkopen, doorschuiven en vallen; het verval van 50 van de 51 personages, met het piratenschip van De Zwarte Kaper, ook wat pas later gebeurt of langs meer families gaat | §14, Bijlage C |
+| Koopeffecten van 43 van de 51 personages, met kaarten die je omdraait (eenmalig of 1× per ronde) | §14, Bijlage C |
 | Tegels gebruiken: de vier P-tegels, upgrades, technologiefiches, enginekaarten en de technische subacties; de ability van de Denktank | §7, §9, §10 |
 | Incentives plaatsen, vervullen en weghalen, met het open factiebod van 5 | §14 |
 | Tijdlijn, Corporatiekaart, pot, inkomen, ruilen, Publieke Werken | §7, §9, §12, §14, §15 |
@@ -48,10 +50,10 @@ partij.maakOngedaan();
 
 ## Wat nog niet werkt
 
-- **Deep Space, de rest** (§11): ruilen op een Safe Haven, factiegebonden verval ("1 minder goed", de motor meldt het als `open-effect`) en het piratenschip van De Zwarte Kaper. De piratenschepen van Safe Havens werken wel.
+- **Deep Space, de rest** (§11): ruilen op een Safe Haven en factiegebonden verval ("1 minder goed", de motor meldt het als `open-effect`).
 - **Signaalonderschepping en Juridisch Vetorecht** (enginekaarten, §10): zie vraag 27; het vetorecht hoort bij de wetten.
 - **Wetten** (§19): de varianten staan alleen als tekst in de regels, niet in `data/`.
-- **Personages.** Het verval van De Zwarte Kaper, Kolonel Reyk en Magistraat Corwin wacht op een besluit van Martijn. Veertien koopeffecten zitten er nog niet in: die drie, en Tinkerer, Vashti, Renn, Mira, Protocolchef, Baret, Dubbelagent, Marktspeculant, Vance, Kade en Dahl.
+- **Personages.** Magistraat Corwin wacht op de nieuwe wetregels, zowel bij kopen als bij verval. Zeven andere koopeffecten zitten er nog niet in: Tinkerer, Vashti, Renn, Baret, Marktspeculant, Vance en Dahl.
 - **Kaartteksten.** Eenvoudige teksten ("+2 invloed", "Verlies 2 geld aan…") leest de motor zelf uit `data/`. Bijzondere teksten staan letterlijk in `src/personages.ts` en `src/techniek.ts`. Verandert zo'n tekst in `data/`, dan kent de motor hem niet meer en meldt een test dat. Van de versnellers werken er 8 van de 12, van de eventkaarten 26 van de 38.
 - **De overige factie-acties en basis abilities**: de motor houdt bij wie ze heeft, maar voert ze niet uit. Wel klaar: de Corporatiekaart, Verkenningsmissie, Deep Space Integratie en de abilities van de Prospecteerders en de Denktank.
 - **Eenmalige effecten van de familieborden** (§4), behalve de snelheid van Huis Marek.
@@ -94,3 +96,11 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 27 | Signaalonderschepping kijkt naar biedingen aan het einde van de biedfase, vlak voordat alles open gaat (§10). Wat heb je er dan aan? | Niet te koop |
 | 28 | Verkenner Solveig brengt een schip met RCS Stuwers mee (Bijlage C). En als die fiches op zijn? | Het schip komt zonder fiche |
 | 29 | Senator Voran rekent als je vloot "vanuit een lagere laag" in laag 2 of 3 komt (Bijlage C). Telt een schip dat door een kaart of tegel daar wordt neergezet? | Nee, alleen een beweging |
+| 30 | Bij de Smokkelaarsloods en Admiraal Thessaly draai je de kaart 1× per ronde om (Bijlage C). Geldt het effect dan voor de rest van die ronde? | Ja. Omdraaien kost niets, dus het effect geldt de hele generatie; het tapsymbool voegt hier niets toe |
+| 31 | Veteraan Kade haalt een schip weg vóór het verdelen van de schade (Bijlage C). Telt de aanval van dat schip nog mee, en mag het ook een schip buiten het gevecht zijn? | Ja, de aanval stond al vast; alleen een schip uit dit gevecht. Is er geen plaats in de basis, dan gaat het naar de Scheepswerf |
+| 32 | De Zwarte Kaper valt en de getrokken laag-2-kaart is geen hemellichaam (Bijlage C). Waar komt het piratenschip? | Op een vakje naar keuze in laag 2 zonder hemellichaam en zonder vloot; de getrokken kaart doet gewoon haar werk |
+| 33 | Wie het piratenschip verslaat, claimt het hemellichaam "direct" (Bijlage C). Betaalt statusfase stap 4 daarna nog bezetting in dezelfde generatie? | Nee; de inname is meteen in de biedfase, stap 4 betaalt dezelfde familie niet nog eens |
+| 34 | Gezant Mira maakt je 2e in het Technisch Gilde 1e. Telt dat ook in het Noodprotocol (§13)? | Ja |
+| 35 | Je volgende factiebod ligt open door de Dubbelagent, en je legt met de Protocolchef twee munten. Liggen ze allebei open? | Ja |
+| 36 | Op een Safe Haven met een piratenschip liggen ook vloten, en de Safe Haven verdwijnt (§11, Bijlage C). Wie blijft er? | Het piratenschip; de vloten gaan naar de basis |
+| 37 | Geldt de Bergingskapitein ook na een gevecht waar je zelf niet bij was (Bijlage C)? | Ja, na elk gevecht |

@@ -114,15 +114,15 @@ test("§14: een voorwaarde blokkeert kopen, maar niet afkopen", () => {
   legLijn(s, 6, "OK-investeerder-solari");
   assert.match(redenVan(s, { soort: "koop-kaart", kaart: "OK-investeerder-solari" })!, /T ≥ 3/);
   const na = doe(s, { soort: "koop-af", speler: ORSINI, kaart: "OK-investeerder-solari" });
-  assert.deepEqual([na.families[ORSINI]!.geld, na.pot], [22 - 5 + 1, 5]);
+  assert.deepEqual([na.families[ORSINI]!.geld, na.pot], [22 - 5, 5]);
   assert.ok(na.uitSpel.includes("OK-investeerder-solari"));
 });
 
 test("een kaart waarvan de motor het effect niet kent, is niet te koop maar wel af te kopen", () => {
   const s = begin();
-  legLijn(s, 6, "OK-gezant-mira");
-  assert.match(redenVan(s, { soort: "koop-kaart", kaart: "OK-gezant-mira" })!, /effect/);
-  assert.equal(redenVan(s, { soort: "koop-af", kaart: "OK-gezant-mira" }), null);
+  legLijn(s, 6, "OK-consul-baret");
+  assert.match(redenVan(s, { soort: "koop-kaart", kaart: "OK-consul-baret" })!, /effect/);
+  assert.equal(redenVan(s, { soort: "koop-af", kaart: "OK-consul-baret" }), null);
 });
 
 test("§4: tokens naar keuze worden één voor één gevraagd, tot het maximum van een spoor", () => {
@@ -200,7 +200,7 @@ const rondeUit = (s: Staat) => {
 test("§5 einde ronde: eventwaarde naar de pot, kaart op plek 9 valt, lijn weer 9", () => {
   const s = begin();
   s.tijdlijn[0]!.kaart = "EV1-04";
-  legLijn(s, 9, "OK-investeerder-solari"); // held, G achteraan, krijgt 3 geld
+  legLijn(s, 9, "OK-investeerder-solari"); // G achteraan, krijgt 3 geld
   s.families[ORSINI]!.sporen.G = 1;
   s.families[HALDEN]!.sporen.G = 1;
   const na = rondeUit(s);
@@ -211,9 +211,9 @@ test("§5 einde ronde: eventwaarde naar de pot, kaart op plek 9 valt, lijn weer 
   assert.deepEqual(na.families[LINDQVIST]!.bezoek.map((b) => b.kaart), ["OK-investeerder-solari"]);
 });
 
-test("§14 rat: vooraan op het spoor, bij gelijke stand de eerste in de beurtvolgorde; geven wat je hebt", () => {
+test("§14 verval: vooraan op het spoor, bij gelijke stand de eerste in de beurtvolgorde; geven wat je hebt", () => {
   const s = begin();
-  legLijn(s, 9, "OK-marktspeculant"); // rat, G vooraan, verlies 3 geld
+  legLijn(s, 9, "OK-marktspeculant"); // G vooraan, verlies 3 geld
   s.families[HALDEN]!.sporen.G = 2;
   s.families[SARRA]!.sporen.G = 2;
   s.families[HALDEN]!.geld = 1;
@@ -240,7 +240,7 @@ test("§14 Onyx haalt de laatste Politicus of Magnaat van de lijn, zonder verval
 
 test("§14 logé: betaalt vanaf het einde van de volgende ronde, wegsturen kost een hoofdactie", () => {
   let s = begin();
-  legLijn(s, 9, "OK-raadsdelegatie"); // rat, G vooraan
+  legLijn(s, 9, "OK-raadsdelegatie"); // G vooraan
   legLijn(s, 8, "OK-de-tinkerer");
   legLijn(s, 7, "OK-smokkelaarsloods");
   s = rondeUit(s);

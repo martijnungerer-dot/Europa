@@ -1,15 +1,19 @@
 import { hemelplekken, trekTwee } from "./hemel.ts";
 import { vlotenVan } from "./grid.ts";
-import { neemBezoek, voerNonKaart } from "./lijn.ts";
+import { naarLinks, neemBezoek, voerNonKaart } from "./lijn.ts";
+import type { Hemellichaam } from "./inhoud.ts";
 import type { Baat } from "./opbrengst.ts";
-import type { Bezoek, Meekomer, Stap } from "./staat.ts";
+import type { Bezoek, Meekomer } from "./staat.ts";
 import { RONDES, type Tafel } from "./tafel.ts";
-import { eigenSchepen, som, type Doorlopend } from "./techniek.ts";
+import { eigenSchepen, NOODSCHILD, RICHTLASER, som, type Doorlopend } from "./techniek.ts";
 
 /** Iets wat een gevallen personage pas later doet; zolang ligt de kaart met `wacht` bij de familie (§14). */
 export type Wacht =
   | "activering-duurder" | "activering-goedkoper" | "techniek-duurder" | "grid-vervalt" | "grid-sneller"
-  | "laag-tol" | "ontdek-tol" | "bod-open" | "geen-bescherming" | "aanval" | "schild";
+  | "laag-tol" | "ontdek-tol" | "bod-open" | "geen-bescherming";
+
+/** Effecten waarvoor je de gekochte kaart omdraait (§14, Tapsymbool). */
+export type Tap = "aanval" | "evacuatie" | "berging" | "twee-munten" | "munt-verplaatsen" | "marker-hoger";
 
 interface Verval {
   wacht?: Wacht;
@@ -22,6 +26,9 @@ interface Koop {
   /** Geldt zolang de gekochte kaart bij de familie ligt: deze generatie. */
   geeft?: Doorlopend;
   baten?: Baat[];
+  tap?: Tap;
+  /** De kaart draait aan het einde van elke ronde terug. */
+  perRonde?: true;
   /** Waarom kopen nu niets oplevert. */
   weiger?(tafel: Tafel, speler: string): string | null;
   voer?(tafel: Tafel, speler: string): void;
@@ -74,7 +81,7 @@ const KOOP: Record<string, Koop> = {
   "Plaats direct 1 L1-technologiefiche gratis op een schip zonder tech — ook als dat schip al op de grid staat": geefFiches(1, 1),
   "Plaats direct 2 L1-technologiefiches gratis op twee verschillende schepen zonder tech": geefFiches(1, 2),
   "Plaats gratis 1 L2-technologiefiche op een schip zonder tech": geefFiches(2, 1),
-  "Ontvang direct 1 Level 1-upgrade naar keuze — buiten de voorraad en de first-come blokkering om. Afkopen kost altijd 7 geld, nooit P.":
+  "Ontvang direct 1 Level 1-upgrade naar keuze — buiten de voorraad en de first-come blokkering om. Afkopen gaat altijd met geld, nooit met P.":
     geefTechniek("upgrade", 1),
   "Ontvang direct 1 Level 2-upgrade naar keuze, zonder bijbetaling — buiten voorraad en blokkering om": geefTechniek("upgrade", 2),
   "Ontvang direct 1 L1-enginekaart naar keuze, zonder bijbetaling — buiten voorraad en blokkering om": geefTechniek("engine", 1),
@@ -106,8 +113,14 @@ const KOOP: Record<string, Koop> = {
     },
   },
   "Schip: 4-3. Rhea brengt een 4-3 mee, in een vloot naar keuze in de Dokring": { voer: (tafel, speler) => tafel.eerst({ doe: "schip", speler, waarden: "4-3" }) },
-  "Deze generatie passeren al je vloten blokkades zonder te vechten": { geeft: { blokkades: Infinity } },
-  "Deze generatie: elk gesneuveld schip (van elke speler) levert jou 1 materiaal. Na de test bekijken: misschien 1 materiaal per 2 schepen": { geeft: { berging: 1 } },
+  // TESTAANNAME: het effect geldt de hele ronde waarin je tapt en tappen kost niets, dus het geldt altijd (README, vraag 30).
+  "Deze generatie, 1× per ronde: al je vloten passeren in deze ronde blokkades zonder te vechten.": { geeft: { blokkades: Infinity } },
+  "Deze generatie, 1× per ronde, na een gevecht: krijg 1 materiaal per schip dat daarin is gesneuveld (van elke speler).": { tap: "berging", perRonde: true },
+  "1×: +2 aanval voor één schip in één gevechtsronde.": { tap: "aanval" },
+  "1×, tijdens een gevecht, vóór het verdelen van de schade: verplaats één van je schepen van de grid naar de basis.": { tap: "evacuatie" },
+  "1×: plaats in één biedactie twee munten, op twee verschillende facties. Je betaalt beide munten.": { tap: "twee-munten" },
+  "1×, na de onthulling en vóór de factieresolutie: verplaats één van je eigen geplaatste munten naar een andere factie.": { tap: "munt-verplaatsen" },
+  "Bij de komende factieresolutie: kies één factie waar je 2e of 3e staat en plaats je marker daar 1 plaats hoger (2e telt als 1e, 3e als 2e).": { tap: "marker-hoger" },
   "Reserveer 1 kaart van plek 4 t/m 9 van de ontwikkelingslijn; alleen jij mag hem later deze generatie kopen, met 2 geld korting": {
     voer: (tafel, speler) => tafel.eerst({ doe: "reserveer", speler }),
   },
@@ -120,9 +133,9 @@ const KOOP: Record<string, Koop> = {
     voer: (tafel, speler) => tafel.eerst({ doe: "kies-token", speler, uit: ["G", "T", "D", "I"], aantal: 3, hooguit: 2 }),
   },
   "Deze generatie: +1 aanval voor elk van je vloten": { geeft: { aanval: 1 } },
-  "Deze generatie +2 aanval voor elke vloot met 3 schepen.": { geeft: { aanvalBijDrie: 2 } },
+  "Deze generatie, 1× per ronde: +2 aanval voor elke vloot met 3 schepen.": { geeft: { aanvalBijDrie: 2 } },
   "Deze generatie: als verdediger negeert je vloot 1 schade per gevechtsronde": { geeft: { negeerAlsVerdediger: 1 } },
-  "Deze generatie slaan ratten jouw familie over; ze zoeken de volgende familie op dat spoor (§14)": { geeft: { zonderRatten: 1 } },
+  "Deze generatie slaat rood verval jouw familie over; het zoekt de volgende familie op dat spoor (§14)": { geeft: { zonderRood: 1 } },
 };
 
 /** Vervaleffecten, ook op de letterlijke tekst. Eenvoudige teksten ("Verlies 2 geld") leest `opbrengst.ts`. */
@@ -136,19 +149,20 @@ const VERVAL: Record<string, Verval> = {
   "Je volgende ontdekking kost 1 materiaal. Heb je dat niet, dan mag je niet ontdekken.": { wacht: "ontdek-tol" },
   "Je volgende factiebod leg je open neer.": { wacht: "bod-open" },
   "In de komende statusfase mag jij geen tegels beschermen tegen onderlopen.": { wacht: "geen-bescherming" },
-  "Hij komt bij je liggen. Zet hem één keer in: +1 aanval in één gevechtsronde.": { wacht: "aanval" },
-  "Hij komt bij je liggen. Zet hem één keer in: negeer 1 schade.": { wacht: "schild" },
-  "Neem ze op voor 5 geld en krijg 1 tijdelijke populatie, of stuur ze door. Elke volgende familie betaalt 1 geld minder (5, 4, 3, 2). Wil niemand ze, dan vertrekken ze.": {
+  "Plaats een Richtlaser-fiche op een schip zonder tech.": { voer: (tafel, speler) => tafel.eerst({ doe: "gratis-fiche", speler, level: 0, aantal: 1, fiche: RICHTLASER }) },
+  "Plaats een Noodschild-fiche op een schip zonder tech.": { voer: (tafel, speler) => tafel.eerst({ doe: "gratis-fiche", speler, level: 0, aantal: 1, fiche: NOODSCHILD }) },
+  "Neem ze op voor 5 geld en krijg 1 tijdelijke populatie, of geef ze door naar links. Elke volgende familie betaalt 1 geld minder (5, 4, 3, 2). Wil niemand ze, dan vertrekken ze.": {
     zwerft: true,
     voer(tafel, speler, kaart) {
-      const volgorde = tafel.staat.beurtvolgorde;
-      const begin = volgorde.indexOf(speler);
-      tafel.eerst({ doe: "opvang", kaart, wachtend: [...volgorde.slice(begin), ...volgorde.slice(0, begin)], prijs: PRIJS_VERSTEKELINGEN });
+      tafel.eerst({ doe: "opvang", kaart, wachtend: naarLinks(tafel, speler), prijs: PRIJS_VERSTEKELINGEN });
     },
   },
-  "Een lading die niemand wil. Kies: houd hem en betaal 4 geld, of leg 2 geld op de kaart en stuur hem naar een familie die hem nog niet had. Wie hem houdt, krijgt het geld dat erop ligt.": {
+  "Een lading die niemand wil. Kies: houd hem en betaal 4 geld, of leg 2 geld op de kaart en geef hem door naar links. Wie hem houdt, krijgt het geld dat erop ligt.": {
     zwerft: true,
-    voer: (tafel, speler, kaart) => tafel.eerst({ doe: "lading", kaart, speler, gehad: [speler], geld: 0 }),
+    voer(tafel, speler, kaart) {
+      const wachtend = naarLinks(tafel, speler).filter((id) => id === speler || som(tafel, id, "zonderRood") === 0);
+      tafel.eerst({ doe: "lading", kaart, wachtend, geld: 0 });
+    },
   },
   "Haal alle schade van één van je vloten. Heb je geen schade, krijg dan 2 geld.": {
     voer(tafel, speler, kaart) {
@@ -162,26 +176,75 @@ const VERVAL: Record<string, Verval> = {
       else tafel.neem(speler, [{ soort: "geld", aantal: 2 }], false, tafel.kaart(kaart).naam);
     },
   },
-  "Bekijk de bovenste 2 ontwikkelingskaarten en leg ze terug in de volgorde die jij wilt.": {
-    voer: (tafel, speler) => tafel.eerst({ doe: "voorspel", speler }),
-  },
-  "Bekijk de bovenste kaart van het deck van laag 2 of laag 3 en leg hem terug.": { voer: (tafel, speler) => tafel.eerst({ doe: "bekijk-laag", speler }) },
-  "Trek de bovenste laag-3-kaart en leg die op een leeg vakje naar keuze in laag 3, zonder schip. Is laag 3 vol, dan gebeurt er niets.": {
+  "Kies: betaal 3 geld soldij of verlies 1 schip naar jouw keuze.": { voer: (tafel, speler, kaart) => tafel.eerst({ doe: "soldij", speler, kaart }) },
+  "Bekijk de bovenste 2 ontwikkelingskaarten en leg ze in dezelfde volgorde terug.": {
     voer(tafel, speler) {
-      const deck = tafel.staat.laagdecks[3];
-      if (deck.length === 0 || hemelplekken(tafel, 3, "zonder-schip").length === 0) return tafel.meld("ontdekking", "Laag 3 is vol of het deck is leeg; er gebeurt niets");
-      const kaart = tafel.inhoud.hemellichamen.get(deck.shift()!)!;
+      const s = tafel.staat;
+      if (s.ontwikkelstapel.length < 2) {
+        s.ontwikkelstapel.push(...tafel.schud(s.aflegstapel));
+        s.aflegstapel = [];
+      }
       tafel.onthuld = true;
-      tafel.meld("ontdekking", `${tafel.huis(speler)} ontdekt ${kaart.naam}`, speler);
-      if (kaart.soort === "non-kaart") voerNonKaart(tafel, speler, kaart);
-      else tafel.eerst({ doe: "plaats-hemel", speler, laag: 3, kaart: kaart.id, wijze: "zonder-schip", schip: null });
+      const namen = s.ontwikkelstapel.slice(0, 2).map((k) => tafel.kaart(k).naam);
+      tafel.meld("verkenning", `${tafel.huis(speler)} bekijkt de bovenste 2 ontwikkelingskaarten`, speler);
+      tafel.fluister("verkenning", `Bovenop liggen, in deze volgorde: ${namen.join(" en ")}`, speler);
+    },
+  },
+  "Leg de bovenste kaart van het deck van laag 2 of laag 3 op een leeg vakje naar keuze in die laag. Is die laag vol, dan gebeurt er niets.": {
+    voer: (tafel, speler) => tafel.eerst({ doe: "leg-laag", speler }),
+  },
+  "Trek de bovenste laag-3-kaart en leg die op een leeg vakje naar keuze in laag 3, zonder schip. Is laag 3 vol, dan gebeurt er niets.": {
+    voer: (tafel, speler) => legBovenste(tafel, speler, 3),
+  },
+  "Trek de bovenste laag-2-kaart. De speler die vooraan staat op het I-spoor (bij gelijke stand wie het eerst komt in de beurtvolgorde; losse invloed telt niet mee) legt die op een leeg vakje naar keuze in laag 2, mét piratenschip. Is er in laag 2 geen plaats meer voor een kaart, trek dan geen kaart: die speler plaatst het piratenschip op een vakje naar keuze in laag 2 waar geen vloot staat. Piratenschip: 4-3.": {
+    voer(tafel, speler) {
+      const deck = tafel.staat.laagdecks[2];
+      if (deck.length === 0 || hemelplekken(tafel, 2, "leeg").length === 0) return tafel.eerst({ doe: "piraat-plek", speler, leeg: false });
+      const kaart = trekBovenste(tafel, speler, 2);
+      if (kaart.soort !== "non-kaart") return tafel.eerst({ doe: "plaats-hemel", speler, laag: 2, kaart: kaart.id, wijze: "leeg", schip: "piraat" });
+      // TESTAANNAME: na een non-kaart komt het piratenschip op een leeg vakje zonder hemellichaam (README, vraag 32).
+      tafel.eerst({ doe: "piraat-plek", speler, leeg: true });
+      voerNonKaart(tafel, speler, kaart);
     },
   },
 };
 
+function trekBovenste(tafel: Tafel, speler: string, laag: 2 | 3): Hemellichaam {
+  const kaart = tafel.inhoud.hemellichamen.get(tafel.staat.laagdecks[laag].shift()!)!;
+  tafel.onthuld = true;
+  tafel.meld("ontdekking", `${tafel.huis(speler)} ontdekt ${kaart.naam}`, speler);
+  return kaart;
+}
+
+/** Een kaart van het laagdeck op een leeg vakje naar keuze, zonder schip. */
+export function legBovenste(tafel: Tafel, speler: string, laag: 2 | 3): void {
+  if (tafel.staat.laagdecks[laag].length === 0 || hemelplekken(tafel, laag, "zonder-schip").length === 0) {
+    return tafel.meld("ontdekking", `Laag ${laag} is vol of het deck is leeg; er gebeurt niets`);
+  }
+  const kaart = trekBovenste(tafel, speler, laag);
+  if (kaart.soort === "non-kaart") voerNonKaart(tafel, speler, kaart);
+  else tafel.eerst({ doe: "plaats-hemel", speler, laag, kaart: kaart.id, wijze: "zonder-schip", schip: null });
+}
+
 const zoek = <T>(lijst: Record<string, T>, tekst: string): T | null => (Object.hasOwn(lijst, tekst) ? lijst[tekst]! : null);
 export const koopeffect = (tafel: Tafel, kaart: string) => zoek(KOOP, tafel.kaart(kaart).effecttekst);
 export const vervaleffect = (tafel: Tafel, kaart: string) => zoek(VERVAL, tafel.kaart(kaart).vervaltekst);
+
+/** De gekochte kaarten van deze familie met dit effect die nog niet omgedraaid zijn. */
+export function tapbaar(tafel: Tafel, speler: string, tap: Tap): string[] {
+  const { kaarten, getapt } = tafel.familie(speler);
+  return kaarten.filter((id) => koopeffect(tafel, id)?.tap === tap && !getapt.includes(id));
+}
+
+export function draaiOm(tafel: Tafel, speler: string, kaart: string): void {
+  tafel.familie(speler).getapt.push(kaart);
+  tafel.meld("tap", `${tafel.huis(speler)} gebruikt ${tafel.kaart(kaart).naam}`, speler);
+}
+
+/** Aan het einde van elke ronde draaien de kaarten terug die 1× per ronde werken (§14). */
+export function draaiTerug(tafel: Tafel): void {
+  for (const familie of Object.values(tafel.staat.families)) familie.getapt = familie.getapt.filter((id) => !koopeffect(tafel, id)!.perRonde);
+}
 
 /** De kaarten bij deze familie die nog op zo'n moment wachten. */
 export const wachtend = (tafel: Tafel, speler: string, wacht: Wacht): Bezoek[] =>
@@ -230,7 +293,3 @@ export function neemOp(tafel: Tafel, speler: string, kaart: string, prijs: numbe
   else tafel.geef(speler, [{ soort: "P", aantal: 1 }], tafel.kaart(kaart).naam);
   neemBezoek(tafel, speler, kaart);
 }
-
-/** Families waar de lading van het Handelsraad-lid nog heen kan. */
-export const ladingnaar = (tafel: Tafel, { speler, gehad }: Extract<Stap, { doe: "lading" }>): string[] =>
-  tafel.familie(speler).geld < TARIEF ? [] : tafel.staat.beurtvolgorde.filter((id) => !gehad.includes(id) && som(tafel, id, "zonderRatten") === 0);
