@@ -107,7 +107,7 @@ Politici — Senator Voran; nog vijf ontwerpen staan verderop. GEWIJZIGD (22-12-
 
 | **Kaart**             | **Prijs** | **Vw.** | **Gekocht**                                                                                                                                                                                                                                                                                                | **Afkoop → bonus** |
 |-----------------------|-----------|---------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------|
-| **Verkenner Solveig** | 10 | D ≥ 3 | Trek 2 laag-3-kaarten, kies er 1 en plaats hem op een leeg vakje naar keuze in laag 3. Schip: 2-2 met RCS Stuwers. Solveig plaatst dit schip als vloot op het nieuwe hemellichaam, ook als je al aan je vlootlimiet zit (daarna §11, schepen boven de limiet). | 5 → 1 D-token |
+| **Verkenner Solveig** | 10 | D ≥ 4 | Trek 2 laag-3-kaarten, kies er 1 en plaats hem op een leeg vakje naar keuze in laag 3. Schip: 2-2 met RCS Stuwers. Solveig plaatst dit schip als vloot op het nieuwe hemellichaam, ook als je al aan je vlootlimiet zit (daarna §11, schepen boven de limiet). | 5 → 1 D-token |
 
 **Personages die op het bord blijven liggen (27-12-2026)**
 
