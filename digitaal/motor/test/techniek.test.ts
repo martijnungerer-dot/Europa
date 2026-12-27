@@ -221,6 +221,17 @@ test("Verstevigde Romp en Reactive Armor: schade negeren, Reactive Armor alleen 
   assert.equal(schade(na), aanval - 2);
 });
 
+test("Verstevigde Romp: er komt altijd minstens 1 schade door, ook met beide upgrades", () => {
+  const rompen = ["IN-wapendepot-l2:upgrade", "IN-wapenarsenaal-l3:upgrade"];
+  const verdeel = (aanval: string) => gevecht([aanval], ["1-9", "2-8"], (x) => (f(x, HALDEN).techniek = rompen)).s;
+  assert.deepEqual([schade(verdeel("1-9")), schade(verdeel("2-9")), schade(verdeel("4-9"))], [1, 1, 2]);
+});
+
+test("Verstevigde Romp eerst, daarna de rest: Reactive Armor houdt de laatste schade in ronde 1 tegen", () => {
+  const { s, a, v } = gevecht(["2-9"], ["1-9"], (x) => (f(x, HALDEN).techniek = ["IN-wapendepot-l2:upgrade", "IN-schildfaciliteit-l2:upgrade"]));
+  assert.deepEqual([schipVan(s, v).schade, schipVan(s, a).schade], [0, 1]);
+});
+
 test("Torpedobay: +2 aanval in één ronde, naar keuze, en daarna is het fiche op", () => {
   const { s, a } = gevecht(["2-1"], ["1-9", "1-9"], (x, id) => (schipVan(x, id).fiche = "IN-wapenarsenaal-l3:fiche"));
   assert.deepEqual([s.vraag!.soort, s.vraag!.speler], ["gevechtsinzet", ORSINI]);

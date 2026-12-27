@@ -265,12 +265,12 @@ test("§11: een leeg vakje is geen weg terug; dan gaat het gevecht door tot een 
   assert.deepEqual([van(s, a), van(s, v)], [undefined, undefined]);
 });
 
-/** Twee 1-2's met Verstevigde Romp: niemand kan iemand schade doen. */
+/** Twee 1-2's met Reactive Armor: in de eerste ronde krijgt niemand schade. */
 function patstelling(terugweg: boolean) {
   let s = begin();
   for (const f of [ORSINI, HALDEN]) {
     sporen(s, f, 3, 2);
-    s.families[f]!.techniek = ["IN-wapendepot-l2:upgrade"];
+    s.families[f]!.techniek = ["IN-schildfaciliteit-l2:upgrade"];
   }
   leg(s, vak(3, 2), "H2-06");
   if (terugweg) leg(s, vak(2, 1), "H2-02");
@@ -293,7 +293,7 @@ test("§11 niemand raakt iemand: ook Vergeten Station Eurydome, van boven aangev
   let s = begin();
   for (const f of [ORSINI, HALDEN]) {
     sporen(s, f, 6, 4);
-    s.families[f]!.techniek = ["IN-wapendepot-l2:upgrade"];
+    s.families[f]!.techniek = ["IN-schildfaciliteit-l2:upgrade"];
   }
   leg(s, vak(4, 2), "H3-03", true);
   const a = vloot(s, ORSINI, vak(5, 2), "1-2");
@@ -306,7 +306,7 @@ test("§11 niemand raakt iemand: na een terugtocht ligt de winnaar op het oude v
   let s = begin();
   for (const f of [ORSINI, HALDEN]) {
     sporen(s, f, 3, 2);
-    s.families[f]!.techniek = ["IN-wapendepot-l2:upgrade", "IN-interjovian-motion-systems-l1:upgrade"];
+    s.families[f]!.techniek = ["IN-schildfaciliteit-l2:upgrade", "IN-interjovian-motion-systems-l1:upgrade"];
   }
   leg(s, vak(3, 2), "H2-06");
   leg(s, vak(2, 2), "H2-02");
@@ -317,6 +317,18 @@ test("§11 niemand raakt iemand: na een terugtocht ligt de winnaar op het oude v
   s = ga(s, a, vak(3, 2));
   assert.deepEqual([s.gevecht, van(s, a)!.vak, van(s, a)!.schepen[0]!.schade], [null, null, 1]);
   assert.deepEqual([van(s, sterk)!.vak, van(s, zwak)!.vak], [vak(3, 2), vak(2, 2)]);
+});
+
+test("§11: twee 1-2's met Verstevigde Romp raken elkaar wel en sneuvelen na ronde 2", () => {
+  let s = begin();
+  for (const f of [ORSINI, HALDEN]) {
+    sporen(s, f, 3, 2);
+    s.families[f]!.techniek = ["IN-wapendepot-l2:upgrade"];
+  }
+  const a = vloot(s, ORSINI, vak(2, 2), "1-2");
+  const v = vloot(s, HALDEN, vak(3, 2), "1-2");
+  s = ga(s, a, vak(3, 2)); // geen weg terug
+  assert.deepEqual([van(s, a), van(s, v)], [undefined, undefined]);
 });
 
 test("§11: een vloot op een Safe Haven blokkeert de doorgang niet", () => {

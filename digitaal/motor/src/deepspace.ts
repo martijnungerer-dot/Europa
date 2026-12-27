@@ -118,10 +118,12 @@ function aanval(tafel: Tafel, gevecht: Gevecht, kant: Kant): number {
   return vurend.reduce((totaal, x) => totaal + x.aanval, 0) + som(tafel, eigenaar, "aanval") + drie + gevecht.extra[kant];
 }
 
-function genegeerd(tafel: Tafel, gevecht: Gevecht, kant: Kant): number {
+/** De schade die deze kant krijgt: eerst Verstevigde Romp, die minstens 1 doorlaat, dan de rest (§11). */
+function doorgelaten(tafel: Tafel, gevecht: Gevecht, kant: Kant, schade: number): number {
   const { eigenaar } = vlootVan(tafel, gevecht[kant])!;
   const alsVerdediger = kant === "verdediger" ? som(tafel, eigenaar, "negeerAlsVerdediger") : 0;
-  return som(tafel, eigenaar, "negeer") + alsVerdediger + gevecht.dekking[kant] + (gevecht.ronde === 1 ? som(tafel, eigenaar, "negeerEersteRonde") : 0);
+  const rest = alsVerdediger + gevecht.dekking[kant] + (gevecht.ronde === 1 ? som(tafel, eigenaar, "negeerEersteRonde") : 0);
+  return Math.max(0, Math.max(Math.min(schade, 1), schade - som(tafel, eigenaar, "negeer")) - rest);
 }
 
 /** Buiten het gevecht telt een Decoy Suite niet meer; wat het schip daardoor te veel droeg, vervalt (README, vraag 19). */
@@ -384,7 +386,7 @@ export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
     voer(tafel) {
       const gevecht = tafel.staat.gevecht!;
       const { aanvaller, verdediger } = gevecht;
-      const schade = (van: Kant, op: Kant) => Math.max(0, aanval(tafel, gevecht, van) - genegeerd(tafel, gevecht, op));
+      const schade = (van: Kant, op: Kant) => doorgelaten(tafel, gevecht, op, aanval(tafel, gevecht, van));
       // Beide kanten doen tegelijk schade: de hoogte staat vast voordat iemand verdeelt.
       tafel.eerst(
         { doe: "evacuatie", kant: "aanvaller" },
