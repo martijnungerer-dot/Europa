@@ -2,6 +2,11 @@
 
 Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovenaan. Voorstellen die nog niet zijn bevestigd staan onder "Openstaande voorstellen".
 
+## 2026-12-28
+
+- **Admiraal Thessaly: +2 aanval in één gevechtsronde (TESTBASELINE).** Eén keer omdraaien per ronde geeft één vloot met 3 schepen +2 aanval in één gevechtsronde. Vervangt "elke vloot met 3 schepen", de hele generatie. Zelfde reden als bij de Smokkelaarsloods hieronder; prijs en voorwaarde blijven gelijk. Voorstel van Claude, gekozen door Martijn via keuzekaart. Verwerkt in Bijlage C, `data/ontwikkelingskaarten.csv`, de kaartweergave en de regelmotor.
+- **Smokkelaarsloods: één keer omdraaien, één blokkade (TESTBASELINE).** Eén van je vloten passeert per ronde één blokkade zonder te vechten. Vervangt "al je vloten passeren in deze ronde blokkades"; dat was de hele generatie gratis, waardoor het omdraaien niets toevoegde. Besluit van Martijn via chat; dat het 1× per ronde blijft, is de lezing van Claude. Verwerkt in Bijlage C, `data/ontwikkelingskaarten.csv`, de kaartweergave en de regelmotor.
+
 ## 2026-12-27
 
 - **Verkenner Solveig vraagt D ≥ 4 (TESTBASELINE).** Eerder D ≥ 3. Zij zet een schip in laag 3 zonder dat je Reach 3 hebt; in generatie 2 gekocht kon dat 12 VP opleveren op een plek waar bijna niemand kan aanvallen. De VP bij elke volgende bezetting blijven staan. Voorstel van Claude, gekozen door Martijn via chat. Verwerkt in §11, §18, Bijlage C en `data/ontwikkelingskaarten.csv`.
