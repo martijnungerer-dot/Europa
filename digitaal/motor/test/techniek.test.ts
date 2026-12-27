@@ -45,7 +45,8 @@ function statusfase(s: Staat): Staat {
 }
 
 test("data/: elke upgrade, elk fiche en elke enginekaart is gelezen, met een prijs", () => {
-  const alle = [...inhoud.techniek.values()];
+  // Zonder de Richtlaser en het Noodschild: die staan niet in data/ en zijn niet te koop.
+  const alle = [...inhoud.techniek.values()].filter((t) => t.tegel);
   assert.deepEqual(["upgrade", "fiche", "engine"].map((soort) => alle.filter((t) => t.soort === soort).length), [11, 10, 10]);
   assert.ok(alle.every((t) => t.prijs > 0));
   assert.deepEqual(alle.filter((t) => !t.werking).map((t) => t.id), ["IN-inlichtingendienst-l2:engine", "IN-hooggerechtshof-l3:engine"]);
@@ -305,6 +306,7 @@ test("kortingen: Scheepswerf, afkopen, en plek 3 kopen met Predictive Analysis",
   assert.equal(na.pot, inhoud.ontwikkelingskaarten.get(vijfde)!.afkoopprijs - 1);
   assert.match(reden(s, { soort: "koop-af", speler: ORSINI, kaart: derde })!, /alleen bekijken/);
   s.lijn[2] = "OK-dr-yuen";
+  f(s).sporen.T = 3;
   const koopKaart: Zet = { soort: "koop-kaart", speler: ORSINI, kaart: "OK-dr-yuen", betaal: "geld" };
   assert.equal(reden(s, koopKaart), null);
   f(s).techniek = [];
@@ -415,6 +417,7 @@ test("§9 Rekruteringscentrum: tot 3 kaarten weg zonder verval, dan 1 reserveren
   assert.deepEqual([f(s).reserveringen, s.lijn.length, s.lijn.includes("OK-dr-yuen")], [["OK-dr-yuen"], 9, false]);
   const koopZet: Zet = { soort: "koop-kaart", speler: ORSINI, kaart: "OK-dr-yuen", betaal: "geld" };
   s.beurt!.hoofdacties = 1;
+  f(s).sporen.T = 3;
   const na = doe(s, koopZet);
   assert.deepEqual([f(na).geld, f(na).reserveringen, f(na).kaarten], [97, [], ["OK-dr-yuen"]]);
   s.beurt!.speler = SARRA;

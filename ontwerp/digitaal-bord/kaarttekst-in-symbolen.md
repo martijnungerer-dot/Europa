@@ -49,8 +49,8 @@ De tint van het effectvak zegt wanneer het werkt. Hoe donkerder, hoe langer (keu
 
 | Vak | Betekenis | Kaarten |
 |---|---|---|
-| Wit | Meteen, bij het kopen | 27 |
-| Lichtgrijs met zandloper | Deze generatie | 23 |
+| Wit | Meteen, of één keer met het tapsymbool | 32 |
+| Lichtgrijs met zandloper | Deze generatie | 18 |
 | Donkerder grijs met oneindigteken | Blijvend | 3 |
 
 Hoofd Onderhoud en Magistraat Corwin doen twee dingen op een ander moment. Zij hebben twee vakken en tellen dus dubbel.
@@ -59,15 +59,15 @@ Hoofd Onderhoud en Magistraat Corwin doen twee dingen op een ander moment. Zij h
 
 ![De keuzes van 23-12, gekozen: tinten B](beeldverhaal/13-kaartsymbolen-keuzes.png)
 
-**Nog open:** De Zwarte Kaper geeft "1× per biedfase +2 aanval". In `data/` staat niet of dat één generatie duurt of blijvend is. Hij staat nu op deze generatie.
+**Tapsymbool** (keuze van Martijn, 27-12-2026): draai de kaart om als je het effect gebruikt. Duur en tapsymbool staan los van elkaar. In een wit vak is het effect daarna op; met een zandloper of oneindigteken mag je het elke ronde één keer gebruiken (§14).
 
 ## Verval: wie krijgt bezoek en wat gebeurt er
 
 Eerst staat er wie bezoek krijgt: het spoor met een pijl omhoog tot een streep (wie het verst staat) of een pijl omlaag (wie het minst ver staat). Na de dubbele punt staat wat er gebeurt. Een apart vervalsymbool is niet nodig, want de kleur van het vak zegt het al (keuzes van Martijn, 24-12-2026). Een rood vak kost iets, een groen vak geeft iets. Bij Premiejager Onyx staat er geen spoor, want hij zoekt een personage op de lijn.
 
-Gekozen door Martijn op 24-12-2026: de twee pijlen, de gridactie (schip in een raster), de laag 2-kaart met acht streepjes en het piratenschip. Bij De Zwarte Kaper staat alles in symbolen; wie het vakje kiest, staat in §14.
+Gekozen door Martijn op 24-12-2026: de twee pijlen, de gridactie (schip in een raster), de laag 2-kaart met acht streepjes en het piratenschip. Sinds 27-12-2026 staan de gridactie, de laag 2-kaart en het piratenschip als woord op de kaart; de schrijfwijze staat in `kaarttaal.md`.
 
-Nog een voorstel van Claude (27-12-2026): de eerstvolgende keer, trekt bij je in (koffer), bekijken of openleggen (oog), snelheid en invloedskaart.
+Als woord, niet als teken (keuze van Martijn, 27-12-2026): kaart, Reach, snelheid, bekijken, de eerstvolgende keer, trekt bij je in en mag niet. Technologiefiche, enginekaart en upgrade houden een teken.
 
 Trekt iemand bij je in, dan staat op de kaart dat wegsturen een hoofdactie kost. Betalen gaat vanzelf (keuze van Martijn, 27-12-2026).
 

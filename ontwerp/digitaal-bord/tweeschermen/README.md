@@ -28,7 +28,7 @@ De opbouw, kleuren en bediening zijn gelijk gebleven. Alleen de inhoud volgt nu 
 | Eventkaarten | verzonnen effecten, "potonderhoud" | effecten uit `data/`, waarde gaat naar de pot | §14 |
 | Facties | verzonnen beloningen | beloningen uit §7, bod is geheim | §6, §7 |
 | Infrastructuur | deels verzonnen tegels en prijzen | tegels uit `data/`: 9 op L1, 6 op L2, 3 op L3, 2 op L4 | §9 |
-| Afkopen | pot +3 | het hele afkoopbedrag naar de pot, bonus naar de speler | §12, §14 |
+| Afkopen | pot +3 | het hele afkoopbedrag naar de pot, een stap op een spoor voor de speler | §12, §14 |
 | Sporen | alle tot 9 | D en I tot 10 | §3 |
 | Families | andere rollen en effecten | uit `data/familieborden.csv` | §4 |
 | Laagdecks | alleen hemellichamen | ook de non-kaarten | §11 |

@@ -33,9 +33,15 @@ Er liggen altijd 9 personages open op een rij. Nieuwe kaarten komen op plek 1 en
 
 - Tokens (optioneel) — G/T/D/I-ontwikkeling; bij kolonisten afzonderlijk tijdelijke P of een verhoging van de vaste voorraad tot maximaal 3.
 
-- **Afkoopstrip** — de afkoopprijs en de kleine afkoopbonus.
+- **Afkoopstrip** — de afkoopprijs en het spoor waarop je een stap zet.
 
-- **Verval** — of het personage een rat of een held is, wie hij zoekt en wat er gebeurt als hij valt. Elke kaart heeft dit.
+- **Verval** — wie het personage zoekt en wat er gebeurt als hij valt. De kleur zegt of het iets kost (rood) of iets geeft (groen). Elke kaart heeft dit.
+
+- **Duur** (GEWIJZIGD 27-12-2026) — de kleur van het effectvak zegt hoe lang het werkt: wit is meteen of eenmalig, een zandloper is deze generatie, een oneindigteken is blijvend.
+
+- **Tapsymbool** (GEWIJZIGD 27-12-2026) — draai de kaart om als je het effect gebruikt. In een wit vak is het effect daarna op. Met een zandloper of oneindigteken draai je de kaart aan het einde van elke ronde terug: je gebruikt het effect dus hooguit 1× per ronde.
+
+- **Wat een kaart neerlegt** (GEWIJZIGD 27-12-2026) — plaatst een kaart een tegel of fiche, dan staat de werking op die tegel of dat fiche en niet op de kaart (Bijlage C).
 
 - **Leesbaarheidsregel:** van de drie inhoudsvelden (effect, tokens, blijvend voordeel) zijn er maximaal twee gevuld — elke kaart blijft in één oogopslag leesbaar.
 
@@ -43,9 +49,9 @@ Er liggen altijd 9 personages open op een rij. Nieuwe kaarten komen op plek 1 en
 
 - **Kopen:** betaal de koopprijs — het geld gaat naar de bank. Prijsbanden (baseline): klein 3–4, middel 5–7, groot 8–10, zeer groot 11–13 (alleen kaarten met een brute schip 4-3 of 3-4; GEWIJZIGD 2-11-2026). Kaarten met populatietokens zitten in de hoogste band (1 populatie = 9 geldwaarde).
 
-- **Afkopen:** betaal koopprijs − 2 (minimum 2), haal de kaart van de lijn en ontvang de afkoopbonus. **Afkoopgeld gaat naar de gemeenschapspot** — thematisch betaalt de kolonie het personage om te vertrekken.
+- **Afkopen:** GEWIJZIGD (27-12-2026), Martijn via chat — TESTBASELINE. *Was: koopprijs − 2 met een kleine bonus.* Betaal de afkoopprijs op de kaart, meestal 5 geld, haal de kaart van de lijn en zet een stap op het spoor dat op de kaart staat. **Afkoopgeld gaat naar de gemeenschapspot** — thematisch betaalt de kolonie het personage om te vertrekken.
 
-- **De afkoopbonus** is klein (±1–2 geldwaarde) en thematisch het spiegelbeeld van de kaart: de piraat uitleveren geeft invloed, de magnaat ontmaskeren geeft geld.
+- **Het spoor hoeft niet bij de categorie te passen,** en prijzen hoeven niet gelijk te zijn: asymmetrie hoort bij het spel. Xenobioloog Petra kost 3 om af te kopen, De Zwarte Kaper 8, net zoveel als kopen.
 
 - **Gating werkt asymmetrisch:** een kaart met een spoorvoorwaarde die je niet haalt kun je niet kopen, maar wél afkopen — denial blijft altijd beschikbaar.
 
@@ -63,12 +69,13 @@ GEWIJZIGD (24-12-2026), Martijn via chat — TESTBASELINE. *Eerder had ongeveer 
 
 Elke kaart op de lijn kent drie uitkomsten: **gekocht** (de koper krijgt het effect), **afgekocht** (kaart uit het spel, kleine bonus, dreiging afgewend) of **gevallen** (het verval gebeurt). Kopen, afkopen of reserveren voorkomt het verval van die kaart. Wat elk personage doet als hij valt, staat in Bijlage C.
 
+**Rood en groen verval.** GEWIJZIGD (27-12-2026), Martijn via chat: de woorden "rat" en "held" vervallen. Rood verval kost iets, groen verval geeft iets. Wie bezoek krijgt, staat los van de kleur.
+
 **Wie krijgt bezoek?** Een gevallen personage zoekt één familie. Op de kaart staat bij welk spoor hij hoort: G, T, D of I.
 
-- **Rat:** zoekt de familie die vooraan staat op dat spoor en kost haar meestal iets.
-- **Held:** zoekt de familie die achteraan staat op dat spoor en geeft haar meestal iets.
-- **Uitzonderingen op geven en kosten:** drie ratten geven iets en drie helden kosten iets (Bijlage C). Zij zoeken op dezelfde manier.
-- **Gelijke stand:** de familie die het eerst komt in de beurtvolgorde, bij ratten én bij helden. Er zijn geen andere regels per generatie.
+- **Pijl omhoog:** zoekt de familie die vooraan staat op dat spoor. Dit verval is meestal rood; bij Consul Baret, Handelsmagnaat Kesh en Wapeningenieur Baas is het groen.
+- **Pijl omlaag:** zoekt de familie die achteraan staat op dat spoor. Dit verval is meestal groen; bij de Pioniersfamilie, Commodore Rhea en de Ceremoniemeester is het rood.
+- **Gelijke stand:** de familie die het eerst komt in de beurtvolgorde, bij rood én bij groen verval. Er zijn geen andere regels per generatie.
 - **Een andere zoekregel** op de kaart gaat voor: de Verstekelingen zoeken de familie met de minste beschikbare P, De Zwarte Kaper laat de familie die vooraan staat op het I-spoor kiezen (GEWIJZIGD 24-12-2026: losse invloed telt niet meer mee), en Premiejager Onyx zoekt een personage op de lijn.
 
 **Zo werkt het bezoek**
@@ -77,26 +84,26 @@ Elke kaart op de lijn kent drie uitkomsten: **gekocht** (de koper krijgt het eff
 - **Direct uitvoeren,** tenzij de kaart een later moment noemt ("je volgende …", "in de komende statusfase", "zet hem één keer in"). "Geen gridactie" op Kapitein Voss geldt alleen voor je eerstvolgende gridactie; daarna is het uitgewerkt.
 - **Kun je niet alles betalen,** dan geef je wat je hebt. Geld gaat naar de bank, tenzij de kaart "aan de pot" zegt.
 - **Bij een keuze** kiest de bezochte familie. Zij mag niets kiezen wat zij niet kan betalen; kan zij geen van beide betalen, dan geeft zij het geld dat zij heeft.
-- **Intrekken.** Trekt een rat bij je in, dan betaal je vanaf het einde van de volgende ronde elke ronde 1 geld. Dat gaat vanzelf en kost geen actie. Hij blijft tot je hem met een hoofdactie wegstuurt of tot zijn kaart wordt opgeruimd. Er kunnen er meer tegelijk bij je zijn; elke rat wegsturen kost een eigen hoofdactie. Dat staat ook op de kaart.
-- **Doorsturen** (Verstekelingen en Handelsraad-lid). De Verstekelingen gaan naar de volgende familie in de beurtvolgorde; na de laatste begin je weer vooraan. Elke familie krijgt ze hooguit één keer aangeboden en betaalt 1 geld minder dan de vorige: 5, 4, 3, 2 (bij vijf families daarna 1). Vallen ze in ronde 5, dan komt de tijdelijke P in statusfase stap 9, na de reset. Het Handelsraad-lid mag je naar elke familie sturen die hem nog niet had; is die er niet, dan houd je hem.
+- **Intrekken.** Trekt een personage bij je in, dan betaal je vanaf het einde van de volgende ronde elke ronde 1 geld. Dat gaat vanzelf en kost geen actie. Hij blijft tot je hem met een hoofdactie wegstuurt of tot zijn kaart wordt opgeruimd. Er kunnen er meer tegelijk bij je zijn; elk personage wegsturen kost een eigen hoofdactie. Dat staat ook op de kaart.
+- **Doorsturen** (Verstekelingen en Handelsraad-lid). Je geeft de kaart door naar links (GEWIJZIGD 27-12-2026; de Verstekelingen gingen in beurtvolgorde, het Handelsraad-lid naar een familie naar keuze). Bij de Verstekelingen geldt: elke familie krijgt ze hooguit één keer aangeboden en betaalt 1 geld minder dan de vorige: 5, 4, 3, 2 (bij vijf families daarna 1). Vallen ze in ronde 5, dan komt de tijdelijke P in statusfase stap 9, na de reset. Het Handelsraad-lid gaat hooguit één keer rond: heeft iedereen hem gehad, dan houdt de laatste familie hem.
 - **Premiejager Onyx** raakt de Politicus of Magnaat op de hoogste plek van de lijn. Die kaart gaat naar de aflegstapel zonder verval, daarna wordt de lijn aangevuld tot 9. Ligt er geen, dan mist Onyx.
-- **Rechter Sebe** gekocht: alle ratten slaan jouw familie deze generatie over, ook bij doorsturen en ook de ratten die iets geven. Ratten die al bij je waren ingetrokken, blijven. De Zwarte Kaper bezoekt geen familie en valt hier dus buiten.
+- **Rechter Sebe** gekocht: alle rood verval slaat jouw familie deze generatie over, ook bij doorsturen; het zoekt de volgende familie op dat spoor. Groen verval komt gewoon bij je langs. Personages die al bij je waren ingetrokken, blijven. GEWIJZIGD (27-12-2026): was "alle ratten". Consul Baret, Kesh en Baas komen dus nu wel langs, en de Pioniersfamilie, Rhea en de Ceremoniemeester niet meer. De Zwarte Kaper bezoekt geen familie en valt hier dus buiten.
 - **Laatste ronde van het spel:** een verval dat pas na het spel zou werken, mist.
 
 **Verwachting** (simulatie van 8.000 partijen met 4 families, aanname: 1 tot 2 aankopen of afkopen per ronde): elke familie krijgt gemiddeld 1,2 keer bezoek per generatie, en in ongeveer 10% van de generaties krijgt één familie drie of meer nadelen. Over een hele partij scheelt het verval een familie gemiddeld hooguit ongeveer 4 geld. Alleen de playtest kan dit bevestigen.
 
 **De acht categorieën**
 
-| **Categorie**           | **Raakt**        | **Voorbeeldeffect**                                                                                                              | **Prijsband** | **Afkoopbonus** |
-|-------------------------|------------------|----------------------------------------------------------------------------------------------------------------------------------|---------------|-----------------|
-| **Kolonisten**          | Populatie        | +1 tijdelijke of structurele populatie — de enige P-bron naast de Kolonistenraad                                                 | 8–10          | 1 geld          |
-| **Ingenieurs**          | Upgrades & techs | Brengt een vlootbrede upgrade mee (buiten voorraad en blokkering om), of plaatst gratis een basistech op een schip               | 6–9           | 1 tech-token    |
-| **Kapiteins & Piraten** | Deep Space       | Leg een hemellichaam over een hemellichaam zonder vloot, mét schip; blokkade-brekers, verwilderende kapers, premiejagers | 5–8; met een brute schip 11–13 | 1 invloed       |
-| **Diplomaten**          | Facties          | +1 biedingstier op één factie (2e telt als 1e); tiebreak-winst; gratis factie-ability                                            | 5–7           | 1 invloed       |
-| **Politici**            | Wetten & bestuur | Verandert de wetsagenda of geeft stemkracht; Noodprotocol-manipulatie; missiekaart-interactie                                                      | 5–8           | 2 geld          |
-| **Magnaten**            | Economie         | Een unieke infrastructuur die beter is dan de standaardtegels én waar de eigenaar aan verdient — de kaart mág die regel breken   | 6–9           | 1 materiaal     |
-| **Wetenschappers**      | Sporen           | 2–3 tokens naar keuze; tijdelijke drempelverlaging (koop alsof T + 1)                                                            | 4–6           | 1 tech-token    |
-| **Commandanten**        | Combat           | Aanval voor je vloten deze generatie; extra aanval in één gevechtsronde; schade negeren; een tech op een schip | 5–9 | 1 materiaal     |
+| **Categorie**           | **Raakt**        | **Voorbeeldeffect**                                                                                                              | **Prijsband** |
+|-------------------------|------------------|----------------------------------------------------------------------------------------------------------------------------------|---------------|
+| **Kolonisten**          | Populatie        | +1 tijdelijke of structurele populatie — de enige P-bron naast de Kolonistenraad                                                 | 8–10          |
+| **Ingenieurs**          | Upgrades & techs | Brengt een vlootbrede upgrade mee (buiten voorraad en blokkering om), of plaatst gratis een basistech op een schip               | 6–9           |
+| **Kapiteins & Piraten** | Deep Space       | Leg een hemellichaam over een hemellichaam zonder vloot, mét schip; blokkade-brekers, verwilderende kapers, premiejagers | 5–8; met een brute schip 11–13 |
+| **Diplomaten**          | Facties          | +1 biedingstier op één factie (2e telt als 1e); tiebreak-winst; gratis factie-ability                                            | 5–9           |
+| **Politici**            | Wetten & bestuur | Verandert de wetsagenda of geeft stemkracht; Noodprotocol-manipulatie; missiekaart-interactie                                                      | 5–8           |
+| **Magnaten**            | Economie         | Een unieke infrastructuur die beter is dan de standaardtegels én waar de eigenaar aan verdient — de kaart mág die regel breken   | 6–9           |
+| **Wetenschappers**      | Sporen           | 2–3 tokens naar keuze; tijdelijke drempelverlaging (koop alsof T + 1)                                                            | 4–6           |
+| **Commandanten**        | Combat           | Aanval voor je vloten deze generatie; extra aanval in één gevechtsronde; schade negeren; een tech op een schip | 5–9 |
 
 Deck-baseline: circa 52 kaarten. Bijlage C bevat daadwerkelijk 51 ontwerpen: Kolonisten 6, Ingenieurs 7, Kapiteins & Piraten 7, Diplomaten 6, Politici 6, Magnaten 7, Wetenschappers 6 en Commandanten 6. De nieuwe P- en combatpersonen uit Bijlage D zijn voorstellen buiten deze telling.
 

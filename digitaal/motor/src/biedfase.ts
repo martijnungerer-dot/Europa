@@ -3,9 +3,9 @@ import {
   bereik, DOKRING, eigenVlootOp, laagVan, maakSchip, maakVloot, MAX_SCHEPEN, reach, VAKKEN, verwijderVloot, vlotenVan, vlootlimiet, vlootVan,
 } from "./grid.ts";
 import { doelen, magOpenBieden, plaatsIncentive, vervul, weigerIncentive } from "./incentives.ts";
-import { activeringsprijs, betaalActivering, koopeffect, verbruik, wachtend } from "./personages.ts";
+import { activeringsprijs, betaalActivering, draaiOm, koopeffect, tapbaar, verbruik, wachtend } from "./personages.ts";
 import { gebruikPTegel, isPTegel, weigerPTegel } from "./ptegels.ts";
-import type { Conversie, MogelijkeZet, Scheepstype, Schip, Vloot, Zet } from "./staat.ts";
+import type { Bod, Conversie, MogelijkeZet, Scheepstype, Schip, Vloot, Zet } from "./staat.ts";
 import { Regelfout, type Tafel } from "./tafel.ts";
 import { alleSchepen, eigenSchepen, ficheVan, LEVELDREMPEL, som as voordeel, subactierecht, voorraad } from "./techniek.ts";
 
@@ -148,6 +148,27 @@ export const werfleveringen = (tafel: Tafel, speler: string) =>
     SCHEEPSAANKOPEN.filter((koop) => koop.length > 0 && !weigerDokplek(tafel, speler, plek.vloot, plek.vak, koop.length)).map((koop) => ({ ...plek, koop })),
   );
 
+const MUNTEN = [1, 3, 5] as const;
+
+function weigerMunt(tafel: Tafel, { factie, munt }: Bod): string | null {
+  if (!tafel.inhoud.facties.some((f) => f.id === factie)) return "Onbekende factie";
+  return MUNTEN.includes(munt) ? null : "Bied met een munt van 1, 3 of 5";
+}
+
+function legBod(tafel: Tafel, speler: string, bod: Bod): void {
+  const { factie, munt, open } = bod;
+  const familie = tafel.familie(speler);
+  familie.geld -= munt;
+  familie.biedingen.push(bod);
+  if (open) {
+    tafel.meld("bod", `${tafel.huis(speler)} biedt open ${munt} geld op ${tafel.factie(factie)}`, speler);
+    if (munt === 5) vervul(tafel, speler, { soort: "factie", factie });
+    return;
+  }
+  tafel.meld("bod", `${tafel.huis(speler)} biedt ${munt} geld op een geheime factie`, speler);
+  tafel.fluister("eigen-bod", `Je biedt ${munt} geld op ${tafel.factie(factie)}`, speler);
+}
+
 const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
   bied: {
     paragraaf: "§6",
@@ -155,7 +176,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     kandidaten: (tafel, speler) => {
       const moetOpen = moetOpenBieden(tafel, speler) ? { open: true as const } : {};
       return tafel.inhoud.facties.flatMap(({ id }) => [
-        ...([1, 3, 5] as const).map((munt) => ({ soort: "bied" as const, speler, factie: id, munt, ...moetOpen })),
+        ...MUNTEN.map((munt) => ({ soort: "bied" as const, speler, factie: id, munt, ...moetOpen })),
         ...(tafel.familie(speler).bonussen.includes("bod") ? [{ soort: "bied" as const, speler, factie: id, munt: 1 as const, gratis: true as const, ...moetOpen }] : []),
         ...(!moetOpen.open && magOpenBieden(tafel, speler, id) ? [{ soort: "bied" as const, speler, factie: id, munt: 5 as const, open: true as const }] : []),
       ]);
@@ -168,23 +189,41 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
         if (munt !== 5) return "Een open bod is een munt van 5";
       }
       if (gratis && (munt !== 1 || !tafel.familie(speler).bonussen.includes("bod"))) return "Je hebt geen bod van 1 zonder hoofdactie";
-      if (!tafel.inhoud.facties.some((f) => f.id === factie)) return "Onbekende factie";
-      if (![1, 3, 5].includes(munt)) return "Bied met een munt van 1, 3 of 5";
-      return genoeg(tafel.familie(speler).geld, munt, "geld");
+      return weigerMunt(tafel, { factie, munt }) ?? genoeg(tafel.familie(speler).geld, munt, "geld");
     },
     voer(tafel, { speler, factie, munt, gratis, open }) {
-      const familie = tafel.familie(speler);
-      if (gratis) familie.bonussen.splice(familie.bonussen.indexOf("bod"), 1);
-      familie.geld -= munt;
-      familie.biedingen.push({ factie, munt, ...(open && { open }) });
+      const { bonussen } = tafel.familie(speler);
+      if (gratis) bonussen.splice(bonussen.indexOf("bod"), 1);
+      legBod(tafel, speler, { factie, munt, ...(open && { open }) });
       verbruik(tafel, speler, "bod-open");
-      if (open) {
-        tafel.meld("bod", `${tafel.huis(speler)} biedt open ${munt} geld op ${tafel.factie(factie)}`, speler);
-        if (munt === 5) vervul(tafel, speler, { soort: "factie", factie });
-        return;
-      }
-      tafel.meld("bod", `${tafel.huis(speler)} biedt ${munt} geld op een geheime factie`, speler);
-      tafel.fluister("eigen-bod", `Je biedt ${munt} geld op ${tafel.factie(factie)}`, speler);
+    },
+  },
+
+  /** Protocolchef. TESTAANNAME: moet je volgende bod open, dan liggen beide munten open (README, vraag 35). */
+  "bied-dubbel": {
+    paragraaf: "§6",
+    kost: () => "hoofdactie",
+    kandidaten(tafel, speler) {
+      if (tapbaar(tafel, speler, "twee-munten").length === 0) return [];
+      const open = moetOpenBieden(tafel, speler) ? { open: true as const } : {};
+      const facties = tafel.inhoud.facties.map((f) => f.id);
+      return facties.flatMap((een, i) => facties.slice(i + 1).flatMap((twee) => MUNTEN.flatMap((a) => MUNTEN.map((b) => ({
+        soort: "bied-dubbel" as const, speler, biedingen: [{ factie: een, munt: a, ...open }, { factie: twee, munt: b, ...open }],
+      })))));
+    },
+    weiger(tafel, { speler, biedingen }) {
+      if (tapbaar(tafel, speler, "twee-munten").length === 0) return "Twee munten in één biedactie kan alleen met de Protocolchef, één keer";
+      if (!Array.isArray(biedingen) || biedingen.length !== 2) return "Leg precies twee munten";
+      const [een, twee] = biedingen as [Bod, Bod];
+      if (een.factie === twee.factie) return "Leg de munten op twee verschillende facties";
+      const moetOpen = moetOpenBieden(tafel, speler);
+      if (biedingen.some((b) => (b.open ?? false) !== moetOpen)) return moetOpen ? "Je volgende factiebod leg je open neer" : "Dit bod blijft geheim";
+      return weigerMunt(tafel, een) ?? weigerMunt(tafel, twee) ?? genoeg(tafel.familie(speler).geld, een.munt + twee.munt, "geld");
+    },
+    voer(tafel, { speler, biedingen }) {
+      draaiOm(tafel, speler, tapbaar(tafel, speler, "twee-munten")[0]!);
+      for (const { factie, munt, open } of biedingen) legBod(tafel, speler, { factie, munt, ...(open && { open }) });
+      verbruik(tafel, speler, "bod-open");
     },
   },
 
