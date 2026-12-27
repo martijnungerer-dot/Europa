@@ -118,7 +118,7 @@ TOEGEVOEGD (27-12-2026) — TESTBASELINE. Martijn vroeg om meer kaarten zoals De
 | **Ploegbaas Mei Tanaka** | Kolonisten | 5 | — | Kies: herstel gratis 1 ondergelopen tegel, of krijg 2 materialen. | — | 5 → 1 T-token |
 | **Sluismeester Kaan** | Ingenieurs | 7 | — | 1 techtoken + 1 materiaal. | — | 8 → 1 G-token |
 | **Noor Haddad** | Diplomaten | 7 | — | +1 legitimiteitstoken en +1 invloedskaart. | — | 9 → 1 T-token |
-| **Livia Castellane** | Magnaten | 7 | — | 1×, na de onthulling en vóór de factieresolutie: +2 op je totaalbod bij één factie waar je zelf hebt geboden. | — | 8 → 1 D-token |
+| **Livia Castellane** | Magnaten | 7 | — | 1×, na de onthulling en vóór de factieresolutie: +2 op je totaalbod bij één factie waar je 1e, 2e of 3e staat (§7). | — | 8 → 1 D-token |
 | **Amara Diallo** | Politici | 6 | — | 1×: gebruik een tegel die deze biedfase al door een ander is gebruikt. Dat is je gewone hoofdactie; kosten, voorwaarden en voorraad blijven gelden. | — | 8 → 1 I-token |
 
 **Wat deze kaarten neerleggen**
