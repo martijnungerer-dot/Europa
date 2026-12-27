@@ -67,7 +67,7 @@ export function leesOpbrengst(tekst: string): Baat[] | null {
     .replace(/\.$/, "")
     .replace(/^ontvang direct /i, "")
     .replace(/, direct$/, "");
-  const baten = kern.split(/ \+ | én | en /).map(leesBaat);
+  const baten = kern.split(/ \+ | én | en |, (?=\+)/).map(leesBaat);
   return baten.every((b) => b !== null) ? baten : null;
 }
 
@@ -87,6 +87,8 @@ export function leesVerval(tekst: string): Verval | null {
     const opties = [kies[1]!, kies[2]!].map(leesBoete);
     return opties.every((o) => o !== null) ? { soort: "keuze", opties } : null;
   }
+  const beide = /^(Betaal [^.]+?) en (lever [^.]+ in)\.$/.exec(tekst)?.slice(1).map((deel) => leesBoete(deel.toLowerCase()));
+  if (beide?.every((b) => b !== null)) return { soort: "verlies", baten: beide.map((b) => b.baat), naarPot: false };
   const zin = /^(?:[^.:]*\. )?(Krijg|Verlies|Betaal) ([^.]+?)( aan [^.]+)?\.$/.exec(tekst);
   if (!zin) return null;
   const baten = leesOpbrengst(zin[2]!);

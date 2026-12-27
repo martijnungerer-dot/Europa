@@ -1,12 +1,12 @@
 import { barometerdrempel, brengNaarDokring, haalVanLijn, vpOpPositie, werfleveringen } from "./biedfase.ts";
-import { beloon, bieders, kiesBeloning, plaatsen } from "./facties.ts";
+import { beloon, bieders, kiesBeloning, plaatsen, schuifMarkerOp } from "./facties.ts";
 import { betaalLoges, laatVallen, neemBezoek } from "./lijn.ts";
 import { herstelSchepen, resetVloten, RUIMTESTAPPEN } from "./deepspace.ts";
-import { maakSchip, vlotenVan, vlootVan } from "./grid.ts";
+import { maakSchip, neemSchip, vlotenVan, vlootVan } from "./grid.ts";
 import { HEMELSTAPPEN } from "./hemel.ts";
 import { vervul } from "./incentives.ts";
 import {
-  gratisTechniek, ladingnaar, laatGridactieVervallen, neemOp, verbruik, wachtend,
+  draaiOm, draaiTerug, gratisTechniek, laatGridactieVervallen, legBovenste, neemOp, tapbaar, verbruik, wachtend,
 } from "./personages.ts";
 import type { Boete, Spoor } from "./opbrengst.ts";
 import { SPOREN } from "./opbrengst.ts";
@@ -20,10 +20,11 @@ const PAS = "pas";
 const KLAAR = "klaar";
 const NIET = "niet";
 const NEEM_OP = "opnemen";
-const STUUR_DOOR = "doorsturen";
+const GEEF_DOOR = "doorgeven";
 const HOUD = "houden";
 const WERF = "IN-scheepswerf-l1";
 const MAX_WEGLEGGEN = 3;
+const SOLDIJ = 3;
 const INKOMEN = [0, 1, 2, 4, 6, 9, 12, 14, 16, 18];
 const MAX_AANSCHAF = 2;
 
@@ -160,6 +161,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
     voer(tafel) {
       const s = tafel.staat;
       s.ronde += 1;
+      draaiTerug(tafel);
       tafel.eerst(
         ...s.beurtvolgorde.map((speler, nummer): Stap => ({ doe: "beurt", nummer, speler })),
         { doe: "tijdlijn" },
@@ -198,6 +200,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
         ...s.beurtvolgorde.map((speler): Stap => ({ doe: "vloot-weg", speler })),
         ...s.beurtvolgorde.map((speler): Stap => ({ doe: "mandaat", speler })),
         { doe: "onthulling" },
+        ...s.beurtvolgorde.map((speler): Stap => ({ doe: "munt-verplaatsen", speler })),
         { doe: "facties" },
         { doe: "kaarten-op" },
         { doe: "deep-space" },
@@ -228,16 +231,51 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
     voer(tafel) {
       const s = tafel.staat;
       // TESTAANNAME: eerst alle rangordes, dan pas uitbetalen; volgorde van data/facties.csv (README, vraag 2).
-      const stappen: Stap[] = [];
       for (const { id: factie } of tafel.inhoud.facties) {
         const volgorde = bieders(tafel, factie);
         s.rangorde[factie] = plaatsen(volgorde);
         if (factie === "FA-technisch-gilde") s.gildevolgorde = volgorde.map((b) => b.speler);
-        s.rangorde[factie].forEach((speler, i) => {
-          if (speler) stappen.push({ doe: "beloon", speler, factie, plaats: i + 1 });
-        });
       }
-      tafel.eerst(...stappen);
+      tafel.eerst(...s.beurtvolgorde.map((speler): Stap => ({ doe: "marker-hoger", speler })), { doe: "uitbetalen" });
+    },
+  },
+  uitbetalen: {
+    voer(tafel) {
+      const { rangorde } = tafel.staat;
+      tafel.eerst(...tafel.inhoud.facties.flatMap(({ id: factie }) =>
+        rangorde[factie]!.flatMap((speler, i): Stap[] => (speler ? [{ doe: "beloon", speler, factie, plaats: i + 1 }] : [])),
+      ));
+    },
+  },
+  /** Dubbelagent: na de onthulling gaat één eigen munt naar een andere factie. */
+  "munt-verplaatsen": {
+    voer(tafel, { speler }) {
+      if (tapbaar(tafel, speler, "munt-verplaatsen").length === 0) return;
+      const munten = new Map(tafel.familie(speler).biedingen.map(({ factie, munt }) => [`${factie}:${munt}`, { factie, munt }]));
+      const opties = [...munten.values()].flatMap(({ factie, munt }) =>
+        tafel.inhoud.facties.filter(({ id }) => id !== factie).map(({ id }) => ({ munt, van: factie, naar: id })),
+      );
+      return { speler, tekst: "Welke munt verplaats je naar een andere factie?", opties: [NIET, ...opties] };
+    },
+    antwoord(tafel, { speler }, keuze) {
+      if (keuze === NIET) return;
+      const { munt, van, naar } = keuze as Extract<Keuze, { munt: unknown }>;
+      draaiOm(tafel, speler, tapbaar(tafel, speler, "munt-verplaatsen")[0]!);
+      tafel.familie(speler).biedingen.find((b) => b.factie === van && b.munt === munt)!.factie = naar;
+      tafel.meld("bod", `${tafel.huis(speler)} verplaatst een munt van ${munt} van ${tafel.factie(van)} naar ${tafel.factie(naar)}`, speler);
+    },
+  },
+  /** Gezant Mira: alleen op een factie waar je zelf 2e of 3e staat (§7). */
+  "marker-hoger": {
+    voer(tafel, { speler }) {
+      if (tapbaar(tafel, speler, "marker-hoger").length === 0) return;
+      const opties = tafel.inhoud.facties.map((f) => f.id).filter((id) => tafel.staat.rangorde[id]!.indexOf(speler) > 0);
+      return { speler, tekst: "Op welke factie gaat je marker 1 plaats hoger?", opties: [NIET, ...opties] };
+    },
+    antwoord(tafel, { speler }, keuze) {
+      if (keuze === NIET) return;
+      draaiOm(tafel, speler, tapbaar(tafel, speler, "marker-hoger")[0]!);
+      schuifMarkerOp(tafel, speler, keuze as string);
     },
   },
   beloon: {
@@ -268,7 +306,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
     voer(tafel) {
       for (const familie of Object.values(tafel.staat.families)) {
         tafel.staat.aflegstapel.push(...familie.kaarten, ...familie.reserveringen);
-        Object.assign(familie, { kaarten: [], reserveringen: [] });
+        Object.assign(familie, { kaarten: [], getapt: [], reserveringen: [] });
       }
     },
   },
@@ -515,8 +553,9 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
     },
   },
   "gratis-fiche": {
-    voer(tafel, { speler, level }) {
-      const fiches = [...tafel.inhoud.techniek.values()].filter((t) => t.soort === "fiche" && t.level === level && t.werking && voorraad(tafel, t) > 0);
+    voer(tafel, { speler, level, fiche }) {
+      const fiches = [...tafel.inhoud.techniek.values()]
+        .filter((t) => t.soort === "fiche" && t.level === level && (!fiche || t.id === fiche) && t.werking && voorraad(tafel, t) > 0);
       const schepen = eigenSchepen(tafel, speler).filter((x) => !x.fiche);
       if (fiches.length === 0 || schepen.length === 0) return tafel.meld("fiche", `${tafel.huis(speler)} kan het gratis technologiefiche nergens kwijt`, speler);
       return { speler, tekst: "Welk technologiefiche komt op welk schip?", opties: schepen.flatMap((x) => fiches.map((t) => ({ schip: x.id, fiche: t.id }))) };
@@ -539,12 +578,12 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       tafel.meld("techniek", `${tafel.huis(speler)} krijgt gratis: ${tafel.inhoud.techniek.get(keuze as string)!.tekst}`, speler);
     },
   },
-  /** De Verstekelingen gaan langs de families tot iemand ze opneemt. */
+  /** De Verstekelingen gaan naar links langs de families tot iemand ze opneemt. */
   opvang: {
     voer(tafel, { kaart, wachtend: rij, prijs }) {
       const speler = rij[0];
       if (speler) {
-        const opties = tafel.familie(speler).geld >= prijs ? [NEEM_OP, STUUR_DOOR] : [STUUR_DOOR];
+        const opties = tafel.familie(speler).geld >= prijs ? [NEEM_OP, GEEF_DOOR] : [GEEF_DOOR];
         return { speler, tekst: `Neem je ${tafel.kaart(kaart).naam} op voor ${prijs} geld en 1 tijdelijke P?`, opties };
       }
       tafel.staat.aflegstapel.push(kaart);
@@ -555,14 +594,14 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       tafel.eerst({ doe: "opvang", kaart, wachtend: rij.slice(1), prijs: prijs - 1 });
     },
   },
-  /** De lading van het Handelsraad-lid: houden, of met 2 geld erop doorsturen. */
+  /** De lading van het Handelsraad-lid: houden, of met 2 geld erop naar links doorgeven. De laatste familie houdt haar. */
   lading: {
-    voer: (tafel, stap) => ({
-      speler: stap.speler,
-      tekst: `Houd je de lading voor 4 geld (er ligt ${stap.geld} geld op), of leg je er 2 geld op en stuur je haar door?`,
-      opties: [HOUD, ...ladingnaar(tafel, stap)],
+    voer: (tafel, { wachtend: rij, geld }) => ({
+      speler: rij[0]!,
+      tekst: `Houd je de lading voor 4 geld (er ligt ${geld} geld op), of leg je er 2 geld op en geef je haar door naar links?`,
+      opties: rij.length > 1 && tafel.familie(rij[0]!).geld >= 2 ? [HOUD, GEEF_DOOR] : [HOUD],
     }),
-    antwoord(tafel, { kaart, gehad, geld }, keuze, speler) {
+    antwoord(tafel, { kaart, wachtend: rij, geld }, keuze, speler) {
       const { naam } = tafel.kaart(kaart);
       if (keuze === HOUD) {
         tafel.neem(speler, [{ soort: "geld", aantal: 4 }], false, naam);
@@ -570,8 +609,8 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
         return neemBezoek(tafel, speler, kaart);
       }
       tafel.familie(speler).geld -= 2;
-      tafel.meld("verval", `${tafel.huis(speler)} legt 2 geld op ${naam} en stuurt hem naar ${tafel.huis(keuze as string)}`, speler);
-      tafel.eerst({ doe: "lading", kaart, speler: keuze as string, gehad: [...gehad, keuze as string], geld: geld + 2 });
+      tafel.meld("verval", `${tafel.huis(speler)} legt 2 geld op ${naam} en geeft hem door aan ${tafel.huis(rij[1]!)}`, speler);
+      tafel.eerst({ doe: "lading", kaart, wachtend: rij.slice(1), geld: geld + 2 });
     },
   },
   "heel-vloot": {
@@ -594,33 +633,26 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       tafel.meld("schade", `Een schip ${schip.aanval}-${schip.verdediging} van ${tafel.huis(speler)} krijgt 1 schade`, speler);
     },
   },
-  voorspel: {
-    voer(tafel, { speler }) {
-      const s = tafel.staat;
-      if (s.ontwikkelstapel.length < 2) {
-        s.ontwikkelstapel.push(...tafel.schud(s.aflegstapel));
-        s.aflegstapel = [];
-      }
-      const [een, twee] = s.ontwikkelstapel;
-      if (!een || !twee) return;
-      tafel.onthuld = true;
-      return { speler, tekst: "In welke volgorde leg je de bovenste twee kaarten terug? De eerste ligt bovenop", opties: [`${een} + ${twee}`, `${twee} + ${een}`], geheim: true };
+  /** Kolonel Reyk: soldij betalen of een schip kwijtraken; wie geen van beide kan, geeft het geld dat hij heeft (§14). */
+  soldij: {
+    voer(tafel, { speler, kaart }) {
+      const schepen = eigenSchepen(tafel, speler).map((x) => x.id);
+      const betaalt = tafel.familie(speler).geld >= SOLDIJ;
+      if (!betaalt && schepen.length === 0) return tafel.neem(speler, [{ soort: "geld", aantal: SOLDIJ }], false, tafel.kaart(kaart).naam);
+      return { speler, tekst: `Betaal je ${SOLDIJ} geld soldij, of welk schip verlies je?`, opties: [...(betaalt ? [`${SOLDIJ} geld`] : []), ...schepen] };
     },
-    antwoord(tafel, _, keuze) {
-      tafel.staat.ontwikkelstapel.splice(0, 2, ...(keuze as string).split(" + "));
+    antwoord(tafel, { speler, kaart }, keuze) {
+      if (keuze === `${SOLDIJ} geld`) return tafel.neem(speler, [{ soort: "geld", aantal: SOLDIJ }], false, tafel.kaart(kaart).naam);
+      const { aanval, verdediging } = neemSchip(tafel, speler, keuze as string);
+      tafel.meld("gesneuveld", `${tafel.huis(speler)} verliest een schip ${aanval}-${verdediging} aan ${tafel.kaart(kaart).naam}`, speler);
     },
   },
-  "bekijk-laag": {
+  "leg-laag": {
     voer(tafel, { speler }) {
       const opties = ([2, 3] as const).filter((laag) => tafel.staat.laagdecks[laag].length > 0).map((laag) => ({ laag }));
-      if (opties.length > 0) return { speler, tekst: "Van welk laagdeck bekijk je de bovenste kaart?", opties };
+      if (opties.length > 0) return { speler, tekst: "Van welk laagdeck leg je de bovenste kaart neer?", opties };
     },
-    antwoord(tafel, { speler }, keuze) {
-      const { laag } = keuze as { laag: 2 | 3 };
-      tafel.onthuld = true;
-      tafel.meld("verkenning", `${tafel.huis(speler)} bekijkt de bovenste kaart van laag ${laag}`, speler);
-      tafel.fluister("verkenning", `Bovenop laag ${laag} ligt ${tafel.inhoud.hemellichamen.get(tafel.staat.laagdecks[laag][0]!)!.naam}`, speler);
-    },
+    antwoord: (tafel, { speler }, keuze) => legBovenste(tafel, speler, (keuze as { laag: 2 | 3 }).laag),
   },
   /** Onderhandelingsmandaat: de factie wordt gekozen aan het einde van de biedfase (README, vraag 21). */
   mandaat: {

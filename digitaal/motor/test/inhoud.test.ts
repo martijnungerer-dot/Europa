@@ -31,11 +31,12 @@ test("data/: een ontbrekend bestand of een onleesbare prijs geeft een duidelijke
 
 test("data/: elke ontwikkelingskaart heeft een prijs, afkoopprijs en leesbare voorwaarde", () => {
   const chef = inhoud.ontwikkelingskaarten.get("OK-chef-werktuigbouw")!;
-  assert.deepEqual([chef.prijs, chef.prijsP, chef.afkoopprijs], [9, 1, 7]);
-  assert.deepEqual(chef.afkoopbonus, [{ soort: "token", spoor: "T", aantal: 1 }]);
+  assert.deepEqual([chef.prijs, chef.prijsP, chef.afkoopprijs], [9, 1, 5]);
+  assert.deepEqual(chef.afkoopbonus, [{ soort: "token", spoor: "G", aantal: 1 }]);
+  const anders: Record<string, number> = { "OK-xenobioloog-petra": 3, "OK-de-zwarte-kaper": 8 };
   for (const kaart of inhoud.ontwikkelingskaarten.values()) {
-    assert.equal(kaart.afkoopprijs, Math.max(2, kaart.prijs - 2), kaart.id);
-    assert.ok(kaart.afkoopbonus.length > 0, kaart.id);
+    assert.equal(kaart.afkoopprijs, anders[kaart.id] ?? 5, kaart.id);
+    assert.ok(kaart.afkoopbonus.length === 1 && kaart.afkoopbonus[0]!.soort === "token", kaart.id);
   }
 });
 
@@ -77,6 +78,9 @@ test("verval: geven, verliezen, aan de pot, intrekken en kiezen", () => {
   });
   assert.deepEqual(leesVerval("Betaal 2 geld aan de pot."), { soort: "verlies", baten: [{ soort: "geld", aantal: 2 }], naarPot: true });
   assert.deepEqual(leesVerval("Verlies 2 geld aan een vormfout."), { soort: "verlies", baten: [{ soort: "geld", aantal: 2 }], naarPot: false });
+  assert.deepEqual(leesVerval("Betaal 2 geld en lever 1 materiaal in."), {
+    soort: "verlies", baten: [{ soort: "geld", aantal: 2 }, { soort: "materialen", aantal: 1 }], naarPot: false,
+  });
   assert.deepEqual(leesVerval("Hij trekt bij je in. Je betaalt vanzelf 1 geld aan het einde van elke ronde. Wegsturen kost een hoofdactie."), { soort: "loge" });
   assert.deepEqual(leesVerval("Kies: betaal 2 geld aan de pot of verlies 1 losse invloed."), {
     soort: "keuze",

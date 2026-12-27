@@ -1,7 +1,7 @@
-import { kaartOp, laagVan, leegVak, maakSchip, maakVloot, maximum, MAX_VLOTEN, noem, verwijderVloot, vlotenVan } from "./grid.ts";
+import { kaartOp, laagVan, leegVak, maakSchip, maakVloot, maximum, MAX_VLOTEN, neemSchip, noem, vlotenVan } from "./grid.ts";
 import { boorschepen } from "./ptegels.ts";
 import type { Afhandeling, Plaatswijze, StapVan, Vloot } from "./staat.ts";
-import type { Tafel } from "./tafel.ts";
+import { RONDES, type Tafel } from "./tafel.ts";
 import { voorraad } from "./techniek.ts";
 
 /** Vakjes waar een kaart buiten de beweging om mag komen (§9, Bijlage C). */
@@ -42,7 +42,17 @@ function land(tafel: Tafel, speler: string, vak: number, vloot: Vloot): void {
   tafel.meld("landing", `${tafel.huis(speler)} zet een schip op ${noem(vak)}`, speler);
 }
 
-type Hemelstap = "boorlaag" | "kies-hemel" | "plaats-hemel" | "land";
+/** Een piratenschip blokkeert zijn vakje tot het einde van generatie `tot` (Bijlage C). */
+export function plaatsPiraat(tafel: Tafel, vak: number, waarden: string, tot: number): void {
+  maakVloot(tafel, null, vak, [maakSchip(tafel, waarden)], tot);
+  const generatie = tot > tafel.staat.generatie ? "de volgende" : "deze";
+  tafel.meld("piraat", `Er ligt een piratenschip ${waarden} op ${noem(vak)}, tot het einde van ${generatie} generatie`);
+}
+
+/** Het piratenschip van De Zwarte Kaper. */
+const KAPERSCHIP = "4-3";
+
+type Hemelstap = "boorlaag" | "kies-hemel" | "plaats-hemel" | "piraat-plek" | "land";
 
 export const HEMELSTAPPEN: { [D in Hemelstap]: Afhandeling<StapVan<D>> } = {
   boorlaag: {
@@ -79,8 +89,20 @@ export const HEMELSTAPPEN: { [D in Hemelstap]: Afhandeling<StapVan<D>> } = {
       if (schip) tafel.staat.stappen.splice(1, 0, { doe: "land", speler, vak, schip });
     },
   },
+  "piraat-plek": {
+    voer(tafel, { speler, leeg }) {
+      const { grid, vloten } = tafel.staat;
+      const opties = [...grid.keys()]
+        .filter((vak) => laagVan(vak) === 2 && !vloten.some((v) => v.vak === vak) && !(leeg && grid[vak]!.kaart))
+        .map((vak) => ({ vak }));
+      if (opties.length > 0) return { speler, tekst: "Waar komt het piratenschip?", opties };
+      tafel.meld("piraat", "In laag 2 is geen plaats voor het piratenschip");
+    },
+    antwoord: (tafel, { speler }, keuze) => tafel.eerst({ doe: "land", speler, vak: (keuze as { vak: number }).vak, schip: "piraat" }),
+  },
   land: {
     voer(tafel, { speler, vak, schip }) {
+      if (schip === "piraat") return plaatsPiraat(tafel, vak, KAPERSCHIP, tafel.staat.generatie + (tafel.staat.ronde === RONDES ? 1 : 0));
       if (schip === "basis") return { speler, tekst: "Welk schip uit de basis komt hier?", opties: boorschepen(tafel, speler) };
       // TESTAANNAME: is het fiche op, dan komt het schip zonder (README, vraag 28).
       const fiche = schip.fiche && voorraad(tafel, tafel.inhoud.techniek.get(schip.fiche)!) > 0 ? schip.fiche : null;
@@ -90,10 +112,7 @@ export const HEMELSTAPPEN: { [D in Hemelstap]: Afhandeling<StapVan<D>> } = {
       tafel.meld("scheepswerf", `${tafel.huis(speler)} heeft al ${MAX_VLOTEN} vloten; het schip gaat naar de Scheepswerf`, speler);
     },
     antwoord(tafel, { speler, vak }, keuze) {
-      const oud = vlotenVan(tafel, speler).find((v) => v.schepen.some((x) => x.id === keuze))!;
-      const schip = oud.schepen.find((x) => x.id === keuze)!;
-      oud.schepen = oud.schepen.filter((x) => x !== schip);
-      if (oud.schepen.length === 0) verwijderVloot(tafel, oud.id);
+      const schip = neemSchip(tafel, speler, keuze as string);
       land(tafel, speler, vak, maakVloot(tafel, speler, vak, [schip]));
     },
   },

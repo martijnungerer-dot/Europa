@@ -25,14 +25,13 @@ export interface Doorlopend {
   negeerAlsVerdediger?: number;
   reach?: number;
   blokkades?: number;
-  berging?: number;
   gelijkspel?: number;
   ruilacties?: number;
   voorwaardekorting?: number;
   activeringskorting?: number;
-  zonderRatten?: number;
+  zonderRood?: number;
 }
-export type Ficheactie = "stuwers" | "navigator" | "blokkade" | "drone" | "decoy" | "schild" | "torpedo" | "emp";
+export type Ficheactie = "stuwers" | "navigator" | "blokkade" | "drone" | "decoy" | "schild" | "torpedo" | "emp" | "noodschild";
 export type Werking = { soort: "doorlopend"; geeft: Doorlopend } | { soort: "fiche"; actie: Ficheactie; aantal: number };
 
 export interface Techniek {
@@ -92,6 +91,14 @@ const TEKSTEN: [RegExp, (getal: number, tweede: number, derde: number) => Werkin
   [/^Torpedobay Eenmalig: \+(\d) aanval in één gevechtsronde$/, (n) => fiche("torpedo", n)],
   [/^EMP Burst Eenmalig: de tech van 1 vijandelijk schip werkt dit gevecht niet$/, () => fiche("emp")],
 ];
+
+/** Fiches die een gevallen personage neerlegt; ze zijn niet te koop. De tekst staat in Bijlage C, niet in `data/`. */
+export const RICHTLASER = "OK-kapitein-generaal-osei:fiche";
+export const NOODSCHILD = "OK-veteraan-kade:fiche";
+export const LOSSE_FICHES: Techniek[] = [
+  { id: RICHTLASER, tekst: "Richtlaser Eenmalig: +1 aanval in één gevechtsronde", werking: fiche("torpedo") },
+  { id: NOODSCHILD, tekst: "Noodschild Eenmalig: negeer 1 schade", werking: fiche("noodschild") },
+].map((x) => ({ ...x, soort: "fiche", tegel: "", level: 0, prijs: 0 }));
 
 export function leesTechniek(veld: string, soort: Techniek["soort"], tegel: string, level: number): Techniek[] {
   if (veld === "" || veld === "—") return [];

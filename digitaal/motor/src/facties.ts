@@ -125,6 +125,21 @@ export function plaatsen(volgorde: { speler: string; bod: number }[]): (string |
   return [eerste?.speler ?? null, tweede?.speler ?? null, derde?.speler ?? null];
 }
 
+/** De marker gaat 1 plaats hoger; wie daar stond, schuift 1 plaats terug (§7). */
+export function schuifMarkerOp(tafel: Tafel, speler: string, factie: string): void {
+  const s = tafel.staat;
+  const rangorde = s.rangorde[factie]!;
+  const plaats = rangorde.indexOf(speler);
+  const ander = rangorde[plaats - 1]!;
+  rangorde[plaats - 1] = speler;
+  rangorde[plaats] = ander;
+  // TESTAANNAME: ook in het Noodprotocol telt de nieuwe plaats in het Technisch Gilde (README, vraag 34).
+  if (factie === "FA-technisch-gilde" && ander) {
+    s.gildevolgorde = s.gildevolgorde.map((id) => (id === speler ? ander : id === ander ? speler : id));
+  }
+  tafel.meld("factie", `${tafel.huis(speler)} gaat bij ${tafel.factie(factie)} van plaats ${plaats + 1} naar ${plaats}`, speler);
+}
+
 function keerUit(tafel: Tafel, speler: string, factie: string, onderdeel: Onderdeel): void {
   const familie = tafel.familie(speler);
   familie.invloed -= onderdeel.invloed ?? 0;

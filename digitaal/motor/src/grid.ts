@@ -157,7 +157,7 @@ export function maakSchip(tafel: Tafel, waarden: string): Schip {
   return { id: `S${tafel.staat.teller++}`, aanval: aanval!, verdediging: verdediging!, schade: 0, fiche: null, drone: false };
 }
 
-export function maakVloot(tafel: Tafel, eigenaar: string | null, vak: number, schepen: Schip[], tot: number | null = null): Vloot {
+export function maakVloot(tafel: Tafel, eigenaar: string | null, vak: number | null, schepen: Schip[], tot: number | null = null): Vloot {
   const s = tafel.staat;
   const vloot: Vloot = { id: `V${s.teller++}`, eigenaar, vak, aankomst: s.teller++, tot, extra: false, schepen };
   s.vloten.push(vloot);
@@ -166,6 +166,19 @@ export function maakVloot(tafel: Tafel, eigenaar: string | null, vak: number, sc
 
 export function verwijderVloot(tafel: Tafel, id: string): void {
   tafel.staat.vloten = tafel.staat.vloten.filter((v) => v.id !== id);
+}
+
+/** Haalt een schip weg uit zijn vloot of van de Scheepswerf; een lege vloot verdwijnt. */
+export function neemSchip(tafel: Tafel, speler: string, id: string): Schip {
+  const familie = tafel.familie(speler);
+  const vloot = vlotenVan(tafel, speler).find((v) => v.schepen.some((x) => x.id === id));
+  const schip = (vloot?.schepen ?? familie.werf).find((x) => x.id === id)!;
+  if (!vloot) familie.werf = familie.werf.filter((x) => x !== schip);
+  else {
+    vloot.schepen = vloot.schepen.filter((x) => x !== schip);
+    if (vloot.schepen.length === 0) verwijderVloot(tafel, vloot.id);
+  }
+  return schip;
 }
 
 /** Zoals een speler een vakje noemt: rij 1 is de Dokring. */
