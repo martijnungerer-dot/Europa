@@ -2,7 +2,7 @@
 
 **Stand:** 27-12-2026. **Concept, nog geen besluit.** Wijzigt niets in `data/` of `regels/`.
 
-Martijn vindt de kaartteksten te lang, te omslachtig en niet zakelijk genoeg. Dit document legt vast hoe we een kaart beschrijven. De schrijfregels volgen nadat Codex en Claude dezelfde vijftien kaarten hebben herschreven en Martijn heeft gekozen.
+Martijn vindt de kaartteksten te lang, te omslachtig en niet zakelijk genoeg. Dit document legt vast hoe we een kaart beschrijven. Codex en Claude herschreven los van elkaar dezelfde vijftien kaarten. De regels en teksten hieronder zijn daaruit samengevoegd door Claude.
 
 ## Wat al vaststaat
 
@@ -12,9 +12,63 @@ Martijn vindt de kaartteksten te lang, te omslachtig en niet zakelijk genoeg. Di
 - Geld, materiaal, invloed, aanval, verdediging en schip staan als symbool in de tekst.
 - Een uitzondering die zelden speelt, hoort in `regels/` en niet op de kaart.
 
-## Proef: vijftien kaarten
+## Schrijfregels (voorstel)
 
-"Volledig" is de tekst in `data/`. "Nu" is wat op de kaart staat of als kaarttekst is voorgesteld. De woorden geld, materiaal, invloed, aanval, verdediging en schip zijn daar symbolen.
+1. **Begin met de handeling:** plaats, kies, betaal, trek, reserveer, leg af. Geen verhaal en geen verklaring.
+2. **Krijgen en verliezen in getal en symbool:** "+1 invloed", "−2 geld".
+3. **Herhaal het vak niet.** Kleur zegt hoe lang, de rand zegt dat het voor iedereen is, het verval toont wie het treft.
+4. **Noem het spelmoment alleen als het ertoe doet:** "Komende factieresolutie:", "je volgende gridactie".
+5. **Houd de keuze compleet.** Wat je mag kiezen, wat elke optie kost of oplevert en welke grens telt, staat op de kaart.
+6. **Een woord per handeling.** Reserveren, afleggen en uit het spel verwijderen zijn drie verschillende dingen.
+7. **Een instructie per zin,** hoogstens drie zinnen per vak. Werkt een effect op een ander moment, dan krijgt het een eigen vak.
+8. **Afhandeling en zeldzame gevallen staan in `regels/`:** gelijke stand, schudden, opruimen, geen geldig doel.
+9. **"Aan de pot" blijft staan.** Zonder die woorden gaat het geld naar de bank (§14).
+
+Regel 5 en 6 komen van Codex, regel 2 en 9 van Claude; de rest hadden beide.
+
+## Voorgestelde teksten
+
+| Kaart | | Codex | Advies |
+|---|---|---|---|
+| **Raadsdelegatie** | Effect | +1 vaste populatie +1 invloedontwikkeling max. 3 vaste populatie | +1 vaste populatie +1 invloedontwikkeling max. 3 vaste populatie |
+| | Verval | Betaal 1 geld aan het einde van elke ronde. Wegsturen kost 1 hoofdactie. | −1 geld per ronde Wegsturen: 1 hoofdactie. |
+| **De Tinkerer** | Effect | Plaats de Tinkerwerkplaats naast een L1- of L2-tegel. Iedereen kan daar dezelfde actie voor 1 geld minder activeren. Krijg 1 geld per activering door een ander. | Plaats de Tinkerwerkplaats naast een L1- of L2-tegel: zelfde actie, 1 geld goedkoper. Gebruikt een ander hem: +1 geld. |
+| | Verval | Betaal 2 geld extra voor je volgende upgrade, technologiefiche of enginekaart. | Je volgende upgrade, technologiefiche of enginekaart kost 2 geld extra. |
+| **Kapitein Voss** | Effect | Plaats het eerste hemellichaam uit de laag 2-stapel in laag 2, over een ander hemellichaam of op een leeg vak binnen het laagmaximum. Kies een vak zonder vloot. Plaats er je schip 3 aanval 4 verdediging als vloot, ook boven je vlootlimiet. | +1 schip 3 aanval 4 verdediging Plaats het eerste hemellichaam uit de laag 2-stapel: op een leeg vakje in laag 2 of over een ander, zonder vloot. Zet dit schip erop. |
+| | Verval | Sla je volgende gridactie over. | Sla je volgende gridactie over. |
+| **De Zwarte Kaper** | Effect | +2 aanval 1× per biedfase in één gevechtsronde | +2 aanval 1× per biedfase, in één gevechtsronde |
+| | Verval | Leg de bovenste laag 2-kaart met een schip 4 aanval 3 verdediging op een leeg vak in laag 2. Is er geen plaats voor een kaart, zet dan alleen het schip op een vak zonder vloot in laag 2. | Leg de bovenste laag 2-kaart op een leeg vakje in laag 2, met schip 4 aanval 3 verdediging. |
+| **Premiejager Onyx** | Effect | Reserveer 1 ontwikkelingskaart van plek 4 t/m 9 met 2 geld korting. | Reserveer 1 ontwikkelingskaart van plek 4 t/m 9. Je koopt hem 2 geld goedkoper. |
+| | Verval | Leg de Politicus of Magnaat op de hoogste plek van de lijn af, zonder diens verval. | Leg de laatste Politicus of Magnaat van de lijn af, zonder verval. |
+| **Senator Voran** | Effect | +2 legitimiteit | +2 legitimiteit |
+| | Verval | Betaal eenmalig 2 geld aan de pot zodra een eigen vloot vanuit een lagere laag in laag 2 of 3 komt. | Je volgende vloot die van een lagere laag naar laag 2 of 3 gaat: −2 geld aan de pot. |
+| **Gezant Mira** | Effect | Tel bij de komende factieresolutie bij één factie één plaats hoger als je daar 2e of 3e staat. | Komende factieresolutie: kies 1 factie waar je 2e of 3e staat. Je telt daar één plaats hoger. |
+| | Verval | +1 invloed | +1 invloed |
+| **Consul Baret** | Effect | Krijg bij de komende factieresolutie de basisvaardigheid van één factie waar je buiten de top 3 eindigt. | Komende factieresolutie: krijg de basis ability van 1 factie waar je buiten de top 3 eindigt. |
+| | Verval | +1 invloed | +1 invloed |
+| **Tycoon Vashti** | Effect | Plaats de Vashti Fabriek. Iedereen kan er als gridactie tot 3 schepen voor één vloot kopen. Geef 1 geld korting per aankoop. Krijg 1 geld per aankoop door een ander. | Plaats de Vashti Fabriek: een tweede Scheepswerf, 1 geld goedkoper per aankoop. Koopt een ander er: +1 geld. |
+| | Verval | −2 geld | −2 geld |
+| **Handelsraad-lid** | Effect | Je mag een tweede ruilactie met de pot doen. | +1 ruilactie met de pot |
+| | Verval | Houd de kaart, betaal 4 geld en ontvang het geld erop. Of leg 2 geld op de kaart en geef die door aan een familie die haar nog niet heeft gehad. | Betaal 4 geld en krijg het geld op deze kaart. Of leg er 2 geld op en geef hem door aan wie hem nog niet had. |
+| **Koerier Renn** | Effect | Plaats de Koeriersdienst (L1). Per biedfase mag één speler jou 2 geld betalen om 1 invloedskaart te trekken. Voor jou is het gebruik gratis. | Plaats de Koeriersdienst (L1). 1× per biedfase trekt één speler 1 invloedskaart. Een ander betaalt jou 2 geld, jij niets. |
+| | Verval | +1 invloedskaart | +1 invloedskaart |
+| **Onderzoeksdirecteur Holm** | Effect | Je koopvoorwaarden voor ontwikkelingskaarten en technologiefiche zijn 1 lager (min. 0). | Je koopvoorwaarden voor ontwikkelingskaarten en technologiefiche zijn 1 lager. |
+| | Verval | −1 invloed | −1 invloed |
+| **Squadron Leader Vray** | Effect | Je verdedigende vloot negeert 1 schade per gevechtsronde. | Je verdedigende vloot negeert 1 schade per gevechtsronde. |
+| | Verval | Geef 1 eigen schip naar keuze 1 schade. Betaal in plaats daarvan 2 geld als het schip zou sneuvelen of als je geen schip hebt. | Geef 1 eigen schip 1 schade. Zou het sneuvelen of heb je geen schip: −2 geld. |
+| **Veteraan Kade** | Effect | Red 1× een eigen schip dat zou sneuvelen. Zet zijn schade op verdediging − 1. Breng de vloot terug naar de basis. | Red 1× een schip dat zou sneuvelen. De vloot gaat terug naar de basis. |
+| | Verval | Je mag één keer 1 schade negeren. | Negeer 1× 1 schade. |
+| **Magistraat Corwin** | Effect | Vervang één open wetkaart door de bovenste kaart van de stapel. / +2 stemkracht bij een wetstemming. | Vervang 1 open wetkaart door de bovenste van de stapel. / +2 stemkracht bij een wetstemming. |
+| | Verval | Bekijk de bovenste wetkaart. Laat die liggen of leg die onderop. | Bekijk de bovenste wetkaart. Laat hem liggen of leg hem onderop. |
+
+## Eerst besluiten
+
+- **De Zwarte Kaper, duur:** de kaart zegt "1× per biedfase", maar nergens staat of de bonus één generatie of blijvend geldt.
+- **De Zwarte Kaper, 4-3:** in de kooptabel van Bijlage C staat 4-3 bij de tokens; in `data/` is dat veld leeg. Het schip hoort volgens de tekst alleen bij het verval.
+
+## Bijlage: de vijftien kaarten voor de herschrijving
+
+"Volledig" is de tekst in `data/`. "Nu" is de kaarttekst van voor deze herschrijving. De woorden geld, materiaal, invloed, aanval, verdediging en schip zijn daar symbolen.
 
 ### Raadsdelegatie
 
