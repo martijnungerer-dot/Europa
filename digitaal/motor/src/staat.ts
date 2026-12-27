@@ -151,8 +151,6 @@ export interface Vak {
   ingenomen: string[];
   /** Wie 1 VP extra krijgt bij inname, door een Verkenningsmissie. */
   verkend: string | null;
-  /** In deze biedfase al ingenomen door een piratenschip te verslaan. */
-  direct?: true;
 }
 
 export interface Gevecht {
@@ -173,10 +171,12 @@ export interface Gevecht {
   emp: string[];
   /** Gesneuvelde schepen in dit gevecht, van beide kanten. */
   gesneuveld: number;
+  /** Kreeg een schip deze ronde schade? */
+  geraakt: boolean;
 }
 
 /** Waar een kaart buiten een beweging om mag komen. */
-export type Plaatswijze = "leeg" | "zonder-schip" | "leeg-of-over" | "leeg-anders-over";
+export type Plaatswijze = "leeg" | "zonder-schip" | "leeg-of-over" | "leeg-anders-over" | "leeg-desnoods-over";
 /** Het schip dat meekomt: uit de basis naar keuze, een piratenschip, of een nieuw schip. */
 export type Meekomer = "basis" | "piraat" | { waarden: string; fiche: string | null };
 
@@ -250,7 +250,7 @@ export type Stap =
   | { doe: "beschermen"; wachtend: string[]; aangewezen: string[] }
   | { doe: "pot-herstel"; posities: string[]; beurt: number }
   | { doe: "aanschaf"; beurt: number; passen: number; gekocht: Record<string, number> }
-  | { doe: "aankomst"; vloot: string }
+  | { doe: "aankomst"; vloot: string; naGevecht?: true }
   | { doe: "ontdek"; vloot: string; opties: string[] }
   | { doe: "leg-kaart"; speler: string; vak: number; vloot: string | null; kaart: string; verkend: string | null }
   | { doe: "boorlaag"; speler: string; lagen: (2 | 3)[] }

@@ -370,7 +370,7 @@ Middenpositie Inzetregels
 
 Rechterpositie Gemilitariseerde grens
 
-**Effect.** Elke vloot krijgt +1 aanval. Elke familie mag één vloot extra hebben, maar nooit meer dan vijf. Tijdens onderhoud betaalt de gemeenschapspot 1 extra geld per schip dat de families gezamenlijk bezitten. Zolang deze wet geldt: doodt de aanvaller in een gevechtsronde niets, dan trekt niet de aanvaller maar de verdediger terug, naar de direct lagere laag (GEWIJZIGD 10-11-2026, "wapens of brood"). Bij 4 spelers met ±8 schepen per speler betaalt de pot ±32 geld extra; vrijwel zeker volgt het Noodprotocol. Bewust zo testen.
+**Effect.** Elke vloot krijgt +1 aanval. Elke familie mag één vloot extra hebben, maar nooit meer dan vijf. Tijdens onderhoud betaalt de gemeenschapspot 1 extra geld per schip dat de families gezamenlijk bezitten. Zolang deze wet geldt: doodt de aanvaller in een gevechtsronde niets, dan trekt niet de aanvaller maar de verdediger terug, volgens §11. Kan hij niet weg, dan gaat het gevecht door (GEWIJZIGD 10-11-2026, "wapens of brood"; GEWIJZIGD (27-12-2026, Martijn via chat): eerder ging hij naar de direct lagere laag). Bij 4 spelers met ±8 schepen per speler betaalt de pot ±32 geld extra; vrijwel zeker volgt het Noodprotocol. Bewust zo testen.
 
 **Voordeel.** Europa beschikt over meer en krachtigere vloten.
 

@@ -64,7 +64,7 @@ De motor doet nooit alsof: een kaart of versneller waarvan hij het effect niet k
 
 ## Vragen voor Martijn
 
-Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze; dat is geen besluit.
+Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze; dat is geen besluit. Vraag 11, 15, 33 en 36 zijn beantwoord en staan nu in §11 en Bijlage C.
 
 | Nr. | Vraag | Voorlopig in de motor |
 |---|---|---|
@@ -78,11 +78,9 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 8 | Wie mag met potgeld tegels kopen in stap 7b? Geen enkele factie heeft die actie (§5, §7). | Stap 7b wordt overgeslagen |
 | 9 | Welke koopvoorwaarde hebben de P-tegels? In `data/` staat alleen de voorwaarde om ze te gebruiken. | De gewone voorwaarde van het level (T ≥ 1 of T ≥ 3) |
 | 10 | Liggen de tegels die in dit spel te koop zijn vanaf het begin open (§9)? | Ja, geloot bij de opzet |
-| 11 | Een Safe Haven in laag 2 of 3 verdwijnt terwijl er vloten van meer families liggen, of er komt een piratenschip op het vakje. Waar gaan die vloten heen (§11)? | Allemaal terug naar de basis; een vloot die er alleen ligt, blijft staan |
 | 12 | Telt een vloot die je net in de Dokring koopt als aangekomen, zodat zij daar kan claimen zonder te bewegen (§11)? | Ja |
 | 13 | Mag je een vloot splitsen in twee vloten, en mag je schepen wisselen tussen vloten in de basis (§11)? | Nee; een nieuwe vloot ontstaat alleen met schepen van de Scheepswerf, en wisselen kan alleen op het grid |
 | 14 | Geeft terugtrekken naar een Safe Haven ook de extra hoofdactie (§11)? | Nee |
-| 15 | Blokkeert een vloot van een ander op een Safe Haven in laag 2 of 3 de doorgang (§11)? Er wordt daar niet gevochten, maar alleen de Dokring is als uitzondering genoemd. | Ja; er eindigen mag wel |
 | 16 | Hoeveel technologiefiches van elke soort zijn er (§10)? En mag een gekocht fiche op elk eigen schip, waar het ook ligt? | N − level, minstens 1, net als bij upgrades; ja, op elk schip |
 | 17 | Geldt voor een aankoop op een tegel ook de D-voorwaarde van die tegel (§10)? | Nee, alleen de T-drempel van het level: 1, 3, 6 of 9 |
 | 18 | Wie zet in een gevechtsronde het eerst technologiefiches in (§10, §11)? | Eerst de aanvaller, dan de verdediger |
@@ -100,10 +98,8 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 30 | Bij de Smokkelaarsloods en Admiraal Thessaly draai je de kaart 1× per ronde om (Bijlage C). Geldt het effect dan voor de rest van die ronde? | Ja. Omdraaien kost niets, dus het effect geldt de hele generatie; het tapsymbool voegt hier niets toe |
 | 31 | Veteraan Kade haalt een schip weg vóór het verdelen van de schade (Bijlage C). Telt de aanval van dat schip nog mee, en mag het ook een schip buiten het gevecht zijn? | Ja, de aanval stond al vast; alleen een schip uit dit gevecht. Is er geen plaats in de basis, dan gaat het naar de Scheepswerf |
 | 32 | De Zwarte Kaper valt en de getrokken laag-2-kaart is geen hemellichaam (Bijlage C). Waar komt het piratenschip? | Op een vakje naar keuze in laag 2 zonder hemellichaam en zonder vloot; de getrokken kaart doet gewoon haar werk |
-| 33 | Wie het piratenschip verslaat, claimt het hemellichaam "direct" (Bijlage C). Betaalt statusfase stap 4 daarna nog bezetting in dezelfde generatie? | Nee; de inname is meteen in de biedfase, stap 4 betaalt dezelfde familie niet nog eens |
 | 34 | Gezant Mira maakt je 2e in het Technisch Gilde 1e. Telt dat ook in het Noodprotocol (§13)? | Ja |
 | 35 | Je volgende factiebod ligt open door de Dubbelagent, en je legt met de Protocolchef twee munten. Liggen ze allebei open? | Ja |
-| 36 | Op een Safe Haven met een piratenschip liggen ook vloten, en de Safe Haven verdwijnt (§11, Bijlage C). Wie blijft er? | Het piratenschip; de vloten gaan naar de basis |
 | 37 | Geldt de Bergingskapitein ook na een gevecht waar je zelf niet bij was (Bijlage C)? | Ja, na elk gevecht |
 | 38 | Kaan maakt elke activatie en aankoop op zijn level 1 geld duurder (§14). Gaat een korting, zoals die van Hoofd Onderhoud, daar ook van af? En betaal je per schip op de Scheepswerf? | Ja, de korting gaat van het hele bedrag af en de pot krijgt wat er van Kaans geld overblijft; één keer per aankoop, niet per schip |
 | 39 | Wie Amara wegstuurt van de Scheepswerf, gebruikt die tegel meteen (§14). Kost dat ook de gridactie? | Nee, wel het geld en de materialen |

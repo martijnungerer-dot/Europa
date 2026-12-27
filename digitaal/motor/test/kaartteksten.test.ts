@@ -207,21 +207,40 @@ test("De Zwarte Kaper trekt een non-kaart: die doet haar werk en het piratenschi
   assert.deepEqual([s.hemelWeg.at(-1), s.grid[vak(2, 3)]!.kaart, piraten(s)[0]!.vak], [blanco, null, vak(2, 3)]);
 });
 
-test("wie het piratenschip verslaat, claimt het hemellichaam eronder direct; stap 4 betaalt niet nog eens", () => {
+test("wie het piratenschip verslaat, krijgt het hemellichaam eronder pas in stap 4 (§11, Bijlage C)", () => {
+  const strijd = () => {
+    let s = tafel();
+    sporen(s, ORSINI, 3, 2);
+    leg(s, vak(2, 1), "H2-01");
+    van(s, vloot(s, null, vak(2, 1), "1-1"))!.tot = 1;
+    const a = vloot(s, ORSINI, vak(1, 1), "2-9");
+    s = ga(s, a, vak(2, 1));
+    while (s.vraag?.soort === "schade") s = antwoord(s, s.vraag.opties[0]!);
+    return beantwoord(s);
+  };
+  const { vp } = inhoud.hemellichamen.get("H2-01")!;
+  let s = strijd();
+  assert.deepEqual([f(s).vp, s.grid[vak(2, 1)]!.bezetter], [0, null]);
+  s = totVraag(s, "aanschaf");
+  assert.deepEqual([f(s).vp, s.grid[vak(2, 1)]!.bezetter], [vp, ORSINI]);
+  // Wie voor stap 4 wordt verjaagd, krijgt niets.
+  s = strijd();
+  s.vloten = [];
+  vloot(s, HALDEN, vak(2, 1), "2-1");
+  s = totVraag(s, "aanschaf");
+  assert.deepEqual([f(s).vp, f(s, HALDEN).vp], [0, vp]);
+});
+
+test("§11 Safe Haven met een piratenschip: een gewoon vakje, dus gevecht en geen extra hoofdactie", () => {
   let s = tafel();
   sporen(s, ORSINI, 3, 2);
-  leg(s, vak(2, 1), "H2-01");
+  leg(s, vak(2, 1), "S2-02");
   const piraat = vloot(s, null, vak(2, 1), "1-1");
-  van(s, piraat)!.tot = 1;
-  const { vp, potwaarde } = inhoud.hemellichamen.get("H2-01")!;
   const a = vloot(s, ORSINI, vak(1, 1), "2-9");
-  const pot = s.pot;
+  assert.notEqual(reden(s, { soort: "beweeg", speler: ORSINI, vloot: a, doel: vak(3, 1) }), null, "het piratenschip blokkeert");
   s = ga(s, a, vak(2, 1));
-  while (s.vraag?.soort === "schade") s = antwoord(s, s.vraag.opties[0]!);
-  assert.deepEqual([f(s).vp, s.pot, s.grid[vak(2, 1)]!.bezetter], [vp, pot + potwaarde, ORSINI]);
-  s = beantwoord(s);
-  s = totVraag(s, "aanschaf");
-  assert.equal(f(s).vp, vp);
+  while (s.vraag) s = antwoord(s, s.vraag.opties[0]!);
+  assert.deepEqual([van(s, piraat), van(s, a)!.vak, s.beurt!.hoofdacties], [undefined, vak(2, 1), 1]);
 });
 
 test("een Safe Haven met een piratenschip verdwijnt: het piratenschip blijft, de vloten gaan naar de basis", () => {
@@ -445,31 +464,6 @@ test("Veteraan Kade: een volle vloot in de basis heeft geen plaats, en schade bo
   s = vecht("OK-veteraan-kade", ["2-2", "2-2"], ["1-9"]);
   s.vloten[0]!.schepen[0]!.schade = 3;
   assert.equal(f(antwoord(s, s.vraag!.opties[1]!)).werf[0]!.schade, 1);
-});
-
-test("direct claimen: alleen van een piratenschip, alleen als je het overleeft, en een ander neemt daarna gewoon in", () => {
-  const strijd = (verdediger: string | null, eigen: string, vijand: string) => {
-    let s = tafel();
-    sporen(s, ORSINI, 3, 2);
-    leg(s, vak(2, 1), "H2-01");
-    const a = vloot(s, ORSINI, vak(1, 1), eigen);
-    vloot(s, verdediger, vak(2, 1), vijand);
-    s.vloten[1]!.tot = verdediger ? null : 1;
-    s = ga(s, a, vak(2, 1));
-    while (s.vraag?.soort === "schade") s = antwoord(s, s.vraag.opties[0]!);
-    return beantwoord(s);
-  };
-  const { vp } = inhoud.hemellichamen.get("H2-01")!;
-  assert.deepEqual([f(strijd(HALDEN, "2-9", "1-1")).vp, f(strijd(null, "2-1", "1-1")).vp], [0, 0]);
-  let s = strijd(null, "2-9", "1-1");
-  s.vloten = [];
-  vloot(s, HALDEN, vak(2, 1), "2-1");
-  s = totVraag(s, "aanschaf");
-  assert.deepEqual([f(s).vp, f(s, HALDEN).vp], [vp, vp]);
-  // De volgende generatie is het gewoon bezetting.
-  s = strijd(null, "2-9", "1-1");
-  s = totVraag(s, "aanschaf");
-  assert.equal(s.grid[vak(2, 1)]!.direct, undefined);
 });
 
 test("Zwarte Markt van Kalyke met een piratenschip erop: het nieuwe piratenschip komt in de plaats", () => {

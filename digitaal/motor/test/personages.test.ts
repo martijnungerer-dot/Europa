@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Staat, Zet } from "../src/staat.ts";
-import { antwoord, beantwoord, doe, ga, HALDEN, inhoud, LINDQVIST, motor, ORSINI, pas, reden, SARRA, sporen, vak, van, vloot } from "./hulp.ts";
+import { antwoord, beantwoord, doe, ga, HALDEN, inhoud, leg, LINDQVIST, motor, ORSINI, pas, reden, SARRA, sporen, vak, van, vloot } from "./hulp.ts";
 import { f, koop, legKaart, schipVan, tafel, valt, verder, VIER } from "./personagehulp.ts";
 
 const pTegel = (tegel: string): Zet => ({ soort: "p-tegel", speler: ORSINI, tegel });
@@ -273,6 +273,19 @@ test("Kapitein Voss en Verkenner Solveig: een hemellichaam mét schip, ook boven
   const nieuw = s.vloten[0]!;
   assert.ok(nieuw.vak! >= 9);
   assert.equal(nieuw.schepen[0]!.fiche, "IN-engineering-bay-l1:fiche");
+});
+
+test("Verkenner Solveig: zonder leeg vakje over een hemellichaam zonder vloot, anders niet te koop (§11)", () => {
+  const vol = (vrij: boolean) => (x: Staat) => {
+    leg(x, vak(4, 1), "H3-01");
+    x.laagdecks["3"] = ["H3-02", ...x.laagdecks["3"].filter((k) => k !== "H3-02")];
+    for (let plek = vak(4, 1); plek <= vak(6, 3); plek++) if (!vrij || plek > vak(4, 1)) vloot(x, HALDEN, plek, "2-1");
+  };
+  // Er is maar één plek, dus de motor vraagt niet waar de kaart komt.
+  const na = beantwoord(antwoord(koop("OK-verkenner-solveig", vol(true)), "H3-02"));
+  assert.deepEqual([na.grid[vak(4, 1)]!.kaart, na.hemelWeg.includes("H3-01")], ["H3-02", true]);
+  assert.equal(na.vloten.at(-1)!.vak, vak(4, 1));
+  assert.throws(() => koop("OK-verkenner-solveig", vol(false)), /geen vakje/);
 });
 
 test("Verkenner Solveig: zijn de RCS Stuwers op, dan komt het schip zonder fiche", () => {

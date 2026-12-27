@@ -13,6 +13,7 @@ export function hemelplekken(tafel: Tafel, laag: 2 | 3, wijze: Plaatswijze): num
   const leeg = ruimte ? (wijze === "zonder-schip" ? vakjes : zonderVloot).filter((vak) => !grid[vak]!.kaart) : [];
   if (wijze === "leeg" || wijze === "zonder-schip") return leeg;
   const over = zonderVloot.filter((vak) => kaartOp(tafel, vak)?.soort === "hemellichaam");
+  if (wijze === "leeg-desnoods-over") return leeg.length > 0 ? leeg : over;
   return wijze === "leeg-of-over" ? [...leeg, ...over] : ruimte ? leeg : over;
 }
 
