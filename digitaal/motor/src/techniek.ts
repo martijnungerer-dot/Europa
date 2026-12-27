@@ -7,6 +7,7 @@ export interface Doorlopend {
   /** Per vloot, per gevechtsronde. */
   aanval?: number;
   aanvalBijDrie?: number;
+  /** Verstevigde Romp: er komt altijd minstens 1 schade door. */
   negeer?: number;
   negeerEersteRonde?: number;
   snelheid?: number;
@@ -55,7 +56,7 @@ const TEKSTEN: [RegExp, (getal: number, tweede: number, derde: number) => Werkin
   [/^Snelle Reactieprotocollen \+(\d) snelheid voor elk van je vloten \(stapelt over L1–L3 tot snelheid 4\)$/, (n) => geeft({ snelheid: n })],
   [/^Gevechtscoördinatie AI \+(\d) aanval voor elke vloot met 3 schepen \(tel aan het begin van elke gevechtsronde\)$/, (n) => geeft({ aanvalBijDrie: n })],
   [/^Gevechtscoördinatie AI II Nog eens \+(\d) aanval voor elke vloot met 3 schepen \(stapelt met AI: samen \+2\)$/, (n) => geeft({ aanvalBijDrie: n })],
-  [/^Verstevigde Romp Elk van je vloten negeert (\d) (?:extra )?schade per gevechtsronde(?: \(stapelt met het Wapendepot: samen 2\))?$/, (n) => geeft({ negeer: n })],
+  [/^Verstevigde Romp Elk van je vloten negeert (\d) (?:extra )?schade per gevechtsronde(?: \(stapelt met het Wapendepot: samen 2\))?; er komt altijd minstens 1 schade door$/, (n) => geeft({ negeer: n })],
   [/^Reactive Armor Elk van je vloten negeert in de eerste ronde van een gevecht (\d) schade$/, (n) => geeft({ negeerEersteRonde: n })],
   [/^Mijnbouwlaser Elke claim van je vloten levert (\d) materiaal extra$/, (n) => geeft({ claimMateriaal: n })],
   [/^Fabricator Unit Elke claim van je vloten in laag 3 levert de unieke actiebonus twee keer$/, () => geeft({ laag3Bonus: 1 })],

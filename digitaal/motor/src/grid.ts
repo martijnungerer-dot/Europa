@@ -65,9 +65,9 @@ export const vlotenVan = (tafel: Tafel, speler: string) => tafel.staat.vloten.fi
 export const vijandOp = (tafel: Tafel, vak: number, eigenaar: string | null) =>
   tafel.staat.vloten.find((v) => v.vak === vak && v.eigenaar !== eigenaar);
 
-/** Vrijplaats: geen gevechten en geen blokkade. Met een piratenschip erop is een Safe Haven een gewoon vakje (§11). */
+/** Vrijplaats: geen gevechten en geen blokkade; ook een piratenschip doet er niets (§11). */
 export const isVrijplaats = (tafel: Tafel, vak: number) =>
-  laagVan(vak) === 1 || (isSafeHaven(tafel, vak) && !tafel.staat.vloten.some((v) => v.vak === vak && v.eigenaar === null));
+  laagVan(vak) === 1 || isSafeHaven(tafel, vak);
 
 /** De vloot waarmee hier gevochten wordt: niet in de Dokring en niet op een Safe Haven (§11). */
 export const tegenstanderOp = (tafel: Tafel, vak: number, eigenaar: string | null) =>
