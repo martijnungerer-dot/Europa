@@ -444,3 +444,23 @@ test("het zicht en de motor zijn het eens over de nieuwe zetten", () => {
   const soorten = new Set(motor.zetten(tafel()).map((z) => z.zet.soort));
   assert.ok(soorten.has("koop-techniek") && soorten.has("p-tegel"));
 });
+
+test("Onderhandelingsmandaat: een ander ziet de gekozen factie pas na de onthulling", () => {
+  const s = begin();
+  s.families[ORSINI]!.mandaat = "FA-denktank";
+  assert.equal(motor.zicht(s, ORSINI).families[ORSINI]!.mandaat, "FA-denktank");
+  assert.equal(motor.zicht(s, HALDEN).families[ORSINI]!.mandaat, null);
+  s.biedingenOpen = true;
+  assert.equal(motor.zicht(s, HALDEN).families[ORSINI]!.mandaat, "FA-denktank");
+});
+
+test("schade verdelen: een drone en een gewoon schip 1-1 zijn een andere keuze", () => {
+  let s = begin();
+  sporen(s, ORSINI, 3, 2);
+  const a = vloot(s, ORSINI, vak(1, 1), "2-1", "1-1", "1-1");
+  van(s, a)!.schepen[2]!.drone = true;
+  vloot(s, HALDEN, vak(2, 1), "1-9");
+  s = ga(s, a, vak(2, 1));
+  assert.equal(s.vraag!.speler, ORSINI);
+  assert.equal(s.vraag!.opties.length, 3);
+});
