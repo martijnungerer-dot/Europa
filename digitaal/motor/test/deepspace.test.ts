@@ -424,7 +424,7 @@ test("§11 Dokring: wie het eerst aankwam claimt, en die vloot keert terug naar 
   assert.equal(s.families[HALDEN]!.geld - 18, 3);
 });
 
-test("§11 laag 2: inname geeft kaart, VP en 2 geld pot; bezetting 2 geld, VP en 1 geld pot; VP bij inname één keer", () => {
+test("§11 laag 2: inname geeft kaart, VP en 2 geld pot; bezetting 2 geld, VP en 1 geld pot, ook zonder vloot", () => {
   let s = begin();
   sporen(s, HALDEN, 3, 2);
   leg(s, vak(2, 1), "H2-02"); // 2 materialen, 1 VP
@@ -435,13 +435,37 @@ test("§11 laag 2: inname geeft kaart, VP en 2 geld pot; bezetting 2 geld, VP en
   assert.equal(van(s, v)!.vak, vak(2, 1), "de vloot blijft staan");
   s = volgendeGeneratie(s);
   assert.deepEqual(stand(s), [6, 20, 2]);
-  const thuis = van(s, v)!;
-  thuis.vak = null;
+  van(s, v)!.vak = null;
   s = volgendeGeneratie(s);
-  assert.equal(s.grid[vak(2, 1)]!.bezetter, null);
-  van(s, v)!.vak = vak(2, 1);
+  assert.equal(s.grid[vak(2, 1)]!.bezetter, HALDEN, "het familiefiche blijft liggen");
+  assert.deepEqual(stand(s), [6, 22, 3]);
+});
+
+test("§11 familiefiche: een ander neemt een onbewaakt hemellichaam in, en terugnemen is een nieuwe inname", () => {
+  let s = begin();
+  leg(s, vak(2, 1), "H2-02"); // 2 materialen, 1 VP
+  s.grid[vak(2, 1)]!.bezetter = HALDEN;
+  const vp = (x: Staat) => [ORSINI, HALDEN].map((id) => x.families[id]!.vp);
+  const a = vloot(s, ORSINI, vak(2, 1), "2-1");
   s = volgendeGeneratie(s);
-  assert.deepEqual(stand(s), [8, 20, 2], "opnieuw ingenomen: wel de kaart, niet opnieuw de VP");
+  assert.deepEqual([s.grid[vak(2, 1)]!.bezetter, vp(s)], [ORSINI, [1, 0]]);
+  van(s, a)!.vak = null;
+  const h = vloot(s, HALDEN, vak(2, 1), "2-1");
+  s = volgendeGeneratie(s);
+  assert.deepEqual([s.grid[vak(2, 1)]!.bezetter, vp(s)], [HALDEN, [1, 1]]);
+  van(s, h)!.vak = null;
+  van(s, a)!.vak = vak(2, 1);
+  s = volgendeGeneratie(s);
+  assert.deepEqual([s.grid[vak(2, 1)]!.bezetter, vp(s)], [ORSINI, [2, 1]], "terugnemen geeft opnieuw de VP");
+});
+
+test("§11 familiefiche: onder een piratenschip keert het hemellichaam niet uit, maar het fiche blijft liggen", () => {
+  let s = begin();
+  leg(s, vak(2, 1), "H2-02");
+  s.grid[vak(2, 1)]!.bezetter = HALDEN;
+  vloot(s, null, vak(2, 1), "4-3");
+  s = volgendeGeneratie(s);
+  assert.deepEqual([s.families[HALDEN]!.vp, s.grid[vak(2, 1)]!.bezetter], [0, HALDEN]);
 });
 
 test("§11, §12: de potwaarde gaat bij inname naar de pot", () => {
@@ -471,48 +495,26 @@ test("§11 laag 3, bonussen: een extra gridactie in ronde 1 en een factiebod van
   assert.notEqual(reden(s, bod), null);
 });
 
-test("§11 Safe Haven afkopen: samen betalen aan de pot, anders het verval", () => {
+test("§11 Safe Haven afkopen: samen betalen aan de pot, anders blijft hij liggen", () => {
   const opzet = () => {
     const s = begin();
-    leg(s, vak(2, 2), "S2-02"); // Markt van Eukelade, 3 geld, verval: 1 materiaal per speler
+    leg(s, vak(2, 2), "S2-02"); // Markt van Eukelade, 3 geld
     return totVraag(s, "toezegging");
   };
   let s = opzet();
   assert.equal(s.vraag!.speler, ORSINI);
-  const materialen = s.families[ORSINI]!.materialen;
   let betaald = antwoord(s, { geld: 1 });
   betaald = antwoord(betaald, { geld: 2 });
   assert.notEqual(betaald.vraag?.soort, "toezegging");
   assert.equal(betaald.grid[vak(2, 2)]!.kaart, null);
-  assert.equal(betaald.families[ORSINI]!.materialen, materialen);
   assert.equal(betaald.families[ORSINI]!.geld, s.families[ORSINI]!.geld - 1);
+  const { geld } = s.families[ORSINI]!;
   s = antwoord(s, { geld: 1 });
   while (s.vraag?.soort === "toezegging") s = antwoord(s, { geld: 0 });
-  assert.equal(s.families[ORSINI]!.materialen, materialen - 1);
-  assert.equal(s.grid[vak(2, 2)]!.kaart, null);
-});
-
-test("§11 Vrijplaats Mneme: het piratenschip 4-3 blijft tot het einde van de volgende generatie en blokkeert", () => {
-  let s = begin();
-  sporen(s, ORSINI, 3, 2);
-  leg(s, vak(2, 2), "S2-01");
+  assert.equal(s.families[ORSINI]!.geld, geld, "te weinig: niemand betaalt");
+  assert.equal(s.grid[vak(2, 2)]!.kaart, "S2-02");
   s = volgendeGeneratie(s);
-  const piraat = s.vloten.find((v) => v.eigenaar === null)!;
-  assert.deepEqual([piraat.vak, piraat.schepen[0]!.aanval, piraat.schepen[0]!.verdediging], [vak(2, 2), 4, 3]);
-  while (s.beurt!.speler !== ORSINI) s = pas(s).staat;
-  const a = vloot(s, ORSINI, 1, "2-1", "2-1");
-  const na = beantwoord(ga(s, a, vak(2, 2)), (x) => (x.vraag!.opties.includes("niet ontdekken") ? "niet ontdekken" : x.vraag!.opties[0]!));
-  assert.equal(na.vloten.length, 0, "4 schade tegen 4 schade: allebei weg");
-  assert.equal(volgendeGeneratie(s).vloten.filter((x) => x.eigenaar === null).length, 0, "aan het einde van generatie 2 vertrekt de piraat");
-});
-
-test("§11 factiegebonden verval: zonder markering op die factie verliest de pot 3 geld", () => {
-  const pot = (kaart: string | null) => {
-    const s = begin();
-    if (kaart) leg(s, vak(2, 2), kaart);
-    return volgendeGeneratie(s).pot;
-  };
-  assert.equal(pot(null) - pot("S2-03"), 3);
+  assert.equal(totVraag(s, "toezegging").vraag!.speler, s.beurtvolgorde[0], "elke generatie kan het opnieuw");
 });
 
 test("§11 stap 9: vloten mogen gratis naar de basis en alle schade verdwijnt", () => {
@@ -601,38 +603,23 @@ test("§7: de extra VP van een Verkenningsmissie komt maar één keer", () => {
   const v = vloot(s, ORSINI, vak(2, 1), "2-1");
   s = volgendeGeneratie(s);
   assert.equal(s.families[ORSINI]!.vp, 2);
-  s.grid[vak(2, 1)]!.bezetter = null; // alsof de vloot even weg was
+  s.grid[vak(2, 1)]!.bezetter = null; // alsof een ander het even had
   s = volgendeGeneratie(s);
-  assert.equal(s.families[ORSINI]!.vp, 2);
+  assert.equal(s.families[ORSINI]!.vp, 3, "alleen de VP op de kaart");
   assert.ok(van(s, v));
 });
 
-test("Safe Haven weg: één vloot blijft staan, meer vloten of een piraat sturen iedereen naar de basis (§11)", () => {
-  const na = (kaart: string, ...families: string[]) => {
+test("Safe Haven afgekocht: één vloot blijft staan, vloten van meer families gaan naar de basis (§11)", () => {
+  const na = (...families: string[]) => {
     const s = begin();
-    leg(s, vak(2, 2), kaart);
+    leg(s, vak(2, 2), "S2-02");
     const ids = families.map((f) => vloot(s, f, vak(2, 2), "2-1"));
-    const uit = volgendeGeneratie(s);
+    const uit = volgendeGeneratie(s, (x) => (x.vraag!.opties.includes("pas") ? "pas" : x.vraag!.opties.at(x.vraag!.soort === "toezegging" ? -1 : 0)!));
+    assert.equal(uit.grid[vak(2, 2)]!.kaart, null);
     return ids.map((id) => van(uit, id)!.vak);
   };
-  assert.deepEqual(na("S2-02", ORSINI), [vak(2, 2)]);
-  assert.deepEqual(na("S2-02", ORSINI, HALDEN), [null, null]);
-  assert.deepEqual(na("S2-01", ORSINI), [null]);
-});
-
-test("§11 Zwarte Markt van Kalyke: elke vloot daar verliest een schip naar keuze; Observatorium Herse kost de pot 5 geld", () => {
-  let s = begin();
-  leg(s, vak(4, 2), "S3-01");
-  const v = vloot(s, ORSINI, vak(4, 2), "2-1", "2-2");
-  const weg = van(s, v)!.schepen[0]!.id;
-  s = volgendeGeneratie(s, (x) => (x.vraag!.soort === "verlies-schip" ? weg : x.vraag!.opties.includes("pas") ? "pas" : x.vraag!.opties[0]!));
-  assert.deepEqual(van(s, v)!.schepen.map((x) => `${x.aanval}-${x.verdediging}`), ["2-2"]);
-  const pot = (kaart: string | null) => {
-    const x = begin();
-    if (kaart) leg(x, vak(4, 2), kaart);
-    return volgendeGeneratie(x).pot;
-  };
-  assert.equal(pot(null) - pot("S3-02"), 5);
+  assert.deepEqual(na(ORSINI), [vak(2, 2)]);
+  assert.deepEqual(na(ORSINI, HALDEN), [null, null]);
 });
 
 test("§11, §12: bezetting geeft de pot 1 geld; laag 3 geeft 4 geld", () => {

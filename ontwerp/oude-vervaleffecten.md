@@ -26,3 +26,16 @@ De effecten op de hele kolonie (pot, onderhoud, missiebarometer) kunnen dienen a
 | Verkenner Solveig | negatief | Trek de bovenste laag-3-kaart en plaats deze op het lege laag-3-vakje het dichtst bij het midden (bij gelijke afstand: het linker), zonder schip |
 
 Ook de oude aankooptekst van Rechter Sebe is vervangen: "Blokkeer voor deze generatie de vervalstrip van 1 kaart in de rij — kies de kaart direct bij aankoop en markeer deze."
+
+## Safe Havens (tot 27-12-2026)
+
+Sinds 27-12-2026 hebben Safe Havens geen verval meer: ze blijven liggen tot de tafel ze samen afkoopt (§11). Dit stond er:
+
+| **Safe Haven** | **Soort** | **Oud verval** |
+|---|---|---|
+| Vrijplaats Mneme | lokaal | Wordt een piratennest: op het vakje komt tot het einde van de volgende generatie een piratenschip 4-3 |
+| Markt van Eukelade | collectief | Marktcrash: elke speler verliest 1 materiaal (als hij er een heeft) |
+| Schuilhaven Hermippe | factiegebonden: FA-technisch-gilde | Verraden schuilplaats: het Technisch Gilde is de volgende generatie verzwakt voor iedereen met een biedmarkering erop |
+| Werfhaven Aitne | factiegebonden: FA-prospecteerders | Mislukt experiment: de Prospecteerders zijn de volgende generatie verzwakt voor iedereen met een biedmarkering erop |
+| Zwarte Markt van Kalyke | lokaal | Wordt een piratenbasis: elke vloot op Kalyke verliest 1 schip (eigenaar kiest), en op het vakje komt tot het einde van de volgende generatie een piratenschip 4-3 |
+| Observatorium Herse | collectief | Instorting: de gemeenschapspot verliest 5 geld |

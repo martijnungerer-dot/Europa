@@ -18,7 +18,7 @@ Het grid is **drie vakjes breed en zes rijen diep**. De drie **lagen** liggen bo
 
 N = aantal spelers. Het grid heeft **altijd 3 + 6 + 9 = 18 vakjes**, bij elk aantal spelers. De Dokring grenst aan de bases; daarboven liggen de twee rijen van laag 2 en daarboven de drie rijen van laag 3. Wie naar de achterste rij van laag 3 wil, moet dus door alle rijen heen.
 
-**Niet elk vakje krijgt een hemellichaam.** Het maximum per laag hangt af van het aantal spelers: bij 3 spelers liggen er tegelijk hooguit 5 hemellichamen in laag 2 en 8 in laag 3, bij 4 spelers 6 en 9 (het hele grid). TESTBASELINE (15-12-2026) — Ligt het maximum van een laag er al, dan kan in die laag niet worden ontdekt tot er een kaart is verdwenen. Omdat hemellichamen in laag 2 en 3 blijven liggen (zie Claimen, bezet houden en opbrengst), verdwijnen daar alleen nog Safe Havens. Safe Havens tellen mee voor het maximum.
+**Niet elk vakje krijgt een hemellichaam.** Het maximum per laag hangt af van het aantal spelers: bij 3 spelers liggen er tegelijk hooguit 5 hemellichamen in laag 2 en 8 in laag 3, bij 4 spelers 6 en 9 (het hele grid). TESTBASELINE (15-12-2026) — Ligt het maximum van een laag er al, dan kan in die laag niet worden ontdekt tot er een kaart is verdwenen. Omdat hemellichamen in laag 2 en 3 blijven liggen (zie Claimen, bezet houden en opbrengst), verdwijnen daar alleen nog Safe Havens die worden afgekocht. Safe Havens tellen mee voor het maximum.
 
 **De Dokring.** De Dokring heeft een eigen deck van 5 kaarten. Bij de opzet worden er 3 getrokken en op de drie vakjes gelegd; zij blijven het hele spel liggen. Zo start elk spel een beetje anders, maar biedt het wel houvast. Een Safe Haven kan onder de drie zijn, maar hoeft niet (zie Safe Haven).
 
@@ -138,7 +138,7 @@ Een actie kan via volledig afgehandelde effecten en expliciete triggers vervolga
 - **Piratenschip.** Zolang er een piratenschip op het hemellichaam ligt, keert het aan niemand uit; het fiche blijft liggen (Bijlage C).
 - **Vloten blijven staan.** GEWIJZIGD (21-12-2026, Martijn via chat): *eerder keerden alle vloten in stap 9 terug naar de basis.* Vloten blijven aan het einde van de generatie staan waar ze zijn, ook op lege vakjes en Safe Havens. In stap 9 mag elke speler elk van zijn vloten gratis naar de basis halen. Uitzondering: een vloot die in de Dokring claimt, keert in stap 4 verplicht terug (zie hieronder), anders blijft dezelfde speler elke generatie als eerste op die kaart. TESTBASELINE: let in de testpartij op vloten die als blijvende blokkade op een leeg vakje blijven staan; loopt het grid daardoor vast, dan keren vloten op een leeg vakje in stap 9 alsnog terug.
 - **In de Dokring** claimt wie het eerst op een hemellichaam is aangekomen. Een hemellichaam in de Dokring **blijft na de claim liggen** en kan de volgende generatie opnieuw worden geclaimd. Een vloot die in de Dokring claimt, keert terug naar de basis.
-- **Het grid loopt vol.** Omdat hemellichamen blijven liggen, wordt het maximum per laag (N + 2 en N + 5) in de loop van het spel bereikt; daarna kan in die laag alleen nog worden ontdekt als er een Safe Haven verdwijnt. Het spel verschuift zo van verkennen naar veroveren. Een kaart die een route afsluit, blijft dat doen.
+- **Het grid loopt vol.** Omdat hemellichamen blijven liggen, wordt het maximum per laag (N + 2 en N + 5) in de loop van het spel bereikt; daarna kan in die laag alleen nog worden ontdekt als er een Safe Haven wordt afgekocht. Het spel verschuift zo van verkennen naar veroveren. Een kaart die een route afsluit, blijft dat doen.
 - Hemellichamen zijn de **primaire bron van persoonlijk inkomen en ontwikkelingstokens** (alle sporen behalve populatie).
 - **Alleen aanwezigheid** telt: het aantal schepen heeft geen invloed op de beloning zelf.
 
@@ -151,27 +151,11 @@ Een Safe Haven is een bijzondere kaart op het grid. Elke Safe Haven-kaart heeft 
 - **Geen gevechten.** Vloten van verschillende spelers mogen er samen liggen; een vloot kan zich er verschuilen.
 - **Geen blokkade.** GEWIJZIGD (27-12-2026, Martijn via chat). Vloten op een Safe Haven blokkeren niemand, zoals in de Dokring.
 - **Piratenschip op een Safe Haven.** GEWIJZIGD (27-12-2026, Martijn via chat). Komt er een piratenschip op een Safe Haven, dan gaan alle vloten die daar liggen naar hun basis. Zolang het piratenschip er ligt, is het een gewoon vakje: er wordt gevochten, het piratenschip blokkeert en je krijgt er geen extra hoofdactie, ook niet als je het verslaat. Daarna is het weer een Safe Haven.
-- **Weg terwijl er vloten liggen.** GEWIJZIGD (27-12-2026, Martijn via chat). Verdwijnt een Safe Haven terwijl er vloten van meer families liggen, dan gaan die naar hun basis. Een vloot die er alleen ligt, blijft staan. Een piratenschip blijft liggen; dan gaan alle vloten naar hun basis.
+- **Weg terwijl er vloten liggen.** GEWIJZIGD (27-12-2026, Martijn via chat). Koopt de tafel een Safe Haven af terwijl er vloten van meer families liggen, dan gaan die naar hun basis. Een vloot die er alleen ligt, blijft staan. Een piratenschip blijft liggen; dan gaan alle vloten naar hun basis.
 - **Vrijplaats voor handel.** Elke Safe Haven-kaart noemt **welke ruil** daar mag: bijvoorbeeld techs ruilen (1 tegen 1, zonder bijbetaling voor het levelverschil), resources ruilen of iets anders. Alleen **de actieve speler** mag een ruil voorstellen, met een speler wiens vloot op dezelfde Safe Haven ligt; **hooguit één ruil per beurt**, en alleen de ruil die op de kaart staat. Ruilen kost geen hoofdactie of gridactie. **Beide spelers betalen** per ruil aan de gemeenschapspot: 1 geld in de Dokring, 2 in laag 2, 3 in laag 3, tenzij de kaart iets anders zegt (besluit 10-11-2026).
-- **Laag 2 en 3:** Safe Havens zitten in de laagdecks en verschijnen gemiddeld **driekwart keer per generatie**. Zij verdwijnen in statusfase stap 4 van de generatie waarin ze zijn ontdekt, met een vervalclausule en een afkoopclausule. BESLOTEN (14 en 15-12-2026):
-  - **Samen afkopen.** Elke Safe Haven heeft één afkoopbedrag voor de hele tafel (per kaart verschillend). In beurtvolgorde zegt elke speler één keer een bijdrage toe (0 mag). Is het volledige bedrag gehaald, dan betaalt iedereen zijn toezegging aan de gemeenschapspot en verdwijnt de Safe Haven zonder gevolgen. Zo niet, dan betaalt niemand en treedt het verval op. Eén bijdragenronde; meerdere Safe Havens worden afzonderlijk afgehandeld, eerst laag 2, dan laag 3, en binnen een laag van links naar rechts.
-  - **Verval per kaart:** lokaal (bijvoorbeeld een piratenschip op het vakje), collectief (alle spelers of de pot) of factiegebonden. Elke kaart vermeldt wanneer zij vervalt, wie wordt geraakt, wat er gebeurt en het afkoopbedrag.
-  - **Factiegebonden verval** raakt iedereen met een biedmarkering op die factie in deze generatie. De factie is dan de volgende generatie voor hen verzwakt: alles met die factie werkt 1 minder goed volgens deze vaste volgorde, per effect:
-    1. Heeft het effect of de kaart een prijs (geld, materialen, populatie of invloed), dan kost het 1 geld meer (zo kost Kapitein Voss 13 geld en een P-activatie 1 P + 1 geld).
-    2. Anders, levert het een telbare opbrengst (geld, materialen, tokens, invloed, VP, kaarten), dan levert het 1 minder van die opbrengst; bij meerdere opbrengsten kiest de speler welke (niet onder 0).
-    3. Anders (bijvoorbeeld een activatie of een regeluitzondering, zoals Noodreparatie), dan kost het gebruik 1 geld extra aan de bank; wie dat niet betaalt, kan het effect die generatie niet gebruiken.
-
-    TESTBASELINE (15-12-2026, Martijn via chat) — Afbakening:
-    - **Wat bij de factie hoort:** haar ability, de gewonnen Acties, en elke kaart en tegel met die factie in de kolom `factie` in `data/`, inclusief de upgrades, fiches en engines op die tegel.
-    - **Alleen momenten:** kopen, afkopen, activeren, gebruiken of een opbrengst ontvangen. Een doorlopende waarde (permanente snelheid of aanval, een schip in het spel) blijft werken.
-    - **Eén verzwakking per moment:** alleen de eerste stap die past; daarna werkt het effect volledig.
-    - **Het grid valt erbuiten:** alles op het Deep Space-grid (bewegen, gridacties waaronder schepen kopen op de Scheepswerf, gevechten, ontdekkingen, claims, de ability van de Prospecteerders, de Verkenningsmissie en fiches of engines die daar worden ingezet) wordt niet verzwakt. Facties hebben daar minder grip.
-    - **Stapelen:** dezelfde factie is hooguit één keer verzwakt; andere effecten die hetzelfde moment duurder maken, tellen op.
-
-    Uitkomst per kaart en tegel: `ontwerp/voorstel-factiegebonden-verval.md`.
-
-    Heeft niemand een markering op die factie of doet zij niet mee, dan verliest de pot 3 geld.
-- **In de Dokring** is een Safe Haven permanent: geen verval, hij blijft het hele spel liggen.
+- **Laag 2 en 3:** Safe Havens zitten in de laagdecks en verschijnen gemiddeld **driekwart keer per generatie**. GEWIJZIGD (27-12-2026, Martijn via chat): *eerder verdween een Safe Haven in de generatie waarin hij was ontdekt, met verval als de tafel hem niet afkocht.* Een Safe Haven **blijft liggen** tot de tafel hem samen afkoopt. Er is **geen verval** meer. TESTBASELINE.
+  - **Samen afkopen.** Elke Safe Haven heeft één afkoopbedrag voor de hele tafel (per kaart verschillend). In elke statusfase stap 4 kan de tafel hem afkopen: in beurtvolgorde zegt elke speler één keer een bijdrage toe (0 mag). Is het volledige bedrag gehaald, dan betaalt iedereen zijn toezegging aan de gemeenschapspot en gaat de Safe Haven uit het spel. Zo niet, dan betaalt niemand en blijft hij liggen. Meerdere Safe Havens worden afzonderlijk afgehandeld, eerst laag 2, dan laag 3, en binnen een laag van links naar rechts.
+- **In de Dokring** is een Safe Haven permanent: afkopen kan niet, hij blijft het hele spel liggen.
 
 ## De hemellichamen-decks
 

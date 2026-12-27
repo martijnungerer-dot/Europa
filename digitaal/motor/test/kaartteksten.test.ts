@@ -243,13 +243,13 @@ test("§11 Safe Haven met een piratenschip: een gewoon vakje, dus gevecht en gee
   assert.deepEqual([van(s, piraat), van(s, a)!.vak, s.beurt!.hoofdacties], [undefined, vak(2, 1), 1]);
 });
 
-test("een Safe Haven met een piratenschip verdwijnt: het piratenschip blijft, de vloten gaan naar de basis", () => {
-  const haven = [...inhoud.hemellichamen.values()].find((h) => h.laag === 2 && h.soort === "safe haven" && !/piratenschip/.test(h.verval))!.id;
+test("een afgekochte Safe Haven met een piratenschip: het piratenschip blijft, de vloten gaan naar de basis", () => {
   let s = tafel();
-  leg(s, vak(2, 1), haven);
+  leg(s, vak(2, 1), "S2-02");
   const piraat = vloot(s, null, vak(2, 1), "4-3");
   van(s, piraat)!.tot = 2;
   const a = vloot(s, ORSINI, vak(2, 1), "2-1");
+  s = antwoord(totVraag(s, "toezegging"), { geld: 3 });
   s = totVraag(s, "aanschaf");
   assert.deepEqual([s.grid[vak(2, 1)]!.kaart, van(s, piraat)!.vak, van(s, a)!.vak], [null, vak(2, 1), null]);
 });
