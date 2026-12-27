@@ -48,6 +48,11 @@ export function nieuweFamilie(id: string): Familie {
     bonussen: [],
     straks: [],
     extraAanschaf: 0,
+    techniek: [],
+    subacties: 0,
+    reserveringen: [],
+    mandaat: null,
+    incentives: 0,
   };
 }
 
@@ -126,6 +131,10 @@ export function zetOp(inhoud: Inhoud, opties: Spelopties): Tafel {
     missiestapel: [],
     tegels: ANKERS.map((id) => ({ id, actief: true })),
     aanbod: [],
+    beschermd: [],
+    bezet: [],
+    verkocht: {},
+    incentives: [],
     biedingenOpen: false,
     rangorde: {},
     gildevolgorde: [],

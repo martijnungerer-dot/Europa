@@ -1,0 +1,100 @@
+import { kaartOp, laagVan, leegVak, maakSchip, maakVloot, maximum, MAX_VLOTEN, noem, verwijderVloot, vlotenVan } from "./grid.ts";
+import { boorschepen } from "./ptegels.ts";
+import type { Afhandeling, Plaatswijze, StapVan, Vloot } from "./staat.ts";
+import type { Tafel } from "./tafel.ts";
+import { voorraad } from "./techniek.ts";
+
+/** Vakjes waar een kaart buiten de beweging om mag komen (§9, Bijlage C). */
+export function hemelplekken(tafel: Tafel, laag: 2 | 3, wijze: Plaatswijze): number[] {
+  const { grid, vloten } = tafel.staat;
+  const vakjes = [...grid.keys()].filter((vak) => laagVan(vak) === laag);
+  const zonderVloot = vakjes.filter((vak) => !vloten.some((v) => v.vak === vak));
+  const ruimte = vakjes.filter((vak) => grid[vak]!.kaart).length < maximum(tafel, laag);
+  const leeg = ruimte ? (wijze === "zonder-schip" ? vakjes : zonderVloot).filter((vak) => !grid[vak]!.kaart) : [];
+  if (wijze === "leeg" || wijze === "zonder-schip") return leeg;
+  const over = zonderVloot.filter((vak) => kaartOp(tafel, vak)?.soort === "hemellichaam");
+  return wijze === "leeg-of-over" ? [...leeg, ...over] : ruimte ? leeg : over;
+}
+
+/** De lagen waar het Diepteboorstation nu een kaart kan leggen, los van Reach. */
+export const hemellagen = (tafel: Tafel) =>
+  ([2, 3] as const).filter((laag) => tafel.staat.laagdecks[laag].length > 0 && hemelplekken(tafel, laag, "leeg-anders-over").length > 0);
+
+const soortVan = (tafel: Tafel, kaart: string) => tafel.inhoud.hemellichamen.get(kaart)!.soort;
+
+/** Trek 2, kies 1; twee non-kaarten gaan onder de stapel en je trekt opnieuw (§9, §11). */
+export function trekTwee(tafel: Tafel, speler: string, laag: 2 | 3): string[] {
+  const deck = tafel.staat.laagdecks[laag];
+  tafel.onthuld = true;
+  for (let i = 0; i < deck.length; i++) {
+    const kaarten = deck.slice(0, 2);
+    tafel.meld("ontdekking", `${tafel.huis(speler)} trekt ${kaarten.map((k) => tafel.inhoud.hemellichamen.get(k)!.naam).join(" en ")}`, speler);
+    const bruikbaar = kaarten.filter((k) => soortVan(tafel, k) !== "non-kaart");
+    if (bruikbaar.length > 0) return bruikbaar;
+    deck.push(...deck.splice(0, 2));
+  }
+  tafel.meld("ontdekking", `In het deck van laag ${laag} ligt geen hemellichaam meer`);
+  return [];
+}
+
+function land(tafel: Tafel, speler: string, vak: number, vloot: Vloot): void {
+  vloot.extra = true;
+  tafel.meld("landing", `${tafel.huis(speler)} zet een schip op ${noem(vak)}`, speler);
+}
+
+type Hemelstap = "boorlaag" | "kies-hemel" | "plaats-hemel" | "land";
+
+export const HEMELSTAPPEN: { [D in Hemelstap]: Afhandeling<StapVan<D>> } = {
+  boorlaag: {
+    voer: (_, { speler, lagen }) => ({ speler, tekst: "Uit welk laagdeck trek je?", opties: lagen.map((laag) => ({ laag })) }),
+    antwoord(tafel, { speler }, keuze) {
+      const { laag } = keuze as { laag: 2 | 3 };
+      const kaarten = trekTwee(tafel, speler, laag);
+      if (kaarten.length > 0) tafel.eerst({ doe: "kies-hemel", speler, laag, kaarten, wijze: "leeg-anders-over", schip: "basis" });
+    },
+  },
+  "kies-hemel": {
+    voer: (_, { speler, kaarten }) => ({ speler, tekst: "Welke kaart leg je neer?", opties: kaarten }),
+    antwoord(tafel, { speler, laag, wijze, schip }, keuze) {
+      const deck = tafel.staat.laagdecks[laag];
+      const getrokken = deck.splice(0, 2);
+      deck.push(...getrokken.filter((k) => k !== keuze));
+      tafel.eerst({ doe: "plaats-hemel", speler, laag, kaart: keuze as string, wijze, schip });
+    },
+  },
+  "plaats-hemel": {
+    voer: (tafel, { speler, laag, kaart, wijze }) => ({
+      speler,
+      tekst: `Waar leg je ${tafel.inhoud.hemellichamen.get(kaart)!.naam}?`,
+      opties: hemelplekken(tafel, laag, wijze).map((vak) => ({ vak })),
+    }),
+    antwoord(tafel, { speler, kaart, schip }, keuze) {
+      const { vak } = keuze as { vak: number };
+      const oud = tafel.staat.grid[vak]!.kaart;
+      if (oud) {
+        tafel.staat.hemelWeg.push(oud);
+        tafel.staat.grid[vak] = leegVak();
+      }
+      tafel.eerst({ doe: "leg-kaart", speler, vak, vloot: null, kaart, verkend: null });
+      if (schip) tafel.staat.stappen.splice(1, 0, { doe: "land", speler, vak, schip });
+    },
+  },
+  land: {
+    voer(tafel, { speler, vak, schip }) {
+      if (schip === "basis") return { speler, tekst: "Welk schip uit de basis komt hier?", opties: boorschepen(tafel, speler) };
+      // TESTAANNAME: is het fiche op, dan komt het schip zonder (README, vraag 28).
+      const fiche = schip.fiche && voorraad(tafel, tafel.inhoud.techniek.get(schip.fiche)!) > 0 ? schip.fiche : null;
+      const nieuw = { ...maakSchip(tafel, schip.waarden), fiche };
+      if (vlotenVan(tafel, speler).length < MAX_VLOTEN) return land(tafel, speler, vak, maakVloot(tafel, speler, vak, [nieuw]));
+      tafel.familie(speler).werf.push(nieuw);
+      tafel.meld("scheepswerf", `${tafel.huis(speler)} heeft al ${MAX_VLOTEN} vloten; het schip gaat naar de Scheepswerf`, speler);
+    },
+    antwoord(tafel, { speler, vak }, keuze) {
+      const oud = vlotenVan(tafel, speler).find((v) => v.schepen.some((x) => x.id === keuze))!;
+      const schip = oud.schepen.find((x) => x.id === keuze)!;
+      oud.schepen = oud.schepen.filter((x) => x !== schip);
+      if (oud.schepen.length === 0) verwijderVloot(tafel, oud.id);
+      land(tafel, speler, vak, maakVloot(tafel, speler, vak, [schip]));
+    },
+  },
+};

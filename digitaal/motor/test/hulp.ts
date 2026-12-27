@@ -32,8 +32,15 @@ export function pas(staat: Staat): Uitkomst {
 }
 
 /** Iedereen past tot de statusfase begint; stopt bij de eerste vraag. */
+/** Beëindigt de beurt en beantwoordt wat er bij het verval gevraagd wordt, tot de volgende beurt of de statusfase. */
+export function volgendeBeurt(staat: Staat): Staat {
+  staat = pas(staat).staat;
+  while (staat.fase === "biedfase" && staat.vraag) staat = antwoord(staat, staat.vraag.opties[0]!);
+  return staat;
+}
+
 export function naarStatusfase(staat: Staat): Staat {
-  while (staat.beurt) staat = pas(staat).staat;
+  while (staat.beurt) staat = volgendeBeurt(staat);
   return staat;
 }
 
@@ -48,3 +55,45 @@ export function willekeurig(zaad: string): (staat: Staat) => Zet {
     return keuze[toeval.getal(keuze.length)]!.zet;
   };
 }
+
+/** Vakje op rij 1 (Dokring) t/m 6 en kolom 1 t/m 3. */
+export const vak = (rij: number, kolom: number) => (rij - 1) * 3 + kolom - 1;
+
+export function leg(s: Staat, plek: number, kaart: string, gedraaid = false): void {
+  for (const laag of ["2", "3"] as const) s.laagdecks[laag] = s.laagdecks[laag].filter((k) => k !== kaart);
+  s.grid[plek] = { kaart, gedraaid, bezetter: null, ingenomen: [], verkend: null };
+}
+
+/** Zet een vloot neer; schepen als "2-1". Geeft het ID van de vloot. */
+export function vloot(s: Staat, eigenaar: string | null, plek: number | null, ...schepen: string[]): string {
+  const id = `V${s.teller++}`;
+  s.vloten.push({
+    id,
+    eigenaar,
+    vak: plek,
+    aankomst: s.teller++,
+    tot: null,
+    extra: false,
+    schepen: schepen.map((waarden) => {
+      const [aanval, verdediging] = waarden.split("-").map(Number);
+      return { id: `S${s.teller++}`, aanval: aanval!, verdediging: verdediging!, schade: 0, fiche: null, drone: false };
+    }),
+  });
+  return id;
+}
+
+export function sporen(s: Staat, speler: string, T: number, D: number, I = 0): void {
+  Object.assign(s.families[speler]!.sporen, { T, D, I });
+}
+export const van = (s: Staat, id: string) => s.vloten.find((v) => v.id === id);
+export const ga = (s: Staat, id: string, doel: number | "basis") =>
+  motor.doe(s, { soort: "beweeg", speler: s.beurt!.speler, vloot: id, doel }).staat;
+export const antwoord = (s: Staat, keuze: Keuze) => motor.doe(s, { soort: "antwoord", speler: s.vraag!.speler, keuze }).staat;
+export const reden = (s: Staat, zet: Zet) => {
+  try {
+    motor.doe(s, zet);
+    return null;
+  } catch (fout) {
+    return (fout as Error).message;
+  }
+};

@@ -1,13 +1,14 @@
 import type { Hemellichaam, Richting } from "./inhoud.ts";
 import type { Schip, Vak, Vloot } from "./staat.ts";
 import type { Tafel } from "./tafel.ts";
+import { som } from "./techniek.ts";
 
 /** Het grid (§11): 6 rijen van 3. Vakje 0 t/m 2 is de Dokring, 3 t/m 8 laag 2, 9 t/m 17 laag 3. */
 const BREEDTE = 3;
 export const VAKKEN = 18;
 export const DOKRING = [0, 1, 2];
 export const MAX_SCHEPEN = 3;
-const MAX_VLOTEN = 5;
+export const MAX_VLOTEN = 5;
 
 const STAPPEN: Record<Richting, { rij: number; kolom: number; terug: Richting }> = {
   N: { rij: 1, kolom: 0, terug: "Z" },
@@ -76,7 +77,14 @@ export const eigenVlootOp = (tafel: Tafel, vloot: Vloot, vak: number) =>
 
 export function reach(tafel: Tafel, speler: string): 1 | 2 | 3 {
   const { T, D } = tafel.familie(speler).sporen;
-  return T >= 6 && D >= 4 ? 3 : T >= 3 && D >= 2 ? 2 : 1;
+  const eigen = T >= 6 && D >= 4 ? 3 : T >= 3 && D >= 2 ? 2 : 1;
+  return Math.min(3, eigen + som(tafel, speler, "reach")) as 1 | 2 | 3;
+}
+
+/** Hoeveel kaarten er tegelijk in een laag liggen (§11). */
+export function maximum(tafel: Tafel, laag: 2 | 3): number {
+  const spelers = tafel.staat.beurtvolgorde.length;
+  return laag === 2 ? Math.min(6, spelers + 2) : Math.min(9, spelers + 5);
 }
 
 export function vlootlimiet(tafel: Tafel, speler: string): number {
@@ -86,23 +94,38 @@ export function vlootlimiet(tafel: Tafel, speler: string): number {
   return Math.min(MAX_VLOTEN, 1 + trap.filter(([I, D]) => sporen.I >= I && sporen.D >= D).length + extra);
 }
 
+/** Wat een vloot tijdens deze beweging extra kan: verbindingen die er niet zijn en blokkades (§10). */
+export interface Reishulp {
+  gaten: number;
+  blokkades: number;
+}
+export const GEEN_HULP: Reishulp = { gaten: 0, blokkades: 0 };
+
 /** Alle vakjes waar een vloot van deze speler binnen dit aantal stappen kan eindigen, met de kortste afstand. */
-export function bereik(tafel: Tafel, vloot: Vloot, stappen: number): Map<Plek, number> {
+export function bereik(tafel: Tafel, vloot: Vloot, stappen: number, hulp: Reishulp = GEEN_HULP): Map<Plek, number> {
   const diepste = reach(tafel, vloot.eigenaar!);
   const afstand = new Map<Plek, number>();
-  let rand: number[] = [];
-  const bezoek = (vak: number, stap: number, volgende: number[]) => {
-    if (vak === vloot.vak || afstand.has(vak) || laagVan(vak) > diepste) return;
-    afstand.set(vak, stap);
-    if (!geblokkeerd(tafel, vak, vloot.eigenaar)) volgende.push(vak);
+  const gezien = new Set<string>();
+  type Stand = Reishulp & { vak: number };
+  let rand: Stand[] = [];
+  const bezoek = (vak: number, stap: number, over: Reishulp, volgende: Stand[]) => {
+    const sleutel = `${vak}:${over.gaten}:${over.blokkades}`;
+    if (vak === vloot.vak || gezien.has(sleutel) || laagVan(vak) > diepste) return;
+    gezien.add(sleutel);
+    if (!afstand.has(vak)) afstand.set(vak, stap);
+    const blokkades = over.blokkades - (geblokkeerd(tafel, vak, vloot.eigenaar) ? 1 : 0);
+    if (blokkades >= 0) volgende.push({ vak, gaten: over.gaten, blokkades });
   };
   for (let stap = 1; stap <= stappen; stap++) {
-    const volgende: number[] = [];
-    if (vloot.vak === null && stap === 1) for (const vak of DOKRING) bezoek(vak, stap, volgende);
-    for (const van of stap === 1 && vloot.vak !== null ? [vloot.vak] : rand) {
+    const volgende: Stand[] = [];
+    if (vloot.vak === null && stap === 1) for (const vak of DOKRING) bezoek(vak, stap, hulp, volgende);
+    for (const van of stap === 1 && vloot.vak !== null ? [{ vak: vloot.vak, ...hulp }] : rand) {
       // De basis is alleen vanuit de Dokring bereikbaar, met één stap.
-      if (vloot.vak !== null && laagVan(van) === 1 && !afstand.has("basis")) afstand.set("basis", stap);
-      for (const { vak, richting } of buren(van)) if (verbonden(tafel, van, vak, richting)) bezoek(vak, stap, volgende);
+      if (vloot.vak !== null && laagVan(van.vak) === 1 && !afstand.has("basis")) afstand.set("basis", stap);
+      for (const { vak, richting } of buren(van.vak)) {
+        const gaten = van.gaten - (verbonden(tafel, van.vak, vak, richting) ? 0 : 1);
+        if (gaten >= 0) bezoek(vak, stap, { gaten, blokkades: van.blokkades }, volgende);
+      }
     }
     rand = volgende;
   }
@@ -131,12 +154,12 @@ export function terugwegen(tafel: Tafel, vloot: Vloot, stappen: number): Map<num
 
 export function maakSchip(tafel: Tafel, waarden: string): Schip {
   const [aanval, verdediging] = waarden.split("-").map(Number);
-  return { id: `S${tafel.staat.teller++}`, aanval: aanval!, verdediging: verdediging!, schade: 0 };
+  return { id: `S${tafel.staat.teller++}`, aanval: aanval!, verdediging: verdediging!, schade: 0, fiche: null, drone: false };
 }
 
 export function maakVloot(tafel: Tafel, eigenaar: string | null, vak: number, schepen: Schip[], tot: number | null = null): Vloot {
   const s = tafel.staat;
-  const vloot: Vloot = { id: `V${s.teller++}`, eigenaar, vak, aankomst: s.teller++, tot, schepen };
+  const vloot: Vloot = { id: `V${s.teller++}`, eigenaar, vak, aankomst: s.teller++, tot, extra: false, schepen };
   s.vloten.push(vloot);
   return vloot;
 }

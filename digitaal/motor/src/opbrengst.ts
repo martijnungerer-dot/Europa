@@ -14,7 +14,15 @@ export type Baat =
 export type Verval =
   | { soort: "krijg"; baten: Baat[] }
   | { soort: "verlies"; baten: Baat[]; naarPot: boolean }
+  /** De bezochte familie kiest wat zij kwijtraakt. */
+  | { soort: "keuze"; opties: Boete[] }
+  /** Het personage trekt in en kost elke ronde geld. */
   | { soort: "loge" };
+
+export interface Boete {
+  baat: Extract<Baat, { soort: Middel }>;
+  naarPot: boolean;
+}
 
 const SPOORNAMEN: Record<string, Spoor> = {
   geld: "G", g: "G",
@@ -63,9 +71,21 @@ export function leesOpbrengst(tekst: string): Baat[] | null {
   return baten.every((b) => b !== null) ? baten : null;
 }
 
+function leesBoete(tekst: string): Boete | null {
+  const delen = /^(?:betaal|verlies|lever) (.+?)( aan de pot| in)?$/.exec(tekst);
+  const baat = delen && leesBaat(delen[1]!);
+  if (!baat || baat.soort === "token" || baat.soort === "keuzetoken" || baat.soort === "schip") return null;
+  return { baat, naarPot: delen[2] === " aan de pot" };
+}
+
 export function leesVerval(tekst: string): Verval | null {
-  if (/^(?:Hij|Zij|Ze) trek(?:t|ken) bij je in\. Aan het einde van elke ronde betaal je 1 geld, tot je (?:hem|haar|ze) met een hoofdactie wegstuurt\.$/.test(tekst)) {
+  if (/^(?:Hij|Zij|Ze) trek(?:t|ken) bij je in\. Je betaalt vanzelf 1 geld aan het einde van elke ronde\. Wegsturen kost een hoofdactie\.$/.test(tekst)) {
     return { soort: "loge" };
+  }
+  const kies = /^Kies: (.+) of (.+)\.$/.exec(tekst);
+  if (kies) {
+    const opties = [kies[1]!, kies[2]!].map(leesBoete);
+    return opties.every((o) => o !== null) ? { soort: "keuze", opties } : null;
   }
   const zin = /^(?:[^.:]*\. )?(Krijg|Verlies|Betaal) ([^.]+?)( aan [^.]+)?\.$/.exec(tekst);
   if (!zin) return null;
