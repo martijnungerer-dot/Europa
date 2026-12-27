@@ -158,6 +158,8 @@ export interface Gevecht {
   ronde: number;
   aanvaller: string;
   verdediger: string;
+  /** Waar de aanvaller vandaan kwam; null is de basis. */
+  vandaan: number | null;
   /** Stappen die elke kant nog kan terugtrekken. */
   terug: { aanvaller: number; verdediger: number };
   /** Extra aanval in deze ronde, en schepen met een schild in deze ronde. */
