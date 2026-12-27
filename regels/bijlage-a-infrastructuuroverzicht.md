@@ -189,7 +189,7 @@ Categoriekleuren: **Combat** **Economisch** **Manipulatie (concepten)** **Popula
 <p>D ≥ 2</p></td>
 <td>1 Tech</td>
 <td><p>Verstevigde Romp</p>
-<p>Elk van je vloten negeert 1 schade per gevechtsronde</p>
+<p>Elk van je vloten negeert 1 schade per gevechtsronde; er komt altijd minstens 1 schade door</p>
 <p><em>16 geld</em></p></td>
 <td><p>Whisperdrive</p>
 <p>Eenmalig: de vloot van dit schip passeert een blokkade</p>
@@ -311,7 +311,7 @@ D ≥ 3</td>
 D ≥ 3</td>
 <td>1 Tech</td>
 <td><p>Verstevigde Romp</p>
-<p>Elk van je vloten negeert 1 extra schade per gevechtsronde (stapelt met het Wapendepot: samen 2)</p>
+<p>Elk van je vloten negeert 1 extra schade per gevechtsronde (stapelt met het Wapendepot: samen 2); er komt altijd minstens 1 schade door</p>
 <p><em>20 geld</em></p></td>
 <td><p>Torpedobay</p>
 <p>Eenmalig: +2 aanval in één gevechtsronde</p>
