@@ -26,6 +26,58 @@ Martijn vindt de kaartteksten te lang, te omslachtig en niet zakelijk genoeg. Di
 
 Regel 5 en 6 komen van Codex, regel 2 en 9 van Claude; de rest hadden beide.
 
+## Uit Martijns eigen teksten (27-12-2026)
+
+Martijn liep de proefkaarten zelf door op de pagina "Kaarten doorlopen". Deze regels volgen uit zijn opmerkingen en gaan voor de schrijfregels hierboven.
+
+- **Plaatst een kaart iets, dan zegt de kaart alleen dat.** Wat het geplaatste doet, staat op de tegel of het fiche zelf.
+- **Het tapsymbool** vervangt "1×": gebruik de kaart en draai hem om.
+- **Een eenmalig voordeel voor een schip is een technologiefiche,** geen kaart die je bewaart.
+- **Uitzonderingen gaan naar `regels/`,** ook als ze iets kosten (Vray, Onyx, Voran).
+- **Geen vaktaal die uitleg vraagt,** zoals "koopvoorwaarde".
+
+### Zijn opmerkingen verwerkt, nog door hem na te kijken
+
+| Kaart | Tekst |
+|---|---|
+| **De Tinkerer** | Plaats de Tinkerwerkplaats naast een L1- of L2-tegel. / Je volgende upgrade, technologiefiche of enginekaart kost 2 geld extra. |
+| **Tycoon Vashti** | Plaats de Vashti Fabriek. / −2 geld |
+| **Koerier Renn** | Plaats de Koeriersdienst op L1. / +1 invloedskaart |
+| **Onderzoeksdirecteur Holm** | Ontwikkelingskaarten en technologiefiches vragen 1 ontwikkeling minder (T ≥ 3 wordt T ≥ 2). / −1 invloed |
+| **Veteraan Kade** | [tapsymbool]: verplaats 1 vloot van de grid naar de basis. / Plaats een Noodschild-fiche op 1 schip zonder technologie. |
+
+### Dezelfde lijn op andere kaarten, voorstel van Claude
+
+| Kaart | Nieuwe tekst | Waarom |
+|---|---|---|
+| **Kapitein-Generaal Osei** | Verval: Plaats een Richtlaser-fiche op 1 schip zonder technologie. | Net als bij Kade: een eenmalig voordeel wordt een fiche. Richtlaser is een nieuw fiche en een voorstel. |
+| **Protocolchef** | Effect: [tapsymbool]: plaats in één biedactie 2 munten, op 2 facties. Betaal beide. | Het tapsymbool in plaats van '1×', net als bij Kade. |
+| **Senator Malbrec** | Verval: Je volgende ontdekking kost 1 materiaal. | De uitzondering (geen materiaal) staat in de regels, net als bij Vray. |
+| **Rechter Sebe** | Effect: Ratten slaan jouw familie over. | Waar de rat daarna heen gaat, staat in de regels. |
+| **Verstekelingen** | Verval: 5 geld → 1 tijdelijke populatie. Of geef door naar links: daar 1 geld goedkoper. | Doorgeven naar links, net als Martijn bij het Handelsraad-lid schreef. Nu gaat het nog in beurtvolgorde. |
+| **Handelsmagnaat Kesh** | Effect: +1 enginekaart L1 naar keuze | 'Ook buiten de voorraad' staat in de regels. |
+| **Chef Werktuigbouw** | Effect: +1 upgrade L1 naar keuze | 'Ook buiten de voorraad' staat in de regels. |
+| **Systeemarchitect** | Effect: +1 upgrade L2 naar keuze | 'Ook buiten de voorraad' staat in de regels. |
+
+### Tekst op wat je plaatst, voorstel
+
+| Onderdeel | Tekst |
+|---|---|
+| Tinkerwerkplaats | Zelfde actie, 1 geld goedkoper. Gebruikt een ander hem: eigenaar +1 geld. |
+| Vashti Fabriek | Koop tot 3 schepen voor 1 vloot, elk 1 geld goedkoper. Per aankoop door een ander: eigenaar +1 geld. |
+| Koeriersdienst | 1× per biedfase: betaal 2 geld aan de eigenaar en trek 1 invloedskaart. De eigenaar betaalt niets. |
+| Fiche Noodschild (nieuw) | Eenmalig: negeer 1 schade. |
+| Fiche Richtlaser (nieuw) | Eenmalig: +1 aanval in één gevechtsronde. |
+
+### Teksten die ook het effect veranderen
+
+`data/` en `regels/` volgen pas als Martijn dit bevestigt.
+
+- **Veteraan Kade:** haalt een vloot terug en redt geen schip meer dat zou sneuvelen.
+- **Handelsraad-lid:** gaat naar links in plaats van naar een familie naar keuze. De Verstekelingen gaan nu in beurtvolgorde.
+- **Noodschild en Richtlaser:** nieuwe fiches; ze bestaan nog niet in `data/infrastructuur.csv`.
+- **Magistraat Corwin:** wacht op de herschreven wetregels (§19).
+
 ## Voorgestelde teksten
 
 | Kaart | | Codex | Advies |
