@@ -42,7 +42,7 @@
   "OK-kapitein-generaal-osei": {"moment": "generatie", "rij": "{aanval:+1}", "regel": "voor elk van je vloten", "verval": {"regel": "Plaats een Richtlaser-{fiche} op 1 {schip} zonder technologie."}},
   "OK-squadron-leader-vray": {"moment": "generatie", "regel": "Je verdedigende {vloot} negeert 1 schade per gevechtsronde.", "verval": {"regel": "Geef 1 van je {schip} 1 schade."}},
   "OK-wapeningenieur-baas": {"regel": "Plaats gratis 1 L2-{fiche} op een {schip} zonder technologie.", "verval": {"rij": "+1 {materiaal}"}},
-  "OK-admiraal-thessaly": {"moment": "generatie", "rij": "{omdraaien} {aanval:+2}", "regel": "voor elke {vloot} met 3 schepen", "verval": {"rij": "+1 {materiaal} +1 {geld}"}},
+  "OK-admiraal-thessaly": {"moment": "generatie", "rij": "{omdraaien} {aanval:+2}", "regel": "voor één {vloot} met 3 schepen, in één gevechtsronde", "verval": {"rij": "+1 {materiaal} +1 {geld}"}},
   "OK-kolonel-reyk": {"rij": "{omdraaien} {aanval:+2} {schip}", "verval": {"rij": "−3 {geld} of −1 {schip}"}},
   "OK-veteraan-kade": {"regel": "{omdraaien} Combat: verplaats 1 {schip} van de grid naar de basis.", "verval": {"regel": "Plaats een Noodschild-{fiche} op 1 {schip} zonder technologie."}},
   "OK-magistraat-corwin": {"vakken": [{"regel": "Vervang 1 open wetkaart door de bovenste."}, {"moment": "generatie", "regel": "+2 stemkracht bij een wetstemming."}], "verval": {"regel": "Bekijk de bovenste wetkaart. Laat hem liggen of leg hem onderop."}, "open": true},

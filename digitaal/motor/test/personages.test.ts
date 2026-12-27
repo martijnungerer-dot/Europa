@@ -371,7 +371,7 @@ test("Smokkelaarsloods: ook bij de extra beweging van Strategisch Commando", () 
   assert.deepEqual([van(na, id)!.vak, f(na).getapt], [vak(4, 1), ["OK-smokkelaarsloods"]]);
 });
 
-test("Osei, Thessaly en Vray in een gevecht", () => {
+test("Osei en Vray in een gevecht", () => {
   const vecht = (kaart: string, verdediger = false) => {
     const s = koop(kaart);
     const a = vloot(s, verdediger ? HALDEN : ORSINI, vak(1, 1), "2-9", "2-9", "2-9");
@@ -384,8 +384,29 @@ test("Osei, Thessaly en Vray in een gevecht", () => {
   };
   const som = (x: Staat) => Object.values((x.vraag!.opties[0] as { schade: Record<string, number> }).schade).reduce((p, q) => p + q, 0);
   assert.equal(som(vecht("OK-kapitein-generaal-osei")), 7);
-  assert.equal(som(vecht("OK-admiraal-thessaly")), 8);
   assert.equal(som(vecht("OK-squadron-leader-vray", true)), 5);
+});
+
+test("Admiraal Thessaly: +2 aanval voor één vloot met 3 schepen in één gevechtsronde, 1× per ronde", () => {
+  const begin = (schepen: string[]) => {
+    const s = koop("OK-admiraal-thessaly");
+    const a = vloot(s, ORSINI, vak(1, 1), ...schepen);
+    vloot(s, HALDEN, vak(2, 1), "1-1", "1-9", "1-9");
+    return ga(s, a, vak(2, 1));
+  };
+  const kaart = { inzet: "OK-admiraal-thessaly" };
+  const som = (x: Staat) => Object.values((x.vraag!.opties[0] as { schade: Record<string, number> }).schade).reduce((p, q) => p + q, 0);
+  let s = begin(["2-9", "2-9", "2-9"]);
+  assert.deepEqual([s.vraag!.soort, s.vraag!.opties], ["gevechtsinzet", ["klaar", kaart]]);
+  assert.equal(som(antwoord(s, "klaar")), 6);
+  s = antwoord(s, kaart);
+  assert.deepEqual([som(s), f(s).getapt], [8, ["OK-admiraal-thessaly"]]);
+  const vechtDoor = (x: Staat) => antwoord(x, x.vraag!.opties.includes("doorvechten") ? "doorvechten" : x.vraag!.opties[0]!);
+  while (s.gevecht?.ronde === 1 || s.vraag!.soort !== "schade") s = vechtDoor(s);
+  assert.equal(som(s), 6, "in de tweede gevechtsronde telt ze niet meer");
+  s = beantwoord(s);
+  assert.deepEqual(f(verder(s)).getapt, [], "de volgende ronde weer");
+  assert.notEqual(begin(["2-9", "2-9"]).vraag!.soort, "gevechtsinzet", "met 2 schepen kan het niet");
 });
 
 test("Onyx reserveert, Dietz geeft hooguit 2 op hetzelfde spoor, Handelsraad-lid geeft een tweede ruilactie", () => {

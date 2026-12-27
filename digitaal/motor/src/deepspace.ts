@@ -153,15 +153,17 @@ function eindGevecht(tafel: Tafel): Stap[] {
   return gesneuveld > 0 ? tafel.staat.beurtvolgorde.map((speler) => ({ doe: "berging", speler, aantal: gesneuveld })) : [];
 }
 
-/** De Zwarte Kaper en Kolonel Reyk: +2 aanval voor één schip in één gevechtsronde. */
+/** De Zwarte Kaper, Kolonel Reyk en Admiraal Thessaly: +2 aanval in één gevechtsronde. */
 const AANVALSKAART = 2;
+/** De kaarten die deze vloot daarvoor kan omdraaien; Thessaly werkt alleen voor een vloot met 3 schepen (Bijlage C). */
+const aanvalskaarten = (tafel: Tafel, { eigenaar, schepen }: Vloot): string[] =>
+  eigenaar ? [...tapbaar(tafel, eigenaar, "aanval"), ...(schepen.length === MAX_SCHEPEN ? tapbaar(tafel, eigenaar, "aanval-bij-drie") : [])] : [];
 
 /** De inzet die deze kant in deze ronde nog kan doen: fiches (§10) en gekochte personages (§14), elk één keer. */
 function inzetten(tafel: Tafel, gevecht: Gevecht, kant: Kant): Keuze[] {
   const vloot = vlootVan(tafel, gevecht[kant])!;
   const vijand = vlootVan(tafel, gevecht[kant === "aanvaller" ? "verdediger" : "aanvaller"])!;
   const werkend = (x: Schip) => !gevecht.emp.includes(x.id) && ficheVan(tafel, x);
-  const personages = vloot.eigenaar ? tapbaar(tafel, vloot.eigenaar, "aanval") : [];
   const fiches = vloot.schepen.flatMap((schip): Keuze[] => {
     const fiche = werkend(schip);
     if (!fiche) return [];
@@ -169,7 +171,7 @@ function inzetten(tafel: Tafel, gevecht: Gevecht, kant: Kant): Keuze[] {
     if (fiche.actie === "decoy") return kant === "verdediger" && vloot.schepen.length === 1 ? [{ inzet: schip.id }] : [];
     return ["schild", "torpedo", "noodschild"].includes(fiche.actie) ? [{ inzet: schip.id }] : [];
   });
-  return [...fiches, ...personages.map((inzet) => ({ inzet }))];
+  return [...fiches, ...aanvalskaarten(tafel, vloot).map((inzet) => ({ inzet }))];
 }
 
 /** Na gebruik gaat het fiche terug naar de voorraad (§10). */
@@ -377,12 +379,13 @@ export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
       const gevecht = tafel.staat.gevecht!;
       const { inzet, doel } = keuze as { inzet: string; doel?: string };
       tafel.eerst(stap);
-      if (tapbaar(tafel, speler, "aanval").includes(inzet)) {
+      const vloot = vlootVan(tafel, gevecht[stap.kant])!;
+      if (aanvalskaarten(tafel, vloot).includes(inzet)) {
         draaiOm(tafel, speler, inzet);
         gevecht.extra[stap.kant] += AANVALSKAART;
         return;
       }
-      const schip = vlootVan(tafel, gevecht[stap.kant])!.schepen.find((x) => x.id === inzet)!;
+      const schip = vloot.schepen.find((x) => x.id === inzet)!;
       const fiche = ficheVan(tafel, schip)!;
       if (fiche.actie === "emp") gevecht.emp.push(doel!);
       else if (fiche.actie === "decoy") gevecht.decoy[schip.id] = fiche.aantal;

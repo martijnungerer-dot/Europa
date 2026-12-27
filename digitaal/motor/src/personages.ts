@@ -14,7 +14,7 @@ export type Wacht =
   | "laag-tol" | "ontdek-tol" | "bod-open" | "geen-bescherming";
 
 /** Effecten waarvoor je de gekochte kaart omdraait (§14, Tapsymbool). */
-export type Tap = "aanval" | "evacuatie" | "berging" | "twee-munten" | "munt-verplaatsen" | "marker-hoger" | "bod-hoger" | "dichte-tegel" | "blokkade";
+export type Tap = "aanval" | "evacuatie" | "berging" | "twee-munten" | "munt-verplaatsen" | "marker-hoger" | "bod-hoger" | "dichte-tegel" | "blokkade" | "aanval-bij-drie";
 
 interface Verval {
   wacht?: Wacht;
@@ -139,7 +139,7 @@ const KOOP: Record<string, Koop> = {
     voer: (tafel, speler) => tafel.eerst({ doe: "kies-token", speler, uit: ["G", "T", "D", "I"], aantal: 3, hooguit: 2 }),
   },
   "Deze generatie: +1 aanval voor elk van je vloten": { geeft: { aanval: 1 } },
-  "Deze generatie, 1× per ronde: +2 aanval voor elke vloot met 3 schepen.": { geeft: { aanvalBijDrie: 2 } },
+  "Deze generatie, 1× per ronde: +2 aanval voor één vloot met 3 schepen, in één gevechtsronde.": { tap: "aanval-bij-drie", perRonde: true },
   "Deze generatie: als verdediger negeert je vloot 1 schade per gevechtsronde": { geeft: { negeerAlsVerdediger: 1 } },
   "Deze generatie slaat rood verval jouw familie over; het zoekt de volgende familie op dat spoor (§14)": { geeft: { zonderRood: 1 } },
 };

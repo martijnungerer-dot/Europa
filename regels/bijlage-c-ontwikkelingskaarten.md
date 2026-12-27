@@ -89,7 +89,7 @@ Politici — Senator Voran; nog vijf ontwerpen staan verderop. GEWIJZIGD (22-12-
 | **Kapitein-Generaal Osei** | 6 | — | Deze generatie: +1 aanval voor elk van je vloten | 5 → 1 D-token |
 | **Squadron Leader Vray** | 5 | — | Deze generatie: als verdediger negeert je vloot 1 schade per gevechtsronde | 5 → 1 D-token |
 | **Wapeningenieur Baas** | 9 | T ≥ 2 | Plaats gratis 1 L2-technologiefiche op een schip zonder tech | 5 → 1 T-token |
-| **Admiraal Thessaly** | 7 | D ≥ 2 | Deze generatie, 1× per ronde: +2 aanval voor elke vloot met 3 schepen. | 5 → 1 D-token |
+| **Admiraal Thessaly** | 7 | D ≥ 2 | Deze generatie, 1× per ronde: +2 aanval voor één vloot met 3 schepen, in één gevechtsronde. | 5 → 1 D-token |
 | **Kolonel Reyk** | 5 | — | 1×: +2 aanval voor één schip in één gevechtsronde. | 5 → 1 G-token |
 | **Veteraan Kade** | 7 | — | 1×, tijdens een gevecht, vóór het verdelen van de schade: verplaats één van je schepen van de grid naar de basis. | 5 → 1 I-token |
 
