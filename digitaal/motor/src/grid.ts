@@ -1,0 +1,153 @@
+import type { Hemellichaam, Richting } from "./inhoud.ts";
+import type { Schip, Vak, Vloot } from "./staat.ts";
+import type { Tafel } from "./tafel.ts";
+
+/** Het grid (§11): 6 rijen van 3. Vakje 0 t/m 2 is de Dokring, 3 t/m 8 laag 2, 9 t/m 17 laag 3. */
+const BREEDTE = 3;
+export const VAKKEN = 18;
+export const DOKRING = [0, 1, 2];
+export const MAX_SCHEPEN = 3;
+const MAX_VLOTEN = 5;
+
+const STAPPEN: Record<Richting, { rij: number; kolom: number; terug: Richting }> = {
+  N: { rij: 1, kolom: 0, terug: "Z" },
+  NO: { rij: 1, kolom: 1, terug: "ZW" },
+  O: { rij: 0, kolom: 1, terug: "W" },
+  ZO: { rij: -1, kolom: 1, terug: "NW" },
+  Z: { rij: -1, kolom: 0, terug: "N" },
+  ZW: { rij: -1, kolom: -1, terug: "NO" },
+  W: { rij: 0, kolom: -1, terug: "O" },
+  NW: { rij: 1, kolom: -1, terug: "ZO" },
+};
+
+export type Plek = number | "basis";
+
+export const laagVan = (vak: number): 1 | 2 | 3 => (vak < 3 ? 1 : vak < 9 ? 2 : 3);
+
+export const leegVak = (kaart: string | null = null): Vak => ({ kaart, gedraaid: false, bezetter: null, ingenomen: [], verkend: null });
+
+export const omgedraaid = (richting: Richting): Richting => STAPPEN[richting].terug;
+
+export function buren(vak: number): { vak: number; richting: Richting }[] {
+  const [rij, kolom] = [Math.floor(vak / BREEDTE), vak % BREEDTE];
+  return (Object.keys(STAPPEN) as Richting[]).flatMap((richting) => {
+    const r = rij + STAPPEN[richting].rij;
+    const k = kolom + STAPPEN[richting].kolom;
+    return r >= 0 && r < VAKKEN / BREEDTE && k >= 0 && k < BREEDTE ? [{ vak: r * BREEDTE + k, richting }] : [];
+  });
+}
+
+export function kaartOp(tafel: Tafel, vak: number): Hemellichaam | null {
+  const { kaart } = tafel.staat.grid[vak]!;
+  return kaart ? tafel.inhoud.hemellichamen.get(kaart)! : null;
+}
+
+export const isSafeHaven = (tafel: Tafel, vak: number) => kaartOp(tafel, vak)?.soort === "safe haven";
+
+/** Een leeg vakje heeft alle hyperlanes open; een gedraaide kaart ligt een halve slag om (§11). */
+function laneOpen(tafel: Tafel, vak: number, richting: Richting): boolean {
+  const kaart = kaartOp(tafel, vak);
+  if (!kaart) return true;
+  return kaart.lanes.includes(tafel.staat.grid[vak]!.gedraaid ? omgedraaid(richting) : richting);
+}
+
+const verbonden = (tafel: Tafel, van: number, naar: number, richting: Richting) =>
+  laneOpen(tafel, van, richting) && laneOpen(tafel, naar, omgedraaid(richting));
+
+export function vlootVan(tafel: Tafel, id: string): Vloot | undefined {
+  return tafel.staat.vloten.find((v) => v.id === id);
+}
+
+export const vlotenVan = (tafel: Tafel, speler: string) => tafel.staat.vloten.filter((v) => v.eigenaar === speler);
+
+export const vijandOp = (tafel: Tafel, vak: number, eigenaar: string | null) =>
+  tafel.staat.vloten.find((v) => v.vak === vak && v.eigenaar !== eigenaar);
+
+/** De vloot waarmee hier gevochten wordt: niet in de Dokring en niet op een Safe Haven (§11). */
+export const tegenstanderOp = (tafel: Tafel, vak: number, eigenaar: string | null) =>
+  laagVan(vak) === 1 || isSafeHaven(tafel, vak) ? undefined : vijandOp(tafel, vak, eigenaar);
+
+/** Een vijandelijk vak kun je niet passeren, behalve in de Dokring (§11, Blokkades). */
+const geblokkeerd = (tafel: Tafel, vak: number, eigenaar: string | null) => laagVan(vak) > 1 && vijandOp(tafel, vak, eigenaar) !== undefined;
+
+/** Twee eigen vloten op één vak mag alleen in de Dokring (§11). */
+export const eigenVlootOp = (tafel: Tafel, vloot: Vloot, vak: number) =>
+  laagVan(vak) > 1 && tafel.staat.vloten.some((v) => v.id !== vloot.id && v.eigenaar === vloot.eigenaar && v.vak === vak);
+
+export function reach(tafel: Tafel, speler: string): 1 | 2 | 3 {
+  const { T, D } = tafel.familie(speler).sporen;
+  return T >= 6 && D >= 4 ? 3 : T >= 3 && D >= 2 ? 2 : 1;
+}
+
+export function vlootlimiet(tafel: Tafel, speler: string): number {
+  const { sporen, acties } = tafel.familie(speler);
+  const trap = [[3, 2], [6, 4], [8, 7], [10, 10]] as const;
+  const extra = acties.includes("deep-space-integratie") ? 1 : 0;
+  return Math.min(MAX_VLOTEN, 1 + trap.filter(([I, D]) => sporen.I >= I && sporen.D >= D).length + extra);
+}
+
+/** Alle vakjes waar een vloot van deze speler binnen dit aantal stappen kan eindigen, met de kortste afstand. */
+export function bereik(tafel: Tafel, vloot: Vloot, stappen: number): Map<Plek, number> {
+  const diepste = reach(tafel, vloot.eigenaar!);
+  const afstand = new Map<Plek, number>();
+  let rand: number[] = [];
+  const bezoek = (vak: number, stap: number, volgende: number[]) => {
+    if (vak === vloot.vak || afstand.has(vak) || laagVan(vak) > diepste) return;
+    afstand.set(vak, stap);
+    if (!geblokkeerd(tafel, vak, vloot.eigenaar)) volgende.push(vak);
+  };
+  for (let stap = 1; stap <= stappen; stap++) {
+    const volgende: number[] = [];
+    if (vloot.vak === null && stap === 1) for (const vak of DOKRING) bezoek(vak, stap, volgende);
+    for (const van of stap === 1 && vloot.vak !== null ? [vloot.vak] : rand) {
+      // De basis is alleen vanuit de Dokring bereikbaar, met één stap.
+      if (vloot.vak !== null && laagVan(van) === 1 && !afstand.has("basis")) afstand.set("basis", stap);
+      for (const { vak, richting } of buren(van)) if (verbonden(tafel, van, vak, richting)) bezoek(vak, stap, volgende);
+    }
+    rand = volgende;
+  }
+  return afstand;
+}
+
+/** Terugtrekken: elke stap naar de rij eronder, via ontdekte vakjes en actieve hyperlanes (§11). */
+export function terugwegen(tafel: Tafel, vloot: Vloot, stappen: number): Map<number, number> {
+  const uit = new Map<number, number>();
+  let rand = [vloot.vak!];
+  for (let stap = 1; stap <= stappen; stap++) {
+    const volgende: number[] = [];
+    for (const van of rand) {
+      for (const { vak, richting } of buren(van)) {
+        if (STAPPEN[richting].rij !== -1 || uit.has(vak)) continue;
+        if (!kaartOp(tafel, vak) || !verbonden(tafel, van, vak, richting)) continue;
+        uit.set(vak, stap);
+        if (!geblokkeerd(tafel, vak, vloot.eigenaar)) volgende.push(vak);
+      }
+    }
+    rand = volgende;
+  }
+  for (const vak of [...uit.keys()]) if (eigenVlootOp(tafel, vloot, vak)) uit.delete(vak);
+  return new Map([...uit].sort(([a], [b]) => a - b));
+}
+
+export function maakSchip(tafel: Tafel, waarden: string): Schip {
+  const [aanval, verdediging] = waarden.split("-").map(Number);
+  return { id: `S${tafel.staat.teller++}`, aanval: aanval!, verdediging: verdediging!, schade: 0 };
+}
+
+export function maakVloot(tafel: Tafel, eigenaar: string | null, vak: number, schepen: Schip[], tot: number | null = null): Vloot {
+  const s = tafel.staat;
+  const vloot: Vloot = { id: `V${s.teller++}`, eigenaar, vak, aankomst: s.teller++, tot, schepen };
+  s.vloten.push(vloot);
+  return vloot;
+}
+
+export function verwijderVloot(tafel: Tafel, id: string): void {
+  tafel.staat.vloten = tafel.staat.vloten.filter((v) => v.id !== id);
+}
+
+/** Zoals een speler een vakje noemt: rij 1 is de Dokring. */
+export function noem(plek: Plek): string {
+  if (plek === "basis") return "de basis";
+  const rij = Math.floor(plek / BREEDTE) + 1;
+  return `${rij === 1 ? "de Dokring" : `rij ${rij}`}, vakje ${(plek % BREEDTE) + 1}`;
+}

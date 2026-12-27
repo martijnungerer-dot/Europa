@@ -1,0 +1,680 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import type { Keuze, Staat, Zet } from "../src/staat.ts";
+import { Partij } from "../src/partij.ts";
+import { beantwoord, begin, doe, HALDEN, inhoud, LINDQVIST, MAREK, motor, ORSINI, pas, SARRA } from "./hulp.ts";
+
+/** Vakje op rij 1 (Dokring) t/m 6 en kolom 1 t/m 3. */
+const vak = (rij: number, kolom: number) => (rij - 1) * 3 + kolom - 1;
+
+function leg(s: Staat, plek: number, kaart: string, gedraaid = false): void {
+  for (const laag of ["2", "3"] as const) s.laagdecks[laag] = s.laagdecks[laag].filter((k) => k !== kaart);
+  s.grid[plek] = { kaart, gedraaid, bezetter: null, ingenomen: [], verkend: null };
+}
+
+/** Zet een vloot neer; schepen als "2-1". Geeft het ID van de vloot. */
+function vloot(s: Staat, eigenaar: string | null, plek: number | null, ...schepen: string[]): string {
+  const id = `V${s.teller++}`;
+  s.vloten.push({
+    id,
+    eigenaar,
+    vak: plek,
+    aankomst: s.teller++,
+    tot: null,
+    schepen: schepen.map((waarden) => {
+      const [aanval, verdediging] = waarden.split("-").map(Number);
+      return { id: `S${s.teller++}`, aanval: aanval!, verdediging: verdediging!, schade: 0 };
+    }),
+  });
+  return id;
+}
+
+function sporen(s: Staat, speler: string, T: number, D: number, I = 0): void {
+  Object.assign(s.families[speler]!.sporen, { T, D, I });
+}
+const van = (s: Staat, id: string) => s.vloten.find((v) => v.id === id);
+const ga = (s: Staat, id: string, doel: number | "basis") =>
+  motor.doe(s, { soort: "beweeg", speler: s.beurt!.speler, vloot: id, doel }).staat;
+const antwoord = (s: Staat, keuze: Keuze) => motor.doe(s, { soort: "antwoord", speler: s.vraag!.speler, keuze }).staat;
+const reden = (s: Staat, zet: Zet) => {
+  try {
+    motor.doe(s, zet);
+    return null;
+  } catch (fout) {
+    return (fout as Error).message;
+  }
+};
+const beweegReden = (s: Staat, id: string, doel: number | "basis") =>
+  reden(s, { soort: "beweeg", speler: s.beurt!.speler, vloot: id, doel });
+
+/** Een beurt zonder gevolgen: geen events en een verval dat niets doet. */
+function stil(s: Staat): Staat {
+  s.tijdlijn = [];
+  s.lijn[8] = "OK-smokkelaarsloods";
+  return pas(s).staat;
+}
+
+/** Laat de rest van de generatie voorbijgaan en stop bij de eerste vraag van deze soort, of bij de volgende beurt. */
+function totVraag(s: Staat, soort: string): Staat {
+  s.pot = 60;
+  while (s.beurt) s = stil(s);
+  while (s.vraag && s.vraag.soort !== soort) s = antwoord(s, s.vraag.opties.includes("pas") ? "pas" : s.vraag.opties[0]!);
+  return s;
+}
+
+/** Speelt één statusfase en geeft de staat aan het begin van de volgende biedfase. */
+function volgendeGeneratie(s: Staat, kies?: (s: Staat) => Keuze): Staat {
+  s.pot = 60;
+  while (s.beurt) s = stil(s);
+  return beantwoord(s, kies ?? ((x) => (x.vraag!.opties.includes("pas") ? "pas" : x.vraag!.soort === "toezegging" ? { geld: 0 } : x.vraag!.opties[0]!)));
+}
+
+test("§11 opzet: 18 vakjes, 3 van de 5 Dokringkaarten, laagdecks zonder wetkaarten", () => {
+  const s = begin();
+  assert.equal(s.grid.length, 18);
+  assert.ok(s.grid.slice(0, 3).every((v) => inhoud.hemellichamen.get(v.kaart!)!.laag === 1));
+  assert.ok(s.grid.slice(3).every((v) => v.kaart === null));
+  assert.deepEqual([s.laagdecks["2"].length, s.laagdecks["3"].length], [20, 12]);
+  assert.deepEqual(s.vloten, []);
+});
+
+test("data: elk hemellichaam is leesbaar; alleen het technologiefiche van Labowrak Praxidike blijft open", () => {
+  const open = [...inhoud.hemellichamen.values()].filter((h) => h.open.length > 0).map((h) => h.id);
+  assert.deepEqual(open, ["H2-13"]);
+  assert.equal([...inhoud.hemellichamen.values()].filter((h) => h.bonus).length, 6);
+});
+
+test("§4: Huis Marek begint met een schip naar keuze in de Dokring", () => {
+  const s = begin([MAREK, ORSINI, HALDEN]);
+  assert.equal(s.vloten.length, 1);
+  assert.equal(s.vloten[0]!.eigenaar, MAREK);
+  assert.ok(s.vloten[0]!.vak! < 3);
+  assert.equal(s.vloten[0]!.schepen.length, 1);
+});
+
+test("§11 Scheepswerf: tot 3 schepen voor één vloot, met de gridactie en niet met de hoofdactie", () => {
+  let s = begin();
+  s.families[ORSINI]!.materialen = 5;
+  const koop = (aantal: number): Zet => ({ soort: "scheepswerf", speler: ORSINI, vloot: "nieuw", vak: 1, koop: Array(aantal).fill("2-2"), terug: [] });
+  assert.match(reden(s, koop(4))!, /3 schepen/);
+  s = doe(s, koop(3));
+  const f = s.families[ORSINI]!;
+  assert.deepEqual([f.geld, f.materialen], [22 - 12, 2]);
+  assert.deepEqual([s.vloten[0]!.vak, s.vloten[0]!.schepen.length], [1, 3]);
+  assert.deepEqual([s.beurt!.hoofdacties, s.beurt!.gridacties], [1, 0]);
+  assert.match(reden(s, koop(1))!, /gridactie/);
+});
+
+test("§11 vlootlimiet: een 2e vloot vraagt I ≥ 3 en D ≥ 2; Deep Space Integratie geeft er één extra", () => {
+  const s = begin();
+  vloot(s, ORSINI, 0, "2-1");
+  const koop: Zet = { soort: "scheepswerf", speler: ORSINI, vloot: "nieuw", vak: 0, koop: ["1-2"], terug: [] };
+  assert.match(reden(s, koop)!, /1 vloot/);
+  s.families[ORSINI]!.acties.push("deep-space-integratie");
+  assert.equal(reden(s, koop), null);
+  s.families[ORSINI]!.acties = [];
+  sporen(s, ORSINI, 1, 2, 3);
+  assert.equal(reden(s, koop), null);
+});
+
+test("§11: vervalt de extra vloot, dan kiest de speler welke schepen naar de Scheepswerf gaan; terughalen is gratis", () => {
+  let s = begin();
+  const a = vloot(s, ORSINI, null, "2-1");
+  const b = vloot(s, ORSINI, null, "1-2");
+  s.families[ORSINI]!.acties.push("deep-space-integratie");
+  s = totVraag(s, "vloot-weg");
+  assert.deepEqual([s.vraag!.speler, s.vraag!.opties], [ORSINI, [a, b]]);
+  s = antwoord(s, b);
+  assert.equal(van(s, b), undefined);
+  const schip = s.families[ORSINI]!.werf[0]!;
+  assert.deepEqual([schip.aanval, schip.verdediging], [1, 2]);
+  s = beantwoord(s, (x) => (x.vraag!.opties.includes("pas") ? "pas" : x.vraag!.opties[0]!));
+  while (s.beurt!.speler !== ORSINI) s = pas(s).staat;
+  van(s, a)!.vak = 0;
+  const geld = s.families[ORSINI]!.geld;
+  s = doe(s, { soort: "scheepswerf", speler: ORSINI, vloot: a, vak: null, koop: [], terug: [schip.id] });
+  assert.equal(van(s, a)!.schepen.length, 2);
+  assert.deepEqual([s.families[ORSINI]!.werf.length, s.families[ORSINI]!.geld], [0, geld]);
+});
+
+test("§11 bewegen: één stap vanuit de basis naar de Dokring; laag 2 vraagt Reach 2", () => {
+  let s = begin();
+  const v = vloot(s, ORSINI, null, "2-1");
+  assert.match(beweegReden(s, v, vak(2, 1))!, /Reach/);
+  assert.match(beweegReden(s, v, "basis")!, /al/);
+  s = ga(s, v, vak(1, 2));
+  assert.equal(van(s, v)!.vak, 1);
+  assert.match(beweegReden(s, v, 0)!, /gridactie/);
+});
+
+test("§11 snelheid: basis 1; de ability van de Prospecteerders geeft één gridactie per biedfase +1", () => {
+  let s = begin();
+  sporen(s, ORSINI, 3, 2);
+  const v = vloot(s, ORSINI, null, "2-1");
+  assert.match(beweegReden(s, v, vak(2, 1))!, /1 stap/);
+  s.families[ORSINI]!.abilities.push("FA-prospecteerders");
+  s = doe(s, { soort: "snelheid", speler: ORSINI, bron: "FA-prospecteerders" });
+  assert.equal(reden(s, { soort: "snelheid", speler: ORSINI, bron: "FA-prospecteerders" }) === null, false);
+  assert.equal(beweegReden(s, v, vak(2, 1)), null);
+  assert.equal(van(ga(s, v, vak(2, 1)), v)!.vak, vak(2, 1));
+});
+
+test("§4: Huis Marek mag één keer per spel +1 snelheid gebruiken", () => {
+  let s = begin([MAREK, ORSINI, HALDEN]);
+  const zet: Zet = { soort: "snelheid", speler: MAREK, bron: "familiebord" };
+  s = doe(s, zet);
+  assert.equal(s.beurt!.snelheid, 1);
+  assert.notEqual(reden(s, zet), null);
+  s = volgendeGeneratie(s);
+  while (s.beurt!.speler !== MAREK) s = pas(s).staat;
+  assert.notEqual(reden(s, zet), null);
+  assert.match(reden(begin(), { soort: "snelheid", speler: ORSINI, bron: "familiebord" })!, /familiebord/i);
+});
+
+test("§11 hyperlanes: beide kaarten moeten aansluiten; een halve slag draait de lanes mee", () => {
+  const s = begin();
+  sporen(s, ORSINI, 6, 4);
+  const v = vloot(s, ORSINI, vak(3, 2), "2-1");
+  leg(s, vak(3, 2), "H2-02"); // alle 8
+  leg(s, vak(4, 2), "H3-03"); // alleen Z
+  leg(s, vak(4, 1), "H3-04"); // Z, ZW, ZO
+  assert.equal(beweegReden(s, v, vak(4, 2)), null);
+  assert.equal(beweegReden(s, v, vak(4, 1)), null, "ZO wijst naar rij 3, kolom 2");
+  leg(s, vak(4, 2), "H3-03", true); // nu alleen N
+  assert.match(beweegReden(s, v, vak(4, 2))!, /hyperlane/);
+});
+
+test("§11 blokkade: een vak met een vijandelijke vloot kun je niet passeren, een eigen vloot wel", () => {
+  const s = begin();
+  sporen(s, ORSINI, 3, 2, 3);
+  s.beurt!.snelheid = 1;
+  const v = vloot(s, ORSINI, vak(2, 1), "2-1");
+  // Sluit alle wegen naar rij 3 kolom 3 af, behalve via rij 2 kolom 2.
+  const midden = vloot(s, HALDEN, vak(2, 2), "1-2");
+  const boven = vloot(s, HALDEN, vak(3, 2), "1-2");
+  assert.match(beweegReden(s, v, vak(3, 3))!, /bereikbaar/);
+  van(s, midden)!.eigenaar = ORSINI;
+  assert.equal(beweegReden(s, v, vak(3, 3)), null);
+  assert.match(beweegReden(s, v, vak(2, 2))!, /eigen vloot/);
+  assert.ok(boven);
+});
+
+test("§11 ontdekken: trek de bovenste kaart, kies de stand; het vakje daarna heeft die kaart", () => {
+  let s = begin();
+  sporen(s, ORSINI, 3, 2);
+  s.laagdecks["2"] = ["H2-01", ...s.laagdecks["2"].filter((k) => k !== "H2-01")];
+  const v = vloot(s, ORSINI, 0, "2-1");
+  s = ga(s, v, vak(2, 1));
+  assert.deepEqual([s.vraag!.soort, s.vraag!.opties], ["ontdek", ["niet ontdekken", "ontdekken"]]);
+  assert.equal(antwoord(s, "niet ontdekken").grid[vak(2, 1)]!.kaart, null);
+  const uit = motor.doe(s, { soort: "antwoord", speler: ORSINI, keuze: "ontdekken" });
+  assert.ok(uit.onthuld);
+  assert.deepEqual(uit.staat.vraag!.opties, ["rechtop", "gedraaid"]);
+  s = antwoord(uit.staat, "gedraaid");
+  assert.deepEqual([s.grid[vak(2, 1)]!.kaart, s.grid[vak(2, 1)]!.gedraaid], ["H2-01", true]);
+  assert.equal(s.beurt!.speler, ORSINI);
+});
+
+test("§11: bij het maximum van een laag kun je niet ontdekken (N + 2 in laag 2)", () => {
+  let s = begin([ORSINI, HALDEN, LINDQVIST]);
+  sporen(s, ORSINI, 3, 2);
+  ["H2-01", "H2-02", "H2-03", "H2-04", "H2-05"].forEach((k, i) => leg(s, 4 + i, k));
+  const v = vloot(s, ORSINI, 0, "2-1");
+  s = ga(s, v, vak(2, 1));
+  assert.equal(s.vraag, null);
+});
+
+test("§11, §14 non-kaart Verdwaalde koerier: het vakje blijft leeg en plek 9 valt meteen", () => {
+  let s = begin();
+  sporen(s, ORSINI, 3, 2);
+  s.laagdecks["2"] = ["N2-01", ...s.laagdecks["2"].filter((k) => k !== "N2-01")];
+  const lijn = [...s.lijn];
+  const v = vloot(s, ORSINI, 0, "2-1");
+  s = beantwoord(ga(s, v, vak(2, 1)), (x) => (x.vraag!.soort === "ontdek" ? "ontdekken" : x.vraag!.opties[0]!));
+  assert.equal(s.grid[vak(2, 1)]!.kaart, null);
+  assert.equal(s.lijn.length, 9);
+  assert.ok(!s.lijn.includes(lijn[8]!));
+});
+
+test("§14 non-kaart Noodsignaal: een kaart van het hoogste fasedeck van deze generatie, achter het actieve event", () => {
+  let s = begin();
+  sporen(s, ORSINI, 6, 4);
+  s.generatie = 2;
+  s.laagdecks["3"] = ["N3-01", ...s.laagdecks["3"].filter((k) => k !== "N3-01")];
+  const verwacht = s.eventdecks["Fase II"]![0]!;
+  const v = vloot(s, ORSINI, vak(3, 1), "2-1");
+  s = beantwoord(ga(s, v, vak(4, 1)), () => "ontdekken");
+  assert.equal(s.tijdlijn[1]!.kaart, verwacht);
+});
+
+/** Een gevecht op rij 2, kolom 2, met Orsini als aanvaller vanuit de Dokring. */
+function gevecht(aanval: string[], verdediging: string[], pas: (s: Staat) => void = () => {}) {
+  const s = begin();
+  for (const f of [ORSINI, HALDEN]) sporen(s, f, 3, 2);
+  leg(s, vak(2, 2), "H2-02");
+  const a = vloot(s, ORSINI, 1, ...aanval);
+  const v = vloot(s, HALDEN, vak(2, 2), ...verdediging);
+  pas(s);
+  return { s: ga(s, a, vak(2, 2)), a, v };
+}
+
+test("§11 gevecht: het voorbeeld uit de regels (2-1 en 2-2 tegen twee keer 1-2)", () => {
+  const uit = gevecht(["2-1", "2-2"], ["1-2", "1-2"]);
+  let { s } = uit;
+  assert.deepEqual([s.vraag!.soort, s.vraag!.speler], ["schade", ORSINI]);
+  const [klein, groot] = van(s, uit.a)!.schepen;
+  s = antwoord(s, { schade: { [klein!.id]: 1, [groot!.id]: 1 } });
+  assert.equal(van(s, uit.v), undefined);
+  assert.deepEqual(van(s, uit.a)!.schepen.map((x) => [x.aanval, x.verdediging, x.schade]), [[2, 2, 1]]);
+  assert.equal(van(s, uit.a)!.vak, vak(2, 2));
+  assert.equal(s.gevecht, null);
+});
+
+test("§11 geen overkill: een schip krijgt nooit meer schade dan nodig om te sneuvelen", () => {
+  const { s, v } = gevecht(["2-2", "1-2"], ["1-2", "1-2"]);
+  // De verdediger krijgt 3 schade: 2 + 1; gelijke schepen geven geen dubbele keuze, dus dat gaat vanzelf.
+  assert.equal(s.vraag!.speler, ORSINI);
+  assert.ok(s.vraag!.opties.every((o) => typeof o === "object" && "schade" in o && Object.values(o.schade).every((n) => n <= 2)));
+  assert.ok(van(s, v));
+});
+
+test("§11: sneuvelen beide vloten in dezelfde ronde, dan blijft het vak leeg", () => {
+  const { s } = gevecht(["2-1"], ["2-1"]);
+  assert.deepEqual(s.vloten, []);
+  assert.equal(s.vraag, null);
+  assert.equal(s.beurt!.speler, ORSINI);
+});
+
+test("§11: doodt de aanvaller niets, dan moet hij terug, via een ontdekt vak in de rij eronder", () => {
+  const { s, a, v } = gevecht(["1-2"], ["1-2"]);
+  assert.deepEqual([s.vraag!.soort, s.vraag!.speler, s.vraag!.opties], ["terugtocht", ORSINI, [0, 1, 2].map((plek) => ({ vak: plek }))]);
+  const na = antwoord(s, { vak: 0 });
+  assert.equal(van(na, a)!.vak, 0);
+  assert.equal(van(na, a)!.schepen[0]!.schade, 1, "schade blijft liggen");
+  assert.equal(van(na, v)!.vak, vak(2, 2));
+});
+
+test("§11: een leeg vakje is geen weg terug; dan gaat het gevecht door tot een kant op is", () => {
+  let s = begin();
+  for (const f of [ORSINI, HALDEN]) sporen(s, f, 3, 2);
+  const a = vloot(s, ORSINI, vak(2, 2), "1-2");
+  const v = vloot(s, HALDEN, vak(3, 2), "1-2");
+  s = ga(s, a, vak(3, 2)); // rij 2 is niet ontdekt
+  assert.deepEqual([van(s, a), van(s, v)], [undefined, undefined]);
+});
+
+test("§11: eerst zegt de aanvaller of hij terugtrekt, daarna de verdediger; anders volgt een ronde", () => {
+  const { s, a, v } = gevecht(["2-2", "1-2"], ["1-2", "1-2"]);
+  const klein = van(s, a)!.schepen[1]!.id;
+  const groot = van(s, a)!.schepen[0]!.id;
+  let na = antwoord(s, { schade: { [groot]: 1, [klein]: 1 } });
+  assert.deepEqual([na.vraag!.soort, na.vraag!.speler, na.vraag!.opties[0]], ["terugtocht", ORSINI, "doorvechten"]);
+  na = antwoord(na, "doorvechten");
+  assert.deepEqual([na.vraag!.soort, na.vraag!.speler], ["terugtocht", HALDEN]);
+  const weg = antwoord(na, { vak: 2 });
+  assert.equal(van(weg, v)!.vak, 2);
+  assert.equal(van(weg, a)!.vak, vak(2, 2));
+  const door = beantwoord(antwoord(na, "doorvechten"));
+  assert.equal(van(door, v), undefined);
+});
+
+test("§11 cascade: terugtrekken op een vijand geeft een nieuw gevecht zonder extra stappen", () => {
+  let s = begin();
+  for (const f of [ORSINI, HALDEN, LINDQVIST]) sporen(s, f, 3, 2);
+  leg(s, vak(2, 2), "H2-02");
+  leg(s, vak(3, 2), "H2-06");
+  const a = vloot(s, ORSINI, vak(3, 1), "1-2");
+  const v = vloot(s, HALDEN, vak(3, 2), "1-2");
+  const derde = vloot(s, LINDQVIST, vak(2, 2), "2-1");
+  s = ga(s, a, vak(3, 2)); // niets gedood; de enige weg terug leidt naar Lindqvist
+  assert.deepEqual([van(s, a), van(s, derde)], [undefined, undefined], "schade 1 + 2 doodt de 1-2, en 1 doodt de 2-1");
+  assert.equal(van(s, v)!.vak, vak(3, 2));
+  assert.equal(s.gevecht, null);
+});
+
+test("§11 doorbraak: na winst mag de vloot met de resterende stappen door", () => {
+  const { s, a } = gevecht(["2-2", "2-2"], ["1-2"], (x) => (x.beurt!.snelheid = 1));
+  const na = s.vraag!.soort === "schade" ? antwoord(s, s.vraag!.opties[0]!) : s;
+  assert.equal(na.vraag!.soort, "doorbraak");
+  assert.equal(na.vraag!.opties[0], "blijven");
+  const door = antwoord(na, { vak: vak(3, 3) });
+  assert.equal(van(door, a)!.vak, vak(3, 3));
+  assert.equal(door.vraag!.soort, "ontdek");
+});
+
+test("§11: in een gevecht na een doorbraak trekt de vloot terug met haar volle snelheid", () => {
+  const { s } = gevecht(["2-2", "2-2"], ["1-2"], (x) => {
+    x.beurt!.snelheid = 1;
+    leg(x, vak(3, 2), "H2-06");
+    vloot(x, LINDQVIST, vak(3, 2), "1-3", "1-3");
+  });
+  assert.equal(s.vraag!.soort, "doorbraak");
+  const na = antwoord(s, { vak: vak(3, 2) });
+  assert.deepEqual([na.gevecht!.vak, na.gevecht!.terug.aanvaller], [vak(3, 2), 2]);
+});
+
+test("§11 Dokring en Safe Haven: geen gevechten", () => {
+  let s = begin();
+  sporen(s, ORSINI, 3, 2);
+  leg(s, vak(2, 1), "S2-01");
+  const a = vloot(s, ORSINI, 0, "2-2");
+  const v = vloot(s, HALDEN, vak(2, 1), "2-2");
+  s = ga(s, a, vak(2, 1));
+  assert.deepEqual([van(s, a)!.vak, van(s, v)!.vak], [vak(2, 1), vak(2, 1)]);
+  assert.equal(s.beurt!.hoofdacties, 2, "aankomst op een Safe Haven geeft een extra hoofdactie");
+});
+
+test("§11 Safe Haven: geen extra hoofdactie als er al een eigen vloot ligt", () => {
+  let s = begin();
+  sporen(s, ORSINI, 3, 2, 3);
+  leg(s, 0, "HD-05");
+  leg(s, 1, "HD-01");
+  const a = vloot(s, ORSINI, 1, "2-1");
+  assert.equal(ga(s, a, 0).beurt!.hoofdacties, 2);
+  vloot(s, ORSINI, 0, "2-1");
+  s = ga(s, a, 0);
+  assert.equal(s.beurt!.hoofdacties, 1);
+});
+
+test("§11 vloot wisselen: schepen ruilen tussen eigen vloten op aangrenzende vakken", () => {
+  let s = begin();
+  sporen(s, ORSINI, 3, 2, 3);
+  const a = vloot(s, ORSINI, 0, "2-1", "2-2");
+  const b = vloot(s, ORSINI, vak(2, 1), "1-2");
+  const ver = vloot(s, ORSINI, vak(3, 3), "1-2");
+  const [, groot] = van(s, a)!.schepen;
+  assert.match(reden(s, { soort: "vloot-wisselen", speler: ORSINI, van: a, naar: ver, geef: [groot!.id], neem: [] })!, /aangrenzend/);
+  s = doe(s, { soort: "vloot-wisselen", speler: ORSINI, van: a, naar: b, geef: [groot!.id], neem: [] });
+  assert.deepEqual([van(s, a)!.schepen.length, van(s, b)!.schepen.length], [1, 2]);
+  assert.equal(s.beurt!.gridacties, 0);
+});
+
+test("§11 herstel: een vloot in de basis herstelt één schip aan het begin van je beurt", () => {
+  let s = begin();
+  const v = vloot(s, HALDEN, null, "2-2", "1-2");
+  for (const schip of van(s, v)!.schepen) schip.schade = 1;
+  s = pas(s).staat;
+  assert.equal(s.beurt!.speler, HALDEN);
+  assert.deepEqual(van(s, v)!.schepen.map((x) => x.schade), [0, 1]);
+});
+
+test("§11 Dokring: wie het eerst aankwam claimt, en die vloot keert terug naar de basis", () => {
+  let s = begin();
+  leg(s, 0, "HD-02"); // 3 geld
+  leg(s, 1, "HD-05");
+  const eerste = vloot(s, HALDEN, 0, "2-1");
+  const tweede = vloot(s, ORSINI, 0, "2-1");
+  s = totVraag(s, "terugkeer");
+  assert.equal(van(s, eerste)!.vak, null);
+  assert.equal(van(s, tweede)!.vak, 0);
+  assert.equal(s.grid[0]!.kaart, "HD-02");
+  assert.equal(s.families[HALDEN]!.geld - 18, 3);
+});
+
+test("§11 laag 2: inname geeft kaart, VP en 2 geld pot; bezetting 2 geld, VP en 1 geld pot; VP bij inname één keer", () => {
+  let s = begin();
+  sporen(s, HALDEN, 3, 2);
+  leg(s, vak(2, 1), "H2-02"); // 2 materialen, 1 VP
+  const v = vloot(s, HALDEN, vak(2, 1), "2-1");
+  const stand = (x: Staat) => [x.families[HALDEN]!.materialen, x.families[HALDEN]!.geld, x.families[HALDEN]!.vp];
+  s = volgendeGeneratie(s, (x) => (x.vraag!.opties.includes("pas") ? "pas" : x.vraag!.opties[0]!));
+  assert.deepEqual(stand(s), [6, 18, 1]);
+  assert.equal(van(s, v)!.vak, vak(2, 1), "de vloot blijft staan");
+  s = volgendeGeneratie(s);
+  assert.deepEqual(stand(s), [6, 20, 2]);
+  const thuis = van(s, v)!;
+  thuis.vak = null;
+  s = volgendeGeneratie(s);
+  assert.equal(s.grid[vak(2, 1)]!.bezetter, null);
+  van(s, v)!.vak = vak(2, 1);
+  s = volgendeGeneratie(s);
+  assert.deepEqual(stand(s), [8, 20, 2], "opnieuw ingenomen: wel de kaart, niet opnieuw de VP");
+});
+
+test("§11, §12: de potwaarde gaat bij inname naar de pot", () => {
+  const pot = (metVloot: boolean) => {
+    const s = begin();
+    leg(s, vak(2, 1), "H2-02");
+    if (metVloot) vloot(s, HALDEN, vak(2, 1), "2-1");
+    return volgendeGeneratie(s).pot;
+  };
+  assert.equal(pot(true) - pot(false), 2);
+});
+
+test("§11 laag 3, bonussen: een extra gridactie in ronde 1 en een factiebod van 1 zonder hoofdactie", () => {
+  let s = begin();
+  leg(s, vak(4, 1), "H3-03");
+  leg(s, vak(4, 3), "H3-02");
+  vloot(s, ORSINI, vak(4, 1), "2-1");
+  vloot(s, HALDEN, vak(4, 3), "2-1");
+  s = volgendeGeneratie(s);
+  assert.equal(s.families[ORSINI]!.vp, 3);
+  while (s.beurt!.speler !== ORSINI) s = pas(s).staat;
+  assert.equal(s.beurt!.gridacties, 2);
+  while ((s.beurt!.speler as string) !== HALDEN) s = pas(s).staat;
+  const bod: Zet = { soort: "bied", speler: HALDEN, factie: "FA-denktank", munt: 1, gratis: true };
+  s = doe(s, bod);
+  assert.equal(s.beurt!.hoofdacties, 1);
+  assert.notEqual(reden(s, bod), null);
+});
+
+test("§11 Safe Haven afkopen: samen betalen aan de pot, anders het verval", () => {
+  const opzet = () => {
+    const s = begin();
+    leg(s, vak(2, 2), "S2-02"); // Markt van Eukelade, 3 geld, verval: 1 materiaal per speler
+    return totVraag(s, "toezegging");
+  };
+  let s = opzet();
+  assert.equal(s.vraag!.speler, ORSINI);
+  const materialen = s.families[ORSINI]!.materialen;
+  let betaald = antwoord(s, { geld: 1 });
+  betaald = antwoord(betaald, { geld: 2 });
+  assert.notEqual(betaald.vraag?.soort, "toezegging");
+  assert.equal(betaald.grid[vak(2, 2)]!.kaart, null);
+  assert.equal(betaald.families[ORSINI]!.materialen, materialen);
+  assert.equal(betaald.families[ORSINI]!.geld, s.families[ORSINI]!.geld - 1);
+  s = antwoord(s, { geld: 1 });
+  while (s.vraag?.soort === "toezegging") s = antwoord(s, { geld: 0 });
+  assert.equal(s.families[ORSINI]!.materialen, materialen - 1);
+  assert.equal(s.grid[vak(2, 2)]!.kaart, null);
+});
+
+test("§11 Vrijplaats Mneme: het piratenschip 4-3 blijft tot het einde van de volgende generatie en blokkeert", () => {
+  let s = begin();
+  sporen(s, ORSINI, 3, 2);
+  leg(s, vak(2, 2), "S2-01");
+  s = volgendeGeneratie(s);
+  const piraat = s.vloten.find((v) => v.eigenaar === null)!;
+  assert.deepEqual([piraat.vak, piraat.schepen[0]!.aanval, piraat.schepen[0]!.verdediging], [vak(2, 2), 4, 3]);
+  while (s.beurt!.speler !== ORSINI) s = pas(s).staat;
+  const a = vloot(s, ORSINI, 1, "2-1", "2-1");
+  const na = beantwoord(ga(s, a, vak(2, 2)), (x) => (x.vraag!.opties.includes("niet ontdekken") ? "niet ontdekken" : x.vraag!.opties[0]!));
+  assert.equal(na.vloten.length, 0, "4 schade tegen 4 schade: allebei weg");
+  assert.equal(volgendeGeneratie(s).vloten.filter((x) => x.eigenaar === null).length, 0, "aan het einde van generatie 2 vertrekt de piraat");
+});
+
+test("§11 factiegebonden verval: zonder markering op die factie verliest de pot 3 geld", () => {
+  const pot = (kaart: string | null) => {
+    const s = begin();
+    if (kaart) leg(s, vak(2, 2), kaart);
+    return volgendeGeneratie(s).pot;
+  };
+  assert.equal(pot(null) - pot("S2-03"), 3);
+});
+
+test("§11 stap 9: vloten mogen gratis naar de basis en alle schade verdwijnt", () => {
+  let s = begin();
+  const v = vloot(s, ORSINI, vak(2, 1), "2-2");
+  van(s, v)!.schepen[0]!.schade = 1;
+  s = totVraag(s, "terugkeer");
+  assert.deepEqual([s.vraag!.speler, s.vraag!.opties], [ORSINI, ["klaar", v]]);
+  s = beantwoord(antwoord(s, v));
+  assert.equal(van(s, v)!.vak, null);
+  assert.equal(van(s, v)!.schepen[0]!.schade, 0);
+});
+
+test("§7 Verkenningsmissie: kies geheim een kaart, speel haar bij een ontdekking en krijg 1 VP extra bij de claim", () => {
+  let s = begin();
+  sporen(s, ORSINI, 3, 2);
+  s.families[ORSINI]!.acties.push("verkenningsmissie-2");
+  s.laagdecks["2"] = ["H2-04", "H2-02", ...s.laagdecks["2"].filter((k) => !["H2-04", "H2-02"].includes(k))];
+  const zet = (laag: 2 | 3): Zet => ({ soort: "verkenningsmissie", speler: ORSINI, missie: "verkenningsmissie-2", laag });
+  assert.match(reden(s, zet(3))!, /Reach/);
+  s = doe(s, zet(2));
+  assert.deepEqual(s.vraag!.opties, ["H2-04", "H2-02"]);
+  assert.doesNotMatch(JSON.stringify(motor.zicht(s, HALDEN)), /H2-04|H2-02/);
+  assert.match(JSON.stringify(motor.zicht(s, ORSINI)), /H2-04/);
+  s = antwoord(s, "H2-02");
+  assert.equal(s.laagdecks["2"][0], "H2-04");
+  assert.doesNotMatch(JSON.stringify(motor.zicht(s, HALDEN)), /H2-02/);
+  const v = vloot(s, ORSINI, 0, "2-1");
+  s = ga(s, v, vak(2, 1));
+  assert.deepEqual(s.vraag!.opties, ["niet ontdekken", "ontdekken", "H2-02"]);
+  assert.doesNotMatch(JSON.stringify(motor.zicht(s, HALDEN)), /H2-02/);
+  s = antwoord(s, "H2-02");
+  assert.equal(s.grid[vak(2, 1)]!.kaart, "H2-02");
+  s = volgendeGeneratie(s);
+  assert.equal(s.families[ORSINI]!.vp, 2);
+});
+
+test("een antwoord van een tegenstander in jouw beurt kun je niet meer terugdraaien", () => {
+  const partij = Partij.nieuw(motor, { zaad: "gevecht", families: [ORSINI, HALDEN, SARRA] });
+  while (partij.staat.vraag) partij.doe({ soort: "antwoord", speler: partij.staat.vraag.speler, keuze: partij.staat.vraag.opties[0]! });
+  const speler = partij.staat.beurt!.speler;
+  const ander = [ORSINI, HALDEN, SARRA].find((f) => f !== speler)!;
+  for (const f of [speler, ander]) sporen(partij.staat, f, 3, 2);
+  leg(partij.staat, vak(2, 2), "H2-02");
+  const a = vloot(partij.staat, speler, 1, "2-2", "1-2");
+  vloot(partij.staat, ander, vak(2, 2), "1-2", "1-2");
+  partij.doe({ soort: "beweeg", speler, vloot: a, doel: vak(2, 2) });
+  assert.equal(partij.kanOngedaan, true);
+  while (partij.staat.vraag!.speler === speler) {
+    const { opties } = partij.staat.vraag!;
+    partij.doe({ soort: "antwoord", speler, keuze: opties.includes("doorvechten") ? "doorvechten" : opties.at(-1)! });
+  }
+  partij.doe({ soort: "antwoord", speler: ander, keuze: partij.staat.vraag!.opties[0]! });
+  assert.equal(partij.kanOngedaan, false);
+});
+
+test("§11 terugtocht: alleen langs actieve hyperlanes, en niet naar een vak met een eigen vloot", () => {
+  const wegen = (kaart: string, eigen: boolean) => {
+    const s = begin();
+    for (const f of [ORSINI, HALDEN]) sporen(s, f, 6, 4, 3);
+    leg(s, vak(4, 2), kaart);
+    for (const [i, id] of ["H2-02", "H2-06", "S2-01"].entries()) leg(s, vak(3, i + 1), id);
+    if (eigen) vloot(s, ORSINI, vak(3, 1), "2-2");
+    const a = vloot(s, ORSINI, vak(3, 3), "1-2", "1-2");
+    vloot(s, HALDEN, vak(4, 2), "1-3");
+    return ga(s, a, vak(4, 2)).vraag!.opties;
+  };
+  const plekken = (...k: number[]) => k.map((kolom) => ({ vak: vak(3, kolom) }));
+  assert.deepEqual(wegen("H3-04", false), plekken(1, 2, 3)); // Z, ZW, ZO
+  assert.deepEqual(wegen("H3-04", true), plekken(2, 3));
+  assert.deepEqual(wegen("H3-06", false), plekken(2, 3)); // Z, ZO
+});
+
+test("§11: vijf vloten is het maximum, ook met Deep Space Integratie", () => {
+  const s = begin();
+  sporen(s, ORSINI, 1, 10, 10);
+  s.families[ORSINI]!.acties.push("deep-space-integratie");
+  for (let i = 0; i < 5; i++) vloot(s, ORSINI, null, "2-1");
+  assert.match(reden(s, { soort: "scheepswerf", speler: ORSINI, vloot: "nieuw", vak: 0, koop: ["2-1"], terug: [] })!, /5 vloten/);
+});
+
+test("§7: de extra VP van een Verkenningsmissie komt maar één keer", () => {
+  let s = begin();
+  leg(s, vak(2, 1), "H2-02");
+  s.grid[vak(2, 1)]!.verkend = ORSINI;
+  const v = vloot(s, ORSINI, vak(2, 1), "2-1");
+  s = volgendeGeneratie(s);
+  assert.equal(s.families[ORSINI]!.vp, 2);
+  s.grid[vak(2, 1)]!.bezetter = null; // alsof de vloot even weg was
+  s = volgendeGeneratie(s);
+  assert.equal(s.families[ORSINI]!.vp, 2);
+  assert.ok(van(s, v));
+});
+
+test("Safe Haven weg: één vloot blijft staan, meer vloten of een piraat sturen iedereen naar de basis (README, vraag 11)", () => {
+  const na = (kaart: string, ...families: string[]) => {
+    const s = begin();
+    leg(s, vak(2, 2), kaart);
+    const ids = families.map((f) => vloot(s, f, vak(2, 2), "2-1"));
+    const uit = volgendeGeneratie(s);
+    return ids.map((id) => van(uit, id)!.vak);
+  };
+  assert.deepEqual(na("S2-02", ORSINI), [vak(2, 2)]);
+  assert.deepEqual(na("S2-02", ORSINI, HALDEN), [null, null]);
+  assert.deepEqual(na("S2-01", ORSINI), [null]);
+});
+
+test("§11 Zwarte Markt van Kalyke: elke vloot daar verliest een schip naar keuze; Observatorium Herse kost de pot 5 geld", () => {
+  let s = begin();
+  leg(s, vak(4, 2), "S3-01");
+  const v = vloot(s, ORSINI, vak(4, 2), "2-1", "2-2");
+  const weg = van(s, v)!.schepen[0]!.id;
+  s = volgendeGeneratie(s, (x) => (x.vraag!.soort === "verlies-schip" ? weg : x.vraag!.opties.includes("pas") ? "pas" : x.vraag!.opties[0]!));
+  assert.deepEqual(van(s, v)!.schepen.map((x) => `${x.aanval}-${x.verdediging}`), ["2-2"]);
+  const pot = (kaart: string | null) => {
+    const x = begin();
+    if (kaart) leg(x, vak(4, 2), kaart);
+    return volgendeGeneratie(x).pot;
+  };
+  assert.equal(pot(null) - pot("S3-02"), 5);
+});
+
+test("§11, §12: bezetting geeft de pot 1 geld; laag 3 geeft 4 geld", () => {
+  const na = (bezet: boolean) => {
+    const s = begin();
+    leg(s, vak(4, 2), "H3-04");
+    if (bezet) {
+      vloot(s, HALDEN, vak(4, 2), "2-1");
+      s.grid[vak(4, 2)]!.bezetter = HALDEN;
+    }
+    return volgendeGeneratie(s);
+  };
+  const [met, zonder] = [na(true), na(false)];
+  assert.equal(met.pot - zonder.pot, 1);
+  assert.equal(met.families[HALDEN]!.geld - zonder.families[HALDEN]!.geld, 4);
+  assert.equal(met.families[HALDEN]!.vp, 3);
+});
+
+test("§11: in laag 3 liggen hooguit N + 5 kaarten", () => {
+  const s = begin([ORSINI, HALDEN, LINDQVIST]);
+  sporen(s, ORSINI, 6, 4);
+  const kaarten = ["H3-01", "H3-02", "H3-03", "H3-04", "H3-05", "H3-06", "S3-01", "S3-02"];
+  kaarten.forEach((k, i) => leg(s, 10 + i, k));
+  const v = vloot(s, ORSINI, vak(3, 1), "2-1");
+  assert.equal(ga(s, v, vak(4, 1)).vraag, null);
+});
+
+test("§11 Diepkern Sponde: één extra tegel kopen in stap 7", () => {
+  const s = begin();
+  leg(s, vak(4, 2), "H3-01");
+  vloot(s, ORSINI, vak(4, 2), "2-1");
+  Object.assign(s.families[ORSINI]!, { geld: 100, materialen: 50 });
+  const tegels = s.tegels.length;
+  const na = volgendeGeneratie(s, (x) => {
+    const { opties, speler, soort } = x.vraag!;
+    if (soort === "aanschaf") return speler === ORSINI ? opties.at(-1)! : "pas";
+    return opties[0]!;
+  });
+  assert.equal(na.tegels.length - tegels, 3);
+});
+
+test("§11 Kometenstaart Iocaste: twee verschillende tokens", () => {
+  let s = begin();
+  leg(s, vak(2, 2), "H2-14");
+  vloot(s, ORSINI, vak(2, 2), "2-1");
+  s = totVraag(s, "kies-token");
+  s = antwoord(s, "D");
+  assert.deepEqual([s.vraag!.soort, s.vraag!.opties], ["kies-token", ["G", "T", "I"]]);
+});
+
+test("§11: een ondergelopen Scheepswerf verkoopt niets, en een schip dat daar ligt herstelt in je beurt", () => {
+  let s = begin();
+  s.families[HALDEN]!.werf = [{ id: "S99", aanval: 2, verdediging: 2, schade: 1 }];
+  s = pas(s).staat;
+  assert.equal(s.families[HALDEN]!.werf[0]!.schade, 0);
+  s.tegels.find((t) => t.id === "IN-scheepswerf-l1")!.actief = false;
+  assert.match(reden(s, { soort: "scheepswerf", speler: HALDEN, vloot: "nieuw", vak: 0, koop: ["2-1"], terug: [] })!, /ondergelopen/);
+});

@@ -1,0 +1,160 @@
+import type { Baat } from "./opbrengst.ts";
+import { GENERATIES, type Tafel } from "./tafel.ts";
+
+/** Eén onderdeel van een factiebeloning (§7). */
+interface Onderdeel {
+  tekst: string;
+  baten?: Baat[];
+  actie?: string;
+  ability?: true;
+  /** Losse invloed die je betaalt. */
+  invloed?: number;
+  latereP?: number;
+}
+
+interface Beloning {
+  vast: Onderdeel[];
+  keuze?: { aantal: number; uit: Record<string, Onderdeel> };
+}
+
+const token = (spoor: "G" | "T" | "D" | "I", aantal: number): Baat => ({ soort: "token", spoor, aantal });
+const middel = (soort: "geld" | "materialen" | "invloed" | "invloedskaarten", aantal: number): Baat => ({ soort, aantal });
+const ABILITY: Onderdeel = { tekst: "de basis ability", ability: true };
+const actie = (id: string, tekst: string): Onderdeel => ({ tekst, actie: id });
+
+const CORPORATIE = {
+  direct: { tekst: "4 geld en 2 invloed", baten: [middel("geld", 4), middel("invloed", 2)] },
+  indirect: { tekst: "2 geldontwikkeling", baten: [token("G", 2)] },
+  actie: actie("corporatiekaart", "een Corporatiekaart plaatsen"),
+};
+const DENKTANK = {
+  direct: { tekst: "2 technologie- en 1 invloedontwikkeling", baten: [token("T", 2), token("I", 1)] },
+  indirect: { tekst: "1 invloed en 1 invloedskaart", baten: [middel("invloed", 1), middel("invloedskaarten", 1)] },
+};
+const DENKTANKACTIES = {
+  "technological-prowess": actie("technological-prowess", "Technological Prowess"),
+  "deep-space-integratie": actie("deep-space-integratie", "Deep Space Integratie"),
+};
+const VAKBOND: Onderdeel = { tekst: "Vrienden in de Vakbond: 3 invloed voor 1 tijdelijke P", invloed: 3, latereP: 1 };
+const GILDEACTIES = {
+  reparatie: actie("reparatie", "Reparatie"),
+  "versnelde-bouw": actie("versnelde-bouw", "Versnelde Bouw"),
+  "gerichte-brownout": actie("gerichte-brownout", "Gerichte Brownout"),
+  herstructurering: actie("herstructurering", "Herstructurering"),
+};
+
+export const BELONINGEN: Record<string, [Beloning, Beloning, Beloning]> = {
+  "FA-corporatie": [
+    { vast: [...Object.values(CORPORATIE), ABILITY] },
+    { vast: [], keuze: { aantal: 1, uit: { ...CORPORATIE, ability: ABILITY } } },
+    { vast: [ABILITY] },
+  ],
+  "FA-denktank": [
+    { vast: [...Object.values(DENKTANK), ABILITY], keuze: { aantal: 1, uit: DENKTANKACTIES } },
+    { vast: [], keuze: { aantal: 1, uit: { ...DENKTANK, ...DENKTANKACTIES, ability: ABILITY } } },
+    { vast: [ABILITY] },
+  ],
+  "FA-kolonistenraad": [
+    // De ability van deze factie is 1 tijdelijke P na de reset.
+    { vast: [{ ...ABILITY, latereP: 1 }, actie("europa-verenigd", "Europa Verenigd")] },
+    {
+      vast: [],
+      keuze: {
+        aantal: 1,
+        uit: {
+          "direct-en-indirect": { tekst: "1 invloed en 1 invloedontwikkeling", baten: [middel("invloed", 1), token("I", 1)] },
+          vakbond: VAKBOND,
+        },
+      },
+    },
+    { vast: [], keuze: { aantal: 1, uit: { invloed: { tekst: "1 invloed", baten: [middel("invloed", 1)] }, vakbond: VAKBOND } } },
+  ],
+  "FA-prospecteerders": [
+    {
+      vast: [
+        ABILITY,
+        { tekst: "2 geld en 2 materialen", baten: [middel("geld", 2), middel("materialen", 2)] },
+        { tekst: "1 Deep Space- en 1 technologieontwikkeling", baten: [token("D", 1), token("T", 1)] },
+        actie("verkenningsmissie-2", "Verkenningsmissie (2)"),
+      ],
+    },
+    {
+      vast: [ABILITY],
+      keuze: {
+        aantal: 1,
+        uit: {
+          "deep-space": { tekst: "1 Deep Space-ontwikkeling", baten: [token("D", 1)] },
+          "verkenningsmissie-1": actie("verkenningsmissie-1", "Verkenningsmissie (1)"),
+        },
+      },
+    },
+    { vast: [], keuze: { aantal: 1, uit: { geld: { tekst: "1 geldontwikkeling", baten: [token("G", 1)] }, ability: ABILITY } } },
+  ],
+  "FA-technisch-gilde": [
+    {
+      vast: [ABILITY, { tekst: "1 technologieontwikkeling en 1 invloedskaart", baten: [token("T", 1), middel("invloedskaarten", 1)] }],
+      keuze: { aantal: 3, uit: GILDEACTIES },
+    },
+    { vast: [ABILITY], keuze: { aantal: 1, uit: GILDEACTIES } },
+    { vast: [], keuze: { aantal: 1, uit: { invloed: { tekst: "1 invloed", baten: [middel("invloed", 1)] }, ability: ABILITY } } },
+  ],
+};
+
+/** Deze acties geven 1 VP; in generatie 5 is er geen biedfase meer en komt die direct (§7). */
+const VP_ACTIES = ["corporatiekaart", "verkenningsmissie-2"];
+
+/** Alle bieders op een factie, van hoog naar laag: totaalbod, invloed, beurtvolgorde (§6). */
+export function bieders(tafel: Tafel, factie: string): { speler: string; bod: number }[] {
+  const s = tafel.staat;
+  return s.beurtvolgorde
+    .map((speler) => {
+      const f = tafel.familie(speler);
+      const bod = f.biedingen.filter((b) => b.factie === factie).reduce((som, b) => som + b.munt, 0);
+      return { speler, bod, invloed: f.sporen.I + f.invloed };
+    })
+    .filter((f) => f.bod > 0)
+    .sort((a, b) => b.bod - a.bod || b.invloed - a.invloed)
+    .map(({ speler, bod }) => ({ speler, bod }));
+}
+
+/** Plaats 1 t/m 3. Een 2e plaats vraagt een bod van 3; met minder schuif je naar plaats 3 (§7). */
+export function plaatsen(volgorde: { speler: string; bod: number }[]): (string | null)[] {
+  const [eerste, tweede, derde] = volgorde;
+  if (tweede && tweede.bod < 3) return [eerste!.speler, null, tweede.speler];
+  return [eerste?.speler ?? null, tweede?.speler ?? null, derde?.speler ?? null];
+}
+
+function keerUit(tafel: Tafel, speler: string, factie: string, onderdeel: Onderdeel): void {
+  const familie = tafel.familie(speler);
+  familie.invloed -= onderdeel.invloed ?? 0;
+  familie.latereP += onderdeel.latereP ?? 0;
+  if (onderdeel.ability) familie.abilities.push(factie);
+  if (onderdeel.baten) tafel.geef(speler, onderdeel.baten, tafel.factie(factie));
+  else tafel.meld("factiebeloning", `${tafel.huis(speler)} krijgt van ${tafel.factie(factie)}: ${onderdeel.tekst}`, speler);
+  if (!onderdeel.actie) return;
+  if (tafel.staat.generatie < GENERATIES) familie.acties.push(onderdeel.actie);
+  else if (VP_ACTIES.includes(onderdeel.actie)) {
+    familie.vp += 1;
+    tafel.meld("vp", `${tafel.huis(speler)} krijgt 1 VP voor ${onderdeel.tekst}`, speler);
+  }
+}
+
+function combinaties(lijst: string[], aantal: number): string[][] {
+  if (aantal === 0) return [[]];
+  return lijst.flatMap((eerste, i) => combinaties(lijst.slice(i + 1), aantal - 1).map((rest) => [eerste, ...rest]));
+}
+
+export function beloon(tafel: Tafel, speler: string, factie: string, plaats: number): void {
+  const { vast, keuze } = BELONINGEN[factie]![plaats - 1]!;
+  if (keuze) {
+    const haalbaar = Object.keys(keuze.uit).filter((id) => (keuze.uit[id]!.invloed ?? 0) <= tafel.familie(speler).invloed);
+    const opties = combinaties(haalbaar, keuze.aantal).map((c) => c.join(" + "));
+    tafel.eerst({ doe: "factiekeuze", speler, factie, plaats, opties });
+  }
+  for (const onderdeel of vast) keerUit(tafel, speler, factie, onderdeel);
+}
+
+export function kiesBeloning(tafel: Tafel, speler: string, factie: string, plaats: number, keuze: string): void {
+  const { uit } = BELONINGEN[factie]![plaats - 1]!.keuze!;
+  for (const id of keuze.split(" + ")) keerUit(tafel, speler, factie, uit[id]!);
+}
