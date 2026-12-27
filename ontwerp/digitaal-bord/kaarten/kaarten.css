@@ -74,3 +74,11 @@ h3{margin:0;font:600 19px "Barlow Semi Condensed",sans-serif;color:#14202c;white
 .getal svg{overflow:visible;fill:#fff;stroke:#14202c;stroke-width:2.8;stroke-linejoin:round}
 .getal text{fill:#14202c;stroke:none;text-anchor:middle;font-family:"Barlow Semi Condensed",sans-serif;font-weight:700}
 .legenda .effect{width:84px;height:38px;flex:none}
+/* Verval: eerst wie bezoek krijgt, dan een dubbele punt en wat er gebeurt. De kleur van het vak zegt al dat het verval is. */
+.lot{align-items:stretch;flex-direction:column;gap:4px;padding:6px 9px 7px}.lot>div{flex:none}
+.wie{display:flex;align-items:center;gap:6px;color:#14202c}
+.wie .kaal{width:27px;height:27px}.wie .hex{width:30px;height:26px;padding:4px 6px}.wie .rond{width:27px;height:27px;padding:3px}
+.wie b{font-size:21px;line-height:1}
+.lot:not(:has(.regel)){flex-direction:row;flex-wrap:wrap;align-items:center;align-content:center;gap:4px 6px}
+.lot .rij{color:#14202c;gap:5px;font-size:21px}.rij .klein{font-size:16px;font-weight:600}
+.lot .rij:has(>:nth-child(7)){gap:3px;font-size:19px}.lot .rij:has(>:nth-child(7)) .kaal{width:25px;height:25px}.lot .rij:has(>:nth-child(7)) .klein{font-size:15px}

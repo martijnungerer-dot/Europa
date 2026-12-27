@@ -21,7 +21,7 @@ Beurtvolgorde wordt bepaald door invloed (invloedsspoor + ingezette invloed-reso
 Zie §6. GEWIJZIGD (31-10-2026) — was 7 rondes met 1 hoofdactie. Aan het einde van elke ronde gebeurt dit, in deze volgorde (GEWIJZIGD 24-12-2026, TESTBASELINE):
 
 1. **Tijdlijn** — de waarde van de actieve eventkaart vloeit in de gemeenschapspot, directe effecten worden uitgevoerd en de tijdlijn schuift één positie op.
-2. **Logés** — wie een logé heeft die elke ronde geld kost, betaalt (§14).
+2. **Ingetrokken personages** — wie een personage heeft dat elke ronde geld kost, betaalt dat; dit gaat vanzelf en kost geen actie (§14).
 3. **Verval** — de ontwikkelingskaart op plek 9 valt en doet zijn verval (§14).
 4. **Lijn** — alle ontwikkelingskaarten schuiven op en de lijn wordt vanaf plek 1 aangevuld tot 9.
 

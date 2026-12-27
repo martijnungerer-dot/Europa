@@ -2,6 +2,15 @@
 
 Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovenaan. Voorstellen die nog niet zijn bevestigd staan onder "Openstaande voorstellen".
 
+## 2026-12-27
+
+- **Infrastructuurtegels zijn liggend, 68 × 44 mm.** Dit is het mini-European-formaat uit de bordspecificatie van 8 juli 2026. Het vervangt de 50 × 50 mm uit het designsysteem van 20-12. Gekozen door Martijn via chat.
+- **Factiekaarten zijn liggend, 88 × 63 mm.** Zoals in de bordspecificatie van 8 juli 2026; het designsysteem van 20-12 zei staand. De beelden van de facties zijn liggend gemaakt. Gekozen door Martijn via chat.
+- **Beeld voor huizen, facties en infrastructuur.** Bouwstijl: gladde glazen koepels met gouden ribben. Een huis zie je van buiten, een factie van binnen en infrastructuur aan het werk. Hoe dieper het level, hoe donkerder het water, hoe groter het gebouw en hoe kleiner de mensen. Op elke infrastructuurtegel is in één oogopslag te zien wat het gebouw doet. De Corporatie is een kantoor, duidelijk anders dan de raadszaal van de Kolonistenraad. Eerst komen de huizen en facties, daarna de infrastructuur per level. Voorstel van Claude, akkoord van Martijn via chat; de wensen voor herkenbare functies en een kantoor voor de Corporatie zijn van Martijn zelf.
+- **Geen "logé" meer.** Een personage dat bij je intrekt, krijgt geen aparte naam. Op de kaart staat dat wegsturen een hoofdactie kost; het betalen gaat vanzelf. In de besluiten van 24-12-2026 hieronder heet zo'n personage nog een logé. Verwerkt in `data/ontwikkelingskaarten.csv`, §5, §6, §14, §18 en Bijlage C. Gekozen door Martijn via chat.
+- **Vervalvak in symbolen** (keuzes van Martijn, 24-12-2026, nu op alle ontwikkelingskaarten). Een pijl omhoog tot een streep is wie het verst staat, omlaag wie het minst ver staat. Na een dubbele punt volgt het effect. Geen apart vervalsymbool, want de kleur van het vak zegt het al. Zie `ontwerp/digitaal-bord/kaarttekst-in-symbolen.md`.
+- **Eén player aid, voor iedereen gelijk.** Elke speler krijgt een kaart met op de voorkant de beurt, het einde van de ronde en de kleuren op de kaarten, en op de achterkant de statusfase, Reach, vloten, inkomen en punten. Een personage bij je familie wegsturen staat niet op de player aid maar op de kaart zelf; het betalen ervoor gaat vanzelf. Uitwerking in `ontwerp/digitaal-bord/player-aid/`. Gekozen door Martijn via chat.
+
 ## 2026-12-24
 
 - **De Zwarte Kaper: alleen het Invloedspoor telt (TESTBASELINE).** Valt De Zwarte Kaper, dan kiest de speler die vooraan staat op het I-spoor waar het piratenschip komt. Eerder telde losse invloed mee. Zo werkt de kaart als de andere en klopt de zeshoek op de kaart. Dit vervangt op dit punt de regel van 22-12 en de zin "De tekst van De Zwarte Kaper blijft gelijk" hieronder. Verwerkt in §14, Bijlage C en `data/ontwikkelingskaarten.csv`. Gekozen door Martijn via chat.

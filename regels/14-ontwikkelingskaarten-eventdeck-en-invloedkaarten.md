@@ -74,13 +74,13 @@ Elke kaart op de lijn kent drie uitkomsten: **gekocht** (de koper krijgt het eff
 **Zo werkt het bezoek**
 
 - **De kaart ligt bij je** tot het einde van de generatie (statusfase stap 9), zodat niemand een effect voor later vergeet. Een kaart uit ronde 5 blijft de hele volgende generatie liggen. Is de kaart weg, dan vervalt een effect dat nog niet is gebruikt.
-- **Direct uitvoeren,** tenzij de kaart een later moment noemt ("je volgende …", "in de komende statusfase", "zet hem één keer in").
+- **Direct uitvoeren,** tenzij de kaart een later moment noemt ("je volgende …", "in de komende statusfase", "zet hem één keer in"). "Geen gridactie" op Kapitein Voss geldt alleen voor je eerstvolgende gridactie; daarna is het uitgewerkt.
 - **Kun je niet alles betalen,** dan geef je wat je hebt. Geld gaat naar de bank, tenzij de kaart "aan de pot" zegt.
 - **Bij een keuze** kiest de bezochte familie. Zij mag niets kiezen wat zij niet kan betalen; kan zij geen van beide betalen, dan geeft zij het geld dat zij heeft.
-- **Logés.** Trekt een rat bij je in, dan betaal je vanaf het einde van de volgende ronde elke ronde 1 geld. Hij blijft tot je hem met een hoofdactie wegstuurt of tot zijn kaart wordt opgeruimd. Je kunt meer logés tegelijk hebben; elke rat wegsturen kost een eigen hoofdactie.
+- **Intrekken.** Trekt een rat bij je in, dan betaal je vanaf het einde van de volgende ronde elke ronde 1 geld. Dat gaat vanzelf en kost geen actie. Hij blijft tot je hem met een hoofdactie wegstuurt of tot zijn kaart wordt opgeruimd. Er kunnen er meer tegelijk bij je zijn; elke rat wegsturen kost een eigen hoofdactie. Dat staat ook op de kaart.
 - **Doorsturen** (Verstekelingen en Handelsraad-lid). De Verstekelingen gaan naar de volgende familie in de beurtvolgorde; na de laatste begin je weer vooraan. Elke familie krijgt ze hooguit één keer aangeboden en betaalt 1 geld minder dan de vorige: 5, 4, 3, 2 (bij vijf families daarna 1). Vallen ze in ronde 5, dan komt de tijdelijke P in statusfase stap 9, na de reset. Het Handelsraad-lid mag je naar elke familie sturen die hem nog niet had; is die er niet, dan houd je hem.
 - **Premiejager Onyx** raakt de Politicus of Magnaat op de hoogste plek van de lijn. Die kaart gaat naar de aflegstapel zonder verval, daarna wordt de lijn aangevuld tot 9. Ligt er geen, dan mist Onyx.
-- **Rechter Sebe** gekocht: alle ratten slaan jouw familie deze generatie over, ook bij doorsturen en ook de ratten die iets geven. Logés die al bij je waren, blijven. De Zwarte Kaper bezoekt geen familie en valt hier dus buiten.
+- **Rechter Sebe** gekocht: alle ratten slaan jouw familie deze generatie over, ook bij doorsturen en ook de ratten die iets geven. Ratten die al bij je waren ingetrokken, blijven. De Zwarte Kaper bezoekt geen familie en valt hier dus buiten.
 - **Laatste ronde van het spel:** een verval dat pas na het spel zou werken, mist.
 
 **Verwachting** (simulatie van 8.000 partijen met 4 families, aanname: 1 tot 2 aankopen of afkopen per ronde): elke familie krijgt gemiddeld 1,2 keer bezoek per generatie, en in ongeveer 10% van de generaties krijgt één familie drie of meer nadelen. Over een hele partij scheelt het verval een familie gemiddeld hooguit ongeveer 4 geld. Alleen de playtest kan dit bevestigen.

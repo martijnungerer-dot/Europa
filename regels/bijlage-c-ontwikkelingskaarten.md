@@ -121,7 +121,7 @@ GEWIJZIGD (24-12-2026, Martijn via chat) — TESTBASELINE. Elk van de 51 persona
 | **Verstekelingen**, de vluchtelingen | Held | Minste beschikbare P | Neem ze op voor 5 geld en krijg 1 tijdelijke populatie, of stuur ze door. Elke volgende familie betaalt 1 geld minder (5, 4, 3, 2). Wil niemand ze, dan vertrekken ze. |
 | **Pioniersfamilie**, de goede buren | Held | G achteraan | Ze komen iets lenen. Verlies 1 materiaal. |
 | **Cryo-transport 'Aurora'**, de erfgenamen | Held | G achteraan | Krijg 3 geld. |
-| **Raadsdelegatie**, de gasten die niet weggaan | Rat | G vooraan | Ze trekken bij je in. Aan het einde van elke ronde betaal je 1 geld, tot je ze met een hoofdactie wegstuurt. |
+| **Raadsdelegatie**, de gasten die niet weggaan | Rat | G vooraan | Ze trekken bij je in. Je betaalt vanzelf 1 geld aan het einde van elke ronde. Wegsturen kost een hoofdactie. |
 | **Gouverneur van de Instroom**, de tollenaar | Rat | G vooraan | Kies: betaal 2 geld of lever 1 materiaal in. |
 
 *Ingenieurs*
@@ -131,7 +131,7 @@ GEWIJZIGD (24-12-2026, Martijn via chat) — TESTBASELINE. Elk van de 51 persona
 | **Werktuigkundige**, de beunhaas | Rat | T vooraan | Verlies 2 geld aan een reparatie die niet deugt. |
 | **Wapensmid**, de sjacheraar | Rat | T vooraan | Verlies 1 materiaal. |
 | **Chef-Werktuigbouw**, de voorman | Held | T achteraan | Je volgende infrastructuuractivatie kost 2 geld minder. |
-| **Systeemarchitect**, de megalomaan | Rat | T vooraan | Hij trekt bij je in. Aan het einde van elke ronde betaal je 1 geld, tot je hem met een hoofdactie wegstuurt. |
+| **Systeemarchitect**, de megalomaan | Rat | T vooraan | Hij trekt bij je in. Je betaalt vanzelf 1 geld aan het einde van elke ronde. Wegsturen kost een hoofdactie. |
 | **Hoofd Onderhoud**, de reparateur | Held | T achteraan | Haal alle schade van één van je vloten. Heb je geen schade, krijg dan 2 geld. |
 | **Prototype-Navigator**, de testpiloot | Held | T achteraan | Bekijk de bovenste kaart van het deck van laag 2 of laag 3 en leg hem terug. |
 | **De Tinkerer**, de prutser | Rat | T vooraan | Je volgende upgrade, technologiefiche of enginekaart kost 2 geld extra. |

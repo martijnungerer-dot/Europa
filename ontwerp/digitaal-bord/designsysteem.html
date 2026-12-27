@@ -50,7 +50,7 @@ svg.i{width:18px;height:18px;vertical-align:-4px;fill:none;stroke:currentColor;s
 /* kaarten */
 .k{background:var(--kaart);border:1px solid var(--lijn);border-radius:7px;padding:7px 9px;position:relative;display:flex;flex-direction:column;gap:4px;cursor:pointer;transition:box-shadow .2s,transform .2s,opacity .2s}
 .k:hover{border-color:var(--ijs)}
-.staand{width:189px;height:264px}.liggend{width:264px;height:189px}.vierkant{width:170px;height:170px}
+.staand{width:189px;height:264px}.liggend{width:264px;height:189px}.tegel{width:204px;height:132px}
 .k .kop{font-size:11px;color:var(--gedempt);display:flex;justify-content:space-between;gap:6px}
 .k .nm{font:600 15px var(--kop);padding-right:34px}
 .k .tx{font-size:12px;flex:1}
@@ -225,20 +225,20 @@ td,th{border-bottom:1px solid var(--lijn);padding:6px 8px;text-align:left;vertic
   <div style="display:flex;align-items:center;gap:10px;margin:auto;font-size:13px"><span class="munt" style="width:44px;height:44px;font-size:22px">3</span> → <svg class="i" style="width:30px;height:30px;color:var(--hoofdactie)"><use href="#pot"/></svg></div>
  </div><figcaption class="klein dim">Eventkaart · 88 × 63 mm</figcaption></figure>
 
- <figure style="margin:0"><div class="k staand" data-u="Factie. Bied blind met een munt van 1, 3 of 5." data-z="fac">
+ <figure style="margin:0"><div class="k liggend" data-u="Factie. Bied blind met een munt van 1, 3 of 5." data-z="fac">
   <div class="band" style="background:var(--denktank)"><svg class="i"><use href="#lamp"/></svg> De Denktank</div>
   <div class="klein dim">Technologie en invloed</div>
   <div class="tx klein"><b>1e</b> +2 T-tokens, +1 I-token, +1 invloed, 1 invloedskaart en een Actie.<br><b>2e</b> Eén daarvan.<br><b>3e</b> Kleine troost.</div>
   <div class="biedm"><span class="munt">1</span><span class="munt">3</span><span class="munt">5</span></div>
- </div><figcaption class="klein dim">Factie · 63 × 88 mm</figcaption></figure>
+ </div><figcaption class="klein dim">Factie · 88 × 63 mm</figcaption></figure>
 
- <figure style="margin:0"><div class="k vierkant" style="padding-left:26px" data-u="Infrastructuurtegel. Gebouwd door Huis Halden; activeren kost 1 P en je hoofdactie." data-z="inf">
+ <figure style="margin:0"><div class="k tegel" style="padding-left:26px" data-u="Infrastructuurtegel. Gebouwd door Huis Halden; activeren kost 1 P en je hoofdactie." data-z="inf">
   <span class="lv">LEVEL 1</span><span class="eig" style="background:var(--halden)"></span>
   <div class="nm" style="padding-right:18px">Engineering Bay</div>
   <div class="voor">2 <svg class="i" style="width:12px"><use href="#geld"/></svg> + 1 <svg class="i" style="width:12px"><use href="#materiaal"/></svg> · T ≥ 1 D ≥ 1</div>
   <div class="tx klein">Actie: 1 <svg class="i" style="width:12px"><use href="#populatie"/></svg> → upgrade voor een schip.</div>
   <div class="voet"><i class="fmerk" style="background:var(--denktank)"></i><span>+1 T-token</span></div>
- </div><figcaption class="klein dim">Infrastructuur · 50 × 50 mm</figcaption></figure>
+ </div><figcaption class="klein dim">Infrastructuur · 68 × 44 mm</figcaption></figure>
 
  <figure style="margin:0"><div class="k liggend hl" id="hemel" data-u="Hemellichaam. De ijsblauwe merken zijn open hyperlanes. Dubbelklik om de kaart een halve slag te draaien." data-z="hl">
   <div class="lanes"><i class="lane n"></i><i class="lane no"></i><i class="lane o"></i><i class="lane zw"></i><i class="lane w"></i></div>
