@@ -54,6 +54,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 - **Deep Space, de rest** (§11): ruilen op een Safe Haven en factiegebonden verval ("1 minder goed", de motor meldt het als `open-effect`).
 - **Signaalonderschepping en Juridisch Vetorecht** (enginekaarten, §10): zie vraag 27; het vetorecht hoort bij de wetten.
 - **Wetten** (§19): de varianten staan alleen als tekst in de regels, niet in `data/`.
+- **Familiefiche op een hemellichaam (§11, 27-12-2026).** De motor rekent nog met de oude regel: bezet houden kan alleen met een vloot, en de VP bij inname komen één keer per speler per kaart.
 - **Personages.** Magistraat Corwin wacht op de nieuwe wetregels, zowel bij kopen als bij verval. Zeven andere koopeffecten zitten er nog niet in: Tinkerer, Vashti, Renn, Baret, Marktspeculant, Vance en Dahl.
 - **Kaartteksten.** Eenvoudige teksten ("+2 invloed", "Verlies 2 geld aan…") leest de motor zelf uit `data/`. Bijzondere teksten staan letterlijk in `src/personages.ts` en `src/techniek.ts`. Verandert zo'n tekst in `data/`, dan kent de motor hem niet meer en meldt een test dat. Van de versnellers werken er 8 van de 12, van de eventkaarten 26 van de 38.
 - **De overige factie-acties en basis abilities**: de motor houdt bij wie ze heeft, maar voert ze niet uit. Wel klaar: de Corporatiekaart, Verkenningsmissie, Deep Space Integratie en de abilities van de Prospecteerders en de Denktank.
