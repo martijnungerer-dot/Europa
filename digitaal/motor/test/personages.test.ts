@@ -466,3 +466,97 @@ test("Smokkelaarsloods: ook de Scheepswerf is een gridactie en verbruikt de snel
   s = doe(s, { soort: "scheepswerf", speler: ORSINI, vloot: "nieuw", vak: 0, koop: ["2-1"], terug: [] });
   assert.equal(f(s).bezoek[0]!.wacht, false);
 });
+
+test("randen van het verval: een zwervende kaart ligt bij niemand, en wie te weinig heeft kan niet opnemen of betalen", () => {
+  let s = valt("OK-handelsraad-lid");
+  for (const naar of [HALDEN, LINDQVIST]) s = antwoord(s, naar);
+  assert.deepEqual(VIER.map((id) => f(s, id).bezoek.length), [0, 0, 0, 0]);
+  s = antwoord(s, "houden");
+  assert.equal(f(s, LINDQVIST).geld, 50 - 4 + 4);
+  s = valt("OK-verstekelingen", (x) => {
+    f(x, SARRA).P = 0;
+    f(x, SARRA).geld = 4;
+  });
+  assert.equal(s.vraag!.speler, ORSINI, "Sarra kan geen 5 geld betalen");
+  s = valt("OK-contractarbeiders", (x) => (f(x).geld = 1));
+  s.beurt!.speler = ORSINI;
+  assert.match(reden(s, pTegel("IN-pompstation-l1"))!, /2 geld/);
+});
+
+test("Aldric met nog één kaart op de stapel: de aflegstapel gaat er geschud onder", () => {
+  const s = valt("OK-kwantumfysicus-aldric", (x) => (x.aflegstapel = x.ontwikkelstapel.splice(1)));
+  assert.equal(s.vraag!.soort, "voorspel");
+  assert.equal(s.aflegstapel.length, 0);
+});
+
+test("elk effect telt alleen voor zijn eigen moment", () => {
+  // De Tinkerer raakt geen P-tegel.
+  let s = valt("OK-de-tinkerer");
+  s.beurt!.speler = ORSINI;
+  s = doe(s, pTegel("IN-pompstation-l1"));
+  assert.deepEqual([f(s).geld, f(s).bezoek[0]!.wacht], [50, true]);
+  // Voran rekent alleen als je naar een hogere laag gaat.
+  s = valt("OK-senator-voran", (x) => {
+    sporen(x, ORSINI, 3, 5);
+    vloot(x, ORSINI, vak(2, 1), "2-1");
+  });
+  s = ga(s, s.vloten[0]!.id, vak(2, 2));
+  assert.deepEqual([f(s).geld, f(s).bezoek[0]!.wacht], [50, true]);
+  // Een open bod van 3 vervult geen Incentive die om 5 vraagt.
+  s = valt("OK-dubbelagent");
+  s.beurt!.speler = ORSINI;
+  s.incentives = [{ id: "I1", eigenaar: HALDEN, doel: { soort: "factie", factie: "FA-denktank" }, deelnemers: [ORSINI], inzet: 1, bonus: 2 }];
+  s = doe(s, { soort: "bied", speler: ORSINI, factie: "FA-denktank", munt: 3, open: true });
+  assert.equal(s.incentives.length, 1);
+  // Met RCS Stuwers beweeg je ook in een gridactie.
+  s = valt("OK-smokkelaarsloods", (x) => (schipVan(x, vloot(x, ORSINI, null, "2-1")).fiche = "IN-engineering-bay-l1:fiche"));
+  s.beurt!.speler = ORSINI;
+  s = doe(s, { soort: "beweeg", speler: ORSINI, vloot: s.vloten[0]!.id, doel: 0, fiches: [schipVan(s, s.vloten[0]!.id).id] });
+  assert.equal(f(s).bezoek[0]!.wacht, false);
+});
+
+test("Dahl uit ronde 5 geldt één statusfase, ook al ligt de kaart er de volgende generatie nog", () => {
+  let s = valt("OK-crisismanager-dahl", (x) => {
+    x.ronde = 5;
+    x.stappen = x.stappen.map((y) => (y.doe === "ronde" ? { doe: "statusfase" } : y));
+    x.pot = 80;
+  });
+  while (s.generatie === 1) s = antwoord(s, s.vraag!.opties.includes("pas") ? "pas" : s.vraag!.opties[0]!);
+  assert.deepEqual(f(s).bezoek.map((b) => [b.kaart, b.wacht]), [["OK-crisismanager-dahl", false]]);
+});
+
+test("Rechter Sebe houdt alleen ratten weg: een held komt gewoon", () => {
+  const s = valt("OK-astrofysica-chen", (x) => {
+    f(x).kaarten = ["OK-rechter-sebe"];
+    x.ontwikkelstapel = x.ontwikkelstapel.filter((k) => k !== "OK-rechter-sebe");
+  });
+  assert.equal(f(s).bezoek[0]!.kaart, "OK-astrofysica-chen");
+});
+
+test("Kade geldt één ronde, Vray alleen als verdediger en de Bergingskapitein per schip", () => {
+  const som = (x: Staat) => Object.values((x.vraag!.opties[0] as { schade: Record<string, number> }).schade).reduce((p, q) => p + q, 0);
+  let s = valt("OK-veteraan-kade", (x) => {
+    vloot(x, ORSINI, vak(1, 1), "2-9", "2-9");
+    vloot(x, HALDEN, vak(2, 1), "1-1", "3-9", "3-9");
+  });
+  sporen(s, ORSINI, 3, 2);
+  s = antwoord(ga(s, s.vloten[0]!.id, vak(2, 1)), { inzet: "OK-veteraan-kade" });
+  const schade: number[] = [];
+  for (; s.gevecht && s.gevecht.ronde <= 2; s = antwoord(s, s.vraag!.opties[0]!)) {
+    if (s.vraag!.soort === "schade" && s.vraag!.speler === ORSINI) schade.push(som(s));
+  }
+  assert.deepEqual(schade, [7 - 1, 6]);
+  s = koop("OK-squadron-leader-vray");
+  const a = vloot(s, ORSINI, vak(1, 1), "2-9", "2-9");
+  vloot(s, HALDEN, vak(2, 1), "3-9", "1-9");
+  s = ga(s, a, vak(2, 1));
+  s = antwoord(s, s.vraag!.opties[0]!);
+  assert.equal(som(s), 4);
+  s = koop("OK-bergingskapitein");
+  const b = vloot(s, ORSINI, vak(1, 1), "3-9", "3-9");
+  vloot(s, HALDEN, vak(2, 1), "1-1", "1-1");
+  const materialen = f(s).materialen;
+  s = ga(s, b, vak(2, 1));
+  while (s.vraag?.soort === "schade") s = antwoord(s, s.vraag.opties[0]!);
+  assert.equal(f(s).materialen, materialen + 2);
+});

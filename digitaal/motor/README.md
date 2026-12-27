@@ -31,7 +31,10 @@ partij.maakOngedaan();
 |---|---|
 | Opzet voor 3 tot en met 5 families, beurtvolgorde kiezen, 5 generaties van 5 rondes | §5, §6 |
 | Bieden met geheime factie, rangorde, minimumbod voor plaats 2, beloningen en keuzes | §6, §7 |
-| Ontwikkelingslijn: kopen, afkopen, doorschuiven, vallen, bezoek, logés, Onyx | §14 |
+| Ontwikkelingslijn: kopen, afkopen, doorschuiven en vallen; het verval van 48 van de 51 personages, ook wat pas later gebeurt of langs meer families gaat | §14, Bijlage C |
+| Koopeffecten van 37 van de 51 personages | §14, Bijlage C |
+| Tegels gebruiken: de vier P-tegels, upgrades, technologiefiches, enginekaarten en de technische subacties; de ability van de Denktank | §7, §9, §10 |
+| Incentives plaatsen, vervullen en weghalen, met het open factiebod van 5 | §14 |
 | Tijdlijn, Corporatiekaart, pot, inkomen, ruilen, Publieke Werken | §7, §9, §12, §14, §15 |
 | Missie links en rechts, barometer | §8 |
 | Onderhoud en het hele Noodprotocol, met aanwijzen, beschermen en herstellen | §13 |
@@ -45,13 +48,14 @@ partij.maakOngedaan();
 
 ## Wat nog niet werkt
 
-- **Deep Space, de rest** (§11): ruilen op een Safe Haven, factiegebonden verval ("1 minder goed", de motor meldt het als `open-effect`), het technologiefiche van Labowrak Praxidike, en alles wat van kaarten, upgrades en technologiefiches komt, zoals bijzondere schepen en het piratenschip van De Zwarte Kaper. Van de Safe Haven-piraten werkt het piratenschip wel.
-- **Tegels gebruiken**: P-tegels, upgrades, technologiefiches en enginekaarten (§9, §10), en daarmee de technische subacties.
+- **Deep Space, de rest** (§11): ruilen op een Safe Haven, factiegebonden verval ("1 minder goed", de motor meldt het als `open-effect`) en het piratenschip van De Zwarte Kaper. De piratenschepen van Safe Havens werken wel.
+- **Signaalonderschepping en Juridisch Vetorecht** (enginekaarten, §10): zie vraag 27; het vetorecht hoort bij de wetten.
 - **Wetten** (§19): de varianten staan alleen als tekst in de regels, niet in `data/`.
-- **Kaartteksten als effect.** De motor leest eenvoudige teksten ("+2 invloed", "Verlies 2 geld aan…") zelf uit `data/`. Nu lukt dat bij 10 van de 51 koopeffecten, 27 van de 51 vervalteksten, 8 van de 12 versnellers en 26 van de 38 eventkaarten. De rest wacht op een vaste vorm voor effecten (ROADMAP fase 3).
-- **De overige factie-acties en basis abilities**: de motor houdt bij wie ze heeft, maar voert ze niet uit. Wel klaar: de Corporatiekaart, Verkenningsmissie, Deep Space Integratie en de ability van de Prospecteerders.
+- **Personages.** Het verval van De Zwarte Kaper, Kolonel Reyk en Magistraat Corwin wacht op een besluit van Martijn. Veertien koopeffecten zitten er nog niet in: die drie, en Tinkerer, Vashti, Renn, Mira, Protocolchef, Baret, Dubbelagent, Marktspeculant, Vance, Kade en Dahl.
+- **Kaartteksten.** Eenvoudige teksten ("+2 invloed", "Verlies 2 geld aan…") leest de motor zelf uit `data/`. Bijzondere teksten staan letterlijk in `src/personages.ts` en `src/techniek.ts`. Verandert zo'n tekst in `data/`, dan kent de motor hem niet meer en meldt een test dat. Van de versnellers werken er 8 van de 12, van de eventkaarten 26 van de 38.
+- **De overige factie-acties en basis abilities**: de motor houdt bij wie ze heeft, maar voert ze niet uit. Wel klaar: de Corporatiekaart, Verkenningsmissie, Deep Space Integratie en de abilities van de Prospecteerders en de Denktank.
 - **Eenmalige effecten van de familieborden** (§4), behalve de snelheid van Huis Marek.
-- **Incentives** (§14, zie vraag 3) en **invloedskaarten**: alleen het aantal wordt bijgehouden.
+- **Invloedskaarten** (§14): alleen het aantal wordt bijgehouden.
 
 De motor doet nooit alsof: een kaart of versneller waarvan hij het effect niet kan uitvoeren, is niet te koop (afkopen kan wel). Een verval- of eventtekst die hij niet kan uitvoeren, meldt hij als `open-effect`.
 
@@ -63,7 +67,7 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 |---|---|---|
 | 1 | Hoe en wanneer zet je losse invloed in voor de beurtvolgorde (§5)? | Alleen het I-spoor telt |
 | 2 | In welke volgorde worden de facties afgehandeld? Een beloning van de ene factie kan een gelijke stand bij de volgende veranderen. | Eerst alle rangordes vaststellen, dan uitbetalen |
-| 3 | Bij welke I-waarden liggen de vier Incentivedrempels (§14)? | Incentives zitten er nog niet in |
+| 3 | Bij welke I-waarden liggen de vier Incentivedrempels (§14)? | I ≥ 1, 4, 7 en 10 |
 | 4 | Mag één familie meer dan één vakje aan de linkerkant van de missie vullen (§8)? | Ja |
 | 5 | Mag een versneller meer dan één keer per generatie worden gebruikt, ook door dezelfde familie (§8)? | Ja |
 | 6 | Mag je je hoofdactie overslaan (§6)? | Ja |
@@ -76,3 +80,17 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 13 | Mag je een vloot splitsen in twee vloten, en mag je schepen wisselen tussen vloten in de basis (§11)? | Nee; een nieuwe vloot ontstaat alleen met schepen van de Scheepswerf, en wisselen kan alleen op het grid |
 | 14 | Geeft terugtrekken naar een Safe Haven ook de extra hoofdactie (§11)? | Nee |
 | 15 | Blokkeert een vloot van een ander op een Safe Haven in laag 2 of 3 de doorgang (§11)? Er wordt daar niet gevochten, maar alleen de Dokring is als uitzondering genoemd. | Ja; er eindigen mag wel |
+| 16 | Hoeveel technologiefiches van elke soort zijn er (§10)? En mag een gekocht fiche op elk eigen schip, waar het ook ligt? | N − level, minstens 1, net als bij upgrades; ja, op elk schip |
+| 17 | Geldt voor een aankoop op een tegel ook de D-voorwaarde van die tegel (§10)? | Nee, alleen de T-drempel van het level: 1, 3, 6 of 9 |
+| 18 | Wie zet in een gevechtsronde het eerst technologiefiches in (§10, §11)? | Eerst de aanvaller, dan de verdediger |
+| 19 | Decoy Suite geeft extra verdediging in één gevecht. Wat gebeurt er daarna met schade die het schip dan te veel heeft? | Die vervalt; het schip overleeft |
+| 20 | Het Noodprotocol wijst tegels aan, maar alle tegels die nog over zijn, zijn beschermd door het Pompstation (§9, §13). Wat gebeurt er met de rest van het tekort? | Die vervalt |
+| 21 | Wanneer kies je de factie voor het Onderhandelingsmandaat (§10)? | Geheim, aan het einde van de biedfase |
+| 22 | Geldt korting op de Scheepswerf per schip of per aankoop (§10)? | Per aankoop, dus één keer per gridactie |
+| 23 | Het Pompstation geeft de actie van de gekozen tegel. Op de Scheepswerf zijn dat drie gratis schepen (§9). Is dat de bedoeling? Het is erg sterk. | Ja: schepen kosten dan geen geld, materialen of gridactie |
+| 24 | Welke acties mag je met een Incentive vragen, en mag je er ook in de statusfase een plaatsen (§14)? | Tegel kopen, gebruiken of herstellen, kaart kopen of afkopen, missie links of rechts, open bod van 5, vloot op een vakje; alleen plaatsen in je eigen biedbeurt |
+| 25 | Krijg je je inzet terug als je je eigen Incentive weghaalt (§14)? | Nee |
+| 26 | Wat is een "infrastructuuractivatie" bij Contractarbeiders, Chef-Werktuigbouw en Hoofd Onderhoud (Bijlage C)? P-tegels hebben geen geldprijs, dus korting doet daar niets. | Een P-tegel gebruiken en elke aankoop op een tegel; de Scheepswerf niet |
+| 27 | Signaalonderschepping kijkt naar biedingen aan het einde van de biedfase, vlak voordat alles open gaat (§10). Wat heb je er dan aan? | Niet te koop |
+| 28 | Verkenner Solveig brengt een schip met RCS Stuwers mee (Bijlage C). En als die fiches op zijn? | Het schip komt zonder fiche |
+| 29 | Senator Voran rekent als je vloot "vanuit een lagere laag" in laag 2 of 3 komt (Bijlage C). Telt een schip dat door een kaart of tegel daar wordt neergezet? | Nee, alleen een beweging |
