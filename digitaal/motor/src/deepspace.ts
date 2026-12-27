@@ -292,15 +292,11 @@ type Ruimtestap =
 
 export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
   aankomst: {
-    voer(tafel, { vloot: id, naGevecht }) {
+    voer(tafel, { vloot: id }) {
       const vloot = vlootVan(tafel, id)!;
       const vak = vloot.vak!;
       vervul(tafel, vloot.eigenaar!, { soort: "vakje", vak });
-      if (isSafeHaven(tafel, vak)) {
-        // Wie hier een piratenschip versloeg, krijgt geen extra hoofdactie (§11).
-        if (!naGevecht) safeHavenActie(tafel, vloot);
-        return;
-      }
+      if (isSafeHaven(tafel, vak)) return safeHavenActie(tafel, vloot);
       const laag = laagVan(vak);
       if (laag === 1 || kaartOp(tafel, vak)) return;
       const { grid, laagdecks } = tafel.staat;
@@ -492,7 +488,7 @@ export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
     },
     antwoord(tafel, { vloot, over, snelheid }, keuze) {
       tafel.eerst({ doe: "commando", vloot });
-      if (keuze === BLIJF) return tafel.eerst({ doe: "aankomst", vloot, naGevecht: true });
+      if (keuze === BLIJF) return tafel.eerst({ doe: "aankomst", vloot });
       beweeg(tafel, vlootVan(tafel, vloot)!, keuze === "basis" ? keuze : vakVan(keuze), over, snelheid);
     },
   },

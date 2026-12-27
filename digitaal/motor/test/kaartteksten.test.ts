@@ -231,16 +231,18 @@ test("wie het piratenschip verslaat, krijgt het hemellichaam eronder pas in stap
   assert.deepEqual([f(s).vp, f(s, HALDEN).vp], [0, vp]);
 });
 
-test("§11 Safe Haven met een piratenschip: een gewoon vakje, dus gevecht en geen extra hoofdactie", () => {
+test("§11 Safe Haven met een piratenschip: het wacht daar en doet niets", () => {
   let s = tafel();
   sporen(s, ORSINI, 3, 2);
   leg(s, vak(2, 1), "S2-02");
-  const piraat = vloot(s, null, vak(2, 1), "1-1");
-  const a = vloot(s, ORSINI, vak(1, 1), "2-9");
-  assert.notEqual(reden(s, { soort: "beweeg", speler: ORSINI, vloot: a, doel: vak(3, 1) }), null, "het piratenschip blokkeert");
+  const piraat = vloot(s, null, vak(2, 1), "4-3");
+  const a = vloot(s, ORSINI, vak(1, 1), "2-1");
+  const over = reden(s, { soort: "beweeg", speler: ORSINI, vloot: a, doel: vak(3, 1) });
+  van(s, piraat)!.vak = vak(6, 3);
+  assert.equal(over, reden(s, { soort: "beweeg", speler: ORSINI, vloot: a, doel: vak(3, 1) }), "het piratenschip blokkeert niet");
+  van(s, piraat)!.vak = vak(2, 1);
   s = ga(s, a, vak(2, 1));
-  while (s.vraag) s = antwoord(s, s.vraag.opties[0]!);
-  assert.deepEqual([van(s, piraat), van(s, a)!.vak, s.beurt!.hoofdacties], [undefined, vak(2, 1), 1]);
+  assert.deepEqual([s.gevecht, van(s, piraat)!.vak, van(s, a)!.vak, s.beurt!.hoofdacties], [null, vak(2, 1), vak(2, 1), 2]);
 });
 
 test("een Safe Haven met een piratenschip verdwijnt: het piratenschip blijft, de vloten gaan naar de basis", () => {

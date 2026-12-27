@@ -252,7 +252,7 @@ export type Stap =
   | { doe: "beschermen"; wachtend: string[]; aangewezen: string[] }
   | { doe: "pot-herstel"; posities: string[]; beurt: number }
   | { doe: "aanschaf"; beurt: number; passen: number; gekocht: Record<string, number> }
-  | { doe: "aankomst"; vloot: string; naGevecht?: true }
+  | { doe: "aankomst"; vloot: string }
   | { doe: "ontdek"; vloot: string; opties: string[] }
   | { doe: "leg-kaart"; speler: string; vak: number; vloot: string | null; kaart: string; verkend: string | null }
   | { doe: "boorlaag"; speler: string; lagen: (2 | 3)[] }
