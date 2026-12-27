@@ -1,11 +1,12 @@
+import { bezet, bordregel, heropener, isDicht, legBlokje, tol, weigerBlokje, weigerTegel } from "./bordpersonages.ts";
 import { aangrenzend, beweeg, reishulp, verbruikFiche, vlootsnelheid } from "./deepspace.ts";
 import {
   bereik, DOKRING, eigenVlootOp, laagVan, maakSchip, maakVloot, MAX_SCHEPEN, reach, VAKKEN, verwijderVloot, vlotenVan, vlootlimiet, vlootVan,
 } from "./grid.ts";
 import { doelen, magOpenBieden, plaatsIncentive, vervul, weigerIncentive } from "./incentives.ts";
-import { activeringsprijs, betaalActivering, draaiOm, koopeffect, tapbaar, verbruik, wachtend } from "./personages.ts";
+import { activeringsprijs, betaalActivering, betaalOpTegel, draaiOm, koopeffect, tapbaar, verbruik, wachtend } from "./personages.ts";
 import { gebruikPTegel, isPTegel, weigerPTegel } from "./ptegels.ts";
-import type { Bod, Conversie, MogelijkeZet, Scheepstype, Schip, Vloot, Zet } from "./staat.ts";
+import type { Bod, Conversie, MogelijkeZet, Scheepstype, Schip, Tegelgebruik, Vloot, Zet } from "./staat.ts";
 import { Regelfout, type Tafel } from "./tafel.ts";
 import { alleSchepen, eigenSchepen, ficheVan, LEVELDREMPEL, som as voordeel, subactierecht, voorraad } from "./techniek.ts";
 
@@ -110,6 +111,7 @@ const vlootMet = (tafel: Tafel, speler: string, schip: string) => vlotenVan(tafe
 
 /** De ability van de Denktank: één keer per biedfase kopen wat deze biedfase al verkocht is (§7). */
 const DENKTANK = "FA-denktank";
+const WERF = "IN-scheepswerf-l1";
 function kanDenktank(tafel: Tafel, speler: string): boolean {
   const { abilities, gebruikt } = tafel.familie(speler);
   return abilities.includes(DENKTANK) && !gebruikt.includes(DENKTANK);
@@ -117,7 +119,7 @@ function kanDenktank(tafel: Tafel, speler: string): boolean {
 
 /** De korting geldt per aankoop, dus één keer per gridactie (README, vraag 22). */
 const werfprijs = (tafel: Tafel, speler: string, koop: Scheepstype[]) =>
-  koop.length === 0 ? 0 : Math.max(0, som(koop.map((type) => SCHEEPSPRIJS[type])) - voordeel(tafel, speler, "werfkorting"));
+  koop.length === 0 ? 0 : Math.max(0, som(koop.map((type) => SCHEEPSPRIJS[type])) + tol(tafel, WERF) - voordeel(tafel, speler, "werfkorting"));
 
 function weigerDokplek(tafel: Tafel, speler: string, id: string, vak: number | null, aantal: number): string | null {
   if (id === "nieuw") {
@@ -411,6 +413,15 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     },
   },
 
+  blokje: {
+    paragraaf: "§14",
+    kost: () => "hoofdactie",
+    kandidaten: (tafel, speler) =>
+      tafel.staat.opBord.filter((p) => bordregel(tafel, p.kaart).blokjes > 0).map(({ kaart }) => ({ soort: "blokje", speler, kaart })),
+    weiger: (tafel, { speler, kaart }) => weigerBlokje(tafel, speler, kaart),
+    voer: (tafel, { speler, kaart }) => legBlokje(tafel, speler, kaart),
+  },
+
   "koop-techniek": {
     paragraaf: "§10",
     kost: ({ subactie }) => (subactie ? null : "hoofdactie"),
@@ -432,6 +443,8 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       const tegel = tafel.staat.tegels.find((t) => t.id === techniek.tegel);
       if (!tegel) return "Deze tegel is niet in het spel";
       if (!tegel.actief) return "Deze tegel is ondergelopen";
+      const amara = weigerTegel(tafel, tegel.id);
+      if (amara) return amara;
       // TESTAANNAME: voor een aankoop telt alleen de T-drempel van het level (README, vraag 17).
       const tekort = tafel.tekort(speler, { T: LEVELDREMPEL[techniek.level - 1]! }, techniek.soort === "fiche" ? voordeel(tafel, speler, "voorwaardekorting") : 0);
       if (tekort) return tekort;
@@ -448,20 +461,23 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       } else {
         if (schipId !== null) return "Alleen een technologiefiche komt op een schip";
         if (familie.techniek.includes(id)) return "Je hebt deze al";
-        if (tafel.staat.bezet.includes(id) && !kanDenktank(tafel, speler)) return "Deze is deze biedfase al verkocht";
+        if (isDicht(tafel, id, tegel.id) && !kanDenktank(tafel, speler) && (subactie || !heropener(tafel, speler, id))) return "Deze is deze biedfase al verkocht";
       }
-      return voorraad(tafel, techniek) < 1 ? "De voorraad is op" : genoeg(familie.geld, activeringsprijs(tafel, speler, techniek.prijs, true), "geld");
+      return voorraad(tafel, techniek) < 1 ? "De voorraad is op" : genoeg(familie.geld, activeringsprijs(tafel, speler, techniek.tegel, techniek.prijs, true), "geld");
     },
     voer(tafel, { speler, techniek: id, schip, subactie }) {
       const { soort, tegel, prijs, tekst } = tafel.inhoud.techniek.get(id)!;
       const familie = tafel.familie(speler);
       const s = tafel.staat;
-      const betaald = betaalActivering(tafel, speler, prijs, true);
+      const betaald = betaalActivering(tafel, speler, tegel, prijs, true);
       if (subactie) familie.subacties += 1;
       if (soort === "fiche") eigenSchepen(tafel, speler).find((x) => x.id === schip)!.fiche = id;
       else {
-        if (s.bezet.includes(id)) familie.gebruikt.push(DENKTANK);
-        else s.bezet.push(id);
+        if (isDicht(tafel, id, tegel)) {
+          if (kanDenktank(tafel, speler)) familie.gebruikt.push(DENKTANK);
+          else draaiOm(tafel, speler, heropener(tafel, speler, id)!);
+        }
+        bezet(tafel, speler, id);
         s.verkocht[id] = (s.verkocht[id] ?? 0) + 1;
         familie.techniek.push(id);
       }
@@ -474,7 +490,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     paragraaf: "§9",
     kost: () => "hoofdactie",
     kandidaten: (tafel, speler) => tafel.staat.tegels.filter((t) => isPTegel(t.id)).map(({ id }) => ({ soort: "p-tegel", speler, tegel: id })),
-    weiger: (tafel, { speler, tegel }) => weigerPTegel(tafel, speler, tegel),
+    weiger: (tafel, { speler, tegel }) => weigerPTegel(tafel, speler, tegel, true),
     voer: (tafel, { speler, tegel }) => gebruikPTegel(tafel, speler, tegel),
   },
 
@@ -611,7 +627,9 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     },
     weiger(tafel, { speler, vloot: id, vak, koop, terug }) {
       const familie = tafel.familie(speler);
-      if (!tafel.staat.tegels.some((t) => t.id === "IN-scheepswerf-l1" && t.actief)) return "De Scheepswerf is ondergelopen";
+      if (!tafel.staat.tegels.some((t) => t.id === WERF && t.actief)) return "De Scheepswerf is ondergelopen";
+      const amara = weigerTegel(tafel, WERF);
+      if (amara) return amara;
       if (!Array.isArray(koop) || !Array.isArray(terug)) return "Onbekende aankoop";
       const aantal = koop.length + terug.length;
       if (aantal < 1 || aantal > MAX_SCHEPEN) return "Koop of haal 1 tot en met 3 schepen per gridactie";
@@ -625,7 +643,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     },
     voer(tafel, { speler, vloot: id, vak, koop, terug }) {
       const familie = tafel.familie(speler);
-      familie.geld -= werfprijs(tafel, speler, koop);
+      betaalOpTegel(tafel, speler, WERF, werfprijs(tafel, speler, koop));
       familie.materialen -= koop.length;
       const schepen = [...koop.map((type) => maakSchip(tafel, type)), ...familie.werf.filter((x) => terug.includes(x.id))];
       familie.werf = familie.werf.filter((x) => !terug.includes(x.id));
@@ -742,6 +760,29 @@ function reden(tafel: Tafel, handeling: Handeling<Beurtzet>, zet: Beurtzet): str
   if (kost === "hoofdactie" && tafel.staat.beurt!.hoofdacties < 1) return "Je hoofdactie van deze beurt is al gebruikt";
   if (kost === "gridactie" && tafel.staat.beurt!.gridacties < 1) return "Je gridactie van deze beurt is al gebruikt";
   return handeling.weiger(tafel, zet);
+}
+
+/**
+ * Alles wat deze familie nu op deze tegel kan doen, ook als de tegel deze biedfase al gebruikt is.
+ * TESTAANNAME: de Scheepswerf kost dan geen gridactie (README, vraag 39).
+ */
+export function tegelzetten(tafel: Tafel, speler: string, tegel: string): Tegelgebruik[] {
+  tafel.vrijeTegel = tegel;
+  const zetten = (["p-tegel", "koop-techniek", "scheepswerf"] as const).flatMap((soort) =>
+    (vind(soort).kandidaten(tafel, speler) as Tegelgebruik[]).filter((zet) => {
+      if (zet.soort === "koop-techniek" && zet.subactie) return false;
+      const waar = zet.soort === "p-tegel" ? zet.tegel : zet.soort === "scheepswerf" ? WERF : tafel.inhoud.techniek.get(zet.techniek)!.tegel;
+      return waar === tegel && vind(soort).weiger(tafel, zet) === null;
+    }),
+  );
+  tafel.vrijeTegel = null;
+  return zetten;
+}
+
+export function gebruikTegel(tafel: Tafel, tegel: string, zet: Tegelgebruik): void {
+  tafel.vrijeTegel = tegel;
+  vind(zet.soort).voer(tafel, zet);
+  tafel.vrijeTegel = null;
 }
 
 /** Alle zetten van de familie die aan de beurt is, met de reden als iets niet mag. */

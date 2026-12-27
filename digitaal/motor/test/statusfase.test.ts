@@ -149,7 +149,7 @@ test("§13 catastrofe: alles loopt onder en de marker ligt; een tweede keer is c
   const eerste = tot(naarStatusfase(laatsteBeurt()), "aanschaf");
   assert.equal(eerste.noodtoestand, true);
   assert.ok(eerste.tegels.every((t) => !t.actief));
-  const tweede = naarStatusfase(laatsteBeurt((x) => { x.noodtoestand = true; }));
+  const tweede = tot(naarStatusfase(laatsteBeurt((x) => { x.noodtoestand = true; })), "aanschaf");
   assert.equal(tweede.fase, "einde");
   assert.deepEqual(tweede.uitslag, { verloren: true, stand: [] });
   assert.deepEqual(motor.zetten(tweede), []);

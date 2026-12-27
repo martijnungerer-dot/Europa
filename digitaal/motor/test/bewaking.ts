@@ -54,7 +54,7 @@ function bewaakTechniek(s: Staat): void {
     assert.ok(weg <= Math.max(1, n - t.level), `voorraad van ${t.id}`);
   }
   for (const f of Object.values(s.families)) assert.equal(new Set(f.techniek).size, f.techniek.length, "dezelfde upgrade niet twee keer");
-  assert.equal(new Set(s.bezet).size, s.bezet.length);
+  assert.ok(Object.values(s.bezet).every((wie) => wie.length > 0));
 }
 
 export function bewaakt(s: Staat): void {
@@ -64,7 +64,10 @@ export function bewaakt(s: Staat): void {
   const volgende = s.stappen.find((x) => x.doe === "lijn-aanvullen" || x.doe === "verval");
   assert.ok(s.lijn.length === 9 || (volgende?.doe === "lijn-aanvullen" && s.lijn.length === 8), "de lijn is vol");
   const kaarten = [...s.lijn, ...s.ontwikkelstapel, ...s.aflegstapel, ...s.uitSpel];
-  for (const stap of s.stappen) if (stap.doe === "opvang" || stap.doe === "lading") kaarten.push(stap.kaart);
+  for (const stap of s.stappen) if (stap.doe === "opvang" || stap.doe === "lading" || stap.doe === "leg-personage") kaarten.push(stap.kaart);
+  kaarten.push(...s.opBord.map((p) => p.kaart));
+  const opTegel = s.opBord.filter((p) => p.plek.startsWith("IN-")).map((p) => p.plek);
+  assert.equal(new Set(opTegel).size, opTegel.length, "op een tegel ligt hooguit één personage");
   for (const f of Object.values(s.families)) {
     for (const veld of ["geld", "materialen", "invloed", "legitimiteit", "P", "vp"] as const) assert.ok(f[veld] >= 0, veld);
     assert.ok(f.sporen.G <= 9 && f.sporen.T <= 9 && f.sporen.D <= 10 && f.sporen.I <= 10);
@@ -78,6 +81,8 @@ export function bewaakt(s: Staat): void {
 }
 
 const TAPKAARTEN = ["de-zwarte-kaper", "kolonel-reyk", "veteraan-kade", "bergingskapitein", "protocolchef", "dubbelagent", "gezant-mira"].map((k) => `OK-${k}`);
+
+const LIGGERS = ["ploegbaas-mei", "sluismeester-kaan", "noor-haddad", "livia-castellane", "amara-diallo"].map((k) => `OK-${k}`);
 
 /** Partijen waarin elke familie veel vloten en geld heeft; in twee bestanden, zodat ze naast elkaar lopen. */
 export function vloten(van: number, tot: number): void {
@@ -94,10 +99,14 @@ export function vloten(van: number, tot: number): void {
         const kaarten = s.ontwikkelstapel.filter((k) => TAPKAARTEN.includes(k));
         s.ontwikkelstapel = s.ontwikkelstapel.filter((k) => !kaarten.includes(k));
         kaarten.forEach((k, j) => s.families[s.beurtvolgorde[(i + j) % s.beurtvolgorde.length]!]!.kaarten.push(k));
+        // En de personages die op het bord blijven, vallen in de eerste ronden.
+        const liggers = s.ontwikkelstapel.filter((k) => LIGGERS.includes(k));
+        s.ontwikkelstapel = s.ontwikkelstapel.filter((k) => !liggers.includes(k));
+        liggers.forEach((k, j) => s.ontwikkelstapel.push(s.lijn.splice(8 - j, 1, k)[0]!));
       });
       for (const g of logboek) gezien.add(g.soort);
     }
-    for (const soort of ["ontdekking", "gevecht", "gesneuveld", "terugtocht", "claim", "inname", "bezetting", "safe-haven", "piraat", "landing", "verval", "incentive", "tap", "evacuatie"]) {
+    for (const soort of ["ontdekking", "gevecht", "gesneuveld", "terugtocht", "claim", "inname", "bezetting", "safe-haven", "piraat", "landing", "verval", "incentive", "tap", "evacuatie", "op-bord", "blokje", "vertrek"]) {
       assert.ok(gezien.has(soort), `${soort} komt voor`);
     }
   });

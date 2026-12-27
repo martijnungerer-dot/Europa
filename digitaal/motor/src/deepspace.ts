@@ -288,7 +288,7 @@ function vervalSafeHaven(tafel: Tafel, plek: number): void {
   s.pot = Math.max(0, s.pot - getal(/gemeenschapspot verliest (\d+) geld/));
   const piraat = /piratenschip (\d-\d)/.exec(verval)?.[1];
   if (!piraat) return ruimSafeHaven(tafel, plek, false);
-  const verliezers = /elke vloot .* verliest 1 schip/.test(verval) ? s.vloten.filter((v) => v.vak === plek) : [];
+  const verliezers = /elke vloot .* verliest 1 schip/.test(verval) ? s.vloten.filter((v) => v.vak === plek && v.eigenaar !== null) : [];
   tafel.eerst(...verliezers.map((v): Stap => ({ doe: "verlies-schip", vloot: v.id })), { doe: "piraat", vak: plek, schip: piraat });
 }
 
@@ -613,8 +613,10 @@ export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
   },
   piraat: {
     voer(tafel, { vak, schip }) {
+      // Lag het schip van De Zwarte Kaper hier al, dan blijft er een schip tot het verslagen is.
+      const blijft = tafel.staat.vloten.some((v) => v.vak === vak && v.eigenaar === null && v.tot === null);
       ruimSafeHaven(tafel, vak, true);
-      plaatsPiraat(tafel, vak, schip, tafel.staat.generatie + 1);
+      plaatsPiraat(tafel, vak, schip, blijft ? null : tafel.staat.generatie + 1);
     },
   },
   terugkeer: {

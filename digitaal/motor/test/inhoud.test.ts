@@ -16,7 +16,7 @@ test("csv: velden met komma's, aanhalingstekens en lege velden", () => {
 });
 
 test("data/: aantallen kaarten kloppen met data/README.md", () => {
-  assert.equal(inhoud.ontwikkelingskaarten.size, 51);
+  assert.equal(inhoud.ontwikkelingskaarten.size, 56);
   assert.equal(inhoud.tegels.size, 23);
   assert.equal(inhoud.facties.length, 5);
   assert.equal(inhoud.families.length, 5);
@@ -33,7 +33,10 @@ test("data/: elke ontwikkelingskaart heeft een prijs, afkoopprijs en leesbare vo
   const chef = inhoud.ontwikkelingskaarten.get("OK-chef-werktuigbouw")!;
   assert.deepEqual([chef.prijs, chef.prijsP, chef.afkoopprijs], [9, 1, 5]);
   assert.deepEqual(chef.afkoopbonus, [{ soort: "token", spoor: "G", aantal: 1 }]);
-  const anders: Record<string, number> = { "OK-xenobioloog-petra": 3, "OK-de-zwarte-kaper": 8 };
+  const anders: Record<string, number> = {
+    "OK-xenobioloog-petra": 3, "OK-de-zwarte-kaper": 8,
+    "OK-sluismeester-kaan": 8, "OK-noor-haddad": 9, "OK-livia-castellane": 8, "OK-amara-diallo": 8,
+  };
   for (const kaart of inhoud.ontwikkelingskaarten.values()) {
     assert.equal(kaart.afkoopprijs, anders[kaart.id] ?? 5, kaart.id);
     assert.ok(kaart.afkoopbonus.length === 1 && kaart.afkoopbonus[0]!.soort === "token", kaart.id);

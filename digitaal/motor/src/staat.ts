@@ -21,7 +21,8 @@ export type Keuze =
   | { schade: Record<string, number> }
   | { schip: string; vloot: string; vak: number | null }
   /** Een geplaatste munt die naar een andere factie gaat. */
-  | { munt: Munt; van: string; naar: string };
+  | { munt: Munt; van: string; naar: string }
+  | Tegelgebruik;
 
 /** De ene actie op het gezamenlijke bord waar een Incentive om vraagt (§14). */
 export type Incentivedoel =
@@ -57,6 +58,8 @@ export type Zet =
   | { soort: "ruil"; speler: string; conversies: Conversie[] }
   | { soort: "corporatiekaart"; speler: string }
   | { soort: "loge-wegsturen"; speler: string; kaart: string }
+  /** Een blokje op een personage dat op het bord ligt. */
+  | { soort: "blokje"; speler: string; kaart: string }
   | { soort: "herstel"; speler: string; tegel: string }
   | { soort: "legitimiteit-omzetten"; speler: string }
   /** `fiches`: schepen in deze vloot die hun technologiefiche voor deze beweging gebruiken. */
@@ -74,6 +77,9 @@ export type Zet =
   | { soort: "incentive-weg"; speler: string; incentive: string }
   | { soort: "beeindig-beurt"; speler: string }
   | { soort: "antwoord"; speler: string; keuze: Keuze };
+
+/** Wat je op een tegel kunt doen. */
+export type Tegelgebruik = Extract<Zet, { soort: "p-tegel" | "koop-techniek" | "scheepswerf" }>;
 
 export interface MogelijkeZet {
   zet: Zet;
@@ -98,6 +104,17 @@ export interface Bezoek {
   wacht: boolean;
 }
 
+/** Een gevallen personage dat op het bord blijft liggen (§14). */
+export interface Bordpersonage {
+  kaart: string;
+  /** Een tegel, een factie, "level 1", "level 2" of "facties". */
+  plek: string;
+  /** Van wie elk blokje is, in de volgorde waarin ze zijn gelegd. */
+  blokjes: string[];
+  generatie: number;
+  ronde: number;
+}
+
 export interface Schip {
   id: string;
   aanval: number;
@@ -117,7 +134,7 @@ export interface Vloot {
   vak: number | null;
   /** Volgnummer; in de Dokring claimt de laagste. */
   aankomst: number;
-  /** Een piratenschip vertrekt aan het einde van deze generatie. */
+  /** Een piratenschip vertrekt aan het einde van deze generatie; null is tot het verslagen is. */
   tot: number | null;
   /** Door een kaart of tegel geplaatst; mag boven de vlootlimiet blijven staan. */
   extra: boolean;
@@ -215,6 +232,8 @@ export interface Familie {
   reserveringen: string[];
   /** De factie waar het Onderhandelingsmandaat geldt. */
   mandaat: string | null;
+  /** De factie waar het totaalbod deze generatie 2 hoger telt. */
+  bodbonus: string | null;
   /** Geplaatste Incentives in deze generatie. */
   incentives: number;
 }
@@ -223,7 +242,7 @@ export type Stap =
   | { doe: "beurtvolgorde"; wachtend: string[]; plekken: (string | null)[] }
   | { doe: "beurt"; nummer: number; speler: string }
   | { doe: "ronde" | "tijdlijn" | "loges" | "verval" | "lijn-aanvullen" | "statusfase" }
-  | { doe: "onthulling" | "facties" | "uitbetalen" | "kaarten-op" | "inkomen" | "onderhoud" | "wetten" | "missie" | "reset" | "eindtelling" }
+  | { doe: "onthulling" | "facties" | "kaarten-op" | "inkomen" | "onderhoud" | "wetten" | "missie" | "reset" | "eindtelling" }
   | { doe: "beloon"; speler: string; factie: string; plaats: number }
   | { doe: "factiekeuze"; speler: string; factie: string; plaats: number; opties: string[] }
   | { doe: "kies-token"; speler: string; uit: Spoor[]; aantal: number; verschillend?: true; hooguit?: number; gekozen?: Spoor[] }
@@ -248,7 +267,13 @@ export type Stap =
   /** De kaart zwerft tot een familie hem neemt. */
   | { doe: "opvang"; kaart: string; wachtend: string[]; prijs: number }
   | { doe: "lading"; kaart: string; wachtend: string[]; geld: number }
-  | { doe: "heel-vloot" | "leg-laag" | "munt-verplaatsen" | "marker-hoger"; speler: string }
+  | { doe: "heel-vloot" | "leg-laag" | "munt-verplaatsen" | "bod-hoger" | "marker-hoger" | "herstel-of-materialen"; speler: string }
+  /** Noor: elke familie wint hooguit één factie. `alsTweede`: wie bij welke factie de 2e beloning krijgt in plaats van de 1e. */
+  | { doe: "een-winst"; wachtend: string[]; alsTweede: { speler: string; factie: string }[] }
+  | { doe: "uitbetalen"; alsTweede: { speler: string; factie: string }[] }
+  | { doe: "leg-personage"; speler: string; kaart: string }
+  /** Gebruik deze tegel meteen, buiten je hoofdactie om. */
+  | { doe: "tegelgebruik"; speler: string; tegel: string }
   | { doe: "sabotage" | "soldij"; speler: string; kaart: string }
   | { doe: "boete"; speler: string; kaart: string; opties: Boete[] }
   | { doe: "gevechtsronde" | "treffen" | "ronde-einde" | "deep-space" | "safe-havens" }
@@ -317,8 +342,10 @@ export interface Staat {
   aanbod: string[];
   /** Tegels die deze generatie niet kunnen onderlopen. */
   beschermd: string[];
-  /** P-tegels die deze biedfase gebruikt zijn, en upgrades en enginekaarten die deze biedfase verkocht zijn. */
-  bezet: string[];
+  /** P-tegels die deze biedfase gebruikt zijn, en upgrades en enginekaarten die verkocht zijn, met door wie. */
+  bezet: Record<string, string[]>;
+  /** Personages die op het bord liggen. */
+  opBord: Bordpersonage[];
   /** Hoeveel er van elke upgrade en enginekaart uit de voorraad weg zijn. */
   verkocht: Record<string, number>;
   incentives: Incentive[];

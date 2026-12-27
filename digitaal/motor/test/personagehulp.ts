@@ -23,8 +23,8 @@ export function valt(kaart: string, vooraf: (s: Staat) => void = () => {}): Staa
   let s = tafel();
   const zoekt = inhoud.ontwikkelingskaarten.get(kaart)!.zoekt;
   const spoor = zoekt[0] as "G" | "T" | "D" | "I";
-  if (/vooraan$/.test(zoekt)) f(s).sporen[spoor] = 3;
-  if (/achteraan$/.test(zoekt)) for (const id of VIER.slice(1)) f(s, id).sporen[spoor] = 3;
+  if (/vooraan/.test(zoekt)) f(s).sporen[spoor] = 3;
+  if (/achteraan/.test(zoekt)) for (const id of VIER.slice(1)) f(s, id).sporen[spoor] = 3;
   vooraf(s);
   while (s.beurt) {
     const laatste = s.beurt.speler === SARRA;

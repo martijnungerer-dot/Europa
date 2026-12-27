@@ -1,3 +1,4 @@
+import { LIVIABOD, meebieder } from "./bordpersonages.ts";
 import type { Baat } from "./opbrengst.ts";
 import { GENERATIES, type Tafel } from "./tafel.ts";
 import { som } from "./techniek.ts";
@@ -104,15 +105,19 @@ export const BELONINGEN: Record<string, [Beloning, Beloning, Beloning]> = {
 /** Deze acties geven 1 VP; in generatie 5 is er geen biedfase meer en komt die direct (§7). */
 const VP_ACTIES = ["corporatiekaart", "verkenningsmissie-2"];
 
-/** Alle bieders op een factie, van hoog naar laag: totaalbod, invloed, beurtvolgorde (§6). */
+const BODBONUS = 2;
+
+/** Alle bieders op een factie, van hoog naar laag: totaalbod, invloed, beurtvolgorde (§6). Ook Livia, als haar kaart hier ligt. */
 export function bieders(tafel: Tafel, factie: string): { speler: string; bod: number }[] {
   const s = tafel.staat;
-  return s.beurtvolgorde
-    .map((speler) => {
-      const f = tafel.familie(speler);
-      const bod = f.biedingen.filter((b) => b.factie === factie).reduce((som, b) => som + b.munt, 0);
-      return { speler, bod, invloed: f.sporen.I + f.invloed + som(tafel, speler, "gelijkspel") + (f.mandaat === factie ? som(tafel, speler, "mandaat") : 0) };
-    })
+  const livia = meebieder(tafel, factie);
+  const families = s.beurtvolgorde.map((speler) => {
+    const f = tafel.familie(speler);
+    const bod = f.biedingen.filter((b) => b.factie === factie).reduce((som, b) => som + b.munt, f.bodbonus === factie ? BODBONUS : 0);
+    return { speler, bod, invloed: f.sporen.I + f.invloed + som(tafel, speler, "gelijkspel") + (f.mandaat === factie ? som(tafel, speler, "mandaat") : 0) };
+  });
+  // Bij een gelijk bod gaat elke familie voor Livia (§14).
+  return [...families, ...(livia ? [{ speler: livia, bod: LIVIABOD, invloed: -1 }] : [])]
     .filter((f) => f.bod > 0)
     .sort((a, b) => b.bod - a.bod || b.invloed - a.invloed)
     .map(({ speler, bod }) => ({ speler, bod }));
@@ -123,6 +128,17 @@ export function plaatsen(volgorde: { speler: string; bod: number }[]): (string |
   const [eerste, tweede, derde] = volgorde;
   if (tweede && tweede.bod < 3) return [eerste!.speler, null, tweede.speler];
   return [eerste?.speler ?? null, tweede?.speler ?? null, derde?.speler ?? null];
+}
+
+/** Legt plaats 1 t/m 3 van deze factie vast. De plaats van Livia is bezet: niemand krijgt daar iets (§14). */
+export function bepaalRangorde(tafel: Tafel, factie: string): void {
+  const s = tafel.staat;
+  const isFamilie = (id: string) => Object.hasOwn(s.families, id);
+  const volgorde = bieders(tafel, factie);
+  s.rangorde[factie] = plaatsen(volgorde).map((id) => (id && isFamilie(id) ? id : null));
+  if (factie === "FA-technisch-gilde") s.gildevolgorde = volgorde.map((b) => b.speler).filter(isFamilie);
+  const livia = plaatsen(volgorde).findIndex((id) => id && !isFamilie(id));
+  if (livia >= 0) tafel.meld("factie", `${tafel.kaart(meebieder(tafel, factie)!).naam} bezet plaats ${livia + 1} bij ${tafel.factie(factie)}`);
 }
 
 /** De marker gaat 1 plaats hoger; wie daar stond, schuift 1 plaats terug (§7). */

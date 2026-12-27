@@ -33,8 +33,9 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 |---|---|
 | Opzet voor 3 tot en met 5 families, beurtvolgorde kiezen, 5 generaties van 5 rondes | §5, §6 |
 | Bieden met geheime factie, rangorde, minimumbod voor plaats 2, beloningen en keuzes | §6, §7 |
-| Ontwikkelingslijn: kopen, afkopen, doorschuiven en vallen; het verval van 50 van de 51 personages, met het piratenschip van De Zwarte Kaper, ook wat pas later gebeurt of langs meer families gaat | §14, Bijlage C |
-| Koopeffecten van 43 van de 51 personages, met kaarten die je omdraait (eenmalig of 1× per ronde) | §14, Bijlage C |
+| Ontwikkelingslijn: kopen, afkopen, doorschuiven en vallen; het verval van 55 van de 56 personages, met het piratenschip van De Zwarte Kaper, ook wat pas later gebeurt of langs meer families gaat | §14, Bijlage C |
+| Personages die op het bord blijven liggen: Kaan, Mei, Amara, Noor en Livia, met de blokjes en de beloningen | §14 |
+| Koopeffecten van 48 van de 56 personages, met kaarten die je omdraait (eenmalig of 1× per ronde) | §14, Bijlage C |
 | Tegels gebruiken: de vier P-tegels, upgrades, technologiefiches, enginekaarten en de technische subacties; de ability van de Denktank | §7, §9, §10 |
 | Incentives plaatsen, vervullen en weghalen, met het open factiebod van 5 | §14 |
 | Tijdlijn, Corporatiekaart, pot, inkomen, ruilen, Publieke Werken | §7, §9, §12, §14, §15 |
@@ -104,3 +105,9 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 35 | Je volgende factiebod ligt open door de Dubbelagent, en je legt met de Protocolchef twee munten. Liggen ze allebei open? | Ja |
 | 36 | Op een Safe Haven met een piratenschip liggen ook vloten, en de Safe Haven verdwijnt (§11, Bijlage C). Wie blijft er? | Het piratenschip; de vloten gaan naar de basis |
 | 37 | Geldt de Bergingskapitein ook na een gevecht waar je zelf niet bij was (Bijlage C)? | Ja, na elk gevecht |
+| 38 | Kaan maakt elke activatie en aankoop op zijn level 1 geld duurder (§14). Gaat een korting, zoals die van Hoofd Onderhoud, daar ook van af? En betaal je per schip op de Scheepswerf? | Ja, de korting gaat van het hele bedrag af en de pot krijgt wat er van Kaans geld overblijft; één keer per aankoop, niet per schip |
+| 39 | Wie Amara wegstuurt van de Scheepswerf, gebruikt die tegel meteen (§14). Kost dat ook de gridactie? | Nee, wel het geld en de materialen |
+| 40 | Amara of Kaan ligt op een tegel en je krijgt via een ander personage gratis een upgrade of fiche, of via het Pompstation gratis schepen (§9, Bijlage C). Telt dat als de tegel gebruiken? | Gratis upgrades, fiches en enginekaarten van een personage gaan altijd door, zonder geld voor Kaan. Het Pompstation geeft geen gratis schepen zolang Amara op de Scheepswerf ligt; bij Kaan wel, zonder extra geld |
+| 41 | Na de onthulling mag de ene familie een munt verplaatsen (Dubbelagent) en een andere haar bod met 2 verhogen (Livia, gekocht). Wie gaat eerst? | Eerst de munt, dan het hogere bod |
+| 42 | Met Noor wint een familie hooguit één factie (§14). Blijft zij in het Technisch Gilde wel de hoogste bieder voor het Noodprotocol (§13)? | Ja; alleen de 1e plaats vervalt, en het geld voor beschermen gaat dan naar de pot |
+| 43 | Je kocht Amara en hebt ook de ability van de Denktank. Welke gebruik je bij een upgrade die al verkocht is? | Eerst de Denktank; Amara blijft dan over voor later |

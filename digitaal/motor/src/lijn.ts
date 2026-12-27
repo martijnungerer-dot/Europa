@@ -10,17 +10,20 @@ function eerste(volgorde: string[], waarde: (id: string) => number): string {
   return volgorde.reduce((beste, id) => (waarde(id) > waarde(beste) ? id : beste));
 }
 
+/** Wie van deze families vooraan of achteraan staat op een spoor, of null als dat er niet staat. */
+function opSpoor(tafel: Tafel, volgorde: string[], waar: string): string | null {
+  const spoor = /^([GTDI]) (vooraan|achteraan)$/.exec(waar);
+  if (!spoor) return null;
+  const richting = spoor[2] === "vooraan" ? 1 : -1;
+  return eerste(volgorde, (id) => richting * tafel.familie(id).sporen[spoor[1] as Spoor]);
+}
+
 /** Wie krijgt bezoek van dit personage? null als de kaart een eigen regel heeft. */
 export function zoekFamilie(tafel: Tafel, kaart: Ontwikkelingskaart): string | null {
   // Wie Rechter Sebe kocht, krijgt deze generatie geen rood verval.
   const volgorde = tafel.staat.beurtvolgorde.filter((id) => kaart.kleur !== "rood" || som(tafel, id, "zonderRood") === 0);
-  const spoor = /^([GTDI]) (vooraan|achteraan)$/.exec(kaart.zoekt);
-  if (spoor) {
-    const richting = spoor[2] === "vooraan" ? 1 : -1;
-    return eerste(volgorde, (id) => richting * tafel.familie(id).sporen[spoor[1] as Spoor]);
-  }
   if (kaart.zoekt === "minste beschikbare P") return eerste(volgorde, (id) => -tafel.familie(id).P);
-  return null;
+  return opSpoor(tafel, volgorde, kaart.zoekt);
 }
 
 /**
@@ -67,12 +70,18 @@ export function laatVallen(tafel: Tafel): void {
     return tafel.meld("verval", `${kaart.naam} valt en haalt ${tafel.kaart(geraakt).naam} van de lijn`);
   }
 
-  if (kaart.zoekt === "I vooraan kiest") {
-    // De Zwarte Kaper bezoekt niemand; losse invloed telt niet mee (Bijlage C).
+  // Rechter Sebe verandert niets aan wie een plek kiest, en losse invloed telt niet mee (§14, Bijlage C).
+  const kiest = /^([GTDI] (?:vooraan|achteraan)) kiest$/.exec(kaart.zoekt)?.[1];
+  const kiezer = opSpoor(tafel, s.beurtvolgorde, kiest ?? "");
+  const effect = vervaleffect(tafel, id);
+  if (effect?.bord) {
+    tafel.meld("verval", `${kaart.naam} valt en gaat op het bord liggen${kiezer ? `; ${tafel.huis(kiezer)} kiest waar` : ""}`, kiezer ?? undefined);
+    return tafel.eerst({ doe: "leg-personage", speler: kiezer ?? s.beurtvolgorde[0]!, kaart: id });
+  }
+  if (kiezer) {
+    // De Zwarte Kaper bezoekt niemand.
     s.aflegstapel.push(id);
-    const kiezer = eerste(s.beurtvolgorde, (f) => tafel.familie(f).sporen.I);
     tafel.meld("verval", `${kaart.naam} valt; ${tafel.huis(kiezer)} kiest waar het piratenschip komt`, kiezer);
-    const effect = vervaleffect(tafel, id);
     return effect ? effect.voer!(tafel, kiezer, id) : tafel.meldOpen(`${kaart.naam} valt`, kaart.vervaltekst);
   }
 
@@ -82,10 +91,9 @@ export function laatVallen(tafel: Tafel): void {
     return tafel.meldOpen(`${kaart.naam} valt`, kaart.vervaltekst);
   }
   const { verval } = kaart;
-  const eigen = vervaleffect(tafel, id);
-  if (!eigen?.zwerft) neemBezoek(tafel, speler, id);
+  if (!effect?.zwerft) neemBezoek(tafel, speler, id);
   tafel.meld("verval", `${kaart.naam} valt en bezoekt ${tafel.huis(speler)}`, speler);
-  if (eigen) eigen.voer?.(tafel, speler, id);
+  if (effect) effect.voer?.(tafel, speler, id);
   else if (!verval) tafel.meldOpen(kaart.naam, kaart.vervaltekst, speler);
   else if (verval.soort === "krijg") tafel.geef(speler, verval.baten, kaart.naam);
   else if (verval.soort === "verlies") tafel.neem(speler, verval.baten, verval.naarPot, kaart.naam);

@@ -1,3 +1,4 @@
+import { tol, type Bordregel } from "./bordpersonages.ts";
 import { hemelplekken, trekTwee } from "./hemel.ts";
 import { vlotenVan } from "./grid.ts";
 import { naarLinks, neemBezoek, voerNonKaart } from "./lijn.ts";
@@ -13,12 +14,14 @@ export type Wacht =
   | "laag-tol" | "ontdek-tol" | "bod-open" | "geen-bescherming";
 
 /** Effecten waarvoor je de gekochte kaart omdraait (§14, Tapsymbool). */
-export type Tap = "aanval" | "evacuatie" | "berging" | "twee-munten" | "munt-verplaatsen" | "marker-hoger";
+export type Tap = "aanval" | "evacuatie" | "berging" | "twee-munten" | "munt-verplaatsen" | "marker-hoger" | "bod-hoger" | "dichte-tegel";
 
 interface Verval {
   wacht?: Wacht;
   /** De kaart ligt pas bij een familie als die hem houdt. */
   zwerft?: true;
+  /** De kaart bezoekt niemand, maar gaat op het bord liggen. */
+  bord?: Bordregel;
   voer?(tafel: Tafel, speler: string, kaart: string): void;
 }
 
@@ -121,6 +124,9 @@ const KOOP: Record<string, Koop> = {
   "1×: plaats in één biedactie twee munten, op twee verschillende facties. Je betaalt beide munten.": { tap: "twee-munten" },
   "1×, na de onthulling en vóór de factieresolutie: verplaats één van je eigen geplaatste munten naar een andere factie.": { tap: "munt-verplaatsen" },
   "Bij de komende factieresolutie: kies één factie waar je 2e of 3e staat en plaats je marker daar 1 plaats hoger (2e telt als 1e, 3e als 2e).": { tap: "marker-hoger" },
+  "1×, na de onthulling en vóór de factieresolutie: +2 op je totaalbod bij één factie waar je 1e, 2e of 3e staat (§7).": { tap: "bod-hoger" },
+  "1×: gebruik een tegel die deze biedfase al door een ander is gebruikt. Dat is je gewone hoofdactie; kosten, voorwaarden en voorraad blijven gelden.": { tap: "dichte-tegel" },
+  "Kies: herstel gratis 1 ondergelopen tegel, of krijg 2 materialen.": { voer: (tafel, speler) => tafel.eerst({ doe: "herstel-of-materialen", speler }) },
   "Reserveer 1 kaart van plek 4 t/m 9 van de ontwikkelingslijn; alleen jij mag hem later deze generatie kopen, met 2 geld korting": {
     voer: (tafel, speler) => tafel.eerst({ doe: "reserveer", speler }),
   },
@@ -207,6 +213,21 @@ const VERVAL: Record<string, Verval> = {
       voerNonKaart(tafel, speler, kaart);
     },
   },
+  "Leg Mei op een actieve tegel. Die tegel sluit niet meer na gebruik: iedereen mag hem gebruiken, ook als hij deze biedfase al gebruikt is.": {
+    bord: { effect: "open", plek: "tegel", blokjes: 0 },
+  },
+  "Kies level 1 of level 2. Elke activatie en elke aankoop op een tegel van dat level kost 1 geld extra, aan de pot. Weg na 1 blokje: die familie krijgt 1 materiaal.": {
+    bord: { effect: "duurder", plek: "level", blokjes: 1, beloning: [{ soort: "materialen", aantal: 1 }] },
+  },
+  "Noor ligt bij de facties. Elke familie kan bij de factieresolutie hooguit 1 factie winnen. Haal je meer 1e plaatsen, kies er dan één; bij de andere krijg je de beloning van de 2e plaats. Weg na 3 blokjes: elke familie met een blokje krijgt 1 legitimiteitstoken.": {
+    bord: { effect: "een-winst", plek: "facties", blokjes: 3, beloning: [{ soort: "legitimiteit", aantal: 1 }] },
+  },
+  "Leg Livia bij een factie. Zij doet daar bij de factieresolutie mee met een bod van 6; de plaats die zij haalt, is bezet. Weg na 2 blokjes: elke familie met een blokje krijgt 1 invloedskaart.": {
+    bord: { effect: "meebieden", plek: "factie", blokjes: 2, beloning: [{ soort: "invloedskaarten", aantal: 1 }] },
+  },
+  "Leg Amara op een actieve tegel. Niemand kan die tegel gebruiken. Weg na 2 blokjes van 2 verschillende families: de laatste gebruikt de tegel meteen, zonder extra hoofdactie; de andere krijgt 1 losse invloed.": {
+    bord: { effect: "dicht", plek: "tegel", blokjes: 2, verschillend: true, beloning: [{ soort: "invloed", aantal: 1 }] },
+  },
 };
 
 function trekBovenste(tafel: Tafel, speler: string, laag: 2 | 3): Hemellichaam {
@@ -270,16 +291,23 @@ export function laatGridactieVervallen(tafel: Tafel, speler: string): void {
 /**
  * Wat een infrastructuuractivatie kost. TESTAANNAME: een P-tegel gebruiken en iets kopen op een tegel
  * tellen allebei als activatie; de Scheepswerf niet (README, vraag 26).
+ * TESTAANNAME: korting gaat ook af van het geld van Kaan (README, vraag 38).
  */
-export function activeringsprijs(tafel: Tafel, speler: string, prijs: number, techniek: boolean): number {
+export function activeringsprijs(tafel: Tafel, speler: string, tegel: string, prijs: number, techniek: boolean): number {
   const aantal = (wacht: Wacht) => wachtend(tafel, speler, wacht).length;
   const extra = aantal("activering-duurder") - aantal("activering-goedkoper") + (techniek ? aantal("techniek-duurder") : 0);
-  return Math.max(0, prijs + TARIEF * extra - som(tafel, speler, "activeringskorting"));
+  return Math.max(0, prijs + tol(tafel, tegel) + TARIEF * extra - som(tafel, speler, "activeringskorting"));
 }
 
-export function betaalActivering(tafel: Tafel, speler: string, prijs: number, techniek: boolean): number {
-  const kost = activeringsprijs(tafel, speler, prijs, techniek);
+/** Betaalt een activatie of aankoop; het geld van Kaan gaat naar de pot, de rest naar de bank. */
+export function betaalOpTegel(tafel: Tafel, speler: string, tegel: string, kost: number): void {
   tafel.familie(speler).geld -= kost;
+  tafel.staat.pot += Math.min(kost, tol(tafel, tegel));
+}
+
+export function betaalActivering(tafel: Tafel, speler: string, tegel: string, prijs: number, techniek: boolean): number {
+  const kost = activeringsprijs(tafel, speler, tegel, prijs, techniek);
+  betaalOpTegel(tafel, speler, tegel, kost);
   verbruik(tafel, speler, "activering-duurder");
   verbruik(tafel, speler, "activering-goedkoper");
   if (techniek) verbruik(tafel, speler, "techniek-duurder");
