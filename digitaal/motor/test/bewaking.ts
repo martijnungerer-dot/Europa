@@ -39,6 +39,10 @@ function bewaakGrid(s: Staat): void {
     assert.equal(new Set(diep).size, diep.length, "twee eigen vloten samen mag alleen in de Dokring");
   }
   if (s.gevecht) return;
+  const onderweg = s.stappen.flatMap((x) => (["aankomst", "ontdek", "uitwijk", "doorbraak", "leg-kaart"].includes(x.doe) ? [(x as { vloot: string | null }).vloot] : []));
+  for (const v of s.vloten) {
+    if (v.eigenaar && v.vak !== null && !onderweg.includes(v.id)) assert.ok(s.grid[v.vak]!.kaart, "er staat geen vloot op een leeg vakje");
+  }
   s.grid.forEach((vak, i) => {
     if (i < 3 || (vak.kaart && inhoud.hemellichamen.get(vak.kaart)!.soort === "safe haven")) return;
     assert.ok(s.vloten.filter((v) => v.vak === i).length <= 1, "vijandige vloten liggen nooit samen buiten een gevecht");

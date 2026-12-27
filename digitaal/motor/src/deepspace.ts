@@ -6,7 +6,7 @@ import type { Hemellichaam, Laagbonus } from "./inhoud.ts";
 import { vervul } from "./incentives.ts";
 import { voerNonKaart } from "./lijn.ts";
 import { draaiOm, tapbaar, verbruik, wachtend } from "./personages.ts";
-import type { Afhandeling, Gevecht, Keuze, Schip, Stap, StapVan, Vloot } from "./staat.ts";
+import type { Afhandeling, Gevecht, Keuze, Reis, Schip, Stap, StapVan, Vloot } from "./staat.ts";
 import { ficheVan, som } from "./techniek.ts";
 import { HANDLIMIET, type Tafel } from "./tafel.ts";
 
@@ -28,7 +28,6 @@ export function reishulp(tafel: Tafel, vloot: Vloot, fiches: string[] = []): Rei
 const BASISSCHEPEN = ["2-1", "1-2"];
 const BEZETTING = { 2: 2, 3: 4 } as const;
 const NIET = "niet";
-const NIET_ONTDEKKEN = "niet ontdekken";
 const BLIND = "ontdekken";
 const DOOR = "doorvechten";
 const BLIJF = "blijven";
@@ -42,18 +41,40 @@ function verplaats(tafel: Tafel, vloot: Vloot, plek: Plek): void {
   vloot.aankomst = tafel.staat.teller++;
 }
 
+/** Wat deze speler op dit lege vakje kan ontdekken: de bovenste kaart of een kaart uit de hand (§11). */
+function ontdekopties(tafel: Tafel, speler: string, vak: number): string[] {
+  const laag = laagVan(vak) as 2 | 3;
+  const { grid, laagdecks } = tafel.staat;
+  const familie = tafel.familie(speler);
+  if (wachtend(tafel, speler, "ontdek-tol").length > familie.materialen) return [];
+  if (grid.filter((v, i) => v.kaart && laagVan(i) === laag).length >= maximum(tafel, laag)) return [];
+  return [...(laagdecks[laag].length > 0 ? [BLIND] : []), ...familie.verkenning.filter((k) => k.laag === laag).map((k) => k.kaart)];
+}
+
+/** Er staat nooit een vloot op een leeg vakje: je eindigt er alleen om te ontdekken of een piratenschip aan te vallen (§11). */
+export const magEindigen = (tafel: Tafel, vloot: Vloot, vak: number) =>
+  kaartOp(tafel, vak) !== null || tegenstanderOp(tafel, vak, vloot.eigenaar) !== undefined || ontdekopties(tafel, vloot.eigenaar!, vak).length > 0;
+
+const reisdoelen = (tafel: Tafel, vloot: Vloot, stappen: number) =>
+  [...bereik(tafel, vloot, stappen, reishulp(tafel, vloot)).keys()]
+    .filter((p) => p === "basis" || (!eigenVlootOp(tafel, vloot, p) && magEindigen(tafel, vloot, p)));
+
 /** Verplaatst een vloot met de stappen die ze nog heeft en handelt af wat er op het nieuwe vakje gebeurt. */
 export function beweeg(tafel: Tafel, vloot: Vloot, doel: Plek, stappen: number, snelheid: number, hulp = reishulp(tafel, vloot)): void {
   const over = stappen - bereik(tafel, vloot, stappen, hulp).get(doel)!;
-  const vandaan = vloot.vak;
+  zet(tafel, vloot, doel, over, snelheid, vloot.vak);
+}
+
+function zet(tafel: Tafel, vloot: Vloot, doel: Plek, over: number, snelheid: number, vandaan: number | null): void {
   const omhoog = doel !== "basis" && laagVan(doel) > (vloot.vak === null ? 1 : laagVan(vloot.vak));
   verplaats(tafel, vloot, doel);
   if (omhoog && verbruik(tafel, vloot.eigenaar!, "laag-tol") > 0) tafel.neem(vloot.eigenaar!, [{ soort: "geld", aantal: 2 }], true, "tol");
   tafel.meld("beweging", `Een vloot van ${wie(tafel, vloot)} gaat naar ${noem(doel)}`, vloot.eigenaar!);
   if (doel === "basis") return;
   const vijand = tegenstanderOp(tafel, doel, vloot.eigenaar);
-  if (!vijand) return tafel.eerst({ doe: "aankomst", vloot: vloot.id });
-  tafel.eerst({ doe: "doorbraak", vloot: vloot.id, vak: doel, over, snelheid });
+  const reis: Reis = { vloot: vloot.id, vandaan, snelheid };
+  if (!vijand) return tafel.eerst({ doe: "aankomst", ...reis });
+  tafel.eerst({ doe: "doorbraak", ...reis, vak: doel, over });
   begintGevecht(tafel, vloot, vijand, vandaan, snelheid);
 }
 
@@ -253,48 +274,42 @@ function claimLaag(tafel: Tafel, plek: number): void {
   if (kaart.bonus) for (let i = 0; i <= som(tafel, speler, "laag3Bonus"); i++) geefBonus(tafel, speler, kaart.bonus);
 }
 
-/** De Safe Haven gaat weg. Kunnen de vloten er niet samen blijven, dan gaan ze naar de basis (§11). */
+/** De Safe Haven gaat weg; op een leeg vakje staat geen vloot, dus alle vloten gaan naar de basis (§11). */
 function ruimSafeHaven(tafel: Tafel, plek: number): void {
   const s = tafel.staat;
   s.hemelWeg.push(s.grid[plek]!.kaart!);
   s.grid[plek] = leegVak();
-  const vloten = s.vloten.filter((v) => v.vak === plek);
-  if (vloten.length < 2) return;
   // Een piratenschip heeft geen basis: het blijft liggen.
-  for (const vloot of vloten) if (vloot.eigenaar) verplaats(tafel, vloot, "basis");
+  for (const vloot of s.vloten) if (vloot.eigenaar && vloot.vak === plek) verplaats(tafel, vloot, "basis");
 }
 
 type Ruimtestap =
-  | "aankomst" | "ontdek" | "leg-kaart" | "gevechtsronde" | "gevechtsinzet" | "treffen" | "commando" | "schade" | "ronde-einde" | "terugtocht" | "doorbraak" | "schip" | "evacuatie" | "berging"
+  | "aankomst" | "ontdek" | "uitwijk" | "leg-kaart" | "gevechtsronde" | "gevechtsinzet" | "treffen" | "commando" | "schade" | "ronde-einde" | "terugtocht" | "doorbraak" | "schip" | "evacuatie" | "berging"
   | "verkenning" | "vloot-weg" | "deep-space" | "safe-havens" | "toezegging" | "terugkeer";
 
 export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
   aankomst: {
-    voer(tafel, { vloot: id }) {
+    voer(tafel, { vloot: id, vandaan, snelheid }) {
       const vloot = vlootVan(tafel, id)!;
       const vak = vloot.vak!;
+      // Terug op het vakje waar de beweging begon: dat is geen aankomst.
+      if (vak === vandaan) return;
       vervul(tafel, vloot.eigenaar!, { soort: "vakje", vak });
       if (isSafeHaven(tafel, vak)) return safeHavenActie(tafel, vloot);
-      const laag = laagVan(vak);
-      if (laag === 1 || kaartOp(tafel, vak)) return;
-      const { grid, laagdecks } = tafel.staat;
-      const speler = vloot.eigenaar!;
-      if (wachtend(tafel, speler, "ontdek-tol").length > tafel.familie(speler).materialen) return;
-      if (grid.filter((v, i) => v.kaart && laagVan(i) === laag).length >= maximum(tafel, laag)) return;
-      const hand = tafel.familie(vloot.eigenaar!).verkenning.filter((k) => k.laag === laag).map((k) => k.kaart);
-      const opties = [NIET_ONTDEKKEN, ...(laagdecks[laag].length > 0 ? [BLIND] : []), ...hand];
-      if (opties.length > 1) tafel.eerst({ doe: "ontdek", vloot: id, opties });
+      if (kaartOp(tafel, vak)) return;
+      const opties = ontdekopties(tafel, vloot.eigenaar!, vak);
+      const reis: Reis = { vloot: id, vandaan, snelheid };
+      tafel.eerst(opties.length > 0 ? { doe: "ontdek", ...reis, opties } : { doe: "uitwijk", ...reis });
     },
   },
   ontdek: {
     voer: (tafel, { vloot, opties }) => ({
       speler: vlootVan(tafel, vloot)!.eigenaar!,
-      tekst: "Wil je hier een kaart ontdekken?",
+      tekst: "Welke kaart ontdek je hier?",
       opties,
-      geheim: opties.length > 2 || !opties.includes(BLIND),
+      geheim: opties.some((o) => o !== BLIND),
     }),
-    antwoord(tafel, { vloot: id }, keuze, speler) {
-      if (keuze === NIET_ONTDEKKEN) return;
+    antwoord(tafel, { vloot: id, vandaan, snelheid }, keuze, speler) {
       const tol = verbruik(tafel, speler, "ontdek-tol");
       if (tol > 0) tafel.neem(speler, [{ soort: "materialen", aantal: tol }], false, "tol");
       const s = tafel.staat;
@@ -308,8 +323,21 @@ export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
       if (kaart.soort !== "non-kaart") {
         return tafel.eerst({ doe: "leg-kaart", speler, vak: vak!, vloot: id, kaart: kaart.id, verkend: uitHand?.vp ? speler : null });
       }
+      tafel.eerst({ doe: "uitwijk", vloot: id, vandaan, snelheid });
       voerNonKaart(tafel, speler, kaart);
     },
+  },
+  /** Hier komt geen hemellichaam: de vloot gaat meteen door naar een vakje ernaast waar wel een kaart ligt (§11). */
+  uitwijk: {
+    voer(tafel, { vloot: id, vandaan, snelheid }) {
+      const vloot = vlootVan(tafel, id)!;
+      // De non-kaart kan een personage laten vallen dat hier alsnog een kaart legt.
+      if (kaartOp(tafel, vloot.vak!)) return tafel.eerst({ doe: "aankomst", vloot: id, vandaan, snelheid });
+      const doelen = [...bereik(tafel, vloot, 1).keys()].filter((p) => p !== "basis" && kaartOp(tafel, p) && !eigenVlootOp(tafel, vloot, p));
+      if (doelen.length === 0) return naarBegin(tafel, vloot, vandaan, "Er is geen hemellichaam bereikbaar");
+      return { speler: vloot.eigenaar!, tekst: "Hier is geen hemellichaam. Naar welk vakje ernaast gaat je vloot?", opties: doelen.map((vak) => ({ vak: vak as number })) };
+    },
+    antwoord: (tafel, { vloot, vandaan, snelheid }, keuze) => zet(tafel, vlootVan(tafel, vloot)!, vakVan(keuze), 0, snelheid, vandaan),
   },
   "leg-kaart": {
     voer(tafel, { speler, kaart }) {
@@ -461,12 +489,12 @@ export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
     voer(tafel, { vloot: id, vak, over }) {
       const vloot = vlootVan(tafel, id);
       if (!vloot || vloot.vak !== vak) return;
-      const doelen = [...bereik(tafel, vloot, over, reishulp(tafel, vloot)).keys()].filter((p) => p === "basis" || !eigenVlootOp(tafel, vloot, p));
+      const doelen = reisdoelen(tafel, vloot, over);
       return { speler: vloot.eigenaar!, tekst: "Je wint. Blijf je, of reis je door?", opties: [BLIJF, ...doelen.map((p) => (p === "basis" ? p : { vak: p }))] };
     },
-    antwoord(tafel, { vloot, over, snelheid }, keuze) {
+    antwoord(tafel, { vloot, vandaan, over, snelheid }, keuze) {
       tafel.eerst({ doe: "commando", vloot });
-      if (keuze === BLIJF) return tafel.eerst({ doe: "aankomst", vloot });
+      if (keuze === BLIJF) return tafel.eerst({ doe: "aankomst", vloot, vandaan, snelheid });
       beweeg(tafel, vlootVan(tafel, vloot)!, keuze === "basis" ? keuze : vakVan(keuze), over, snelheid);
     },
   },
@@ -476,8 +504,7 @@ export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
     voer(tafel, { vloot: id }) {
       const vloot = vlootVan(tafel, id);
       if (!vloot || tafel.staat.beurt!.commando || som(tafel, vloot.eigenaar, "naWinst") === 0) return;
-      const doelen = [...bereik(tafel, vloot, vlootsnelheid(tafel, vloot.eigenaar), reishulp(tafel, vloot)).keys()]
-        .filter((p) => p === "basis" || !eigenVlootOp(tafel, vloot, p));
+      const doelen = reisdoelen(tafel, vloot, vlootsnelheid(tafel, vloot.eigenaar));
       return { speler: vloot.eigenaar!, tekst: "Doe je met deze vloot een extra beweging?", opties: [BLIJF, ...doelen.map((p) => (p === "basis" ? p : { vak: p }))] };
     },
     antwoord(tafel, { vloot: id }, keuze) {
@@ -590,14 +617,19 @@ function vechtDoor(tafel: Tafel, kant: Kant): void {
   tafel.eerst(kant === "aanvaller" ? { doe: "terugtocht", kant: "verdediger", verplicht: false } : { doe: "gevechtsronde" });
 }
 
+/** Terug naar waar de beweging begon, of naar de basis als daar nu een vijand of geen kaart ligt (§11). */
+function naarBegin(tafel: Tafel, vloot: Vloot, vandaan: number | null, reden: string): void {
+  const plek = vandaan === null || !kaartOp(tafel, vandaan) || tegenstanderOp(tafel, vandaan, vloot.eigenaar) ? "basis" : vandaan;
+  verplaats(tafel, vloot, plek);
+  tafel.meld("terugtocht", `${reden}; ${wie(tafel, vloot)} gaat terug naar ${noem(plek)}`, vloot.eigenaar!);
+}
+
 /** Niemand kreeg schade: de verdediger houdt stand en de aanvaller gaat terug naar waar hij vandaan kwam (§11). */
 function patstelling(tafel: Tafel): void {
   const { aanvaller, vandaan } = tafel.staat.gevecht!;
   const vloot = vlootVan(tafel, aanvaller)!;
   const naloop = eindGevecht(tafel);
-  const plek = vandaan === null || tegenstanderOp(tafel, vandaan, vloot.eigenaar) ? "basis" : vandaan;
-  verplaats(tafel, vloot, plek);
-  tafel.meld("terugtocht", `Niemand krijgt schade; ${wie(tafel, vloot)} gaat terug naar ${noem(plek)}`, vloot.eigenaar!);
+  naarBegin(tafel, vloot, vandaan, "Niemand krijgt schade");
   tafel.eerst(...naloop);
 }
 

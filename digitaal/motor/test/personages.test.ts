@@ -129,9 +129,9 @@ test("Senator Malbrec: de volgende ontdekking kost 1 materiaal; zonder materiaal
     f(x).materialen = materialen;
   };
   const arm = valt("OK-senator-malbrec", vooraf(0));
-  assert.equal(ga(arm, arm.vloten[0]!.id, vak(2, 1)).vraag, null);
+  assert.match(reden(arm, { soort: "beweeg", speler: ORSINI, vloot: arm.vloten[0]!.id, doel: vak(2, 1) })!, /leeg vakje/);
   let s = valt("OK-senator-malbrec", vooraf(2));
-  s = antwoord(ga(s, s.vloten[0]!.id, vak(2, 1)), "ontdekken");
+  s = beantwoord(ga(s, s.vloten[0]!.id, vak(2, 1)));
   assert.deepEqual([f(s).materialen, f(s).bezoek.find((b) => b.kaart === "OK-senator-malbrec")!.wacht], [1, false]);
 });
 

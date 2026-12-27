@@ -238,6 +238,13 @@ export interface Familie {
   incentives: number;
 }
 
+/** Een lopende beweging: `vandaan` is het vakje waar ze begon (null is de basis), `snelheid` geldt voor een terugtocht. */
+export interface Reis {
+  vloot: string;
+  vandaan: number | null;
+  snelheid: number;
+}
+
 export type Stap =
   | { doe: "beurtvolgorde"; wachtend: string[]; plekken: (string | null)[] }
   | { doe: "beurt"; nummer: number; speler: string }
@@ -250,8 +257,8 @@ export type Stap =
   | { doe: "beschermen"; wachtend: string[]; aangewezen: string[] }
   | { doe: "pot-herstel"; posities: string[]; beurt: number }
   | { doe: "aanschaf"; beurt: number; passen: number; gekocht: Record<string, number> }
-  | { doe: "aankomst"; vloot: string }
-  | { doe: "ontdek"; vloot: string; opties: string[] }
+  | ({ doe: "aankomst" | "uitwijk" } & Reis)
+  | ({ doe: "ontdek"; opties: string[] } & Reis)
   | { doe: "leg-kaart"; speler: string; vak: number; vloot: string | null; kaart: string; verkend: string | null }
   | { doe: "boorlaag"; speler: string; lagen: (2 | 3)[] }
   | { doe: "kies-hemel"; speler: string; laag: 2 | 3; kaarten: string[]; wijze: Plaatswijze; schip: Meekomer | null }
@@ -279,7 +286,7 @@ export type Stap =
   | { doe: "gevechtsronde" | "treffen" | "ronde-einde" | "deep-space" | "safe-havens" }
   | { doe: "schade"; vloot: string; aantal: number }
   | { doe: "terugtocht"; kant: "aanvaller" | "verdediger"; verplicht: boolean }
-  | { doe: "doorbraak"; vloot: string; vak: number; over: number; snelheid: number }
+  | ({ doe: "doorbraak"; vak: number; over: number } & Reis)
   | { doe: "schip"; speler: string; waarden?: string }
   | { doe: "vloot-weg" | "terugkeer"; speler: string }
   | { doe: "verkenning"; speler: string; laag: 2 | 3; kaarten: string[]; vp: boolean }
