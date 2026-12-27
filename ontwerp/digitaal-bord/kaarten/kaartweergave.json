@@ -50,5 +50,10 @@
   "OK-rechter-sebe": {"moment": "generatie", "regel": "Rood verval slaat jouw familie over.", "verval": {"rij": "−2 {geld} → {pot} of −1 {invloed}"}},
   "OK-senator-malbrec": {"rij": "+2 {legitimiteit}", "verval": {"regel": "Je volgende ontdekking kost 1 {materiaal}."}},
   "OK-crisismanager-dahl": {"moment": "generatie", "regel": "Kies als eerste bij het Noodprotocol.", "verval": {"regel": "Statusfase: bescherm geen tegels tegen onderlopen."}},
-  "OK-verkenner-solveig": {"rij": "+1 {schip} {aanval:2} {verdediging:2}", "regel": "Trek 2 laag 3-kaarten. Leg er 1 op een leeg vakje in laag 3. Zet dit schip (RCS Stuwers) erop.", "verval": {"regel": "Leg de bovenste laag 3-kaart op een leeg vakje in laag 3."}}
+  "OK-verkenner-solveig": {"rij": "+1 {schip} {aanval:2} {verdediging:2}", "regel": "Trek 2 laag 3-kaarten. Leg er 1 op een leeg vakje in laag 3. Zet dit schip (RCS Stuwers) erop.", "verval": {"regel": "Leg de bovenste laag 3-kaart op een leeg vakje in laag 3."}},
+  "OK-ploegbaas-mei": {"regel": "Herstel gratis 1 ondergelopen tegel. Of krijg 2 {materiaal}.", "verval": {"anderen": true, "regel": "Leg Mei op een tegel. Die sluit niet na gebruik."}},
+  "OK-sluismeester-kaan": {"rij": "+1 {T} +1 {materiaal}", "verval": {"anderen": true, "regel": "Kies level 1 of 2: gebruik kost daar 1 {geld} extra → pot. Wegsturen (hoofdactie, 3 {geld}): +1 {materiaal}."}},
+  "OK-noor-haddad": {"rij": "+1 {legitimiteit} +1 {invloedskaart}", "verval": {"anderen": true, "regel": "Leg Noor bij een factie: 1e en 2e plaats wisselen. Wegsturen (hoofdactie, 3 {geld}): +1 {legitimiteit}."}},
+  "OK-livia-castellane": {"regel": "{omdraaien}: na de onthulling +2 op 1 eigen factiebod.", "verval": {"anderen": true, "regel": "Leg Livia bij een factie: zij biedt daar 6. Wegsturen (hoofdactie, 3 {geld}): +1 {invloedskaart}."}},
+  "OK-amara-diallo": {"regel": "{omdraaien}: gebruik een tegel die al door een ander is gebruikt.", "verval": {"anderen": true, "regel": "Leg Amara op een tegel: die is dicht. Wegsturen (hoofdactie, 3 {geld}): gebruik hem meteen."}}
 }

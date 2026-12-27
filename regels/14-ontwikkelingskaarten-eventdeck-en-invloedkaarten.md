@@ -51,7 +51,7 @@ Er liggen altijd 9 personages open op een rij. Nieuwe kaarten komen op plek 1 en
 
 - **Afkopen:** GEWIJZIGD (27-12-2026), Martijn via chat — TESTBASELINE. *Was: koopprijs − 2 met een kleine bonus.* Betaal de afkoopprijs op de kaart, meestal 5 geld, haal de kaart van de lijn en zet een stap op het spoor dat op de kaart staat. **Afkoopgeld gaat naar de gemeenschapspot** — thematisch betaalt de kolonie het personage om te vertrekken.
 
-- **Het spoor hoeft niet bij de categorie te passen,** en prijzen hoeven niet gelijk te zijn: asymmetrie hoort bij het spel. Xenobioloog Petra kost 3 om af te kopen, De Zwarte Kaper 7.
+- **Het spoor hoeft niet bij de categorie te passen,** en prijzen hoeven niet gelijk te zijn: asymmetrie hoort bij het spel. Xenobioloog Petra kost 3 om af te kopen, De Zwarte Kaper 7 en de personages die op het bord blijven liggen 5 tot 9.
 
 - **Gating werkt asymmetrisch:** een kaart met een spoorvoorwaarde die je niet haalt kun je niet kopen, maar wél afkopen — denial blijft altijd beschikbaar.
 
@@ -90,6 +90,21 @@ Elke kaart op de lijn kent drie uitkomsten: **gekocht** (de koper krijgt het eff
 - **Rechter Sebe** gekocht: alle rood verval slaat jouw familie deze generatie over, ook bij doorsturen; het zoekt de volgende familie op dat spoor. Groen verval komt gewoon bij je langs. Personages die al bij je waren ingetrokken, blijven. GEWIJZIGD (27-12-2026): was "alle ratten". Consul Baret, Kesh en Baas komen dus nu wel langs, en de Pioniersfamilie, Rhea en de Ceremoniemeester niet meer. De Zwarte Kaper bezoekt geen familie en valt hier dus buiten.
 - **Laatste ronde van het spel:** een verval dat pas na het spel zou werken, mist.
 
+**Personages die op het bord blijven liggen**
+
+TOEGEVOEGD (27-12-2026) — TESTBASELINE. Vijf personages bezoeken geen familie, maar gaan op het bord liggen: Noor Haddad, Livia Castellane, Amara Diallo, Sluismeester Kaan en Ploegbaas Mei Tanaka. Zij raken iedereen. Net als De Zwarte Kaper zijn zij een uitzondering op de regel dat verval één familie raakt.
+
+- **Wie kiest?** De familie bij "Zoekt" kiest alleen waar het personage komt te liggen. Bij een gelijke stand geldt de beurtvolgorde. Rechter Sebe verandert hier niets aan.
+- **Waar?** Noor en Livia bij een factie, Amara en Mei op een actieve tegel, Kaan bij level 1 of 2. Er ligt hooguit één personage per factie en per tegel. Kaan mag alleen naar een level waar een tegel ligt.
+- **Hoe lang?** Tot het einde van de generatie (statusfase stap 9). Valt het personage in ronde 5, dan blijft het de hele volgende generatie. **Amara** blijft tot iemand haar wegstuurt.
+- **Wegsturen:** betaal 3 geld aan de pot en besteed 1 hoofdactie. Elke familie mag dit doen en krijgt dan de beloning op de kaart. Mei kun je niet wegsturen. Na het wegsturen of opruimen gaat de kaart naar de aflegstapel.
+- **Noor en Livia in ronde 5:** zij tellen pas mee bij de factieresolutie van de volgende generatie, zodat biedingen die al liggen niet veranderen.
+- **Noor:** eerst wordt de rangorde bepaald, met alle kaarteffecten zoals Gezant Mira. Daarna wisselen de 1e en de 2e plaats. Wie na het wisselen op de 1e plaats staat, geldt overal als winnaar van de factie. Is er geen geldige 2e plaats (§7), dan wisselt er niets.
+- **Livia:** haar bod van 6 telt mee in de rangorde. Bij een gelijk bod gaat de familie voor. De beloning van haar plaats wordt niet uitgekeerd; wordt zij eerste, dan heeft de factie geen winnaar.
+- **Amara:** de tegel blijft actief en kost onderhoud, maar niemand kan hem gebruiken: niet activeren, niets kopen en geen schepen terughalen, ook niet via een kaart of factie. Wie haar wegstuurt, mag de tegel direct gebruiken zonder extra hoofdactie, ook als hij deze biedfase al gebruikt is. De gewone kosten en voorwaarden blijven gelden.
+- **Kaan:** het extra geld geldt per activatie en per aankoop, ook bij een aankoop op de Scheepswerf. Schepen terughalen blijft gratis.
+- **Mei:** de voorraad en het maximum per speler blijven gelden (§10).
+
 **Verwachting** (simulatie van 8.000 partijen met 4 families, aanname: 1 tot 2 aankopen of afkopen per ronde): elke familie krijgt gemiddeld 1,2 keer bezoek per generatie, en in ongeveer 10% van de generaties krijgt één familie drie of meer nadelen. Over een hele partij scheelt het verval een familie gemiddeld hooguit ongeveer 4 geld. Alleen de playtest kan dit bevestigen.
 
 **De acht categorieën**
@@ -105,7 +120,7 @@ Elke kaart op de lijn kent drie uitkomsten: **gekocht** (de koper krijgt het eff
 | **Wetenschappers**      | Sporen           | 2–3 tokens naar keuze; tijdelijke drempelverlaging (koop alsof T + 1)                                                            | 4–6           |
 | **Commandanten**        | Combat           | Aanval voor je vloten deze generatie; extra aanval in één gevechtsronde; schade negeren; een tech op een schip | 5–9 |
 
-Deck-baseline: circa 52 kaarten. Bijlage C bevat daadwerkelijk 51 ontwerpen: Kolonisten 6, Ingenieurs 7, Kapiteins & Piraten 7, Diplomaten 6, Politici 6, Magnaten 7, Wetenschappers 6 en Commandanten 6. De nieuwe P- en combatpersonen uit Bijlage D zijn voorstellen buiten deze telling.
+Deck-baseline: 56 kaarten. GEWIJZIGD (27-12-2026): Bijlage C bevat nu 56 ontwerpen: Kolonisten 7, Ingenieurs 8, Kapiteins & Piraten 7, Diplomaten 7, Politici 7, Magnaten 8, Wetenschappers 6 en Commandanten 6. De nieuwe P- en combatpersonen uit Bijlage D zijn voorstellen buiten deze telling.
 
 GEWIJZIGD (22-12-2026) — Alle acht categorieën hebben kaartontwerpen, en de open kaartteksten zijn ingevuld (TESTBASELINE, Bijlage C). De Politici zijn aangepast aan §19: geen enkele kaart start nog een eigen stemronde. Afstemming op sporen, combat en P blijft een testpunt. Zie §18.
 

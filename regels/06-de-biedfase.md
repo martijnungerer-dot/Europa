@@ -23,6 +23,8 @@ GEPARKEERD — Gesloten factie-acties uitvoeren: een aparte, verborgen hoofdacti
 
 - Een personage wegsturen dat bij je is ingetrokken: één kaart gaat naar de aflegstapel (§14, GEWIJZIGD 24-12-2026).
 
+- Een personage wegsturen dat op het bord ligt: betaal ook 3 geld aan de pot (§14, TOEGEVOEGD 27-12-2026).
+
 - Infrastructuur activeren met geld/materialen, of een populatie-actie op infrastructuur uitvoeren (§9).
 
 - Een upgrade, technologiefiche of enginekaart kopen via infrastructuur (§10).

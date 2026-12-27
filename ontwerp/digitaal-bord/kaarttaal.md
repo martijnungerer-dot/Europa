@@ -27,7 +27,7 @@
 - Afkopen kost meestal 5 geld en geeft een stap op een spoor. Afwijken mag: Petra kost 3, De Zwarte Kaper 7.
 - Het spoor hoeft niet bij de categorie te passen, en prijzen hoeven niet gelijk te zijn. Asymmetrie hoort bij het spel.
 
-## De 51 kaarten
+## De kaarten
 
 Symbolen staan hier als woord; [tap] is het tapsymbool. Een schuine streep scheidt twee vakken. Zonder "deze generatie" of "blijvend" werkt het effect meteen of één keer.
 
@@ -84,5 +84,12 @@ Symbolen staan hier als woord; [tap] is het tapsymbool. Een schuine streep schei
 | **Senator Malbrec** | +2 legitimiteit | Je volgende ontdekking kost 1 materiaal. |
 | **Crisismanager Dahl** | Deze generatie: Kies als eerste bij het Noodprotocol. | Statusfase: bescherm geen tegels tegen onderlopen. |
 | **Verkenner Solveig** | +1 schip 2 aanval 2 verdediging Trek 2 laag 3-kaarten. Leg er 1 op een leeg vakje in laag 3. Zet dit schip (RCS Stuwers) erop. | Leg de bovenste laag 3-kaart op een leeg vakje in laag 3. |
+| **Ploegbaas Mei Tanaka** | Herstel gratis 1 ondergelopen tegel. Of krijg 2 materiaal. | Leg Mei op een tegel. Die sluit niet na gebruik. |
+| **Sluismeester Kaan** | +1 T-token +1 materiaal | Kies level 1 of 2: gebruik kost daar 1 geld extra → pot. Wegsturen (hoofdactie, 3 geld): +1 materiaal. |
+| **Noor Haddad** | +1 legitimiteit +1 invloedskaart | Leg Noor bij een factie: 1e en 2e plaats wisselen. Wegsturen (hoofdactie, 3 geld): +1 legitimiteit. |
+| **Livia Castellane** | [tap]: na de onthulling +2 op 1 eigen factiebod. | Leg Livia bij een factie: zij biedt daar 6. Wegsturen (hoofdactie, 3 geld): +1 invloedskaart. |
+| **Amara Diallo** | [tap]: gebruik een tegel die al door een ander is gebruikt. | Leg Amara op een tegel: die is dicht. Wegsturen (hoofdactie, 3 geld): gebruik hem meteen. |
+
+De laatste vijf kaarten zijn van 27-12-2026. Martijn koos ervoor ze toe te voegen; de teksten zijn van Claude. Wegsturen kost 1 hoofdactie en 3 geld aan de pot (§14).
 
 Magistraat Corwin houdt zijn oude effect tot de wetregels (§19) zijn herschreven. Martijn wil dan: "Wijs een wetkaart aan, initieer een nieuwe stemming."
