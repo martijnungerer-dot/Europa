@@ -107,12 +107,12 @@ const KOOP: Record<string, Koop> = {
   },
   "Trek 2 laag-3-kaarten, kies er 1 en plaats hem op een leeg vakje naar keuze in laag 3. Schip: 2-2 met RCS Stuwers. Solveig plaatst dit schip als vloot op het nieuwe hemellichaam, ook als je al aan je vlootlimiet zit (daarna §11, schepen boven de limiet).": {
     weiger(tafel) {
-      if (hemelplekken(tafel, 3, "leeg").length === 0) return "Er is geen leeg vakje in laag 3 waar een kaart bij kan";
+      if (hemelplekken(tafel, 3, "leeg-desnoods-over").length === 0) return "Er is in laag 3 geen vakje waar een kaart bij kan";
       return tafel.staat.laagdecks[3].some((k) => tafel.inhoud.hemellichamen.get(k)!.soort !== "non-kaart") ? null : "In het deck van laag 3 ligt geen hemellichaam meer";
     },
     voer(tafel, speler) {
       const kaarten = trekTwee(tafel, speler, 3);
-      tafel.eerst({ doe: "kies-hemel", speler, laag: 3, kaarten, wijze: "leeg", schip: SOLVEIG });
+      tafel.eerst({ doe: "kies-hemel", speler, laag: 3, kaarten, wijze: "leeg-desnoods-over", schip: SOLVEIG });
     },
   },
   "Schip: 4-3. Rhea brengt een 4-3 mee, in een vloot naar keuze in de Dokring": { voer: (tafel, speler) => tafel.eerst({ doe: "schip", speler, waarden: "4-3" }) },

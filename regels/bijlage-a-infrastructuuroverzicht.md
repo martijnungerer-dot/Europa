@@ -260,7 +260,7 @@ Categoriekleuren: **Combat** **Economisch** **Manipulatie (concepten)** **Popula
 | **Onderhoudscorps**     | T ≥ 2          | Verlaag de onderhoudskosten van de gemeenschapspot deze generatie met 4 geld. | Ontvang 2 non-populatietokens naar keuze. Geeft géén bijdragescore of missiepositie.                    |
 | **Rekruteringscentrum** | T ≥ 2          | Leg tot 3 ontwikkelingskaarten van plek 4 t/m 9 van de lijn op de aflegstapel, zonder verval; de lijn schuift door en wordt aangevuld.  | Reserveer 1 kaart van plek 4 t/m 9 van de nieuwe lijn: alleen jij mag deze kopen tot het einde van de generatie, met 2 geld korting. |
 
-V21-AUDIT — T-toegang hieronder volgt de nieuwe levels. De D≥3-voorwaarden op L3/L4 zijn bestaande kaartwaarden die nog inhoudelijk moeten worden herijkt; de algemene Reach-3-eis is al T6 én D4. Dit verschil is zichtbaar gehouden en niet als afgeronde D-kaartbalans gepresenteerd.
+T-toegang hieronder volgt de levels. GEWIJZIGD (27-12-2026, Martijn via chat): de D ≥ 3 op L3- en L4-tegels blijft. Die eis geldt voor het kopen van de tegel en staat los van Reach 3 (T ≥ 6 en D ≥ 4). InterJovian Motion Systems L3 en het Commandocentrum geven zelf een D-token, zodat een koper met D3 meteen op D4 komt.
 
 **LEVEL 3 — Geavanceerd (3 plekken bij 4 spelers)**
 
