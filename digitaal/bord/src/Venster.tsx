@@ -1,0 +1,265 @@
+import { useState, type ReactNode } from "react";
+import { BELONINGEN } from "../../motor/src/facties.ts";
+import type { MogelijkeZet, Zet } from "../../motor/src/index.ts";
+import { CATEGORIE, FACTIE, HUIS, inhoud, rijen, SPOORKLEUR } from "./spel.ts";
+import { kleur, useBlad } from "./Deel.tsx";
+import { Middelen, Sporen } from "./Huisbalk.tsx";
+import { voorwaarde } from "./Kolonie.tsx";
+import { factienaam, huis, levering, plaatsnaam, plekken, schipkort, tegelnaam, vlootnaam, zettekst } from "./teksten.ts";
+
+type Werfzet = Extract<Zet, { soort: "scheepswerf" }>;
+
+function Zetknop({ mogelijk: { zet, reden }, tekst }: { mogelijk: MogelijkeZet; tekst?: string }) {
+  const { spel, zicht, doe } = useBlad();
+  return (
+    <button className="zet" disabled={reden !== null} onClick={() => doe(zet)}>
+      <span>{tekst ?? zettekst(inhoud, zicht, zet)}</span>
+      <small>{reden ?? spel.gevolg(zet)}</small>
+    </button>
+  );
+}
+
+/** Bij de Scheepswerf kies je eerst de vloot en dan de schepen; anders wordt de lijst veel te lang. */
+function Scheepswerf({ zetten }: { zetten: MogelijkeZet[] }) {
+  const { zicht } = useBlad();
+  const [gekozen, kies] = useState<string | null>(null);
+  const plek = ({ vloot, vak }: Werfzet) => `${vloot}:${vak}`;
+  const mag = zetten.filter((z) => !z.reden);
+  if (mag.length === 0) return <p className="zacht">Schepen kopen kan nu niet: {zetten[0]?.reden}</p>;
+  const doelen = new Map(mag.map((z) => [plek(z.zet as Werfzet), z.zet as Werfzet]));
+  const nu = gekozen && doelen.has(gekozen) ? gekozen : [...doelen.keys()][0]!;
+  return (
+    <>
+      <h4>Schepen kopen voor</h4>
+      <div className="keuzes">
+        {[...doelen].map(([sleutel, { vloot, vak }]) => (
+          <button key={sleutel} className={`klein ${sleutel === nu ? "gekozen" : ""}`} onClick={() => kies(sleutel)}>
+            {vloot === "nieuw" ? `Nieuwe vloot bij ${plaatsnaam(inhoud, zicht, vak)}` : vlootnaam(inhoud, zicht, vloot)}
+          </button>
+        ))}
+      </div>
+      {mag.filter((z) => plek(z.zet as Werfzet) === nu).map((z, i) => {
+        const { koop, terug } = z.zet as Werfzet;
+        return <Zetknop key={i} mogelijk={z} tekst={levering(zicht, koop, terug)} />;
+      })}
+    </>
+  );
+}
+
+/** Alle zetten die bij dit onderdeel horen: wat mag, wat niet mag met de reden, en Incentives apart. */
+export function Acties({ zetten }: { zetten: MogelijkeZet[] }) {
+  const werf = zetten.filter((z) => z.zet.soort === "scheepswerf");
+  const incentives = zetten.filter((z) => z.zet.soort === "incentive");
+  const gewoon = zetten.filter((z) => !["scheepswerf", "incentive"].includes(z.zet.soort));
+  const mag = gewoon.filter((z) => !z.reden);
+  // Hetzelfde "kan niet" hoeft er niet voor elke variant te staan.
+  const nee = gewoon.filter((z, i) => z.reden && gewoon.findIndex((x) => x.reden === z.reden && x.zet.soort === z.zet.soort) === i && !mag.some((x) => x.zet.soort === z.zet.soort));
+  if (zetten.length === 0) return null;
+  return (
+    <div className="acties">
+      {mag.map((z, i) => <Zetknop key={`m${i}`} mogelijk={z} />)}
+      {nee.map((z, i) => <Zetknop key={`n${i}`} mogelijk={z} />)}
+      {werf.length > 0 && <Scheepswerf zetten={werf} />}
+      {incentives.length > 0 && (
+        <details>
+          <summary>Incentive plaatsen</summary>
+          {incentives.map((z, i) => <Zetknop key={i} mogelijk={z} />)}
+        </details>
+      )}
+    </div>
+  );
+}
+
+function Regel({ kop, children }: { kop: string; children: ReactNode }) {
+  return children ? <p><strong>{kop}</strong> {children}</p> : null;
+}
+
+export function Venster({ sleutel, sluit }: { sleutel: string; sluit(): void }) {
+  const { zetten, zicht } = useBlad();
+  const { titel, tint, inhoud: tekst, eigen } = beschrijf(sleutel, zicht);
+  const hier = eigen ? zetten.filter(eigen) : zetten.filter((z) => plekken(inhoud, z.zet).includes(sleutel));
+  return (
+    <div className="achter" onClick={sluit}>
+      <div className="venster" role="dialog" aria-label={titel} style={kleur(tint)} onClick={(e) => e.stopPropagation()}>
+        <header><b>{titel}</b><button onClick={sluit} aria-label="Sluiten">✕</button></header>
+        <div className="vensterlijf">
+          {tekst}
+          {sleutel === "alles" ? <Alles /> : <Acties zetten={hier} />}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const GROEPEN: Record<string, string> = {
+  bied: "Bieden", "bied-dubbel": "Bieden", "koop-kaart": "Kaarten kopen", "koop-af": "Kaarten afkopen", "missie-links": "Missie", "missie-rechts": "Missie",
+  "koop-techniek": "Techniek", scheepswerf: "Scheepswerf", beweeg: "Vloten bewegen", "vloot-wisselen": "Schepen wisselen", ruil: "Ruilen met de pot",
+};
+
+/** Voor wie iets niet op het bord kan vinden: alles wat nu mag, per soort. */
+function Alles() {
+  const { zetten } = useBlad();
+  const groepen = Map.groupBy(zetten.filter((z) => !z.reden && !["beeindig-beurt", "antwoord"].includes(z.zet.soort)), (z) => (z.zet.soort === "incentive" ? "Incentives" : (GROEPEN[z.zet.soort] ?? "Overig")));
+  return [...groepen].map(([naam, lijst]) => (
+    <details key={naam}>
+      <summary>{naam} ({lijst.length})</summary>
+      {naam === "Incentives" ? lijst.map((z, i) => <Zetknop key={i} mogelijk={z} />) : <Acties zetten={lijst} />}
+    </details>
+  ));
+}
+
+interface Beschrijving {
+  titel: string;
+  tint: string;
+  inhoud: ReactNode;
+  /** Als de zetten niet gewoon bij de sleutel horen. */
+  eigen?(z: MogelijkeZet): boolean;
+}
+const NEUTRAAL = "#2a5a6b";
+
+function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"]): Beschrijving {
+  const kaart = inhoud.ontwikkelingskaarten.get(sleutel);
+  if (kaart) {
+    const rij = rijen.kaarten[sleutel]!;
+    const plek = zicht.lijn.indexOf(sleutel) + 1;
+    const ligt = zicht.opBord.find((p) => p.kaart === sleutel);
+    return {
+      titel: kaart.naam,
+      tint: SPOORKLEUR[CATEGORIE[kaart.categorie]!.tint],
+      inhoud: (
+        <>
+          <p className="zacht">{kaart.categorie}{plek > 0 && ` · plek ${plek} van de lijn${plek <= 3 ? ", nog alleen te bekijken" : plek >= 8 ? ", 1 geld korting" : ""}`}</p>
+          <Regel kop="Kopen">{rij.prijs} geld, {voorwaarde(kaart.voorwaarde)}</Regel>
+          <Regel kop="Effect">{[rij.effect, rij.tokens].filter((x) => x && x !== "—").join(". Tokens: ")}</Regel>
+          <Regel kop="Afkopen">{rij.afkoop!.replace(" → ", " geld, je krijgt ")}</Regel>
+          <p className={kaart.kleur === "groen" ? "geschenk" : "verval"}><strong>Valt de kaart van de lijn, dan bezoekt {rij.bijnaam || kaart.naam} een familie ({rij.zoekt}).</strong> {kaart.vervaltekst}</p>
+          {ligt && <p>Deze kaart ligt op het bord. Blokjes: {ligt.blokjes.map((id) => huis(inhoud, id)).join(", ") || "nog geen"}.</p>}
+        </>
+      ),
+    };
+  }
+  if (inhoud.tegels.has(sleutel)) {
+    const rij = rijen.tegels[sleutel]!;
+    const staat = zicht.tegels.find((t) => t.id === sleutel);
+    const tegel = inhoud.tegels.get(sleutel)!;
+    return {
+      titel: tegelnaam(inhoud, sleutel),
+      tint: "#1e7a58",
+      inhoud: (
+        <>
+          <p className="zacht">{staat ? (staat.actief ? "Gebouwd en actief" : "Ondergelopen: herstellen kan") : "Nog niet gebouwd. Kopen doe je in de statusfase."}</p>
+          {!staat && <Regel kop="Prijs">{tegel.aanschafGeld} geld en {tegel.aanschafMaterialen} materialen, {voorwaarde(tegel.voorwaarde)}</Regel>}
+          {(["upgrade", "technologiefiche", "enginekaart", "actie", "voorwaarde", "systeembreed_effect", "persoonlijke_winst", "activeringsprijs"] as const).map((veld) => {
+            const tekst = rij[veld];
+            const kop = { upgrade: "Upgrade", technologiefiche: "Technologiefiche", enginekaart: "Enginekaart", actie: "Actie", voorwaarde: "Voorwaarde", systeembreed_effect: "Voor de hele kolonie", persoonlijke_winst: "Voor jou", activeringsprijs: "Gebruiken kost" }[veld];
+            return tekst && tekst !== "—" ? <Regel key={veld} kop={kop}>{tekst}</Regel> : null;
+          })}
+        </>
+      ),
+    };
+  }
+  if (FACTIE[sleutel]) {
+    const rangorde = zicht.rangorde[sleutel];
+    return {
+      titel: factienaam(inhoud, sleutel),
+      tint: FACTIE[sleutel]!.kleur,
+      inhoud: (
+        <>
+          <p className="zacht">Je bod is geheim tot het einde van de biedfase. Een 2e plaats vraagt een bod van minstens 3.</p>
+          {BELONINGEN[sleutel]!.map(({ vast, keuze }, i) => {
+            const delen = vast.map((o) => o.tekst);
+            if (keuze) delen.push(`${keuze.aantal} naar keuze uit: ${Object.values(keuze.uit).map((o) => o.tekst).join("; ")}`);
+            return <Regel key={i} kop={`${i + 1}e plaats${rangorde?.[i] ? ` (vorige keer ${huis(inhoud, rangorde[i]!)})` : ""}:`}>{delen.join(" · ")}</Regel>;
+          })}
+        </>
+      ),
+    };
+  }
+  const [soort, id, doel] = sleutel.split(":");
+  switch (soort) {
+    case "missie": {
+      const missie = inhoud.missies.find((m) => m.id === zicht.missie.id)!;
+      return {
+        titel: missie.naam,
+        tint: "#3c4bb4",
+        inhoud: (
+          <>
+            <Regel kop="Barometer">{zicht.missie.barometer}</Regel>
+            <Regel kop="Bijgedragen door">{zicht.missie.links.map((x) => huis(inhoud, x)).join(", ") || "nog niemand"}</Regel>
+            {missie.versnellers.map((v) => <Regel key={v.naam} kop={`${v.naam} (${v.prijs} geld)`}>{v.effecttekst}</Regel>)}
+          </>
+        ),
+      };
+    }
+    case "event": {
+      const event = inhoud.events.get(id!)!;
+      return { titel: event.naam, tint: "#8a651a", inhoud: <><Regel kop="Naar de pot">{event.waarde} geld</Regel><p>{event.effecttekst || "Geen extra effect."}</p></> };
+    }
+    case "tijdlijn":
+      return { titel: "Tijdlijn", tint: "#8a651a", inhoud: null };
+    case "pot":
+      return { titel: `De pot: ${zicht.pot} geld`, tint: "#a87a22", inhoud: <p className="zacht">Hieruit betaalt de kolonie het onderhoud. Je kunt ermee ruilen.</p> };
+    case "vak": {
+      const vak = Number(id);
+      const { kaart: hemel, bezetter } = zicht.grid[vak]!;
+      const rij = hemel ? rijen.hemel[hemel]! : null;
+      return {
+        titel: plaatsnaam(inhoud, zicht, vak)[0]!.toUpperCase() + plaatsnaam(inhoud, zicht, vak).slice(1),
+        tint: "#34408a",
+        inhoud: (
+          <>
+            {rij ? <><Regel kop="Opbrengst">{rij.links}</Regel><Regel kop="VP">{rij.vp}</Regel><Regel kop="Voor de pot">{rij.rechts === "—" ? "" : rij.rechts}</Regel><Regel kop="Verval">{rij.verval}</Regel><Regel kop="Afkopen">{rij.afkoop}</Regel></> : <p className="zacht">Hier ligt nog niets.</p>}
+            {bezetter && <Regel kop="Bezet door">{huis(inhoud, bezetter)}</Regel>}
+            {zicht.vloten.filter((v) => v.vak === vak).map((v) => <Regel key={v.id} kop={huis(inhoud, v.eigenaar)}>{v.schepen.map(schipkort).join(", ")}</Regel>)}
+          </>
+        ),
+      };
+    }
+    case "vloot": {
+      const vloot = zicht.vloten.find((v) => v.id === id);
+      return {
+        titel: vloot ? `${huis(inhoud, vloot.eigenaar)}, ${vlootnaam(inhoud, zicht, id!)}` : "Vloot",
+        tint: vloot?.eigenaar ? HUIS[vloot.eigenaar]!.kleur : "#444",
+        inhoud: (
+          <ul>
+            {vloot?.schepen.map((s) => (
+              <li key={s.id}>Aanval {s.aanval}, verdediging {s.verdediging}{s.schade > 0 && `, ${s.schade} schade`}{s.fiche && ` · ${inhoud.techniek.get(s.fiche)!.tekst}`}{s.drone && " · drone"}</li>
+            ))}
+          </ul>
+        ),
+      };
+    }
+    case "beweeg":
+      return {
+        titel: "Hoe ga je erheen?",
+        tint: "#34408a",
+        inhoud: <p className="zacht">Je kunt hier een technologiefiche voor gebruiken.</p>,
+        eigen: ({ zet }) => zet.soort === "beweeg" && zet.vloot === id && String(zet.doel) === doel,
+      };
+    case "deck":
+      return { titel: `Stapel van laag ${id}`, tint: "#34408a", inhoud: <p className="zacht">Je ontdekt een kaart door een vloot naar een leeg vakje in deze laag te sturen. Bekijken kan met een Verkenningsmissie van De Prospecteerders.</p> };
+    case "huis":
+      return { titel: "Extra's van je huis", tint: NEUTRAAL, inhoud: null };
+    case "familie": {
+      const rij = rijen.families[id!]!;
+      const f = zicht.families[id!]!;
+      return {
+        titel: `${huis(inhoud, id!)}, ${rij.richting}`,
+        tint: HUIS[id!]!.kleur,
+        inhoud: (
+          <>
+            <Middelen id={id!} />
+            <Sporen id={id!} />
+            <Regel kop="Startbonus">{rij.startbonus}</Regel>
+            <Regel kop="Eenmalig">{rij.eenmalig_effect}</Regel>
+            <Regel kop="Techniek">{f.techniek.map((t) => inhoud.techniek.get(t)!.tekst).join(" · ")}</Regel>
+            <Regel kop="Kaarten">{[...f.kaarten, ...f.bezoek.map((b) => b.kaart)].map((k) => inhoud.ontwikkelingskaarten.get(k)!.naam).join(", ")}</Regel>
+            <Regel kop="Biedingen">{f.biedingen.map((b) => `${b.munt} op ${b.factie ? factienaam(inhoud, b.factie) : "een geheime factie"}`).join(", ")}</Regel>
+          </>
+        ),
+      };
+    }
+    default:
+      return { titel: "Alles wat je nu kunt doen", tint: NEUTRAAL, inhoud: null };
+  }
+}

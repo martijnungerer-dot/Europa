@@ -1,0 +1,278 @@
+import { BELONINGEN } from "../../motor/src/facties.ts";
+import { laagVan } from "../../motor/src/grid.ts";
+import type { Conversie, Familie, Incentivedoel, Keuze, Schip, Staat, Vloot, Zet } from "../../motor/src/index.ts";
+import type { Inhoud } from "../../motor/src/inhoud.ts";
+
+/** Wat het scherm nodig heeft van de staat om namen te maken; ook het zicht van één speler past. */
+export type Stand = Pick<Staat, "vloten" | "grid" | "incentives" | "missie"> & { families: Record<string, Pick<Familie, "werf">> };
+
+export const SPOORNAAM = { G: "Geld", T: "Technologie", D: "Deep Space", I: "Invloed" } as const;
+const SPOORZIN = { G: "Geldspoor", T: "Technologiespoor", D: "Deep Space-spoor", I: "Invloedspoor" } as const;
+const CONVERSIE: Record<Conversie, string> = {
+  "materiaal-verkopen": "materiaal verkopen",
+  "materiaal-kopen": "materiaal kopen",
+  "invloed-voor-geld": "invloed voor geld",
+  "invloed-voor-materiaal": "invloed voor materiaal",
+};
+export const TECHNIEKSOORT = { upgrade: "Upgrade", fiche: "Technologiefiche", engine: "Enginekaart" } as const;
+const VASTE_KEUZES: Record<string, string> = {
+  basis: "Terug naar de basis",
+  niet: "Niet doen",
+  pas: "Passen",
+  klaar: "Klaar",
+  houden: "Houden",
+  rechtop: "Rechtop leggen",
+  gedraaid: "Een halve slag gedraaid leggen",
+  "niet ontdekken": "Niet ontdekken",
+  ontdekken: "Ontdekken: draai de bovenste kaart van de stapel om",
+};
+
+const hoofdletter = (tekst: string) => tekst[0]!.toUpperCase() + tekst.slice(1);
+const opsomming = (delen: string[]) => (delen.length > 1 ? `${delen.slice(0, -1).join(", ")} en ${delen.at(-1)}` : (delen[0] ?? ""));
+
+export const huis = (inhoud: Inhoud, id: string | null) => (id ? (inhoud.families.find((f) => f.id === id)?.naam ?? id) : "Piraten");
+export const factienaam = (inhoud: Inhoud, id: string) => inhoud.facties.find((f) => f.id === id)!.naam;
+/** Met het level erbij: sommige tegels bestaan op meer levels. */
+export const tegelnaam = (inhoud: Inhoud, id: string) => `${inhoud.tegels.get(id)!.naam} L${inhoud.tegels.get(id)!.level}`;
+export const vaknaam = (vak: number) => `rij ${(vak < 3 ? 0 : vak < 9 ? Math.floor(vak / 3) - 1 : Math.floor(vak / 3) - 3) + 1}, vakje ${(vak % 3) + 1}`;
+
+/** Een vakje heet naar zijn hemellichaam, of naar zijn plaats als er nog niets ligt. */
+export function plaatsnaam(inhoud: Inhoud, stand: Stand, vak: number | null): string {
+  if (vak === null) return "de basis";
+  const kaart = stand.grid[vak]?.kaart;
+  return kaart ? inhoud.hemellichamen.get(kaart)!.naam : `leeg vakje in laag ${laagVan(vak)} (${vaknaam(vak)})`;
+}
+
+export const schipkort = (schip: Pick<Schip, "aanval" | "verdediging">) => `${schip.aanval}-${schip.verdediging}`;
+
+function schipVan(stand: Stand, id: string): { schip: Schip; vloot: Vloot | null; nummer: number } | null {
+  for (const vloot of stand.vloten) {
+    const nummer = vloot.schepen.findIndex((s) => s.id === id);
+    if (nummer >= 0) return { schip: vloot.schepen[nummer]!, vloot, nummer: nummer + 1 };
+  }
+  for (const familie of Object.values(stand.families)) {
+    const nummer = familie.werf.findIndex((s) => s.id === id);
+    if (nummer >= 0) return { schip: familie.werf[nummer]!, vloot: null, nummer: nummer + 1 };
+  }
+  return null;
+}
+
+const vlootnummer = (stand: Stand, vloot: Vloot) => stand.vloten.filter((v) => v.eigenaar === vloot.eigenaar).indexOf(vloot) + 1;
+
+export function vlootnaam(inhoud: Inhoud, stand: Stand, id: string): string {
+  const vloot = stand.vloten.find((v) => v.id === id);
+  if (!vloot) return "vloot";
+  const schepen = vloot.schepen.map(schipkort).join(", ") || "leeg";
+  return `vloot ${vlootnummer(stand, vloot)} (${schepen}) bij ${plaatsnaam(inhoud, stand, vloot.vak)}`;
+}
+
+function schipnaam(stand: Stand, id: string): string {
+  const gevonden = schipVan(stand, id);
+  if (!gevonden) return "schip";
+  const { schip, vloot, nummer } = gevonden;
+  const schade = schip.schade > 0 ? `, ${schip.schade} schade` : "";
+  return `schip ${nummer} (${schipkort(schip)}${schade}) ${vloot ? `van vloot ${vlootnummer(stand, vloot)}` : "op de Scheepswerf"}`;
+}
+
+const tel = (delen: string[]) => {
+  const aantal = new Map<string, number>();
+  for (const deel of delen) aantal.set(deel, (aantal.get(deel) ?? 0) + 1);
+  return [...aantal].map(([deel, n]) => `${n}× ${deel}`);
+};
+
+export function levering(stand: Stand, koop: string[], terug: string[]): string {
+  const delen = [...tel(koop).map((x) => `${x} nieuw`), ...terug.map((id) => `${schipnaam(stand, id)} terughalen`)];
+  return opsomming(delen);
+}
+
+function werfdoel(inhoud: Inhoud, stand: Stand, vloot: string, vak: number | null): string {
+  if (vloot !== "nieuw") return vlootnaam(inhoud, stand, vloot);
+  return `nieuwe vloot bij ${plaatsnaam(inhoud, stand, vak)}`;
+}
+
+function incentivetekst(inhoud: Inhoud, stand: Stand, doel: Incentivedoel): string {
+  if (doel.soort === "tegel") return `${tegelnaam(inhoud, doel.tegel)} ${doel.actie}`;
+  if (doel.soort === "kaart") return `${inhoud.ontwikkelingskaarten.get(doel.kaart)!.naam} ${doel.actie}`;
+  if (doel.soort === "missie") return doel.kant === "links" ? "aan de missie bijdragen" : "een versneller kopen";
+  if (doel.soort === "factie") return `open 5 bieden op ${factienaam(inhoud, doel.factie)}`;
+  return `een vloot laten aankomen op ${plaatsnaam(inhoud, stand, doel.vak)}`;
+}
+
+export function techniektekst(inhoud: Inhoud, id: string): string {
+  const t = inhoud.techniek.get(id)!;
+  return `${TECHNIEKSOORT[t.soort]} L${t.level}: ${t.tekst}`;
+}
+
+/** De versnellers van een missie op het bord. */
+const versneller = (inhoud: Inhoud, stand: Stand, nummer: number) => inhoud.missies.find((m) => m.id === stand.missie.id)!.versnellers[nummer]!;
+
+export function zettekst(inhoud: Inhoud, stand: Stand, zet: Zet): string {
+  const kaart = (id: string) => inhoud.ontwikkelingskaarten.get(id)!.naam;
+  switch (zet.soort) {
+    case "bied":
+      return `Bied ${zet.munt} op ${factienaam(inhoud, zet.factie)}${zet.gratis ? ", zonder hoofdactie" : ""}${zet.open ? ", open" : ""}`;
+    case "bied-dubbel":
+      return `Bied ${zet.biedingen.map((b) => `${b.munt} op ${factienaam(inhoud, b.factie)}${b.open ? " (open)" : ""}`).join(" en ")}`;
+    case "koop-kaart":
+      return `Koop ${kaart(zet.kaart)}${zet.betaal === "P" ? " met populatie" : ""}`;
+    case "koop-af":
+      return `Koop ${kaart(zet.kaart)} af`;
+    case "missie-links":
+      return "Draag bij aan de missie";
+    case "missie-rechts": {
+      const v = versneller(inhoud, stand, zet.versneller);
+      return `Koop versneller ${v.naam}: ${v.effecttekst}`;
+    }
+    case "publieke-werken":
+      return "Publieke Werken";
+    case "ruil":
+      return `Ruil met de pot: ${opsomming(tel(zet.conversies.map((c) => CONVERSIE[c])))}`;
+    case "corporatiekaart":
+      return "Plaats een Corporatiekaart op de tijdlijn";
+    case "loge-wegsturen":
+      return `Stuur ${kaart(zet.kaart)} weg`;
+    case "blokje":
+      return `Leg een blokje op ${kaart(zet.kaart)}`;
+    case "herstel":
+      return `Herstel ${tegelnaam(inhoud, zet.tegel)}`;
+    case "legitimiteit-omzetten":
+      return "Zet legitimiteit om";
+    case "beweeg": {
+      const fiches = (zet.fiches ?? []).map((id) => {
+        const gevonden = schipVan(stand, id)!;
+        return `${inhoud.techniek.get(gevonden.schip.fiche!)!.tekst.split(" Eenmalig")[0]!.split(" Beweeg")[0]} van schip ${gevonden.nummer}`;
+      });
+      const naar = zet.doel === "basis" ? "terug naar de basis" : `naar ${plaatsnaam(inhoud, stand, zet.doel)}`;
+      return `Beweeg ${vlootnaam(inhoud, stand, zet.vloot)} ${naar}${fiches.length > 0 ? `, met ${opsomming(fiches)}` : ""}`;
+    }
+    case "dronehangar":
+      return `Dronehangar: een extra 1-1 bij ${schipnaam(stand, zet.schip)}`;
+    case "koop-techniek":
+      return `${techniektekst(inhoud, zet.techniek)}${zet.schip ? `, op ${schipnaam(stand, zet.schip)}` : ""}${zet.subactie ? " (als extra actie)" : ""}`;
+    case "p-tegel":
+      return `Gebruik ${tegelnaam(inhoud, zet.tegel)}`;
+    case "snelheid":
+      return `Deze beurt +1 snelheid, van ${zet.bron === "familiebord" ? "je familiebord" : factienaam(inhoud, zet.bron)}`;
+    case "scheepswerf":
+      return `Scheepswerf: ${levering(stand, zet.koop, zet.terug)}, naar ${werfdoel(inhoud, stand, zet.vloot, zet.vak)}`;
+    case "vloot-wisselen": {
+      const delen = [
+        ...(zet.geef.length > 0 ? [`${opsomming(zet.geef.map((id) => schipnaam(stand, id)))} gaat naar ${vlootnaam(inhoud, stand, zet.naar)}`] : []),
+        ...(zet.neem.length > 0 ? [`${opsomming(zet.neem.map((id) => schipnaam(stand, id)))} komt bij ${vlootnaam(inhoud, stand, zet.van)}`] : []),
+      ];
+      return `Wissel schepen: ${delen.join("; ")}`;
+    }
+    case "verkenningsmissie":
+      return `Verkenningsmissie: bekijk ${zet.missie.endsWith("2") ? "2 kaarten" : "1 kaart"} van laag ${zet.laag}`;
+    case "incentive":
+      return `Incentive van ${zet.inzet} geld voor ${zet.deelnemers.map((id) => huis(inhoud, id)).join(", ")}: ${incentivetekst(inhoud, stand, zet.doel)}`;
+    case "incentive-weg":
+      return `Haal je Incentive weg: ${incentivetekst(inhoud, stand, stand.incentives.find((i) => i.id === zet.incentive)!.doel)}`;
+    case "beeindig-beurt":
+      return "Volgende";
+    case "antwoord":
+      return keuzetekst(inhoud, stand, zet.keuze);
+  }
+}
+
+/** De tekst van een factiebeloning die je kunt kiezen. */
+const beloning = (sleutel: string) =>
+  Object.values(BELONINGEN)
+    .flat()
+    .map((b) => b.keuze?.uit[sleutel]?.tekst)
+    .find((tekst) => tekst !== undefined);
+
+export function keuzetekst(inhoud: Inhoud, stand: Stand, keuze: Keuze): string {
+  return hoofdletter(keuzezin(inhoud, stand, keuze));
+}
+
+function keuzezin(inhoud: Inhoud, stand: Stand, keuze: Keuze): string {
+  if (typeof keuze === "string") return woordkeuze(inhoud, stand, keuze);
+  if ("soort" in keuze) return zettekst(inhoud, stand, keuze);
+  if ("plek" in keuze) return `plek ${keuze.plek}${keuze.richting ? `, de rest schuift ${keuze.richting}` : ""}`;
+  if ("geld" in keuze) return `${keuze.geld} geld`;
+  if ("laag" in keuze) return `laag ${keuze.laag}`;
+  if ("inzet" in keuze) {
+    const kaart = inhoud.ontwikkelingskaarten.get(keuze.inzet);
+    if (kaart) return `draai ${kaart.naam} om: ${kaart.effecttekst}`;
+    const { schip } = schipVan(stand, keuze.inzet)!;
+    const tekst = `${techniektekst(inhoud, schip.fiche!)}, van ${schipnaam(stand, keuze.inzet)}`;
+    return keuze.doel ? `${tekst}, op ${schipnaam(stand, keuze.doel)}` : tekst;
+  }
+  if ("fiche" in keuze) return `${techniektekst(inhoud, keuze.fiche)}, op ${schipnaam(stand, keuze.schip)}`;
+  if ("schade" in keuze) return opsomming(Object.entries(keuze.schade).map(([id, n]) => `${n} schade op ${schipnaam(stand, id)}`));
+  if ("munt" in keuze) return `munt van ${keuze.munt} van ${factienaam(inhoud, keuze.van)} naar ${factienaam(inhoud, keuze.naar)}`;
+  if ("koop" in keuze) return `${levering(stand, keuze.koop, [])}, naar ${werfdoel(inhoud, stand, keuze.vloot, keuze.vak)}`;
+  if ("schip" in keuze) return `${schipkeuze(stand, keuze.schip)} naar ${werfdoel(inhoud, stand, keuze.vloot, keuze.vak)}`;
+  return plaatsnaam(inhoud, stand, keuze.vak);
+}
+
+const schipkeuze = (stand: Stand, waarde: string) => (/^\d-\d$/.test(waarde) ? `een ${waarde}` : schipnaam(stand, waarde));
+
+function woordkeuze(inhoud: Inhoud, stand: Stand, keuze: string): string {
+  const vast = VASTE_KEUZES[keuze];
+  if (vast) return vast;
+  if (keuze in SPOORZIN) return SPOORZIN[keuze as keyof typeof SPOORZIN];
+  if (/^\d-\d$/.test(keuze)) return `een schip ${keuze}`;
+  const naam =
+    inhoud.ontwikkelingskaarten.get(keuze)?.naam ??
+    (inhoud.tegels.has(keuze) ? tegelnaam(inhoud, keuze) : undefined) ??
+    inhoud.hemellichamen.get(keuze)?.naam ??
+    inhoud.facties.find((f) => f.id === keuze)?.naam ??
+    inhoud.families.find((f) => f.id === keuze)?.naam;
+  if (naam) return naam;
+  if (inhoud.techniek.has(keuze)) return techniektekst(inhoud, keuze);
+  if (stand.vloten.some((v) => v.id === keuze)) return vlootnaam(inhoud, stand, keuze);
+  if (schipVan(stand, keuze)) return schipnaam(stand, keuze);
+  // Bij het Technisch Gilde kies je een paar acties tegelijk.
+  return opsomming(keuze.split(" + ").map((deel) => beloning(deel) ?? deel));
+}
+
+const doelplek = (doel: Incentivedoel): string =>
+  doel.soort === "tegel" ? doel.tegel : doel.soort === "kaart" ? doel.kaart : doel.soort === "missie" ? "missie" : doel.soort === "factie" ? doel.factie : `vak:${doel.vak}`;
+
+/** Op welke onderdelen van het bord deze zet te vinden is. */
+export function plekken(inhoud: Inhoud, zet: Zet): string[] {
+  switch (zet.soort) {
+    case "bied":
+      return [zet.factie];
+    case "bied-dubbel":
+      return ["OK-protocolchef"];
+    case "koop-kaart":
+    case "koop-af":
+    case "loge-wegsturen":
+    case "blokje":
+      return [zet.kaart];
+    case "missie-links":
+    case "missie-rechts":
+      return ["missie"];
+    case "publieke-werken":
+    case "ruil":
+      return ["pot"];
+    case "corporatiekaart":
+      return ["tijdlijn"];
+    case "herstel":
+    case "p-tegel":
+      return [zet.tegel];
+    case "koop-techniek":
+      return [inhoud.techniek.get(zet.techniek)!.tegel];
+    case "scheepswerf":
+      return ["IN-scheepswerf-l1"];
+    case "beweeg":
+      return [`vloot:${zet.vloot}`];
+    case "vloot-wisselen":
+      return [`vloot:${zet.van}`, `vloot:${zet.naar}`];
+    case "verkenningsmissie":
+      return [`deck:${zet.laag}`];
+    case "incentive":
+      return [doelplek(zet.doel)];
+    case "incentive-weg":
+    case "dronehangar":
+    case "legitimiteit-omzetten":
+    case "snelheid":
+      return ["huis"];
+    case "beeindig-beurt":
+    case "antwoord":
+      return ["beurt"];
+  }
+}

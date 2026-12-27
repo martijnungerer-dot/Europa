@@ -4,6 +4,7 @@ Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovena
 
 ## 2026-12-28
 
+- **Digitaal bord: alles terugnemen tot Volgende, behalve na nieuwe informatie.** Werkt "undo binnen de beurt" verder uit. Na nieuwe informatie kun je niet verder terug; wat je daarna doet wel. Besluit van Martijn via chat. Welke gebeurtenissen nieuwe informatie zijn (een getrokken of omgedraaide kaart, een ontdekking, loting, een onthuld bod, een keuze van een andere familie) is een uitwerking van Claude. Verwerkt in `digitaal/bord/`.
 - **Admiraal Thessaly: +2 aanval in één gevechtsronde (TESTBASELINE).** Eén keer omdraaien per ronde geeft één vloot met 3 schepen +2 aanval in één gevechtsronde. Vervangt "elke vloot met 3 schepen", de hele generatie. Zelfde reden als bij de Smokkelaarsloods hieronder; prijs en voorwaarde blijven gelijk. Voorstel van Claude, gekozen door Martijn via keuzekaart. Verwerkt in Bijlage C, `data/ontwikkelingskaarten.csv`, de kaartweergave en de regelmotor.
 - **Smokkelaarsloods: één keer omdraaien, één blokkade (TESTBASELINE).** Eén van je vloten passeert per ronde één blokkade zonder te vechten. Vervangt "al je vloten passeren in deze ronde blokkades"; dat was de hele generatie gratis, waardoor het omdraaien niets toevoegde. Besluit van Martijn via chat; dat het 1× per ronde blijft, is de lezing van Claude. Verwerkt in Bijlage C, `data/ontwikkelingskaarten.csv`, de kaartweergave en de regelmotor.
 
