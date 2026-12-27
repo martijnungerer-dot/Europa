@@ -1,0 +1,79 @@
+import { beurtzetten, voerBeurtzetUit } from "./biedfase.ts";
+import type { Inhoud } from "./inhoud.ts";
+import { zetOp, type Spelopties } from "./opzet.ts";
+import type { MogelijkeZet, Staat, Uitkomst, Zet, Zicht } from "./staat.ts";
+import { beantwoordVraag, gaVerder } from "./stappen.ts";
+import { Regelfout, Tafel } from "./tafel.ts";
+import { Toeval } from "./toeval.ts";
+
+/** De spelregels van Europa, zonder scherm. Elke functie laat de staat die je meegeeft ongemoeid. */
+export class Motor {
+  readonly inhoud: Inhoud;
+  /** Verandert zodra de spelinhoud in data/ verandert. */
+  readonly kenmerk: string;
+
+  constructor(inhoud: Inhoud) {
+    this.inhoud = inhoud;
+    const alles = Object.values(inhoud).map((deel) => (deel instanceof Map ? [...deel.values()] : deel));
+    this.kenmerk = Toeval.begin(JSON.stringify(alles)).toString(16);
+  }
+
+  nieuwSpel(opties: Spelopties): Uitkomst {
+    return this.#rondAf(zetOp(this.inhoud, opties));
+  }
+
+  /** Wat kan er nu? Ook wat niet mag, met de reden en de paragraaf. */
+  zetten(staat: Staat): MogelijkeZet[] {
+    if (staat.vraag) {
+      const { speler, opties } = staat.vraag;
+      return opties.map((keuze) => ({ zet: { soort: "antwoord", speler, keuze }, reden: null, paragraaf: "" }));
+    }
+    return staat.beurt ? beurtzetten(new Tafel(staat, this.inhoud)) : [];
+  }
+
+  /** Voert een zet uit, of gooit een Regelfout met de reden. */
+  doe(staat: Staat, zet: Zet): Uitkomst {
+    if (staat.fase === "einde") throw new Regelfout("Het spel is afgelopen");
+    const tafel = new Tafel(structuredClone(staat), this.inhoud);
+    const { vraag } = tafel.staat;
+    if (vraag) {
+      if (zet.soort !== "antwoord") throw new Regelfout("Beantwoord eerst de vraag die openstaat");
+      if (zet.speler !== vraag.speler) throw new Regelfout("Deze vraag is niet voor jou");
+      const keuze = vraag.opties.find((o) => zelfde(o, zet.keuze));
+      if (keuze === undefined) throw new Regelfout("Die keuze kan niet");
+      beantwoordVraag(tafel, keuze);
+    } else {
+      if (zet.soort === "antwoord") throw new Regelfout("Er staat geen vraag open");
+      voerBeurtzetUit(tafel, zet);
+    }
+    return this.#rondAf(tafel);
+  }
+
+  /** De staat zoals deze speler hem mag zien. */
+  zicht(staat: Staat, kijker: string): Zicht {
+    const { zaad: _z, toeval: _t, stappen: _s, ontwikkelstapel, eventdecks, missiestapel, families, ...open } = structuredClone(staat);
+    return {
+      ...open,
+      ontwikkelstapel: ontwikkelstapel.length,
+      eventdecks: Object.fromEntries(Object.entries(eventdecks).map(([deck, kaarten]) => [deck, kaarten.length])),
+      missiestapel: missiestapel.length,
+      families: Object.fromEntries(
+        Object.entries(families).map(([id, familie]) => {
+          const geheim = id !== kijker && !staat.biedingenOpen;
+          return [id, { ...familie, biedingen: familie.biedingen.map((b) => (geheim ? { factie: null, munt: b.munt } : b)) }];
+        }),
+      ),
+    };
+  }
+
+  #rondAf(tafel: Tafel): Uitkomst {
+    gaVerder(tafel);
+    return { staat: tafel.staat, gebeurtenissen: tafel.gebeurtenissen, onthuld: tafel.onthuld };
+  }
+}
+
+function zelfde(a: unknown, b: unknown): boolean {
+  if (typeof a !== "object" || typeof b !== "object" || !a || !b) return a === b;
+  const [x, y] = [a as Record<string, unknown>, b as Record<string, unknown>];
+  return Object.keys({ ...x, ...y }).every((k) => x[k] === y[k]);
+}

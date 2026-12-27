@@ -1,0 +1,70 @@
+export type Spoor = "G" | "T" | "D" | "I";
+export const SPOREN: readonly Spoor[] = ["G", "T", "D", "I"];
+
+export type Middel = "geld" | "materialen" | "invloed" | "legitimiteit" | "invloedskaarten" | "P";
+
+export type Baat =
+  | { soort: Middel; aantal: number }
+  | { soort: "token"; spoor: Spoor; aantal: number }
+  | { soort: "keuzetoken"; uit: Spoor[]; aantal: number };
+
+export type Verval =
+  | { soort: "krijg"; baten: Baat[] }
+  | { soort: "verlies"; baten: Baat[]; naarPot: boolean }
+  | { soort: "loge" };
+
+const SPOORNAMEN: Record<string, Spoor> = {
+  geld: "G", g: "G",
+  technologie: "T", tech: "T", t: "T",
+  "deep space": "D", d: "D",
+  invloed: "I", i: "I",
+};
+
+const MIDDELEN: [RegExp, Middel][] = [
+  [/^geld$/, "geld"],
+  [/^materia(?:al|len)$/, "materialen"],
+  [/^(?:losse )?invloed(?: \(resource\))?$/, "invloed"],
+  [/^legitimiteitstokens?$/, "legitimiteit"],
+  [/^(?:extra )?invloedskaart(?:en)?$/, "invloedskaarten"],
+  [/^tijdelijke (?:p|populatie)$/, "P"],
+];
+
+function leesBaat(deel: string): Baat | null {
+  const gelezen = /^\+?(\d+) (.+)$/.exec(deel.trim().toLowerCase());
+  if (!gelezen) return null;
+  const aantal = Number(gelezen[1]);
+  const wat = gelezen[2]!;
+  if (/^non-populatietokens? naar keuze$/.test(wat) || (aantal === 1 && wat === "ontwikkelingstoken naar keuze")) {
+    return { soort: "keuzetoken", uit: [...SPOREN], aantal };
+  }
+  for (const [patroon, soort] of MIDDELEN) if (patroon.test(wat)) return { soort, aantal };
+  const token = /^(.+?)[- ]?(?:ontwikkeling(?:stokens?)?|tokens?)$/.exec(wat);
+  const spoor = token && SPOORNAMEN[token[1]!];
+  return spoor ? { soort: "token", spoor, aantal } : null;
+}
+
+/**
+ * Leest een opbrengst uit de kaarttekst in `data/`. Alles of niets: is een deel van
+ * de tekst niet te lezen, dan is het antwoord null en voert de motor niets half uit.
+ */
+export function leesOpbrengst(tekst: string): Baat[] | null {
+  const kern = tekst
+    .trim()
+    .replace(/\.$/, "")
+    .replace(/^ontvang direct /i, "")
+    .replace(/, direct$/, "");
+  const baten = kern.split(/ \+ | én | en /).map(leesBaat);
+  return baten.every((b) => b !== null) ? baten : null;
+}
+
+export function leesVerval(tekst: string): Verval | null {
+  if (/^(?:Hij|Zij|Ze) trek(?:t|ken) bij je in\. Aan het einde van elke ronde betaal je 1 geld, tot je (?:hem|haar|ze) met een hoofdactie wegstuurt\.$/.test(tekst)) {
+    return { soort: "loge" };
+  }
+  const zin = /^(?:[^.:]*\. )?(Krijg|Verlies|Betaal) ([^.]+?)( aan [^.]+)?\.$/.exec(tekst);
+  if (!zin) return null;
+  const baten = leesOpbrengst(zin[2]!);
+  if (!baten) return null;
+  if (zin[1] === "Krijg") return { soort: "krijg", baten };
+  return { soort: "verlies", baten, naarPot: zin[3] === " aan de pot" };
+}
