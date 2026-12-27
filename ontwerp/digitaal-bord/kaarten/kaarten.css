@@ -82,3 +82,12 @@ h3{margin:0;font:600 19px "Barlow Semi Condensed",sans-serif;color:#14202c;white
 .lot:not(:has(.regel)){flex-direction:row;flex-wrap:wrap;align-items:center;align-content:center;gap:4px 6px}
 .lot .rij{color:#14202c;gap:5px;font-size:21px}.rij .klein{font-size:16px;font-weight:600}
 .lot .rij:has(>:nth-child(7)){gap:3px;font-size:19px}.lot .rij:has(>:nth-child(7)) .kaal{width:25px;height:25px}.lot .rij:has(>:nth-child(7)) .klein{font-size:15px}
+/* Alles naast elkaar als het past (besluit 27-12-2026): wie het verval treft en wat er gebeurt, en tekst achter de symbolen */
+.nw{white-space:nowrap}.rij .nw{display:inline-flex;align-items:center;gap:3px}
+.lot:has(.regel){display:block;align-content:center}.lot:has(.regel) .wie{float:left;margin:0 7px 0 0}.lot:has(.regel) .rij{min-height:27px}.lot.anderen:has(.regel){padding-top:13px}
+.effect>div:has(>.rij+.regel){display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 10px;padding:8px 12px}.effect .rij+.regel{margin:0}
+.lot .regel .getal{width:20px;height:20px}
+/* Geld is een gouden munt met het getal erin (besluit 27-12-2026) */
+.munt{background:radial-gradient(circle at 35% 28%,#ffeaa6,#f0bf45 48%,#cf911c);border-color:#96640a;color:#3d2a02}
+.regel .munt{display:inline-grid;width:21px;height:21px;border-width:1.5px;font-size:14px;vertical-align:middle;margin:-3px 0 -1px}
+.lot .regel .munt{width:19px;height:19px;font-size:13px}.lot .rij .munt{width:28px;height:28px;font-size:17px}

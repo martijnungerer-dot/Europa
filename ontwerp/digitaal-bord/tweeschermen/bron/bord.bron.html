@@ -1781,22 +1781,19 @@
       showToast(`${c.name} gekocht voor ${prijs} geld. Verwerk het effect zelf.`);
     }
 
-    // Afkoopgeld gaat naar de pot; de kleine bonus gaat naar de speler (§12, §14)
+    // Afkoopgeld gaat naar de pot; de speler zet een stap op het spoor dat op de kaart staat (§12, §14)
     function buyoutCard(id) {
       const c = state.market.find(x => x && x.id === id);
       if (!c || state.market.indexOf(c) < KIJKPLEKKEN || state.halden.geld < c.buyoutCost) return;
       state.halden.geld -= c.buyoutCost;
       state.pot += c.buyoutCost;
-      const [, n, wat] = c.buyout.match(/→ (\d+) (geld|invloed|materiaal|tech-token)/);
-      const h = state.halden;
-      if (wat === 'geld') h.geld += +n;
-      if (wat === 'invloed') h.invloed += +n;
-      if (wat === 'materiaal') h.materialen += +n;
-      if (wat === 'tech-token') h.tracks.T = Math.min(SPOORMAX.T, h.tracks.T + +n);
+      const [, n, spoor] = c.buyout.match(/→ (\d+) ([GTDI])-token/);
+      const { tracks } = state.halden;
+      tracks[spoor] = Math.min(SPOORMAX[spoor], tracks[spoor] + +n);
       vervangKaart(id);
       renderAll();
       closePopup();
-      showToast(`${c.name} afgekocht: pot +${c.buyoutCost}, jij +${n} ${wat}.`);
+      showToast(`${c.name} afgekocht: pot +${c.buyoutCost}, jij +${n} ${spoor}.`);
     }
 
     function bidOnFaction(id, amt) {

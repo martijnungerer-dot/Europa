@@ -108,7 +108,7 @@ Alle iconen zijn eenvoudige lijntekeningen op een raster van 24 bij 24, met een 
 
 | Middel | Icoon | Kleur |
 |---|---|---|
-| Geld | planeet met twee banden, als munt (besluit 22-12-2026) | goud |
+| Geld | gouden munt met het getal erin (besluit 27-12-2026); de planeet met twee banden blijft op het geldspoor en het bord | goud |
 | Materialen | blok (kubus) | grijsblauw |
 | Populatie (P) | poppetje | tekstkleur (donker) |
 | Invloed | golven (besluit 22-12-2026) | wijnrood |

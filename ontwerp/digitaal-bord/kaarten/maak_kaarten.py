@@ -41,7 +41,7 @@ ROND = {
     "legitimiteit": ("#2f6f8a", "#e4f2f7"),
 }
 ZESHOEK = {
-    "G": ("#7d6110", "geld"),
+    "G": ("#e2ac2b;color:#3d2a02", "geld"),
     "T": ("#1f6f99", "tech"),
     "D": ("#34408a", "deepspace"),
     "I": ("#86365e", "invloed"),
@@ -57,11 +57,11 @@ LEGENDA = [
     ("barometer", "missiebarometer"), ("niet", "mag niet"), ("gridactie", "gridactie"), ("laag2kaart", "bovenste laag 2-kaart"), ("piraat", "piratenschip"),
     ("vooraan", "wie het verst staat op dit spoor"), ("achteraan", "wie het minst ver staat op dit spoor"),
     ("volgende", "de eerstvolgende keer"), ("koffer", "trekt bij je in"), ("oog", "bekijken of openleggen"),
-    ("snelheid", "snelheid"), ("invloedskaart", "invloedskaart"),
+    ("snelheid", "snelheid"), ("invloedskaart", "invloedskaart"), ("omdraaien", "tapsymbool: draai de kaart om"),
 ]
 # Wanneer een effect werkt: naam van het moment -> (opmaakklasse, symbool, uitleg).
 MOMENTEN = {
-    "meteen": ("", None, "werkt meteen"),
+    "meteen": ("", None, "meteen of eenmalig"),
     "generatie": ("gen", "generatie", "deze generatie"),
     "blijvend": ("blijf", "blijvend", "blijvend"),
 }
@@ -70,7 +70,6 @@ GETALVORM = {
     "aanval": '<circle cx="18" cy="18" r="13.2"/><path d="M18 0v7M18 29v7M0 18h7M29 18h7"/>',
     "verdediging": '<path d="M18 1.5l14.5 5v11c0 8.5-6 14-14.5 17-8.5-3-14.5-8.5-14.5-17v-11z"/>',
 }
-AFKOOP = {"geld": "geld", "materiaal": "materiaal", "invloed": "invloed", "tech-token": "T"}
 
 
 def icoon(naam):
@@ -102,19 +101,25 @@ def munt(bedrag):
     return f'<i class="munt">{bedrag}</i>'
 
 
+def munten(tekst):
+    """Geld met een getal is een munt met dat getal erin: "2 {geld}" wordt [2]."""
+    return re.sub(r"(\d+) ?\{geld\}", r"[\1]", tekst)
+
+
 def zet_om(tekst):
-    """Vervangt {naam} door een symbool en [8] door een munt."""
-    uit = html.escape(tekst, quote=False)
-    uit = re.sub(r"\{([^}]+)\}", lambda m: symbool(m[1]), uit)
-    return re.sub(r"\[(\d+)\]", lambda m: munt(m[1]), uit)
+    """Vervangt {naam} door een symbool en [8] door een munt; getal en leesteken blijven eraan vast."""
+    def teken(m):
+        ervoor, naam, bedrag, erna = m.groups()
+        return f'<span class="nw">{ervoor}{symbool(naam) if naam else munt(bedrag)}{erna}</span>'
+    return re.sub(r"((?:[+−]?\d+ |[+−])?)(?:\{([^}]+)\}|\[(\d+)\])([.,:]?)", teken, html.escape(munten(tekst), quote=False))
 
 
 def rij(tekst):
     delen = []
-    for deel in tekst.split():
+    for deel in munten(tekst).split():
         if deel == "|":
-            delen.append('<s></s>')
-        elif deel[0] in "{[":
+            delen.append("<s></s>")
+        elif re.match(r"[+−]?[{[]", deel):
             delen.append(zet_om(deel))
         elif re.fullmatch(r"L\d", deel):
             delen.append(f'<b class="level">{deel}</b>')
@@ -174,8 +179,8 @@ def prijs(tekst):
 
 
 def afkoop(tekst):
-    kosten, aantal, wat = re.match(r"(\d+) → (\d+) ([\w-]+)", tekst).groups()
-    return f'{munt(kosten)}<b>→ {aantal}</b>{symbool(AFKOOP[wat])}'
+    kosten, aantal, spoor = re.fullmatch(r"(\d+) → (\d+) ([GTDI])-token", tekst).groups()
+    return f'{munt(kosten)}<b>→ {aantal}</b>{symbool(spoor)}'
 
 
 def portret(kaart_id, licht, donker):
@@ -215,7 +220,7 @@ def kaart(r, w, licht, donker, ico):
 <div class="kaart">{portret(r['id'], licht, donker)}
 <header style="background:{licht};color:{donker};box-shadow:inset 0 -3px 0 {donker},0 1px 0 #b39a5c">{icoon(ico)}<h3>{html.escape(r['naam'])}</h3>{voorwaarde(r['voorwaarde'])}<span class="prijs">{prijs(r['prijs'])}</span></header>
 {merk}<div class="panelen">{effecten(w)}<div class="onder"><div class="afkoop">{afkoop(r['afkoop'])}</div>{vervalvak(r, w["verval"])}</div></div></div>
-<figcaption>{open_}{html.escape(volledig)}<br><b>Verval, {html.escape(r["bijnaam"])}</b> ({r["kant"]}, {html.escape(r["zoekt"])}): {html.escape(r["verval"])}</figcaption></figure>"""
+<figcaption>{open_}{html.escape(volledig)}<br><b>Verval, {html.escape(r["bijnaam"])}</b> ({html.escape(r["zoekt"])}): {html.escape(r["verval"])}</figcaption></figure>"""
 
 
 def letters():
