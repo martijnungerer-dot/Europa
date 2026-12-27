@@ -40,7 +40,7 @@ V21 — Structurele P betekent vaste voorraad, maximaal 3; tijdelijke P mag daar
 | **De Zwarte Kaper** | 7 | — | 1×: +2 aanval voor één schip in één gevechtsronde. | 4-3 | 7 → 1 I-token |
 | **Premiejager Onyx** | 6 | — | Reserveer 1 kaart van plek 4 t/m 9 van de ontwikkelingslijn; alleen jij mag hem later deze generatie kopen, met 2 geld korting | — | 5 → 1 I-token |
 
-Piratenschip (baseline, GEWIJZIGD 10-11-2026): een 4-3, blokkeert zijn vak voor iedereen en verdedigt tegen elke aanvaller. Wie het verslaat, claimt het hemellichaam eronder direct — dreiging én prijs in één. Het piratenschip verdwijnt aan het einde van de generatie; viel de Kaper in ronde 5, dan aan het einde van de volgende generatie. Spelersschepen blijven na de generatie in bezit, zoals gekochte schepen (§11).
+Piratenschip (baseline, GEWIJZIGD 10-11-2026): een 4-3, blokkeert zijn vak voor iedereen en verdedigt tegen elke aanvaller. Wie het verslaat, claimt het hemellichaam eronder direct — dreiging én prijs in één. GEWIJZIGD (27-12-2026): het piratenschip van de Kaper blijft liggen tot een vloot het verslaat (was: tot het einde van de generatie). Wegsturen met blokjes kan niet. Spelersschepen blijven na de generatie in bezit, zoals gekochte schepen (§11).
 
 Politici — Senator Voran; nog vijf ontwerpen staan verderop. GEWIJZIGD (22-12-2026): Corwin, Voran en Malbrec zijn aangepast aan §19. Het verval van Voran en Malbrec is een kaarteffect voor één familie, geen wet en zonder stemming (GEWIJZIGD 24-12-2026).
 
@@ -111,7 +111,7 @@ Politici — Senator Voran; nog vijf ontwerpen staan verderop. GEWIJZIGD (22-12-
 
 **Personages die op het bord blijven liggen (27-12-2026)**
 
-TOEGEVOEGD (27-12-2026) — TESTBASELINE. Martijn vroeg om meer kaarten zoals De Zwarte Kaper: zelf niet bijzonder sterk, wel lastig door hun afkoopprijs en verval, en met langere tijd effect op het spel. Hij koos ervoor deze vijf toe te voegen aan de 51 bestaande kaarten. Teksten en getallen zijn een voorstel van Claude. De regels voor het liggen en wegsturen staan in §14.
+TOEGEVOEGD (27-12-2026) — TESTBASELINE. Martijn vroeg om meer kaarten zoals De Zwarte Kaper: zelf niet bijzonder sterk, wel lastig door hun afkoopprijs en verval, en met langere tijd effect op het spel. Hij koos ervoor deze vijf toe te voegen aan de 51 bestaande kaarten. Teksten en getallen zijn een voorstel van Claude. De regels voor het liggen en de blokjes staan in §14.
 
 | **Kaart** | **Categorie** | **Prijs** | **Voorwaarde** | **Effect** | **Tokens** | **Afkoop → bonus** |
 |---|---|---|---|---|---|---|
@@ -237,9 +237,9 @@ GEWIJZIGD (24-12-2026, Martijn via chat) — TESTBASELINE. Elk personage heeft n
 | **Kaart** | **Verval** | **Zoekt** | **Wat gebeurt er** |
 |---|---|---|---|
 | **Ploegbaas Mei Tanaka**, de nachtploeg | Groen | T achteraan kiest | Leg Mei op een actieve tegel. Die tegel sluit niet meer na gebruik: iedereen mag hem gebruiken, ook als hij deze biedfase al gebruikt is. |
-| **Sluismeester Kaan**, de sluiswachter | Rood | T vooraan kiest | Kies level 1 of level 2. Elke activatie en elke aankoop op een tegel van dat level kost 1 geld extra, aan de pot. Wegsturen (1 hoofdactie en 3 geld aan de pot) geeft 1 materiaal. |
-| **Noor Haddad**, de verslaggever | Rood | I achteraan kiest | Leg Noor bij een factie. Bij de factieresolutie wisselen de 1e en de 2e plaats daar van beloning. Wegsturen (1 hoofdactie en 3 geld aan de pot) geeft 1 legitimiteitstoken. |
-| **Livia Castellane**, de erfgename | Rood | G vooraan kiest | Leg Livia bij een factie. Zij doet daar bij de factieresolutie mee met een bod van 6; de plaats die zij haalt, is bezet. Wegsturen (1 hoofdactie en 3 geld aan de pot) geeft 1 invloedskaart. |
-| **Amara Diallo**, de wijkoudste | Rood | G achteraan kiest | Leg Amara op een actieve tegel. Niemand kan die tegel gebruiken tot iemand haar wegstuurt, ook over generaties heen. Wegsturen (1 hoofdactie en 3 geld aan de pot): gebruik de tegel meteen, zonder extra hoofdactie. |
+| **Sluismeester Kaan**, de sluiswachter | Rood | T vooraan kiest | Kies level 1 of level 2. Elke activatie en elke aankoop op een tegel van dat level kost 1 geld extra, aan de pot. Weg na 1 blokje: die familie krijgt 1 materiaal. |
+| **Noor Haddad**, de verslaggever | Rood | ligt bij de facties | Noor ligt bij de facties. Elke familie kan bij de factieresolutie hooguit 1 factie winnen. Haal je meer 1e plaatsen, kies er dan één; bij de andere krijg je de beloning van de 2e plaats. Weg na 3 blokjes: elke familie met een blokje krijgt 1 legitimiteitstoken. |
+| **Livia Castellane**, de erfgename | Rood | G vooraan kiest | Leg Livia bij een factie. Zij doet daar bij de factieresolutie mee met een bod van 6; de plaats die zij haalt, is bezet. Weg na 2 blokjes: elke familie met een blokje krijgt 1 invloedskaart. |
+| **Amara Diallo**, de wijkoudste | Rood | G achteraan kiest | Leg Amara op een actieve tegel. Niemand kan die tegel gebruiken. Weg na 2 blokjes van 2 verschillende families: de laatste gebruikt de tegel meteen, zonder extra hoofdactie; de andere krijgt 1 losse invloed. |
 
-De Zwarte Kaper bezoekt geen familie: wie vooraan staat op het I-spoor kiest alleen waar het piratenschip komt. Premiejager Onyx zoekt geen familie op een spoor. Het piratenschip van een Kaper die in ronde 5 valt, blijft tot het einde van de volgende generatie liggen, net als andere gevallen personages. Bountyhunter HQ, de tegel die Onyx eerder bij verval neerlegde, vervalt.
+De Zwarte Kaper bezoekt geen familie: wie vooraan staat op het I-spoor kiest alleen waar het piratenschip komt. Premiejager Onyx zoekt geen familie op een spoor. Zijn piratenschip blijft liggen tot het is verslagen (GEWIJZIGD 27-12-2026). Bountyhunter HQ, de tegel die Onyx eerder bij verval neerlegde, vervalt.

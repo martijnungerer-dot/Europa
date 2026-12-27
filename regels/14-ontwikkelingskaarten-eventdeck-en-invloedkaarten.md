@@ -94,14 +94,23 @@ Elke kaart op de lijn kent drie uitkomsten: **gekocht** (de koper krijgt het eff
 
 TOEGEVOEGD (27-12-2026) — TESTBASELINE. Vijf personages bezoeken geen familie, maar gaan op het bord liggen: Noor Haddad, Livia Castellane, Amara Diallo, Sluismeester Kaan en Ploegbaas Mei Tanaka. Zij raken iedereen. Net als De Zwarte Kaper zijn zij een uitzondering op de regel dat verval één familie raakt.
 
-- **Wie kiest?** De familie bij "Zoekt" kiest alleen waar het personage komt te liggen. Bij een gelijke stand geldt de beurtvolgorde. Rechter Sebe verandert hier niets aan.
-- **Waar?** Noor en Livia bij een factie, Amara en Mei op een actieve tegel, Kaan bij level 1 of 2. Er ligt hooguit één personage per factie en per tegel. Kaan mag alleen naar een level waar een tegel ligt.
-- **Hoe lang?** Tot het einde van de generatie (statusfase stap 9). Valt het personage in ronde 5, dan blijft het de hele volgende generatie. **Amara** blijft tot iemand haar wegstuurt.
-- **Wegsturen:** betaal 3 geld aan de pot en besteed 1 hoofdactie. Elke familie mag dit doen en krijgt dan de beloning op de kaart. Mei kun je niet wegsturen. Na het wegsturen of opruimen gaat de kaart naar de aflegstapel.
+- **Waar?** Noor ligt bij de facties en geldt voor alle vijf. Livia ligt bij één factie, Amara en Mei op een actieve tegel, Kaan bij level 1 of 2. Er ligt hooguit één personage per tegel. Kaan mag alleen naar een level waar een tegel ligt.
+- **Wie kiest de plek?** De familie bij "Zoekt". Bij een gelijke stand geldt de beurtvolgorde. Rechter Sebe verandert hier niets aan.
+- **Hoe lang?** Een personage met rood verval blijft liggen tot het is opgelost, ook over generaties heen. **Mei** (groen verval) blijft tot het einde van de generatie; valt zij in ronde 5, dan de hele volgende generatie.
+- **Oplossen met blokjes.** Elke familie mag als hoofdactie één eigen blokje op het personage leggen. Bij het laatste blokje gaat de kaart weg, naar de aflegstapel, en krijgen de families met een blokje één keer de beloning op de kaart. Blokjes blijven liggen tussen generaties.
+
+| **Personage** | **Blokjes** | **Van wie** | **Beloning** |
+|---|---|---|---|
+| Sluismeester Kaan | 1 | een familie | 1 materiaal |
+| Livia Castellane | 2 | mag dezelfde familie zijn | 1 invloedskaart per familie |
+| Amara Diallo | 2 | twee verschillende families | de laatste gebruikt de tegel meteen, de andere krijgt 1 losse invloed |
+| Noor Haddad | 3 | mag dezelfde familie zijn | 1 legitimiteitstoken per familie |
+
+- **De Zwarte Kaper** krijgt geen blokjes: zijn piratenschip blijft liggen tot een vloot het verslaat (Bijlage C).
 - **Noor en Livia in ronde 5:** zij tellen pas mee bij de factieresolutie van de volgende generatie, zodat biedingen die al liggen niet veranderen.
-- **Noor:** eerst wordt de rangorde bepaald, met alle kaarteffecten zoals Gezant Mira. Daarna wisselen de 1e en de 2e plaats. Wie na het wisselen op de 1e plaats staat, geldt overal als winnaar van de factie. Is er geen geldige 2e plaats (§7), dan wisselt er niets.
-- **Livia:** haar bod van 6 telt mee in de rangorde. Bij een gelijk bod gaat de familie voor. De beloning van haar plaats wordt niet uitgekeerd; wordt zij eerste, dan heeft de factie geen winnaar.
-- **Amara:** de tegel blijft actief en kost onderhoud, maar niemand kan hem gebruiken: niet activeren, niets kopen en geen schepen terughalen, ook niet via een kaart of factie. Wie haar wegstuurt, mag de tegel direct gebruiken zonder extra hoofdactie, ook als hij deze biedfase al gebruikt is. De gewone kosten en voorwaarden blijven gelden.
+- **Noor:** eerst wordt de rangorde bepaald, met alle kaarteffecten zoals Gezant Mira. Heeft een familie meer dan één 1e plaats, dan kiest zij welke factie zij wint. Bij haar andere 1e plaatsen krijgt zij de beloning van de 2e plaats, en die factie heeft geen winnaar. Voor de andere families verandert er niets.
+- **Livia:** haar bod van 6 telt mee in de rangorde. Bij een gelijk bod gaat de familie voor. De beloning van haar plaats wordt niet uitgekeerd; wordt zij eerste, dan heeft de factie geen winnaar. Wie haar neerlegt, hoeft zelf niet op die factie te staan: dit is verval.
+- **Amara:** zij mag op elke actieve tegel liggen, ook op de Scheepswerf. De tegel blijft actief en kost onderhoud, maar niemand kan hem gebruiken: niet activeren, niets kopen en geen schepen terughalen, ook niet via een kaart of factie. Wie het laatste blokje legt, mag de tegel direct gebruiken, ook als hij deze biedfase al gebruikt is. De gewone kosten en voorwaarden blijven gelden.
 - **Kaan:** het extra geld geldt per activatie en per aankoop, ook bij een aankoop op de Scheepswerf. Schepen terughalen blijft gratis.
 - **Mei:** de voorraad en het maximum per speler blijven gelden (§10).
 

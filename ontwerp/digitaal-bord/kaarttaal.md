@@ -85,11 +85,11 @@ Symbolen staan hier als woord; [tap] is het tapsymbool. Een schuine streep schei
 | **Crisismanager Dahl** | Deze generatie: Kies als eerste bij het Noodprotocol. | Statusfase: bescherm geen tegels tegen onderlopen. |
 | **Verkenner Solveig** | +1 schip 2 aanval 2 verdediging Trek 2 laag 3-kaarten. Leg er 1 op een leeg vakje in laag 3. Zet dit schip (RCS Stuwers) erop. | Leg de bovenste laag 3-kaart op een leeg vakje in laag 3. |
 | **Ploegbaas Mei Tanaka** | Herstel gratis 1 ondergelopen tegel. Of krijg 2 materiaal. | Leg Mei op een tegel. Die sluit niet na gebruik. |
-| **Sluismeester Kaan** | +1 T-token +1 materiaal | Kies level 1 of 2: gebruik kost daar 1 geld extra → pot. Wegsturen (hoofdactie, 3 geld): +1 materiaal. |
-| **Noor Haddad** | +1 legitimiteit +1 invloedskaart | Leg Noor bij een factie: 1e en 2e plaats wisselen. Wegsturen (hoofdactie, 3 geld): +1 legitimiteit. |
-| **Livia Castellane** | [tap]: na de onthulling +2 op 1 eigen factiebod. | Leg Livia bij een factie: zij biedt daar 6. Wegsturen (hoofdactie, 3 geld): +1 invloedskaart. |
-| **Amara Diallo** | [tap]: gebruik een tegel die al door een ander is gebruikt. | Leg Amara op een tegel: die is dicht. Wegsturen (hoofdactie, 3 geld): gebruik hem meteen. |
+| **Sluismeester Kaan** | +1 T-token +1 materiaal | Kies level 1 of 2: gebruik kost daar 1 geld extra → pot. 1 blokje: +1 materiaal. |
+| **Noor Haddad** | +1 legitimiteit +1 invloedskaart | Win hooguit 1 factie. Bij de rest: beloning van de 2e plaats. 3 blokjes: +1 legitimiteit. |
+| **Livia Castellane** | [tap]: na de onthulling +2 op 1 eigen factiebod. | Leg Livia bij een factie: zij biedt daar 6. 2 blokjes: +1 invloedskaart. |
+| **Amara Diallo** | [tap]: gebruik een tegel die al door een ander is gebruikt. | Leg Amara op een tegel: die is dicht. 2 blokjes van 2 families: de laatste gebruikt hem meteen, de andere +1 invloed. |
 
-De laatste vijf kaarten zijn van 27-12-2026. Martijn koos ervoor ze toe te voegen; de teksten zijn van Claude. Wegsturen kost 1 hoofdactie en 3 geld aan de pot (§14).
+De laatste vijf kaarten zijn van 27-12-2026. Martijn koos ervoor ze toe te voegen; de teksten zijn van Claude. Een blokje leggen is een hoofdactie; na het laatste blokje gaat het personage weg (§14).
 
 Magistraat Corwin houdt zijn oude effect tot de wetregels (§19) zijn herschreven. Martijn wil dan: "Wijs een wetkaart aan, initieer een nieuwe stemming."
