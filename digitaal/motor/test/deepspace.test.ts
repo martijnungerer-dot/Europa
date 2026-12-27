@@ -256,6 +256,31 @@ test("§11 non-kaart: ligt er niets bereikbaars naast, dan gaat de vloot terug n
   assert.equal(van(basis.s, basis.v)!.vak, null);
 });
 
+test("§11 non-kaart na een doorbraak: de vloot gaat terug naar waar de hele beweging begon", () => {
+  let s = begin();
+  sporen(s, ORSINI, 3, 2);
+  s.beurt!.snelheid = 1;
+  s.laagdecks["2"] = ["N2-02", ...s.laagdecks["2"].filter((k) => k !== "N2-02")];
+  const v = vloot(s, ORSINI, 0, "9-9");
+  van(s, vloot(s, HALDEN, vak(2, 1), "1-1"))!.eigenaar = null;
+  s = ga(s, v, vak(2, 1));
+  assert.equal(s.vraag!.soort, "doorbraak");
+  s = antwoord(s, { vak: vak(3, 1) });
+  assert.deepEqual([van(s, v)!.vak, s.vraag], [0, null]);
+});
+
+test("§11 Safe Haven: wie na een doorbraak terugkeert naar de Safe Haven waar de beweging begon, krijgt geen extra hoofdactie", () => {
+  let s = begin();
+  sporen(s, ORSINI, 3, 2);
+  s.beurt!.snelheid = 1;
+  leg(s, vak(2, 2), "S2-01");
+  leg(s, vak(3, 2), "H2-02");
+  const v = vloot(s, ORSINI, vak(2, 2), "9-9");
+  vloot(s, HALDEN, vak(3, 2), "1-1");
+  s = antwoord(ga(s, v, vak(3, 2)), { vak: vak(2, 2) });
+  assert.deepEqual([van(s, v)!.vak, s.beurt!.hoofdacties], [vak(2, 2), 1]);
+});
+
 test("§11 non-kaart: naar een vakje met een eigen vloot kan niet", () => {
   const { s, v } = nonKaart(vak(2, 2), (x) => {
     leg(x, vak(2, 2), "H2-02");

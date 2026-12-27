@@ -60,12 +60,13 @@ const reisdoelen = (tafel: Tafel, vloot: Vloot, stappen: number) =>
     .filter((p) => p === "basis" || (!eigenVlootOp(tafel, vloot, p) && magEindigen(tafel, vloot, p)));
 
 /** Verplaatst een vloot met de stappen die ze nog heeft en handelt af wat er op het nieuwe vakje gebeurt. */
-export function beweeg(tafel: Tafel, vloot: Vloot, doel: Plek, stappen: number, snelheid: number, hulp = reishulp(tafel, vloot)): void {
+export function beweeg(tafel: Tafel, vloot: Vloot, doel: Plek, stappen: number, snelheid: number, hulp = reishulp(tafel, vloot), vandaan = vloot.vak): void {
   const over = stappen - bereik(tafel, vloot, stappen, hulp).get(doel)!;
-  zet(tafel, vloot, doel, over, snelheid, vloot.vak);
+  zet(tafel, vloot, doel, over, snelheid, vandaan);
 }
 
 function zet(tafel: Tafel, vloot: Vloot, doel: Plek, over: number, snelheid: number, vandaan: number | null): void {
+  const vorig = vloot.vak;
   const omhoog = doel !== "basis" && laagVan(doel) > (vloot.vak === null ? 1 : laagVan(vloot.vak));
   verplaats(tafel, vloot, doel);
   if (omhoog && verbruik(tafel, vloot.eigenaar!, "laag-tol") > 0) tafel.neem(vloot.eigenaar!, [{ soort: "geld", aantal: 2 }], true, "tol");
@@ -75,7 +76,8 @@ function zet(tafel: Tafel, vloot: Vloot, doel: Plek, over: number, snelheid: num
   const reis: Reis = { vloot: vloot.id, vandaan, snelheid };
   if (!vijand) return tafel.eerst({ doe: "aankomst", ...reis });
   tafel.eerst({ doe: "doorbraak", ...reis, vak: doel, over });
-  begintGevecht(tafel, vloot, vijand, vandaan, snelheid);
+  // Op een leeg vakje kan de vloot na een patstelling niet terug; dan telt waar de beweging begon.
+  begintGevecht(tafel, vloot, vijand, vorig === null || kaartOp(tafel, vorig) ? vorig : vandaan, snelheid);
 }
 
 function begintGevecht(tafel: Tafel, aanvaller: Vloot, verdediger: Vloot, vandaan: number | null, terug: number): void {
@@ -495,7 +497,7 @@ export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
     antwoord(tafel, { vloot, vandaan, over, snelheid }, keuze) {
       tafel.eerst({ doe: "commando", vloot });
       if (keuze === BLIJF) return tafel.eerst({ doe: "aankomst", vloot, vandaan, snelheid });
-      beweeg(tafel, vlootVan(tafel, vloot)!, keuze === "basis" ? keuze : vakVan(keuze), over, snelheid);
+      beweeg(tafel, vlootVan(tafel, vloot)!, keuze === "basis" ? keuze : vakVan(keuze), over, snelheid, undefined, vandaan);
     },
   },
 
