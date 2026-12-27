@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NOG_NIET, Begin } from "./Begin.tsx";
 import { BladAanbieder, kleur, type Tafelblad } from "./Deel.tsx";
 import { Huisbalk, Tegenstanders } from "./Huisbalk.tsx";
@@ -31,12 +31,13 @@ function bewaar(spel: Verloop): void {
 
 export function App() {
   const [spel, zetSpel] = useState<Verloop | null>(null);
-  const vorige = useMemo(lees, []);
+  // De partij die je net stopte gaat voor op wat er bij het openen bewaard was.
+  const [vorige, zetVorige] = useState(lees);
   if (!spel) {
     const start = (families: string[], afdekken: boolean) => zetSpel(Verloop.nieuw(motor, { zaad: crypto.randomUUID(), families }, afdekken));
     return <Begin start={start} verder={vorige && (() => zetSpel(vorige))} />;
   }
-  return <Bord spel={spel} stop={() => zetSpel(null)} />;
+  return <Bord spel={spel} stop={() => (zetVorige(spel.staat.uitslag ? null : spel), zetSpel(null))} />;
 }
 
 function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
