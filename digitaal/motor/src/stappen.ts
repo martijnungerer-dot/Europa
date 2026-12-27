@@ -4,6 +4,7 @@ import { betaalLoges, laatVallen } from "./lijn.ts";
 import { herstelSchepen, resetVloten, RUIMTESTAPPEN } from "./deepspace.ts";
 import { maakSchip } from "./grid.ts";
 import { HEMELSTAPPEN } from "./hemel.ts";
+import { vervul } from "./incentives.ts";
 import type { Boete, Spoor } from "./opbrengst.ts";
 import { SPOREN } from "./opbrengst.ts";
 import { beurtvolgordeStap, maakTijdlijn, onthulMissie } from "./opzet.ts";
@@ -377,6 +378,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       tafel.meld("aanschaf", `${tafel.huis(speler)} koopt ${tegel.naam} (level ${tegel.level})`, speler);
       tafel.eerst({ doe: "aanschaf", beurt: beurt + 1, passen: 0, gekocht: { ...gekocht, [speler]: (gekocht[speler] ?? 0) + 1 } });
       if (tegel.tokens.length > 0) tafel.geef(speler, tegel.tokens, tegel.naam);
+      vervul(tafel, speler, { soort: "tegel", actie: "kopen", tegel: tegel.id });
     },
   },
   wetten: {
@@ -416,6 +418,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
           ruilacties: 0,
           extraAanschaf: 0,
           subacties: 0,
+          incentives: 0,
           mandaat: null,
           bonussen: familie.straks,
           straks: [],

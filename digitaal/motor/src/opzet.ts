@@ -52,6 +52,7 @@ export function nieuweFamilie(id: string): Familie {
     subacties: 0,
     reserveringen: [],
     mandaat: null,
+    incentives: 0,
   };
 }
 
@@ -133,6 +134,7 @@ export function zetOp(inhoud: Inhoud, opties: Spelopties): Tafel {
     beschermd: [],
     bezet: [],
     verkocht: {},
+    incentives: [],
     biedingenOpen: false,
     rangorde: {},
     gildevolgorde: [],

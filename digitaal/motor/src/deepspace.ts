@@ -3,6 +3,7 @@ import {
   tegenstanderOp, terugwegen, verwijderVloot, vlotenVan, vlootlimiet, vlootVan, type Plek, type Reishulp,
 } from "./grid.ts";
 import type { Hemellichaam, Laagbonus } from "./inhoud.ts";
+import { vervul } from "./incentives.ts";
 import { laatVallen } from "./lijn.ts";
 import { trekExtraEvent } from "./opzet.ts";
 import type { Afhandeling, Gevecht, Keuze, Schip, Stap, StapVan, Vloot } from "./staat.ts";
@@ -264,6 +265,7 @@ export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
     voer(tafel, { vloot: id }) {
       const vloot = vlootVan(tafel, id)!;
       const vak = vloot.vak!;
+      vervul(tafel, vloot.eigenaar!, { soort: "vakje", vak });
       if (isSafeHaven(tafel, vak)) return safeHavenActie(tafel, vloot);
       const laag = laagVan(vak);
       if (laag === 1 || kaartOp(tafel, vak)) return;

@@ -1,4 +1,5 @@
 import { hemellagen } from "./hemel.ts";
+import { vervul } from "./incentives.ts";
 import { MAX_VLOTEN, reach, vlotenVan } from "./grid.ts";
 import type { Tafel } from "./tafel.ts";
 
@@ -60,6 +61,7 @@ export function gebruikPTegel(tafel: Tafel, speler: string, tegel: string): void
   tafel.familie(speler).P -= 1;
   tafel.staat.bezet.push(tegel);
   tafel.meld("p-tegel", `${tafel.huis(speler)} gebruikt ${tafel.tegel(tegel).naam} voor 1 P`, speler);
+  vervul(tafel, speler, { soort: "tegel", actie: "gebruiken", tegel });
   ACTIES[tegel]!.voer(tafel, speler);
 }
 

@@ -2,6 +2,7 @@ import { aangrenzend, beweeg, reishulp, verbruikFiche, vlootsnelheid } from "./d
 import {
   bereik, DOKRING, eigenVlootOp, laagVan, maakSchip, maakVloot, MAX_SCHEPEN, reach, VAKKEN, verwijderVloot, vlotenVan, vlootlimiet, vlootVan,
 } from "./grid.ts";
+import { doelen, magOpenBieden, plaatsIncentive, vervul, weigerIncentive } from "./incentives.ts";
 import { gebruikPTegel, isPTegel, weigerPTegel } from "./ptegels.ts";
 import type { Conversie, MogelijkeZet, Scheepstype, Schip, Vloot, Zet } from "./staat.ts";
 import { Regelfout, type Tafel } from "./tafel.ts";
@@ -150,18 +151,25 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       tafel.inhoud.facties.flatMap(({ id }) => [
         ...([1, 3, 5] as const).map((munt) => ({ soort: "bied" as const, speler, factie: id, munt })),
         ...(tafel.familie(speler).bonussen.includes("bod") ? [{ soort: "bied" as const, speler, factie: id, munt: 1 as const, gratis: true as const }] : []),
+        ...(magOpenBieden(tafel, speler, id) ? [{ soort: "bied" as const, speler, factie: id, munt: 5 as const, open: true as const }] : []),
       ]),
-    weiger(tafel, { speler, factie, munt, gratis }) {
+    weiger(tafel, { speler, factie, munt, gratis, open }) {
+      if (open && !magOpenBieden(tafel, speler, factie)) return "Een open bod doe je alleen voor een Incentive op deze factie";
+      if (open && munt !== 5) return "Een open bod is een munt van 5";
       if (gratis && (munt !== 1 || !tafel.familie(speler).bonussen.includes("bod"))) return "Je hebt geen bod van 1 zonder hoofdactie";
       if (!tafel.inhoud.facties.some((f) => f.id === factie)) return "Onbekende factie";
       if (![1, 3, 5].includes(munt)) return "Bied met een munt van 1, 3 of 5";
       return genoeg(tafel.familie(speler).geld, munt, "geld");
     },
-    voer(tafel, { speler, factie, munt, gratis }) {
+    voer(tafel, { speler, factie, munt, gratis, open }) {
       const familie = tafel.familie(speler);
       if (gratis) familie.bonussen.splice(familie.bonussen.indexOf("bod"), 1);
       familie.geld -= munt;
-      familie.biedingen.push({ factie, munt });
+      familie.biedingen.push({ factie, munt, ...(open && { open }) });
+      if (open) {
+        tafel.meld("bod", `${tafel.huis(speler)} biedt open ${munt} geld op ${tafel.factie(factie)}`, speler);
+        return vervul(tafel, speler, { soort: "factie", factie });
+      }
       tafel.meld("bod", `${tafel.huis(speler)} biedt ${munt} geld op een geheime factie`, speler);
       tafel.fluister("eigen-bod", `Je biedt ${munt} geld op ${tafel.factie(factie)}`, speler);
     },
@@ -198,6 +206,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       if (gereserveerd(tafel, speler, kaart)) familie.reserveringen = familie.reserveringen.filter((k) => k !== kaart);
       else haalVanLijn(tafel, kaart);
       tafel.geef(speler, opbrengst!, naam);
+      vervul(tafel, speler, { soort: "kaart", actie: "kopen", kaart });
     },
   },
 
@@ -216,6 +225,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       tafel.meld("afkoop", `${tafel.huis(speler)} koopt ${naam} af voor ${prijs} geld aan de pot`, speler);
       haalVanLijn(tafel, kaart);
       tafel.geef(speler, afkoopbonus, "afkoopbonus");
+      vervul(tafel, speler, { soort: "kaart", actie: "afkopen", kaart });
     },
   },
 
@@ -235,6 +245,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       familie.legitimiteit += missieVan(tafel).legitimiteit;
       tafel.staat.missie.links.push(speler);
       tafel.meld("missie", `${tafel.huis(speler)} draagt ${bedrag} geld bij aan de missie`, speler);
+      vervul(tafel, speler, { soort: "missie", kant: "links" });
     },
   },
 
@@ -255,6 +266,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       betaalMissie(tafel, speler, prijs);
       tafel.meld("missie", `${tafel.huis(speler)} betaalt ${prijs} geld voor ${naam}`, speler);
       tafel.geef(speler, opbrengst!, naam);
+      vervul(tafel, speler, { soort: "missie", kant: "rechts" });
     },
   },
 
@@ -382,7 +394,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       return voorraad(tafel, techniek) < 1 ? "De voorraad is op" : genoeg(familie.geld, techniek.prijs, "geld");
     },
     voer(tafel, { speler, techniek: id, schip, subactie }) {
-      const { soort, prijs, tekst } = tafel.inhoud.techniek.get(id)!;
+      const { soort, tegel, prijs, tekst } = tafel.inhoud.techniek.get(id)!;
       const familie = tafel.familie(speler);
       const s = tafel.staat;
       familie.geld -= prijs;
@@ -395,6 +407,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
         familie.techniek.push(id);
       }
       tafel.meld("techniek", `${tafel.huis(speler)} koopt voor ${prijs} geld: ${tekst}`, speler);
+      vervul(tafel, speler, { soort: "tegel", actie: "gebruiken", tegel });
     },
   },
 
@@ -421,6 +434,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       tafel.staat.pot += level + 2;
       tafel.zetTegel(tegel, true);
       tafel.meld("herstel", `${tafel.huis(speler)} herstelt ${naam} voor ${level + 2} geld aan de pot`, speler);
+      vervul(tafel, speler, { soort: "tegel", actie: "herstellen", tegel });
     },
   },
 
@@ -620,6 +634,30 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       tafel.onthuld = true;
       tafel.meld("verkenning", `${tafel.huis(speler)} bekijkt kaarten uit het deck van laag ${laag}`, speler);
       tafel.eerst({ doe: "verkenning", speler, laag, kaarten: tafel.staat.laagdecks[laag].slice(0, groot ? 2 : 1), vp: groot });
+    },
+  },
+
+  incentive: {
+    paragraaf: "§14",
+    kost: () => null,
+    /** Voorbeelden met inzet 1 voor alle andere families; elke hogere inzet en elke keuze van families mag ook. */
+    kandidaten: (tafel, speler) =>
+      doelen(tafel).map((doel) => ({ soort: "incentive", speler, doel, deelnemers: tafel.staat.beurtvolgorde.filter((id) => id !== speler), inzet: 1 })),
+    weiger: (tafel, { speler, doel, deelnemers, inzet }) => weigerIncentive(tafel, speler, doel, deelnemers, inzet),
+    voer: (tafel, { speler, doel, deelnemers, inzet }) => plaatsIncentive(tafel, speler, doel, deelnemers, inzet),
+  },
+
+  "incentive-weg": {
+    paragraaf: "§14",
+    kost: () => null,
+    kandidaten: (tafel, speler) =>
+      tafel.staat.incentives.filter((x) => x.eigenaar === speler).map(({ id }) => ({ soort: "incentive-weg", speler, incentive: id })),
+    weiger: (tafel, { speler, incentive }) =>
+      tafel.staat.incentives.some((x) => x.id === incentive && x.eigenaar === speler) ? null : "Dit is niet jouw Incentive",
+    voer(tafel, { speler, incentive }) {
+      // TESTAANNAME: wie zijn contract weghaalt, is de inzet kwijt (README, vraag 25).
+      tafel.staat.incentives = tafel.staat.incentives.filter((x) => x.id !== incentive);
+      tafel.meld("incentive", `${tafel.huis(speler)} haalt een Incentive weg`, speler);
     },
   },
 
