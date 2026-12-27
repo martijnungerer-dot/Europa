@@ -1,16 +1,20 @@
-import { aangrenzend, BASISSNELHEID, beweeg } from "./deepspace.ts";
+import { aangrenzend, beweeg, reishulp, verbruikFiche, vlootsnelheid } from "./deepspace.ts";
 import {
   bereik, DOKRING, eigenVlootOp, laagVan, maakSchip, maakVloot, MAX_SCHEPEN, reach, VAKKEN, verwijderVloot, vlotenVan, vlootlimiet, vlootVan,
 } from "./grid.ts";
-import type { Conversie, MogelijkeZet, Scheepstype, Vloot, Zet } from "./staat.ts";
+import { doelen, magOpenBieden, plaatsIncentive, vervul, weigerIncentive } from "./incentives.ts";
+import { activeringsprijs, betaalActivering, koopeffect, verbruik, wachtend } from "./personages.ts";
+import { gebruikPTegel, isPTegel, weigerPTegel } from "./ptegels.ts";
+import type { Conversie, MogelijkeZet, Scheepstype, Schip, Vloot, Zet } from "./staat.ts";
 import { Regelfout, type Tafel } from "./tafel.ts";
+import { alleSchepen, eigenSchepen, ficheVan, LEVELDREMPEL, som as voordeel, subactierecht, voorraad } from "./techniek.ts";
 
 type Beurtzet = Exclude<Zet, { soort: "antwoord" }>;
 type ZetVan<S extends Beurtzet["soort"]> = Extract<Beurtzet, { soort: S }>;
 
 interface Handeling<Z extends Beurtzet> {
   paragraaf: string;
-  kost(zet: Z): "hoofdactie" | "gridactie" | null;
+  kost(zet: Z, tafel: Tafel): "hoofdactie" | "gridactie" | null;
   /** Alle zetten van deze soort die op het bord aan te wijzen zijn, ook als ze nu niet mogen. */
   kandidaten(tafel: Tafel, speler: string): Z[];
   /** Waarom deze zet niet mag, of null. */
@@ -22,15 +26,21 @@ const genoeg = (heb: number, nodig: number, wat: string) => (heb < nodig ? `Dit 
 
 const plekVan = (tafel: Tafel, kaart: string) => tafel.staat.lijn.indexOf(kaart) + 1;
 
-function weigerPlek(tafel: Tafel, kaart: string): string | null {
+function weigerPlek(tafel: Tafel, kaart: string, alleenBekijken = 3): string | null {
   const plek = plekVan(tafel, kaart);
   if (plek === 0) return "Deze kaart ligt niet op de ontwikkelingslijn";
-  return plek <= 3 ? "Kaarten op plek 1 t/m 3 mag je alleen bekijken" : null;
+  return plek <= alleenBekijken ? "Kaarten op plek 1 t/m 3 mag je alleen bekijken" : null;
 }
 
-const koopprijs = (tafel: Tafel, kaart: string) => tafel.kaart(kaart).prijs - (plekVan(tafel, kaart) >= 8 ? 1 : 0);
+/** Een gereserveerde kaart heeft alleen de korting van de reservering, niet die van plek 8 en 9 (§14). */
+const RESERVEERKORTING = 2;
+const gereserveerd = (tafel: Tafel, speler: string, kaart: string) => tafel.familie(speler).reserveringen.includes(kaart);
+const koopprijs = (tafel: Tafel, speler: string, kaart: string) =>
+  tafel.kaart(kaart).prijs - (gereserveerd(tafel, speler, kaart) ? RESERVEERKORTING : plekVan(tafel, kaart) >= 8 ? 1 : 0);
+const afkoopprijs = (tafel: Tafel, speler: string, kaart: string) =>
+  Math.max(0, tafel.kaart(kaart).afkoopprijs - voordeel(tafel, speler, "afkoopkorting"));
 
-function haalVanLijn(tafel: Tafel, kaart: string): void {
+export function haalVanLijn(tafel: Tafel, kaart: string): void {
   const s = tafel.staat;
   s.lijn.splice(s.lijn.indexOf(kaart), 1);
   tafel.vulLijnAan();
@@ -85,32 +95,94 @@ const eigenVloot = (tafel: Tafel, speler: string, id: string) => {
 const inDokring = (vloot: Vloot) => vloot.vak !== null && laagVan(vloot.vak) === 1;
 const naastElkaar = (a: Vloot, b: Vloot) =>
   a.vak !== null && b.vak !== null && (aangrenzend(a.vak, b.vak) || (a.vak === b.vak && inDokring(a)));
+/** De snelheid in deze gridactie, met de Prospecteerders, het familiebord en de Smokkelaarsloods. */
+const gridsnelheid = (tafel: Tafel, speler: string) =>
+  vlootsnelheid(tafel, speler) + tafel.staat.beurt!.snelheid + wachtend(tafel, speler, "grid-sneller").length;
+const moetOpenBieden = (tafel: Tafel, speler: string) => wachtend(tafel, speler, "bod-open").length > 0;
 const heeftSnelheidsbord = (tafel: Tafel, speler: string) => tafel.inhoud.families.find((f) => f.id === speler)!.snelheid;
 
 function deelverzamelingen<T>(lijst: T[]): T[][] {
   return lijst.reduce<T[][]>((uit, x) => [...uit, ...uit.map((deel) => [...deel, x])], [[]]);
 }
 
+const heeftReisfiche = (tafel: Tafel, schip: Schip) => ["stuwers", "navigator", "blokkade"].includes(ficheVan(tafel, schip)?.actie ?? "");
+const vlootMet = (tafel: Tafel, speler: string, schip: string) => vlotenVan(tafel, speler).find((v) => v.schepen.some((x) => x.id === schip));
+
+/** De ability van de Denktank: één keer per biedfase kopen wat deze biedfase al verkocht is (§7). */
+const DENKTANK = "FA-denktank";
+function kanDenktank(tafel: Tafel, speler: string): boolean {
+  const { abilities, gebruikt } = tafel.familie(speler);
+  return abilities.includes(DENKTANK) && !gebruikt.includes(DENKTANK);
+}
+
+/** De korting geldt per aankoop, dus één keer per gridactie (README, vraag 22). */
+const werfprijs = (tafel: Tafel, speler: string, koop: Scheepstype[]) =>
+  koop.length === 0 ? 0 : Math.max(0, som(koop.map((type) => SCHEEPSPRIJS[type])) - voordeel(tafel, speler, "werfkorting"));
+
+function weigerDokplek(tafel: Tafel, speler: string, id: string, vak: number | null, aantal: number): string | null {
+  if (id === "nieuw") {
+    const limiet = vlootlimiet(tafel, speler);
+    if (vlotenVan(tafel, speler).length >= limiet) return `Je mag ${limiet} ${limiet > 1 ? "vloten" : "vloot"} hebben`;
+    return vak === null || !DOKRING.includes(vak) ? "Nieuwe schepen komen in de Dokring" : null;
+  }
+  const vloot = eigenVloot(tafel, speler, id);
+  if (!vloot) return "Dit is niet jouw vloot";
+  if (!inDokring(vloot)) return "Nieuwe schepen komen in de Dokring; deze vloot ligt daar niet";
+  return vloot.schepen.length + aantal > MAX_SCHEPEN ? "Een vloot heeft hooguit 3 schepen" : null;
+}
+
+export function brengNaarDokring(tafel: Tafel, speler: string, id: string, vak: number | null, schepen: Schip[]): void {
+  if (id === "nieuw") maakVloot(tafel, speler, vak!, schepen);
+  else eigenVloot(tafel, speler, id)!.schepen.push(...schepen);
+  tafel.meld("scheepswerf", `${tafel.huis(speler)} brengt ${schepen.length} schip(pen) naar de Dokring: ${schepen.map((x) => `${x.aanval}-${x.verdediging}`).join(", ")}`, speler);
+}
+
+const dokplekken = (tafel: Tafel, speler: string) => [
+  ...DOKRING.map((vak) => ({ vloot: "nieuw", vak: vak as number | null })),
+  ...vlotenVan(tafel, speler).filter((v) => inDokring(v)).map((v) => ({ vloot: v.id, vak: null })),
+];
+
+/** Alles wat de Scheepswerf in één keer kan leveren, los van de prijs. */
+export const werfleveringen = (tafel: Tafel, speler: string) =>
+  dokplekken(tafel, speler).flatMap((plek) =>
+    SCHEEPSAANKOPEN.filter((koop) => koop.length > 0 && !weigerDokplek(tafel, speler, plek.vloot, plek.vak, koop.length)).map((koop) => ({ ...plek, koop })),
+  );
+
 const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
   bied: {
     paragraaf: "§6",
     kost: ({ gratis }) => (gratis ? null : "hoofdactie"),
-    kandidaten: (tafel, speler) =>
-      tafel.inhoud.facties.flatMap(({ id }) => [
-        ...([1, 3, 5] as const).map((munt) => ({ soort: "bied" as const, speler, factie: id, munt })),
-        ...(tafel.familie(speler).bonussen.includes("bod") ? [{ soort: "bied" as const, speler, factie: id, munt: 1 as const, gratis: true as const }] : []),
-      ]),
-    weiger(tafel, { speler, factie, munt, gratis }) {
+    kandidaten: (tafel, speler) => {
+      const moetOpen = moetOpenBieden(tafel, speler) ? { open: true as const } : {};
+      return tafel.inhoud.facties.flatMap(({ id }) => [
+        ...([1, 3, 5] as const).map((munt) => ({ soort: "bied" as const, speler, factie: id, munt, ...moetOpen })),
+        ...(tafel.familie(speler).bonussen.includes("bod") ? [{ soort: "bied" as const, speler, factie: id, munt: 1 as const, gratis: true as const, ...moetOpen }] : []),
+        ...(!moetOpen.open && magOpenBieden(tafel, speler, id) ? [{ soort: "bied" as const, speler, factie: id, munt: 5 as const, open: true as const }] : []),
+      ]);
+    },
+    weiger(tafel, { speler, factie, munt, gratis, open }) {
+      if (moetOpenBieden(tafel, speler)) {
+        if (!open) return "Je volgende factiebod leg je open neer";
+      } else if (open) {
+        if (!magOpenBieden(tafel, speler, factie)) return "Een open bod doe je alleen voor een Incentive op deze factie";
+        if (munt !== 5) return "Een open bod is een munt van 5";
+      }
       if (gratis && (munt !== 1 || !tafel.familie(speler).bonussen.includes("bod"))) return "Je hebt geen bod van 1 zonder hoofdactie";
       if (!tafel.inhoud.facties.some((f) => f.id === factie)) return "Onbekende factie";
       if (![1, 3, 5].includes(munt)) return "Bied met een munt van 1, 3 of 5";
       return genoeg(tafel.familie(speler).geld, munt, "geld");
     },
-    voer(tafel, { speler, factie, munt, gratis }) {
+    voer(tafel, { speler, factie, munt, gratis, open }) {
       const familie = tafel.familie(speler);
       if (gratis) familie.bonussen.splice(familie.bonussen.indexOf("bod"), 1);
       familie.geld -= munt;
-      familie.biedingen.push({ factie, munt });
+      familie.biedingen.push({ factie, munt, ...(open && { open }) });
+      verbruik(tafel, speler, "bod-open");
+      if (open) {
+        tafel.meld("bod", `${tafel.huis(speler)} biedt open ${munt} geld op ${tafel.factie(factie)}`, speler);
+        if (munt === 5) vervul(tafel, speler, { soort: "factie", factie });
+        return;
+      }
       tafel.meld("bod", `${tafel.huis(speler)} biedt ${munt} geld op een geheime factie`, speler);
       tafel.fluister("eigen-bod", `Je biedt ${munt} geld op ${tafel.factie(factie)}`, speler);
     },
@@ -120,32 +192,40 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     paragraaf: "§14",
     kost: () => "hoofdactie",
     kandidaten: (tafel, speler) =>
-      tafel.staat.lijn.flatMap((kaart) => [
+      [...tafel.staat.lijn, ...tafel.familie(speler).reserveringen].flatMap((kaart) => [
         { soort: "koop-kaart" as const, speler, kaart, betaal: "geld" as const },
         ...(tafel.kaart(kaart).prijsP ? [{ soort: "koop-kaart" as const, speler, kaart, betaal: "P" as const }] : []),
       ]),
     weiger(tafel, { speler, kaart, betaal }) {
-      const plek = weigerPlek(tafel, kaart);
+      const plek = gereserveerd(tafel, speler, kaart) ? null : weigerPlek(tafel, kaart, voordeel(tafel, speler, "plek3") > 0 ? 2 : 3);
       if (plek) return plek;
       const { voorwaarde, opbrengst, prijsP } = tafel.kaart(kaart);
+      const effect = koopeffect(tafel, kaart);
       const familie = tafel.familie(speler);
       if (betaal !== "geld" && betaal !== "P") return "Betaal met geld of P";
       if (betaal === "P" && !prijsP) return "Deze kaart is niet met P te koop";
       return (
-        tafel.tekort(speler, voorwaarde) ??
-        (betaal === "P" ? genoeg(familie.P, prijsP!, "P") : genoeg(familie.geld, koopprijs(tafel, kaart), "geld")) ??
-        (opbrengst ? null : "De motor kan het effect van deze kaart nog niet uitvoeren")
+        tafel.tekort(speler, voorwaarde, voordeel(tafel, speler, "voorwaardekorting")) ??
+        (betaal === "P" ? genoeg(familie.P, prijsP!, "P") : genoeg(familie.geld, koopprijs(tafel, speler, kaart), "geld")) ??
+        (opbrengst || effect ? null : "De motor kan het effect van deze kaart nog niet uitvoeren") ??
+        effect?.weiger?.(tafel, speler) ??
+        null
       );
     },
     voer(tafel, { speler, kaart, betaal }) {
       const familie = tafel.familie(speler);
-      const { naam, opbrengst, prijsP } = tafel.kaart(kaart);
+      const { naam, opbrengst, tokens, prijsP } = tafel.kaart(kaart);
       if (betaal === "P") familie.P -= prijsP!;
-      else familie.geld -= koopprijs(tafel, kaart);
+      else familie.geld -= koopprijs(tafel, speler, kaart);
       familie.kaarten.push(kaart);
       tafel.meld("koop", `${tafel.huis(speler)} koopt ${naam}`, speler);
-      haalVanLijn(tafel, kaart);
-      tafel.geef(speler, opbrengst!, naam);
+      if (gereserveerd(tafel, speler, kaart)) familie.reserveringen = familie.reserveringen.filter((k) => k !== kaart);
+      else haalVanLijn(tafel, kaart);
+      const effect = koopeffect(tafel, kaart);
+      const baten = effect ? [...(effect.baten ?? []), ...tokens] : opbrengst!;
+      if (baten.length > 0) tafel.geef(speler, baten, naam);
+      effect?.voer?.(tafel, speler);
+      vervul(tafel, speler, { soort: "kaart", actie: "kopen", kaart });
     },
   },
 
@@ -154,15 +234,17 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     kost: () => "hoofdactie",
     kandidaten: (tafel, speler) => tafel.staat.lijn.map((kaart) => ({ soort: "koop-af", speler, kaart })),
     weiger: (tafel, { speler, kaart }) =>
-      weigerPlek(tafel, kaart) ?? genoeg(tafel.familie(speler).geld, tafel.kaart(kaart).afkoopprijs, "geld"),
+      weigerPlek(tafel, kaart) ?? genoeg(tafel.familie(speler).geld, afkoopprijs(tafel, speler, kaart), "geld"),
     voer(tafel, { speler, kaart }) {
-      const { naam, afkoopprijs, afkoopbonus } = tafel.kaart(kaart);
-      tafel.familie(speler).geld -= afkoopprijs;
-      tafel.staat.pot += afkoopprijs;
+      const { naam, afkoopbonus } = tafel.kaart(kaart);
+      const prijs = afkoopprijs(tafel, speler, kaart);
+      tafel.familie(speler).geld -= prijs;
+      tafel.staat.pot += prijs;
       tafel.staat.uitSpel.push(kaart);
-      tafel.meld("afkoop", `${tafel.huis(speler)} koopt ${naam} af voor ${afkoopprijs} geld aan de pot`, speler);
+      tafel.meld("afkoop", `${tafel.huis(speler)} koopt ${naam} af voor ${prijs} geld aan de pot`, speler);
       haalVanLijn(tafel, kaart);
       tafel.geef(speler, afkoopbonus, "afkoopbonus");
+      vervul(tafel, speler, { soort: "kaart", actie: "afkopen", kaart });
     },
   },
 
@@ -182,6 +264,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       familie.legitimiteit += missieVan(tafel).legitimiteit;
       tafel.staat.missie.links.push(speler);
       tafel.meld("missie", `${tafel.huis(speler)} draagt ${bedrag} geld bij aan de missie`, speler);
+      vervul(tafel, speler, { soort: "missie", kant: "links" });
     },
   },
 
@@ -202,6 +285,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       betaalMissie(tafel, speler, prijs);
       tafel.meld("missie", `${tafel.huis(speler)} betaalt ${prijs} geld voor ${naam}`, speler);
       tafel.geef(speler, opbrengst!, naam);
+      vervul(tafel, speler, { soort: "missie", kant: "rechts" });
     },
   },
 
@@ -226,7 +310,8 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     kandidaten: (_, speler) => RUILEN.map((conversies) => ({ soort: "ruil", speler, conversies })),
     weiger(tafel, { speler, conversies }) {
       const familie = tafel.familie(speler);
-      if (familie.ruilacties >= 1) return "Ruilen met de pot mag één keer per biedfase";
+      const maximum = 1 + voordeel(tafel, speler, "ruilacties");
+      if (familie.ruilacties >= maximum) return `Ruilen met de pot mag ${maximum === 1 ? "één" : maximum} keer per biedfase`;
       if (!Array.isArray(conversies) || conversies.length < 1 || conversies.length > 3) return "Een ruilactie heeft 1 tot en met 3 conversies";
       if (!conversies.every((c) => CONVERSIES.includes(c))) return "Onbekende ruil";
       const koersen = conversies.map((c) => KOERSEN[c]);
@@ -278,13 +363,80 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     kandidaten: (tafel, speler) =>
       tafel.familie(speler).bezoek.filter((b) => b.loge).map(({ kaart }) => ({ soort: "loge-wegsturen", speler, kaart })),
     weiger: (tafel, { speler, kaart }) =>
-      tafel.familie(speler).bezoek.some((b) => b.loge && b.kaart === kaart) ? null : "Dit personage logeert niet bij je",
+      tafel.familie(speler).bezoek.some((b) => b.loge && b.kaart === kaart) ? null : "Dit personage is niet bij je ingetrokken",
     voer(tafel, { speler, kaart }) {
       const familie = tafel.familie(speler);
       familie.bezoek = familie.bezoek.filter((b) => b.kaart !== kaart);
       tafel.staat.aflegstapel.push(kaart);
       tafel.meld("loge", `${tafel.huis(speler)} stuurt ${tafel.kaart(kaart).naam} weg`, speler);
     },
+  },
+
+  "koop-techniek": {
+    paragraaf: "§10",
+    kost: ({ subactie }) => (subactie ? null : "hoofdactie"),
+    kandidaten(tafel, speler) {
+      const metSubactie = subactierecht(tafel.familie(speler).sporen.T).aantal > 0 ? [false, true] : [false];
+      const schepen = eigenSchepen(tafel, speler).map((x) => x.id);
+      return tafel.staat.tegels.flatMap(({ id }) =>
+        [...tafel.inhoud.techniek.values()].filter((t) => t.tegel === id).flatMap((techniek) =>
+          (techniek.soort === "fiche" && schepen.length > 0 ? schepen : [null]).flatMap((schip) =>
+            metSubactie.map((subactie) => ({ soort: "koop-techniek" as const, speler, techniek: techniek.id, schip, subactie })),
+          ),
+        ),
+      );
+    },
+    weiger(tafel, { speler, techniek: id, schip: schipId, subactie }) {
+      const techniek = tafel.inhoud.techniek.get(id);
+      if (!techniek) return "Onbekende upgrade, technologiefiche of enginekaart";
+      const familie = tafel.familie(speler);
+      const tegel = tafel.staat.tegels.find((t) => t.id === techniek.tegel);
+      if (!tegel) return "Deze tegel is niet in het spel";
+      if (!tegel.actief) return "Deze tegel is ondergelopen";
+      // TESTAANNAME: voor een aankoop telt alleen de T-drempel van het level (README, vraag 17).
+      const tekort = tafel.tekort(speler, { T: LEVELDREMPEL[techniek.level - 1]! }, techniek.soort === "fiche" ? voordeel(tafel, speler, "voorwaardekorting") : 0);
+      if (tekort) return tekort;
+      if (!techniek.werking) return "De motor kan het effect van deze aankoop nog niet uitvoeren";
+      if (subactie) {
+        const recht = subactierecht(familie.sporen.T);
+        if (familie.subacties >= recht.aantal) return "Je hebt deze generatie geen technische subactie meer";
+        if (recht.alleenFiches && techniek.soort !== "fiche") return "Met T 2 t/m 4 koop je als subactie alleen een technologiefiche";
+      }
+      if (techniek.soort === "fiche") {
+        const schip = eigenSchepen(tafel, speler).find((x) => x.id === schipId);
+        if (!schip) return "Een technologiefiche komt op een eigen schip";
+        if (schip.fiche) return "Dit schip heeft al een technologiefiche";
+      } else {
+        if (schipId !== null) return "Alleen een technologiefiche komt op een schip";
+        if (familie.techniek.includes(id)) return "Je hebt deze al";
+        if (tafel.staat.bezet.includes(id) && !kanDenktank(tafel, speler)) return "Deze is deze biedfase al verkocht";
+      }
+      return voorraad(tafel, techniek) < 1 ? "De voorraad is op" : genoeg(familie.geld, activeringsprijs(tafel, speler, techniek.prijs, true), "geld");
+    },
+    voer(tafel, { speler, techniek: id, schip, subactie }) {
+      const { soort, tegel, prijs, tekst } = tafel.inhoud.techniek.get(id)!;
+      const familie = tafel.familie(speler);
+      const s = tafel.staat;
+      const betaald = betaalActivering(tafel, speler, prijs, true);
+      if (subactie) familie.subacties += 1;
+      if (soort === "fiche") eigenSchepen(tafel, speler).find((x) => x.id === schip)!.fiche = id;
+      else {
+        if (s.bezet.includes(id)) familie.gebruikt.push(DENKTANK);
+        else s.bezet.push(id);
+        s.verkocht[id] = (s.verkocht[id] ?? 0) + 1;
+        familie.techniek.push(id);
+      }
+      tafel.meld("techniek", `${tafel.huis(speler)} koopt voor ${betaald} geld: ${tekst}`, speler);
+      vervul(tafel, speler, { soort: "tegel", actie: "gebruiken", tegel });
+    },
+  },
+
+  "p-tegel": {
+    paragraaf: "§9",
+    kost: () => "hoofdactie",
+    kandidaten: (tafel, speler) => tafel.staat.tegels.filter((t) => isPTegel(t.id)).map(({ id }) => ({ soort: "p-tegel", speler, tegel: id })),
+    weiger: (tafel, { speler, tegel }) => weigerPTegel(tafel, speler, tegel),
+    voer: (tafel, { speler, tegel }) => gebruikPTegel(tafel, speler, tegel),
   },
 
   herstel: {
@@ -302,6 +454,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       tafel.staat.pot += level + 2;
       tafel.zetTegel(tegel, true);
       tafel.meld("herstel", `${tafel.huis(speler)} herstelt ${naam} voor ${level + 2} geld aan de pot`, speler);
+      vervul(tafel, speler, { soort: "tegel", actie: "herstellen", tegel });
     },
   },
 
@@ -322,12 +475,16 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
 
   beweeg: {
     paragraaf: "§11",
-    kost: () => "gridactie",
+    kost: ({ fiches }, tafel) => (fiches && alleSchepen(tafel.staat).some((x) => fiches.includes(x.id) && ficheVan(tafel, x)?.actie === "stuwers") ? null : "gridactie"),
     kandidaten: (tafel, speler) =>
-      vlotenVan(tafel, speler).flatMap(({ id }) =>
-        (["basis", ...Array(VAKKEN).keys()] as const).map((doel) => ({ soort: "beweeg" as const, speler, vloot: id, doel })),
+      vlotenVan(tafel, speler).flatMap((vloot) =>
+        deelverzamelingen(vloot.schepen.filter((x) => heeftReisfiche(tafel, x)).map((x) => x.id)).flatMap((fiches) =>
+          (["basis", ...Array(VAKKEN).keys()] as const).map((doel) => ({
+            soort: "beweeg" as const, speler, vloot: vloot.id, doel, ...(fiches.length > 0 && { fiches }),
+          })),
+        ),
       ),
-    weiger(tafel, { speler, vloot: id, doel }) {
+    weiger(tafel, { speler, vloot: id, doel, fiches = [] }) {
       const vloot = eigenVloot(tafel, speler, id);
       if (!vloot) return "Dit is niet jouw vloot";
       if (doel !== "basis" && !tafel.staat.grid[doel]) return "Dit vakje bestaat niet";
@@ -335,14 +492,47 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       const diepste = reach(tafel, speler);
       if (doel !== "basis" && laagVan(doel) > diepste) return `Je Reach is ${diepste}; dit vakje ligt in laag ${laagVan(doel)}`;
       if (doel !== "basis" && eigenVlootOp(tafel, vloot, doel)) return "Daar ligt al een eigen vloot";
-      const stappen = BASISSNELHEID + tafel.staat.beurt!.snelheid;
-      return bereik(tafel, vloot, stappen).has(doel) ? null : `Niet bereikbaar in ${stappen} stap${stappen > 1 ? "pen" : ""} via open hyperlanes`;
+      if (!Array.isArray(fiches) || new Set(fiches).size !== fiches.length) return "Onbekend technologiefiche";
+      const inzet = fiches.map((x) => vloot.schepen.find((schip) => schip.id === x));
+      if (!inzet.every((schip) => schip && heeftReisfiche(tafel, schip))) return "Dit schip heeft geen technologiefiche voor een beweging";
+      const stuwers = fiches.filter((_, i) => ficheVan(tafel, inzet[i]!)!.actie === "stuwers");
+      if (stuwers.length > 1) return "Eén keer RCS Stuwers per beweging is genoeg";
+      const stappen = gridsnelheid(tafel, speler);
+      const kan = (met: string[]) => bereik(tafel, vloot, stappen, reishulp(tafel, vloot, met)).has(doel);
+      if (fiches.length === stuwers.length && kan([])) return null;
+      const overbodig = fiches.some((x) => !stuwers.includes(x) && kan(fiches.filter((y) => y !== x)));
+      if (overbodig) return "Je hebt dit technologiefiche hier niet nodig";
+      return kan(fiches) ? null : `Niet bereikbaar in ${stappen} stap${stappen > 1 ? "pen" : ""} via open hyperlanes`;
     },
-    voer(tafel, { speler, vloot, doel }) {
+    voer(tafel, { speler, vloot: id, doel, fiches = [] }) {
       const beurt = tafel.staat.beurt!;
-      const snelheid = BASISSNELHEID + beurt.snelheid;
-      beweeg(tafel, eigenVloot(tafel, speler, vloot)!, doel, snelheid, snelheid);
+      const vloot = eigenVloot(tafel, speler, id)!;
+      const snelheid = gridsnelheid(tafel, speler);
+      const hulp = reishulp(tafel, vloot, fiches);
+      for (const schip of vloot.schepen) if (fiches.includes(schip.id)) verbruikFiche(tafel, speler, schip);
       beurt.snelheid = 0;
+      beweeg(tafel, vloot, doel, snelheid, snelheid, hulp);
+    },
+  },
+
+  dronehangar: {
+    paragraaf: "§10",
+    kost: () => null,
+    kandidaten: (tafel, speler) =>
+      vlotenVan(tafel, speler)
+        .flatMap((v) => v.schepen)
+        .filter((x) => ficheVan(tafel, x)?.actie === "drone")
+        .map((x) => ({ soort: "dronehangar", speler, schip: x.id })),
+    weiger(tafel, { speler, schip: id }) {
+      const vloot = vlootMet(tafel, speler, id);
+      const schip = vloot?.schepen.find((x) => x.id === id);
+      if (!schip || ficheVan(tafel, schip)?.actie !== "drone") return "Dit schip heeft geen technologiefiche Dronehangar";
+      return vloot!.schepen.length >= MAX_SCHEPEN ? "Een vloot heeft hooguit 3 schepen" : null;
+    },
+    voer(tafel, { speler, schip: id }) {
+      const vloot = vlootMet(tafel, speler, id)!;
+      verbruikFiche(tafel, speler, vloot.schepen.find((x) => x.id === id)!);
+      vloot.schepen.push({ ...maakSchip(tafel, "1-1"), drone: true });
     },
   },
 
@@ -371,12 +561,8 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     paragraaf: "§11",
     kost: () => "gridactie",
     kandidaten(tafel, speler) {
-      const plekken = [
-        ...DOKRING.map((vak) => ({ vloot: "nieuw", vak: vak as number | null })),
-        ...vlotenVan(tafel, speler).filter((v) => inDokring(v)).map((v) => ({ vloot: v.id, vak: null })),
-      ];
       const werf = deelverzamelingen(tafel.familie(speler).werf.map((x) => x.id)).filter((terug) => terug.length <= MAX_SCHEPEN);
-      return plekken.flatMap((plek) =>
+      return dokplekken(tafel, speler).flatMap((plek) =>
         werf.flatMap((terug) =>
           SCHEEPSAANKOPEN.filter((koop) => koop.length + terug.length >= 1 && koop.length + terug.length <= MAX_SCHEPEN).map((koop) => ({
             soort: "scheepswerf" as const, speler, ...plek, koop, terug,
@@ -392,30 +578,19 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       if (aantal < 1 || aantal > MAX_SCHEPEN) return "Koop of haal 1 tot en met 3 schepen per gridactie";
       if (!koop.every((type) => Object.hasOwn(SCHEEPSPRIJS, type))) return "Dit schip is niet te koop";
       if (new Set(terug).size !== terug.length || !terug.every((x) => familie.werf.some((s) => s.id === x))) return "Dit schip ligt niet op de Scheepswerf";
-      if (id === "nieuw") {
-        const limiet = vlootlimiet(tafel, speler);
-        if (vlotenVan(tafel, speler).length >= limiet) return `Je mag ${limiet} ${limiet > 1 ? "vloten" : "vloot"} hebben`;
-        if (vak === null || !DOKRING.includes(vak)) return "Nieuwe schepen komen in de Dokring";
-      } else {
-        const vloot = eigenVloot(tafel, speler, id);
-        if (!vloot) return "Dit is niet jouw vloot";
-        if (!inDokring(vloot)) return "Nieuwe schepen komen in de Dokring; deze vloot ligt daar niet";
-        if (vloot.schepen.length + aantal > MAX_SCHEPEN) return "Een vloot heeft hooguit 3 schepen";
-      }
       return (
-        genoeg(familie.geld, som(koop.map((type) => SCHEEPSPRIJS[type])), "geld") ??
+        weigerDokplek(tafel, speler, id, vak, aantal) ??
+        genoeg(familie.geld, werfprijs(tafel, speler, koop), "geld") ??
         genoeg(familie.materialen, koop.length, "materialen")
       );
     },
     voer(tafel, { speler, vloot: id, vak, koop, terug }) {
       const familie = tafel.familie(speler);
-      familie.geld -= som(koop.map((type) => SCHEEPSPRIJS[type]));
+      familie.geld -= werfprijs(tafel, speler, koop);
       familie.materialen -= koop.length;
       const schepen = [...koop.map((type) => maakSchip(tafel, type)), ...familie.werf.filter((x) => terug.includes(x.id))];
       familie.werf = familie.werf.filter((x) => !terug.includes(x.id));
-      if (id === "nieuw") maakVloot(tafel, speler, vak!, schepen);
-      else eigenVloot(tafel, speler, id)!.schepen.push(...schepen);
-      tafel.meld("scheepswerf", `${tafel.huis(speler)} brengt ${schepen.length} schip(pen) naar de Dokring: ${schepen.map((x) => `${x.aanval}-${x.verdediging}`).join(", ")}`, speler);
+      brengNaarDokring(tafel, speler, id, vak, schepen);
     },
   },
 
@@ -482,6 +657,30 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     },
   },
 
+  incentive: {
+    paragraaf: "§14",
+    kost: () => null,
+    /** Voorbeelden met inzet 1 voor alle andere families; elke hogere inzet en elke keuze van families mag ook. */
+    kandidaten: (tafel, speler) =>
+      doelen(tafel).map((doel) => ({ soort: "incentive", speler, doel, deelnemers: tafel.staat.beurtvolgorde.filter((id) => id !== speler), inzet: 1 })),
+    weiger: (tafel, { speler, doel, deelnemers, inzet }) => weigerIncentive(tafel, speler, doel, deelnemers, inzet),
+    voer: (tafel, { speler, doel, deelnemers, inzet }) => plaatsIncentive(tafel, speler, doel, deelnemers, inzet),
+  },
+
+  "incentive-weg": {
+    paragraaf: "§14",
+    kost: () => null,
+    kandidaten: (tafel, speler) =>
+      tafel.staat.incentives.filter((x) => x.eigenaar === speler).map(({ id }) => ({ soort: "incentive-weg", speler, incentive: id })),
+    weiger: (tafel, { speler, incentive }) =>
+      tafel.staat.incentives.some((x) => x.id === incentive && x.eigenaar === speler) ? null : "Dit is niet jouw Incentive",
+    voer(tafel, { speler, incentive }) {
+      // TESTAANNAME: wie zijn contract weghaalt, is de inzet kwijt (README, vraag 25).
+      tafel.staat.incentives = tafel.staat.incentives.filter((x) => x.id !== incentive);
+      tafel.meld("incentive", `${tafel.huis(speler)} haalt een Incentive weg`, speler);
+    },
+  },
+
   "beeindig-beurt": {
     paragraaf: "§6",
     kost: () => null,
@@ -500,7 +699,7 @@ function vind(soort: string): Handeling<Beurtzet> {
 }
 
 function reden(tafel: Tafel, handeling: Handeling<Beurtzet>, zet: Beurtzet): string | null {
-  const kost = handeling.kost(zet);
+  const kost = handeling.kost(zet, tafel);
   if (kost === "hoofdactie" && tafel.staat.beurt!.hoofdacties < 1) return "Je hoofdactie van deze beurt is al gebruikt";
   if (kost === "gridactie" && tafel.staat.beurt!.gridacties < 1) return "Je gridactie van deze beurt is al gebruikt";
   return handeling.weiger(tafel, zet);
@@ -523,8 +722,10 @@ export function voerBeurtzetUit(tafel: Tafel, zet: Beurtzet): void {
   if (!beurt || beurt.speler !== zet.speler) throw new Regelfout("Je bent niet aan de beurt");
   const nee = reden(tafel, handeling, zet);
   if (nee) throw new Regelfout(`${nee} (${handeling.paragraaf})`);
-  const kost = handeling.kost(zet);
+  const kost = handeling.kost(zet, tafel);
   if (kost === "hoofdactie") beurt.hoofdacties -= 1;
   if (kost === "gridactie") beurt.gridacties -= 1;
   handeling.voer(tafel, zet);
+  // Ook de extra beweging met RCS Stuwers is een gridactie.
+  if (kost === "gridactie" || zet.soort === "beweeg") verbruik(tafel, zet.speler, "grid-sneller");
 }

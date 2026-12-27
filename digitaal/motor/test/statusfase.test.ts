@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Keuze, Munt, Staat } from "../src/staat.ts";
-import { begin, beantwoord, HALDEN, inhoud, LINDQVIST, motor, naarStatusfase, ORSINI, SARRA } from "./hulp.ts";
+import { begin, beantwoord, HALDEN, inhoud, LINDQVIST, motor, naarStatusfase, ORSINI, SARRA, volgendeBeurt } from "./hulp.ts";
 
 /** Zet de staat vlak voor de statusfase: de laatste beurt van ronde 5, zonder events en met een onschuldige lijn. */
 function laatsteBeurt(pas: (s: Staat) => void = () => {}, families?: string[]): Staat {
   let s = begin(families);
   while (s.ronde < 5 || s.beurt!.speler !== s.beurtvolgorde.at(-1)) {
-    s = motor.doe(s, { soort: "beeindig-beurt", speler: s.beurt!.speler }).staat;
+    s = volgendeBeurt(s);
   }
   s.pot = 0;
   s.tijdlijn = [{ kaart: "EV1-07", plaatser: null }]; // 1 geld
@@ -206,8 +206,8 @@ test("§5 stap 9: P terug naar vast, 1 invloedskaart met handlimiet 5, nieuwe mi
     x.families[HALDEN]!.invloedskaarten = 5;
     x.families[ORSINI]!.kaarten = ["OK-dr-yuen"];
     x.families[ORSINI]!.bezoek = [
-      { kaart: "OK-astrofysica-chen", generatie: 1, ronde: 2, loge: false },
-      { kaart: "OK-wapensmid", generatie: 1, ronde: 5, loge: false },
+      { kaart: "OK-astrofysica-chen", generatie: 1, ronde: 2, loge: false, wacht: false },
+      { kaart: "OK-wapensmid", generatie: 1, ronde: 5, loge: false, wacht: false },
     ];
   })), "beurtvolgorde");
   const f = na.families[ORSINI]!;

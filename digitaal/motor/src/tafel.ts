@@ -106,13 +106,13 @@ export class Tafel {
     }
   }
 
-  tekort(speler: string, voorwaarde: Voorwaarde): string | null {
+  tekort(speler: string, voorwaarde: Voorwaarde, korting = 0): string | null {
     const familie = this.familie(speler);
     for (const spoor of SPOREN) {
-      const nodig = voorwaarde[spoor] ?? 0;
+      const nodig = (voorwaarde[spoor] ?? 0) - korting;
       if (familie.sporen[spoor] < nodig) return `Je hebt ${spoor} ≥ ${nodig} nodig; je hebt ${spoor} ${familie.sporen[spoor]}`;
     }
-    const nodig = voorwaarde.legitimiteit ?? 0;
+    const nodig = (voorwaarde.legitimiteit ?? 0) - korting;
     return familie.legitimiteit < nodig ? `Je hebt ${nodig} legitimiteit nodig; je hebt ${familie.legitimiteit}` : null;
   }
 

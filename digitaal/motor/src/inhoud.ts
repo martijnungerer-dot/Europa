@@ -1,4 +1,5 @@
 import { leesCsv, type Rij } from "./csv.ts";
+import { leesTechniek, type Techniek } from "./techniek.ts";
 import { leesBaat, leesOpbrengst, leesVerval, type Baat, type Spoor, type Verval } from "./opbrengst.ts";
 
 export type Voorwaarde = Partial<Record<Spoor | "legitimiteit", number>>;
@@ -14,6 +15,8 @@ export interface Ontwikkelingskaart {
   effecttekst: string;
   /** Alles wat de koper krijgt, of null als de motor het effect nog niet kan uitvoeren. */
   opbrengst: Baat[] | null;
+  /** Het tokenveld apart, voor kaarten met een bijzonder effect. */
+  tokens: Baat[];
   afkoopprijs: number;
   afkoopbonus: Baat[];
   kant: "rat" | "held";
@@ -29,6 +32,8 @@ export interface Tegel {
   aanschafGeld: number;
   aanschafMaterialen: number;
   voorwaarde: Voorwaarde;
+  /** De voorwaarde om de actie voor P te gebruiken; null als de tegel die niet heeft. */
+  gebruik: Voorwaarde | null;
   tokens: Baat[];
 }
 
@@ -109,6 +114,8 @@ export interface Factie {
 export interface Inhoud {
   ontwikkelingskaarten: Map<string, Ontwikkelingskaart>;
   tegels: Map<string, Tegel>;
+  /** Upgrades, technologiefiches en enginekaarten, op `<tegel>:<soort>`. */
+  techniek: Map<string, Techniek>;
   events: Map<string, Event>;
   missies: Missie[];
   facties: Factie[];
@@ -153,7 +160,9 @@ function leesKaart(rij: Rij): Ontwikkelingskaart {
   if (!afkoopbonus) throw new Error(`Onleesbare afkoopbonus bij ${id}: "${rij.afkoop}"`);
   if (rij.kant !== "rat" && rij.kant !== "held") throw new Error(`Onbekende kant bij ${id}: "${rij.kant}"`);
   // Het effectveld en het tokenveld gelden samen; "—" betekent dat het veld leeg is.
-  const delen = [rij.effect!, rij.tokens!].filter((t) => t !== "—" && t !== "").map(leesOpbrengst);
+  const leesVeld = (veld: string) => (veld === "—" || veld === "" ? [] : leesOpbrengst(veld));
+  const [effect, tokens] = [leesVeld(rij.effect!), leesVeld(rij.tokens!)];
+  if (!tokens) throw new Error(`Onleesbare tokens bij ${id}: "${rij.tokens}"`);
   return {
     id,
     naam: rij.naam!,
@@ -162,7 +171,8 @@ function leesKaart(rij: Rij): Ontwikkelingskaart {
     prijsP: prijs[2] ? Number(prijs[2]) : null,
     voorwaarde: leesVoorwaarde(rij.voorwaarde!),
     effecttekst: rij.effect!,
-    opbrengst: delen.every((d) => d !== null) ? delen.flat() : null,
+    opbrengst: effect && [...effect, ...tokens],
+    tokens,
     afkoopprijs: Number(afkoop[1]),
     afkoopbonus,
     kant: rij.kant,
@@ -192,6 +202,7 @@ function leesTegel(rij: Rij): Tegel {
     aanschafGeld: Number(prijs[1]),
     aanschafMaterialen: Number(prijs[2]),
     voorwaarde: leesVoorwaarde(rij.koopvoorwaarde || `T ≥ ${drempel}`),
+    gebruik: rij.voorwaarde ? leesVoorwaarde(rij.voorwaarde) : null,
     tokens,
   };
 }
@@ -276,6 +287,13 @@ export function laadInhoud(bestanden: Record<string, string>): Inhoud {
   return {
     ontwikkelingskaarten: opId(kaarten),
     tegels: opId(rijen("infrastructuur.csv").map(leesTegel)),
+    techniek: opId(
+      rijen("infrastructuur.csv").flatMap((r) => [
+        ...leesTechniek(r.upgrade!, "upgrade", r.id!, Number(r.level)),
+        ...leesTechniek(r.technologiefiche!, "fiche", r.id!, Number(r.level)),
+        ...leesTechniek(r.enginekaart!, "engine", r.id!, Number(r.level)),
+      ]),
+    ),
     events: opId(rijen("eventkaarten.csv").map(leesEvent)),
     missies: rijen("missiekaarten.csv").map((r) => leesMissie(r, chassis)),
     facties: rijen("facties.csv").map((r) => ({ id: r.id!, naam: r.naam! })),
