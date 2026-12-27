@@ -332,8 +332,9 @@ export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
   /** Hier komt geen hemellichaam: de vloot gaat meteen door naar een vakje ernaast waar wel een kaart ligt (§11). */
   uitwijk: {
     voer(tafel, { vloot: id, vandaan, snelheid }) {
-      const vloot = vlootVan(tafel, id)!;
-      // De non-kaart kan een personage laten vallen dat hier alsnog een kaart legt.
+      const vloot = vlootVan(tafel, id);
+      // De non-kaart kan een personage laten vallen dat het laatste schip kost of hier alsnog een kaart legt.
+      if (!vloot) return;
       if (kaartOp(tafel, vloot.vak!)) return tafel.eerst({ doe: "aankomst", vloot: id, vandaan, snelheid });
       const doelen = [...bereik(tafel, vloot, 1).keys()].filter((p) => p !== "basis" && kaartOp(tafel, p) && !eigenVlootOp(tafel, vloot, p));
       if (doelen.length === 0) return naarBegin(tafel, vloot, vandaan, "Er is geen hemellichaam bereikbaar");

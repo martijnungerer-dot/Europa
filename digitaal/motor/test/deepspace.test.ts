@@ -281,6 +281,25 @@ test("§11 Safe Haven: wie na een doorbraak terugkeert naar de Safe Haven waar d
   assert.deepEqual([van(s, v)!.vak, s.beurt!.hoofdacties], [vak(2, 2), 1]);
 });
 
+test("§11 non-kaart: kost het verval van Kolonel Reyk het laatste schip, dan is er geen vloot meer die doorgaat", () => {
+  let s = begin();
+  sporen(s, ORSINI, 3, 2);
+  s.laagdecks["2"] = ["N2-01", ...s.laagdecks["2"].filter((k) => k !== "N2-01")];
+  const reyk = "OK-kolonel-reyk";
+  for (const stapel of [s.lijn, s.ontwikkelstapel]) {
+    const plek = stapel.indexOf(reyk);
+    if (plek >= 0) stapel[plek] = s.lijn[8]!;
+  }
+  s.lijn[8] = reyk;
+  const v = vloot(s, ORSINI, 0, "2-1");
+  const schip = van(s, v)!.schepen[0]!.id;
+  for (const f of Object.values(s.families)) f.sporen.D = f.id === ORSINI ? 2 : 1;
+  s = ga(s, v, vak(2, 1));
+  assert.equal(s.vraag!.soort, "soldij");
+  s = antwoord(s, s.vraag!.opties.find((o) => JSON.stringify(o).includes(schip))!);
+  assert.deepEqual([van(s, v), s.vraag, s.beurt!.speler], [undefined, null, ORSINI]);
+});
+
 test("§11 non-kaart: naar een vakje met een eigen vloot kan niet", () => {
   const { s, v } = nonKaart(vak(2, 2), (x) => {
     leg(x, vak(2, 2), "H2-02");
