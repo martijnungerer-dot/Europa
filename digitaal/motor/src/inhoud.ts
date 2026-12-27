@@ -1,5 +1,5 @@
 import { leesCsv, type Rij } from "./csv.ts";
-import { leesTechniek, type Techniek } from "./techniek.ts";
+import { leesTechniek, LOSSE_FICHES, type Techniek } from "./techniek.ts";
 import { leesBaat, leesOpbrengst, leesVerval, type Baat, type Spoor, type Verval } from "./opbrengst.ts";
 
 export type Voorwaarde = Partial<Record<Spoor | "legitimiteit", number>>;
@@ -19,7 +19,8 @@ export interface Ontwikkelingskaart {
   tokens: Baat[];
   afkoopprijs: number;
   afkoopbonus: Baat[];
-  kant: "rat" | "held";
+  /** Rood verval kost iets, groen verval geeft iets (§14). */
+  kleur: "rood" | "groen";
   zoekt: string;
   vervaltekst: string;
   verval: Verval | null;
@@ -158,7 +159,8 @@ function leesKaart(rij: Rij): Ontwikkelingskaart {
   const afkoop = lees(/^(\d+) → (.+?)(?: \(.*\))?$/, rij.afkoop!, id);
   const afkoopbonus = leesOpbrengst(afkoop[2]!);
   if (!afkoopbonus) throw new Error(`Onleesbare afkoopbonus bij ${id}: "${rij.afkoop}"`);
-  if (rij.kant !== "rat" && rij.kant !== "held") throw new Error(`Onbekende kant bij ${id}: "${rij.kant}"`);
+  const kleur = ({ geeft: "groen", kost: "rood", bijzonder: "rood" } as const)[rij.verval_soort as "kost"];
+  if (!kleur) throw new Error(`Onbekend verval bij ${id}: "${rij.verval_soort}"`);
   // Het effectveld en het tokenveld gelden samen; "—" betekent dat het veld leeg is.
   const leesVeld = (veld: string) => (veld === "—" || veld === "" ? [] : leesOpbrengst(veld));
   const [effect, tokens] = [leesVeld(rij.effect!), leesVeld(rij.tokens!)];
@@ -175,7 +177,7 @@ function leesKaart(rij: Rij): Ontwikkelingskaart {
     tokens,
     afkoopprijs: Number(afkoop[1]),
     afkoopbonus,
-    kant: rij.kant,
+    kleur,
     zoekt: rij.zoekt!,
     vervaltekst: rij.verval!,
     verval: leesVerval(rij.verval!),
@@ -287,13 +289,14 @@ export function laadInhoud(bestanden: Record<string, string>): Inhoud {
   return {
     ontwikkelingskaarten: opId(kaarten),
     tegels: opId(rijen("infrastructuur.csv").map(leesTegel)),
-    techniek: opId(
-      rijen("infrastructuur.csv").flatMap((r) => [
+    techniek: opId([
+      ...rijen("infrastructuur.csv").flatMap((r) => [
         ...leesTechniek(r.upgrade!, "upgrade", r.id!, Number(r.level)),
         ...leesTechniek(r.technologiefiche!, "fiche", r.id!, Number(r.level)),
         ...leesTechniek(r.enginekaart!, "engine", r.id!, Number(r.level)),
       ]),
-    ),
+      ...LOSSE_FICHES,
+    ]),
     events: opId(rijen("eventkaarten.csv").map(leesEvent)),
     missies: rijen("missiekaarten.csv").map((r) => leesMissie(r, chassis)),
     facties: rijen("facties.csv").map((r) => ({ id: r.id!, naam: r.naam! })),

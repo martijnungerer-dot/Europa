@@ -28,11 +28,12 @@ function bewaakGrid(s: Staat): void {
   assert.ok(s.grid.slice(3, 9).filter((v) => v.kaart).length <= Math.min(6, n + 2));
   assert.ok(s.grid.slice(9).filter((v) => v.kaart).length <= Math.min(9, n + 5));
   for (const v of s.vloten) {
-    assert.ok(v.schepen.length >= 1 && v.schepen.length <= 3);
+    // Haalt Kade het laatste schip weg, dan verdwijnt de lege vloot aan het einde van de gevechtsronde.
+    assert.ok(v.schepen.length >= (s.gevecht ? 0 : 1) && v.schepen.length <= 3);
     if (!s.gevecht) assert.ok(v.schepen.every((x) => x.schade < x.verdediging), "een gesneuveld schip blijft niet liggen");
   }
   for (const f of Object.values(s.families)) {
-    const vloten = s.vloten.filter((v) => v.eigenaar === f.id);
+    const vloten = s.vloten.filter((v) => v.eigenaar === f.id && v.schepen.length > 0);
     assert.ok(vloten.length <= 5);
     const diep = vloten.filter((v) => v.vak !== null && v.vak >= 3).map((v) => v.vak);
     assert.equal(new Set(diep).size, diep.length, "twee eigen vloten samen mag alleen in de Dokring");
@@ -76,6 +77,8 @@ export function bewaakt(s: Staat): void {
   assert.ok(s.vraag ? s.vraag.opties.length > 1 : s.beurt !== null || s.fase === "einde");
 }
 
+const TAPKAARTEN = ["de-zwarte-kaper", "kolonel-reyk", "veteraan-kade", "bergingskapitein", "protocolchef", "dubbelagent", "gezant-mira"].map((k) => `OK-${k}`);
+
 /** Partijen waarin elke familie veel vloten en geld heeft; in twee bestanden, zodat ze naast elkaar lopen. */
 export function vloten(van: number, tot: number): void {
   test(`willekeurige partijen ${van} tot ${tot} met veel vloten: het hele grid en de personages komen aan bod en blijven kloppen`, () => {
@@ -87,10 +90,14 @@ export function vloten(van: number, tot: number): void {
           Object.assign(f.sporen, { T: 6, D: 7, I: 8 });
         }
         s.pot = 300;
+        // Elke familie begint met een paar kaarten die je omdraait, zodat ook die vaak aan bod komen.
+        const kaarten = s.ontwikkelstapel.filter((k) => TAPKAARTEN.includes(k));
+        s.ontwikkelstapel = s.ontwikkelstapel.filter((k) => !kaarten.includes(k));
+        kaarten.forEach((k, j) => s.families[s.beurtvolgorde[(i + j) % s.beurtvolgorde.length]!]!.kaarten.push(k));
       });
       for (const g of logboek) gezien.add(g.soort);
     }
-    for (const soort of ["ontdekking", "gevecht", "gesneuveld", "terugtocht", "claim", "inname", "bezetting", "safe-haven", "piraat", "landing", "verval", "incentive"]) {
+    for (const soort of ["ontdekking", "gevecht", "gesneuveld", "terugtocht", "claim", "inname", "bezetting", "safe-haven", "piraat", "landing", "verval", "incentive", "tap", "evacuatie"]) {
       assert.ok(gezien.has(soort), `${soort} komt voor`);
     }
   });

@@ -19,7 +19,9 @@ export type Keuze =
   | { schip: string; fiche: string }
   | { vloot: string; vak: number | null; koop: Scheepstype[] }
   | { schade: Record<string, number> }
-  | { schip: string; vloot: string; vak: number | null };
+  | { schip: string; vloot: string; vak: number | null }
+  /** Een geplaatste munt die naar een andere factie gaat. */
+  | { munt: Munt; van: string; naar: string };
 
 /** De ene actie op het gezamenlijke bord waar een Incentive om vraagt (§14). */
 export type Incentivedoel =
@@ -45,6 +47,8 @@ export interface Incentive {
 /** Alles wat een speler kan doen, als gegevens. Een partij is een lijst zetten. */
 export type Zet =
   | { soort: "bied"; speler: string; factie: string; munt: Munt; gratis?: true; open?: true }
+  /** Protocolchef: twee munten op twee facties in één hoofdactie. */
+  | { soort: "bied-dubbel"; speler: string; biedingen: Bod[] }
   | { soort: "koop-kaart"; speler: string; kaart: string; betaal: "geld" | "P" }
   | { soort: "koop-af"; speler: string; kaart: string }
   | { soort: "missie-links"; speler: string }
@@ -130,6 +134,8 @@ export interface Vak {
   ingenomen: string[];
   /** Wie 1 VP extra krijgt bij inname, door een Verkenningsmissie. */
   verkend: string | null;
+  /** In deze biedfase al ingenomen door een piratenschip te verslaan. */
+  direct?: true;
 }
 
 export interface Gevecht {
@@ -148,12 +154,14 @@ export interface Gevecht {
   decoy: Record<string, number>;
   /** Schepen waarvan het fiche dit gevecht niet werkt. */
   emp: string[];
+  /** Gesneuvelde schepen in dit gevecht, van beide kanten. */
+  gesneuveld: number;
 }
 
 /** Waar een kaart buiten een beweging om mag komen. */
 export type Plaatswijze = "leeg" | "zonder-schip" | "leeg-of-over" | "leeg-anders-over";
-/** Het schip dat meekomt: uit de basis naar keuze, of een nieuw schip. */
-export type Meekomer = "basis" | { waarden: string; fiche: string | null };
+/** Het schip dat meekomt: uit de basis naar keuze, een piratenschip, of een nieuw schip. */
+export type Meekomer = "basis" | "piraat" | { waarden: string; fiche: string | null };
 
 export interface Verkend {
   kaart: string;
@@ -177,6 +185,8 @@ export interface Familie {
   biedingen: Bod[];
   /** Gekochte ontwikkelingskaarten van deze generatie. */
   kaarten: string[];
+  /** Gekochte kaarten die omgedraaid liggen omdat hun effect gebruikt is (§14, Tapsymbool). */
+  getapt: string[];
   /** Gevallen personages die bij deze familie liggen. */
   bezoek: Bezoek[];
   /** Gewonnen factie-acties en abilities voor de huidige of eerstvolgende biedfase. */
@@ -213,7 +223,7 @@ export type Stap =
   | { doe: "beurtvolgorde"; wachtend: string[]; plekken: (string | null)[] }
   | { doe: "beurt"; nummer: number; speler: string }
   | { doe: "ronde" | "tijdlijn" | "loges" | "verval" | "lijn-aanvullen" | "statusfase" }
-  | { doe: "onthulling" | "facties" | "kaarten-op" | "inkomen" | "onderhoud" | "wetten" | "missie" | "reset" | "eindtelling" }
+  | { doe: "onthulling" | "facties" | "uitbetalen" | "kaarten-op" | "inkomen" | "onderhoud" | "wetten" | "missie" | "reset" | "eindtelling" }
   | { doe: "beloon"; speler: string; factie: string; plaats: number }
   | { doe: "factiekeuze"; speler: string; factie: string; plaats: number; opties: string[] }
   | { doe: "kies-token"; speler: string; uit: Spoor[]; aantal: number; verschillend?: true; hooguit?: number; gekozen?: Spoor[] }
@@ -231,15 +241,15 @@ export type Stap =
   | { doe: "pompstation" | "gratis-werf" | "reserveer" | "mandaat"; speler: string }
   | { doe: "pompactie"; speler: string; tegel: string }
   | { doe: "wegleggen"; speler: string; gekozen: string[] }
-  | { doe: "gratis-fiche"; speler: string; level: number; aantal: number }
+  | { doe: "gratis-fiche"; speler: string; level: number; aantal: number; fiche?: string }
   | { doe: "gevechtsinzet"; kant: "aanvaller" | "verdediger" }
   | { doe: "commando"; vloot: string }
   | { doe: "gratis-techniek"; speler: string; soort: "upgrade" | "engine"; level: number }
   /** De kaart zwerft tot een familie hem neemt. */
   | { doe: "opvang"; kaart: string; wachtend: string[]; prijs: number }
-  | { doe: "lading"; kaart: string; speler: string; gehad: string[]; geld: number }
-  | { doe: "heel-vloot" | "voorspel" | "bekijk-laag"; speler: string }
-  | { doe: "sabotage"; speler: string; kaart: string }
+  | { doe: "lading"; kaart: string; wachtend: string[]; geld: number }
+  | { doe: "heel-vloot" | "leg-laag" | "munt-verplaatsen" | "marker-hoger"; speler: string }
+  | { doe: "sabotage" | "soldij"; speler: string; kaart: string }
   | { doe: "boete"; speler: string; kaart: string; opties: Boete[] }
   | { doe: "gevechtsronde" | "treffen" | "ronde-einde" | "deep-space" | "safe-havens" }
   | { doe: "schade"; vloot: string; aantal: number }
@@ -250,7 +260,11 @@ export type Stap =
   | { doe: "verkenning"; speler: string; laag: 2 | 3; kaarten: string[]; vp: boolean }
   | { doe: "toezegging"; vak: number; wachtend: string[]; toegezegd: Record<string, number> }
   | { doe: "verlies-schip"; vloot: string }
-  | { doe: "piraat"; vak: number; schip: string };
+  | { doe: "evacuatie"; kant: "aanvaller" | "verdediger" }
+  | { doe: "berging"; speler: string; aantal: number }
+  | { doe: "piraat"; vak: number; schip: string }
+  /** Een piratenschip zonder nieuwe kaart; `leeg`: alleen op een vakje zonder hemellichaam. */
+  | { doe: "piraat-plek"; speler: string; leeg: boolean };
 
 export type StapVan<D extends Stap["doe"]> = Extract<Stap, { doe: D }>;
 
