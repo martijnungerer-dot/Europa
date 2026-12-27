@@ -298,16 +298,77 @@ test("Verkenner Solveig: zijn de RCS Stuwers op, dan komt het schip zonder fiche
   assert.equal(s.vloten.at(-1)!.schepen[0]!.fiche, null);
 });
 
-test("Commodore Rhea: een 4-3 in de Dokring; Smokkelaarsloods: blokkades passeren", () => {
+test("Commodore Rhea: een 4-3 in de Dokring", () => {
   let s = koop("OK-commodore-rhea");
   s = antwoord(s, s.vraag!.opties[0]!);
   assert.deepEqual(s.vloten[0]!.schepen.map((x) => [x.aanval, x.verdediging]), [[4, 3]]);
-  s = koop("OK-smokkelaarsloods");
+});
+
+/** Orsini kocht de Smokkelaarsloods, heeft snelheid 2 en ligt achter een rij van Halden op rij 2; `dieper` legt er ook een op rij 3. */
+function blokkade(...eigen: string[]): { s: Staat; id: string } {
+  const s = koop("OK-smokkelaarsloods");
   f(s).techniek = ["IN-interjovian-motion-systems-l1:upgrade"];
-  const id = vloot(s, ORSINI, vak(1, 1), "2-1");
-  vloot(s, HALDEN, vak(2, 1), "2-1");
-  vloot(s, SARRA, vak(2, 2), "2-1");
-  assert.equal(reden(s, { soort: "beweeg", speler: ORSINI, vloot: id, doel: vak(3, 1) }), null);
+  s.grid.fill({ kaart: null, gedraaid: false, bezetter: null, ingenomen: [], verkend: null }, 0);
+  const id = vloot(s, ORSINI, vak(1, 1), ...(eigen.length > 0 ? eigen : ["2-1"]));
+  for (const kolom of [1, 2, 3]) vloot(s, HALDEN, vak(2, kolom), "1-1");
+  return { s, id };
+}
+const naar = (id: string, doel: number, fiches?: string[]) => ({ soort: "beweeg" as const, speler: ORSINI, vloot: id, doel, ...(fiches && { fiches }) });
+
+test("Smokkelaarsloods: één keer per ronde passeert één vloot één blokkade; daarna is de kaart omgedraaid", () => {
+  const { s, id } = blokkade();
+  const tweede = vloot(s, ORSINI, vak(1, 2), "2-1");
+  let na = beantwoord(doe(s, naar(id, vak(3, 1))));
+  assert.deepEqual([van(na, id)!.vak, f(na).getapt], [vak(3, 1), ["OK-smokkelaarsloods"]]);
+  na.beurt!.gridacties = 1;
+  assert.match(reden(na, naar(tweede, vak(3, 2)))!, /Niet bereikbaar/);
+  na = verder(na);
+  assert.equal(reden(na, naar(tweede, vak(3, 2))), null, "de volgende ronde weer");
+});
+
+test("Smokkelaarsloods: twee blokkades op één route gaat niet, en een gewone beweging of aanval kost de kaart niet", () => {
+  const { s, id } = blokkade();
+  sporen(s, ORSINI, 6, 4);
+  s.beurt!.snelheid = 1;
+  for (const kolom of [1, 2, 3]) vloot(s, HALDEN, vak(3, kolom), "1-1");
+  assert.match(reden(s, naar(id, vak(4, 1)))!, /Niet bereikbaar/);
+  assert.deepEqual(f(doe(s, naar(id, vak(1, 3)))).getapt, []);
+  assert.deepEqual(f(doe(s, naar(id, vak(2, 1)))).getapt, []);
+  // Met een Whisperdrive erbij kunnen beide blokkades wel, en die gaat voor bij één blokkade.
+  const { id: schip } = schipVan(s, id);
+  schipVan(s, id).fiche = "IN-wapendepot-l2:fiche";
+  assert.deepEqual(f(doe(s, naar(id, vak(4, 1), [schip]))).getapt, ["OK-smokkelaarsloods"]);
+  assert.deepEqual(f(doe(s, naar(id, vak(3, 1), [schip]))).getapt, []);
+});
+
+test("Smokkelaarsloods: een ander fiche dat je niet nodig hebt, mag niet mee", () => {
+  const { s, id } = blokkade();
+  const navigator = [...inhoud.techniek.values()].find((t) => t.werking && "actie" in t.werking && t.werking.actie === "navigator")!.id;
+  schipVan(s, id).fiche = navigator;
+  assert.match(reden(s, naar(id, vak(3, 1), [schipVan(s, id).id]))!, /niet nodig/);
+});
+
+test("Smokkelaarsloods: ook bij doorreizen na een gewonnen gevecht", () => {
+  const { s, id } = blokkade("9-9");
+  s.beurt!.snelheid = 1;
+  for (const kolom of [1, 2]) vloot(s, HALDEN, vak(3, kolom), "1-1");
+  let na = doe(s, naar(id, vak(2, 1)));
+  while (na.vraag && na.vraag.soort !== "doorbraak") na = antwoord(na, na.vraag.opties[0]!);
+  assert.ok(na.vraag!.opties.some((o) => typeof o === "object" && "vak" in o && o.vak === vak(2, 3)));
+  assert.deepEqual(f(na).getapt, []);
+  na = antwoord(na, { vak: vak(3, 3) });
+  assert.deepEqual(f(na).getapt, ["OK-smokkelaarsloods"]);
+});
+
+test("Smokkelaarsloods: ook bij de extra beweging van Strategisch Commando", () => {
+  const { s, id } = blokkade("9-9");
+  sporen(s, ORSINI, 6, 4);
+  f(s).techniek.push("IN-commandocentrum-l4:engine");
+  for (const kolom of [1, 2, 3]) vloot(s, HALDEN, vak(3, kolom), "1-1");
+  let na = doe(s, naar(id, vak(2, 1)));
+  while (na.vraag && na.vraag.soort !== "commando") na = antwoord(na, na.vraag.soort === "doorbraak" ? "blijven" : na.vraag.opties[0]!);
+  na = antwoord(na, { vak: vak(4, 1) });
+  assert.deepEqual([van(na, id)!.vak, f(na).getapt], [vak(4, 1), ["OK-smokkelaarsloods"]]);
 });
 
 test("Osei, Thessaly en Vray in een gevecht", () => {

@@ -14,7 +14,7 @@ export type Wacht =
   | "laag-tol" | "ontdek-tol" | "bod-open" | "geen-bescherming";
 
 /** Effecten waarvoor je de gekochte kaart omdraait (§14, Tapsymbool). */
-export type Tap = "aanval" | "evacuatie" | "berging" | "twee-munten" | "munt-verplaatsen" | "marker-hoger" | "bod-hoger" | "dichte-tegel";
+export type Tap = "aanval" | "evacuatie" | "berging" | "twee-munten" | "munt-verplaatsen" | "marker-hoger" | "bod-hoger" | "dichte-tegel" | "blokkade";
 
 interface Verval {
   wacht?: Wacht;
@@ -117,7 +117,7 @@ const KOOP: Record<string, Koop> = {
   },
   "Schip: 4-3. Rhea brengt een 4-3 mee, in een vloot naar keuze in de Dokring": { voer: (tafel, speler) => tafel.eerst({ doe: "schip", speler, waarden: "4-3" }) },
   // TESTAANNAME: het effect geldt de hele ronde waarin je tapt en tappen kost niets, dus het geldt altijd (README, vraag 30).
-  "Deze generatie, 1× per ronde: al je vloten passeren in deze ronde blokkades zonder te vechten.": { geeft: { blokkades: Infinity } },
+  "Deze generatie, 1× per ronde: één van je vloten passeert één blokkade zonder te vechten.": { tap: "blokkade", perRonde: true },
   "Deze generatie, 1× per ronde, na een gevecht: krijg 1 materiaal per schip dat daarin is gesneuveld (van elke speler).": { tap: "berging", perRonde: true },
   "1×: +2 aanval voor één schip in één gevechtsronde.": { tap: "aanval" },
   "1×, tijdens een gevecht, vóór het verdelen van de schade: verplaats één van je schepen van de grid naar de basis.": { tap: "evacuatie" },

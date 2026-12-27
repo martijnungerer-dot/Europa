@@ -25,7 +25,6 @@ export interface Doorlopend {
   /** Alleen van gekochte personages, dus voor één generatie (Bijlage C). */
   negeerAlsVerdediger?: number;
   reach?: number;
-  blokkades?: number;
   gelijkspel?: number;
   ruilacties?: number;
   voorwaardekorting?: number;

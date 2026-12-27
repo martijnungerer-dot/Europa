@@ -2,6 +2,10 @@
 
 Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovenaan. Voorstellen die nog niet zijn bevestigd staan onder "Openstaande voorstellen".
 
+## 2026-12-28
+
+- **Smokkelaarsloods: één keer omdraaien, één blokkade (TESTBASELINE).** Eén van je vloten passeert per ronde één blokkade zonder te vechten. Vervangt "al je vloten passeren in deze ronde blokkades"; dat was de hele generatie gratis, waardoor het omdraaien niets toevoegde. Besluit van Martijn via chat; dat het 1× per ronde blijft, is de lezing van Claude. Admiraal Thessaly is nog open. Verwerkt in Bijlage C, `data/ontwikkelingskaarten.csv`, de kaartweergave en de regelmotor.
+
 ## 2026-12-27
 
 - **Een piratenschip op een Safe Haven doet niets.** Het wacht daar: geen gevecht, geen blokkade, niemand hoeft weg en de haven werkt door. Vervangt het tweede deel van punt 2 van "Gaten in de Deep Space-regels gedicht" hieronder. Besluit van Martijn via chat. Verwerkt in §11 en Bijlage C.

@@ -17,13 +17,21 @@ export const vlootsnelheid = (tafel: Tafel, speler: string | null) => BASISSNELH
 
 /** Wat deze vloot tijdens deze beweging extra kan door de fiches die ze inzet (§10). */
 export function reishulp(tafel: Tafel, vloot: Vloot, fiches: string[] = []): Reishulp {
-  const hulp = { gaten: 0, blokkades: som(tafel, vloot.eigenaar, "blokkades") };
+  const hulp = { gaten: 0, blokkades: 0 };
   for (const schip of vloot.schepen.filter((x) => fiches.includes(x.id))) {
     const fiche = ficheVan(tafel, schip);
     if (fiche?.actie === "navigator") hulp.gaten += fiche.aantal;
     if (fiche?.actie === "blokkade") hulp.blokkades += fiche.aantal;
   }
   return hulp;
+}
+
+const metLoods = (hulp: Reishulp): Reishulp => ({ ...hulp, blokkades: hulp.blokkades + 1 });
+
+/** Waar deze vloot kan komen, ook als ze daarvoor de Smokkelaarsloods moet omdraaien (Bijlage C). */
+export function bestemmingen(tafel: Tafel, vloot: Vloot, stappen: number, hulp = reishulp(tafel, vloot)): Plek[] {
+  const loods = tapbaar(tafel, vloot.eigenaar!, "blokkade").length > 0;
+  return [...bereik(tafel, vloot, stappen, loods ? metLoods(hulp) : hulp).keys()];
 }
 /** Gratis schepen uit de startbonus, de missie en Stormoog Autonoe. */
 const BASISSCHEPEN = ["2-1", "1-2"];
@@ -45,7 +53,13 @@ function verplaats(tafel: Tafel, vloot: Vloot, plek: Plek): void {
 
 /** Verplaatst een vloot met de stappen die ze nog heeft en handelt af wat er op het nieuwe vakje gebeurt. */
 export function beweeg(tafel: Tafel, vloot: Vloot, doel: Plek, stappen: number, snelheid: number, hulp = reishulp(tafel, vloot)): void {
-  const over = stappen - bereik(tafel, vloot, stappen, hulp).get(doel)!;
+  let afstand = bereik(tafel, vloot, stappen, hulp).get(doel);
+  if (afstand === undefined) {
+    // TESTAANNAME (README, vraag 30): de Smokkelaarsloods draait alleen om als deze vloot er anders niet kan komen.
+    draaiOm(tafel, vloot.eigenaar!, tapbaar(tafel, vloot.eigenaar!, "blokkade")[0]!);
+    afstand = bereik(tafel, vloot, stappen, metLoods(hulp)).get(doel)!;
+  }
+  const over = stappen - afstand;
   const vandaan = vloot.vak;
   const omhoog = doel !== "basis" && laagVan(doel) > (vloot.vak === null ? 1 : laagVan(vloot.vak));
   verplaats(tafel, vloot, doel);
@@ -483,7 +497,7 @@ export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
     voer(tafel, { vloot: id, vak, over }) {
       const vloot = vlootVan(tafel, id);
       if (!vloot || vloot.vak !== vak) return;
-      const doelen = [...bereik(tafel, vloot, over, reishulp(tafel, vloot)).keys()].filter((p) => p === "basis" || !eigenVlootOp(tafel, vloot, p));
+      const doelen = bestemmingen(tafel, vloot, over).filter((p) => p === "basis" || !eigenVlootOp(tafel, vloot, p));
       return { speler: vloot.eigenaar!, tekst: "Je wint. Blijf je, of reis je door?", opties: [BLIJF, ...doelen.map((p) => (p === "basis" ? p : { vak: p }))] };
     },
     antwoord(tafel, { vloot, over, snelheid }, keuze) {
@@ -498,7 +512,7 @@ export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
     voer(tafel, { vloot: id }) {
       const vloot = vlootVan(tafel, id);
       if (!vloot || tafel.staat.beurt!.commando || som(tafel, vloot.eigenaar, "naWinst") === 0) return;
-      const doelen = [...bereik(tafel, vloot, vlootsnelheid(tafel, vloot.eigenaar), reishulp(tafel, vloot)).keys()]
+      const doelen = bestemmingen(tafel, vloot, vlootsnelheid(tafel, vloot.eigenaar))
         .filter((p) => p === "basis" || !eigenVlootOp(tafel, vloot, p));
       return { speler: vloot.eigenaar!, tekst: "Doe je met deze vloot een extra beweging?", opties: [BLIJF, ...doelen.map((p) => (p === "basis" ? p : { vak: p }))] };
     },
