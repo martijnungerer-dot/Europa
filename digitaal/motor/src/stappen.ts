@@ -28,6 +28,7 @@ const WERF = "IN-scheepswerf-l1";
 const MAX_WEGLEGGEN = 3;
 const GETIJDENTEGELS = 2;
 const SOLDIJ = 3;
+const POTPRIJS_PER_LEVEL = 4;
 const INKOMEN = [0, 1, 2, 4, 6, 9, 12, 14, 16, 18];
 const MAX_AANSCHAF = 2;
 
@@ -111,6 +112,22 @@ function koopbareTegels(tafel: Tafel, speler: string): string[] {
       tafel.tekort(speler, tegel.voorwaarde) === null
     );
   });
+}
+
+/** De pot betaalt 4 geld per level; één familie die aan de koopvoorwaarde voldoet, is genoeg (§9). */
+export const potprijs = (level: number) => POTPRIJS_PER_LEVEL * level;
+
+function bouwbaarMetPot(tafel: Tafel): string[] {
+  const { aanbod, pot, beurtvolgorde } = tafel.staat;
+  return aanbod.filter((id) => {
+    const { level, voorwaarde } = tafel.tegel(id);
+    return pot >= potprijs(level) && beurtvolgorde.some((speler) => tafel.tekort(speler, voorwaarde) === null);
+  });
+}
+
+function bouw(tafel: Tafel, id: string): void {
+  tafel.staat.aanbod = tafel.staat.aanbod.filter((x) => x !== id);
+  tafel.staat.tegels.push({ id, actief: true });
 }
 
 function spoorVp(sporen: Record<Spoor, number>): number {
@@ -213,6 +230,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
         { doe: "inkomen" },
         { doe: "onderhoud" },
         { doe: "aanschaf", beurt: 0, passen: 0, gekocht: {} },
+        { doe: "pot-bouwt" },
         { doe: "wetten" },
         { doe: "missie" },
         ...(s.generatie < GENERATIES
@@ -456,17 +474,32 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
     },
     antwoord(tafel, { beurt, passen, gekocht }, keuze, speler) {
       if (keuze === PAS) return tafel.eerst({ doe: "aanschaf", beurt: beurt + 1, passen: passen + 1, gekocht });
-      const s = tafel.staat;
       const tegel = tafel.tegel(keuze as string);
       const familie = tafel.familie(speler);
       familie.geld -= tegel.aanschafGeld;
       familie.materialen -= tegel.aanschafMaterialen;
-      s.aanbod = s.aanbod.filter((id) => id !== tegel.id);
-      s.tegels.push({ id: tegel.id, actief: true });
+      bouw(tafel, tegel.id);
       tafel.meld("aanschaf", `${tafel.huis(speler)} koopt ${tegel.naam} (level ${tegel.level})`, speler);
       tafel.eerst({ doe: "aanschaf", beurt: beurt + 1, passen: 0, gekocht: { ...gekocht, [speler]: (gekocht[speler] ?? 0) + 1 } });
       if (tegel.tokens.length > 0) tafel.geef(speler, tegel.tokens, tegel.naam);
       vervul(tafel, speler, { soort: "tegel", actie: "kopen", tegel: tegel.id });
+    },
+  },
+  /** Stap 7b: de winnaar van het Technisch Gilde kiest wat de pot bouwt en krijgt de tokens (§9). */
+  "pot-bouwt": {
+    voer(tafel) {
+      const winnaar = tafel.staat.rangorde["FA-technisch-gilde"]?.[0];
+      const opties = bouwbaarMetPot(tafel);
+      if (winnaar && opties.length > 0) return { speler: winnaar, tekst: `Welke tegel bouwt de pot (${tafel.staat.pot} geld)?`, opties: [PAS, ...opties] };
+    },
+    antwoord(tafel, _, keuze, speler) {
+      if (keuze === PAS) return;
+      const { id, naam, level, tokens } = tafel.tegel(keuze as string);
+      tafel.staat.pot -= potprijs(level);
+      bouw(tafel, id);
+      tafel.meld("aanschaf", `De pot bouwt ${naam} voor ${potprijs(level)} geld, gekozen door ${tafel.huis(speler)}`, speler);
+      tafel.eerst({ doe: "pot-bouwt" });
+      if (tokens.length > 0) tafel.geef(speler, tokens, naam);
     },
   },
   wetten: {

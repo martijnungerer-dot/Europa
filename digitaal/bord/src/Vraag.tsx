@@ -1,3 +1,4 @@
+import { potprijs } from "../../motor/src/stappen.ts";
 import { inhoud } from "./spel.ts";
 import { useBlad } from "./Deel.tsx";
 import { huis, keuzetekst, plaatsnaam, schipkort, zettekst } from "./teksten.ts";
@@ -10,8 +11,10 @@ export function Vraag() {
   const gekozen = spel.concept?.soort === "antwoord" ? JSON.stringify(spel.concept.keuze) : null;
   const opGrid = !gevecht && vraag.opties.every((o) => typeof o === "object" && Object.keys(o).join() === "vak");
   const prijs = (keuze: unknown) => {
-    if (vraag.soort !== "aanschaf" || typeof keuze !== "string") return null;
+    if (typeof keuze !== "string") return null;
     const tegel = inhoud.tegels.get(keuze);
+    if (vraag.soort === "pot-bouwt") return tegel ? `${potprijs(tegel.level)} geld uit de pot` : null;
+    if (vraag.soort !== "aanschaf") return null;
     return tegel ? `${tegel.aanschafGeld} geld en ${tegel.aanschafMaterialen} mat.` : null;
   };
   return (

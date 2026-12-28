@@ -11,7 +11,14 @@ Infrastructuur is de motor achter technologische en ruimtelijke ontwikkeling en 
 | **Level 3** | N − 1                   | T ≥ 6              | 6 geld + 3 materialen | 12             |
 | **Level 4** | N − 2                   | T ≥ 9              | 8 geld + 4 materialen | 16             |
 
-Specifieke tegels kunnen aanvullende voorwaarden hebben (bijv. D ≥ 1). Betaling kan met gemeenschapsgeld (invloed bepaalt dan wie de ontwikkelingstokens ontvangt) of met persoonlijk geld (de koper ontvangt de tokens).
+Specifieke tegels kunnen aanvullende voorwaarden hebben (bijv. D ≥ 1). Betaling gaat met persoonlijk geld (de koper ontvangt de ontwikkelingstokens) of met geld uit de gemeenschapspot.
+
+**Bouwen met de pot.** GEWIJZIGD (28-12-2026, Martijn via keuzepagina) — *was: invloed bepaalt wie de ontwikkelingstokens ontvangt.*
+
+- In statusfase stap 7b kiest de winnaar van het Technisch Gilde welke tegels de pot bouwt. Hij mag doorgaan zolang de pot kan betalen en er plekken vrij zijn, en mag eerder stoppen.
+- De pot betaalt 4, 8, 12 of 16 geld voor een tegel van level 1, 2, 3 of 4. Materialen zitten daarbij in.
+- Minstens één familie moet aan de koopvoorwaarde van de tegel voldoen. Dat hoeft niet de winnaar te zijn.
+- De winnaar ontvangt de ontwikkelingstokens van elke tegel. Het maximum van 2 tegels per speler (§5) geldt hier niet.
 
 **GEWIJZIGD:** *De koper van infrastructuur ontvangt ontwikkelingstokens. Dit bevestigt de A3-lijn; de Systeemduiding (juni 2026) stelde het tegenovergestelde en is hierbij gecorrigeerd (zie §16).*
 

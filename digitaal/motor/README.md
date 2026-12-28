@@ -41,7 +41,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 | Tijdlijn, Corporatiekaart, pot, inkomen, ruilen, Publieke Werken | §7, §9, §12, §14, §15 |
 | Missie links en rechts, barometer | §8 |
 | Onderhoud en het hele Noodprotocol, met aanwijzen, beschermen en herstellen | §13 |
-| Tegels kopen in de statusfase | §5, §9 |
+| Tegels kopen in de statusfase, en bouwen met de pot door de winnaar van het Technisch Gilde | §5, §9 |
 | Deep Space: grid van 18 vakjes, laagdecks, Reach, vlootlimiet, Scheepswerf, bewegen over hyperlanes, ontdekken en kaarten draaien, non-kaarten | §11 |
 | Gevechten: schade verdelen, terugtrekken, cascade, doorbraak, herstel | §11 |
 | Claims, inname, bezetting en de bonussen van laag 3; Safe Havens met extra hoofdactie, samen afkopen en verval | §11, §12 |
@@ -64,17 +64,14 @@ De motor doet nooit alsof: een kaart of versneller waarvan hij het effect niet k
 
 ## Vragen voor Martijn
 
-Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze; dat is geen besluit. Vraag 3, 11, 15, 23, 25, 26, 27, 31, 33, 36, 38 en 39 zijn beantwoord en staan nu in §9, §11, §14 en Bijlage A en C.
+Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze; dat is geen besluit. Vraag 3, 4, 5, 8, 11, 15, 23, 25, 26, 27, 31, 33, 36, 38 en 39 zijn beantwoord en staan nu in §8, §9, §11, §14 en Bijlage A en C.
 
 | Nr. | Vraag | Voorlopig in de motor |
 |---|---|---|
 | 1 | Hoe en wanneer zet je losse invloed in voor de beurtvolgorde (§5)? | Alleen het I-spoor telt |
 | 2 | In welke volgorde worden de facties afgehandeld? Een beloning van de ene factie kan een gelijke stand bij de volgende veranderen. | Eerst alle rangordes vaststellen, dan uitbetalen |
-| 4 | Mag één familie meer dan één vakje aan de linkerkant van de missie vullen (§8)? | Ja |
-| 5 | Mag een versneller meer dan één keer per generatie worden gebruikt, ook door dezelfde familie (§8)? | Ja |
 | 6 | Mag je je hoofdactie overslaan (§6)? | Ja |
 | 7 | Wat gebeurt er bij ruilen als de pot te weinig geld heeft (§12)? | Die ruil kan dan niet |
-| 8 | Wie mag met potgeld tegels kopen in stap 7b? Geen enkele factie heeft die actie (§5, §7). | Stap 7b wordt overgeslagen |
 | 9 | Welke koopvoorwaarde hebben de P-tegels? In `data/` staat alleen de voorwaarde om ze te gebruiken. | De gewone voorwaarde van het level (T ≥ 1 of T ≥ 3) |
 | 10 | Liggen de tegels die in dit spel te koop zijn vanaf het begin open (§9)? | Ja, geloot bij de opzet |
 | 12 | Telt een vloot die je net in de Dokring koopt als aangekomen, zodat zij daar kan claimen zonder te bewegen (§11)? | Ja |

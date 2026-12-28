@@ -187,6 +187,48 @@ test("§5 stap 7a: voorwaarde, prijs, tokens tellen direct en hooguit 2 tegels p
   assert.equal(na.tegels.length, 5);
 });
 
+const GILDE = "technisch-gilde";
+/** Na stap 7a, met zoveel geld in de pot. */
+function potbouw(pot: number, aanbod: string[], pas: (s: Staat) => void = (s) => bied(s, HALDEN, GILDE, 5)): Staat {
+  let s = tot(naarStatusfase(laatsteBeurt((x) => {
+    x.pot = 100;
+    x.aanbod = aanbod;
+    pas(x);
+  })), "aanschaf");
+  s.pot = pot;
+  while (s.vraag?.soort === "aanschaf") s = antwoord(s, "pas");
+  return s;
+}
+
+test("§9 stap 7b: de winnaar van het Technisch Gilde bouwt met de pot, 4 geld per level, en krijgt de tokens", () => {
+  let s = potbouw(13, ["IN-datacentrum-l1", "IN-sensorpost-l1", "IN-mediastation-l1", "IN-constructiewerf-l1"]);
+  assert.deepEqual([s.vraag!.soort, s.vraag!.speler], ["pot-bouwt", HALDEN]);
+  const { geld, materialen, sporen } = s.families[HALDEN]!;
+  for (const [tegel, pot] of [["IN-datacentrum-l1", 9], ["IN-sensorpost-l1", 5], ["IN-mediastation-l1", 1]] as const) {
+    s = antwoord(s, tegel);
+    assert.equal(s.pot, pot);
+    assert.ok(s.tegels.some((t) => t.id === tegel && t.actief) && !s.aanbod.includes(tegel));
+  }
+  assert.notEqual(s.vraag?.soort, "pot-bouwt", "met 1 geld kan de pot niets meer betalen; drie tegels mag wel");
+  assert.ok(s.families[HALDEN]!.geld >= geld && s.families[HALDEN]!.materialen >= materialen, "de familie betaalt zelf niets");
+  assert.ok(s.families[HALDEN]!.sporen.T > sporen.T);
+});
+
+test("§9 stap 7b: één familie die aan de voorwaarde voldoet is genoeg, en de pot moet het level kunnen betalen", () => {
+  const aanbod = ["IN-raffinaderij-l2", "IN-datacentrum-l1"];
+  const met = (T: number) => (s: Staat) => { bied(s, HALDEN, GILDE, 5); s.families[SARRA]!.sporen.T = T; };
+  assert.deepEqual(potbouw(8, aanbod, met(3)).vraag!.opties, ["pas", ...aanbod]);
+  assert.deepEqual(potbouw(8, aanbod, met(1)).vraag!.opties, ["pas", "IN-datacentrum-l1"]);
+  assert.deepEqual(potbouw(7, aanbod, met(3)).vraag!.opties, ["pas", "IN-datacentrum-l1"]);
+});
+
+test("§9 stap 7b: de winnaar mag stoppen, en zonder winnaar bouwt de pot niet", () => {
+  const s = antwoord(potbouw(40, ["IN-datacentrum-l1"]), "pas");
+  assert.deepEqual([s.pot >= 40, s.aanbod], [true, ["IN-datacentrum-l1"]]);
+  assert.notEqual(s.vraag?.soort, "pot-bouwt");
+  assert.notEqual(potbouw(40, ["IN-datacentrum-l1"], () => {}).vraag?.soort, "pot-bouwt");
+});
+
 test("§8 uitkering: 3/2/1 VP, en +1 per vakje als de barometer de drempel haalt", () => {
   const maak = (barometer: number) => tot(naarStatusfase(laatsteBeurt((x) => {
     x.pot = 50;

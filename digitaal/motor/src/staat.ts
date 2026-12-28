@@ -17,7 +17,6 @@ export type Keuze =
   /** Een schip met een technologiefiche (of een kaart) die in deze gevechtsronde meedoet. */
   | { inzet: string; doel?: string }
   | { schip: string; fiche: string }
-  | { vloot: string; vak: number | null; koop: Scheepstype[] }
   | { schade: Record<string, number> }
   | { schip: string; vloot: string; vak: number | null }
   /** Een geplaatste munt die naar een andere factie gaat. */
@@ -255,6 +254,7 @@ export type Stap =
   | { doe: "beschermen"; wachtend: string[]; aangewezen: string[] }
   | { doe: "pot-herstel"; posities: string[]; beurt: number }
   | { doe: "aanschaf"; beurt: number; passen: number; gekocht: Record<string, number> }
+  | { doe: "pot-bouwt" }
   | { doe: "aankomst"; vloot: string }
   | { doe: "ontdek"; vloot: string; opties: string[] }
   | { doe: "leg-kaart"; speler: string; vak: number; vloot: string | null; kaart: string; verkend: string | null }

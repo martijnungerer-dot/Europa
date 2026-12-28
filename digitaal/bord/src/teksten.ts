@@ -211,7 +211,6 @@ function keuzezin(inhoud: Inhoud, stand: Stand, keuze: Keuze): string {
   if ("fiche" in keuze) return `${techniektekst(inhoud, keuze.fiche)}, op ${schipnaam(stand, keuze.schip)}`;
   if ("schade" in keuze) return opsomming(Object.entries(keuze.schade).map(([id, n]) => `${n} schade op ${schipnaam(stand, id)}`));
   if ("munt" in keuze) return `munt van ${keuze.munt} van ${factienaam(inhoud, keuze.van)} naar ${factienaam(inhoud, keuze.naar)}`;
-  if ("koop" in keuze) return `${levering(stand, keuze.koop, [])}, naar ${werfdoel(inhoud, stand, keuze.vloot, keuze.vak)}`;
   if ("schip" in keuze) return `${schipkeuze(stand, keuze.schip)} naar ${werfdoel(inhoud, stand, keuze.vloot, keuze.vak)}`;
   return plaatsnaam(inhoud, stand, keuze.vak);
 }
