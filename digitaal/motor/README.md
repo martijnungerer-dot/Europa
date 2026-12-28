@@ -37,7 +37,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 | Personages die op het bord blijven liggen: Kaan, Mei, Amara, Noor en Livia, met de blokjes en de beloningen | §14 |
 | Koopeffecten van 48 van de 56 personages, met kaarten die je omdraait (eenmalig of 1× per ronde) | §14, Bijlage C |
 | Tegels gebruiken: de vier P-tegels van level 1 en 2, upgrades, technologiefiches, enginekaarten en de technische subacties; de ability van de Denktank | §7, §9, §10 |
-| Incentives plaatsen, vervullen en weghalen, met het open factiebod van 5 | §14 |
+| Incentives plaatsen, vervullen en weghalen, met het open factiebod van 5 (nog met de oude regel, zie hieronder) | §14 |
 | Tijdlijn, Corporatiekaart, pot, inkomen, ruilen, Publieke Werken | §7, §9, §12, §14, §15 |
 | Missie links en rechts, barometer | §8 |
 | Onderhoud en het hele Noodprotocol, met aanwijzen, beschermen en herstellen | §13 |
@@ -53,6 +53,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 
 - **Deep Space, de rest** (§11): ruilen op een Safe Haven.
 - **Vier tegels van level 3 en 4** (§9, Bijlage A): Academie, Kelpkoepel, De Grote Sluis en Getijdencentrale zijn te koop, maar hun actie is nog niet te gebruiken.
+- **Nieuwe Incentives** (§14, 28-12-2026): de motor werkt nog met de vrije inzet. Nog om te zetten: vaste prijs van 2 geld, beloning 2 tot 5, minstens 2 families, meteen terug na vervullen, weghalen alleen in stap 9, en de ultieme Incentive van 8 geld.
 - **Signaalonderschepping en Juridisch Vetorecht** (enginekaarten, §10): zie vraag 27; het vetorecht hoort bij de wetten.
 - **Wetten** (§19): de varianten staan alleen als tekst in de regels, niet in `data/`.
 - **Personages.** Magistraat Corwin wacht op de nieuwe wetregels, zowel bij kopen als bij verval. Zeven andere koopeffecten zitten er nog niet in: Tinkerer, Vashti, Renn, Baret, Marktspeculant, Vance en Dahl.
