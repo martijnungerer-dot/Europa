@@ -46,7 +46,7 @@ export function App() {
   return <Bord spel={spel} stop={() => (zetVorige(spel.staat.uitslag ? null : spel), zetSpel(null))} />;
 }
 
-function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
+export function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
   const [, teken] = useState(0);
   const [venster, open] = useState<string | null>(null);
   const [paneel, zetPaneel] = useState<"logboek" | "hulp" | null>(null);

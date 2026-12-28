@@ -1,0 +1,55 @@
+/* Alleen het paneel naast het bord; het bord houdt zijn eigen stijl. */
+#root { min-width: 0; min-height: 0; }
+.pagina { display: grid; grid-template-columns: 372px minmax(0, 1fr); height: 100%; min-height: 0; }
+.bordvak { position: relative; min-width: 0; min-height: 0; overflow: auto hidden; }
+/* transform: vensters met een vaste plek blijven binnen het bord. */
+.bord { position: relative; display: flex; flex-direction: column; box-sizing: border-box; transform: translateZ(0); }
+.klap { position: absolute; z-index: 5; left: 50%; top: 0; transform: translateX(-50%); padding: 5px 16px; border: 1px solid var(--koper-rand); border-top: 0; border-radius: 0 0 10px 10px; background: #0a131b; color: var(--koper-licht); font: inherit; font-size: 14px; cursor: pointer; }
+.pagina.dicht { grid-template-columns: minmax(0, 1fr); }
+.dicht .uitleg { display: none; }
+
+.uitleg { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--koper-rand); background: #0a131b; font-size: 16px; line-height: 1.5; }
+.uitleg button, .uitleg select, .uitleg textarea { font: inherit; color: inherit; }
+.uitleg button { text-align: center; min-height: 40px; border: 1px solid #344552; border-radius: 8px; background: #13202b; cursor: pointer; }
+.uitleg button:disabled { opacity: .4; cursor: default; }
+.uitleg :focus-visible, .klap:focus-visible, .groot button:focus-visible { outline: 2px solid var(--koper-licht); outline-offset: 2px; }
+.keuze { padding: 12px 18px; border-bottom: 1px solid #22313d; }
+.keuze label { display: block; color: var(--zacht); font-size: 14px; }
+.keuze select { width: 100%; min-height: 40px; padding: 0 8px; border: 1px solid #344552; border-radius: 8px; background: #13202b; font-weight: 600; }
+.verhaal { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 18px 20px; }
+.verhaal p { margin: 0 0 12px; }
+.verhaal h1 { margin: 14px 0 10px; font-size: 24px; line-height: 1.15; font-weight: 600; color: var(--koper-licht); text-wrap: balance; }
+.verhaal h2 { margin: 18px 0 4px; font-size: 16px; font-weight: 600; color: var(--koper-licht); }
+.raakt, .kijk { color: var(--zacht); font-size: 14px; }
+.stappen { display: flex; gap: 6px; }
+.stappen button { flex: 1; min-width: 0; padding: 0; }
+.stappen .klopt { border-bottom: 3px solid #4fae7c; }
+.stappen .anders { border-bottom: 3px solid #e08a4a; }
+.stappen [aria-current] { background: var(--koper); color: #10181f; font-weight: 700; }
+.voorna { display: flex; gap: 6px; margin-bottom: 12px; }
+.voorna button { flex: 1; }
+.voorna [aria-pressed="true"] { border-color: var(--koper-licht); background: #2b2a22; color: var(--koper-licht); font-weight: 600; }
+.uitleg .opnieuw { min-height: 0; padding: 0; border: 0; background: none; color: #9fd0ea; font-size: 14px; text-decoration: underline; }
+.kaarten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.kaarten button { padding: 0; border: 0; background: none; line-height: 0; }
+.kaarten button:only-child, .kaarten .liggend { grid-column: 1 / -1; }
+.kaarten button:only-child:not(.liggend) img { width: 72%; }
+.kaarten img { width: 100%; border-radius: 10px; }
+.regels { margin: 0; padding: 0; list-style: none; }
+.regels a { display: inline-block; padding: 3px 0; color: #9fd0ea; }
+.uitleg fieldset { margin: 20px 0 0; padding: 14px 0 0; border: 0; border-top: 1px solid #22313d; }
+.uitleg legend { float: left; width: 100%; padding: 0 0 8px; font-weight: 600; color: var(--koper-licht); }
+.uitleg legend + * { clear: both; }
+.uitleg textarea { display: block; width: 100%; padding: 8px 10px; border: 1px solid #344552; border-radius: 8px; background: #0e1922; resize: vertical; }
+.uitleg small { color: var(--zacht); font-size: 14px; }
+.voet { display: flex; gap: 8px; padding: 12px 18px; border-top: 1px solid #22313d; }
+.voet button { padding: 0 16px; }
+.uitleg .verder { flex: 1; min-height: 46px; border: 0; background: var(--goud); color: #1a1206; font-weight: 700; }
+.groot { position: fixed; inset: 0; z-index: 99; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: rgba(3, 7, 11, .88); }
+.groot img { max-width: 92vw; max-height: 82vh; border-radius: 16px; }
+.groot button { padding: 10px 22px; border: 1px solid var(--koper-rand); border-radius: 8px; background: #13202b; color: inherit; font: inherit; font-size: 16px; cursor: pointer; }
+@media (max-width: 900px) {
+  .pagina { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .verhaal { overflow: visible; }
+  .bordvak { height: 760px; overflow: auto; }
+}

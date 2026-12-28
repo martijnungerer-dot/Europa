@@ -1,12 +1,12 @@
-# Draait de tests van de regelmotor en van het speelbare bord dat erop draait. Ook bij wijzigingen in data/, want de motor leest die bestanden.
+# Draait de tests van de regelmotor van het speelbare bord dat erop draait, en van de tien bordscenario's. Ook bij wijzigingen in data/, want de motor leest die bestanden.
 name: Regelmotor
 
 on:
   pull_request:
-    paths: ["digitaal/motor/**", "digitaal/bord/**", "ontwerp/digitaal-bord/iconen/**", "ontwerp/digitaal-bord/kaarten/letters/**", "data/**", ".github/workflows/regelmotor.yml"]
+    paths: ["digitaal/motor/**", "digitaal/bord/**", "digitaal/scenarios/**", "ontwerp/digitaal-bord/iconen/**", "ontwerp/digitaal-bord/kaarten/letters/**", "data/**", ".github/workflows/regelmotor.yml"]
   push:
     branches: [main]
-    paths: ["digitaal/motor/**", "digitaal/bord/**", "ontwerp/digitaal-bord/iconen/**", "ontwerp/digitaal-bord/kaarten/letters/**", "data/**", ".github/workflows/regelmotor.yml"]
+    paths: ["digitaal/motor/**", "digitaal/bord/**", "digitaal/scenarios/**", "ontwerp/digitaal-bord/iconen/**", "ontwerp/digitaal-bord/kaarten/letters/**", "data/**", ".github/workflows/regelmotor.yml"]
 
 permissions:
   contents: read
@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        onderdeel: [motor, bord]
+        onderdeel: [motor, bord, scenarios]
     defaults:
       run:
         working-directory: digitaal/${{ matrix.onderdeel }}
