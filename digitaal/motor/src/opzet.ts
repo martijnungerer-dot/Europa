@@ -93,12 +93,11 @@ export function onthulMissie(tafel: Tafel): void {
   tafel.onthuld = true;
 }
 
-/** Wie de minste invloed heeft, kiest als eerste; bij gelijke stand kiest de hoogste positie later (§5). */
-export function beurtvolgordeStap(staat: Staat): Stap {
-  // TESTAANNAME: alleen het I-spoor telt; hoe je losse invloed inzet staat nog niet in §5 (README, vraag 1).
+/** Wie de minste invloed heeft (I-spoor plus inzet) kiest als eerste; bij gelijke stand kiest eerst het hoogste I-spoor later, dan de hoogste positie (§5). */
+export function beurtvolgordeStap(staat: Staat, inzet: Record<string, number>): Stap {
   const wachtend = staat.beurtvolgorde
-    .map((id, plek) => ({ id, plek, invloed: staat.families[id]!.sporen.I }))
-    .sort((a, b) => a.invloed - b.invloed || b.plek - a.plek)
+    .map((id, plek) => ({ id, plek, spoor: staat.families[id]!.sporen.I, invloed: staat.families[id]!.sporen.I + (inzet[id] ?? 0) }))
+    .sort((a, b) => a.invloed - b.invloed || a.spoor - b.spoor || b.plek - a.plek)
     .map((f) => f.id);
   return { doe: "beurtvolgorde", wachtend, plekken: wachtend.map(() => null) };
 }
@@ -180,6 +179,6 @@ export function zetOp(inhoud: Inhoud, opties: Spelopties): Tafel {
   }
   // In generatie 1 is de vorige volgorde, die gelijke standen beslist, blind getrokken (§5).
   staat.beurtvolgorde = tafel.schud(families);
-  staat.stappen.push(beurtvolgordeStap(staat));
+  staat.stappen.push({ doe: "vuist", wachtend: staat.beurtvolgorde, inzet: {} });
   return tafel;
 }
