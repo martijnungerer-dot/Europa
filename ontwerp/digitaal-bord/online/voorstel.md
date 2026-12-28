@@ -1,6 +1,6 @@
 # Online spelen: Supabase met een login per speler
 
-**Status:** voorstel van Claude (28-12-2026), op verzoek van Martijn. Er is nog niets aangemaakt bij Supabase. Het spelen aan één scherm blijft gewoon werken.
+**Status:** voorstel van Claude (28-12-2026), op verzoek van Martijn. Bij Supabase staat een leeg gratis project klaar ("Europa bordspel", Frankfurt, 28-12-2026); de tabellen staan er nog niet in. Het spelen aan één scherm blijft gewoon werken.
 
 **Vraag van Martijn:** "Er moet ook een ruimte worden ingericht in supabase, een login voor meerdere personen met Authentication en dat soort zaken."
 
@@ -82,7 +82,10 @@ Gecontroleerd op 28-12-2026:
 - 44 controles goed, van "een vreemde ziet de partij niet" tot "een beheerder die meespeelt ziet Brams bod niet".
 - Eén hele willekeurige partij van de regelmotor (312 zetten, 15 keer teruggenomen, motorversie 16 uit PR 81) door de database gespeeld. De bewaarde partij en het logboek waren gelijk aan die van de motor.
 
-Nog niet gecontroleerd: het echte Supabase (login, seintjes en de regelmotor als Edge Function). Dat kan pas als er een project is.
+- De spelserver staat in `digitaal/server/` en is lokaal getest: een hele partij via de echte servercode, met een inlogbewijs per speler. Hij werkt met de motor op `main` en met die van PR 81.
+- Onzinnige zetten (verkeerde bedragen, vreemde waarden) leverden in een proef op de motor geen voordeel op.
+
+Nog niet gecontroleerd: het echte Supabase (inloggen, seintjes en de spelserver daar).
 
 ## Waar we op moeten letten
 
@@ -95,9 +98,9 @@ Nog niet gecontroleerd: het echte Supabase (login, seintjes en de regelmotor als
 
 | Stap | Wat | Wie |
 |---|---|---|
-| 1 | Supabase-account maken en koppelen aan Claude | Martijn |
-| 2 | Project in Frankfurt, `schema.sql` erin, zelf aanmelden uit, openbare seintjes uit | Claude |
-| 3 | Spelserver met de regelmotor bouwen, en een hele partij testen op het echte project | Claude, na het samenvoegen van PR 81 |
+| 1 | Supabase-account koppelen aan Claude (gedaan) | Martijn |
+| 2 | Project in Frankfurt (gedaan), `schema.sql` erin, zelf aanmelden uit, openbare seintjes uit | Claude, Martijn bevestigt |
+| 3 | Spelserver (gebouwd) op Supabase zetten en daar een hele partij testen | Claude, na het samenvoegen van PR 81 |
 | 4 | Inlogscherm en wachtkamer op het bord | Claude, samen met het werk aan het bord |
 | 5 | Accounts voor de medespelers | Martijn |
 
