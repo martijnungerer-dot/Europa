@@ -1,5 +1,6 @@
-import { barometerdrempel } from "../../motor/src/biedfase.ts";
+import { barometerdrempel, koopprijs } from "../../motor/src/biedfase.ts";
 import { Tafel } from "../../motor/src/tafel.ts";
+import { tegelprijs } from "../../motor/src/wetten.ts";
 import { achter, beeld, huisbeeld } from "./beelden.ts";
 import { CATEGORIE, FACTIE, HUIS, inhoud, SPOORKLEUR } from "./spel.ts";
 import { Icoon, kanHier, Merk, kleur, Kop, useBlad } from "./Deel.tsx";
@@ -34,6 +35,7 @@ export function Kolonie() {
   const { spel, zicht, zetten, open } = useBlad();
   const kan = kanHier(zetten);
   const missie = inhoud.missies.find((m) => m.id === zicht.missie.id)!;
+  const tafel = new Tafel(spel.staat, inhoud);
   const vakjes = zicht.beurtvolgorde.length - 1; // §8
   const voorbij = voorbijeEvents(inhoud, spel.logboek);
   return (
@@ -41,7 +43,7 @@ export function Kolonie() {
       <button className={`missie kader glans ${kan.has("missie") ? "kan" : ""}`} onClick={() => open("missie")}>
         <span className="etiket">Missie</span>
         <b>{missie.naam}</b>
-        <span className="barometer">Barometer {zicht.missie.barometer} / {barometerdrempel(new Tafel(spel.staat, inhoud))}</span>
+        <span className="barometer">Barometer {zicht.missie.barometer} / {barometerdrempel(tafel)}</span>
         <Merk plek="missie" />
         <span className="vakjes">
           {Array.from({ length: vakjes }, (_, i) => {
@@ -76,7 +78,7 @@ export function Kolonie() {
           {zicht.lijn.map((id, i) => {
             const kaart = inhoud.ontwikkelingskaarten.get(id)!;
             const { tint, icoon } = CATEGORIE[kaart.categorie]!;
-            const korting = i >= 7 ? 1 : 0;
+            const { prijs } = koopprijs(tafel, spel.kijker, id);
             const portret = beeld(id);
             return (
               <button
@@ -84,14 +86,14 @@ export function Kolonie() {
                 className={`kaart kader kleurkader ${i < 3 ? "kijk" : "glans"} ${kan.has(id) ? "kan" : ""} sfeer-${tint}`}
                 style={{ ...kleur(SPOORKLEUR[tint]), ...(portret && { background: `url(${portret}) center 22% / cover` }) }}
                 onClick={() => open(id)}
-                title={i < 3 ? `${kaart.naam}: nog alleen bekijken` : `${kaart.naam}${korting ? ", 1 geld korting" : ""}`}
+                title={i < 3 ? `${kaart.naam}: nog alleen bekijken` : `${kaart.naam}${prijs === kaart.prijs ? "" : `, nu ${prijs} geld`}`}
               >
                 <Merk plek={id} />
                 <span className="kaartkop">
                   <Icoon naam={icoon} uitleg={kaart.categorie} maat={i < 3 ? 11 : 13} />
                   {i >= 3 && <span className="naam">{kaart.naam}</span>}
-                  {i >= 3 && korting > 0 && <s>{kaart.prijs}</s>}
-                  {i >= 3 && <span className="munt" title="Prijs in geld">{kaart.prijs - korting}</span>}
+                  {i >= 3 && prijs !== kaart.prijs && <s>{kaart.prijs}</s>}
+                  {i >= 3 && <span className="munt" title="Prijs in geld">{prijs}</span>}
                 </span>
                 <span className="kaartvoet">{i < 3 ? <b>{kaart.naam}</b> : voorwaarde(kaart.voorwaarde)}</span>
               </button>
@@ -151,7 +153,7 @@ export function Kolonie() {
                             {personage && <i className="ligt">{inhoud.ontwikkelingskaarten.get(personage.kaart)!.naam}</i>}
                             {(zicht.bezet[id] ?? []).map((wie, i) => <i key={i} className="stip" style={{ background: HUIS[wie]!.kleur }} title={`Gebruikt door ${huis(inhoud, wie)}`} />)}
                           </span>
-                          <span className="prijs">{gebouwd ? (actief ? "✓" : "ondergelopen") : `${tegel.aanschafGeld}G ${tegel.aanschafMaterialen}M`}</span>
+                          <span className="prijs">{gebouwd ? (actief ? "✓" : "ondergelopen") : `${tegelprijs(tafel, id)}G ${tegel.aanschafMaterialen}M`}</span>
                         </button>
                       );
                     })}

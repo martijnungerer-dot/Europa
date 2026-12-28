@@ -3,7 +3,7 @@ import { HUIS, inhoud, rijen } from "./spel.ts";
 import { Icoon, kleur } from "./Deel.tsx";
 
 export const NOG_NIET = [
-  "Wetten en stemmingen, dus ook Magistraat Corwin. De wetten linksboven zijn een voorbeeld",
+  "Magistraat Corwin, en de wetsvariant Menselijke arbeid voorop: je kunt erop stemmen, maar zij doet nog niets",
   "De invloedskaarten: je ziet alleen hoeveel je er hebt",
   "Ruilen op een Safe Haven",
   "Verdedigingswerken kopen en plaatsen",

@@ -288,7 +288,7 @@ test("Bijlage B Bouwploeg: koop direct een tegel volgens de gewone regels; hij t
   na = doe(na, { soort: "antwoord", speler: ORSINI, keuze: "IN-datacentrum-l1" });
   const [voor, f] = [s.families[ORSINI]!, na.families[ORSINI]!];
   assert.deepEqual([f.geld, f.materialen, f.extraAanschaf], [voor.geld - 3 - 2, voor.materialen - 1, -1]);
-  assert.deepEqual(na.tegels.at(-1), { id: "IN-datacentrum-l1", actief: true, nieuw: true });
+  assert.deepEqual(na.tegels.at(-1), { id: "IN-datacentrum-l1", actief: true, nieuw: true, koper: ORSINI });
   assert.deepEqual(na.aanbod, ["IN-sensorpost-l1", "IN-wapendepot-l2"]);
 });
 

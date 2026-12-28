@@ -3,6 +3,7 @@ import { DOKRING, leegVak, VAKKEN } from "./grid.ts";
 import type { Hemellichaam, Inhoud } from "./inhoud.ts";
 import type { Familie, Staat, Stap } from "./staat.ts";
 import { Regelfout, Tafel } from "./tafel.ts";
+import { legAgenda } from "./wetten.ts";
 import { Toeval } from "./toeval.ts";
 
 export interface Spelopties {
@@ -51,6 +52,10 @@ export function nieuweFamilie(id: string): Familie {
     straks: [],
     extraAanschaf: 0,
     versnellers: 0,
+    claims: 0,
+    publiekeWerken: false,
+    arbeid: false,
+    stembonus: 0,
     techniek: [],
     subacties: 0,
     reserveringen: [],
@@ -127,6 +132,8 @@ export function zetOp(inhoud: Inhoud, opties: Spelopties): Tafel {
     populatieGratis: false,
     snelheid: 0,
     havenrechten: [],
+    wetten: { agenda: [], aangenomen: [] },
+    kolonisten: 0,
     zonnevlam: null,
     noodtoestand: false,
     tijdlijn: [],
@@ -167,10 +174,11 @@ export function zetOp(inhoud: Inhoud, opties: Spelopties): Tafel {
   onthulMissie(tafel);
 
   const deck = (laag: Hemellichaam["laag"]) =>
-    tafel.schud([...inhoud.hemellichamen.values()].filter((h) => h.laag === laag).map((h) => h.id));
+    tafel.schud([...inhoud.hemellichamen.values()].filter((h) => h.laag === laag && !h.wet).map((h) => h.id));
   const dokring = deck(1);
   for (const vak of DOKRING) staat.grid[vak] = leegVak(dokring.shift()!);
-  staat.hemelWeg = dokring;
+  // De kaarten Uitgeputte sector liggen apart tot een wet ze in de decks schudt (§19).
+  staat.hemelWeg = [...dokring, ...[...inhoud.hemellichamen.values()].filter((h) => h.wet).map((h) => h.id)];
   staat.laagdecks = { "2": deck(2), "3": deck(3) };
 
   const n = families.length;
@@ -187,6 +195,7 @@ export function zetOp(inhoud: Inhoud, opties: Spelopties): Tafel {
   }
   // In generatie 1 is de vorige volgorde, die gelijke standen beslist, blind getrokken (§5).
   staat.beurtvolgorde = tafel.schud(families);
+  legAgenda(tafel);
   staat.stappen.push({ doe: "vuist", wachtend: staat.beurtvolgorde, inzet: {} });
   return tafel;
 }

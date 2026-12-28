@@ -5,12 +5,13 @@ import { reach, vlootlimiet } from "../../motor/src/grid.ts";
 import { incentivebeloning } from "../../motor/src/incentives.ts";
 import type { MogelijkeZet, Zet } from "../../motor/src/index.ts";
 import { Tafel } from "../../motor/src/tafel.ts";
+import { wetkaart } from "../../motor/src/wetkaarten.ts";
+import { tegelprijs } from "../../motor/src/wetten.ts";
 import { CATEGORIE, FACTIE, HUIS, inhoud, rijen, SPOORKLEUR } from "./spel.ts";
 import { kleur, useBlad } from "./Deel.tsx";
 import { beeld } from "./beelden.ts";
 import { Middelen, Sporen } from "./Huisbalk.tsx";
 import { voorwaarde } from "./Kolonie.tsx";
-import { WETTEN } from "./Wetten.tsx";
 import { doelplek, factienaam, huis, levering, openIncentive, plaatsnaam, plekken, schipkort, tegelnaam, vlootnaam, zettekst } from "./teksten.ts";
 
 type Werfzet = Extract<Zet, { soort: "scheepswerf" }>;
@@ -110,7 +111,7 @@ function Regel({ kop, children }: { kop: string; children: ReactNode }) {
 export function Venster({ sleutel, sluit }: { sleutel: string; sluit(): void }) {
   const { zetten, zicht, spel } = useBlad();
   const afgeluisterd = spel.actief ? zicht.families[spel.actief]!.afgeluisterd : null;
-  const { titel, tint, inhoud: tekst, eigen } = beschrijf(sleutel, zicht);
+  const { titel, tint, inhoud: tekst, eigen } = beschrijf(sleutel, zicht, new Tafel(spel.staat, inhoud));
   const hier = eigen ? zetten.filter(eigen) : zetten.filter((z) => plekken(inhoud, z.zet).includes(sleutel));
   const plaatje = beeld(sleutel);
   return (
@@ -184,7 +185,7 @@ interface Beschrijving {
 }
 const NEUTRAAL = "#2a5a6b";
 
-function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"]): Beschrijving {
+function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], tafel: Tafel): Beschrijving {
   const kaart = inhoud.ontwikkelingskaarten.get(sleutel);
   if (kaart) {
     const rij = rijen.kaarten[sleutel]!;
@@ -216,7 +217,8 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"]):
         <>
           <p className="zacht">{staat ? (staat.actief ? "Gebouwd en actief" : "Ondergelopen: herstellen kan") : "Nog niet gebouwd. Kopen doe je in de statusfase."}</p>
           {((sleutel === "IN-kelpkoepel-l3" && zicht.populatieGratis) || (sleutel === "IN-de-grote-sluis-l4" && zicht.snelheid > 0)) && <p>Gebruikt: het effect voor de hele kolonie geldt tot het einde van deze generatie.</p>}
-          {!staat && <Regel kop="Prijs">{tegel.aanschafGeld} geld en {tegel.aanschafMaterialen} materialen, {voorwaarde(tegel.voorwaarde)}</Regel>}
+          {staat?.koper && <Regel kop="Gekocht door">{huis(inhoud, staat.koper)}</Regel>}
+          {!staat && <Regel kop="Prijs">{tegelprijs(tafel, sleutel)} geld en {tegel.aanschafMaterialen} materialen, {voorwaarde(tegel.voorwaarde)}</Regel>}
           {(["upgrade", "technologiefiche", "enginekaart", "actie", "voorwaarde", "systeembreed_effect", "persoonlijke_winst", "activeringsprijs"] as const).map((veld) => {
             const tekst = rij[veld];
             const kop = { upgrade: "Upgrade", technologiefiche: "Technologiefiche", enginekaart: "Enginekaart", actie: "Actie", voorwaarde: "Voorwaarde", systeembreed_effect: "Voor de hele kolonie", persoonlijke_winst: "Voor jou", activeringsprijs: "Gebruiken kost" }[veld];
@@ -282,14 +284,20 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"]):
         ),
       };
     case "wet": {
-      const wet = WETTEN[Number(id)]!;
+      const wet = wetkaart(id!);
+      const besluit = zicht.wetten.aangenomen.find((w) => w.wet === id);
       return {
         titel: wet.naam,
         tint: "#6a4a9a",
         inhoud: (
           <>
-            {wet.varianten.map(([naam, tekst]) => <Regel key={naam} kop={`${naam}:`}>{tekst}</Regel>)}
-            <p className="zacht">Dit is een voorbeeld, met de tekst van de wetten ingekort. Stemmen kan nog niet, en de wet verandert nog niets in dit spel.</p>
+            <p className="zacht">{wet.vraag}</p>
+            {wet.varianten.map(({ naam, tekst, stembonus }, i) => (
+              <Regel key={naam} kop={`${naam}${besluit?.variant === i ? " (aangenomen)" : ""}:`}>{tekst}{!besluit && ` Bonus bij de stemming: ${stembonus > 0 ? "+" : ""}${stembonus}.`}</Regel>
+            ))}
+            <p className="zacht">{besluit
+              ? (besluit.vanaf > zicht.generatie ? `Deze wet geldt vanaf generatie ${besluit.vanaf}.` : `Deze wet geldt sinds generatie ${besluit.vanaf}.`)
+              : "Aan het einde van elke generatie stemt iedereen gesloten over de bovenste wet. De winnaar van de Kolonistenraad kiest eerst welke wet bovenaan ligt."}</p>
           </>
         ),
       };

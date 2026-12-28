@@ -3,9 +3,10 @@ import { BELONINGEN } from "../../motor/src/facties.ts";
 import { laagVan } from "../../motor/src/grid.ts";
 import type { Conversie, Familie, Gebeurtenis, Incentive, Incentivedoel, Keuze, Schip, Staat, Vloot, Zet } from "../../motor/src/index.ts";
 import type { Inhoud } from "../../motor/src/inhoud.ts";
+import { WETTEN, wetkaart } from "../../motor/src/wetkaarten.ts";
 
 /** Wat het scherm nodig heeft van de staat om namen te maken; ook het zicht van één speler past. */
-export type Stand = Pick<Staat, "vloten" | "grid" | "incentives" | "missie"> & { families: Record<string, Pick<Familie, "werf">> };
+export type Stand = Pick<Staat, "vloten" | "grid" | "incentives" | "missie" | "wetten"> & { families: Record<string, Pick<Familie, "werf">> };
 
 export const SPOORNAAM = { G: "Geld", T: "Technologie", D: "Deep Space", I: "Invloed" } as const;
 const SPOORZIN = { G: "Geldspoor", T: "Technologiespoor", D: "Deep Space-spoor", I: "Invloedspoor" } as const;
@@ -21,6 +22,7 @@ const VASTE_KEUZES: Record<string, string> = {
   niet: "Niet doen",
   pas: "Passen",
   klaar: "Klaar",
+  familiebord: "Ja, 1 extra stemkracht",
   houden: "Houden",
   rechtop: "Rechtop leggen",
   gedraaid: "Een halve slag gedraaid leggen",
@@ -133,6 +135,8 @@ export function zettekst(inhoud: Inhoud, stand: Stand, zet: Zet): string {
     }
     case "publieke-werken":
       return `Publieke Werken: ${W.P} P voor ${W.vp} VP, ${W.materialen} materialen en ${W.onderhoud} geld minder onderhoud`;
+    case "arbeid":
+      return "Koloniaal arbeidsstatuut: 1 tijdelijke populatie erbij";
     case "afluisteren":
       return `Bekijk wat ${huis(inhoud, zet.familie)} gesloten bood op ${factienaam(inhoud, zet.factie)}`;
     case "ruil":
@@ -194,6 +198,11 @@ function keuzezin(inhoud: Inhoud, stand: Stand, keuze: Keuze): string {
   if ("soort" in keuze) return zettekst(inhoud, stand, keuze);
   if ("plek" in keuze) return `plek ${keuze.plek}${keuze.richting ? `, de rest schuift ${keuze.richting}` : ""}`;
   if ("invloed" in keuze) return keuze.invloed === 0 ? "geen losse invloed" : `${keuze.invloed} losse invloed`;
+  if ("legitimiteit" in keuze) return keuze.legitimiteit === 0 ? "geen legitimiteit" : `${keuze.legitimiteit} legitimiteit`;
+  if ("variant" in keuze) {
+    const { naam, tekst } = wetkaart(stand.wetten.agenda[0]!).varianten[keuze.variant];
+    return `${naam}: ${tekst}`;
+  }
   if ("materialen" in keuze) return keuze.materialen === 0 ? "niets inleggen" : `${keuze.materialen} ${keuze.materialen === 1 ? "materiaal" : "materialen"} inleggen`;
   if ("laag" in keuze) return `laag ${keuze.laag}`;
   if ("inzet" in keuze) {
@@ -223,7 +232,8 @@ function woordkeuze(inhoud: Inhoud, stand: Stand, keuze: string): string {
     (inhoud.tegels.has(keuze) ? tegelnaam(inhoud, keuze) : undefined) ??
     inhoud.hemellichamen.get(keuze)?.naam ??
     inhoud.facties.find((f) => f.id === keuze)?.naam ??
-    inhoud.families.find((f) => f.id === keuze)?.naam;
+    inhoud.families.find((f) => f.id === keuze)?.naam ??
+    WETTEN.find((w) => w.id === keuze)?.naam;
   if (naam) return naam;
   if (inhoud.techniek.has(keuze)) return techniektekst(inhoud, keuze);
   if (stand.vloten.some((v) => v.id === keuze)) return vlootnaam(inhoud, stand, keuze);
@@ -254,6 +264,8 @@ export function plekken(inhoud: Inhoud, zet: Zet): string[] {
       return ["missie"];
     case "publieke-werken":
       return ["publieke-werken"];
+    case "arbeid":
+      return ["wet:WK-05"];
     case "afluisteren":
       return [zet.factie, "huis"];
     case "ruil":

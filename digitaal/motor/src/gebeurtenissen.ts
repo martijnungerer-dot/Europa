@@ -75,6 +75,8 @@ const EFFECTEN: Record<string, (tafel: Tafel, naam: string) => void> = {
     if (tafel.staat.missie.links.includes(speler) || tafel.familie(speler).versnellers > 0) tafel.geef(speler, [{ soort: "geld", aantal: 1 }], naam);
   }),
   "Leg de kaarten op plek 8 en 9 van de ontwikkelingslijn op de aflegstapel, zonder verval. De lijn schuift door en wordt aangevuld. Daarna valt aan het einde van de ronde gewoon de kaart op plek 9.": (tafel) => {
+    // Als restkaart vervalt een effect op de ontwikkelingslijn (§14, Restkaarten).
+    if (tafel.staat.fase !== "biedfase") return;
     tafel.staat.aflegstapel.push(...tafel.staat.lijn.splice(7, 2));
     tafel.vulLijnAan();
   },

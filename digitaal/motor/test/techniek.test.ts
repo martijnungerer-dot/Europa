@@ -49,7 +49,7 @@ test("data/: elke upgrade, elk fiche en elke enginekaart is gelezen, met een pri
   const alle = [...inhoud.techniek.values()].filter((t) => t.tegel);
   assert.deepEqual(["upgrade", "fiche", "engine"].map((soort) => alle.filter((t) => t.soort === soort).length), [11, 10, 10]);
   assert.ok(alle.every((t) => t.prijs > 0));
-  assert.deepEqual(alle.filter((t) => !t.werking).map((t) => t.id), ["IN-hooggerechtshof-l3:engine"]);
+  assert.ok(alle.every((t) => t.werking));
 });
 
 test("§10 upgrade kopen: prijs, hoofdactie, één verkoop per biedfase, niet twee keer dezelfde, voorraad N − level", () => {

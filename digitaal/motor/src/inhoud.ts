@@ -49,7 +49,7 @@ export interface Event {
   plaatser: Baat[] | null;
 }
 
-export type Versnellerstap = "bouwploeg" | "havenrechten" | "loodsen";
+export type Versnellerstap = "bouwploeg" | "havenrechten" | "loodsen" | "agendazetter";
 
 export interface Versneller {
   naam: string;
@@ -82,6 +82,8 @@ export interface Familiebord {
   startbonus: Baat[] | null;
   /** Eén keer per spel +1 snelheid bij een gridactie. */
   snelheid: boolean;
+  /** Eén keer per spel +1 stemkracht bij een wetstemming. */
+  stemkracht: boolean;
 }
 
 export type Richting = "N" | "NO" | "O" | "ZO" | "Z" | "ZW" | "W" | "NW";
@@ -112,6 +114,8 @@ export interface Hemellichaam {
   /** Actieve hyperlanes als de kaart rechtop ligt. */
   lanes: Richting[];
   effecttekst: string;
+  /** Zit alleen in het deck als wet 11 rechts geldt (§19). */
+  wet: boolean;
 }
 
 export interface Factie {
@@ -239,6 +243,7 @@ const VERSNELLERSTAP: Record<string, Versnellerstap> = {
   "koop direct een infrastructuurtegel volgens de gewone regels": "bouwploeg",
   "leg een marker op een Safe Haven; komt daar deze generatie een vloot van een ander aan, dan krijg jij 2 geld van de bank": "havenrechten",
   "één van je vloten heeft deze generatie +1 snelheid": "loodsen",
+  "+1 invloedontwikkelingstoken en +1 stemkracht bij de eerstvolgende wetstemming in deze generatie": "agendazetter",
 };
 const MISSIERESULTAAT: Record<string, "missie-tegel" | "missie-haven"> = {
   "De eerste bijdrager legt een P-tegel naar keuze op het bord, van hooguit level 3 en niet hoger dan de generatie. Geen tokens.": "missie-tegel",
@@ -269,7 +274,8 @@ function leesMissie(rij: Rij, chassis: Map<string, Rij>): Missie {
 function leesHemellichaam(rij: Rij): Hemellichaam {
   const id = rij.id!;
   const laag = ({ Dokring: 1, "Laag 2": 2, "Laag 3": 3 } as const)[rij.deck as "Dokring"];
-  const soort = rij.soort as Hemellichaam["soort"];
+  const wet = rij.soort === "wetkaart-extra";
+  const soort = wet ? "non-kaart" : (rij.soort as Hemellichaam["soort"]);
   if (!laag || !["hemellichaam", "safe haven", "non-kaart"].includes(soort)) throw new Error(`Onbekend deck of soort bij ${id}`);
   const [links, bonustekst] = rij.links!.split("; bonus: ");
   const bonus = bonustekst ? LAAGBONUS[bonustekst] : null;
@@ -290,6 +296,7 @@ function leesHemellichaam(rij: Rij): Hemellichaam {
     potwaarde: rij.rechts === "—" ? 0 : Number(lees(/^(\d+) geld$/, rij.rechts!, id)[1]),
     lanes: lanes as Richting[],
     effecttekst: rij.effect!,
+    wet,
   };
 }
 
@@ -328,8 +335,8 @@ export function laadInhoud(bestanden: Record<string, string>): Inhoud {
       starttekst: r.startbonus!,
       startbonus: leesOpbrengst(r.startbonus!.replace(/ \(start [^)]*\)$/, "")),
       snelheid: /één gridactie geeft je vloot \+1 snelheid/.test(r.eenmalig_effect!),
+      stemkracht: /\+1 stemkracht bij één wetstemming/.test(r.eenmalig_effect!),
     })),
-    // Kaarten die alleen bij een wet in het deck komen, doen mee zodra de motor wetten kent (§19).
-    hemellichamen: opId(rijen("hemellichamen.csv").filter((r) => r.soort !== "wetkaart-extra").map(leesHemellichaam)),
+    hemellichamen: opId(rijen("hemellichamen.csv").map(leesHemellichaam)),
   };
 }

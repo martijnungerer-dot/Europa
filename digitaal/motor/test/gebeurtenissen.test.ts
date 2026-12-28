@@ -203,3 +203,18 @@ test("§14 restkaart: alle overgebleven events werken in stap 5, na elkaar en v�
   assert.deepEqual([van(s, "materialen"), dicht(s)], [[1, 1, 1, 1], []]);
   assert.equal(s.pot, 100 + 3 + 4 + 4 - onderhoud - (2 + 2) - (3 + 2));
 });
+
+test("§14 restkaart: Wervingsgolf laat de ontwikkelingslijn dan liggen", () => {
+  let s = begin();
+  while (s.ronde < 5 || s.beurt!.speler !== s.beurtvolgorde.at(-1)) {
+    s = pas(s).staat;
+    while (s.vraag) s = antwoord(s, s.vraag.opties[0]!);
+    s.tijdlijn = [];
+  }
+  s.lijn[8] = "OK-smokkelaarsloods";
+  const plek8 = s.lijn[7];
+  s.tijdlijn = ["EV1-02", "EV1-09"].map((kaart) => ({ kaart, plaatser: null }));
+  s = naarStatusfase(s);
+  while (s.vraag && s.vraag.soort !== "aanschaf") s = antwoord(s, s.vraag.opties[0]!);
+  assert.ok(s.lijn.includes(plek8!), "de kaart op plek 8 schuift alleen door");
+});

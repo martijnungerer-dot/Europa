@@ -9,6 +9,7 @@ import { draaiOm, tapbaar, verbruik, wachtend } from "./personages.ts";
 import type { Afhandeling, Gevecht, Keuze, Reis, Schip, Stap, StapVan, Tussenstop, Vloot } from "./staat.ts";
 import { ficheVan, som } from "./techniek.ts";
 import { HANDLIMIET, type Tafel } from "./tafel.ts";
+import { aanvalDoorWet, betaalWet, geldt, wetNaClaim } from "./wetten.ts";
 
 const BASISSNELHEID = 1;
 const HAVENGELD = 2;
@@ -206,6 +207,7 @@ function begintGevecht(tafel: Tafel, aanvaller: Vloot, verdediger: Vloot, vandaa
     geraakt: false,
   };
   tafel.meld("gevecht", `${wie(tafel, aanvaller)} valt ${wie(tafel, verdediger).replace(/^Het/, "het")} aan op ${noem(aanvaller.vak!)}`);
+  if (aanvaller.eigenaar && geldt(tafel, "Inzetregels")) betaalWet(tafel, aanvaller.eigenaar, 2, "pot", "Inzetregels");
   tafel.eerst({ doe: "gevechtsronde" });
 }
 
@@ -246,7 +248,8 @@ function aanval(tafel: Tafel, gevecht: Gevecht, kant: Kant): number {
   const vurend = schepen.filter((x) => !gevecht.schild.includes(x.id));
   if (vurend.length === 0) return 0;
   const drie = schepen.length === MAX_SCHEPEN ? som(tafel, eigenaar, "aanvalBijDrie") : 0;
-  return vurend.reduce((totaal, x) => totaal + x.aanval, 0) + som(tafel, eigenaar, "aanval") + drie + gevecht.extra[kant];
+  const wet = aanvalDoorWet(tafel, kant === "aanvaller");
+  return Math.max(0, vurend.reduce((totaal, x) => totaal + x.aanval, 0) + som(tafel, eigenaar, "aanval") + drie + gevecht.extra[kant] + wet);
 }
 
 /** De schade die deze kant krijgt: eerst Verstevigde Romp, die minstens 1 doorlaat, dan de rest (§11). */
@@ -345,10 +348,11 @@ function opbrengst(tafel: Tafel, speler: string, kaart: Hemellichaam): void {
 }
 
 /** Een claim is een claim in de Dokring of een inname (§11). */
-function claimExtra(tafel: Tafel, speler: string): void {
+function claimExtra(tafel: Tafel, speler: string, vak: number): void {
   const familie = tafel.familie(speler);
   familie.materialen += som(tafel, speler, "claimMateriaal");
   familie.geld += som(tafel, speler, "claimGeld");
+  wetNaClaim(tafel, speler, vak);
 }
 
 function claimDokring(tafel: Tafel, vak: number): void {
@@ -357,7 +361,7 @@ function claimDokring(tafel: Tafel, vak: number): void {
   if (!eerste) return;
   tafel.meld("claim", `${wie(tafel, eerste)} claimt ${kaart.naam}`, eerste.eigenaar!);
   opbrengst(tafel, eerste.eigenaar!, kaart);
-  claimExtra(tafel, eerste.eigenaar!);
+  claimExtra(tafel, eerste.eigenaar!, vak);
   verplaats(tafel, eerste, "basis");
 }
 
@@ -388,7 +392,7 @@ function claimLaag(tafel: Tafel, plek: number): void {
   s.pot += kaart.potwaarde;
   tafel.meld("inname", `${tafel.huis(speler)} neemt ${kaart.naam} in: ${vp} VP; de pot krijgt ${kaart.potwaarde} geld`, speler);
   opbrengst(tafel, speler, kaart);
-  claimExtra(tafel, speler);
+  claimExtra(tafel, speler, plek);
   if (kaart.bonus) for (let i = 0; i <= som(tafel, speler, "laag3Bonus"); i++) geefBonus(tafel, speler, kaart.bonus);
 }
 

@@ -1,4 +1,5 @@
 import type { Tafel } from "./tafel.ts";
+import { tegelprijs } from "./wetten.ts";
 
 /** Per beurtvolgorde in stap 7a, plus wat Bouwploeg al gebruikte of een laagbonus erbij gaf (§5). */
 export const MAX_AANSCHAF = 2;
@@ -15,7 +16,7 @@ export function koopbareTegels(tafel: Tafel, speler: string, kwijt = 0): string[
   return tafel.staat.aanbod.filter((id) => {
     const tegel = tafel.tegel(id);
     return (
-      familie.geld - kwijt >= tegel.aanschafGeld &&
+      familie.geld - kwijt >= tegelprijs(tafel, id) &&
       familie.materialen >= tegel.aanschafMaterialen &&
       plekVrij(tafel, tegel.level) &&
       tafel.tekort(speler, tegel.voorwaarde) === null
@@ -23,17 +24,17 @@ export function koopbareTegels(tafel: Tafel, speler: string, kwijt = 0): string[
   });
 }
 
-export function bouw(tafel: Tafel, id: string, nieuw = false): void {
+export function bouw(tafel: Tafel, id: string, { nieuw = false, koper }: { nieuw?: boolean; koper?: string } = {}): void {
   tafel.staat.aanbod = tafel.staat.aanbod.filter((x) => x !== id);
-  tafel.staat.tegels.push({ id, actief: true, ...(nieuw ? { nieuw: true as const } : {}) });
+  tafel.staat.tegels.push({ id, actief: true, ...(nieuw && { nieuw: true as const }), ...(koper !== undefined && { koper }) });
 }
 
 /** Betaalt een tegel en legt hem neer; de tokens geeft de aanroeper, na zijn eigen vervolgstappen. */
 export function koopTegel(tafel: Tafel, speler: string, id: string, nieuw = false): void {
-  const { naam, level, aanschafGeld, aanschafMaterialen } = tafel.tegel(id);
+  const { naam, level, aanschafMaterialen } = tafel.tegel(id);
   const familie = tafel.familie(speler);
-  familie.geld -= aanschafGeld;
+  familie.geld -= tegelprijs(tafel, id);
   familie.materialen -= aanschafMaterialen;
-  bouw(tafel, id, nieuw);
+  bouw(tafel, id, { nieuw, koper: speler });
   tafel.meld("aanschaf", `${tafel.huis(speler)} koopt ${naam} (level ${level})`, speler);
 }

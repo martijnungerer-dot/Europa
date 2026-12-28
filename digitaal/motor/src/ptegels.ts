@@ -5,6 +5,7 @@ import { activeringsprijs, betaalActivering, draaiOm } from "./personages.ts";
 import { kaartOp, laagVan, MAX_VLOTEN, reach, vlotenVan } from "./grid.ts";
 import { Tafel } from "./tafel.ts";
 import { tegelzetten } from "./biedfase.ts";
+import { wetNaActivering } from "./wetten.ts";
 
 interface Actie {
   /** Waarom deze actie nu niet kan, los van de prijs en de voorwaarde. Het geld is er dan al af. */
@@ -83,10 +84,11 @@ function kosten(tafel: Tafel, tegel: string, gratis: boolean): { P: number; geld
 }
 
 /** Een kopie van de tafel nadat deze familie de activatie heeft betaald, met de kaarten die daarbij opraken. */
-function naBetaling(tafel: Tafel, speler: string, tegel: string, prijs: number): Tafel {
-  const familie = structuredClone(tafel.familie(speler));
-  const kopie = new Tafel({ ...tafel.staat, families: { ...tafel.staat.families, [speler]: familie } }, tafel.inhoud);
-  betaalActivering(kopie, speler, tegel, prijs, false);
+function naBetaling(tafel: Tafel, speler: string, tegel: string, prijs: { P: number; geld: number }): Tafel {
+  // Een wet kan ook geld naar een andere familie brengen, dus alle families gaan mee in de kopie.
+  const kopie = new Tafel({ ...tafel.staat, families: structuredClone(tafel.staat.families) }, tafel.inhoud);
+  betaalActivering(kopie, speler, tegel, prijs.geld, false);
+  if (prijs.P > 0 || prijs.geld > 0) wetNaActivering(kopie, speler, tegel);
   return kopie;
 }
 
@@ -106,7 +108,7 @@ export function weigerPTegel(tafel: Tafel, speler: string, tegel: string, gratis
     tafel.tekort(speler, tafel.tegel(tegel).gebruik!) ??
     (familie.P < prijs.P ? `Dit kost ${prijs.P} P; je hebt er ${familie.P}` : null) ??
     (familie.geld < geld ? `Dit kost nu ${prijs.P > 0 ? "ook " : ""}${geld} geld; je hebt er ${familie.geld}` : null) ??
-    ACTIES[tegel]!.weiger?.(naBetaling(tafel, speler, tegel, prijs.geld), speler) ??
+    ACTIES[tegel]!.weiger?.(naBetaling(tafel, speler, tegel, { P: prijs.P, geld: prijs.geld }), speler) ??
     null
   );
 }
@@ -119,6 +121,7 @@ export function gebruikPTegel(tafel: Tafel, speler: string, tegel: string, grati
   bezet(tafel, speler, tegel);
   const betaald = [...(prijs.P > 0 ? [`${prijs.P} P`] : []), ...(geld > 0 ? [`${geld} geld`] : [])].join(" en ");
   tafel.meld("p-tegel", `${tafel.huis(speler)} gebruikt ${tafel.tegel(tegel).naam}${betaald ? ` voor ${betaald}` : ""}`, speler);
+  if (betaald) wetNaActivering(tafel, speler, tegel);
   vervul(tafel, speler, { soort: "tegel", actie: "gebruiken", tegel });
   ACTIES[tegel]!.voer(tafel, speler);
 }

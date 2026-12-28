@@ -9,7 +9,8 @@ import { activeringsprijs, betaalActivering, draaiOm, koopeffect, tapbaar, verbr
 import { gebruikPTegel, isPTegel, weigerPTegel } from "./ptegels.ts";
 import type { Bod, Conversie, MogelijkeZet, Scheepstype, Schip, Tegelgebruik, Tussenstop, Vloot, Zet } from "./staat.ts";
 import { Regelfout, type Tafel } from "./tafel.ts";
-import { alleSchepen, eigenSchepen, ficheVan, LEVELDREMPEL, som as voordeel, subactierecht, voorraad } from "./techniek.ts";
+import { arbeid, kolonistprijs, missietoeslag, techniekprijs, technischeT, wetNaActivering, wetNaBijdrage, wetNaTechniek } from "./wetten.ts";
+import { alleSchepen, eigenSchepen, ficheVan, LEVELDREMPEL, som as voordeel, subactierecht, voorraad, type Techniek } from "./techniek.ts";
 
 type Beurtzet = Exclude<Zet, { soort: "antwoord" }>;
 type ZetVan<S extends Beurtzet["soort"]> = Extract<Beurtzet, { soort: S }>;
@@ -37,8 +38,12 @@ function weigerPlek(tafel: Tafel, kaart: string, alleenBekijken = 3): string | n
 /** Een gereserveerde kaart heeft alleen de korting van de reservering, niet die van plek 8 en 9 (§14). */
 const RESERVEERKORTING = 2;
 const gereserveerd = (tafel: Tafel, speler: string, kaart: string) => tafel.familie(speler).reserveringen.includes(kaart);
-const koopprijs = (tafel: Tafel, speler: string, kaart: string) =>
-  tafel.kaart(kaart).prijs - (gereserveerd(tafel, speler, kaart) ? RESERVEERKORTING : plekVan(tafel, kaart) >= 8 ? 1 : 0);
+const isKolonist = (tafel: Tafel, kaart: string) => tafel.kaart(kaart).categorie === "Kolonisten";
+/** De prijs in geld, met wat de pot bij een Kolonist meebetaalt (§14, wet 9). */
+export function koopprijs(tafel: Tafel, speler: string, kaart: string): { prijs: number; uitPot: number } {
+  const prijs = tafel.kaart(kaart).prijs - (gereserveerd(tafel, speler, kaart) ? RESERVEERKORTING : plekVan(tafel, kaart) >= 8 ? 1 : 0);
+  return isKolonist(tafel, kaart) ? kolonistprijs(tafel, prijs) : { prijs, uitPot: 0 };
+}
 const afkoopprijs = (tafel: Tafel, speler: string, kaart: string) =>
   Math.max(0, tafel.kaart(kaart).afkoopprijs - voordeel(tafel, speler, "afkoopkorting"));
 
@@ -132,6 +137,8 @@ function kanDenktank(tafel: Tafel, speler: string): boolean {
   const { abilities, gebruikt } = tafel.familie(speler);
   return abilities.includes(DENKTANK) && !gebruikt.includes(DENKTANK);
 }
+
+const prijsVan = (tafel: Tafel, speler: string, { prijs, level }: Techniek) => techniekprijs(tafel, speler, prijs, LEVELDREMPEL[level - 1]!);
 
 /** De korting geldt per aankoop, dus één keer per gridactie (README, vraag 22). */
 const scheepsprijs = (tafel: Tafel, speler: string, koop: Scheepstype[]) =>
@@ -263,7 +270,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       if (betaal === "P" && !prijsP) return "Deze kaart is niet met P te koop";
       return (
         tafel.tekort(speler, voorwaarde, voordeel(tafel, speler, "voorwaardekorting")) ??
-        (betaal === "P" ? genoeg(familie.P, prijsP!, "P") : genoeg(familie.geld, koopprijs(tafel, speler, kaart), "geld")) ??
+        (betaal === "P" ? genoeg(familie.P, prijsP!, "P") : genoeg(familie.geld, koopprijs(tafel, speler, kaart).prijs, "geld")) ??
         (opbrengst || effect ? null : "De motor kan het effect van deze kaart nog niet uitvoeren") ??
         effect?.weiger?.(tafel, speler) ??
         null
@@ -273,7 +280,12 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       const familie = tafel.familie(speler);
       const { naam, opbrengst, tokens, prijsP } = tafel.kaart(kaart);
       if (betaal === "P") familie.P -= prijsP!;
-      else familie.geld -= koopprijs(tafel, speler, kaart);
+      else {
+        const { prijs, uitPot } = koopprijs(tafel, speler, kaart);
+        familie.geld -= prijs;
+        tafel.staat.pot -= uitPot;
+      }
+      if (isKolonist(tafel, kaart)) tafel.staat.kolonisten += 1;
       familie.kaarten.push(kaart);
       tafel.meld("koop", `${tafel.huis(speler)} koopt ${naam}`, speler);
       if (gereserveerd(tafel, speler, kaart)) familie.reserveringen = familie.reserveringen.filter((k) => k !== kaart);
@@ -311,16 +323,18 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     kandidaten: (_, speler) => [{ soort: "missie-links", speler }],
     weiger(tafel, { speler }) {
       if (tafel.staat.missie.links.length >= tafel.staat.beurtvolgorde.length - 1) return "Alle vakjes aan de linkerkant zijn gevuld";
-      return genoeg(tafel.familie(speler).geld, volgendeBijdrage(tafel), "geld");
+      return genoeg(tafel.familie(speler).geld, volgendeBijdrage(tafel) + missietoeslag(tafel), "geld");
     },
     voer(tafel, { speler }) {
       const bedrag = volgendeBijdrage(tafel);
       const familie = tafel.familie(speler);
       betaalMissie(tafel, speler, bedrag);
+      familie.geld -= missietoeslag(tafel);
       familie.bijdrage += bedrag;
       familie.legitimiteit += missieVan(tafel).legitimiteit;
       tafel.staat.missie.links.push(speler);
       tafel.meld("missie", `${tafel.huis(speler)} draagt ${bedrag} geld bij aan de missie`, speler);
+      wetNaBijdrage(tafel, speler, "links");
       vervul(tafel, speler, { soort: "missie", kant: "links" });
     },
   },
@@ -345,6 +359,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       betaalMissie(tafel, speler, prijs);
       tafel.familie(speler).versnellers += 1;
       tafel.meld("missie", `${tafel.huis(speler)} betaalt ${prijs} geld voor ${naam}`, speler);
+      wetNaBijdrage(tafel, speler, "rechts");
       if (stap) tafel.eerst({ doe: stap, speler });
       else tafel.geef(speler, opbrengst!, naam);
       vervul(tafel, speler, { soort: "missie", kant: "rechts" });
@@ -360,6 +375,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       const familie = tafel.familie(speler);
       const { P, vp, materialen, onderhoud } = PUBLIEKE_WERKEN;
       familie.P -= P;
+      familie.publiekeWerken = true;
       familie.vp += vp;
       familie.materialen += materialen;
       tafel.staat.onderhoudsverlaging += onderhoud;
@@ -491,7 +507,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       const amara = weigerTegel(tafel, tegel.id);
       if (amara) return amara;
       // TESTAANNAME: voor een aankoop telt alleen de T-drempel van het level (README, vraag 17).
-      const tekort = tafel.tekort(speler, { T: LEVELDREMPEL[techniek.level - 1]! }, techniek.soort === "fiche" ? voordeel(tafel, speler, "voorwaardekorting") : 0);
+      const tekort = tafel.tekort(speler, { T: LEVELDREMPEL[techniek.level - 1]! - technischeT(tafel) }, techniek.soort === "fiche" ? voordeel(tafel, speler, "voorwaardekorting") : 0);
       if (tekort) return tekort;
       if (!techniek.werking) return "De motor kan het effect van deze aankoop nog niet uitvoeren";
       if (subactie) {
@@ -508,13 +524,14 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
         if (familie.techniek.includes(id)) return "Je hebt deze al";
         if (isDicht(tafel, id, tegel.id) && !kanDenktank(tafel, speler) && (subactie || !heropener(tafel, speler, id))) return "Deze is deze biedfase al verkocht";
       }
-      return voorraad(tafel, techniek) < 1 ? "De voorraad is op" : genoeg(familie.geld, activeringsprijs(tafel, speler, techniek.tegel, techniek.prijs, true), "geld");
+      return voorraad(tafel, techniek) < 1 ? "De voorraad is op" : genoeg(familie.geld, activeringsprijs(tafel, speler, techniek.tegel, prijsVan(tafel, speler, techniek), true), "geld");
     },
     voer(tafel, { speler, techniek: id, schip, subactie }) {
-      const { soort, tegel, prijs, tekst } = tafel.inhoud.techniek.get(id)!;
+      const techniek = tafel.inhoud.techniek.get(id)!;
+      const { soort, tegel, tekst } = techniek;
       const familie = tafel.familie(speler);
       const s = tafel.staat;
-      const betaald = betaalActivering(tafel, speler, tegel, prijs, true);
+      const betaald = betaalActivering(tafel, speler, tegel, prijsVan(tafel, speler, techniek), true);
       if (subactie) familie.subacties += 1;
       if (soort === "fiche") eigenSchepen(tafel, speler).find((x) => x.id === schip)!.fiche = id;
       else {
@@ -527,6 +544,8 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
         familie.techniek.push(id);
       }
       tafel.meld("techniek", `${tafel.huis(speler)} koopt voor ${betaald} geld: ${tekst}`, speler);
+      if (betaald > 0) wetNaActivering(tafel, speler, tegel);
+      wetNaTechniek(tafel, speler);
       vervul(tafel, speler, { soort: "tegel", actie: "gebruiken", tegel });
     },
   },
@@ -749,6 +768,28 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     kandidaten: incentivezetten,
     weiger: (tafel, zet) => weigerIncentive(tafel, zet),
     voer: (tafel, zet) => plaatsIncentive(tafel, zet),
+  },
+
+  /** Het koloniale arbeidsstatuut, wet 5 midden en rechts. */
+  arbeid: {
+    paragraaf: "§19",
+    kost: (_, tafel) => (arbeid(tafel)?.hoofdactie ? "hoofdactie" : null),
+    kandidaten: (tafel, speler) => (arbeid(tafel) ? [{ soort: "arbeid", speler }] : []),
+    weiger(tafel, { speler }) {
+      const prijs = arbeid(tafel);
+      const familie = tafel.familie(speler);
+      if (!prijs) return "Er is geen wet die dit toestaat";
+      if (familie.arbeid) return "Dit mag één keer per generatie";
+      return genoeg(familie.geld, prijs.geld, "geld") ?? genoeg(familie.invloed, prijs.invloed, "losse invloed");
+    },
+    voer(tafel, { speler }) {
+      const { geld, invloed } = arbeid(tafel)!;
+      const familie = tafel.familie(speler);
+      familie.geld -= geld;
+      familie.invloed -= invloed;
+      familie.arbeid = true;
+      tafel.geef(speler, [{ soort: "P", aantal: 1 }], "Het koloniale arbeidsstatuut");
+    },
   },
 
   "beeindig-beurt": {

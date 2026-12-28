@@ -18,6 +18,8 @@ export function begin(families: string[] = [ORSINI, HALDEN, LINDQVIST, SARRA], z
   const staat = beantwoord(motor.nieuwSpel({ zaad, families }).staat);
   staat.beurtvolgorde = [...families];
   staat.beurt!.speler = families[0]!;
+  // De stemming heeft eigen tests in wetten.test.ts; zonder agenda slaat de motor haar over.
+  staat.wetten.agenda = [];
   staat.stappen = staat.stappen.map((s) => (s.doe === "beurt" ? { ...s, speler: families[s.nummer]! } : s));
   return staat;
 }

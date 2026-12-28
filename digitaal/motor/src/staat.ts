@@ -18,6 +18,9 @@ export type Keuze =
   | { invloed: number }
   /** Materialen om een tegel te redden (De Bodem Scheurt en Het IJs Breekt). */
   | { materialen: number }
+  /** Een variant van de wet in stemming, van links naar rechts, en de legitimiteit bij je stem (§19). */
+  | { variant: Variant }
+  | { legitimiteit: number }
   | { laag: 2 | 3 }
   /** Een schip met een technologiefiche (of een kaart) die in deze gevechtsronde meedoet. */
   | { inzet: string; doel?: string }
@@ -27,6 +30,16 @@ export type Keuze =
   /** Een geplaatste munt die naar een andere factie gaat. */
   | { munt: Munt; van: string; naar: string }
   | Tegelgebruik;
+
+export type Variant = 0 | 1 | 2;
+
+/** Een gesloten stem met de inzet erbij; `bord` is het eenmalige effect van Huis Sarra. */
+export interface Stem {
+  variant: Variant;
+  invloed: number;
+  legitimiteit: number;
+  bord: boolean;
+}
 
 /** De ene actie op het gezamenlijke bord waar een Incentive om vraagt (§14). */
 export type Incentivedoel =
@@ -83,6 +96,8 @@ export type Zet =
   | { soort: "scheepswerf"; speler: string; vloot: string; vak: number | null; koop: Scheepstype[]; terug: string[] }
   | { soort: "verkenningsmissie"; speler: string; missie: Verkenningsmissie; laag: 2 | 3 }
   | { soort: "incentive"; speler: string; doel: Incentivedoel; deelnemers: string[]; ultiem: boolean }
+  /** Tijdelijke P door het koloniale arbeidsstatuut (wet 5). */
+  | { soort: "arbeid"; speler: string }
   | { soort: "beeindig-beurt"; speler: string }
   | { soort: "antwoord"; speler: string; keuze: Keuze };
 
@@ -244,6 +259,13 @@ export interface Familie {
   extraAanschaf: number;
   /** Hoe vaak deze familie deze generatie een versneller kocht. */
   versnellers: number;
+  /** Claims in deze generatie: in de Dokring en door een inname (§11). */
+  claims: number;
+  publiekeWerken: boolean;
+  /** De tijdelijke P van wet 5 is deze generatie al gebruikt. */
+  arbeid: boolean;
+  /** Extra stemkracht bij de stemming van deze generatie. */
+  stembonus: number;
   /** Upgrades en enginekaarten. */
   techniek: string[];
   /** Gebruikte technische subacties in deze generatie. */
@@ -273,7 +295,7 @@ export type Stap =
   | { doe: "beurtvolgorde"; wachtend: string[]; plekken: (string | null)[] }
   | { doe: "beurt"; nummer: number; speler: string }
   | { doe: "ronde" | "tijdlijn" | "loges" | "verval" | "lijn-aanvullen" | "statusfase" }
-  | { doe: "onthulling" | "facties" | "kaarten-op" | "inkomen" | "onderhoud" | "wetten" | "missie" | "reset" | "eindtelling" }
+  | { doe: "onthulling" | "facties" | "kaarten-op" | "inkomen" | "onderhoud" | "dividend" | "wet-bovenaan" | "wetten" | "missie" | "reset" | "eindtelling" }
   | { doe: "beloon"; speler: string; factie: string; plaats: number }
   | { doe: "factiekeuze"; speler: string; factie: string; plaats: number; opties: string[] }
   | { doe: "kies-token"; speler: string; uit: Spoor[]; aantal: number; verschillend?: true; hooguit?: number; gekozen?: Spoor[] }
@@ -282,6 +304,12 @@ export type Stap =
   | { doe: "pot-herstel"; posities: string[]; beurt: number }
   | { doe: "aanschaf"; beurt: number; passen: number; gekocht: Record<string, number> }
   | { doe: "pot-bouwt" }
+  /** `nu` is de stem waar de eerste van `wachtend` mee bezig is. */
+  | { doe: "stem"; wachtend: string[]; stemmen: Record<string, Stem>; nu: Partial<Stem> }
+  | { doe: "stemmen-open"; stemmen: Record<string, Stem> }
+  | { doe: "vetorecht"; wachtend: string[]; stemmen: Record<string, Stem>; minder: number[] }
+  | { doe: "stemuitslag"; stemmen: Record<string, Stem>; minder: number[] }
+  | { doe: "bestuurswet"; factie: string }
   /** Een overgebleven event in statusfase stap 5. */
   | { doe: "restkaart" }
   | { doe: "konvooi" | "verduistering" | "ark" | "jupiter-vloot" | "laagste-spoor" | "komeet"; speler: string }
@@ -290,7 +318,7 @@ export type Stap =
   | { doe: "scheur"; aantal: number; gekozen: string[] }
   | { doe: "redden"; tegel: string; nodig: number; wachtend: string[] }
   | { doe: "gratis-herstel"; aantal: number }
-  | { doe: "bouwploeg" | "havenrechten" | "loodsen" | "missie-tegel" | "missie-haven"; speler: string }
+  | { doe: "bouwploeg" | "agendazetter" | "havenrechten" | "loodsen" | "missie-tegel" | "missie-haven"; speler: string }
   /** `samen`: er lag al een eigen vloot, dus een Safe Haven geeft geen extra hoofdactie. */
   | ({ doe: "aankomst"; samen?: boolean } & Reis)
   | ({ doe: "uitwijk" } & Reis)
@@ -381,6 +409,10 @@ export interface Staat {
   snelheid: number;
   /** Havenrechten: wie deze generatie geld krijgt als een ander op dit vakje aankomt. */
   havenrechten: { vak: number; speler: string }[];
+  /** De wetagenda met de bovenste wet eerst, en wat is aangenomen (§19). */
+  wetten: { agenda: string[]; aangenomen: { wet: string; variant: Variant; vanaf: number }[] };
+  /** Hoeveel Kolonisten de tafel deze generatie kocht. */
+  kolonisten: number;
   /** De Grote Zonnevlam: `komt` tot de volgende ronde begint, dan `nu`. */
   zonnevlam: "komt" | "nu" | null;
   noodtoestand: boolean;
@@ -393,8 +425,8 @@ export interface Staat {
   uitSpel: string[];
   missie: { id: string; links: string[]; barometer: number };
   missiestapel: string[];
-  /** `nieuw`: gekocht met Bouwploeg, kost deze generatie nog geen onderhoud (Bijlage B). */
-  tegels: { id: string; actief: boolean; nieuw?: true }[];
+  /** `koper`: wie de tegel met eigen geld kocht (§9). `nieuw`: gekocht met Bouwploeg, kost deze generatie nog geen onderhoud (Bijlage B). */
+  tegels: { id: string; actief: boolean; nieuw?: true; koper?: string }[];
   aanbod: string[];
   /** Tegels die deze generatie niet kunnen onderlopen. */
   beschermd: string[];

@@ -6,7 +6,7 @@ import { dobbel, motor } from "./hulp.ts";
 
 const { inhoud } = motor;
 /** Een ID uit data/ of uit de motor, dat een speler nooit mag zien. */
-const ID = /\b(OK|IN|FA|FB|EV\d|MI|H[D23]|S[23]|KO)-|\b[SVI]\d+\b|undefined|null|\[object|\b(technological-prowess|deep-space-integratie|versnelde-bouw|gerichte-brownout|direct-en-indirect|verkenningsmissie-\d)\b/i;
+const ID = /\b(OK|WK|IN|FA|FB|EV\d|MI|H[D23]|S[23]|KO)-|\b[SVI]\d+\b|undefined|null|\[object|\b(technological-prowess|deep-space-integratie|versnelde-bouw|gerichte-brownout|direct-en-indirect|verkenningsmissie-\d)\b/i;
 
 /** Alle tegels gebouwd en families die alles kunnen gebruiken. */
 function rijk(s: Staat): void {
@@ -45,7 +45,7 @@ test("elke zet en elke keuze heeft een eigen, leesbare tekst en een plek op het 
     }
   }
   assert.deepEqual([...fouten].slice(0, 25), []);
-  for (const soort of ["vuist", "pot-bouwt", "spoor-terug", "sluisvloot", "sluisdoel", "andere-tegels", "tegelgebruik"]) assert.ok(vragen.has(soort), `${soort} komt voor`);
+  for (const soort of ["vuist", "pot-bouwt", "spoor-terug", "sluisvloot", "sluisdoel", "andere-tegels", "tegelgebruik", "wet-bovenaan", "stem", "vetorecht", "stemuitslag"]) assert.ok(vragen.has(soort), `${soort} komt voor`);
   assert.ok(soorten.has("afluisteren"), "Signaalonderschepping komt voor");
   assert.ok(soorten.size > 18, [...soorten].join());
 });

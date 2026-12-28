@@ -48,19 +48,19 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 | Gevechten: schade verdelen, terugtrekken, cascade, doorbraak, herstel | §11 |
 | Claims, inname, bezetting en de bonussen van laag 3; het familiefiche; Safe Havens met extra hoofdactie, die blijven liggen | §11, §12 |
 | Prospecteerders (ability en Verkenningsmissie), Deep Space Integratie, startschip en snelheid van Huis Marek | §4, §7, §11 |
+| Wetten: de agenda, de gesloten stemming met VP, en het effect van 32 van de 33 varianten; Juridisch Vetorecht, Agendazetter en het familiebord van Huis Sarra | §19, Bijlage A en B |
 | Eindtelling en gelijkspel | §2 |
 | Ongedaan maken binnen de beurt, opslaan en terugspelen | besluit K3b |
 
 ## Wat nog niet werkt
 
 - **Deep Space, de rest** (§11): ruilen op een Safe Haven, en tussenstops bij het doorreizen na een gewonnen gevecht, met Strategisch Commando of door In de Greep van Jupiter (een deel achterlaten bij vertrek en samengaan bij aankomst kan wel). Nog geen enkel effect in de motor voegt tijdens een gevecht een schip toe, dus de regel voor meer dan 3 schepen na een gevecht zit er nog niet in.
-- **Juridisch Vetorecht** (enginekaart, §10): hoort bij de wetten.
-- **Wetten** (§19): de varianten staan alleen als tekst in de regels, niet in `data/`.
+- **Menselijke arbeid voorop** (wet 11, links): je kunt erop stemmen, maar de wet doet nog niets, omdat de motor het verdedigingswerk (§11) nog niet kent.
 - **Verdedigingswerk** (§11): kopen op de Scheepswerf, meenemen, plaatsen en ermee vechten kan nog niet.
-- **Personages.** Magistraat Corwin wacht op de nieuwe wetregels, zowel bij kopen als bij verval. Zeven andere koopeffecten zitten er nog niet in: Tinkerer, Vashti, Renn, Baret, Marktspeculant, Vance en Dahl.
-- **Kaartteksten.** Eenvoudige teksten ("+2 invloed", "Verlies 2 geld aan…") leest de motor zelf uit `data/`. Bijzondere teksten staan letterlijk in `src/personages.ts`, `src/techniek.ts` en `src/gebeurtenissen.ts`. Verandert zo'n tekst in `data/`, dan kent de motor hem niet meer en meldt een test dat. Van de versnellers werken er 12 van de 16, van de eventkaarten 35 van de 38 (niet: Handelskonvooi, Handelsdag en Rijke ader).
+- **Personages.** Magistraat Corwin wacht op zijn nieuwe kaarttekst, zowel bij kopen als bij verval. Zeven andere koopeffecten zitten er nog niet in: Tinkerer, Vashti, Renn, Baret, Marktspeculant, Vance en Dahl.
+- **Kaartteksten.** Eenvoudige teksten ("+2 invloed", "Verlies 2 geld aan…") leest de motor zelf uit `data/`. Bijzondere teksten staan letterlijk in `src/personages.ts`, `src/techniek.ts` en `src/gebeurtenissen.ts`. Verandert zo'n tekst in `data/`, dan kent de motor hem niet meer en meldt een test dat. Van de versnellers werken er 13 van de 16, van de eventkaarten 35 van de 38 (niet: Handelskonvooi, Handelsdag en Rijke ader).
 - **De overige factie-acties en basis abilities**: de motor houdt bij wie ze heeft, maar voert ze niet uit. Wel klaar: de Corporatiekaart, Verkenningsmissie, Deep Space Integratie en de abilities van de Prospecteerders en de Denktank.
-- **Eenmalige effecten van de familieborden** (§4), behalve de snelheid van Huis Marek.
+- **Eenmalige effecten van de familieborden** (§4), behalve de snelheid van Huis Marek en de stemkracht van Huis Sarra.
 - **Invloedskaarten** (§14): alleen het aantal wordt bijgehouden.
 
 De motor doet nooit alsof: een kaart of versneller waarvan hij het effect niet kan uitvoeren, is niet te koop (afkopen kan wel). Een verval- of eventtekst die hij niet kan uitvoeren, meldt hij als `open-effect`.
@@ -101,3 +101,8 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 46 | Kan een tegel die je met Bouwploeg koopt dezelfde generatie al onderlopen (Bijlage B, §13)? | Ja; hij kost alleen nog geen onderhoud |
 | 47 | In de Greep van Jupiter beweegt een vloot buiten een beurt (§14). Geeft een Safe Haven dan een extra hoofdactie, en werkt Strategisch Commando? | Nee, allebei niet |
 | 48 | Loodsen geeft één vloot +1 snelheid (Bijlage B). Wie houdt de bonus als die vloot splitst of samengaat? | Bij splitsen het deel dat vertrekt; gaat de hele vloot op in een andere, dan houdt de samengevoegde vloot hem |
+| 49 | Heeft een piratenschip met Gemilitariseerde grens ook +1 aanval (§19)? | Ja; het kost alleen geen onderhoud |
+| 50 | Kan een variant zonder stemmen winnen door de stembonus op de kaart (§19)? | Ja |
+| 51 | Geldt Open protocollen (je T telt 1 hoger) ook voor technische subacties (§19)? | Nee, alleen voor het kopen van een upgrade, fiche of enginekaart |
+| 52 | Links bijdragen kost met Vrijwillig initiatief 1 geld extra (§19). Telt dat geld mee voor de barometer? | Nee, het gaat naar de bank |
+| 53 | Telt een tegel van Bouwploeg mee als eerste tegel bij Gereguleerde aanbesteding (§19)? | Nee, alleen tegels uit de bouwstap van de statusfase |

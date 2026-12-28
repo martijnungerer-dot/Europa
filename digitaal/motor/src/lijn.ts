@@ -44,8 +44,13 @@ export function neemBezoek(tafel: Tafel, speler: string, kaart: string): void {
 }
 
 /** Een getrokken non-kaart gaat uit het spel en doet wat erop staat (§11). */
-export function voerNonKaart(tafel: Tafel, speler: string, { id, naam, effecttekst }: Hemellichaam): void {
+export function voerNonKaart(tafel: Tafel, speler: string, { id, laag, naam, effecttekst, wet }: Hemellichaam): void {
   const s = tafel.staat;
+  if (wet) {
+    const deck = String(laag) as "2" | "3";
+    s.laagdecks[deck] = tafel.schud([...s.laagdecks[deck], id]);
+    return tafel.meld("ontdekking", `${naam}: hier is niets te halen; de kaart gaat terug in het deck`, speler);
+  }
   s.hemelWeg.push(id);
   if (/ontwikkelingskaart/.test(effecttekst)) {
     s.lijn.unshift(tafel.trekKaart());

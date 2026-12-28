@@ -1,4 +1,8 @@
 import { potprijs } from "../../motor/src/stappen.ts";
+import type { Keuze } from "../../motor/src/index.ts";
+import { Tafel } from "../../motor/src/tafel.ts";
+import { wetkaart } from "../../motor/src/wetkaarten.ts";
+import { tegelprijs } from "../../motor/src/wetten.ts";
 import { inhoud } from "./spel.ts";
 import { useBlad } from "./Deel.tsx";
 import { huis, keuzetekst, plaatsnaam, schipkort, zettekst } from "./teksten.ts";
@@ -10,12 +14,17 @@ export function Vraag() {
   if (!vraag) return null;
   const gekozen = spel.concept?.soort === "antwoord" ? JSON.stringify(spel.concept.keuze) : null;
   const opGrid = !gevecht && vraag.opties.every((o) => typeof o === "object" && Object.keys(o).join() === "vak");
-  const prijs = (keuze: unknown) => {
+  const tafel = new Tafel(spel.staat, inhoud);
+  const prijs = (keuze: Keuze) => {
+    if (vraag.soort === "stem" && typeof keuze !== "string" && "variant" in keuze) {
+      const { stembonus } = wetkaart(zicht.wetten.agenda[0]!).varianten[keuze.variant];
+      return `bonus op de kaart: ${stembonus > 0 ? "+" : ""}${stembonus}`;
+    }
     if (typeof keuze !== "string") return null;
     const tegel = inhoud.tegels.get(keuze);
-    if (vraag.soort === "pot-bouwt") return tegel ? `${potprijs(tegel.level)} geld uit de pot` : null;
+    if (vraag.soort === "pot-bouwt") return tegel ? `${potprijs(tafel, tegel.level)} geld uit de pot` : null;
     if (vraag.soort !== "aanschaf" && vraag.soort !== "bouwploeg") return null;
-    return tegel ? `${tegel.aanschafGeld} geld en ${tegel.aanschafMaterialen} mat.` : null;
+    return tegel ? `${tegelprijs(tafel, keuze)} geld en ${tegel.aanschafMaterialen} mat.` : null;
   };
   return (
     <div className={opGrid ? "vraag opgrid" : "vraag"} role="dialog" aria-label="Keuze">
