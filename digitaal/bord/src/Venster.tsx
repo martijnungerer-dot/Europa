@@ -255,7 +255,7 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"]):
             <Regel kop="Bijgedragen door">{zicht.missie.links.map((x) => huis(inhoud, x)).join(", ") || "nog niemand"}</Regel>
             {missie.versnellers.map((v) => <Regel key={v.naam} kop={`${v.naam} (${v.prijs} geld)`}>{v.effecttekst}</Regel>)}
             {missie.resultaattekst && <Regel kop="Bij een volle barometer">{missie.resultaattekst}</Regel>}
-            <Regel kop="Naar de pot">{missie.naarPot} geld per bijdrage links; van een versneller alles</Regel>
+            <Regel kop="Naar de pot">{missie.naarPot} geld per bijdrage en per versneller; de rest gaat naar de bank</Regel>
           </>
         ),
       };

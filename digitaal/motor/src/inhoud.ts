@@ -66,7 +66,7 @@ export interface Missie {
   prijsPerVp: number;
   legitimiteit: number;
   versnellers: Versneller[];
-  /** Wat er van elk gevuld linkervakje naar de pot gaat; de rest gaat naar de bank (§8). */
+  /** Wat er van elk gevuld linkervakje en elke versneller naar de pot gaat; de rest gaat naar de bank (§8). */
   naarPot: number;
   /** Wat er bij een volle barometer gebeurt (Bijlage B); de tekst is leeg als de kaart geen resultaat heeft. */
   resultaattekst: string;

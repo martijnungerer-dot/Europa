@@ -150,12 +150,12 @@ test("§8 links: 12, 8 en 4 geld voor 3, 2 en 1 VP, 2 geld per vakje naar de pot
   assert.match(redenVan(pas(s).staat, { soort: "missie-links" })!, /vakjes/);
 });
 
-test("§8 rechts: versneller betaalt aan de pot en de barometer en geeft geen legitimiteit", () => {
+test("§8 rechts: van een versneller gaat 2 geld naar de pot en alles op de barometer; hij geeft geen legitimiteit", () => {
   const s = begin();
   s.missie.id = "MI-het-ganymedes-akkoord";
   const na = doe(s, { soort: "missie-rechts", speler: ORSINI, versneller: 0 });
   const f = na.families[ORSINI]!;
-  assert.deepEqual([f.geld, f.materialen, f.legitimiteit, na.pot, na.missie.barometer], [18, 5, 0, 4, 4]);
+  assert.deepEqual([f.geld, f.materialen, f.legitimiteit, na.pot, na.missie.barometer], [18, 5, 0, 2, 4]);
 });
 
 test("§9 Publieke Werken: 1 P voor 1 VP, 3 materialen en 3 minder onderhoud", () => {
@@ -284,7 +284,7 @@ const BOUWPLOEG = { soort: "missie-rechts", speler: ORSINI, versneller: 0 } as c
 test("Bijlage B Bouwploeg: koop direct een tegel volgens de gewone regels; hij telt mee voor je 2 tegels", () => {
   const s = bouwploeg();
   let na = doe(s, BOUWPLOEG);
-  assert.deepEqual([na.vraag!.speler, na.vraag!.opties, na.pot, na.missie.barometer], [ORSINI, ["IN-datacentrum-l1", "IN-sensorpost-l1"], 3, 3]);
+  assert.deepEqual([na.vraag!.speler, na.vraag!.opties, na.pot, na.missie.barometer], [ORSINI, ["IN-datacentrum-l1", "IN-sensorpost-l1"], 2, 3]);
   na = doe(na, { soort: "antwoord", speler: ORSINI, keuze: "IN-datacentrum-l1" });
   const [voor, f] = [s.families[ORSINI]!, na.families[ORSINI]!];
   assert.deepEqual([f.geld, f.materialen, f.extraAanschaf], [voor.geld - 3 - 2, voor.materialen - 1, -1]);

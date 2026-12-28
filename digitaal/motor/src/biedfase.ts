@@ -72,9 +72,9 @@ function weigerBouwploeg(tafel: Tafel, speler: string, prijs: number): string | 
   return koopbareTegels(tafel, speler, prijs).length > 0 ? null : "Er is geen tegel die je daarna nog kunt kopen";
 }
 
-function betaalMissie(tafel: Tafel, speler: string, bedrag: number, naarPot = bedrag): void {
+function betaalMissie(tafel: Tafel, speler: string, bedrag: number): void {
   tafel.familie(speler).geld -= bedrag;
-  tafel.staat.pot += Math.min(bedrag, naarPot);
+  tafel.staat.pot += Math.min(bedrag, missieVan(tafel).naarPot);
   tafel.staat.missie.barometer += bedrag;
 }
 
@@ -310,7 +310,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     voer(tafel, { speler }) {
       const bedrag = volgendeBijdrage(tafel);
       const familie = tafel.familie(speler);
-      betaalMissie(tafel, speler, bedrag, missieVan(tafel).naarPot);
+      betaalMissie(tafel, speler, bedrag);
       familie.bijdrage += bedrag;
       familie.legitimiteit += missieVan(tafel).legitimiteit;
       tafel.staat.missie.links.push(speler);
