@@ -121,7 +121,7 @@ export function Huisbalk() {
         <span className="vakkop"><span className="kolomkop">Hand · invloedskaarten</span><small>{f.invloedskaarten} van {HANDLIMIET}</small></span>
         <div className="hand">
           {Array.from({ length: f.invloedskaarten }, (_, i) => (
-            <button key={i} style={{ left: `min(${i * 110}px, calc((100% - 104px) * ${i / Math.max(1, f.invloedskaarten - 1)}))`, zIndex: i }} onClick={() => open("invloedskaart")}>
+            <button key={i} style={{ left: `min(${i * 122}px, calc((100% - 116px) * ${i / Math.max(1, f.invloedskaarten - 1)}))`, zIndex: i }} onClick={() => open("invloedskaart")}>
               <b><Icoon naam="invloed" maat={11} /> Invloedskaart</b><span /><small>Werkt nog niet in het speelbare bord</small>
             </button>
           ))}

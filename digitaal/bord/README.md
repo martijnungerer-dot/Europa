@@ -27,7 +27,7 @@ Vanaf dat moment kun je niet verder terug. Wat je daarna doet, kun je wel weer t
 
 ## Indeling
 
-De indeling is die van het goedgekeurde bord: plekken en maten komen uit `ontwerp/digitaal-bord/tweeschermen/bron/bord.bron.html`. Verander ze niet zonder Martijn (28-12-2026). Wat er voor het spelen bij kwam:
+De indeling is die van het goedgekeurde bord: plekken en maten komen uit `ontwerp/digitaal-bord/tweeschermen/bron/bord.bron.html`. Verander ze niet zonder Martijn (28-12-2026). Op zijn verzoek is de kolonie hoger dan het scherm: alles staat op dezelfde plek, maar de vakken en letters zijn groter en je schuift het bord omlaag. De bovenbalk, je huisbalk en de strook naar Deep Space blijven staan. Wat er voor het spelen bij kwam:
 
 - linksboven staan de wetten (akkoord 28-12-2026) en daaronder Publieke Werken (wens 28-12-2026), daarna de tegenstanders;
 - op Deep Space staan de knoppen Beurt beëindigen en Ongedaan maken ook rechtsonder, want daar is geen onderbalk;
