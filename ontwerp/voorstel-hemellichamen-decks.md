@@ -60,7 +60,7 @@ Voorgestelde regels bij de decks (zie open vragen):
 
 - **Lege stapel:** wie zou moeten ontdekken, trekt niets. Er wordt niet geschud.
 - **"Trek 2, kies 1"** (Solveig, Diepteboorstation): de niet-gekozen kaart gaat **onder** de stapel. Zo trekken deze effecten het deck niet sneller leeg.
-- **Non-kaart:** handel de tekst af en leg de kaart op de aflegstapel. Het vakje blijft leeg (alle 8 hyperlanes open); de vloot blijft staan. Er wordt niet opnieuw getrokken.
+- **Non-kaart:** handel de tekst af en leg de kaart op de aflegstapel. Het vakje blijft leeg (alle 8 hyperlanes open); de vloot blijft staan. Er wordt niet opnieuw getrokken. (GEWIJZIGD 27-12-2026: de vloot gaat door naar een vakje ernaast, zie §11.)
 
 ## 5. Het Dokring-deck (5 kaarten)
 
