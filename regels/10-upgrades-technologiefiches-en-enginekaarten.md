@@ -29,6 +29,8 @@ Infrastructuur is de toegangspoort tot onderstaande drie aanschafsoorten. Normaa
 
 - **Progressief principe:** verschijnt hetzelfde infrastructuurtype op meerdere levels, dan blijft de upgrade gelijk maar wordt het technologiefiche per level sterker (bijv. Phase Navigator: 1 → 2 → 3).
 
+- **Verdedigingswerk (NIEUW 28-12-2026, Martijn via chat):** een schip kan in plaats van een technologiefiche een verdedigingswerk meenemen en het op een hemellichaam plaatsen (§11). Je koopt het op de Scheepswerf (§9), niet bij een andere tegel.
+
 - **Stapelen:** upgrades met hetzelfde effect op verschillende levels stapelen (bijv. Snelle Reactieprotocollen L1 + L2 + L3 = +3 snelheid, of Verstevigde Romp L2 + L3 = 2 schade negeren per gevechtsronde, waarbij altijd minstens 1 schade doorkomt). Een upgrade voor een vloot geldt één keer per vloot, ongeacht het aantal schepen.
 
 - **Enginekaarten genereren nooit direct inkomen** — uitsluitend indirecte voordelen zoals kortingen of hogere opbrengsten elders.
