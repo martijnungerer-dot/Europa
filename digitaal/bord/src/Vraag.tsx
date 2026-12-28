@@ -1,6 +1,6 @@
 import { inhoud } from "./spel.ts";
 import { useBlad } from "./Deel.tsx";
-import { huis, keuzetekst, plaatsnaam, schipkort } from "./teksten.ts";
+import { huis, keuzetekst, plaatsnaam, schipkort, zettekst } from "./teksten.ts";
 
 /** De vraag die de motor stelt, met alle geldige antwoorden. */
 export function Vraag() {
@@ -40,7 +40,8 @@ export function Vraag() {
           );
         })}
       </div>}
-      {vraag.speler !== zicht.beurt?.speler && <p className="zacht">{gekozen ? "Klopt het? Druk op Volgende." : "Je keuze staat pas vast als je op Volgende drukt."}</p>}
+      {vraag.incentive && <p>{spel.concept?.soort === "incentive" ? `Gekozen: ${zettekst(inhoud, zicht, spel.concept)}` : "Je mag eerst een Incentive plaatsen: klik iets op het bord aan, of op Alle acties."}</p>}
+      {vraag.speler !== zicht.beurt?.speler && <p className="zacht">{spel.concept ? "Klopt het? Druk op Volgende." : "Je keuze staat pas vast als je op Volgende drukt."}</p>}
     </div>
   );
 }

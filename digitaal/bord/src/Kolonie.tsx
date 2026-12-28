@@ -1,5 +1,5 @@
 import { CATEGORIE, FACTIE, HUIS, inhoud, SPOORKLEUR } from "./spel.ts";
-import { Icoon, kanHier, kleur, Kop, useBlad } from "./Deel.tsx";
+import { Icoon, kanHier, Merk, kleur, Kop, useBlad } from "./Deel.tsx";
 import { factienaam, huis } from "./teksten.ts";
 
 export function Kolonie() {
@@ -13,6 +13,7 @@ export function Kolonie() {
         <span className="label">Missie</span>
         <b>{missie.naam}</b>
         <span className="zacht">Barometer {zicht.missie.barometer}</span>
+        <Merk plek="missie" />
         <span className="vakjes">
           {Array.from({ length: vakjes }, (_, i) => {
             const wie = zicht.missie.links[i];
@@ -53,6 +54,7 @@ export function Kolonie() {
             const prijs = kaart.prijs - (i >= 7 ? 1 : 0);
             return (
               <button key={id} className={`kaart kader ${i < 3 ? "kijk" : ""} ${kan.has(id) ? "kan" : ""} sfeer-${tint}`} style={kleur(SPOORKLEUR[tint])} onClick={() => open(id)} title={i < 3 ? `${kaart.naam}: nog alleen bekijken` : kaart.naam}>
+                <Merk plek={id} />
                 <span className="kaartkop">
                   <Icoon naam={icoon} uitleg={kaart.categorie} />
                   {i >= 3 && <span className="naam">{kaart.naam}</span>}
@@ -77,7 +79,7 @@ export function Kolonie() {
               <button key={id} className={`factie kader ${kan.has(id) ? "kan" : ""}`} style={kleur(k)} onClick={() => open(id)}>
                 <span className="factiekop"><Icoon naam={icoon} /> {factienaam(inhoud, id).replace(/^(De|Het) /, "")}</span>
                 <span className="factievoet">
-                  <span>{spoor}</span>
+                  <span>{spoor} <Merk plek={id} /></span>
                   <span className="biedingen">{biedingen.map((b, i) => <i key={i} className="munt" style={{ borderColor: HUIS[b.wie]!.kleur }} title={huis(inhoud, b.wie)}>{b.munt}</i>)}</span>
                 </span>
               </button>
@@ -100,6 +102,7 @@ export function Kolonie() {
                   return (
                     <button key={id} className={`tegel ${gebouwd ? (actief ? "aan" : "water") : "uit"} ${kan.has(id) ? "kan" : ""}`} onClick={() => open(id)}>
                       <b>{tegel.naam}</b>
+                      <Merk plek={id} />
                       <span>{gebouwd ? (actief ? "✓" : "ondergelopen") : `${tegel.aanschafGeld}G ${tegel.aanschafMaterialen}M`}</span>
                       {personage && <i className="ligt">{inhoud.ontwikkelingskaarten.get(personage.kaart)!.naam}</i>}
                       {(zicht.bezet[id] ?? []).map((wie, i) => <i key={i} className="stip" style={{ background: HUIS[wie]!.kleur }} title={`Gebruikt door ${huis(inhoud, wie)}`} />)}

@@ -104,7 +104,7 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
   const blad: Tafelblad = {
     spel,
     zicht: spel.zicht,
-    zetten: spel.bedekt || staat.vraag ? [] : spel.mogelijk(),
+    zetten: spel.bedekt ? [] : spel.mogelijk().filter((z) => z.zet.soort !== "antwoord"),
     doe: (zet) => voer(() => spel.kies(zet)),
     antwoord: (keuze) => voer(() => spel.kies({ soort: "antwoord", speler: staat.vraag!.speler, keuze })),
     open,
@@ -179,7 +179,7 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
           )}
           <button className="goud" disabled={!spel.kanVolgende} onClick={() => voer(() => spel.volgende())}>Volgende</button>
           <button className="stil" disabled={!spel.kanTerug} onClick={() => voer(() => spel.terug())}>↶ Terugnemen</button>
-          <button className="stil" disabled={!beurt || vraag !== null} onClick={() => open("alles")}>Alle acties</button>
+          <button className="stil" disabled={vraag ? !vraag.incentive : !beurt} onClick={() => open("alles")}>Alle acties</button>
         </div>
       </div>
       {melding && <div className="melding" role="status">{melding}</div>}
@@ -194,6 +194,8 @@ function Hulp() {
       <p>Je hebt één hoofdactie en één gridactie. Wat nu kan, heeft een gouden rand. Klik erop om te zien wat je kunt doen en wat het kost.</p>
       <h4>Vloten</h4>
       <p>Klik op Deep Space op je vloot en daarna op een oplichtend vakje. Nieuwe schepen koop je bij de Scheepswerf in de kolonie.</p>
+      <h4>Incentives</h4>
+      <p>Vanaf I 1 kun je geld bieden voor een actie van een ander. Plaatsen kost 2 geld, een ultieme 8. Klik op het onderdeel van het bord en kies Incentive plaatsen. Waar er een ligt, staat een roze label met de beloning.</p>
       <h4>Terugnemen</h4>
       <p>Alles wat je doet kun je terugnemen, tot je op Volgende drukt. Dat kan niet meer als je nieuwe informatie hebt gekregen: een kaart van een stapel (ook de nieuwe kaart op de lijn als je koopt of afkoopt), een ontdekking op het grid, of een keuze van een andere familie. Wat je daarna doet, kun je wel weer terugnemen.</p>
       <h4>Wat nog niet werkt</h4>

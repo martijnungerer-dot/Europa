@@ -8,7 +8,6 @@ export const NOG_NIET = [
   "Ruilen op een Safe Haven en verval dat aan een factie hangt",
   "Het koopeffect van zeven personages en een deel van de factie-acties; die staan in het logboek als \"voert de motor nog niet uit\"",
   "Het effect van 12 van de 38 eventkaarten; de kaart komt wel langs en legt geld in de pot",
-  "Bij een Incentive kies je nog niet zelf de inzet en de families: het is altijd 1 geld, voor iedereen",
   "De nieuwe art: die komt erin als je daar akkoord op geeft",
 ];
 

@@ -1,6 +1,6 @@
 import { BELONINGEN } from "../../motor/src/facties.ts";
 import { laagVan } from "../../motor/src/grid.ts";
-import type { Conversie, Familie, Incentivedoel, Keuze, Schip, Staat, Vloot, Zet } from "../../motor/src/index.ts";
+import type { Conversie, Familie, Incentive, Incentivedoel, Keuze, Schip, Staat, Vloot, Zet } from "../../motor/src/index.ts";
 import type { Inhoud } from "../../motor/src/inhoud.ts";
 
 /** Wat het scherm nodig heeft van de staat om namen te maken; ook het zicht van één speler past. */
@@ -98,6 +98,14 @@ function incentivetekst(inhoud: Inhoud, stand: Stand, doel: Incentivedoel): stri
   return `een vloot laten aankomen op ${plaatsnaam(inhoud, stand, doel.vak)}`;
 }
 
+/** Een Incentive die op het bord ligt. */
+export function openIncentive(inhoud: Inhoud, stand: Stand, { id, eigenaar, doel, deelnemers, beloning }: Incentive): string {
+  // Liggen er twee van dezelfde familie op hetzelfde doel, dan krijgen ze een nummer.
+  const zelfde = stand.incentives.filter((i) => i.eigenaar === eigenaar && JSON.stringify(i.doel) === JSON.stringify(doel)).map((i) => i.id);
+  const nummer = zelfde.length > 1 ? `, nummer ${zelfde.indexOf(id) + 1}` : "";
+  return `${incentivetekst(inhoud, stand, doel)}${nummer}, levert ${beloning === "stap" ? "een spoorstap naar keuze" : `${beloning} geld`} op voor ${deelnemers.map((d) => huis(inhoud, d)).join(", ")}`;
+}
+
 export function techniektekst(inhoud: Inhoud, id: string): string {
   const t = inhoud.techniek.get(id)!;
   return `${TECHNIEKSOORT[t.soort]} L${t.level}: ${t.tekst}`;
@@ -165,14 +173,7 @@ export function zettekst(inhoud: Inhoud, stand: Stand, zet: Zet): string {
     case "verkenningsmissie":
       return `Verkenningsmissie: bekijk ${zet.missie.endsWith("2") ? "2 kaarten" : "1 kaart"} van laag ${zet.laag}`;
     case "incentive":
-      return `Incentive van ${zet.inzet} geld voor ${zet.deelnemers.map((id) => huis(inhoud, id)).join(", ")}: ${incentivetekst(inhoud, stand, zet.doel)}`;
-    case "incentive-weg": {
-      const { eigenaar, inzet, deelnemers, doel } = stand.incentives.find((i) => i.id === zet.incentive)!;
-      // Twee contracten op hetzelfde doel krijgen een nummer, anders zijn ze niet uit elkaar te houden.
-      const zelfde = stand.incentives.filter((i) => i.eigenaar === eigenaar && JSON.stringify(i.doel) === JSON.stringify(doel)).map((i) => i.id);
-      const nummer = zelfde.length > 1 ? `, nummer ${zelfde.indexOf(zet.incentive) + 1}` : "";
-      return `Haal je Incentive van ${inzet} geld voor ${deelnemers.map((id) => huis(inhoud, id)).join(", ")} weg: ${incentivetekst(inhoud, stand, doel)}${nummer}`;
-    }
+      return `${zet.ultiem ? "Ultieme" : "Gewone"} Incentive voor ${zet.deelnemers.map((id) => huis(inhoud, id)).join(", ")}: ${incentivetekst(inhoud, stand, zet.doel)}`;
     case "beeindig-beurt":
       return "Volgende";
     case "antwoord":
@@ -229,11 +230,13 @@ function woordkeuze(inhoud: Inhoud, stand: Stand, keuze: string): string {
   if (inhoud.techniek.has(keuze)) return techniektekst(inhoud, keuze);
   if (stand.vloten.some((v) => v.id === keuze)) return vlootnaam(inhoud, stand, keuze);
   if (schipVan(stand, keuze)) return schipnaam(stand, keuze);
+  const incentive = stand.incentives.find((i) => i.id === keuze);
+  if (incentive) return openIncentive(inhoud, stand, incentive);
   // Bij het Technisch Gilde kies je een paar acties tegelijk.
   return opsomming(keuze.split(" + ").map((deel) => beloning(deel) ?? deel));
 }
 
-const doelplek = (doel: Incentivedoel): string =>
+export const doelplek = (doel: Incentivedoel): string =>
   doel.soort === "tegel" ? doel.tegel : doel.soort === "kaart" ? doel.kaart : doel.soort === "missie" ? "missie" : doel.soort === "factie" ? doel.factie : `vak:${doel.vak}`;
 
 /** Op welke onderdelen van het bord deze zet te vinden is. */
@@ -271,7 +274,6 @@ export function plekken(inhoud: Inhoud, zet: Zet): string[] {
       return [`deck:${zet.laag}`];
     case "incentive":
       return [doelplek(zet.doel)];
-    case "incentive-weg":
     case "dronehangar":
     case "legitimiteit-omzetten":
     case "snelheid":

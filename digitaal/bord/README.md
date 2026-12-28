@@ -28,7 +28,6 @@ Vanaf dat moment kun je niet verder terug. Wat je daarna doet, kun je wel weer t
 ## Wat nog niet werkt
 
 - Alles wat de motor nog niet kan (zie zijn README), zoals wetten, invloedskaarten en ruilen op een Safe Haven. Het bord doet nooit alsof: een effect dat ontbreekt, staat in het logboek.
-- Bij een Incentive kies je de inzet en de families nog niet zelf: het is altijd 1 geld, voor iedereen.
 - De nieuwe art. De repo is openbaar; die beelden komen erin na akkoord van Martijn.
 - Op afstand spelen, computertegenstanders en een indeling voor telefoons. Het bord is bedoeld voor een scherm van minstens 1080 punten breed.
 

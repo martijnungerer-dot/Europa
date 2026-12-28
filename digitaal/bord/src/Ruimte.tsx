@@ -1,7 +1,7 @@
 import { buren, laagVan, omgedraaid } from "../../motor/src/grid.ts";
 import type { Vloot, Zet } from "../../motor/src/index.ts";
 import { HUIS, inhoud, rijen } from "./spel.ts";
-import { kanHier, Kop, useBlad } from "./Deel.tsx";
+import { kanHier, Kop, Merk, useBlad } from "./Deel.tsx";
 import { huis, plaatsnaam, schipkort } from "./teksten.ts";
 
 type Beweging = Extract<Zet, { soort: "beweeg" }>;
@@ -79,6 +79,7 @@ export function Ruimte({ gekozen, kiesVloot }: { gekozen: string | null; kiesVlo
           {hemel && <small>{hemel.soort === "safe haven" ? "Safe Haven" : rijen.hemel[kaart!]!.links}{hemel.vp > 0 && <em>{hemel.vp} VP</em>}{gedraaid && " ↻"}</small>}
           {bezetter && <small className="bezet" style={{ color: HUIS[bezetter]!.kleur }}>bezet door {huis(inhoud, bezetter)}</small>}
         </span>
+        <Merk plek={`vak:${vak}`} />
         <span className="vloten">{zicht.vloten.filter((v) => v.vak === vak).map(fiche)}</span>
       </div>
     );

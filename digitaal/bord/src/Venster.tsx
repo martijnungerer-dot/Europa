@@ -1,11 +1,12 @@
 import { useState, type ReactNode } from "react";
 import { BELONINGEN } from "../../motor/src/facties.ts";
+import { incentivebeloning } from "../../motor/src/incentives.ts";
 import type { MogelijkeZet, Zet } from "../../motor/src/index.ts";
 import { CATEGORIE, FACTIE, HUIS, inhoud, rijen, SPOORKLEUR } from "./spel.ts";
 import { kleur, useBlad } from "./Deel.tsx";
 import { Middelen, Sporen } from "./Huisbalk.tsx";
 import { voorwaarde } from "./Kolonie.tsx";
-import { factienaam, huis, levering, plaatsnaam, plekken, schipkort, tegelnaam, vlootnaam, zettekst } from "./teksten.ts";
+import { doelplek, factienaam, huis, levering, openIncentive, plaatsnaam, plekken, schipkort, tegelnaam, vlootnaam, zettekst } from "./teksten.ts";
 
 type Werfzet = Extract<Zet, { soort: "scheepswerf" }>;
 
@@ -46,6 +47,32 @@ function Scheepswerf({ zetten }: { zetten: MogelijkeZet[] }) {
   );
 }
 
+type Incentivezet = Extract<Zet, { soort: "incentive" }>;
+
+/** Je kiest eerst wie er mee mag doen, minstens 2 andere families, en dan wat je vraagt (§14). */
+function Incentives({ zetten }: { zetten: MogelijkeZet[] }) {
+  const { zicht } = useBlad();
+  const alles = (zetten[0]!.zet as Incentivezet).deelnemers;
+  const [weg, zetWeg] = useState<string[]>([]);
+  const mee = alles.filter((id) => !weg.includes(id));
+  const wissel = (id: string) => zetWeg(weg.includes(id) ? weg.filter((x) => x !== id) : [...weg, id]);
+  const eigen = zicht.families[(zetten[0]!.zet as Incentivezet).speler]!;
+  return (
+    <>
+      <p className="zacht">Wie doet wat je vraagt, krijgt van de bank {incentivebeloning(eigen.sporen.I)} geld. Bij een ultieme Incentive is dat 1 stap op een spoor naar keuze.</p>
+      {alles.length > 2 && (
+        <div className="keuzes">
+          Mee mogen doen:
+          {alles.map((id) => (
+            <button key={id} className={`klein ${mee.includes(id) ? "gekozen" : ""}`} aria-pressed={mee.includes(id)} disabled={mee.includes(id) && mee.length <= 2} title={mee.includes(id) && mee.length <= 2 ? "Minstens 2 families" : undefined} onClick={() => wissel(id)}>{huis(inhoud, id)}</button>
+          ))}
+        </div>
+      )}
+      {zetten.map(({ zet, ...z }, i) => <Zetknop key={i} mogelijk={{ ...z, zet: { ...(zet as Incentivezet), deelnemers: mee } }} />)}
+    </>
+  );
+}
+
 /** Alle zetten die bij dit onderdeel horen: wat mag, wat niet mag met de reden, en Incentives apart. */
 export function Acties({ zetten }: { zetten: MogelijkeZet[] }) {
   const werf = zetten.filter((z) => z.zet.soort === "scheepswerf");
@@ -63,7 +90,7 @@ export function Acties({ zetten }: { zetten: MogelijkeZet[] }) {
       {incentives.length > 0 && (
         <details>
           <summary>Incentive plaatsen</summary>
-          {incentives.map((z, i) => <Zetknop key={i} mogelijk={z} />)}
+          <Incentives zetten={incentives} />
         </details>
       )}
     </div>
@@ -84,6 +111,7 @@ export function Venster({ sleutel, sluit }: { sleutel: string; sluit(): void }) 
         <header><b>{titel}</b><button onClick={sluit} aria-label="Sluiten">✕</button></header>
         <div className="vensterlijf">
           {tekst}
+          {zicht.incentives.filter((i) => doelplek(i.doel) === sleutel || sleutel === `familie:${i.eigenaar}`).map((i) => <Regel key={i.id} kop={`Incentive van ${huis(inhoud, i.eigenaar)}:`}>{openIncentive(inhoud, zicht, i)}</Regel>)}
           {sleutel === "alles" ? <Alles /> : <Acties zetten={hier} />}
         </div>
       </div>
@@ -103,7 +131,7 @@ function Alles() {
   return [...groepen].map(([naam, lijst]) => (
     <details key={naam}>
       <summary>{naam} ({lijst.length})</summary>
-      {naam === "Incentives" ? lijst.map((z, i) => <Zetknop key={i} mogelijk={z} />) : <Acties zetten={lijst} />}
+      {naam === "Incentives" ? <Incentives zetten={lijst} /> : <Acties zetten={lijst} />}
     </details>
   ));
 }

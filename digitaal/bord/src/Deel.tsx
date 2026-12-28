@@ -1,7 +1,7 @@
 import { createContext, useContext, type ReactNode } from "react";
 import type { Keuze, MogelijkeZet, Zet, Zicht } from "../../motor/src/index.ts";
 import { ICONEN, inhoud } from "./spel.ts";
-import { plekken } from "./teksten.ts";
+import { doelplek, plekken } from "./teksten.ts";
 import type { Verloop } from "./verloop.ts";
 
 /** Wat elk onderdeel van het bord nodig heeft. */
@@ -20,6 +20,14 @@ export const useBlad = () => useContext(Blad)!;
 /** De onderdelen van het bord waar je nu iets kunt doen. Een Incentive kan bijna overal en telt daarom niet mee. */
 export const kanHier = (zetten: MogelijkeZet[]): Set<string> =>
   new Set(zetten.filter((z) => !z.reden && z.zet.soort !== "incentive").flatMap((z) => plekken(inhoud, z.zet)));
+
+/** Hier ligt een Incentive: wie dit doet, krijgt een beloning. */
+export function Merk({ plek }: { plek: string }) {
+  const { zicht } = useBlad();
+  const hier = zicht.incentives.filter((i) => doelplek(i.doel) === plek);
+  if (hier.length === 0) return null;
+  return <i className="merk" title="Hier ligt een Incentive">{hier.map((i) => (i.beloning === "stap" ? "+stap" : `+${i.beloning}`)).join(" ")}</i>;
+}
 
 export function Icoon({ naam, maat = 14, uitleg }: { naam: string; maat?: number; uitleg?: string }) {
   return (
