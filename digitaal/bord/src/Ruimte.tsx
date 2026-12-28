@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { buren, laagVan, omgedraaid } from "../../motor/src/grid.ts";
-import type { Vloot } from "../../motor/src/index.ts";
+import type { Vloot, Zicht } from "../../motor/src/index.ts";
 import { achter } from "./beelden.ts";
 import { HUIS, inhoud, rijen } from "./spel.ts";
 import { Icoon, kanHier, Kop, Merk, useBlad } from "./Deel.tsx";
@@ -14,6 +14,8 @@ const RIJEN = [5, 4, 3, 2, 1, 0];
 export function Ruimte({ gekozen, kiesVloot }: { gekozen: string | null; kiesVloot(id: string | null): void }) {
   const { zicht, zetten, doe, antwoord, open, spel } = useBlad();
   const kan = kanHier(zetten);
+  /** Vakjes waar een schip van jou nu zijn verdedigingswerk kan neerzetten. */
+  const werkhier = new Set(zetten.flatMap((z) => (z.zet.soort === "plaats-werk" && !z.reden ? werkplek(zicht, z.zet.schip) : [])));
   const [bezig, zetReis] = useState<Reis | null>(null);
   const [stopt, zetStopt] = useState(false);
   const [keuzes, zetKeuzes] = useState<Beweging[]>([]);
@@ -81,11 +83,11 @@ export function Ruimte({ gekozen, kiesVloot }: { gekozen: string | null; kiesVlo
   };
 
   const vakje = (vak: number) => {
-    const { kaart, bezetter, ingenomen } = zicht.grid[vak]!;
+    const { kaart, bezetter, ingenomen, werk } = zicht.grid[vak]!;
     const hemel = kaart ? inhoud.hemellichamen.get(kaart)! : null;
     const doel = doelen.has(vak) || vakopties.has(vak);
     return (
-      <div key={vak} role="button" tabIndex={0} className={`cel ${hemel ? "" : "onbekend"} ${hemel?.soort === "safe haven" ? "haven" : ""} ${doel ? "doel" : ""} ${gekozenVak === vak ? "gekozen" : ""} ${zicht.gevecht?.vak === vak ? "gevecht" : ""}`} onClick={() => klik(vak)}>
+      <div key={vak} role="button" tabIndex={0} className={`cel ${hemel ? "" : "onbekend"} ${hemel?.soort === "safe haven" ? "haven" : ""} ${werkhier.has(vak) ? "kan" : ""} ${doel ? "doel" : ""} ${gekozenVak === vak ? "gekozen" : ""} ${zicht.gevecht?.vak === vak ? "gevecht" : ""}`} onClick={() => klik(vak)}>
         <svg className="lanes" viewBox="0 0 100 100" preserveAspectRatio="none">
           {RICHTINGEN.filter((r) => laneOpen(vak, r)).map((r) => {
             const buur = buren(vak).find((b) => b.richting === r);
@@ -101,6 +103,7 @@ export function Ruimte({ gekozen, kiesVloot }: { gekozen: string | null; kiesVlo
         )}
         <span className="rand">{ingenomen.filter((f) => f !== bezetter).map((f) => <i key={f} className="stip" style={{ background: HUIS[f]!.kleur }} title={`${huis(inhoud, f)} kreeg hier de VP al; telt niet als bezet`} />)}
           {zicht.havenrechten.filter((h) => h.vak === vak).map(({ speler }, i) => <i key={`h${i}`} className="havenmarker" style={{ background: HUIS[speler]!.kleur }} title={`Havenrechten: ${huis(inhoud, speler)} krijgt 2 geld als hier een vloot van een ander aankomt`}>2</i>)}
+          {werk && <i className="havenmarker" style={{ background: HUIS[bezetter!]!.kleur }} title={`Verdedigingswerk van ${huis(inhoud, bezetter)}: ${schipkort(werk)}${werk.schade > 0 ? `, ${werk.schade} schade` : ""}`}><Icoon naam="schild" maat={10} /></i>}
         </span>
         <Merk plek={`vak:${vak}`} />
         <span className="vloten">{zicht.vloten.filter((v) => v.vak === vak).map(fiche)}</span>
@@ -168,6 +171,8 @@ export function Ruimte({ gekozen, kiesVloot }: { gekozen: string | null; kiesVlo
     </div>
   );
 }
+
+const werkplek = (zicht: Zicht, schip: string) => zicht.vloten.filter((v) => v.schepen.some((s) => s.id === schip)).map((v) => v.vak);
 
 /** Een paar twinkelende sterren in laag 3, voor het beeld van Jupiter en Europa. */
 function Sterren() {

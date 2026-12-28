@@ -1,9 +1,9 @@
 import { useState, type ReactNode } from "react";
-import { PUBLIEKE_WERKEN as W } from "../../motor/src/biedfase.ts";
+import { PUBLIEKE_WERKEN as W, weigerBeurtzet } from "../../motor/src/biedfase.ts";
 import { BELONINGEN } from "../../motor/src/facties.ts";
 import { reach, vlootlimiet } from "../../motor/src/grid.ts";
 import { incentivebeloning } from "../../motor/src/incentives.ts";
-import type { MogelijkeZet, Zet } from "../../motor/src/index.ts";
+import type { MogelijkeZet, Vloot, Zet } from "../../motor/src/index.ts";
 import { Tafel } from "../../motor/src/tafel.ts";
 import { wetkaart } from "../../motor/src/wetkaarten.ts";
 import { tegelprijs } from "../../motor/src/wetten.ts";
@@ -12,7 +12,7 @@ import { kleur, useBlad } from "./Deel.tsx";
 import { beeld } from "./beelden.ts";
 import { Middelen, Sporen } from "./Huisbalk.tsx";
 import { voorwaarde } from "./Kolonie.tsx";
-import { doelplek, factienaam, huis, levering, openIncentive, plaatsnaam, plekken, schipkort, tegelnaam, vlootnaam, zettekst } from "./teksten.ts";
+import { doelplek, factienaam, fichenaam, huis, levering, openIncentive, plaatsnaam, plekken, schipkort, tegelnaam, vlootnaam, zettekst } from "./teksten.ts";
 
 type Werfzet = Extract<Zet, { soort: "scheepswerf" }>;
 
@@ -28,27 +28,45 @@ function Zetknop({ mogelijk: { zet, reden }, tekst }: { mogelijk: MogelijkeZet; 
 
 /** Bij de Scheepswerf kies je eerst de vloot en dan de schepen; anders wordt de lijst veel te lang. */
 function Scheepswerf({ zetten }: { zetten: MogelijkeZet[] }) {
-  const { zicht } = useBlad();
+  const { zicht, spel } = useBlad();
   const [gekozen, kies] = useState<string | null>(null);
+  const [werken, kiesWerken] = useState(0);
   const plek = ({ vloot, vak }: Werfzet) => `${vloot}:${vak}`;
   const mag = zetten.filter((z) => !z.reden);
+  // De motor noemt verdedigingswerken alleen los; samen met schepen stelt het bord de zet samen (motor-README).
+  const los = zetten.filter((z) => (z.zet as Werfzet).vloot === "geen");
+  const metWerk = los.some((z) => !z.reden);
   if (mag.length === 0) return <p className="zacht">Schepen kopen kan nu niet: {zetten[0]?.reden}</p>;
   const doelen = new Map(mag.map((z) => [plek(z.zet as Werfzet), z.zet as Werfzet]));
   const nu = gekozen && doelen.has(gekozen) ? gekozen : [...doelen.keys()][0]!;
+  const alleenWerken = doelen.get(nu)!.vloot === "geen";
+  const tafel = new Tafel(spel.staat, inhoud);
+  const lijst = mag
+    .filter((z) => plek(z.zet as Werfzet) === nu)
+    .map((z) => (metWerk && !alleenWerken && werken > 0 ? { ...z, zet: { ...(z.zet as Werfzet), werken } } : z))
+    .filter((z) => weigerBeurtzet(tafel, z.zet as Werfzet) === null);
   return (
     <>
       <h4>Schepen kopen voor</h4>
       <div className="keuzes">
         {[...doelen].map(([sleutel, { vloot, vak }]) => (
           <button key={sleutel} className={`klein ${sleutel === nu ? "gekozen" : ""}`} onClick={() => kies(sleutel)}>
-            {vloot === "nieuw" ? `Nieuwe vloot bij ${plaatsnaam(inhoud, zicht, vak)}` : vlootnaam(inhoud, zicht, vloot)}
+            {vloot === "geen" ? "Alleen verdedigingswerken" : vloot === "nieuw" ? `Nieuwe vloot bij ${plaatsnaam(inhoud, zicht, vak)}` : vlootnaam(inhoud, zicht, vloot)}
           </button>
         ))}
       </div>
-      {mag.filter((z) => plek(z.zet as Werfzet) === nu).map((z, i) => {
-        const { koop, terug } = z.zet as Werfzet;
-        return <Zetknop key={i} mogelijk={z} tekst={levering(zicht, koop, terug)} />;
+      {metWerk && !alleenWerken && (
+        <div className="keuzes">
+          Verdedigingswerken erbij:
+          {[0, 1, 2, 3].map((n) => <button key={n} className={`klein ${n === werken ? "gekozen" : ""}`} aria-pressed={n === werken} onClick={() => kiesWerken(n)}>{n}</button>)}
+        </div>
+      )}
+      {lijst.map((z, i) => {
+        const { koop, terug, werken: erbij } = z.zet as Werfzet;
+        return <Zetknop key={i} mogelijk={z} tekst={levering(zicht, koop, terug, erbij)} />;
       })}
+      {lijst.length === 0 && <p className="zacht">Zoveel verdedigingswerken kun je hier niet bij betalen.</p>}
+      {!metWerk && los[0] && <p className="zacht">Verdedigingswerken: {los[0].reden}.</p>}
     </>
   );
 }
@@ -139,6 +157,7 @@ function Bezit() {
   const groepen: [string, [id: string | null, tekst: string][]][] = [
     ["Personen", [...f.kaarten, ...f.bezoek.map((b) => b.kaart)].map((k) => [k, `${inhoud.ontwikkelingskaarten.get(k)!.naam}${f.getapt.includes(k) ? " (gebruikt)" : ""}`])],
     ["Engine", f.techniek.map((t) => [inhoud.techniek.get(t)!.tegel, `${tegelnaam(inhoud, inhoud.techniek.get(t)!.tegel)}: ${inhoud.techniek.get(t)!.tekst}`])],
+    ["Gesloten op je familiebord", f.fiches.map((x) => [null, x ? fichenaam(inhoud, x) : "Fiche"])],
     ["Geheime kaarten", f.verkenning.flatMap((v) => (v.kaart ? [[null, `${inhoud.hemellichamen.get(v.kaart)!.naam}, laag ${v.laag}`] as [null, string]] : []))],
     ["Onderschept", f.afgeluisterd ? [[f.afgeluisterd.factie, `${huis(inhoud, f.afgeluisterd.familie)} op ${factienaam(inhoud, f.afgeluisterd.factie)}: ${f.afgeluisterd.munten.join(" + ") || "niets"}`]] : []],
     ["Alleen voor jou te koop, met 2 geld korting", f.reserveringen.map((k) => [k, inhoud.ontwikkelingskaarten.get(k)!.naam])],
@@ -183,6 +202,9 @@ interface Beschrijving {
   /** Als de zetten niet gewoon bij de sleutel horen. */
   eigen?(z: MogelijkeZet): boolean;
 }
+/** Een zet met een schip uit deze vloten. */
+const opSchip = ({ zet }: MogelijkeZet, vloten: Vloot[], soorten: Zet["soort"][]) =>
+  soorten.includes(zet.soort) && "schip" in zet && vloten.some((v) => v.schepen.some((s) => s.id === zet.schip));
 const NEUTRAAL = "#2a5a6b";
 
 function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], tafel: Tafel): Beschrijving {
@@ -308,16 +330,18 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
       return { titel: "Eigen kaarten", tint: NEUTRAAL, inhoud: null };
     case "vak": {
       const vak = Number(id);
-      const { kaart: hemel, bezetter, ingenomen } = zicht.grid[vak]!;
+      const { kaart: hemel, bezetter, ingenomen, werk } = zicht.grid[vak]!;
       const aanDeRand = ingenomen.filter((f) => f !== bezetter);
       const rij = hemel ? rijen.hemel[hemel]! : null;
       return {
+        eigen: (z) => plekken(inhoud, z.zet).includes(sleutel) || opSchip(z, zicht.vloten.filter((v) => v.vak === vak), ["plaats-werk"]),
         titel: plaatsnaam(inhoud, zicht, vak)[0]!.toUpperCase() + plaatsnaam(inhoud, zicht, vak).slice(1),
         tint: "#34408a",
         inhoud: (
           <>
             {rij ? <><Regel kop="Opbrengst">{rij.links}</Regel><Regel kop="VP">{rij.vp}</Regel><Regel kop="Voor de pot">{rij.rechts === "—" ? "" : rij.rechts}</Regel></> : <p className="zacht">Hier ligt nog niets.</p>}
             {bezetter && <Regel kop="Bezet door">{huis(inhoud, bezetter)}</Regel>}
+            {werk && <Regel kop="Verdedigingswerk">{huis(inhoud, bezetter)}: aanval {werk.aanval}, verdediging {werk.verdediging}{werk.schade > 0 && `, ${werk.schade} schade`}. Wie hier eindigt, moet vechten.</Regel>}
             {aanDeRand.length > 0 && <Regel kop="Fiche aan de rand">{aanDeRand.map((f) => huis(inhoud, f)).join(", ")} (kreeg de VP al)</Regel>}
             {zicht.havenrechten.filter((h) => h.vak === vak).map(({ speler }, i) => <Regel key={i} kop="Havenrechten">{huis(inhoud, speler)} krijgt 2 geld van de bank als hier een vloot van een ander aankomt</Regel>)}
             {zicht.vloten.filter((v) => v.vak === vak).map((v) => <Regel key={v.id} kop={huis(inhoud, v.eigenaar)}>{v.schepen.map(schipkort).join(", ")}</Regel>)}
@@ -328,6 +352,7 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
     case "vloot": {
       const vloot = zicht.vloten.find((v) => v.id === id);
       return {
+        eigen: (z) => plekken(inhoud, z.zet).includes(sleutel) || opSchip(z, vloot ? [vloot] : [], ["plaats-werk", "laad-fiche"]),
         titel: vloot ? `${huis(inhoud, vloot.eigenaar)}, ${vlootnaam(inhoud, zicht, id!)}` : "Vloot",
         tint: vloot?.eigenaar ? HUIS[vloot.eigenaar]!.kleur : "#444",
         inhoud: (
@@ -357,6 +382,7 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
             <Regel kop="Startbonus">{rij.startbonus}</Regel>
             <Regel kop="Eenmalig">{rij.eenmalig_effect}</Regel>
             <Regel kop="Techniek">{f.techniek.map((t) => inhoud.techniek.get(t)!.tekst).join(" · ")}</Regel>
+            <Regel kop="Gesloten op het familiebord">{f.fiches.length > 0 && `${f.fiches.length} ${f.fiches.length === 1 ? "fiche" : "fiches"}`}</Regel>
             <Regel kop="Kaarten">{[...f.kaarten, ...f.bezoek.map((b) => b.kaart)].map((k) => inhoud.ontwikkelingskaarten.get(k)!.naam).join(", ")}</Regel>
             <Regel kop="Biedingen">{f.biedingen.map((b) => `${b.munt} op ${b.factie ? factienaam(inhoud, b.factie) : "een geheime factie"}`).join(", ")}</Regel>
           </>

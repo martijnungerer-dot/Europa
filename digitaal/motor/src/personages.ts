@@ -44,7 +44,6 @@ const MAX_VASTE_P = 3;
 const TARIEF = 2;
 
 const geefFiches = (level: number, aantal: number): Koop => ({
-  weiger: (tafel, speler) => (eigenSchepen(tafel, speler).some((x) => !x.fiche) ? null : "Je hebt geen schip zonder technologiefiche"),
   voer: (tafel, speler) => tafel.eerst({ doe: "gratis-fiche", speler, level, aantal }),
 });
 

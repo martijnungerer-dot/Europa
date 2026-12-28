@@ -172,7 +172,7 @@ export const EVENTSTAPPEN: { [D in Eventstap]: Afhandeling<StapVan<D>> } = {
   meteoor: {
     voer(tafel, { vloot: id }) {
       const vloot = vlootVan(tafel, id)!;
-      const opties = verdelingen(null, vloot, METEOORSCHADE);
+      const opties = verdelingen(null, vloot.schepen, METEOORSCHADE);
       if (vloot.eigenaar) return { speler: vloot.eigenaar, tekst: `De Meteorenstorm: verdeel ${METEOORSCHADE} schade over je schepen`, opties: opties.map((schade) => ({ schade })) };
       raak(tafel, id, opties[0]!);
     },

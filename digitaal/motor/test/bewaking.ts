@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Partij } from "../src/partij.ts";
 import type { Staat } from "../src/staat.ts";
-import { HALDEN, inhoud, LINDQVIST, MAREK, motor, ORSINI, SARRA, willekeurig } from "./hulp.ts";
+import { VERDEDIGINGSWERK } from "../src/techniek.ts";
+import { HALDEN, inhoud, leg, LINDQVIST, MAREK, motor, ORSINI, SARRA, vak, willekeurig } from "./hulp.ts";
 
 export const ALLE = [ORSINI, HALDEN, MAREK, LINDQVIST, SARRA];
 
@@ -43,7 +44,14 @@ function bewaakGrid(s: Staat): void {
   for (const v of s.vloten) {
     if (v.eigenaar && v.vak !== null && !onderweg.includes(v.id)) assert.ok(s.grid[v.vak]!.kaart, "er staat geen vloot op een leeg vakje");
   }
+  for (const eigenaar of s.beurtvolgorde) assert.ok(s.grid.filter((v) => v.werk && v.bezetter === eigenaar).length <= 2, "hooguit twee verdedigingswerken geplaatst");
+  const hervat = s.stappen.some((x) => x.doe === "hervat");
   s.grid.forEach((vak, i) => {
+    if (vak.werk) {
+      assert.ok(i >= 3 && vak.kaart && inhoud.hemellichamen.get(vak.kaart)!.soort === "hemellichaam" && vak.bezetter, "een verdedigingswerk staat op een bezet hemellichaam");
+      assert.ok(vak.werk.schade < vak.werk.verdediging, "een kapot verdedigingswerk blijft niet staan");
+      assert.ok(hervat || s.vloten.every((v) => v.vak !== i || v.eigenaar === vak.bezetter), "naast een verdedigingswerk ligt geen vloot van een ander");
+    }
     if (i < 3 || (vak.kaart && inhoud.hemellichamen.get(vak.kaart)!.soort === "safe haven")) return;
     assert.ok(s.vloten.filter((v) => v.vak === i).length <= 1, "vijandige vloten liggen nooit samen buiten een gevecht");
   });
@@ -52,8 +60,10 @@ function bewaakGrid(s: Staat): void {
 /** De regels van §9 en §10 die na elke zet moeten kloppen. */
 function bewaakTechniek(s: Staat): void {
   const n = s.beurtvolgorde.length;
-  const fiches = [...s.vloten.flatMap((v) => v.schepen), ...Object.values(s.families).flatMap((f) => f.werf)].flatMap((x) => x.fiche ?? []);
+  const opSchepen = [...s.vloten.flatMap((v) => v.schepen), ...Object.values(s.families).flatMap((f) => f.werf)].flatMap((x) => x.fiche ?? []);
+  const fiches = [...opSchepen, ...Object.values(s.families).flatMap((f) => f.fiches)];
   for (const t of inhoud.techniek.values()) {
+    if (t.id === VERDEDIGINGSWERK) continue;
     const weg = t.soort === "fiche" ? fiches.filter((x) => x === t.id).length : (s.verkocht[t.id] ?? 0);
     assert.ok(weg <= Math.max(1, n - t.level), `voorraad van ${t.id}`);
   }
@@ -102,8 +112,17 @@ export function vloten(van: number, tot: number): void {
         for (const f of Object.values(s.families)) {
           Object.assign(f, { geld: 200, materialen: 60 });
           Object.assign(f.sporen, { T: 6, D: 7, I: 8 });
+          f.techniek.push("IN-engineering-bay-l1:upgrade");
         }
         s.pot = 300;
+        // In de helft van de partijen zijn twee hemellichamen in laag 2 al bezet en bewaakt, zodat er ook tegen verdedigingswerken gevochten wordt.
+        const bewaakt = s.laagdecks["2"].filter((k) => inhoud.hemellichamen.get(k)!.soort === "hemellichaam").slice(0, 2 * (i % 2));
+        bewaakt.forEach((k, j) => {
+          const bezetter = s.beurtvolgorde[j]!;
+          leg(s, vak(2, 1 + 2 * j), k);
+          const werk = { id: `S${s.teller++}`, aanval: 1, verdediging: 3, schade: 0, fiche: null, drone: false };
+          Object.assign(s.grid[vak(2, 1 + 2 * j)]!, { bezetter, ingenomen: [bezetter], werk });
+        });
         // Elke familie begint met een paar kaarten die je omdraait, zodat ook die vaak aan bod komen.
         const kaarten = s.ontwikkelstapel.filter((k) => TAPKAARTEN.includes(k));
         s.ontwikkelstapel = s.ontwikkelstapel.filter((k) => !kaarten.includes(k));
@@ -115,7 +134,7 @@ export function vloten(van: number, tot: number): void {
       });
       for (const g of logboek) gezien.add(g.soort);
     }
-    for (const soort of ["ontdekking", "gevecht", "gesneuveld", "terugtocht", "claim", "inname", "bezetting", "safe-haven", "piraat", "landing", "verval", "incentive", "tap", "evacuatie", "op-bord", "blokje", "vertrek"]) {
+    for (const soort of ["ontdekking", "gevecht", "gesneuveld", "terugtocht", "claim", "inname", "bezetting", "safe-haven", "piraat", "landing", "verval", "incentive", "tap", "evacuatie", "op-bord", "blokje", "vertrek", "verdedigingswerk"]) {
       assert.ok(gezien.has(soort), `${soort} komt voor`);
     }
   });

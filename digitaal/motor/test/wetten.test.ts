@@ -370,3 +370,21 @@ test("wet 11 rechts: in elk laagdeck komt één Uitgeputte sector, die na het tr
   assert.ok(na.laagdecks["2"].includes("U2-01"));
   assert.equal(na.laagdecks["2"].length, s.laagdecks["2"].length);
 });
+
+test("wet 11 links: bij een inname in laag 2 of 3 zet je voor 1 P direct een verdedigingswerk neer, zonder schip of upgrade", () => {
+  const naam = "Menselijke arbeid voorop";
+  const klaar = (pas: (s: Staat) => void = () => {}) => tot(naarStatusfase(laatste((s) => {
+    wet(s, naam);
+    leg(s, vak(2, 1), "H2-01");
+    vloot(s, ORSINI, vak(2, 1), "2-1");
+    f(s, ORSINI).P = 2;
+    pas(s);
+  })), "werk-door-wet");
+  const s = klaar();
+  assert.deepEqual([s.vraag!.speler, s.vraag!.opties], [ORSINI, ["niet", "werk"]]);
+  assert.equal(antwoord(s, "niet").grid[vak(2, 1)]!.werk, null);
+  const na = antwoord(s, "werk");
+  assert.deepEqual([f(na, ORSINI).P, na.grid[vak(2, 1)]!.werk!.verdediging, na.vloten[0]!.schepen.length], [1, 3, 1]);
+  assert.notEqual(klaar((x) => (f(x, ORSINI).P = 0)).vraag?.soort, "werk-door-wet");
+  assert.notEqual(klaar((x) => (x.wetten.aangenomen = [])).vraag?.soort, "werk-door-wet");
+});

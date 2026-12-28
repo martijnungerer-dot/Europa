@@ -12,6 +12,7 @@ export function Vraag() {
   const { spel, zicht, antwoord, open } = useBlad();
   const { vraag, gevecht } = zicht;
   if (!vraag) return null;
+  const { werk, bezetter } = gevecht ? zicht.grid[gevecht.vak]! : { werk: null, bezetter: null };
   const gekozen = spel.concept?.soort === "antwoord" ? JSON.stringify(spel.concept.keuze) : null;
   const opGrid = !gevecht && vraag.opties.every((o) => typeof o === "object" && Object.keys(o).join() === "vak");
   const tafel = new Tafel(spel.staat, inhoud);
@@ -35,10 +36,10 @@ export function Vraag() {
       {gevecht && (
         <p className="gevechtregel">
           Gevecht bij {plaatsnaam(inhoud, zicht, gevecht.vak)}, ronde {gevecht.ronde}:{" "}
-          {[gevecht.aanvaller, gevecht.verdediger].map((id) => {
+          {[gevecht.aanvaller, ...(gevecht.verdediger ? [gevecht.verdediger] : [])].map((id) => {
             const vloot = zicht.vloten.find((v) => v.id === id);
             return vloot ? `${huis(inhoud, vloot.eigenaar)} (${vloot.schepen.map((s) => `${schipkort(s)}${s.schade > 0 ? `, ${s.schade} schade` : ""}`).join("; ")})` : "verslagen vloot";
-          }).join(" tegen ")}
+          }).concat(werk ? [`verdedigingswerk van ${huis(inhoud, bezetter)} (${schipkort(werk)}${werk.schade > 0 ? `, ${werk.schade} schade` : ""})`] : []).join(" tegen ")}
         </p>
       )}
       {opGrid ? <p>Klik een oplichtend vakje aan.</p> : <div className="antwoorden">

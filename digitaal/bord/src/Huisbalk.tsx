@@ -2,7 +2,7 @@ import { HANDLIMIET, TOP } from "../../motor/src/tafel.ts";
 import { achter, huisbeeld } from "./beelden.ts";
 import { CATEGORIE, HUIS, inhoud, rijen, SPOORKLEUR } from "./spel.ts";
 import { Icoon, kanHier, kleur, useBlad } from "./Deel.tsx";
-import { huis, SPOORNAAM } from "./teksten.ts";
+import { fichenaam, huis, SPOORNAAM } from "./teksten.ts";
 
 const SPOREN = ["G", "T", "D", "I"] as const;
 /** De eenmalige actie van elk huis in een paar woorden; de hele tekst staat in data/familieborden.csv. */
@@ -94,7 +94,7 @@ export function Huisbalk() {
   const engine = f.techniek.map((t): Stapelkaart => {
     const { tegel, tekst } = inhoud.techniek.get(t)!;
     return { id: tegel, naam: inhoud.tegels.get(tegel)!.naam, regel: tekst, tint: "#0f7f8c", kan: false };
-  });
+  }).concat(f.fiches.map((fiche): Stapelkaart => ({ id: "bezit", naam: "Fiche, gesloten", regel: fiche ? fichenaam(inhoud, fiche) : "", tint: "#5b6f8c", kan: kan.has("bezit") })));
   const gebruikt = f.gebruikt.includes("familiebord");
   const eenmaligKan = zetten.some((z) => !z.reden && z.zet.soort === "snelheid" && z.zet.bron === "familiebord");
   const extra = kan.has("huis");

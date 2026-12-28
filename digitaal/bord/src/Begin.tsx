@@ -3,10 +3,9 @@ import { HUIS, inhoud, rijen } from "./spel.ts";
 import { Icoon, kleur } from "./Deel.tsx";
 
 export const NOG_NIET = [
-  "Magistraat Corwin, en de wetsvariant Menselijke arbeid voorop: je kunt erop stemmen, maar zij doet nog niets",
+  "Magistraat Corwin",
   "De invloedskaarten: je ziet alleen hoeveel je er hebt",
   "Ruilen op een Safe Haven",
-  "Verdedigingswerken kopen en plaatsen",
   "Het koopeffect van zeven personages en een deel van de factie-acties; die staan in het logboek als \"voert de motor nog niet uit\"",
   "Het effect van 12 van de 38 eventkaarten; de kaart komt wel langs en legt geld in de pot",
   "De eenmalige actie van je huis, behalve die van Huis Marek",

@@ -150,7 +150,6 @@ export function treedInWerking(tafel: Tafel): void {
   if (!nieuw) return;
   const { naam, tekst } = wetkaart(nieuw.wet).varianten[nieuw.variant];
   tafel.meld("wet", `Vanaf nu geldt ${naam}: ${tekst}`);
-  if (naam === "Menselijke arbeid voorop") tafel.meldOpen(naam, tekst);
   if (naam !== "Volledige robotisering") return;
   for (const laag of ["2", "3"] as const) {
     const erbij = s.hemelWeg.filter((id) => tafel.inhoud.hemellichamen.get(id)!.wet && String(tafel.inhoud.hemellichamen.get(id)!.laag) === laag);

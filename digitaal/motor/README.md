@@ -25,6 +25,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 - **Staat.** De hele stand staat in één object dat je als JSON kunt opslaan. `motor.doe` geeft een nieuwe staat en laat de oude heel.
 - **Vraag.** Moet een speler iets kiezen buiten een gewone zet om (beurtvolgorde, factiebeloning, tegel kopen), dan staat dat in `staat.vraag` met alle geldige antwoorden.
 - **Route.** Een beweging kan onderweg schepen achterlaten en oppikken, met `route: [{ vak, mee }]`: op dat vakje vliegen alleen de schepen in `mee` verder. `motor.zetten` noemt alleen het vertrek met een deel van de vloot; langere routes stelt het scherm zelf samen en `motor.doe` keurt ze.
+- **Verdedigingswerk.** Kopen gaat met `werken` in de zet `scheepswerf`; `motor.zetten` noemt alleen kopen zonder schepen (`vloot: "geen"`), samen met schepen mag ook. Het gekochte werk komt in `familie.fiches` en gaat met `laad-fiche` op een schip. Geplaatst staat het in `grid[vak].werk`; het is van de bezetter en doet in een gevecht mee aan de kant van de verdediger. `gevecht.verdediger` is null als er geen vloot bij ligt.
 - **Zaad.** Hetzelfde zaad en dezelfde zetten geven altijd hetzelfde spel.
 - **Zicht.** Geef een scherm, computerspeler of server alleen `motor.zicht` en `partij.logboekVoor`, nooit de volle staat. Daarin zitten de geheime biedingen en de volgorde van de stapels.
 
@@ -45,18 +46,17 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 | Onderhoud en het hele Noodprotocol, met aanwijzen, beschermen en herstellen | §13 |
 | Tegels kopen in de statusfase, en bouwen met de pot door de winnaar van het Technisch Gilde | §5, §9 |
 | Deep Space: grid van 18 vakjes, laagdecks, Reach, vlootlimiet, Scheepswerf, bewegen over hyperlanes, schepen achterlaten en oppikken, ontdekken en kaarten draaien, non-kaarten | §11 |
+| Technologiefiches gesloten bewaren op het familiebord en op een schip leggen; verdedigingswerken kopen, meenemen, plaatsen en ermee vechten | §9, §10, §11 |
 | Gevechten: schade verdelen, terugtrekken, cascade, doorbraak, herstel | §11 |
 | Claims, inname, bezetting en de bonussen van laag 3; het familiefiche; Safe Havens met extra hoofdactie, die blijven liggen | §11, §12 |
 | Prospecteerders (ability en Verkenningsmissie), Deep Space Integratie, startschip en snelheid van Huis Marek | §4, §7, §11 |
-| Wetten: de agenda, de gesloten stemming met VP, en het effect van 32 van de 33 varianten; Juridisch Vetorecht, Agendazetter en het familiebord van Huis Sarra | §19, Bijlage A en B |
+| Wetten: de agenda, de gesloten stemming met VP, en het effect van alle 33 varianten; Juridisch Vetorecht, Agendazetter en het familiebord van Huis Sarra | §19, Bijlage A en B |
 | Eindtelling en gelijkspel | §2 |
 | Ongedaan maken binnen de beurt, opslaan en terugspelen | besluit K3b |
 
 ## Wat nog niet werkt
 
 - **Deep Space, de rest** (§11): ruilen op een Safe Haven, en tussenstops bij het doorreizen na een gewonnen gevecht, met Strategisch Commando of door In de Greep van Jupiter (een deel achterlaten bij vertrek en samengaan bij aankomst kan wel). Nog geen enkel effect in de motor voegt tijdens een gevecht een schip toe, dus de regel voor meer dan 3 schepen na een gevecht zit er nog niet in.
-- **Menselijke arbeid voorop** (wet 11, links): je kunt erop stemmen, maar de wet doet nog niets, omdat de motor het verdedigingswerk (§11) nog niet kent.
-- **Verdedigingswerk** (§11): kopen op de Scheepswerf, meenemen, plaatsen en ermee vechten kan nog niet.
 - **Personages.** Magistraat Corwin wacht op zijn nieuwe kaarttekst, zowel bij kopen als bij verval. Zeven andere koopeffecten zitten er nog niet in: Tinkerer, Vashti, Renn, Baret, Marktspeculant, Vance en Dahl.
 - **Kaartteksten.** Eenvoudige teksten ("+2 invloed", "Verlies 2 geld aan…") leest de motor zelf uit `data/`. Bijzondere teksten staan letterlijk in `src/personages.ts`, `src/techniek.ts` en `src/gebeurtenissen.ts`. Verandert zo'n tekst in `data/`, dan kent de motor hem niet meer en meldt een test dat. Van de versnellers werken er 13 van de 16, van de eventkaarten 35 van de 38 (niet: Handelskonvooi, Handelsdag en Rijke ader).
 - **De overige factie-acties en basis abilities**: de motor houdt bij wie ze heeft, maar voert ze niet uit. Wel klaar: de Corporatiekaart, Verkenningsmissie, Deep Space Integratie en de abilities van de Prospecteerders en de Denktank.
@@ -77,7 +77,7 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 10 | Liggen de tegels die in dit spel te koop zijn vanaf het begin open (§9)? | Ja, geloot bij de opzet |
 | 12 | Telt een vloot die je net in de Dokring koopt als aangekomen, zodat zij daar kan claimen zonder te bewegen (§11)? | Ja |
 | 14 | Geeft terugtrekken naar een Safe Haven ook de extra hoofdactie (§11)? | Nee |
-| 16 | Hoeveel technologiefiches van elke soort zijn er (§10)? En mag een gekocht fiche op elk eigen schip, waar het ook ligt? | N − level, minstens 1, net als bij upgrades; ja, op elk schip |
+| 16 | Hoeveel technologiefiches van elke soort zijn er (§10)? En mag een gekocht fiche op elk eigen schip, waar het ook ligt? | N − level, minstens 1, net als bij upgrades; ja, op elk schip. Een bewaard fiche alleen op een schip in de basis, de Dokring of op de Scheepswerf (§10) |
 | 17 | Geldt voor een aankoop op een tegel ook de D-voorwaarde van die tegel (§10)? | Nee, alleen de T-drempel van het level: 1, 3, 6 of 9 |
 | 18 | Wie zet in een gevechtsronde het eerst technologiefiches in (§10, §11)? | Eerst de aanvaller, dan de verdediger |
 | 19 | Decoy Suite geeft extra verdediging in één gevecht. Wat gebeurt er daarna met schade die het schip dan te veel heeft? | Die vervalt; het schip overleeft |

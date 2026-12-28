@@ -32,6 +32,7 @@ De indeling is die van het goedgekeurde bord: plekken en maten komen uit `ontwer
 - linksboven staan de wetten (akkoord 28-12-2026) en daaronder Publieke Werken (wens 28-12-2026), daarna de tegenstanders;
 - op Deep Space staan de knoppen Beurt beëindigen en Ongedaan maken ook rechtsonder, want daar is geen onderbalk;
 - klik je op je vloot, dan kies je in de groene balk welke schepen meevliegen en met `Tussenstop` waar je onderweg schepen achterlaat of oppikt; een `2` in een vakje is de marker van Havenrechten;
+- een schildje in een vakje is een verdedigingswerk; klik het vakje aan om er een te plaatsen. Fiches en werken die je bewaart, liggen in de stapel Engine, en van een ander zie je alleen het aantal;
 - een cijfer bij een vloot is het aantal schepen; vloten in de basis liggen naast de Dokring;
 - een gouden rand laat zien wat je nu kunt doen.
 

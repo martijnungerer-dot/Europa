@@ -35,7 +35,7 @@ export interface Doorlopend {
   /** Juridisch Vetorecht: zoveel stemkracht minder voor één variant. */
   vetorecht?: number;
 }
-export type Ficheactie = "stuwers" | "navigator" | "blokkade" | "drone" | "decoy" | "schild" | "torpedo" | "emp" | "noodschild";
+export type Ficheactie = "stuwers" | "navigator" | "blokkade" | "drone" | "decoy" | "schild" | "torpedo" | "emp" | "noodschild" | "verdedigingswerk";
 export type Werking = { soort: "doorlopend"; geeft: Doorlopend } | { soort: "fiche"; actie: Ficheactie; aantal: number };
 
 export interface Techniek {
@@ -101,9 +101,12 @@ const TEKSTEN: [RegExp, (getal: number, tweede: number, derde: number) => Werkin
 /** Fiches die een gevallen personage neerlegt; ze zijn niet te koop. De tekst staat in Bijlage C, niet in `data/`. */
 export const RICHTLASER = "OK-kapitein-generaal-osei:fiche";
 export const NOODSCHILD = "OK-veteraan-kade:fiche";
+/** Geen technologiefiche, maar het neemt op een schip en op het familiebord dezelfde plek in (§11). */
+export const VERDEDIGINGSWERK = "verdedigingswerk";
 export const LOSSE_FICHES: Techniek[] = [
   { id: RICHTLASER, tekst: "Richtlaser Eenmalig: +1 aanval in één gevechtsronde", werking: fiche("torpedo") },
   { id: NOODSCHILD, tekst: "Noodschild Eenmalig: negeer 1 schade", werking: fiche("noodschild") },
+  { id: VERDEDIGINGSWERK, tekst: "Verdedigingswerk 1-3", werking: fiche("verdedigingswerk") },
 ].map((x) => ({ ...x, soort: "fiche", tegel: "", level: 0, prijs: 0 }));
 
 export function leesTechniek(veld: string, soort: Techniek["soort"], tegel: string, level: number): Techniek[] {
@@ -146,12 +149,18 @@ export const eigenSchepen = (tafel: Tafel, speler: string): Schip[] => [
   ...tafel.familie(speler).werf,
 ];
 
+/** Legt een fiche op een eigen schip, of gesloten op het familiebord als `schip` null is (§10). */
+export function legFiche(tafel: Tafel, speler: string, fiche: string, schip: string | null): void {
+  if (schip === null) tafel.familie(speler).fiches.push(fiche);
+  else eigenSchepen(tafel, speler).find((x) => x.id === schip)!.fiche = fiche;
+}
+
 /** N − level, minstens 1 (§10). */
 export function voorraad(tafel: Tafel, techniek: Techniek): number {
   const begin = Math.max(1, tafel.staat.beurtvolgorde.length - techniek.level);
   // TESTAANNAME: het aantal fiches staat niet in §10; de motor rekent met dezelfde formule (README, vraag 16).
   const weg = techniek.soort === "fiche"
-    ? alleSchepen(tafel.staat).filter((x) => x.fiche === techniek.id).length
+    ? [...alleSchepen(tafel.staat).map((x) => x.fiche), ...Object.values(tafel.staat.families).flatMap((f) => f.fiches)].filter((x) => x === techniek.id).length
     : (tafel.staat.verkocht[techniek.id] ?? 0);
   return begin - weg;
 }

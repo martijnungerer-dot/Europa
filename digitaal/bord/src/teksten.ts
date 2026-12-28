@@ -22,6 +22,7 @@ const VASTE_KEUZES: Record<string, string> = {
   niet: "Niet doen",
   pas: "Passen",
   klaar: "Klaar",
+  werk: "Ja, voor 1 P",
   familiebord: "Ja, 1 extra stemkracht",
   houden: "Houden",
   rechtop: "Rechtop leggen",
@@ -70,7 +71,8 @@ export function vlootnaam(inhoud: Inhoud, stand: Stand, id: string): string {
 
 function schipnaam(stand: Stand, id: string): string {
   const gevonden = schipVan(stand, id);
-  if (!gevonden) return "schip";
+  // Bij het verdelen van schade kan ook het verdedigingswerk op het vakje een keuze zijn.
+  if (!gevonden) return stand.grid.some((v) => v.werk?.id === id) ? "het verdedigingswerk" : "schip";
   const { schip, vloot, nummer } = gevonden;
   const schade = schip.schade > 0 ? `, ${schip.schade} schade` : "";
   return `schip ${nummer} (${schipkort(schip)}${schade}) ${vloot ? `van vloot ${vlootnummer(stand, vloot)}` : "op de Scheepswerf"}`;
@@ -82,8 +84,8 @@ const tel = (delen: string[]) => {
   return [...aantal].map(([deel, n]) => `${n}× ${deel}`);
 };
 
-export function levering(stand: Stand, koop: string[], terug: string[]): string {
-  const delen = [...tel(koop).map((x) => `${x} nieuw`), ...terug.map((id) => `${schipnaam(stand, id)} terughalen`)];
+export function levering(stand: Stand, koop: string[], terug: string[], werken = 0): string {
+  const delen = [...tel(koop).map((x) => `${x} nieuw`), ...terug.map((id) => `${schipnaam(stand, id)} terughalen`), ...(werken > 0 ? [werken === 1 ? "1 verdedigingswerk" : `${werken} verdedigingswerken`] : [])];
   return opsomming(delen);
 }
 
@@ -112,6 +114,10 @@ export function techniektekst(inhoud: Inhoud, id: string): string {
   const t = inhoud.techniek.get(id)!;
   return `${TECHNIEKSOORT[t.soort]} L${t.level}: ${t.tekst}`;
 }
+
+/** Een technologiefiche of verdedigingswerk, zonder de soort en het level ervoor. */
+export const fichenaam = (inhoud: Inhoud, id: string) => inhoud.techniek.get(id)!.tekst;
+const fichedoel = (stand: Stand, isFiche: boolean, schip: string | null) => (!isFiche ? "" : schip ? `, op ${schipnaam(stand, schip)}` : ", gesloten op je familiebord");
 
 /** De versnellers van een missie op het bord. */
 const versneller = (inhoud: Inhoud, stand: Stand, nummer: number) => inhoud.missies.find((m) => m.id === stand.missie.id)!.versnellers[nummer]!;
@@ -164,13 +170,19 @@ export function zettekst(inhoud: Inhoud, stand: Stand, zet: Zet): string {
     case "dronehangar":
       return `Dronehangar: een extra 1-1 bij ${schipnaam(stand, zet.schip)}`;
     case "koop-techniek":
-      return `${techniektekst(inhoud, zet.techniek)}${zet.schip ? `, op ${schipnaam(stand, zet.schip)}` : ""}${zet.subactie ? " (als extra actie)" : ""}`;
+      return `${techniektekst(inhoud, zet.techniek)}${fichedoel(stand, inhoud.techniek.get(zet.techniek)!.soort === "fiche", zet.schip)}${zet.subactie ? " (als extra actie)" : ""}`;
     case "p-tegel":
       return `Gebruik ${tegelnaam(inhoud, zet.tegel)}`;
     case "snelheid":
       return `Deze beurt +1 snelheid, van ${zet.bron === "familiebord" ? "je familiebord" : factienaam(inhoud, zet.bron)}`;
+    case "laad-fiche":
+      return `Leg ${fichenaam(inhoud, zet.fiche)} op ${schipnaam(stand, zet.schip)}`;
+    case "plaats-werk": {
+      const { vloot } = schipVan(stand, zet.schip)!;
+      return `Zet het verdedigingswerk van ${schipnaam(stand, zet.schip)} op ${plaatsnaam(inhoud, stand, vloot!.vak)}`;
+    }
     case "scheepswerf":
-      return `Scheepswerf: ${levering(stand, zet.koop, zet.terug)}, naar ${werfdoel(inhoud, stand, zet.vloot, zet.vak)}`;
+      return `Scheepswerf: ${levering(stand, zet.koop, zet.terug, zet.werken)}${zet.vloot === "geen" ? ", op je familiebord" : `, naar ${werfdoel(inhoud, stand, zet.vloot, zet.vak)}`}`;
     case "verkenningsmissie":
       return `Verkenningsmissie: bekijk ${zet.missie.endsWith("2") ? "2 kaarten" : "1 kaart"} van laag ${zet.laag}`;
     case "incentive":
@@ -212,8 +224,8 @@ function keuzezin(inhoud: Inhoud, stand: Stand, keuze: Keuze): string {
     const tekst = `${techniektekst(inhoud, schip.fiche!)}, van ${schipnaam(stand, keuze.inzet)}`;
     return keuze.doel ? `${tekst}, op ${schipnaam(stand, keuze.doel)}` : tekst;
   }
-  if ("fiche" in keuze) return `${techniektekst(inhoud, keuze.fiche)}, op ${schipnaam(stand, keuze.schip)}`;
-  if ("schade" in keuze) return opsomming(Object.entries(keuze.schade).map(([id, n]) => `${n} schade op ${schipnaam(stand, id)}`));
+  if ("fiche" in keuze) return `${techniektekst(inhoud, keuze.fiche)}${fichedoel(stand, true, keuze.schip)}`;
+  if ("schade" in keuze) return opsomming(Object.entries(keuze.schade).map(([id, n]) => `${n} schade op ${schipnaam(stand, id)}`)) || "je vloot vangt alles op en negeert het";
   if ("munt" in keuze) return `munt van ${keuze.munt} van ${factienaam(inhoud, keuze.van)} naar ${factienaam(inhoud, keuze.naar)}`;
   if ("schip" in keuze) return `${schipkeuze(stand, keuze.schip)} naar ${werfdoel(inhoud, stand, keuze.vloot, keuze.vak)}`;
   if ("doel" in keuze) return `${keuze.doel === "basis" ? "terug naar de basis" : `naar ${plaatsnaam(inhoud, stand, keuze.doel)}`}, alleen met ${opsomming(keuze.mee.map((id) => schipnaam(stand, id)))}`;
@@ -277,6 +289,10 @@ export function plekken(inhoud: Inhoud, zet: Zet): string[] {
       return [zet.tegel];
     case "koop-techniek":
       return [inhoud.techniek.get(zet.techniek)!.tegel];
+    case "laad-fiche":
+      return ["bezit"];
+    case "plaats-werk":
+      return [`werk:${zet.schip}`];
     case "scheepswerf":
       return ["IN-scheepswerf-l1"];
     case "beweeg":
