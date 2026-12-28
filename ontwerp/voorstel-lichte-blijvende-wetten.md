@@ -211,7 +211,7 @@ De stembonussen zijn nog de oude. Ze horen bij de oude effecten en moeten bij de
 - **Bestuursstatuut** (wet 8): geldt per factie. Is er geen 2e plaats, dan gebeurt er bij Coalitiebestuur en Consultatierecht niets. Heeft de winnaar geen losse invloed, dan geeft hij niets.
 - **Quotum** (wet 9): telt voor de hele tafel samen, niet per familie.
 - **Gemeenschappelijke productie** (wet 10): de winnaar van het Technisch Gilde kiest wat de pot bouwt, zoveel tegels als de pot kan betalen (besloten 28-12-2026).
-- **Verdedigingswerk** (wet 11, nieuw): een vast schip van 1-3 op een hemellichaam waar je familiefiche ligt (gekozen door Martijn op 28-12-2026). Het vecht ook zonder je vloot en blijft tot het kapot is. Zie het [aparte voorstel](https://claude.ai/artifact/WVveH8YSXPw1hDMDdezVLX).
+- **Verdedigingswerk** (wet 11, nieuw): een 1-3 die een hemellichaam bewaakt (gekozen door Martijn op 28-12-2026). Het is geen vloot; normaal neemt een schip het mee in plaats van een tech. Deze wet zet het direct neer bij je inname. De regels komen in §11.
 - **Vloten tellen** (wet 6): alle vloten op het grid en in de basis, op het moment van het onderhoud.
 - **Uitgeputte sector** (wet 11): de kaarten blijven na het trekken in het deck, zoals nu. Ze gaan er niet meer uit, want de wet vervalt niet.
 
