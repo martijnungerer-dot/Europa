@@ -24,6 +24,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 
 - **Staat.** De hele stand staat in één object dat je als JSON kunt opslaan. `motor.doe` geeft een nieuwe staat en laat de oude heel.
 - **Vraag.** Moet een speler iets kiezen buiten een gewone zet om (beurtvolgorde, factiebeloning, tegel kopen), dan staat dat in `staat.vraag` met alle geldige antwoorden.
+- **Route.** Een beweging kan onderweg schepen achterlaten en oppikken, met `route: [{ vak, mee }]`: op dat vakje vliegen alleen de schepen in `mee` verder. `motor.zetten` noemt alleen het vertrek met een deel van de vloot; langere routes stelt het scherm zelf samen en `motor.doe` keurt ze.
 - **Zaad.** Hetzelfde zaad en dezelfde zetten geven altijd hetzelfde spel.
 - **Zicht.** Geef een scherm, computerspeler of server alleen `motor.zicht` en `partij.logboekVoor`, nooit de volle staat. Daarin zitten de geheime biedingen en de volgorde van de stapels.
 
@@ -42,7 +43,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 | Missie links en rechts, barometer | §8 |
 | Onderhoud en het hele Noodprotocol, met aanwijzen, beschermen en herstellen | §13 |
 | Tegels kopen in de statusfase | §5, §9 |
-| Deep Space: grid van 18 vakjes, laagdecks, Reach, vlootlimiet, Scheepswerf, bewegen over hyperlanes, ontdekken en kaarten draaien, non-kaarten | §11 |
+| Deep Space: grid van 18 vakjes, laagdecks, Reach, vlootlimiet, Scheepswerf, bewegen over hyperlanes, schepen achterlaten en oppikken, ontdekken en kaarten draaien, non-kaarten | §11 |
 | Gevechten: schade verdelen, terugtrekken, cascade, doorbraak, herstel | §11 |
 | Claims, inname, bezetting en de bonussen van laag 3; het familiefiche; Safe Havens met extra hoofdactie, die blijven liggen | §11, §12 |
 | Prospecteerders (ability en Verkenningsmissie), Deep Space Integratie, startschip en snelheid van Huis Marek | §4, §7, §11 |
@@ -51,7 +52,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 
 ## Wat nog niet werkt
 
-- **Deep Space, de rest** (§11): ruilen op een Safe Haven.
+- **Deep Space, de rest** (§11): ruilen op een Safe Haven, en tussenstops bij het doorreizen na een gewonnen gevecht of met Strategisch Commando (een deel achterlaten bij vertrek en samengaan bij aankomst kan wel). Nog geen enkel effect in de motor voegt tijdens een gevecht een schip toe, dus de regel voor meer dan 3 schepen na een gevecht zit er nog niet in.
 - **Vier tegels van level 3 en 4** (§9, Bijlage A): Academie, Kelpkoepel, De Grote Sluis en Getijdencentrale zijn te koop, maar hun actie is nog niet te gebruiken.
 - **Nieuwe Incentives** (§14, 28-12-2026): de motor werkt nog met de vrije inzet. Nog om te zetten: vaste prijs van 2 geld, beloning 2 tot 5, minstens 2 families, meteen terug na vervullen, weghalen alleen in stap 9, en de ultieme Incentive van 8 geld.
 - **Signaalonderschepping en Juridisch Vetorecht** (enginekaarten, §10): zie vraag 27; het vetorecht hoort bij de wetten.
@@ -67,7 +68,7 @@ De motor doet nooit alsof: een kaart of versneller waarvan hij het effect niet k
 
 ## Vragen voor Martijn
 
-Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze; dat is geen besluit. Vraag 1, 2, 11, 15, 33 en 36 zijn beantwoord en staan nu in §5, §7, §11 en Bijlage C.
+Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze; dat is geen besluit. Vraag 1, 2, 11, 13, 15, 33 en 36 zijn beantwoord en staan nu in §5, §7, §11 en Bijlage C.
 
 | Nr. | Vraag | Voorlopig in de motor |
 |---|---|---|
@@ -80,7 +81,6 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 9 | Welke koopvoorwaarde hebben de P-tegels? In `data/` staat alleen de voorwaarde om ze te gebruiken. | De gewone voorwaarde van het level (T ≥ 1 of T ≥ 3) |
 | 10 | Liggen de tegels die in dit spel te koop zijn vanaf het begin open (§9)? | Ja, geloot bij de opzet |
 | 12 | Telt een vloot die je net in de Dokring koopt als aangekomen, zodat zij daar kan claimen zonder te bewegen (§11)? | Ja |
-| 13 | Mag je een vloot splitsen in twee vloten, en mag je schepen wisselen tussen vloten in de basis (§11)? | Nee; een nieuwe vloot ontstaat alleen met schepen van de Scheepswerf, en wisselen kan alleen op het grid |
 | 14 | Geeft terugtrekken naar een Safe Haven ook de extra hoofdactie (§11)? | Nee |
 | 16 | Hoeveel technologiefiches van elke soort zijn er (§10)? En mag een gekocht fiche op elk eigen schip, waar het ook ligt? | N − level, minstens 1, net als bij upgrades; ja, op elk schip |
 | 17 | Geldt voor een aankoop op een tegel ook de D-voorwaarde van die tegel (§10)? | Nee, alleen de T-drempel van het level: 1, 3, 6 of 9 |

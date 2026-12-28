@@ -67,25 +67,52 @@ In elke beurt doet een speler naast zijn hoofdactie **één gridactie** (§6). D
 - **Bewegen of lanceren:** verplaats één vloot tot haar snelheid in stappen. Een lancering is een beweging vanuit de basis naar de Dokring.
 - **Schepen kopen:** koop bij de Scheepswerf tot 3 schepen voor één vloot (§9), en eventueel verdedigingswerken voor die vloot (zie Verdedigingswerk). De schepen komen altijd in de **Dokring**, ongeacht Reach. Er is geen limiet per biedfase.
 - **Schepen terughalen:** haal tot 3 schepen van de Scheepswerf terug, gratis, als er plaats voor is. Dit telt mee voor de 3 schepen per gridactie.
-- **Vloot wisselen:** schepen ruilen van vloot tussen twee eigen vloten op **aangrenzende vakken**, of op hetzelfde vak in de Dokring.
 
-**Eigen vloten op één vak.** Twee eigen vloten mogen alleen in de Dokring op hetzelfde vak staan.
+GEWIJZIGD (28-12-2026, Martijn via de keuzepagina): *"Vloot wisselen" is geen gridactie meer. Schepen gaan nu van vloot naar vloot door te bewegen (zie Schepen achterlaten en oppikken).*
+
+**Eigen vloten op één vak.** In laag 2 en 3 zijn je schepen op één vakje altijd samen **één vloot** van hooguit 3. In de Dokring en in je basis mogen eigen vloten ook los naast elkaar staan.
 
 ## Snelheid en bewegen
 
-- **Snelheid geldt per vloot. De basissnelheid is 1.** Het traagste schip bepaalt de snelheid van de vloot. Snelheidsupgrades (Snelle Reactieprotocollen, InterJovian Motion Systems L1–L3) geven elk +1 voor al je vloten en stapelen: met alle drie is de snelheid maximaal 4. Tijdelijke bonussen (bijvoorbeeld de Prospecteerders) komen daar bovenop.
+- **Snelheid geldt per vloot. De basissnelheid is 1.** Snelheidsupgrades (Snelle Reactieprotocollen, InterJovian Motion Systems L1–L3) geven elk +1 voor al je vloten en stapelen: met alle drie is de snelheid maximaal 4. Tijdelijke bonussen (bijvoorbeeld de Prospecteerders) komen daar bovenop.
 - Een vloot beweegt via actieve hyperlanes. Elk vakje heeft maximaal **8 verbindingen**: links, rechts, boven, onder en de vier diagonalen. Dat geldt binnen een laag en over de grens tussen twee lagen: de bovenste rij van een laag grenst aan de onderste rij van de volgende.
 - Elke hemellichaamkaart toont welke hyperlanes actief zijn: **Dokring altijd alle 8**, **laag 2: 5–8**, **laag 3: 1–8**. Twee vakjes zijn alleen verbonden als **beide kaarten** een aansluitende hyperlane tonen. **Lege vakjes** hebben alle 8 open: je mag erdoorheen vliegen.
+- **Eigen vloten en fiches houden je niet tegen.** Je vliegt langs je eigen vloten en langs een hemellichaam waar alleen een fiche of verdedigingswerk van een ander ligt. Eindig je bij een verdedigingswerk van een ander, dan vecht je wel (zie Verdedigingswerk).
+- **Alleen waar je eindigt, gebeurt iets.** Vlieg je langs een Safe Haven, dan krijg je geen extra hoofdactie. Vlieg je langs een leeg vakje, dan ontdek je niets.
 - **Geen vloot op een leeg vakje.** GEWIJZIGD (27-12-2026, Martijn via chat): *eerder mocht een vloot op een leeg vakje eindigen en daar blijven staan.* Je beweging mag alleen op een leeg vakje eindigen als je daar een kaart ontdekt. Is het maximum van de laag bereikt of het laagdeck leeg, dan vlieg je er alleen doorheen.
 - **Ontdekken:** eindigt je beweging op een leeg vakje, dan trek je als onderdeel van dezelfde gridactie de bovenste kaart van het laagdeck van die rij en leg je haar daar. Je vloot is direct aanwezig.
 - **Non-kaart getrokken.** GEWIJZIGD (27-12-2026, Martijn via chat): *eerder bleef de vloot op het lege vakje staan.* Handel eerst de non-kaart af. Daarna gaat je vloot meteen naar een **aangrenzend vakje met een hemellichaam** naar keuze: terug of juist verder. Ligt daar een vloot van een ander, dan volgt een gevecht. De uitwerking hieronder is van Claude. TESTBASELINE.
-  - Deze stap is gratis en kan ook als je snelheid op is. Hyperlanes en Reach gelden gewoon, en een vakje met een eigen vloot in laag 2 of 3 mag niet. Daarna is de beweging voorbij.
+  - Deze stap is gratis en kan ook als je snelheid op is. Hyperlanes en Reach gelden gewoon, en een vakje met een eigen vloot mag als jullie samen hooguit 3 schepen zijn. Daarna is de beweging voorbij.
   - Een vakje in de **Dokring** en een **Safe Haven** tellen mee. Daar wordt niet gevochten. Een Safe Haven geeft de extra hoofdactie, behalve als je beweging daar begon.
   - Ligt er een **piratenschip** op het hemellichaam, dan vecht je daartegen.
   - Is er geen vakje waar je heen kunt, dan gaat de vloot terug naar waar haar beweging begon.
   - Legt een vallend personage intussen een kaart op het vakje, dan blijft je vloot daar.
 - **Piratenschip op een leeg vakje.** Een piratenschip mag er wel liggen (Bijlage C), en je mag er eindigen om het aan te vallen. Win je en blijf je, dan ontdek je er een kaart. Kan dat niet, dan gaat je vloot door zoals bij een non-kaart.
 - **Blokkades:** een vak met vijandelijke schepen kan niet worden gepasseerd, behalve in de Dokring, op een Safe Haven en met effecten zoals de Whisperdrive. Je mag er wel je beweging eindigen om aan te vallen.
+
+## Schepen achterlaten en oppikken
+
+**GEWIJZIGD (28-12-2026, Martijn via de keuzepagina):** *eerder kon je alleen schepen ruilen tussen twee vloten naast elkaar, als aparte gridactie.* TESTBASELINE.
+
+Tijdens een beweging mag je op elk vakje waar je vloot komt, ook waar ze vertrekt:
+
+- **Schepen achterlaten.** Ze vormen daar een eigen vloot. Dat mag op meer dan één vakje, zodat uit één vloot meer vloten ontstaan.
+- **Eigen schepen oppikken.** Ze gaan bij de vloot en vliegen mee met de **stappen die de bewegende vloot nog over heeft**. Dat mag ook op meer dan één vakje, zodat drie vloten er één kunnen worden.
+
+Daarbij geldt:
+
+- **Hooguit 3 schepen.** Een vloot vliegt nooit met meer dan 3 schepen, en je mag alleen bij een eigen vloot eindigen als jullie samen hooguit 3 schepen zijn. In de Dokring en in je basis mag je er wel los naast gaan staan.
+- **Je vlootlimiet blijft gelden.** Stopt je beweging, ook voor een gevecht, dan heb je niet meer vloten dan je mag hebben. Zat je al boven je limiet, dan mogen het er niet meer worden.
+
+De uitwerking hieronder is van Claude:
+
+- Op een leeg vakje, of in laag 2 of 3 op een vakje met een vloot of verdedigingswerk van een ander, kun je niets achterlaten. Op een Safe Haven kan het wel.
+- Schepen die je onderweg op een Safe Haven achterlaat, geven geen extra hoofdactie. Alleen de vloot die er haar beweging eindigt, doet dat.
+- Er vliegt altijd minstens één schip van de bewegende vloot zelf verder. Je kunt de stappen dus niet doorgeven aan een andere vloot.
+- Schade, technologiefiches en meegenomen verdedigingswerken blijven bij hun schip. Alleen een schip dat bij het begin van de beweging vertrekt, kan zijn technologiefiche ervoor inzetten.
+- Win je een gevecht en reis je door, dan mag je op dat vakje ook schepen achterlaten.
+
+**Voorbeeld.** Een vloot van 3 schepen met snelheid 2 vliegt van de Dokring naar laag 2. Op het eerste hemellichaam laat zij 1 schip achter, met de andere 2 vliegt zij door naar het volgende. Dat zijn nu twee vloten, dus dit kan vanaf I ≥ 3 en D ≥ 2.
 
 ## Gevechten
 
@@ -100,9 +127,13 @@ Een gevecht ontstaat **direct in de biedfase** zodra een vloot haar beweging ein
 5. **Aan het einde van de ronde** sneuvelt elk schip met schade gelijk aan of hoger dan zijn **verdediging**.
 6. Krijgt niemand schade, dan stopt het gevecht (zie hieronder). **Doodt de aanvaller geen enkel schip, dan trekt hij terug.** Anders zegt eerst de aanvaller of hij terugtrekt; **trekt hij terug, dan eindigt het gevecht** en blijft de verdediger staan. Blijft de aanvaller, dan zegt de verdediger of hij terugtrekt. Trekt niemand terug, dan volgt een nieuwe ronde.
 
-**Niemand raakt iemand.** GEWIJZIGD (27-12-2026, Martijn via chat). Krijgt in een gevechtsronde geen enkel schip schade, dan houdt de verdediger stand: het gevecht stopt en de aanvallende vloot gaat terug naar het vakje waar ze vandaan kwam, of naar haar basis als ze daarvandaan kwam. Kwam ze van een leeg vakje, bijvoorbeeld na een non-kaart, dan gaat ze terug naar waar haar beweging begon. Ligt er op dat vakje intussen een vijandelijke vloot die het blokkeert, of is het leeg, dan gaat ze ook naar haar basis. Dit is geen beweging: een Safe Haven geeft er geen extra hoofdactie voor. Schade uit eerdere rondes blijft liggen. Dit kan bijvoorbeeld gebeuren tussen twee 1-2's met Reactive Armor. *Eerder op deze dag: de aanvaller ging naar zijn basis, en alleen als hij niet kon terugtrekken.*
+**Niemand raakt iemand.** GEWIJZIGD (27-12-2026, Martijn via chat). Krijgt in een gevechtsronde geen enkel schip schade, dan houdt de verdediger stand: het gevecht stopt en de aanvallende vloot gaat terug naar het vakje waar ze vandaan kwam, of naar haar basis als ze daarvandaan kwam. Kwam ze van een leeg vakje, bijvoorbeeld na een non-kaart, dan gaat ze terug naar waar haar beweging begon. Ligt daar een eigen vloot, dan gaan ze samen. Ligt er op dat vakje intussen een vijandelijke vloot die het blokkeert, is het leeg, of zijn het samen meer dan 3 schepen, dan gaat ze ook naar haar basis. Dit is geen beweging: een Safe Haven geeft er geen extra hoofdactie voor. Schade uit eerdere rondes blijft liggen. Dit kan bijvoorbeeld gebeuren tussen twee 1-2's met Reactive Armor. *Eerder op deze dag: de aanvaller ging naar zijn basis, en alleen als hij niet kon terugtrekken.*
 
 Het gevecht eindigt als een kant geen schepen meer heeft of terugtrekt. **Sneuvelen beide vloten in dezelfde ronde, dan blijft het vak leeg** en heeft niemand er een claimpositie. Streefdoel: een gevecht duurt hooguit 2 rondes. TESTBASELINE — of dat lukt, moet uit playtesting blijken.
+
+**Wie vecht mee.** GEWIJZIGD (28-12-2026, Martijn via de keuzepagina). Alleen de twee vloten op het vakje vechten, met een verdedigingswerk dat er staat. Een schip op een ander vakje vecht niet mee, tenzij een technologie, invloedskaart, ontwikkelingskaart of ander effect dat zegt.
+
+**Een schip erbij tijdens het gevecht.** GEWIJZIGD (28-12-2026, Martijn via de keuzepagina). Voegt een effect tijdens een gevecht een schip toe, dan mag je vloot zolang het gevecht duurt groter zijn dan 3 schepen, tenzij het effect zelf plaats in de vloot vraagt (Dronehangar). Heb je na het gevecht nog meer dan 3 schepen, dan gaan er schepen naar jouw keuze kapot tot je er 3 hebt. Alleen een effect dat een schip laat bewegen, kan dat voorkomen; een gewone beweging of terugtocht niet.
 
 **Voorbeeld.** De aanvaller heeft 2-1 en 2-2 (aanval 4); de verdediger heeft twee keer 1-2 (aanval 2). De verdediger krijgt 4 schade: beide 1-2's sneuvelen (2 + 2). De aanvaller krijgt 2 schade en kiest: 1 op de 2-1 (sneuvelt) en 1 op de 2-2 (overleeft met 1 schade). De aanvaller wint met een 2-2 die 1 schade draagt.
 
@@ -116,7 +147,7 @@ Het gevecht eindigt als een kant geen schepen meer heeft of terugtrekt. **Sneuve
 
 De overlevende schepen van een terugtrekkende vloot blijven als vloot bijeen, tenzij een effect splitsing toestaat. Terugtrekken kost geen extra schip; schade die al op de schepen ligt, blijft liggen.
 
-**Hoe ver.** De vloot trekt terug met **hooguit haar snelheid** in stappen. Elke stap gaat naar een aangrenzend vak in de **rij eronder**, de richting van de Dokring (recht of diagonaal). Dat vak kan in dezelfde laag liggen of in de laag eronder; vanaf de onderste rij van laag 2 komt de vloot in de Dokring. De terugtrekkende speler kiest de route en waar hij stopt.
+**Hoe ver.** De vloot trekt terug met **hooguit haar snelheid** in stappen. Elke stap gaat naar een aangrenzend vak in de **rij eronder**, de richting van de Dokring (recht of diagonaal). Dat vak kan in dezelfde laag liggen of in de laag eronder; vanaf de onderste rij van laag 2 komt de vloot in de Dokring. De terugtrekkende speler kiest de route en waar hij stopt. Hij mag bij een eigen vloot stoppen als zij samen hooguit 3 schepen zijn; onderweg achterlaten of oppikken kan niet.
 
 **Alleen via ontdekte vakjes.** Elk vak op de route moet een kaart hebben, en elke stap volgt een actieve hyperlane tussen beide kaarten, zoals bij gewoon bewegen. Een leeg vakje is geen weg terug, ook al staan daar alle 8 hyperlanes open. De Dokring heeft altijd kaarten met alle 8 hyperlanes open.
 
@@ -126,7 +157,7 @@ De overlevende schepen van een terugtrekkende vloot blijven als vloot bijeen, te
 
 ## Schade en herstel
 
-- Schade blijft op een schip liggen tot de volgende generatie en verdwijnt in statusfase stap 9. Schade wordt bijgehouden met **schademarkers** naast of onder het beschadigde schip, zodat zichtbaar blijft welk schip schade heeft, ook bij bewegen en wisselen.
+- Schade blijft op een schip liggen tot de volgende generatie en verdwijnt in statusfase stap 9. Schade wordt bijgehouden met **schademarkers** naast of onder het beschadigde schip, zodat zichtbaar blijft welk schip schade heeft, ook bij bewegen, achterlaten en oppikken.
 - **Herstel in de basis:** een vloot in de basis herstelt vanzelf **één schip per beurt** volledig. Dit kost geen actie.
 - **Herstel op de Scheepswerf:** een schip dat één beurt op de Scheepswerf ligt, is volledig hersteld.
 - Techs en ontwikkelingskaarten kunnen ook herstel geven.
