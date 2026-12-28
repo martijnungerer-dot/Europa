@@ -29,7 +29,7 @@ Ook de oude aankooptekst van Rechter Sebe is vervangen: "Blokkeer voor deze gene
 
 ## Safe Havens (tot 27-12-2026)
 
-Sinds 27-12-2026 hebben Safe Havens geen verval meer: ze blijven liggen tot de tafel ze samen afkoopt (§11). Dit stond er:
+Sinds 27-12-2026 hebben Safe Havens geen verval meer: ze blijven liggen (§11). Sinds 28-12-2026 kan de tafel ze ook niet meer afkopen; de bedragen waren 4 geld (Mneme), 3 (Eukelade, Hermippe en Aitne), 6 (Kalyke) en 5 (Herse). Dit stond er:
 
 | **Safe Haven** | **Soort** | **Oud verval** |
 |---|---|---|

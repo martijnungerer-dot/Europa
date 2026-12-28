@@ -292,18 +292,9 @@ function claimLaag(tafel: Tafel, plek: number): void {
   if (kaart.bonus) for (let i = 0; i <= som(tafel, speler, "laag3Bonus"); i++) geefBonus(tafel, speler, kaart.bonus);
 }
 
-/** De Safe Haven gaat weg; op een leeg vakje staat geen vloot, dus alle vloten gaan naar de basis (§11). */
-function ruimSafeHaven(tafel: Tafel, plek: number): void {
-  const s = tafel.staat;
-  s.hemelWeg.push(s.grid[plek]!.kaart!);
-  s.grid[plek] = leegVak();
-  // Een piratenschip heeft geen basis: het blijft liggen.
-  for (const vloot of s.vloten) if (vloot.eigenaar && vloot.vak === plek) verplaats(tafel, vloot, "basis");
-}
-
 type Ruimtestap =
   | "aankomst" | "ontdek" | "uitwijk" | "leg-kaart" | "gevechtsronde" | "gevechtsinzet" | "treffen" | "commando" | "schade" | "ronde-einde" | "terugtocht" | "doorbraak" | "schip" | "evacuatie" | "berging"
-  | "verkenning" | "vloot-weg" | "deep-space" | "safe-havens" | "toezegging" | "terugkeer";
+  | "verkenning" | "vloot-weg" | "deep-space" | "terugkeer";
 
 export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
   aankomst: {
@@ -585,37 +576,6 @@ export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
         if (laagVan(vak) === 1) claimDokring(tafel, vak);
         else claimLaag(tafel, vak);
       });
-    },
-  },
-  "safe-havens": {
-    voer(tafel) {
-      const { grid, beurtvolgorde } = tafel.staat;
-      const havens = [...grid.keys()].filter((vak) => laagVan(vak) > 1 && isSafeHaven(tafel, vak));
-      tafel.eerst(...havens.map((vak): Stap => ({ doe: "toezegging", vak, wachtend: beurtvolgorde, toegezegd: {} })));
-    },
-  },
-  toezegging: {
-    voer(tafel, { vak, wachtend, toegezegd }) {
-      const { naam, afkoop } = kaartOp(tafel, vak)!;
-      const rest = afkoop - Object.values(toegezegd).reduce((som, n) => som + n, 0);
-      if (rest === 0) {
-        for (const [speler, geld] of Object.entries(toegezegd)) tafel.familie(speler).geld -= geld;
-        tafel.staat.pot += afkoop;
-        tafel.meld("safe-haven", `De tafel koopt ${naam} af voor ${afkoop} geld aan de pot`);
-        return ruimSafeHaven(tafel, vak);
-      }
-      const speler = wachtend[0];
-      if (!speler) return; // Niet genoeg: niemand betaalt en de Safe Haven blijft liggen.
-      const hoogste = Math.min(rest, tafel.familie(speler).geld);
-      return {
-        speler,
-        tekst: `Koopt de tafel ${naam} af? Nog ${rest} geld nodig; hoeveel zeg je toe?`,
-        opties: [...Array(hoogste + 1).keys()].map((geld) => ({ geld })),
-      };
-    },
-    antwoord(tafel, stap, keuze, speler) {
-      const { geld } = keuze as { geld: number };
-      tafel.eerst({ ...stap, wachtend: stap.wachtend.slice(1), toegezegd: { ...stap.toegezegd, [speler]: geld } });
     },
   },
   terugkeer: {

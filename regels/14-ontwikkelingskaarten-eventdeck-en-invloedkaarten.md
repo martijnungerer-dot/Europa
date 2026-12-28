@@ -161,32 +161,43 @@ TESTBASELINE (15-12-2026) — Het eventdeck groeit mee met de kolonie. De kaarte
 Te meten in de playtest: of de dekking van 80–90% van het onderhoud bij een gemiddelde tafel blijft kloppen (§12), en of het tekort vanaf generatie 3 spannend blijft zonder dat tafels die veel investeren structureel onderlopen.
 
 ## I — Incentives
-GEWIJZIGD — Het I-spoor maakt gewenste bordacties aantrekkelijk voor andere families. De speler plaatst een openbare Incentivemarkering, legt eigen geld in en bepaalt welke andere families mogen meedoen. Deelname is vrijwillig; een Incentive neemt geen actie of kans van een andere speler over.
+GEWIJZIGD (28-12-2026, Martijn via chat) — Het I-spoor maakt gewenste bordacties aantrekkelijk voor andere families. De speler legt een openbare Incentivemarkering bij een actie, betaalt daarvoor een vaste prijs aan de bank en bepaalt welke andere families mogen meedoen. Wie de actie uitvoert, krijgt een beloning uit de bank. Deelname is vrijwillig; een Incentive neemt geen actie of kans van een andere speler over. Dit vervangt de vrije inzet met een bonus erbovenop.
 
-| **Onderdeel** | **Huidige regel**                                                                                                                                                                            |
-|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Plaatsen      | Gratis, op ieder moment tijdens je eigen beurt, in elke fase; ook tijdens de statusfase. Geen eerste-beurtregel, passende hoofdactie of afwachten van eerdere vervulling vereist.            |
+| **Onderdeel** | **Gewone Incentive** | **Ultieme Incentive** |
+|---------------|----------------------|-----------------------|
+| Prijs         | 2 geld aan de bank   | 8 geld aan de bank    |
+| Beloning voor de uitvoerder | 2, 3, 4 of 5 geld uit de bank, volgens de drempel van de plaatser. Dit is het hele bedrag; de betaalde 2 geld komt er niet bij. | 1 stap op een ontwikkelingsspoor (G, T, D of I) naar keuze van de uitvoerder; geen geld. |
+| Beschikbaar   | Vanaf de eerste drempel | Vanaf de tweede drempel |
+| Hoe vaak      | Zolang je een markering in je voorraad hebt | Eén keer per generatie plaatsen |
+
+Voor beide soorten geldt:
+
+| **Onderdeel** | **Regel** |
+|---------------|-----------|
+| Plaatsen      | Op ieder moment tijdens je eigen beurt, in elke fase; ook tijdens de statusfase. Het kost geen hoofdactie. |
 | Doel          | Eén specifieke actie op het gezamenlijke bord: infrastructuur, openbare ontwikkelingslijn, missie links/rechts, factie of Deep Space. Geen actie op een persoonlijke kaart van een andere familie. |
-| Deelnemers    | De plaatser wijst één, meerdere of alle andere families aan. Alleen die families kunnen het contract innen; deelname is vrijwillig.                                                          |
-| Inzet         | Minstens 1 geld. Inzet 0 is verboden. Een bovengrens is nog niet vastgesteld.                                                                                                                |
-| Vervullen     | Een toegelaten familie voert de gevraagde actie uit volgens de normale kosten en voorwaarden en krijgt de inzet plus de kaartbonus. Basis: inzet +2, dus inzet 3 betaalt 5.                  |
-| Risico        | Bij niet vervullen is de plaatser zijn inzet kwijt. De plaatser krijgt niet automatisch een extra beloning; zijn winst is de uitgelokte bordactie.                                           |
-| Capaciteit    | Een maximum per generatie en tegelijk open. Afhandelen geeft geen nieuw plaatsingsrecht boven het generatiemaximum. Meerdere toegestane Incentives mogen tegelijk liggen.                    |
-| Voorraad      | Openbare markeringen, geen persoonlijke handkaarten en geen schaarste. Een gebrek aan fysieke kaarten beperkt het systeem niet.                                                              |
+| Deelnemers    | De plaatser laat minstens 2 andere families toe; zij leggen hun marker op de Incentive. Een familie zonder marker is uitgesloten. |
+| Vervullen     | De eerste toegelaten familie die de gevraagde actie uitvoert, volgens de normale kosten en voorwaarden, krijgt direct de beloning. |
+| Terugkrijgen  | Een vervulde Incentive gaat meteen terug naar de voorraad van de plaatser. Een gewone mag hij in zijn volgende beurt opnieuw plaatsen, ook in dezelfde generatie. |
+| Weghalen      | Een Incentive vervalt niet. De plaatser mag een onvervulde Incentive alleen in statusfase stap 9 weghalen. Hij krijgt zijn geld niet terug. |
 
-## I-groei en afhandeling
-| **Incentivedrempel** | **Maximum per generatie en tegelijk open** | **Beste beschikbare kwaliteit** |
-|----------------------|--------------------------------------------|---------------------------------|
-| 1                    | 1                                          | Inzet +2                        |
-| 2                    | 2                                          | Inzet +3                        |
-| 3                    | 3                                          | Inzet +4                        |
-| 4                    | 4                                          | Inzet +5                        |
+## I-groei en drempels
+| **Drempel** | **I-spoor** | **Gewone Incentives in je voorraad** | **Beloning van een gewone** | **Ultieme Incentive** |
+|-------------|-------------|--------------------------------------|-----------------------------|-----------------------|
+| 1           | I ≥ 1       | 1                                    | 2 geld                      | Nee                   |
+| 2           | I ≥ 4       | 1                                    | 3 geld                      | Ja                    |
+| 3           | I ≥ 7       | 2                                    | 4 geld                      | Ja                    |
+| 4           | I ≥ 10      | 3                                    | 5 geld                      | Ja                    |
 
-Iedere bereikte drempel vervangt de lagere kwaliteit: een familie hoeft geen slechtere bonuskwaliteit te gebruiken. De markeringen zijn publiek en niet schaars. De vier drempels worden later over het beoogde I-spoor van maximaal ongeveer 10 verdeeld; dat is kalibratie van de spoorlengte, geen open vraag over bonuskwaliteit of capaciteit.
+Het totaal is gelijk aan de drempel: op drempel 2 heb je er 2, één gewone en één ultieme. De voorraad is het maximum dat je tegelijk open kunt hebben. Er is geen maximum per generatie meer voor gewone Incentives: ze mogen altijd allemaal worden ingezet, en een vervulde mag meteen weer mee.
 
-BESLOTEN (14-12-2026, via chat) — Contracten vervallen niet: een Incentive blijft liggen tot hij is afgehandeld of door de eigenaar wordt weggehaald. De eigenaar mag zijn eigen contract altijd verwijderen om een nieuw contract te kunnen plaatsen. Het maximum per generatie en het maximum tegelijk open (zie tabel) ruimen contracten vanzelf op; er is geen vervaldatum. Het plaatsingsrecht per generatie wordt in statusfase stap 9 hersteld.
+TESTBASELINE (28-12-2026, uitwerking van Claude) —
+- De aantallen op drempel 3 en 4 volgen uit wat Martijn voor drempel 2 koos; hij heeft ze niet apart genoemd.
+- De beloning ligt vast bij het plaatsen: de hoogste drempel die de plaatser dan heeft bereikt, staat op de markering en verandert niet meer (zoals op 15-12-2026).
+- De ultieme Incentive komt na vervullen ook meteen terug, maar mag pas in de volgende generatie weer worden geplaatst. Ligt hij nog open, dan is er geen tweede.
+- Staat de uitvoerder al aan het einde van een spoor, dan kiest hij een ander spoor.
 
-TESTBASELINE (15-12-2026, Martijn via chat) — De bonus boven de inzet komt uit de bank; de plaatser riskeert alleen zijn inzet. De bonuskwaliteit ligt vast op het moment van plaatsen: de kwaliteit van de hoogste drempel die de plaatser dan heeft bereikt, staat op de markering en verandert niet meer, ook niet als het contract generaties blijft liggen. Vervult één actie meerdere toegankelijke Incentives, dan ontvangt de uitvoerende familie alle bijbehorende inzetten en bonussen (Spelregels conceptversie 0.1, 10-9-2026).
+Bewust zo gekozen (Martijn, 28-12-2026): vervult één actie meerdere Incentives waarbij de familie is toegelaten, dan krijgt zij alle beloningen, ook als ze van dezelfde plaatser zijn. Twee families mogen elkaar Incentives toespelen, ook als dat een pad naar de overwinning veiligstelt. Te meten in de testpartij: hoeveel geld dat per generatie uit de bank haalt, en of 8 geld voor de ultieme Incentive genoeg is. Is die te goedkoop, dan passen we de prijs aan.
 
 Factievoorbeeld: vraag een open bod van 5 op een aangewezen factie. Het plaatsen is de prestatie, niet de latere winst. Wetten kunnen thematisch een doel zijn; welke wetgevingshandeling telt en wanneer deze vervuld is, wordt bij het wettenontwerp bepaald. Dit is een expliciete vervolgnotitie.
 

@@ -28,7 +28,7 @@ function totVraag(s: Staat, soort: string): Staat {
 function volgendeGeneratie(s: Staat, kies?: (s: Staat) => Keuze): Staat {
   s.pot = 60;
   while (s.beurt) s = stil(s);
-  return beantwoord(s, kies ?? ((x) => (x.vraag!.opties.includes("pas") ? "pas" : x.vraag!.soort === "toezegging" ? { geld: 0 } : x.vraag!.opties[0]!)));
+  return beantwoord(s, kies ?? ((x) => (x.vraag!.opties.includes("pas") ? "pas" : x.vraag!.opties[0]!)));
 }
 
 test("§11 opzet: 18 vakjes, 3 van de 5 Dokringkaarten, laagdecks zonder wetkaarten", () => {
@@ -653,26 +653,13 @@ test("§11 laag 3, bonussen: een extra gridactie in ronde 1 en een factiebod van
   assert.notEqual(reden(s, bod), null);
 });
 
-test("§11 Safe Haven afkopen: samen betalen aan de pot, anders blijft hij liggen", () => {
-  const opzet = () => {
-    const s = begin();
-    leg(s, vak(2, 2), "S2-02"); // Markt van Eukelade, 3 geld
-    return totVraag(s, "toezegging");
-  };
-  let s = opzet();
-  assert.equal(s.vraag!.speler, ORSINI);
-  let betaald = antwoord(s, { geld: 1 });
-  betaald = antwoord(betaald, { geld: 2 });
-  assert.notEqual(betaald.vraag?.soort, "toezegging");
-  assert.equal(betaald.grid[vak(2, 2)]!.kaart, null);
-  assert.equal(betaald.families[ORSINI]!.geld, s.families[ORSINI]!.geld - 1);
-  const { geld } = s.families[ORSINI]!;
-  s = antwoord(s, { geld: 1 });
-  while (s.vraag?.soort === "toezegging") s = antwoord(s, { geld: 0 });
-  assert.equal(s.families[ORSINI]!.geld, geld, "te weinig: niemand betaalt");
-  assert.equal(s.grid[vak(2, 2)]!.kaart, "S2-02");
+test("§11 een Safe Haven blijft liggen, met de vloten erop, en niemand wordt om geld gevraagd", () => {
+  let s = begin();
+  leg(s, vak(2, 2), "S2-02");
+  const ids = [ORSINI, HALDEN].map((f) => vloot(s, f, vak(2, 2), "2-1"));
   s = volgendeGeneratie(s);
-  assert.equal(totVraag(s, "toezegging").vraag!.speler, s.beurtvolgorde[0], "elke generatie kan het opnieuw");
+  assert.equal(s.grid[vak(2, 2)]!.kaart, "S2-02");
+  assert.deepEqual(ids.map((id) => van(s, id)!.vak), [vak(2, 2), vak(2, 2)]);
 });
 
 test("§11 stap 9: vloten mogen gratis naar de basis en alle schade verdwijnt", () => {
@@ -765,19 +752,6 @@ test("§7: de extra VP van een Verkenningsmissie komt maar één keer", () => {
   s = volgendeGeneratie(s);
   assert.equal(s.families[ORSINI]!.vp, 3, "alleen de VP op de kaart");
   assert.ok(van(s, v));
-});
-
-test("Safe Haven afgekocht: alle vloten gaan naar de basis (§11)", () => {
-  const na = (...families: string[]) => {
-    const s = begin();
-    leg(s, vak(2, 2), "S2-02");
-    const ids = families.map((f) => vloot(s, f, vak(2, 2), "2-1"));
-    const uit = volgendeGeneratie(s, (x) => (x.vraag!.opties.includes("pas") ? "pas" : x.vraag!.opties.at(x.vraag!.soort === "toezegging" ? -1 : 0)!));
-    assert.equal(uit.grid[vak(2, 2)]!.kaart, null);
-    return ids.map((id) => van(uit, id)!.vak);
-  };
-  assert.deepEqual(na(ORSINI), [null]);
-  assert.deepEqual(na(ORSINI, HALDEN), [null, null]);
 });
 
 test("§11, §12: bezetting geeft de pot 1 geld; laag 3 geeft 4 geld", () => {
