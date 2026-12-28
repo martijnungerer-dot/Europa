@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Staat, Zet } from "../src/staat.ts";
-import { antwoord, beantwoord, begin, doe, ga, HALDEN, inhoud, leg, motor, ORSINI, pas, reden, sporen, vak, van, vloot } from "./hulp.ts";
+import { antwoord, beantwoord, begin, doe, ga, HALDEN, inhoud, leg, motor, ORSINI, pas, reden, SARRA, sporen, vak, van, vloot } from "./hulp.ts";
 
 const [ACADEMIE, KELP, SLUIS, GETIJ] = ["IN-academie-l3", "IN-kelpkoepel-l3", "IN-de-grote-sluis-l4", "IN-getijdencentrale-l4"] as const;
 const [BAY, POMP, CORPS] = ["IN-engineering-bay-l1", "IN-pompstation-l1", "IN-onderhoudscorps-l2"] as const;
@@ -55,7 +55,7 @@ test("Academie via het Pompstation: het geld is gratis, zonder P voor de Academi
 test("een Incentive kan om het gebruiken van de Academie vragen", () => {
   const s = tafel(6, 2, ACADEMIE);
   f(s).sporen.I = 1;
-  assert.equal(reden(s, { soort: "incentive", speler: ORSINI, doel: { soort: "tegel", actie: "gebruiken", tegel: ACADEMIE }, deelnemers: [HALDEN], inzet: 1 }), null);
+  assert.equal(reden(s, { soort: "incentive", speler: ORSINI, doel: { soort: "tegel", actie: "gebruiken", tegel: ACADEMIE }, deelnemers: [HALDEN, SARRA], ultiem: false }), null);
 });
 
 test("Kelpkoepel: 4 geld per hemellichaam in laag 2 en 3 met een vloot van een familie, hooguit 16", () => {

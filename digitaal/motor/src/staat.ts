@@ -40,9 +40,8 @@ export interface Incentive {
   doel: Incentivedoel;
   /** Alleen deze families kunnen het contract innen. */
   deelnemers: string[];
-  inzet: number;
-  /** Ligt vast bij het plaatsen. */
-  bonus: number;
+  /** Geld uit de bank, of een spoorstap naar keuze bij een ultieme Incentive. Ligt vast bij het plaatsen. */
+  beloning: number | "stap";
 }
 
 /** Alles wat een speler kan doen, als gegevens. Een partij is een lijst zetten. */
@@ -74,8 +73,7 @@ export type Zet =
   | { soort: "scheepswerf"; speler: string; vloot: string; vak: number | null; koop: Scheepstype[]; terug: string[] }
   | { soort: "vloot-wisselen"; speler: string; van: string; naar: string; geef: string[]; neem: string[] }
   | { soort: "verkenningsmissie"; speler: string; missie: Verkenningsmissie; laag: 2 | 3 }
-  | { soort: "incentive"; speler: string; doel: Incentivedoel; deelnemers: string[]; inzet: number }
-  | { soort: "incentive-weg"; speler: string; incentive: string }
+  | { soort: "incentive"; speler: string; doel: Incentivedoel; deelnemers: string[]; ultiem: boolean }
   | { soort: "beeindig-beurt"; speler: string }
   | { soort: "antwoord"; speler: string; keuze: Keuze };
 
@@ -237,8 +235,8 @@ export interface Familie {
   mandaat: string | null;
   /** De factie waar het totaalbod deze generatie 2 hoger telt. */
   bodbonus: string | null;
-  /** Geplaatste Incentives in deze generatie. */
-  incentives: number;
+  /** De ultieme Incentive is deze generatie al geplaatst. */
+  ultiem: boolean;
 }
 
 export type Stap =
@@ -279,6 +277,7 @@ export type Stap =
   | { doe: "tegelgebruik"; speler: string; tegel: string; zonderP?: true }
   /** Getijdencentrale: `gebruikt` zijn de tegels die al gekozen zijn. */
   | { doe: "andere-tegels"; speler: string; gebruikt: string[] }
+  | { doe: "incentive-weg"; speler: string }
   | { doe: "spoor-terug" | "sluisvloot"; speler: string }
   | { doe: "sluisdoel"; speler: string; vloot: string }
   | { doe: "sabotage" | "soldij"; speler: string; kaart: string }
@@ -314,6 +313,8 @@ export interface Vraag {
   opties: Keuze[];
   /** Alleen de speler zelf mag de opties zien. */
   geheim?: boolean;
+  /** Dit is een eigen beurt in de statusfase: je mag eerst ook een Incentive plaatsen (§14). */
+  incentive?: true;
 }
 
 export interface Uitslag {

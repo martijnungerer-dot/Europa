@@ -5,7 +5,7 @@ import { betaalLoges, laatVallen, neemBezoek } from "./lijn.ts";
 import { herstelSchepen, komAan, resetVloten, RUIMTESTAPPEN, sluisdoelen, vlootsnelheid } from "./deepspace.ts";
 import { maakSchip, neemSchip, vlotenVan, vlootVan } from "./grid.ts";
 import { HEMELSTAPPEN } from "./hemel.ts";
-import { vervul } from "./incentives.ts";
+import { kanPlaatsen, vervul } from "./incentives.ts";
 import {
   draaiOm, draaiTerug, gratisTechniek, laatGridactieVervallen, legBovenste, neemOp, tapbaar, verbruik, wachtend,
 } from "./personages.ts";
@@ -216,7 +216,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
         { doe: "wetten" },
         { doe: "missie" },
         ...(s.generatie < GENERATIES
-          ? [...s.beurtvolgorde.map((speler): Stap => ({ doe: "terugkeer", speler })), { doe: "reset" } as const]
+          ? [...s.beurtvolgorde.flatMap((speler): Stap[] => [{ doe: "terugkeer", speler }, { doe: "incentive-weg", speler }]), { doe: "reset" } as const]
           : [{ doe: "eindtelling" } as const]),
       );
     },
@@ -452,7 +452,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       if (passen >= beurtvolgorde.length) return;
       const speler = beurtvolgorde[beurt % beurtvolgorde.length]!;
       const mag = (gekocht[speler] ?? 0) < MAX_AANSCHAF + tafel.familie(speler).extraAanschaf ? koopbareTegels(tafel, speler) : [];
-      return { speler, tekst: "Koop een infrastructuurtegel, of pas", opties: [PAS, ...mag] };
+      return { speler, tekst: "Koop een infrastructuurtegel, of pas", opties: [PAS, ...mag], ...(kanPlaatsen(tafel, speler) ? { incentive: true as const } : {}) };
     },
     antwoord(tafel, { beurt, passen, gekocht }, keuze, speler) {
       if (keuze === PAS) return tafel.eerst({ doe: "aanschaf", beurt: beurt + 1, passen: passen + 1, gekocht });
@@ -490,6 +490,19 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
     },
   },
 
+  /** Alleen nu mag een familie haar eigen onvervulde Incentives weghalen, zonder geld terug (§14). */
+  "incentive-weg": {
+    voer(tafel, { speler }) {
+      const eigen = tafel.staat.incentives.filter((x) => x.eigenaar === speler).map((x) => x.id);
+      if (eigen.length > 0) return { speler, tekst: "Haal je een Incentive weg? Je krijgt geen geld terug", opties: [KLAAR, ...eigen] };
+    },
+    antwoord(tafel, stap, keuze) {
+      if (keuze === KLAAR) return;
+      tafel.staat.incentives = tafel.staat.incentives.filter((x) => x.id !== keuze);
+      tafel.meld("incentive", `${tafel.huis(stap.speler)} haalt een Incentive weg`, stap.speler);
+      tafel.eerst(stap);
+    },
+  },
   reset: {
     voer(tafel) {
       const s = tafel.staat;
@@ -508,7 +521,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
           ruilacties: 0,
           extraAanschaf: 0,
           subacties: 0,
-          incentives: 0,
+          ultiem: false,
           mandaat: null,
           bodbonus: null,
           bonussen: familie.straks,
@@ -820,7 +833,7 @@ export function gaVerder(tafel: Tafel): void {
     s.stappen.shift();
     const vraag = vind(stap).voer(tafel, stap);
     if (!vraag) continue;
-    if (vraag.opties.length === 1) vind(stap).antwoord!(tafel, stap, vraag.opties[0]!, vraag.speler);
+    if (vraag.opties.length === 1 && !vraag.incentive) vind(stap).antwoord!(tafel, stap, vraag.opties[0]!, vraag.speler);
     else {
       s.stappen.unshift(stap);
       s.vraag = { soort: stap.doe, ...vraag };

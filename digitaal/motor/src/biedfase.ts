@@ -3,7 +3,7 @@ import { aangrenzend, bestemmingen, beweeg, reishulp, verbruikFiche, vlootsnelhe
 import {
   bereik, DOKRING, eigenVlootOp, laagVan, maakSchip, maakVloot, MAX_SCHEPEN, reach, VAKKEN, verwijderVloot, vlotenVan, vlootlimiet, vlootVan,
 } from "./grid.ts";
-import { doelen, magOpenBieden, plaatsIncentive, vervul, weigerIncentive } from "./incentives.ts";
+import { incentivezetten, magOpenBieden, plaatsIncentive, vervul, weigerIncentive } from "./incentives.ts";
 import { activeringsprijs, betaalActivering, betaalOpTegel, draaiOm, koopeffect, tapbaar, verbruik, wachtend } from "./personages.ts";
 import { gebruikPTegel, isPTegel, weigerPTegel } from "./ptegels.ts";
 import type { Bod, Conversie, MogelijkeZet, Scheepstype, Schip, Tegelgebruik, Vloot, Zet } from "./staat.ts";
@@ -719,25 +719,9 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
   incentive: {
     paragraaf: "§14",
     kost: () => null,
-    /** Voorbeelden met inzet 1 voor alle andere families; elke hogere inzet en elke keuze van families mag ook. */
-    kandidaten: (tafel, speler) =>
-      doelen(tafel).map((doel) => ({ soort: "incentive", speler, doel, deelnemers: tafel.staat.beurtvolgorde.filter((id) => id !== speler), inzet: 1 })),
-    weiger: (tafel, { speler, doel, deelnemers, inzet }) => weigerIncentive(tafel, speler, doel, deelnemers, inzet),
-    voer: (tafel, { speler, doel, deelnemers, inzet }) => plaatsIncentive(tafel, speler, doel, deelnemers, inzet),
-  },
-
-  "incentive-weg": {
-    paragraaf: "§14",
-    kost: () => null,
-    kandidaten: (tafel, speler) =>
-      tafel.staat.incentives.filter((x) => x.eigenaar === speler).map(({ id }) => ({ soort: "incentive-weg", speler, incentive: id })),
-    weiger: (tafel, { speler, incentive }) =>
-      tafel.staat.incentives.some((x) => x.id === incentive && x.eigenaar === speler) ? null : "Dit is niet jouw Incentive",
-    voer(tafel, { speler, incentive }) {
-      // TESTAANNAME: wie zijn contract weghaalt, is de inzet kwijt (README, vraag 25).
-      tafel.staat.incentives = tafel.staat.incentives.filter((x) => x.id !== incentive);
-      tafel.meld("incentive", `${tafel.huis(speler)} haalt een Incentive weg`, speler);
-    },
+    kandidaten: incentivezetten,
+    weiger: (tafel, zet) => weigerIncentive(tafel, zet),
+    voer: (tafel, zet) => plaatsIncentive(tafel, zet),
   },
 
   "beeindig-beurt": {
@@ -810,4 +794,11 @@ export function voerBeurtzetUit(tafel: Tafel, zet: Beurtzet): void {
   handeling.voer(tafel, zet);
   // Ook de extra beweging met RCS Stuwers is een gridactie.
   if (kost === "gridactie" || zet.soort === "beweeg") verbruik(tafel, zet.speler, "grid-sneller");
+}
+
+/** Wie in de statusfase aan de beurt is, mag er ook een Incentive plaatsen (§14; README, vraag 24). */
+export function statusIncentives(tafel: Tafel): MogelijkeZet[] {
+  const { speler, incentive } = tafel.staat.vraag!;
+  if (!incentive) return [];
+  return incentivezetten(tafel, speler).map((zet) => ({ zet, reden: weigerIncentive(tafel, zet), paragraaf: "§14" }));
 }

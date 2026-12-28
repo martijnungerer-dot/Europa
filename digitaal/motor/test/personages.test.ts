@@ -505,7 +505,7 @@ test("elk effect telt alleen voor zijn eigen moment", () => {
   // Een open bod van 3 vervult geen Incentive die om 5 vraagt.
   s = valt("OK-dubbelagent");
   s.beurt!.speler = ORSINI;
-  s.incentives = [{ id: "I1", eigenaar: HALDEN, doel: { soort: "factie", factie: "FA-denktank" }, deelnemers: [ORSINI], inzet: 1, bonus: 2 }];
+  s.incentives = [{ id: "I1", eigenaar: HALDEN, doel: { soort: "factie", factie: "FA-denktank" }, deelnemers: [ORSINI], beloning: 2 }];
   s = doe(s, { soort: "bied", speler: ORSINI, factie: "FA-denktank", munt: 3, open: true });
   assert.equal(s.incentives.length, 1);
   // Met RCS Stuwers beweeg je ook in een gridactie.

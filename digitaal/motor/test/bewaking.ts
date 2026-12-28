@@ -77,7 +77,12 @@ export function bewaakt(s: Staat): void {
   bewaakGrid(s);
   assert.deepEqual([...s.beurtvolgorde].sort(), Object.keys(s.families).sort());
   // Er is altijd precies één ding aan de hand: een beurt, een vraag of het einde.
-  assert.ok(s.vraag ? s.vraag.opties.length > 1 : s.beurt !== null || s.fase === "einde");
+  assert.ok(s.vraag ? s.vraag.opties.length > 1 || s.vraag.incentive : s.beurt !== null || s.fase === "einde");
+  for (const id of s.beurtvolgorde) {
+    const eigen = s.incentives.filter((x) => x.eigenaar === id);
+    assert.ok(eigen.filter((x) => x.beloning === "stap").length <= 1 && eigen.filter((x) => x.beloning !== "stap").length <= 3, "voorraad Incentives");
+  }
+  assert.ok(s.incentives.every((x) => x.deelnemers.length >= 2 && !x.deelnemers.includes(x.eigenaar)));
 }
 
 const TAPKAARTEN = ["de-zwarte-kaper", "kolonel-reyk", "veteraan-kade", "bergingskapitein", "protocolchef", "dubbelagent", "gezant-mira", "smokkelaarsloods", "admiraal-thessaly"].map((k) => `OK-${k}`);

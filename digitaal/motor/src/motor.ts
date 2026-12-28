@@ -1,4 +1,5 @@
-import { beurtzetten, voerBeurtzetUit } from "./biedfase.ts";
+import { beurtzetten, statusIncentives, voerBeurtzetUit } from "./biedfase.ts";
+import { plaatsIncentive, weigerIncentive } from "./incentives.ts";
 import type { Inhoud } from "./inhoud.ts";
 import { zetOp, type Spelopties } from "./opzet.ts";
 import type { MogelijkeZet, Staat, Uitkomst, Zet, Zicht } from "./staat.ts";
@@ -26,7 +27,8 @@ export class Motor {
   zetten(staat: Staat): MogelijkeZet[] {
     if (staat.vraag) {
       const { speler, opties } = staat.vraag;
-      return opties.map((keuze) => ({ zet: { soort: "antwoord", speler, keuze }, reden: null, paragraaf: "" }));
+      const antwoorden = opties.map((keuze): MogelijkeZet => ({ zet: { soort: "antwoord", speler, keuze }, reden: null, paragraaf: "" }));
+      return [...antwoorden, ...statusIncentives(new Tafel(staat, this.inhoud))];
     }
     return staat.beurt ? beurtzetten(new Tafel(staat, this.inhoud)) : [];
   }
@@ -37,8 +39,17 @@ export class Motor {
     const tafel = new Tafel(structuredClone(staat), this.inhoud);
     const { vraag } = tafel.staat;
     if (vraag) {
-      if (zet.soort !== "antwoord") throw new Regelfout("Beantwoord eerst de vraag die openstaat");
+      const incentive = zet.soort === "incentive" && vraag.incentive;
+      if (zet.soort !== "antwoord" && !incentive) throw new Regelfout("Beantwoord eerst de vraag die openstaat");
       if (zet.speler !== vraag.speler) throw new Regelfout("Deze vraag is niet voor jou");
+      if (zet.soort === "incentive") {
+        const nee = weigerIncentive(tafel, zet);
+        if (nee) throw new Regelfout(`${nee} (§14)`);
+        plaatsIncentive(tafel, zet);
+        // De vraag komt opnieuw, met wat er na het betalen nog kan.
+        tafel.staat.vraag = null;
+        return this.#rondAf(tafel);
+      }
       const keuze = vraag.opties.find((o) => zelfde(o, zet.keuze));
       if (keuze === undefined) throw new Regelfout("Die keuze kan niet");
       beantwoordVraag(tafel, keuze);
