@@ -48,7 +48,7 @@ Zonder hoofdactie: technische subacties volgens T (§10), herstel van ondergelop
 **Open bod en gesloten biedingen — TESTBASELINE (besluit 6-10-2026, zie BESLUITEN.md)**
 
 - Een open bod van 5 (Incentive, Dubbelagent) telt volledig mee in het totaalbod.
-- Een Incentive wordt direct na het plaatsen uitbetaald.
+- Een Incentive voor een open bod betaalt uit direct nadat het bod is geplaatst.
 - Er is geen vrijwillig open bod.
 - Tiebreak bij gelijk totaalbod: eerst kaarteffecten, dan de meeste invloed (I-spoor plus losse invloed), dan de hoogste positie in de beurtvolgorde.
 
