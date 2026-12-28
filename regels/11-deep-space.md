@@ -58,14 +58,14 @@ Het absolute maximum is 5 vloten (15 schepen), ook met tijdelijke effecten. D al
 
 **Boven de vlootlimiet.** Sommige effecten mogen een vloot boven de limiet plaatsen (het Diepteboorstation, kapiteins met een schip, §9 en §14). Zolang een familie boven haar limiet zit, mag zij verder geen nieuwe vloot vormen. Valt een tijdelijke extra vloot weg, of passen schepen om een andere reden niet in een toegestane vloot, dan gaan die schepen **naar de Scheepswerf**. Ze blijven van de familie en komen pas terug als er plaats is in een vloot of ruimte voor een nieuwe vloot.
 
-**Techs en upgrades.** Een schip draagt **hooguit 1 technologiefiche**; een vloot dus hooguit 3. Techs blijven eenmalig (§10). Upgrades gelden voor **elke vloot als geheel**, of die nu 1, 2 of 3 schepen heeft: "+1 aanval" geeft de vloot één keer +1. Een verdedigingsbonus voor een vloot werkt als **"de vloot negeert X schade per gevechtsronde"**. Verstevigde Romp laat altijd minstens 1 schade door als de tegenstander schade doet; reken die upgrade eerst, daarna pas andere effecten die schade negeren (GEWIJZIGD 27-12-2026, Martijn via chat; de volgorde is een uitwerking van Claude).
+**Techs en upgrades.** Een schip draagt **hooguit 1 technologiefiche**; een vloot dus hooguit 3. Techs blijven eenmalig (§10). In plaats van een tech kan een schip een verdedigingswerk meenemen (zie Verdedigingswerk). Upgrades gelden voor **elke vloot als geheel**, of die nu 1, 2 of 3 schepen heeft: "+1 aanval" geeft de vloot één keer +1. Een verdedigingsbonus voor een vloot werkt als **"de vloot negeert X schade per gevechtsronde"**. Verstevigde Romp laat altijd minstens 1 schade door als de tegenstander schade doet; reken die upgrade eerst, daarna pas andere effecten die schade negeren (GEWIJZIGD 27-12-2026, Martijn via chat; de volgorde is een uitwerking van Claude).
 
 ## De gridactie
 
 In elke beurt doet een speler naast zijn hoofdactie **één gridactie** (§6). De gridactie is niet verplicht. De speler kiest of hij eerst de hoofdactie of eerst de gridactie doet. Een gridactie is één van de volgende:
 
 - **Bewegen of lanceren:** verplaats één vloot tot haar snelheid in stappen. Een lancering is een beweging vanuit de basis naar de Dokring.
-- **Schepen kopen:** koop bij de Scheepswerf tot 3 schepen voor één vloot (§9). De schepen komen altijd in de **Dokring**, ongeacht Reach. Er is geen limiet per biedfase.
+- **Schepen kopen:** koop bij de Scheepswerf tot 3 schepen voor één vloot (§9), en eventueel verdedigingswerken voor die vloot (zie Verdedigingswerk). De schepen komen altijd in de **Dokring**, ongeacht Reach. Er is geen limiet per biedfase.
 - **Schepen terughalen:** haal tot 3 schepen van de Scheepswerf terug, gratis, als er plaats voor is. Dit telt mee voor de 3 schepen per gridactie.
 - **Vloot wisselen:** schepen ruilen van vloot tussen twee eigen vloten op **aangrenzende vakken**, of op hetzelfde vak in de Dokring.
 
@@ -142,7 +142,7 @@ Een actie kan via volledig afgehandelde effecten en expliciete triggers vervolga
 - **Familiefiche.** GEWIJZIGD (27-12-2026, Martijn via chat): *eerder hield je een hemellichaam alleen bezet zolang je vloot er lag.* Een fiche in jouw familiekleur op een hemellichaam in laag 2 of 3 betekent dat jij het bezet houdt. Er ligt hooguit één familiefiche op een hemellichaam. Fiches zijn niet schaars. TESTBASELINE.
 - **Inname.** Ligt in statusfase stap 4 jouw vloot op een hemellichaam in laag 2 of 3 waar jouw fiche nog niet ligt, dan neem je het in. Je krijgt de opbrengst links op de kaart, inclusief een eventuele actiebonus, en de VP op de kaart; de pot krijgt de potwaarde (2 geld). Leg je fiche neer; een fiche van een ander gaat terug naar de eigenaar. Een inname is een **claim** voor kaarten, tegels en wetten die over een claim spreken.
 - **VP bij inname, één keer per speler per kaart.** Bevestigd op 28-12-2026 (Martijn via de keuzepagina). Neem je een hemellichaam terug dat eerder van jou was, dan krijg je de opbrengst links op de kaart, maar niet opnieuw de VP. Houd je het daarna vast, dan krijg je de VP wel weer elke generatie, via de bezettingsopbrengst. Leg ter herinnering een marker van je kleur op de kaart. OPEN: hoe je het handigst bijhoudt wie de VP al kreeg.
-- **Bezet houden.** Je fiche blijft liggen tot een ander het hemellichaam inneemt of het wordt bedekt. Je vloot hoeft er niet te blijven: vertrekt of sneuvelt zij, dan houd je het hemellichaam nog steeds bezet. Een fiche blokkeert niemand en verdedigt niet; een ander kan een onbewaakt hemellichaam dus zonder gevecht innemen.
+- **Bezet houden.** Je fiche blijft liggen tot een ander het hemellichaam inneemt of het wordt bedekt. Je vloot hoeft er niet te blijven: vertrekt of sneuvelt zij, dan houd je het hemellichaam nog steeds bezet. Een fiche blokkeert niemand en verdedigt niet; een ander kan een onbewaakt hemellichaam dus zonder gevecht innemen, tenzij er een verdedigingswerk staat (zie Verdedigingswerk).
 - **Bezettingsopbrengst.** Ligt jouw fiche er in stap 4 al en neemt niemand anders het hemellichaam in, dan krijg je de bezettingsopbrengst: **laag 2: 2 geld, laag 3: 4 geld**, plus **opnieuw de VP op de kaart**, en de pot krijgt **1 geld**. Geen kaartopbrengst en geen actiebonus. De bezettingsopbrengst is geen claim. Elk hemellichaam keert zo per generatie aan hooguit één familie uit. (VP en potgeld bij bezetting: besluit 21-12-2026, `ontwerp/voorstel-hemellichamen-bezet-houden.md`, paragraaf 7.)
 - **Piratenschip.** Zolang er een piratenschip op het hemellichaam ligt, keert het aan niemand uit; het fiche blijft liggen (Bijlage C).
 - **Vloten blijven staan.** GEWIJZIGD (21-12-2026, Martijn via chat): *eerder keerden alle vloten in stap 9 terug naar de basis.* Vloten blijven aan het einde van de generatie staan waar ze zijn, ook op Safe Havens. In stap 9 mag elke speler elk van zijn vloten gratis naar de basis halen. Uitzondering: een vloot die in de Dokring claimt, keert in stap 4 verplicht terug (zie hieronder), anders blijft dezelfde speler elke generatie als eerste op die kaart. TESTBASELINE.
@@ -150,6 +150,23 @@ Een actie kan via volledig afgehandelde effecten en expliciete triggers vervolga
 - **Het grid loopt vol.** Omdat hemellichamen blijven liggen, wordt het maximum per laag (N + 2 en N + 5) in de loop van het spel bereikt; daarna kan in die laag niet meer worden ontdekt. Met minder dan 4 spelers blijft er dan in elke laag minstens één leeg vakje over, waar je alleen doorheen kunt vliegen; een vloot met snelheid 1 komt er dus niet langs. Het spel verschuift zo van verkennen naar veroveren. Een kaart die een route afsluit, blijft dat doen.
 - Hemellichamen zijn de **primaire bron van persoonlijk inkomen en ontwikkelingstokens** (alle sporen behalve populatie).
 - **Alleen aanwezigheid** telt: het aantal schepen heeft geen invloed op de beloning zelf.
+
+## Verdedigingswerk
+
+**NIEUW (28-12-2026, Martijn via chat):** *een verdedigingswerk bewaakt een hemellichaam, ook als je vloot weg is. Van Martijn: het is een 1-3 die je plaatst, geen vloot; een schip neemt het mee in plaats van een tech; je koopt het op de Scheepswerf voor iets minder dan een schip. De precieze prijs en de verdere uitwerking zijn van Claude.* TESTBASELINE.
+
+Een verdedigingswerk is een fiche met **1 aanval en 3 verdediging**. Het is geen vloot en geen schip. OPEN: welke missies er ook een geven.
+
+- **Kopen.** Op de Scheepswerf, voor **1 geld + 1 materiaal** per stuk (een schip kost minstens 2 geld + 1 materiaal). Dat doe je in de gridactie Schepen kopen, met of zonder nieuw schip erbij. Leg elk gekocht verdedigingswerk meteen op een schip zonder tech van de vloot waarvoor je koopt; die vloot ligt in de Dokring of in je basis. Het telt niet mee voor de 3 schepen per gridactie.
+- **Meenemen.** Een schip draagt het **in plaats van een technologiefiche** (§10): een schip draagt één tech óf één verdedigingswerk, en ongebruikt blijft het op het schip liggen. Onderweg doet het niets. Sneuvelt het schip, dan ben je het kwijt.
+- **Direct plaatsen.** Een wet, missie of kaart kan een verdedigingswerk ook meteen op een hemellichaam zetten, zonder schip, als dat er staat. Dat doet de wet Menselijke arbeid voorop, links (§19). De andere regels hier blijven gelden.
+- **Plaatsen.** Je zet het neer op het hemellichaam in laag 2 of 3 waar het schip ligt: bij je inname in statusfase stap 4, of later in je beurt als jouw familiefiche er al ligt. Dat is gratis. Het schip kan daarna weer een tech dragen. Hooguit één per hemellichaam en twee geplaatst per familie. Niet in de Dokring en niet op een Safe Haven.
+- **Vechten.** Eindigt een vloot van een ander haar beweging daar, dan volgt een gevecht volgens de gewone regels (zie Gevechten), ook als jouw vloot er niet ligt. Het verdedigingswerk doet 1 schade en gaat kapot bij 3 schade. Voor de aanvaller telt het als een schip dat hij kan doden. Een ander kan het hemellichaam pas innemen als het verdedigingswerk kapot is.
+- **Samen met je vloot.** Ligt je vloot er ook, dan vechten ze samen en verdeel jij de schade over beide. Trekt je vloot terug, dan vecht het verdedigingswerk alleen door.
+- **Vast.** Eenmaal geplaatst kan het niet meer weg en niet terugtrekken. Upgrades en techs voor vloten en schepen gelden er niet voor. Het telt niet mee voor de 3 schepen in een vloot en niet voor je vlootlimiet.
+- **Geen blokkade.** Anderen mogen er langs vliegen als er geen vloot ligt.
+- **Niet te bedekken.** Een effect dat een kaart of piratenschip op een vakje zonder vloot legt, mag dit vakje niet kiezen.
+- **Wanneer het weggaat.** Het blijft staan, ook in de volgende generaties, tot het in een gevecht kapotgaat. Dan gaat het terug naar de voorraad. Schade verdwijnt in stap 9, zoals bij schepen.
 
 ## Safe Haven
 

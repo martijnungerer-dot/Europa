@@ -4,7 +4,7 @@ Auditbasis: de achttien bestaande hoofdstukken en Bijlagen A–D van iteratie 21
 
 ## A. Wetten — geïntegreerd, nu gericht testen
 
-AFGEROND VOOR DE HUIDIGE ONTWERPFASE — §19 legt de fundamentele werking en elf testkaarten vast. Nog te doen: bedragen en stemmodifiers testen, overlap tussen de twee infrastructuurwetten beoordelen en de kaartteksten aanscherpen. GEPARKEERD: tijdelijke wetten, Vrienden in het Volk, Wetsblokkade, wet-Incentives en Volksvertegenwoordiger.
+AFGEROND VOOR DE HUIDIGE ONTWERPFASE — §19 legt de werking en elf lichte, blijvende wetkaarten vast (GEWIJZIGD 28-12-2026). OPEN: wanneer de winnaar van de Kolonistenraad 2 VP krijgt; het nieuwe effect van Magistraat Corwin. Nog te doen: stembonussen en bedragen opnieuw testen, 1 VP voor de grootste steun testen, en welke wetten een zwaardere kant krijgen. GEPARKEERD: tijdelijke wetten, Vrienden in het Volk, Wetsblokkade, wet-Incentives en Volksvertegenwoordiger.
 
 ## B. Ontwerpwerk naast de wetten
 | **Prioriteit** | **Nog te maken**                       | **Concreet resultaat / afhankelijkheid**                                                                                                                                                                       |
@@ -21,7 +21,7 @@ AFGEROND VOOR DE HUIDIGE ONTWERPFASE — De Incentives hebben een vaste prijs en
 Catalogustelling Bijlage A: 8 gewone L1-tegels + 2 P-tegels + Scheepswerf = 11; L2: 5 gewone + 2 P-tegels = 7; L3: 4 gewone + 1 P-tegel = 5; L4: 3 gewone + 1 P-tegel = 4. Totaal 27 ontwerpen. Bij vier spelers liggen er 3 van de 5 op L3 en 2 van de 4 op L4.
 
 ## C. Procedures sluiten vóór een volledige testpartij
-I en bestaande politieke middelen: binnen wetten zijn de rollen nu gescheiden — I is open stemkracht, losse invloed is gesloten inzet en legitimiteit kan +3 stemkracht leveren of structureel naar I worden geconverteerd. Buiten wetten blijven de bestaande toepassingen gelden totdat een afzonderlijke systeemaudit ze gericht wijzigt. BESLOTEN (14-12-2026, §5): het I-spoor heeft twee eigen toepassingen. Het bepaalt de beurtvolgorde (totale invloed is het I-spoor plus ingezette losse invloed) en via de Incentivedrempels hoeveel Incentives een familie heeft en hoe goed die zijn (§14). Incentives tellen niet mee in de totale invloed.
+I en bestaande politieke middelen: binnen wetten zijn de rollen nu gescheiden — I is stemkracht, losse invloed is gesloten inzet en legitimiteit kan +3 stemkracht leveren of structureel naar I worden geconverteerd. Buiten wetten blijven de bestaande toepassingen gelden totdat een afzonderlijke systeemaudit ze gericht wijzigt. BESLOTEN (14-12-2026, §5): het I-spoor heeft twee eigen toepassingen. Het bepaalt de beurtvolgorde (totale invloed is het I-spoor plus ingezette losse invloed) en via de Incentivedrempels hoeveel Incentives een familie heeft en hoe goed die zijn (§14). Incentives tellen niet mee in de totale invloed.
 
 Incentives: het open factiebod van 5 telt volledig mee in het totaalbod en de Incentive daarvoor betaalt uit direct nadat het bod is geplaatst (BESLOTEN 6-10-2026, §6). Contracten vervallen niet; de plaatser mag ze in statusfase stap 9 weghalen zonder geld terug (GEWIJZIGD 28-12-2026, §14). De kernvervulling is gesloten: zodra één aangewezen familie de gevraagde bordactie uitvoert, wordt het contract afgehandeld. De beloning komt uit de bank, de hoogte ligt vast bij plaatsen en één actie die meerdere Incentives vervult, int ze allemaal (TESTBASELINE 15-12-2026, §14).
 

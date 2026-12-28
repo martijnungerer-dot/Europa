@@ -56,6 +56,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 - **Nieuwe Incentives** (§14, 28-12-2026): de motor werkt nog met de vrije inzet. Nog om te zetten: vaste prijs van 2 geld, beloning 2 tot 5, minstens 2 families, meteen terug na vervullen, weghalen alleen in stap 9, en de ultieme Incentive van 8 geld.
 - **Signaalonderschepping en Juridisch Vetorecht** (enginekaarten, §10): zie vraag 27; het vetorecht hoort bij de wetten.
 - **Wetten** (§19): de varianten staan alleen als tekst in de regels, niet in `data/`.
+- **Verdedigingswerk** (§11): kopen op de Scheepswerf, meenemen, plaatsen en ermee vechten kan nog niet.
 - **Personages.** Magistraat Corwin wacht op de nieuwe wetregels, zowel bij kopen als bij verval. Zeven andere koopeffecten zitten er nog niet in: Tinkerer, Vashti, Renn, Baret, Marktspeculant, Vance en Dahl.
 - **Kaartteksten.** Eenvoudige teksten ("+2 invloed", "Verlies 2 geld aan…") leest de motor zelf uit `data/`. Bijzondere teksten staan letterlijk in `src/personages.ts` en `src/techniek.ts`. Verandert zo'n tekst in `data/`, dan kent de motor hem niet meer en meldt een test dat. Van de versnellers werken er 8 van de 12, van de eventkaarten 26 van de 38.
 - **De overige factie-acties en basis abilities**: de motor houdt bij wie ze heeft, maar voert ze niet uit. Wel klaar: de Corporatiekaart, Verkenningsmissie, Deep Space Integratie en de abilities van de Prospecteerders en de Denktank.
