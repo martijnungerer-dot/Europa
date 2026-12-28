@@ -41,7 +41,7 @@ function statusfase(s: Staat): Staat {
     s = pas(s).staat;
     if (s.vraag && s.fase === "biedfase") s = beantwoord(s);
   }
-  return beantwoord(s, (x) => (x.vraag!.opties.includes("pas") ? "pas" : x.vraag!.soort === "toezegging" ? { geld: 0 } : x.vraag!.opties[0]!));
+  return beantwoord(s, (x) => (x.vraag!.opties.includes("pas") ? "pas" : x.vraag!.opties[0]!));
 }
 
 test("data/: elke upgrade, elk fiche en elke enginekaart is gelezen, met een prijs", () => {
@@ -272,8 +272,10 @@ test("EMP Burst: het fiche van één vijandelijk schip werkt dit gevecht niet", 
 });
 
 test("Strategisch Commando: na een gewonnen aanval één extra beweging per beurt", () => {
-  const { s: gewonnen, a } = gevecht(["9-9"], ["1-1"], (x) => (f(x).techniek = ["IN-commandocentrum-l4:engine"]));
-  const s = antwoord(gewonnen, "niet ontdekken");
+  const { s, a } = gevecht(["9-9"], ["1-1"], (x) => {
+    f(x).techniek = ["IN-commandocentrum-l4:engine"];
+    leg(x, vak(2, 2), "H2-02");
+  });
   assert.equal(s.vraag!.soort, "commando");
   const na = antwoord(s, { vak: vak(1, 2) });
   assert.equal(van(na, a)!.vak, vak(1, 2));

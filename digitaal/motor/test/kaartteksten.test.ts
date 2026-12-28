@@ -245,17 +245,6 @@ test("§11 Safe Haven met een piratenschip: het wacht daar en doet niets", () =>
   assert.deepEqual([s.gevecht, van(s, piraat)!.vak, van(s, a)!.vak, s.beurt!.hoofdacties], [null, vak(2, 1), vak(2, 1), 2]);
 });
 
-test("een Safe Haven met een piratenschip verdwijnt: het piratenschip blijft, de vloten gaan naar de basis", () => {
-  const haven = [...inhoud.hemellichamen.values()].find((h) => h.laag === 2 && h.soort === "safe haven" && !/piratenschip/.test(h.verval))!.id;
-  let s = tafel();
-  leg(s, vak(2, 1), haven);
-  const piraat = vloot(s, null, vak(2, 1), "4-3");
-  van(s, piraat)!.tot = 2;
-  const a = vloot(s, ORSINI, vak(2, 1), "2-1");
-  s = totVraag(s, "aanschaf");
-  assert.deepEqual([s.grid[vak(2, 1)]!.kaart, van(s, piraat)!.vak, van(s, a)!.vak], [null, vak(2, 1), null]);
-});
-
 // ---------------------------------------------------------------- kopen en tappen
 
 test("De Zwarte Kaper en Kolonel Reyk: één keer +2 aanval in één gevechtsronde", () => {
@@ -427,10 +416,15 @@ test("De Zwarte Kaper met een leeg laagdeck: alleen het piratenschip; na een non
   assert.equal(s.vraag!.opties.length, 5);
 });
 
-test("omgedraaide kaarten zijn na de generatie weer gewoon te gebruiken", () => {
-  const s = koop("OK-kolonel-reyk");
+test("§5 stap 9: gekochte personages liggen de hele statusfase en gaan daarna weg, ook omgedraaid", () => {
+  let s = koop("OK-kolonel-reyk");
   f(s).getapt = ["OK-kolonel-reyk"];
-  assert.deepEqual(f(totVraag(s, "aanschaf")).getapt, []);
+  s = totVraag(s, "aanschaf");
+  assert.deepEqual([f(s).kaarten, f(s).getapt], [["OK-kolonel-reyk"], ["OK-kolonel-reyk"]]);
+  s = beantwoord(s, (x) => (x.vraag!.opties.includes("pas") ? "pas" : x.vraag!.opties[0]!));
+  assert.equal(s.generatie, 2);
+  assert.deepEqual([f(s).kaarten, f(s).getapt], [[], []]);
+  assert.ok(s.aflegstapel.includes("OK-kolonel-reyk"));
 });
 
 test("Bergingskapitein: schepen van beide kanten tellen samen, en zonder gesneuveld schip wordt er niets gevraagd", () => {

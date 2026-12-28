@@ -6,7 +6,7 @@ De gemeenschapspot is de collectieve schatkist van de kolonie; de stand is altij
 
 - **Eventkaarten** — de primaire bron; ontwerpdoel is dekking van 80–90% van de onderhoudskosten.
 
-- **Hemellichamen** — een hemellichaam in laag 2 en 3 geeft zijn **potwaarde** (2 geld, rechts op de kaart) aan de pot **bij elke inname** in stap 4: de eerste keer en elke keer dat een andere speler het overneemt (§11). Daarnaast krijgt de pot **1 geld** voor elke generatie dat een speler een hemellichaam bezet houdt (GEWIJZIGD 21-12-2026). Er is geen aparte restwaarde. Dokringclaims leveren de pot niets. TESTBASELINE (15-12-2026, §13); GEWIJZIGD — was: structurele bijdrage bij claims plus volledige restwaarde. GEWIJZIGD (20-12-2026) — was: eenmalig, wanneer het hemellichaam van het bord gaat; hemellichamen blijven nu liggen.
+- **Hemellichamen** — een hemellichaam in laag 2 en 3 geeft zijn **potwaarde** (2 geld, rechts op de kaart) aan de pot **bij elke inname** in stap 4: de eerste keer en elke keer dat een andere speler het overneemt of terugneemt (§11). Daarnaast krijgt de pot **1 geld** voor elke generatie dat een speler een hemellichaam bezet houdt (GEWIJZIGD 21-12-2026). Er is geen aparte restwaarde. Dokringclaims leveren de pot niets. TESTBASELINE (15-12-2026, §13); GEWIJZIGD — was: structurele bijdrage bij claims plus volledige restwaarde. GEWIJZIGD (20-12-2026) — was: eenmalig, wanneer het hemellichaam van het bord gaat; hemellichamen blijven nu liggen.
 
 - **Rendabele infrastructuur** — maximaal 20% van de tegels sluist een deel van activatiekosten door.
 
@@ -21,6 +21,8 @@ De gemeenschapspot is de collectieve schatkist van de kolonie; de stand is altij
 | **Infrastructuur**  | 1 geld per level per tegel   | 3 ankertegels L1 = 3 geld        |
 
 **GEWIJZIGD:** *Infrastructuuronderhoud volgt het Noodprotocol-document (1 geld per level per tegel) en vervangt de oudere formule uit het Economisch Fundament (3 geld + 1 materiaal per tegel).*
+
+**Bouwen.** Wat na het onderhoud over is, kan de winnaar van het Technisch Gilde in stap 7b besteden aan nieuwe tegels: 4 geld per level (§9; GEWIJZIGD 28-12-2026).
 
 **Ruilkoersen met de pot (vastgesteld 6-7-2026)**
 

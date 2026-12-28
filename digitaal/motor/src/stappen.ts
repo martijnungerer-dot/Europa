@@ -141,6 +141,29 @@ function eindig(tafel: Tafel, verloren: boolean): void {
 const noemBoete = ({ baat, naarPot }: Boete) => `${beschrijf([baat])}${naarPot ? " aan de pot" : ""}`;
 
 const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
+  vuist: {
+    voer(tafel, { wachtend, inzet }) {
+      const speler = wachtend[0];
+      if (speler) {
+        const { invloed } = tafel.familie(speler);
+        if (invloed === 0) return tafel.eerst({ doe: "vuist", wachtend: wachtend.slice(1), inzet });
+        return {
+          speler,
+          tekst: "Hoeveel losse invloed zet je gesloten in voor de beurtvolgorde? Je bent die altijd kwijt",
+          opties: [...Array(invloed + 1).keys()].map((n) => ({ invloed: n })),
+          geheim: true,
+        };
+      }
+      for (const [id, aantal] of Object.entries(inzet)) {
+        tafel.familie(id).invloed -= aantal;
+        tafel.meld("beurtvolgorde", `${tafel.huis(id)} zet ${aantal} losse invloed in`, id);
+      }
+      tafel.eerst(beurtvolgordeStap(tafel.staat, inzet));
+    },
+    antwoord(tafel, { wachtend, inzet }, keuze, speler) {
+      tafel.eerst({ doe: "vuist", wachtend: wachtend.slice(1), inzet: { ...inzet, [speler]: (keuze as { invloed: number }).invloed } });
+    },
+  },
   beurtvolgorde: {
     voer: (_, { wachtend, plekken }) => ({
       speler: wachtend[0]!,
@@ -206,16 +229,14 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
         ...s.beurtvolgorde.map((speler): Stap => ({ doe: "munt-verplaatsen", speler })),
         ...s.beurtvolgorde.map((speler): Stap => ({ doe: "bod-hoger", speler })),
         { doe: "facties" },
-        { doe: "kaarten-op" },
         { doe: "deep-space" },
-        { doe: "safe-havens" },
         { doe: "inkomen" },
         { doe: "onderhoud" },
         { doe: "aanschaf", beurt: 0, passen: 0, gekocht: {} },
         { doe: "wetten" },
         { doe: "missie" },
         ...(s.generatie < GENERATIES
-          ? [...s.beurtvolgorde.map((speler): Stap => ({ doe: "terugkeer", speler })), { doe: "reset" } as const]
+          ? [...s.beurtvolgorde.map((speler): Stap => ({ doe: "terugkeer", speler })), { doe: "kaarten-op" } as const, { doe: "reset" } as const]
           : [{ doe: "eindtelling" } as const]),
       );
     },
@@ -234,7 +255,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
   facties: {
     voer(tafel) {
       const s = tafel.staat;
-      // TESTAANNAME: eerst alle rangordes, dan pas uitbetalen; volgorde van data/facties.csv (README, vraag 2).
+      // Eerst alle rangordes, dan pas uitbetalen (§7). Samen kiezen gaat op één scherm na elkaar.
       for (const { id } of tafel.inhoud.facties) bepaalRangorde(tafel, id);
       tafel.eerst(
         ...s.beurtvolgorde.map((speler): Stap => ({ doe: "marker-hoger", speler })),
@@ -529,7 +550,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       const schepen = s.beurtvolgorde.flatMap((speler) =>
         tafel.familie(speler).bonussen.filter((b) => b === "schip").map((): Stap => ({ doe: "schip", speler })),
       );
-      tafel.eerst(...schepen, beurtvolgordeStap(s));
+      tafel.eerst(...schepen, { doe: "vuist", wachtend: s.beurtvolgorde, inzet: {} });
     },
   },
   ...RUIMTESTAPPEN,
