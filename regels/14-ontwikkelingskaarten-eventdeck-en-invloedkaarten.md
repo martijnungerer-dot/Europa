@@ -49,7 +49,7 @@ Er liggen altijd 9 personages open op een rij. Nieuwe kaarten komen op plek 1 en
 
 - **Kopen:** betaal de koopprijs — het geld gaat naar de bank. Prijsbanden (baseline): klein 3–4, middel 5–7, groot 8–10, zeer groot 11–13 (alleen kaarten met een brute schip 4-3 of 3-4; GEWIJZIGD 2-11-2026). Kaarten met populatietokens zitten in de hoogste band (1 populatie = 9 geldwaarde).
 
-- **Afkopen:** GEWIJZIGD (27-12-2026), Martijn via chat — TESTBASELINE. *Was: koopprijs − 2 met een kleine bonus.* Betaal de afkoopprijs op de kaart, meestal 5 geld, haal de kaart van de lijn en zet een stap op het spoor dat op de kaart staat. **Afkoopgeld gaat naar de gemeenschapspot** — thematisch betaalt de kolonie het personage om te vertrekken.
+- **Afkopen:** GEWIJZIGD (27-12-2026), Martijn via chat — TESTBASELINE. *Was: koopprijs − 2 met een kleine bonus.* Betaal de afkoopprijs op de kaart, meestal 5 geld, haal de kaart van de lijn en zet een stap op het spoor dat op de kaart staat. **Van elke afkoop gaat 2 geld naar de gemeenschapspot**, de rest gaat naar de bank (GEWIJZIGD 28-12-2026, Martijn via keuzepagina; was: alles naar de pot). Betaal je door korting minder dan 2, dan gaat alles wat je betaalt naar de pot.
 
 - **Het spoor hoeft niet bij de categorie te passen,** en prijzen hoeven niet gelijk te zijn: asymmetrie hoort bij het spel. Xenobioloog Petra kost 3 om af te kopen, De Zwarte Kaper 8, net zoveel als kopen, en de personages die op het bord blijven liggen 5 tot 9.
 

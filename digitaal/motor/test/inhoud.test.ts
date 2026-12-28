@@ -20,7 +20,7 @@ test("data/: aantallen kaarten kloppen met data/README.md", () => {
   assert.equal(inhoud.tegels.size, 27);
   assert.equal(inhoud.facties.length, 5);
   assert.equal(inhoud.families.length, 5);
-  assert.equal(inhoud.missies.length, 6);
+  assert.equal(inhoud.missies.length, 8);
   assert.equal(inhoud.events.size, 38);
 });
 
