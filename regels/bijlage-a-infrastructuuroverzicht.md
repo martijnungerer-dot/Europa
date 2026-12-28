@@ -142,6 +142,12 @@ Categoriekleuren: **Combat** **Economisch** **Manipulatie (concepten)** **Popula
 </tbody>
 </table>
 
+**Actie met invloed, Level 1.** TOEGEVOEGD (28-12-2026) — TESTBASELINE. Naast de enginekaart hierboven heeft het Diplomatiek Kantoor een actie. Prijs gekozen door Martijn via de keuzepagina: 1 invloed per kaart. Het gaat om losse invloed, niet om het I-spoor.
+
+| **Naam** | **Activeren** | **Actie** |
+|---|---|---|
+| **Diplomatiek Kantoor** | 2 invloed en een hoofdactie | Trek 2 invloedskaarten. |
+
 **Populatie-infrastructuur Level 1 (actie met 1 populatie — systeembreed effect + persoonlijke winst)**
 
 | **Naam**              | **Voorwaarde** | **Systeembreed effect**                                                                                                            | **Persoonlijke winst**                                                                                        |
@@ -252,6 +258,12 @@ Categoriekleuren: **Combat** **Economisch** **Manipulatie (concepten)** **Popula
 </tr>
 </tbody>
 </table>
+
+**Actie met invloed, Level 2.** TOEGEVOEGD (28-12-2026) — TESTBASELINE. Naast de enginekaart hierboven heeft de Inlichtingendienst een actie. Prijs gekozen door Martijn via de keuzepagina: 1 invloed per kaart. Het gaat om losse invloed, niet om het I-spoor.
+
+| **Naam** | **Activeren** | **Actie** |
+|---|---|---|
+| **Inlichtingendienst** | 3 invloed en een hoofdactie | Trek 3 invloedskaarten. |
 
 **Populatie-infrastructuur Level 2 (voorwaarden bewust onder de levelnorm)**
 
