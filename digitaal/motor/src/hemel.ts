@@ -13,6 +13,7 @@ export function hemelplekken(tafel: Tafel, laag: 2 | 3, wijze: Plaatswijze): num
   const leeg = ruimte ? (wijze === "zonder-schip" ? vakjes : zonderVloot).filter((vak) => !grid[vak]!.kaart) : [];
   if (wijze === "leeg" || wijze === "zonder-schip") return leeg;
   const over = zonderVloot.filter((vak) => kaartOp(tafel, vak)?.soort === "hemellichaam");
+  if (wijze === "haven") return ruimte ? leeg : over.filter((vak) => !grid[vak]!.bezetter);
   if (wijze === "leeg-desnoods-over") return leeg.length > 0 ? leeg : over;
   return wijze === "leeg-of-over" ? [...leeg, ...over] : ruimte ? leeg : over;
 }
@@ -52,7 +53,7 @@ export function plaatsPiraat(tafel: Tafel, vak: number, waarden: string, tot: nu
 /** Het piratenschip van De Zwarte Kaper. */
 const KAPERSCHIP = "4-3";
 
-type Hemelstap = "boorlaag" | "kies-hemel" | "plaats-hemel" | "piraat-plek" | "land";
+type Hemelstap = "missie-haven" | "boorlaag" | "kies-hemel" | "plaats-hemel" | "piraat-plek" | "land";
 
 export const HEMELSTAPPEN: { [D in Hemelstap]: Afhandeling<StapVan<D>> } = {
   boorlaag: {
@@ -87,6 +88,19 @@ export const HEMELSTAPPEN: { [D in Hemelstap]: Afhandeling<StapVan<D>> } = {
       }
       tafel.eerst({ doe: "leg-kaart", speler, vak, vloot: null, kaart, verkend: null });
       if (schip) tafel.staat.stappen.splice(1, 0, { doe: "land", speler, vak, schip });
+    },
+  },
+  /** De Nieuwe Vrijhaven: los van Reach; daarna wordt het deck geschud (Bijlage B). */
+  "missie-haven": {
+    voer(tafel, { speler }) {
+      const opties = tafel.staat.laagdecks[2].filter((k) => soortVan(tafel, k) === "safe haven");
+      if (opties.length > 0 && hemelplekken(tafel, 2, "haven").length > 0) return { speler, tekst: "Welke Safe Haven legt de missie neer?", opties: opties.sort() };
+      tafel.meld("missie", "Er is geen Safe Haven of geen vakje voor de missie");
+    },
+    antwoord(tafel, { speler }, keuze) {
+      tafel.staat.laagdecks[2] = tafel.schud(tafel.staat.laagdecks[2].filter((k) => k !== keuze));
+      tafel.onthuld = true;
+      tafel.eerst({ doe: "plaats-hemel", speler, laag: 2, kaart: keuze as string, wijze: "haven", schip: null });
     },
   },
   "piraat-plek": {

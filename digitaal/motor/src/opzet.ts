@@ -1,3 +1,4 @@
+import { tegelplekken } from "./aanschaf.ts";
 import { DOKRING, leegVak, VAKKEN } from "./grid.ts";
 import type { Hemellichaam, Inhoud } from "./inhoud.ts";
 import type { Familie, Staat, Stap } from "./staat.ts";
@@ -170,7 +171,8 @@ export function zetOp(inhoud: Inhoud, opties: Spelopties): Tafel {
   staat.laagdecks = { "2": deck(2), "3": deck(3) };
 
   const n = families.length;
-  [n + 4 - ANKERS.length, n + 1, n - 1, n - 2].forEach((plekken, i) => {
+  tegelplekken(n).forEach((aantal, i) => {
+    const plekken = i === 0 ? aantal - ANKERS.length : aantal;
     const ids = [...inhoud.tegels.values()].filter((t) => t.level === i + 1 && !ANKERS.includes(t.id)).map((t) => t.id);
     staat.aanbod.push(...tafel.schud(ids).slice(0, plekken));
   });

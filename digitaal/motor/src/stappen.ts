@@ -1,3 +1,4 @@
+import { bouw, koopbareTegels, koopTegel, MAX_AANSCHAF, plekVrij } from "./aanschaf.ts";
 import { barometerdrempel, gebruikTegel, haalVanLijn, tegelzetten, vpOpPositie } from "./biedfase.ts";
 import { bordplekken, heeftEenWinst, ruimBordOp } from "./bordpersonages.ts";
 import { beloon, bepaalRangorde, bieders, kiesBeloning, plaatsen, schuifMarkerOp } from "./facties.ts";
@@ -28,9 +29,10 @@ const WERF = "IN-scheepswerf-l1";
 const MAX_WEGLEGGEN = 3;
 const GETIJDENTEGELS = 2;
 const SOLDIJ = 3;
+/** De Open Bouwplaats legt een tegel van hooguit dit level neer (Bijlage B). */
+const MISSIETEGEL_LEVEL = 3;
 const POTPRIJS_PER_LEVEL = 4;
 const INKOMEN = [0, 1, 2, 4, 6, 9, 12, 14, 16, 18];
-const MAX_AANSCHAF = 2;
 
 /** Elke plek op de beurtvolgorde, met de richting als beide lege plekken even dichtbij zijn (§5). */
 function plekopties(plekken: (string | null)[]): Keuze[] {
@@ -88,6 +90,7 @@ function noodposities(tafel: Tafel): string[] {
   return posities;
 }
 
+// TESTAANNAME: een tegel van Bouwploeg kan dezelfde generatie al onderlopen (README, vraag 46).
 function aanwijsbaar(tafel: Tafel, rest: number, aangewezen: string[]): string[] {
   const over = tafel.staat.tegels.filter((t) => t.actief && !aangewezen.includes(t.id) && !tafel.staat.beschermd.includes(t.id)).map((t) => t.id);
   const level = (id: string) => tafel.tegel(id).level;
@@ -102,18 +105,6 @@ function herstelbaar(tafel: Tafel): string[] {
   return tegels.filter((t) => !t.actief && tafel.tegel(t.id).level + 2 <= pot).map((t) => t.id);
 }
 
-function koopbareTegels(tafel: Tafel, speler: string): string[] {
-  const familie = tafel.familie(speler);
-  return tafel.staat.aanbod.filter((id) => {
-    const tegel = tafel.tegel(id);
-    return (
-      familie.geld >= tegel.aanschafGeld &&
-      familie.materialen >= tegel.aanschafMaterialen &&
-      tafel.tekort(speler, tegel.voorwaarde) === null
-    );
-  });
-}
-
 /** De pot betaalt 4 geld per level; één familie die aan de koopvoorwaarde voldoet, is genoeg (§9). */
 export const potprijs = (level: number) => POTPRIJS_PER_LEVEL * level;
 
@@ -121,13 +112,8 @@ function bouwbaarMetPot(tafel: Tafel): string[] {
   const { aanbod, pot, beurtvolgorde } = tafel.staat;
   return aanbod.filter((id) => {
     const { level, voorwaarde } = tafel.tegel(id);
-    return pot >= potprijs(level) && beurtvolgorde.some((speler) => tafel.tekort(speler, voorwaarde) === null);
+    return pot >= potprijs(level) && plekVrij(tafel, level) && beurtvolgorde.some((speler) => tafel.tekort(speler, voorwaarde) === null);
   });
-}
-
-function bouw(tafel: Tafel, id: string): void {
-  tafel.staat.aanbod = tafel.staat.aanbod.filter((x) => x !== id);
-  tafel.staat.tegels.push({ id, actief: true });
 }
 
 function spoorVp(sporen: Record<Spoor, number>): number {
@@ -406,8 +392,9 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
     voer(tafel) {
       const s = tafel.staat;
       const levels = tafel.actieveLevels();
+      const nieuw = s.tegels.filter((t) => t.actief && t.nieuw).reduce((som, t) => som + tafel.tegel(t.id).level, 0);
       const vasteP = Object.values(s.families).reduce((som, f) => som + f.vasteP, 0);
-      const verschuldigd = Math.max(0, 5 + (s.populatieGratis ? 0 : vasteP) + levels - s.onderhoudsverlaging);
+      const verschuldigd = Math.max(0, 5 + (s.populatieGratis ? 0 : vasteP) + levels - nieuw - s.onderhoudsverlaging);
       const tekort = verschuldigd - s.pot;
       const posities = noodposities(tafel);
       if (tekort <= 0) {
@@ -496,14 +483,21 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
     antwoord(tafel, { beurt, passen, gekocht }, keuze, speler) {
       if (keuze === PAS) return tafel.eerst({ doe: "aanschaf", beurt: beurt + 1, passen: passen + 1, gekocht });
       const tegel = tafel.tegel(keuze as string);
-      const familie = tafel.familie(speler);
-      familie.geld -= tegel.aanschafGeld;
-      familie.materialen -= tegel.aanschafMaterialen;
-      bouw(tafel, tegel.id);
-      tafel.meld("aanschaf", `${tafel.huis(speler)} koopt ${tegel.naam} (level ${tegel.level})`, speler);
+      koopTegel(tafel, speler, tegel.id);
       tafel.eerst({ doe: "aanschaf", beurt: beurt + 1, passen: 0, gekocht: { ...gekocht, [speler]: (gekocht[speler] ?? 0) + 1 } });
       if (tegel.tokens.length > 0) tafel.geef(speler, tegel.tokens, tegel.naam);
       vervul(tafel, speler, { soort: "tegel", actie: "kopen", tegel: tegel.id });
+    },
+  },
+  /** Bouwploeg: telt mee voor de tegels per generatie en kost pas vanaf de volgende onderhoud (Bijlage B). */
+  bouwploeg: {
+    voer: (tafel, { speler }) => ({ speler, tekst: "Welke tegel koop je met Bouwploeg?", opties: koopbareTegels(tafel, speler) }),
+    antwoord(tafel, _, keuze, speler) {
+      const { id, naam, tokens } = tafel.tegel(keuze as string);
+      koopTegel(tafel, speler, id, true);
+      tafel.familie(speler).extraAanschaf -= 1;
+      if (tokens.length > 0) tafel.geef(speler, tokens, naam);
+      vervul(tafel, speler, { soort: "tegel", actie: "kopen", tegel: id });
     },
   },
   /** Stap 7b: de winnaar van het Technisch Gilde kiest wat de pot bouwt en krijgt de tokens (§9). */
@@ -534,13 +528,35 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
   },
   missie: {
     voer(tafel) {
-      const { links, barometer } = tafel.staat.missie;
-      const bonus = barometer >= barometerdrempel(tafel) ? 1 : 0;
+      const { id, links, barometer } = tafel.staat.missie;
+      const vol = barometer >= barometerdrempel(tafel);
+      const bonus = vol ? 1 : 0;
       links.forEach((speler, i) => {
         const vp = vpOpPositie(tafel, i) + bonus;
         tafel.familie(speler).vp += vp;
         tafel.meld("vp", `${tafel.huis(speler)} krijgt ${vp} VP van de missie`, speler);
       });
+      const { naam, resultaat, resultaattekst } = tafel.inhoud.missies.find((m) => m.id === id)!;
+      const [eerste] = links;
+      if (!vol || !eerste || !resultaattekst) return;
+      if (resultaat) tafel.eerst({ doe: resultaat, speler: eerste });
+      else tafel.meldOpen(naam, resultaattekst, eerste);
+    },
+  },
+  /** De Open Bouwplaats: een gratis P-tegel, ook uit de doos; niemand krijgt tokens (Bijlage B). */
+  "missie-tegel": {
+    voer(tafel, { speler }) {
+      const { tegels, generatie } = tafel.staat;
+      const hoogste = Math.min(MISSIETEGEL_LEVEL, generatie);
+      const opties = [...tafel.inhoud.tegels.values()]
+        .filter((t) => t.activering?.P === 1 && t.level <= hoogste && plekVrij(tafel, t.level) && !tegels.some((x) => x.id === t.id))
+        .map((t) => t.id);
+      if (opties.length > 0) return { speler, tekst: "Welke tegel legt de missie gratis op het bord?", opties };
+      tafel.meld("missie", "Er is geen tegel die de missie op het bord kan leggen");
+    },
+    antwoord(tafel, _, keuze, speler) {
+      bouw(tafel, keuze as string);
+      tafel.meld("missie", `${tafel.huis(speler)} legt ${tafel.tegel(keuze as string).naam} op het bord, betaald door de missie`, speler);
     },
   },
 
@@ -587,6 +603,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       }
       s.biedingenOpen = false;
       s.beschermd = [];
+      s.tegels = s.tegels.map(({ id, actief }) => ({ id, actief }));
       s.bezet = {};
       s.onderhoudsverlaging = 0;
       s.populatieGratis = false;

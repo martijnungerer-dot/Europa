@@ -84,7 +84,7 @@ test("zicht: geen zaad, toeval of volgorde van stapels", () => {
   for (const veld of ["zaad", "toeval", "stappen"]) assert.ok(!(veld in zicht), veld);
   assert.equal(zicht.ontwikkelstapel, 47);
   assert.deepEqual(zicht.eventdecks, { "Fase I": 7, "Fase II": 12, "Fase III": 10, Corporatie: 4 });
-  assert.equal(zicht.missiestapel, 5);
+  assert.equal(zicht.missiestapel, 7);
 });
 
 test("§14 kopen: prijs naar de bank, tokens tellen direct, de lijn schuift door", () => {
@@ -114,7 +114,7 @@ test("§14: een voorwaarde blokkeert kopen, maar niet afkopen", () => {
   legLijn(s, 6, "OK-investeerder-solari");
   assert.match(redenVan(s, { soort: "koop-kaart", kaart: "OK-investeerder-solari" })!, /T ≥ 3/);
   const na = doe(s, { soort: "koop-af", speler: ORSINI, kaart: "OK-investeerder-solari" });
-  assert.deepEqual([na.families[ORSINI]!.geld, na.pot], [22 - 5, 5]);
+  assert.deepEqual([na.families[ORSINI]!.geld, na.pot], [22 - 5, 2]);
   assert.ok(na.uitSpel.includes("OK-investeerder-solari"));
 });
 
@@ -139,13 +139,13 @@ test("§4: tokens naar keuze worden één voor één gevraagd, tot het maximum v
   assert.equal(na.beurt!.speler, ORSINI);
 });
 
-test("§8 links: 12, 8 en 4 geld voor 3, 2 en 1 VP, geld naar pot en barometer, 1 legitimiteit", () => {
+test("§8 links: 12, 8 en 4 geld voor 3, 2 en 1 VP, 2 geld per vakje naar de pot, alles op de barometer, 1 legitimiteit", () => {
   let s = begin();
   s = doe(s, { soort: "missie-links", speler: ORSINI });
-  assert.deepEqual([s.families[ORSINI]!.geld, s.pot, s.missie.barometer, s.families[ORSINI]!.legitimiteit], [10, 12, 12, 1]);
+  assert.deepEqual([s.families[ORSINI]!.geld, s.pot, s.missie.barometer, s.families[ORSINI]!.legitimiteit], [10, 2, 12, 1]);
   s = doe(pas(s).staat, { soort: "missie-links", speler: HALDEN });
   s = doe(pas(s).staat, { soort: "missie-links", speler: LINDQVIST });
-  assert.deepEqual([s.families[HALDEN]!.geld, s.families[LINDQVIST]!.geld, s.pot], [10, 14, 24]);
+  assert.deepEqual([s.families[HALDEN]!.geld, s.families[LINDQVIST]!.geld, s.pot, s.missie.barometer], [10, 14, 6, 24]);
   assert.equal(s.families[ORSINI]!.vp, 0);
   assert.match(redenVan(pas(s).staat, { soort: "missie-links" })!, /vakjes/);
 });
@@ -270,4 +270,34 @@ test("§7 Corporatiekaart: direct achter het actieve event, 1 VP, effect voor de
 
 test("na ronde 5 begint de statusfase", () => {
   assert.equal(naarStatusfase(begin()).fase, "statusfase");
+});
+
+/** De beurt van Orsini met De Open Bouwplaats als missie en genoeg voor een tegel van level 1. */
+function bouwploeg(aanbod = ["IN-datacentrum-l1", "IN-sensorpost-l1", "IN-wapendepot-l2"]): Staat {
+  const s = begin();
+  s.missie.id = "MI-de-open-bouwplaats";
+  s.aanbod = aanbod;
+  return s;
+}
+const BOUWPLOEG = { soort: "missie-rechts", speler: ORSINI, versneller: 0 } as const;
+
+test("Bijlage B Bouwploeg: koop direct een tegel volgens de gewone regels; hij telt mee voor je 2 tegels", () => {
+  const s = bouwploeg();
+  let na = doe(s, BOUWPLOEG);
+  assert.deepEqual([na.vraag!.speler, na.vraag!.opties, na.pot, na.missie.barometer], [ORSINI, ["IN-datacentrum-l1", "IN-sensorpost-l1"], 3, 3]);
+  na = doe(na, { soort: "antwoord", speler: ORSINI, keuze: "IN-datacentrum-l1" });
+  const [voor, f] = [s.families[ORSINI]!, na.families[ORSINI]!];
+  assert.deepEqual([f.geld, f.materialen, f.extraAanschaf], [voor.geld - 3 - 2, voor.materialen - 1, -1]);
+  assert.deepEqual(na.tegels.at(-1), { id: "IN-datacentrum-l1", actief: true, nieuw: true });
+  assert.deepEqual(na.aanbod, ["IN-sensorpost-l1", "IN-wapendepot-l2"]);
+});
+
+test("Bijlage B Bouwploeg: niet zonder tegel die je na de 3 geld kunt betalen, en niet na 2 tegels", () => {
+  assert.match(redenVan(bouwploeg(["IN-wapendepot-l2"]), BOUWPLOEG)!, /tegel/);
+  const arm = bouwploeg();
+  arm.families[ORSINI]!.geld = 4;
+  assert.match(redenVan(arm, BOUWPLOEG)!, /tegel/);
+  const klaar = bouwploeg();
+  klaar.families[ORSINI]!.extraAanschaf = -2;
+  assert.match(redenVan(klaar, BOUWPLOEG)!, /2 tegels/);
 });

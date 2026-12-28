@@ -1,3 +1,4 @@
+import { koopbareTegels, MAX_AANSCHAF } from "./aanschaf.ts";
 import { bezet, bordregel, heropener, isDicht, legBlokje, weigerBlokje, weigerTegel } from "./bordpersonages.ts";
 import { aangrenzend, bestemmingen, beweeg, magEindigen, reishulp, verbruikFiche, vlootsnelheid } from "./deepspace.ts";
 import {
@@ -47,6 +48,9 @@ export function haalVanLijn(tafel: Tafel, kaart: string): void {
   tafel.vulLijnAan();
 }
 
+/** Van elke afkoop gaat 2 geld naar de pot, de rest naar de bank (§14). */
+const AFKOOP_NAAR_POT = 2;
+
 const missieVan = (tafel: Tafel) => tafel.inhoud.missies.find((m) => m.id === tafel.staat.missie.id)!;
 
 export function vpOpPositie(tafel: Tafel, positie: number): number {
@@ -62,9 +66,15 @@ export function barometerdrempel(tafel: Tafel): number {
 
 const volgendeBijdrage = (tafel: Tafel) => vpOpPositie(tafel, tafel.staat.missie.links.length) * missieVan(tafel).prijsPerVp;
 
-function betaalMissie(tafel: Tafel, speler: string, bedrag: number): void {
+/** Bouwploeg telt mee voor de tegels die je per generatie mag kopen (Bijlage B). */
+function weigerBouwploeg(tafel: Tafel, speler: string, prijs: number): string | null {
+  if (MAX_AANSCHAF + tafel.familie(speler).extraAanschaf <= 0) return `Je kocht deze generatie al ${MAX_AANSCHAF} tegels`;
+  return koopbareTegels(tafel, speler, prijs).length > 0 ? null : "Er is geen tegel die je daarna nog kunt kopen";
+}
+
+function betaalMissie(tafel: Tafel, speler: string, bedrag: number, naarPot = bedrag): void {
   tafel.familie(speler).geld -= bedrag;
-  tafel.staat.pot += bedrag;
+  tafel.staat.pot += Math.min(bedrag, naarPot);
   tafel.staat.missie.barometer += bedrag;
 }
 
@@ -280,9 +290,9 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       const { naam, afkoopbonus } = tafel.kaart(kaart);
       const prijs = afkoopprijs(tafel, speler, kaart);
       tafel.familie(speler).geld -= prijs;
-      tafel.staat.pot += prijs;
+      tafel.staat.pot += Math.min(prijs, AFKOOP_NAAR_POT);
       tafel.staat.uitSpel.push(kaart);
-      tafel.meld("afkoop", `${tafel.huis(speler)} koopt ${naam} af voor ${prijs} geld aan de pot`, speler);
+      tafel.meld("afkoop", `${tafel.huis(speler)} koopt ${naam} af voor ${prijs} geld, waarvan ${Math.min(prijs, AFKOOP_NAAR_POT)} naar de pot`, speler);
       haalVanLijn(tafel, kaart);
       tafel.geef(speler, afkoopbonus, "afkoopbonus");
       vervul(tafel, speler, { soort: "kaart", actie: "afkopen", kaart });
@@ -300,7 +310,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     voer(tafel, { speler }) {
       const bedrag = volgendeBijdrage(tafel);
       const familie = tafel.familie(speler);
-      betaalMissie(tafel, speler, bedrag);
+      betaalMissie(tafel, speler, bedrag, missieVan(tafel).naarPot);
       familie.bijdrage += bedrag;
       familie.legitimiteit += missieVan(tafel).legitimiteit;
       tafel.staat.missie.links.push(speler);
@@ -318,14 +328,16 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       if (!keuze) return "Onbekende versneller";
       return (
         genoeg(tafel.familie(speler).geld, keuze.prijs, "geld") ??
-        (keuze.opbrengst ? null : "De motor kan het effect van deze versneller nog niet uitvoeren")
+        (keuze.stap === "bouwploeg" ? weigerBouwploeg(tafel, speler, keuze.prijs) : null) ??
+        (keuze.opbrengst || keuze.stap ? null : "De motor kan het effect van deze versneller nog niet uitvoeren")
       );
     },
     voer(tafel, { speler, versneller }) {
-      const { naam, prijs, opbrengst } = missieVan(tafel).versnellers[versneller]!;
+      const { naam, prijs, opbrengst, stap } = missieVan(tafel).versnellers[versneller]!;
       betaalMissie(tafel, speler, prijs);
       tafel.meld("missie", `${tafel.huis(speler)} betaalt ${prijs} geld voor ${naam}`, speler);
-      tafel.geef(speler, opbrengst!, naam);
+      if (stap) tafel.eerst({ doe: stap, speler });
+      else tafel.geef(speler, opbrengst!, naam);
       vervul(tafel, speler, { soort: "missie", kant: "rechts" });
     },
   },

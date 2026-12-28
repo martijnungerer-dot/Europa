@@ -54,6 +54,8 @@ export interface Versneller {
   prijs: number;
   effecttekst: string;
   opbrengst: Baat[] | null;
+  /** Een versneller die een vraag stelt in plaats van iets te geven. */
+  stap: "bouwploeg" | null;
 }
 
 export interface Missie {
@@ -64,6 +66,11 @@ export interface Missie {
   prijsPerVp: number;
   legitimiteit: number;
   versnellers: Versneller[];
+  /** Wat er van elk gevuld linkervakje naar de pot gaat; de rest gaat naar de bank (§8). */
+  naarPot: number;
+  /** Wat er bij een volle barometer gebeurt (Bijlage B); de tekst is leeg als de kaart geen resultaat heeft. */
+  resultaattekst: string;
+  resultaat: "missie-tegel" | "missie-haven" | null;
 }
 
 export interface Familiebord {
@@ -225,6 +232,15 @@ function leesEvent(rij: Rij): Event {
   };
 }
 
+/** Versnellers en resultaten die niet als opbrengst te lezen zijn, letterlijk uit `data/`. */
+const VERSNELLERSTAP: Record<string, "bouwploeg"> = {
+  "koop direct een infrastructuurtegel volgens de gewone regels": "bouwploeg",
+};
+const MISSIERESULTAAT: Record<string, "missie-tegel" | "missie-haven"> = {
+  "De eerste bijdrager legt een P-tegel naar keuze op het bord, van hooguit level 3 en niet hoger dan de generatie. Geen tokens.": "missie-tegel",
+  "De eerste bijdrager legt een Safe Haven naar keuze uit het laag 2-deck op een leeg vakje in laag 2.": "missie-haven",
+};
+
 function leesMissie(rij: Rij, chassis: Map<string, Rij>): Missie {
   const id = rij.id!;
   const basis = chassis.get(rij.chassis!);
@@ -238,8 +254,11 @@ function leesMissie(rij: Rij, chassis: Map<string, Rij>): Missie {
     legitimiteit: Number(basis.legitimiteit_per_bijdrage),
     versnellers: [rij.versneller_1!, rij.versneller_2!].map((tekst) => {
       const [, naam, prijs, effect] = lees(/^(.+?) — (\d+) geld: (.+)$/, tekst, id);
-      return { naam: naam!, prijs: Number(prijs), effecttekst: effect!, opbrengst: leesOpbrengst(effect!) };
+      return { naam: naam!, prijs: Number(prijs), effecttekst: effect!, opbrengst: leesOpbrengst(effect!), stap: VERSNELLERSTAP[effect!] ?? null };
     }),
+    naarPot: Number(lees(/^links (\d+) geld per gevuld vakje naar de gemeenschapspot/, basis.geldbestemming!, basis.id!)[1]),
+    resultaattekst: rij.barometer_resultaat!,
+    resultaat: MISSIERESULTAAT[rij.barometer_resultaat!] ?? null,
   };
 }
 

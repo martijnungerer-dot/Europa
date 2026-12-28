@@ -316,7 +316,7 @@ test("kortingen: Scheepswerf, afkopen, en plek 3 kopen met Predictive Analysis",
   assert.equal(f(na).geld, 100 - 3);
   const [derde, vijfde] = [s.lijn[2]!, s.lijn[4]!];
   na = doe(s, { soort: "koop-af", speler: ORSINI, kaart: vijfde });
-  assert.equal(na.pot, inhoud.ontwikkelingskaarten.get(vijfde)!.afkoopprijs - 1);
+  assert.equal(na.pot, 2);
   assert.match(reden(s, { soort: "koop-af", speler: ORSINI, kaart: derde })!, /alleen bekijken/);
   s.lijn[2] = "OK-dr-yuen";
   f(s).sporen.T = 3;

@@ -14,7 +14,7 @@ export function Vraag() {
     if (typeof keuze !== "string") return null;
     const tegel = inhoud.tegels.get(keuze);
     if (vraag.soort === "pot-bouwt") return tegel ? `${potprijs(tegel.level)} geld uit de pot` : null;
-    if (vraag.soort !== "aanschaf") return null;
+    if (vraag.soort !== "aanschaf" && vraag.soort !== "bouwploeg") return null;
     return tegel ? `${tegel.aanschafGeld} geld en ${tegel.aanschafMaterialen} mat.` : null;
   };
   return (

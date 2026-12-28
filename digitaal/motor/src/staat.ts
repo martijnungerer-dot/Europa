@@ -179,7 +179,7 @@ export interface Gevecht {
 }
 
 /** Waar een kaart buiten een beweging om mag komen. */
-export type Plaatswijze = "leeg" | "zonder-schip" | "leeg-of-over" | "leeg-anders-over" | "leeg-desnoods-over";
+export type Plaatswijze = "leeg" | "zonder-schip" | "leeg-of-over" | "leeg-anders-over" | "leeg-desnoods-over" | "haven";
 /** Het schip dat meekomt: uit de basis naar keuze, een piratenschip, of een nieuw schip. */
 export type Meekomer = "basis" | "piraat" | { waarden: string; fiche: string | null };
 
@@ -265,6 +265,7 @@ export type Stap =
   | { doe: "pot-herstel"; posities: string[]; beurt: number }
   | { doe: "aanschaf"; beurt: number; passen: number; gekocht: Record<string, number> }
   | { doe: "pot-bouwt" }
+  | { doe: "bouwploeg" | "missie-tegel" | "missie-haven"; speler: string }
   | ({ doe: "aankomst" | "uitwijk" } & Reis)
   | ({ doe: "ontdek"; opties: string[] } & Reis)
   | { doe: "leg-kaart"; speler: string; vak: number; vloot: string | null; kaart: string; verkend: string | null }
@@ -361,7 +362,8 @@ export interface Staat {
   uitSpel: string[];
   missie: { id: string; links: string[]; barometer: number };
   missiestapel: string[];
-  tegels: { id: string; actief: boolean }[];
+  /** `nieuw`: gekocht met Bouwploeg, kost deze generatie nog geen onderhoud (Bijlage B). */
+  tegels: { id: string; actief: boolean; nieuw?: true }[];
   aanbod: string[];
   /** Tegels die deze generatie niet kunnen onderlopen. */
   beschermd: string[];

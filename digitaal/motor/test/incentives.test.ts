@@ -57,7 +57,7 @@ test("§14 vervullen: alleen een toegelaten familie, betaald door de bank, alle 
   assert.equal(mis.incentives.length, 1);
   const pot = s.pot;
   let na = doe(beurtVan(s, HALDEN), { soort: "missie-links", speler: HALDEN });
-  assert.deepEqual([na.incentives.length, f(na, HALDEN).geld, na.pot], [0, 50 - 12 + 4 + 4, pot + 12]);
+  assert.deepEqual([na.incentives.length, f(na, HALDEN).geld, na.pot], [0, 50 - 12 + 4 + 4, pot + 2]);
   na = beurtVan(na, ORSINI);
   assert.equal(doe(na, plaats(LINKS), plaats(RECHTS)).incentives.length, 2, "een vervulde mag in dezelfde generatie opnieuw");
 });
