@@ -649,16 +649,18 @@ test("§11 oppikken op het eindvak: zelfde claimvolgorde en zelfde Safe Haven-re
   assert.deepEqual(plekken(dok, ORSINI), ["0:2"]);
   assert.equal(van(dok, a)!.aankomst, van(s, b)!.aankomst, "wie er het eerst lag, telt voor de claim");
 
-  const haven = (eigenErbij: boolean) => {
+  const haven = (vak: number, kaart: string, eigenErbij: boolean) => {
     const t = begin();
     sporen(t, ORSINI, 3, 2, 3);
-    leg(t, vak(2, 1), "S2-01");
-    const v = vloot(t, ORSINI, 0, "2-1", "1-2");
-    const mee = eigenErbij ? [...ids(t, v), ...ids(t, vloot(t, ORSINI, vak(2, 1), "1-2"))] : ids(t, v).slice(0, 1);
-    return doe(t, { soort: "beweeg", speler: ORSINI, vloot: v, doel: vak(2, 1), route: [{ vak: vak(2, 1), mee }] }).beurt!.hoofdacties;
+    leg(t, vak, kaart);
+    const v = vloot(t, ORSINI, vak === 0 ? 1 : 0, "2-1", "1-2");
+    const mee = eigenErbij ? [...ids(t, v), ...ids(t, vloot(t, ORSINI, vak, "1-2"))] : ids(t, v).slice(0, 1);
+    return doe(t, { soort: "beweeg", speler: ORSINI, vloot: v, doel: vak, route: [{ vak, mee }] }).beurt!.hoofdacties;
   };
-  assert.equal(haven(true), 1, "er lag al een eigen vloot");
-  assert.equal(haven(false), 2, "er lag nog geen eigen vloot");
+  for (const [plek, kaart] of [[vak(2, 1), "S2-01"], [0, "HD-05"]] as const) {
+    assert.equal(haven(plek, kaart, true), 1, `${kaart}: er lag al een eigen vloot`);
+    assert.equal(haven(plek, kaart, false), 2, `${kaart}: er lag nog geen eigen vloot`);
+  }
 });
 
 test("§11 willekeurige routes: geen schip raakt weg en geen vloot wordt te groot", () => {

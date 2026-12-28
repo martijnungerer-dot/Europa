@@ -308,11 +308,9 @@ function naarWerf(tafel: Tafel, speler: string, schepen: Schip[]): void {
   tafel.meld("scheepswerf", `${schepen.length} schip(pen) van ${tafel.huis(speler)} gaan naar de Scheepswerf`, speler);
 }
 
-/** Komt een vloot aan op een Safe Haven zonder eigen vloot, dan krijgt de speler een extra hoofdactie (§11). */
+/** Komt een vloot aan op een Safe Haven waar nog geen eigen vloot lag (`samen` bij de aankomst), dan krijgt de speler een extra hoofdactie (§11). */
 function safeHavenActie(tafel: Tafel, vloot: Vloot): void {
-  const { vloten, beurt } = tafel.staat;
-  if (vloten.some((v) => v.id !== vloot.id && v.eigenaar === vloot.eigenaar && v.vak === vloot.vak)) return;
-  beurt!.hoofdacties += 1;
+  tafel.staat.beurt!.hoofdacties += 1;
   tafel.meld("safe-haven", `${wie(tafel, vloot)} krijgt een extra hoofdactie van ${kaartOp(tafel, vloot.vak!)!.naam}`, vloot.eigenaar!);
 }
 
