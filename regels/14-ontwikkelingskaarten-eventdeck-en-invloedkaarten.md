@@ -222,7 +222,18 @@ Factievoorbeeld: vraag een open bod van 5 op een aangewezen factie. Het plaatsen
 ## Invloedskaarten — afzonderlijke kaartsoort
 GEWIJZIGD — De algemene pool uit v20 is vervallen. Invloedskaarten zijn afzonderlijke kaarten voor directe of regelbrekende effecten; zij zijn niet de openbare Incentivemarkeringen. De oude bovenkant-naar-pool, N+2-poolcapaciteit en pooloverloopregels zijn niet meer actief.
 
-Bewaarde ontwerpgrondslag: een resource-effect, een effect op een passend spelmoment en een tactisch Deep Space/combat-effect zijn mogelijke kaartfuncties. De oude verplichte anatomie met drie gebruikslagen en betaling van de onderkant moeten opnieuw worden vastgesteld zonder pool. De handverdeling volgt de vaste procedure hieronder. Gewone spelmomenten gebruiken voorlopig hoogstens één passende kaart. In een gevecht speelt elke speler normaal hooguit één invloedskaart per gevechtsronde, open gespeeld, tenzij een kaart zelf zegt dat er meer mag (§11; GEWIJZIGD 2-11-2026, het vrije combatvenster vervalt).
+Bewaarde ontwerpgrondslag: een resource-effect, een effect op een passend spelmoment en een tactisch Deep Space/combat-effect zijn mogelijke kaartfuncties. De oude betaling van de onderkant vervalt samen met de pool.
+
+**Een invloedskaart spelen**
+
+GEWIJZIGD (28-12-2026), Martijn via de keuzepagina — TESTBASELINE. *Eerder golden één kaart per spelmoment en één per gevechtsronde, en was niet vastgelegd wat spelen kost en waar de kaart daarna heen gaat.*
+
+- **Eén van de drie.** Elke kaart heeft drie mogelijkheden: een middel, een effect op het bord of een effect op het grid. Je gebruikt er één.
+- **Spelen is gratis.** Het kost geen geld en geen actie, alleen wat er op de kaart staat. De kaart zegt op welk moment je hem mag spelen.
+- **Zoveel als je wilt.** Er is geen maximum per beurt, per gevechtsronde of per stap van de statusfase. Goed rijgen onderscheidt een goede speler. Je handelt elke kaart eerst helemaal af voordat je de volgende speelt (zoals bij ketens, §10; uitwerking van Claude).
+- **Aflegstapel.** Een gespeelde kaart gaat open op de aflegstapel. Is de trekstapel leeg, dan schud je de aflegstapel tot nieuwe trekstapel. Een kaart die op het bord blijft liggen, gaat naar de aflegstapel zodra hij daar verdwijnt.
+
+De kaarten zelf, met de voorwaarden bij de sterkste effecten, zijn nog in ontwerp (§18).
 
 ## Bestaande effecten om te herontwerpen
 Tijdlijn verschuiven (schuif de actieve eventkaart 1 positie terug) — beloont met +1 geldontwikkelingstoken (Econoom). Spelmoment: bij het kopen of afkopen van een ontwikkelingskaart.
@@ -237,4 +248,4 @@ Barometerimpuls (vul een linkerkant-missiepositie zonder VP toe te kennen aan de
 
 Deze vijf effectteksten zijn behouden als herontwerpvoorraad, niet als alsnog speelbare pool. Voorbeelden voor tactische effecten: snelheid, aanval, schade, routecontrole en terugtocht. Timing, kosten, afleggen, hergebruik en eventuele plaatsingslimieten moeten op de nieuwe kaartvorm worden geschreven.
 
-Handprocedure: iedere familie start met 2 invloedskaarten. Iedere generatie trekt zij 1 kaart, plus eventuele extra kaarten door speciale effecten. Kaarten mogen worden bewaard. Aan het einde van de generatie, tijdens de voorbereiding van de volgende fase, geldt een handlimiet van 5; overtollige kaarten worden afgelegd. Er is geen openbare invloedskaartenpool of markt en dus ook geen aparte verversregel. Denktank, Gilde, Koerier Renn en Koeriersdienst blijven mogelijke extra trekbronnen. Incentives worden niet uit dit deck getrokken.
+Handprocedure: iedere familie trekt bij de opzet 4 invloedskaarten, houdt er 2 en schudt de andere 2 terug in de stapel. In statusfase stap 9 van elke generatie trekt zij 2 kaarten, plus eventuele extra kaarten door speciale effecten (GEWIJZIGD 28-12-2026, Martijn via de keuzepagina; was: start met 2 en 1 per generatie). Kaarten mogen worden bewaard. Aan het einde van de generatie, tijdens de voorbereiding van de volgende fase, geldt een handlimiet van 5; overtollige kaarten worden afgelegd. Er is geen openbare invloedskaartenpool of markt en dus ook geen aparte verversregel. Denktank, Gilde, Koerier Renn en Koeriersdienst blijven mogelijke extra trekbronnen. Op het Diplomatiek Kantoor en de Inlichtingendienst koop je extra kaarten voor 1 losse invloed per kaart en een hoofdactie (§9, TOEGEVOEGD 28-12-2026). Incentives worden niet uit dit deck getrokken.
