@@ -166,6 +166,7 @@ TESTBASELINE (15-12-2026) — Het eventdeck groeit mee met de kolonie. De kaarte
   - Bij gelijk level kiest de eerste familie in beurtvolgorde de tegels.
   - Een tegel die deze generatie niet kan onderlopen, telt niet mee; neem dan de volgende tegel.
   - De families leggen in beurtvolgorde materialen in. Is het level van een tegel gehaald, dan blijft hij werken.
+  - Een ondergelopen tegel kost geen onderhoud, ook niet als hij als gevolg van een restkaart pas in stap 5 onderloopt (§13).
   - Herstellen gaat zoals in §13.
 - **De Ark Arriveert.** Valt de kaart in ronde 5, dan krijg je de tijdelijke P in statusfase stap 9, na de reset. In generatie 5 vervalt stap 9; dan doet de kaart niets.
 - **In de Greep van Jupiter.** De beweging volgt de gewone regels van §11 en kost geen gridactie. In ronde 5 is dit de laatste beweging voordat er wordt ingenomen.
