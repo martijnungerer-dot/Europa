@@ -5,6 +5,7 @@ import { beloon, bepaalRangorde, bieders, kiesBeloning, plaatsen, schuifMarkerOp
 import { betaalLoges, laatVallen, neemBezoek } from "./lijn.ts";
 import { herstelSchepen, komAan, resetVloten, RUIMTESTAPPEN, sluisdoelen, vlootsnelheid } from "./deepspace.ts";
 import { neemSchip, vlotenVan, vlootVan } from "./grid.ts";
+import { eventeffect, EVENTSTAPPEN } from "./gebeurtenissen.ts";
 import { HEMELSTAPPEN } from "./hemel.ts";
 import { kanPlaatsen, vervul } from "./incentives.ts";
 import {
@@ -68,7 +69,9 @@ function handelEventAf(tafel: Tafel): void {
   const event = tafel.inhoud.events.get(kaart)!;
   s.pot += event.waarde;
   tafel.meld("event", `${event.naam}: ${event.waarde} geld naar de pot`);
+  const effect = eventeffect(event.effecttekst);
   if (plaatser && event.plaatser) tafel.geef(plaatser, event.plaatser, event.naam);
+  else if (effect) effect(tafel, event.naam);
   else if (event.effecttekst) tafel.meldOpen(event.naam, event.effecttekst);
   if (event.deck === "Corporatie") s.eventdecks.Corporatie!.push(kaart);
 }
@@ -190,6 +193,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
     voer(tafel) {
       const s = tafel.staat;
       s.ronde += 1;
+      s.zonnevlam = s.zonnevlam === "komt" ? "nu" : null;
       draaiTerug(tafel);
       tafel.eerst(
         ...s.beurtvolgorde.map((speler, nummer): Stap => ({ doe: "beurt", nummer, speler })),
@@ -205,7 +209,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
     voer(tafel, { speler }) {
       const { bonussen } = tafel.familie(speler);
       const extra = tafel.staat.ronde === 1 && bonussen.includes("gridactie") ? 1 : 0;
-      tafel.staat.beurt = { speler, hoofdacties: 1, gridacties: 1 + extra, snelheid: 0, commando: false };
+      tafel.staat.beurt = { speler, hoofdacties: 1, gridacties: tafel.staat.zonnevlam === "nu" ? 0 : 1 + extra, snelheid: 0, commando: false };
       laatGridactieVervallen(tafel, speler);
       herstelSchepen(tafel, speler);
     },
@@ -384,7 +388,14 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
         familie.geld += bedrag;
         tafel.meld("inkomen", `${tafel.huis(speler)} ontvangt ${bedrag} inkomen`, speler);
       }
-      while (tafel.staat.tijdlijn.length > 0) handelEventAf(tafel);
+      tafel.eerst({ doe: "restkaart" });
+    },
+  },
+  restkaart: {
+    voer(tafel) {
+      if (tafel.staat.tijdlijn.length === 0) return;
+      tafel.eerst({ doe: "restkaart" });
+      handelEventAf(tafel);
     },
   },
 
@@ -590,6 +601,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
           bijdrage: 0,
           ruilacties: 0,
           extraAanschaf: 0,
+          versnellers: 0,
           subacties: 0,
           afgeluisterd: null,
           ultiem: false,
@@ -622,6 +634,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
   },
   ...RUIMTESTAPPEN,
   ...HEMELSTAPPEN,
+  ...EVENTSTAPPEN,
 
   pompstation: {
     voer: (tafel, { speler }) => ({

@@ -10,10 +10,11 @@ function laatsteBeurt(pas: (s: Staat) => void = () => {}, families?: string[]): 
     s = volgendeBeurt(s);
   }
   s.pot = 0;
-  s.tijdlijn = [{ kaart: "EV1-07", plaatser: null }]; // 1 geld
+  s.tijdlijn = [];
   s.lijn[8] = "OK-smokkelaarsloods"; // verval zonder middelen
   for (const f of Object.values(s.families)) Object.assign(f, { geld: 10, materialen: 2, invloed: 0, legitimiteit: 0, bezoek: [] });
   pas(s);
+  s.pot += 1; // alsof er een event van 1 geld viel
   return s;
 }
 const bied = (s: Staat, speler: string, factie: string, ...munten: Munt[]) =>

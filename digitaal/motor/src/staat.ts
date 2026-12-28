@@ -14,6 +14,8 @@ export type Keuze =
   | { vak: number }
   /** Losse invloed in de vuist voor de beurtvolgorde. */
   | { invloed: number }
+  /** Materialen om een tegel te redden (De Bodem Scheurt en Het IJs Breekt). */
+  | { materialen: number }
   | { laag: 2 | 3 }
   /** Een schip met een technologiefiche (of een kaart) die in deze gevechtsronde meedoet. */
   | { inzet: string; doel?: string }
@@ -227,6 +229,8 @@ export interface Familie {
   bonussen: Laagbonus[];
   straks: Laagbonus[];
   extraAanschaf: number;
+  /** Hoe vaak deze familie deze generatie een versneller kocht. */
+  versnellers: number;
   /** Upgrades en enginekaarten. */
   techniek: string[];
   /** Gebruikte technische subacties in deze generatie. */
@@ -265,6 +269,14 @@ export type Stap =
   | { doe: "pot-herstel"; posities: string[]; beurt: number }
   | { doe: "aanschaf"; beurt: number; passen: number; gekocht: Record<string, number> }
   | { doe: "pot-bouwt" }
+  /** Een overgebleven event in statusfase stap 5. */
+  | { doe: "restkaart" }
+  | { doe: "konvooi" | "verduistering" | "ark" | "jupiter-vloot" | "laagste-spoor" | "komeet"; speler: string }
+  | { doe: "jupiter-doel"; speler: string; vloot: string }
+  | { doe: "meteoor"; vloot: string }
+  | { doe: "scheur"; aantal: number; gekozen: string[] }
+  | { doe: "redden"; tegel: string; nodig: number; wachtend: string[] }
+  | { doe: "gratis-herstel"; aantal: number }
   | { doe: "bouwploeg" | "missie-tegel" | "missie-haven"; speler: string }
   | ({ doe: "aankomst" | "uitwijk" } & Reis)
   | ({ doe: "ontdek"; opties: string[] } & Reis)
@@ -352,6 +364,8 @@ export interface Staat {
   populatieGratis: boolean;
   /** De Grote Sluis: extra snelheid voor alle vloten in deze generatie. */
   snelheid: number;
+  /** De Grote Zonnevlam: `komt` tot de volgende ronde begint, dan `nu`. */
+  zonnevlam: "komt" | "nu" | null;
   noodtoestand: boolean;
   tijdlijn: { kaart: string; plaatser: string | null }[];
   eventdecks: Record<string, string[]>;

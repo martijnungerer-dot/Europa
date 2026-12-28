@@ -96,7 +96,7 @@ function meervoud<T>(lijst: T[], aantal: number): T[][] {
 const som = (getallen: number[]) => getallen.reduce((a, b) => a + b, 0);
 
 /** Geldprijs op de Scheepswerf; elk schip kost ook 1 materiaal (§9, §11). */
-const SCHEEPSPRIJS: Record<Scheepstype, number> = { "2-1": 2, "1-2": 2, "2-2": 4 };
+export const SCHEEPSPRIJS: Record<Scheepstype, number> = { "2-1": 2, "1-2": 2, "2-2": 4 };
 const SCHEEPSAANKOPEN = [0, 1, 2, 3].flatMap((aantal) => meervoud(Object.keys(SCHEEPSPRIJS) as Scheepstype[], aantal));
 
 const eigenVloot = (tafel: Tafel, speler: string, id: string) => {
@@ -335,6 +335,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     voer(tafel, { speler, versneller }) {
       const { naam, prijs, opbrengst, stap } = missieVan(tafel).versnellers[versneller]!;
       betaalMissie(tafel, speler, prijs);
+      tafel.familie(speler).versnellers += 1;
       tafel.meld("missie", `${tafel.huis(speler)} betaalt ${prijs} geld voor ${naam}`, speler);
       if (stap) tafel.eerst({ doe: stap, speler });
       else tafel.geef(speler, opbrengst!, naam);
@@ -781,7 +782,9 @@ function vind(soort: string): Handeling<Beurtzet> {
 function reden(tafel: Tafel, handeling: Handeling<Beurtzet>, zet: Beurtzet): string | null {
   const kost = handeling.kost(zet, tafel);
   if (kost === "hoofdactie" && tafel.staat.beurt!.hoofdacties < 1) return "Je hoofdactie van deze beurt is al gebruikt";
-  if (kost === "gridactie" && tafel.staat.beurt!.gridacties < 1) return "Je gridactie van deze beurt is al gebruikt";
+  if (kost === "gridactie" && tafel.staat.beurt!.gridacties < 1) {
+    return tafel.staat.zonnevlam === "nu" ? "Door De Grote Zonnevlam doet niemand deze ronde een gridactie" : "Je gridactie van deze beurt is al gebruikt";
+  }
   return handeling.weiger(tafel, zet);
 }
 

@@ -39,6 +39,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 | Tegels gebruiken: alle P-tegels, de Academie en de Getijdencentrale (voor geld), upgrades, technologiefiches, enginekaarten en de technische subacties; de ability van de Denktank | §7, §9, §10 |
 | Gewone en ultieme Incentives plaatsen, vervullen en in stap 9 weghalen, met het open factiebod van 5 | §14 |
 | Tijdlijn, Corporatiekaart, pot, inkomen, ruilen, Publieke Werken | §7, §9, §12, §14, §15 |
+| De veertien grote gebeurtenissen, ook als restkaart in stap 5 | §14 |
 | Missie links en rechts, barometer, Bouwploeg, en het resultaat van De Open Bouwplaats en De Nieuwe Vrijhaven | §8, Bijlage B |
 | Onderhoud en het hele Noodprotocol, met aanwijzen, beschermen en herstellen | §13 |
 | Tegels kopen in de statusfase, en bouwen met de pot door de winnaar van het Technisch Gilde | §5, §9 |
@@ -56,7 +57,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 - **Wetten** (§19): de varianten staan alleen als tekst in de regels, niet in `data/`.
 - **Verdedigingswerk** (§11): kopen op de Scheepswerf, meenemen, plaatsen en ermee vechten kan nog niet.
 - **Personages.** Magistraat Corwin wacht op de nieuwe wetregels, zowel bij kopen als bij verval. Zeven andere koopeffecten zitten er nog niet in: Tinkerer, Vashti, Renn, Baret, Marktspeculant, Vance en Dahl.
-- **Kaartteksten.** Eenvoudige teksten ("+2 invloed", "Verlies 2 geld aan…") leest de motor zelf uit `data/`. Bijzondere teksten staan letterlijk in `src/personages.ts` en `src/techniek.ts`. Verandert zo'n tekst in `data/`, dan kent de motor hem niet meer en meldt een test dat. Van de versnellers werken er 10 van de 16, van de eventkaarten 13 van de 38.
+- **Kaartteksten.** Eenvoudige teksten ("+2 invloed", "Verlies 2 geld aan…") leest de motor zelf uit `data/`. Bijzondere teksten staan letterlijk in `src/personages.ts`, `src/techniek.ts` en `src/gebeurtenissen.ts`. Verandert zo'n tekst in `data/`, dan kent de motor hem niet meer en meldt een test dat. Van de versnellers werken er 10 van de 16, van de eventkaarten 13 van de 38.
 - **De overige factie-acties en basis abilities**: de motor houdt bij wie ze heeft, maar voert ze niet uit. Wel klaar: de Corporatiekaart, Verkenningsmissie, Deep Space Integratie en de abilities van de Prospecteerders en de Denktank.
 - **Eenmalige effecten van de familieborden** (§4), behalve de snelheid van Huis Marek.
 - **Invloedskaarten** (§14): alleen het aantal wordt bijgehouden.
@@ -98,3 +99,4 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 44 | Moet je voor het gebruiken van de Academie en de Getijdencentrale ook de T-eis van de koop halen (§9, Bijlage A)? | Ja: T ≥ 6 en T ≥ 9, net als bij een upgrade van dat level |
 | 45 | De Grote Sluis kan in één generatie twee keer worden gebruikt, bijvoorbeeld via de Getijdencentrale. Hebben alle vloten dan +2 snelheid? | Nee, het blijft +1; de verplaatsing krijg je wel twee keer |
 | 46 | Kan een tegel die je met Bouwploeg koopt dezelfde generatie al onderlopen (Bijlage B, §13)? | Ja; hij kost alleen nog geen onderhoud |
+| 47 | In de Greep van Jupiter beweegt een vloot buiten een beurt (§14). Geeft een Safe Haven dan een extra hoofdactie, en werkt Strategisch Commando? | Nee, allebei niet |

@@ -64,7 +64,7 @@ function ontdekopties(tafel: Tafel, speler: string, vak: number): string[] {
 export const magEindigen = (tafel: Tafel, vloot: Vloot, vak: number) =>
   kaartOp(tafel, vak) !== null || tegenstanderOp(tafel, vak, vloot.eigenaar) !== undefined || ontdekopties(tafel, vloot.eigenaar!, vak).length > 0;
 
-const reisdoelen = (tafel: Tafel, vloot: Vloot, stappen: number) =>
+export const reisdoelen = (tafel: Tafel, vloot: Vloot, stappen: number) =>
   bestemmingen(tafel, vloot, stappen)
     .filter((p) => p === "basis" || (!eigenVlootOp(tafel, vloot, p) && magEindigen(tafel, vloot, p)));
 
@@ -125,8 +125,8 @@ function begintGevecht(tafel: Tafel, aanvaller: Vloot, verdediger: Vloot, vandaa
 const pantser = (gevecht: Gevecht | null, schip: Schip) => schip.verdediging + (gevecht?.decoy[schip.id] ?? 0);
 
 /** Alle manieren om schade te verdelen zonder overkill; gelijke schepen geven geen dubbele keuzes. */
-function verdelingen(gevecht: Gevecht, vloot: Vloot, schade: number): Record<string, number>[] {
-  const schepen = vloot.schepen.filter((x) => !gevecht.schild.includes(x.id));
+export function verdelingen(gevecht: Gevecht | null, vloot: Vloot, schade: number): Record<string, number>[] {
+  const schepen = vloot.schepen.filter((x) => !gevecht?.schild.includes(x.id));
   const rest = (x: Schip) => pantser(gevecht, x) - x.schade;
   const ruimte = (lijst: Schip[]) => lijst.reduce((totaal, x) => totaal + rest(x), 0);
   const verdeel = (lijst: Schip[], over: number): Record<string, number>[] => {
@@ -140,7 +140,7 @@ function verdelingen(gevecht: Gevecht, vloot: Vloot, schade: number): Record<str
   };
   const gezien = new Set<string>();
   return verdeel(schepen, Math.min(schade, ruimte(schepen))).filter((verdeling) => {
-    const sleutel = schepen.map((x) => `${x.aanval}-${rest(x)}-${x.schade}-${x.fiche}-${x.drone}-${gevecht.emp.includes(x.id)}:${verdeling[x.id] ?? 0}`).sort().join();
+    const sleutel = schepen.map((x) => `${x.aanval}-${rest(x)}-${x.schade}-${x.fiche}-${x.drone}-${gevecht?.emp.includes(x.id) ?? false}:${verdeling[x.id] ?? 0}`).sort().join();
     return !gezien.has(sleutel) && gezien.add(sleutel);
   });
 }
@@ -211,7 +211,7 @@ export function verbruikFiche(tafel: Tafel, speler: string, schip: Schip): void 
 }
 
 /** Laat gesneuvelde schepen verdwijnen en geeft terug hoeveel het er waren. */
-function ruimOp(tafel: Tafel, vloot: Vloot): number {
+export function ruimOp(tafel: Tafel, vloot: Vloot): number {
   const over = vloot.schepen.filter((x) => x.schade < pantser(tafel.staat.gevecht, x));
   const gesneuveld = vloot.schepen.length - over.length;
   vloot.schepen = over;
@@ -232,7 +232,9 @@ function naarWerf(tafel: Tafel, speler: string, schepen: Schip[]): void {
 function safeHavenActie(tafel: Tafel, vloot: Vloot): void {
   const { vloten, beurt } = tafel.staat;
   if (vloten.some((v) => v.id !== vloot.id && v.eigenaar === vloot.eigenaar && v.vak === vloot.vak)) return;
-  beurt!.hoofdacties += 1;
+  // TESTAANNAME: een gratis beweging buiten een beurt geeft geen extra hoofdactie (README, vraag 47).
+  if (!beurt) return;
+  beurt.hoofdacties += 1;
   tafel.meld("safe-haven", `${wie(tafel, vloot)} krijgt een extra hoofdactie van ${kaartOp(tafel, vloot.vak!)!.naam}`, vloot.eigenaar!);
 }
 
@@ -522,7 +524,7 @@ export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
   commando: {
     voer(tafel, { vloot: id }) {
       const vloot = vlootVan(tafel, id);
-      if (!vloot || tafel.staat.beurt!.commando || som(tafel, vloot.eigenaar, "naWinst") === 0) return;
+      if (!vloot || !tafel.staat.beurt || tafel.staat.beurt.commando || som(tafel, vloot.eigenaar, "naWinst") === 0) return;
       const doelen = reisdoelen(tafel, vloot, vlootsnelheid(tafel, vloot.eigenaar));
       return { speler: vloot.eigenaar!, tekst: "Doe je met deze vloot een extra beweging?", opties: [BLIJF, ...doelen.map((p) => (p === "basis" ? p : { vak: p }))] };
     },
