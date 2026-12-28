@@ -47,7 +47,7 @@ Kernprincipe: **oogsten → betalen → bouwen → opruimen.**
 >
 > **OPEN:** *Deze cap voorkomt dat infrastructuuraanschaf, sinds v19 actieloos, de vermogende speler onbeperkt laat uitbreiden binnen één generatie. Het maximum van 2 is een baseline; specifieke ontwikkelingskaarten, infrastructuurtegels of factie-effecten mogen dit expliciet oprekken (bijv. "+1 persoonlijke aanschaf deze generatie"). Te bevestigen tijdens playtesting.*
 >
-> **b) Collectieve aanschaf:** overgebleven middelen uit de gemeenschapspot kunnen via de daartoe bevoegde factie-acties worden ingezet voor infrastructuur; invloed bepaalt wie de ontwikkelingstokens ontvangt (§9).
+> **b) Collectieve aanschaf:** de winnaar van het Technisch Gilde (1e plaats in stap 2 van deze statusfase) mag met geld uit de gemeenschapspot tegels bouwen, zoveel als de pot kan betalen (§9). Won niemand het Gilde, dan bouwt de pot niet. GEWIJZIGD (28-12-2026, Martijn via keuzepagina).
 >
 > c\) Indien de winnaar van de Kolonistenraad Europa Verenigd heeft verkregen, wordt de permanente-wetstemming volgens §19 uitgevoerd. De aangenomen wet treedt pas aan het begin van de volgende generatie in werking.
 >
