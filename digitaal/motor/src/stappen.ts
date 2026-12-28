@@ -15,7 +15,7 @@ import { beurtvolgordeStap, maakTijdlijn, onthulMissie } from "./opzet.ts";
 import { gebruikPTegel, isPTegel, weigerPTegel } from "./ptegels.ts";
 import type { Afhandeling, Keuze, Plekkeuze, Stap, StapVan, Tegelgebruik } from "./staat.ts";
 import { beschrijf, GENERATIES, HANDLIMIET, RONDES, TOP, type Tafel } from "./tafel.ts";
-import { eigenSchepen, som, voorraad } from "./techniek.ts";
+import { eigenSchepen, legFiche, som, voorraad } from "./techniek.ts";
 
 const PAS = "pas";
 const KLAAR = "klaar";
@@ -619,12 +619,14 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       const fiches = [...tafel.inhoud.techniek.values()]
         .filter((t) => t.soort === "fiche" && t.level === level && (!fiche || t.id === fiche) && t.werking && voorraad(tafel, t) > 0);
       const schepen = eigenSchepen(tafel, speler).filter((x) => !x.fiche);
-      if (fiches.length === 0 || schepen.length === 0) return tafel.meld("fiche", `${tafel.huis(speler)} kan het gratis technologiefiche nergens kwijt`, speler);
-      return { speler, tekst: "Welk technologiefiche komt op welk schip?", opties: schepen.flatMap((x) => fiches.map((t) => ({ schip: x.id, fiche: t.id }))) };
+      if (fiches.length === 0) return tafel.meld("fiche", `Er is geen technologiefiche meer voor ${tafel.huis(speler)}`, speler);
+      // Zonder schip gaat het fiche gesloten naar het familiebord (§10).
+      const plekken = [...schepen.map((x) => x.id), null];
+      return { speler, tekst: "Welk technologiefiche neem je, en waar leg je het?", opties: plekken.flatMap((schip) => fiches.map((t) => ({ schip, fiche: t.id }))) };
     },
     antwoord(tafel, stap, keuze, speler) {
-      const { schip, fiche } = keuze as { schip: string; fiche: string };
-      eigenSchepen(tafel, speler).find((x) => x.id === schip)!.fiche = fiche;
+      const { schip, fiche } = keuze as { schip: string | null; fiche: string };
+      legFiche(tafel, speler, fiche, schip);
       tafel.meld("fiche", `${tafel.huis(speler)} krijgt gratis: ${tafel.inhoud.techniek.get(fiche)!.tekst}`, speler);
       if (stap.aantal > 1) tafel.eerst({ ...stap, aantal: stap.aantal - 1 });
     },

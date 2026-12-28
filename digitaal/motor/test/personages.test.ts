@@ -227,9 +227,12 @@ test("Kolonisten: tijdelijke P nu, na de reset, of een hogere vaste voorraad tot
 
 test("gratis technologie: fiches op schepen, upgrades en enginekaarten buiten voorraad en blokkering om", () => {
   const legeVloot = (s: Staat) => vloot(s, ORSINI, 0, "2-1", "2-1");
-  assert.match((() => { try { koop("OK-werktuigkundige"); return ""; } catch (x) { return (x as Error).message; } })(), /schip/);
-  let s = koop("OK-wapensmid", legeVloot);
-  s = antwoord(antwoord(s, s.vraag!.opties[0]!), s.vraag!.opties.at(-1)!);
+  const naarSchip = (x: Staat) => antwoord(x, x.vraag!.opties.find((o) => (o as { schip: string | null }).schip !== null)!);
+  let s = koop("OK-werktuigkundige");
+  assert.ok(s.vraag!.opties.every((o) => (o as { schip: string | null }).schip === null), "zonder schip gaat het fiche naar het familiebord");
+  s = antwoord(s, s.vraag!.opties[0]!);
+  assert.equal(f(s).fiches.length, 1);
+  s = naarSchip(naarSchip(koop("OK-wapensmid", legeVloot)));
   assert.ok(s.vloten[0]!.schepen.every((x) => x.fiche && inhoud.techniek.get(x.fiche)!.level === 1));
   s = koop("OK-wapeningenieur-baas", legeVloot);
   s = antwoord(s, s.vraag!.opties[0]!);
@@ -308,7 +311,7 @@ test("Commodore Rhea: een 4-3 in de Dokring", () => {
 function blokkade(...eigen: string[]): { s: Staat; id: string } {
   const s = koop("OK-smokkelaarsloods");
   f(s).techniek = ["IN-interjovian-motion-systems-l1:upgrade"];
-  s.grid.fill({ kaart: null, gedraaid: false, bezetter: null, ingenomen: [], verkend: null }, 3);
+  s.grid.fill({ kaart: null, gedraaid: false, bezetter: null, ingenomen: [], verkend: null, werk: null }, 3);
   const id = vloot(s, ORSINI, vak(1, 1), ...(eigen.length > 0 ? eigen : ["2-1"]));
   for (const kolom of [1, 2, 3]) vloot(s, HALDEN, vak(2, kolom), "1-1");
   return { s, id };

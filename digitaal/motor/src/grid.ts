@@ -25,7 +25,7 @@ export type Plek = number | "basis";
 
 export const laagVan = (vak: number): 1 | 2 | 3 => (vak < 3 ? 1 : vak < 9 ? 2 : 3);
 
-export const leegVak = (kaart: string | null = null): Vak => ({ kaart, gedraaid: false, bezetter: null, ingenomen: [], verkend: null });
+export const leegVak = (kaart: string | null = null): Vak => ({ kaart, gedraaid: false, bezetter: null, ingenomen: [], verkend: null, werk: null });
 
 export const omgedraaid = (richting: Richting): Richting => STAPPEN[richting].terug;
 
@@ -73,6 +73,16 @@ export const isVrijplaats = (tafel: Tafel, vak: number) =>
 export const tegenstanderOp = (tafel: Tafel, vak: number, eigenaar: string | null) =>
   isVrijplaats(tafel, vak) ? undefined : vijandOp(tafel, vak, eigenaar);
 
+/** Het verdedigingswerk van een ander op dit vakje. Het blokkeert niet, maar wie hier eindigt moet vechten (§11). */
+export function vijandigWerk(tafel: Tafel, vak: number, eigenaar: string | null): Schip | null {
+  const { werk, bezetter } = tafel.staat.grid[vak]!;
+  return bezetter !== eigenaar ? werk : null;
+}
+
+/** Wie hier eindigt, moet vechten: tegen een vloot, een verdedigingswerk of allebei. */
+export const isBewaakt = (tafel: Tafel, vak: number, eigenaar: string | null) =>
+  tegenstanderOp(tafel, vak, eigenaar) !== undefined || vijandigWerk(tafel, vak, eigenaar) !== null;
+
 /** Een vijandelijk vak kun je niet passeren, behalve in de Dokring en op een Safe Haven (§11, Blokkades). */
 const geblokkeerd = (tafel: Tafel, vak: number, eigenaar: string | null) => tegenstanderOp(tafel, vak, eigenaar) !== undefined;
 
@@ -115,6 +125,7 @@ export function weigerStop(tafel: Tafel, vloten: Vloot[], vloot: Vloot, mee: unk
   if (magLos(vloot.vak) || eigen.every((x) => mee.includes(x))) return null;
   if (!kaartOp(tafel, vloot.vak!)) return "Op een leeg vakje kun je geen schepen achterlaten";
   if (tegenstanderOp(tafel, vloot.vak!, vloot.eigenaar)) return "Naast een vloot van een ander kun je geen schepen achterlaten";
+  if (vijandigWerk(tafel, vloot.vak!, vloot.eigenaar)) return "Naast een verdedigingswerk van een ander kun je geen schepen achterlaten";
   return alle.length - mee.length > MAX_SCHEPEN ? "Een vloot heeft hooguit 3 schepen" : null;
 }
 

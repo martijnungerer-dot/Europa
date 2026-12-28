@@ -19,7 +19,8 @@ export type Keuze =
   | { laag: 2 | 3 }
   /** Een schip met een technologiefiche (of een kaart) die in deze gevechtsronde meedoet. */
   | { inzet: string; doel?: string }
-  | { schip: string; fiche: string }
+  /** `schip` null: het fiche gaat gesloten naar het familiebord. */
+  | { schip: string | null; fiche: string }
   | { vloot: string; vak: number | null; koop: Scheepstype[] }
   | { schade: Record<string, number> }
   | { schip: string; vloot: string; vak: number | null }
@@ -72,12 +73,19 @@ export type Zet =
    */
   | { soort: "beweeg"; speler: string; vloot: string; doel: number | "basis"; fiches?: string[]; route?: Tussenstop[]; bij?: string }
   | { soort: "dronehangar"; speler: string; schip: string }
-  /** `schip` alleen bij een technologiefiche: het schip dat het fiche krijgt. */
+  /** `schip` alleen bij een technologiefiche: het schip dat het fiche krijgt, of null voor het familiebord. */
   | { soort: "koop-techniek"; speler: string; techniek: string; schip: string | null; subactie: boolean }
   | { soort: "p-tegel"; speler: string; tegel: string }
   | { soort: "snelheid"; speler: string; bron: "FA-prospecteerders" | "familiebord" }
-  /** Koop schepen en haal schepen terug, samen hooguit 3, voor één vloot in de Dokring. */
-  | { soort: "scheepswerf"; speler: string; vloot: string; vak: number | null; koop: Scheepstype[]; terug: string[] }
+  /** Een fiche van het familiebord op een schip zonder fiche leggen. */
+  | { soort: "laad-fiche"; speler: string; fiche: string; schip: string }
+  /** Het verdedigingswerk van dit schip op het hemellichaam zetten waar het ligt. */
+  | { soort: "plaats-werk"; speler: string; schip: string }
+  /**
+   * Koop schepen en haal schepen terug, samen hooguit 3, voor één vloot in de Dokring.
+   * `werken`: het aantal verdedigingswerken, die naar het familiebord gaan. Komt er geen schip bij, dan is `vloot` "geen".
+   */
+  | { soort: "scheepswerf"; speler: string; vloot: string; vak: number | null; koop: Scheepstype[]; terug: string[]; werken?: number }
   | { soort: "verkenningsmissie"; speler: string; missie: Verkenningsmissie; laag: 2 | 3 }
   | { soort: "incentive"; speler: string; doel: Incentivedoel; deelnemers: string[]; inzet: number }
   | { soort: "incentive-weg"; speler: string; incentive: string }
@@ -126,7 +134,7 @@ export interface Schip {
   aanval: number;
   verdediging: number;
   schade: number;
-  /** Ongebruikt technologiefiche. */
+  /** Ongebruikt technologiefiche, of een verdedigingswerk dat meereist. */
   fiche: string | null;
   /** Verdwijnt aan het einde van de generatie. */
   drone: boolean;
@@ -163,13 +171,16 @@ export interface Vak {
   ingenomen: string[];
   /** Wie 1 VP extra krijgt bij inname, door een Verkenningsmissie. */
   verkend: string | null;
+  /** Het verdedigingswerk van de bezetter. Het is geen schip, maar vecht en krijgt schade zoals een 1-3 (§11). */
+  werk: Schip | null;
 }
 
 export interface Gevecht {
   vak: number;
   ronde: number;
   aanvaller: string;
-  verdediger: string;
+  /** De verdedigende vloot, of null als alleen het verdedigingswerk op dit vakje vecht. */
+  verdediger: string | null;
   /** Waar de aanvaller vandaan kwam; null is de basis. */
   vandaan: number | null;
   /** Stappen die elke kant nog kan terugtrekken. */
@@ -230,6 +241,8 @@ export interface Familie {
   latereP: number;
   /** Schepen op de Scheepswerf. */
   werf: Schip[];
+  /** Technologiefiches en verdedigingswerken die gesloten op het familiebord liggen (§10). */
+  fiches: string[];
   /** Geheime kaarten uit een Verkenningsmissie. */
   verkenning: Verkend[];
   /** Eenmalige dingen die al gebruikt zijn; het familiebord geldt voor het hele spel. */
@@ -302,7 +315,11 @@ export type Stap =
   | { doe: "sabotage" | "soldij"; speler: string; kaart: string }
   | { doe: "boete"; speler: string; kaart: string; opties: Boete[] }
   | { doe: "gevechtsronde" | "treffen" | "ronde-einde" | "deep-space" }
-  | { doe: "schade"; vloot: string; aantal: number }
+  /** `aantal[n]`: de schade aan de vloot als het verdedigingswerk er n opvangt; zonder verdedigingswerk staat er één getal. */
+  | { doe: "schade"; kant: "aanvaller" | "verdediger"; aantal: number[] }
+  /** De vloot trok zich terug; het verdedigingswerk vecht alleen verder. */
+  | { doe: "hervat"; gevecht: Gevecht }
+  | { doe: "werk-plaatsen"; speler: string; vak: number }
   | { doe: "terugtocht"; kant: "aanvaller" | "verdediger"; verplicht: boolean }
   | ({ doe: "doorbraak"; vak: number; over: number } & Reis)
   | { doe: "schip"; speler: string; waarden?: string }
@@ -412,7 +429,9 @@ export type Zicht = Omit<
   eventdecks: Record<string, number>;
   missiestapel: number;
   laagdecks: { "2": number; "3": number };
-  families: Record<string, Omit<Familie, "biedingen" | "verkenning"> & {
+  families: Record<string, Omit<Familie, "biedingen" | "verkenning" | "fiches"> & {
+    /** Van een ander zie je alleen hoeveel het er zijn. */
+    fiches: (string | null)[];
     verkenning: (Omit<Verkend, "kaart"> & { kaart: string | null })[];
     biedingen: { factie: string | null; munt: Munt; open?: true }[] }>;
 };

@@ -8,7 +8,8 @@ import { voorraad } from "./techniek.ts";
 export function hemelplekken(tafel: Tafel, laag: 2 | 3, wijze: Plaatswijze): number[] {
   const { grid, vloten } = tafel.staat;
   const vakjes = [...grid.keys()].filter((vak) => laagVan(vak) === laag);
-  const zonderVloot = vakjes.filter((vak) => !vloten.some((v) => v.vak === vak));
+  // Een kaart komt ook niet over een verdedigingswerk (§11).
+  const zonderVloot = vakjes.filter((vak) => !vloten.some((v) => v.vak === vak) && !grid[vak]!.werk);
   const ruimte = vakjes.filter((vak) => grid[vak]!.kaart).length < maximum(tafel, laag);
   const leeg = ruimte ? (wijze === "zonder-schip" ? vakjes : zonderVloot).filter((vak) => !grid[vak]!.kaart) : [];
   if (wijze === "leeg" || wijze === "zonder-schip") return leeg;
@@ -93,7 +94,7 @@ export const HEMELSTAPPEN: { [D in Hemelstap]: Afhandeling<StapVan<D>> } = {
     voer(tafel, { speler, leeg }) {
       const { grid, vloten } = tafel.staat;
       const opties = [...grid.keys()]
-        .filter((vak) => laagVan(vak) === 2 && !vloten.some((v) => v.vak === vak) && !(leeg && grid[vak]!.kaart))
+        .filter((vak) => laagVan(vak) === 2 && !vloten.some((v) => v.vak === vak) && !grid[vak]!.werk && !(leeg && grid[vak]!.kaart))
         .map((vak) => ({ vak }));
       if (opties.length > 0) return { speler, tekst: "Waar komt het piratenschip?", opties };
       tafel.meld("piraat", "In laag 2 is geen plaats voor het piratenschip");
