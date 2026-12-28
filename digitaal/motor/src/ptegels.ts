@@ -82,10 +82,12 @@ function kosten(tafel: Tafel, tegel: string, gratis: boolean): { P: number; geld
   return { P: tafel.zonderP ? 0 : P, geld: gratis ? 0 : geld };
 }
 
-/** De tafel zoals zij is nadat deze familie dit geld heeft betaald. */
-function naBetaling(tafel: Tafel, speler: string, geld: number): Tafel {
-  const familie = tafel.familie(speler);
-  return new Tafel({ ...tafel.staat, families: { ...tafel.staat.families, [speler]: { ...familie, geld: familie.geld - geld } } }, tafel.inhoud);
+/** Een kopie van de tafel nadat deze familie de activatie heeft betaald, met de kaarten die daarbij opraken. */
+function naBetaling(tafel: Tafel, speler: string, tegel: string, prijs: number): Tafel {
+  const familie = structuredClone(tafel.familie(speler));
+  const kopie = new Tafel({ ...tafel.staat, families: { ...tafel.staat.families, [speler]: familie } }, tafel.inhoud);
+  betaalActivering(kopie, speler, tegel, prijs, false);
+  return kopie;
 }
 
 /** Mag deze familie de eigen actie van deze tegel nu gebruiken (§9)? `gratis`: via het Pompstation. Amara heropent een tegel alleen als hoofdactie. */
@@ -104,7 +106,7 @@ export function weigerPTegel(tafel: Tafel, speler: string, tegel: string, gratis
     tafel.tekort(speler, tafel.tegel(tegel).gebruik!) ??
     (familie.P < prijs.P ? `Dit kost ${prijs.P} P; je hebt er ${familie.P}` : null) ??
     (familie.geld < geld ? `Dit kost nu ${prijs.P > 0 ? "ook " : ""}${geld} geld; je hebt er ${familie.geld}` : null) ??
-    ACTIES[tegel]!.weiger?.(naBetaling(tafel, speler, geld), speler) ??
+    ACTIES[tegel]!.weiger?.(naBetaling(tafel, speler, tegel, prijs.geld), speler) ??
     null
   );
 }

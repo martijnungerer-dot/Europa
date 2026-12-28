@@ -195,3 +195,21 @@ test("Getijdencentrale: kan niet als er na de 8 geld geen andere tegel te gebrui
   f(s).geld = 14;
   assert.equal(reden(s, gebruik(GETIJ)), null);
 });
+
+test("Getijdencentrale: een kaart op je volgende activatie telt maar één keer, ook in de vooraf berekende betaalbaarheid", () => {
+  const start = (geld: number, kaart: string) => {
+    const s = tafel(9, 3, GETIJ, ACADEMIE);
+    // Alleen de Academie blijft over als vervolg.
+    for (const t of s.tegels) t.actief = [GETIJ, ACADEMIE].includes(t.id as never);
+    f(s).geld = geld;
+    f(s).bezoek = [{ kaart, generatie: 1, ronde: 1, loge: false, wacht: true }];
+    return s;
+  };
+  assert.equal(reden(start(16, "OK-contractarbeiders"), gebruik(GETIJ)), null, "10 + 6 geld");
+  assert.match(reden(start(15, "OK-contractarbeiders"), gebruik(GETIJ))!, /geen andere tegel/);
+  assert.match(reden(start(10, "OK-chef-werktuigbouw"), gebruik(GETIJ))!, /geen andere tegel/);
+  const s = start(12, "OK-chef-werktuigbouw");
+  assert.equal(reden(s, gebruik(GETIJ)), null, "6 + 6 geld");
+  assert.equal(f(s).bezoek[0]!.wacht, true, "vooraf rekenen verandert niets");
+  assert.ok(doe(s, gebruik(GETIJ)).vraag!.opties.includes(ACADEMIE));
+});
