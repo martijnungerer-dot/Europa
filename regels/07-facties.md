@@ -4,7 +4,7 @@ Factiebieden gebruikt geld: één munt van 1, 3 of 5 per hoofdactie; meerdere bi
 
 **Biedafhandeling (all-pay).** Bij de factieresolutie tellen per speler alle eigen munten op dezelfde factie op tot één totaalbod. Alle geplaatste biedmunten worden uitgegeven — winnende én verliezende — en gaan naar de bank. Alleen spelers met ten minste één munt op een factie dingen mee naar de rangorde van die factie; rangen zonder gekwalificeerde speler vervallen en hun beloningen worden niet uitgekeerd. Een speler bekleedt per factie maximaal één rang. **De 1e plaats ontvangt, tenzij bij de factie anders vermeld, alle vermelde onderdelen (Direct, Indirect én Actie) plus de basis ability.** TESTBASELINE (20-12-2026): de 2e plaats vraagt een totaalbod van minstens 3. Dit wordt pas bij de factieresolutie gecontroleerd, als alle biedingen open liggen. Heeft de speler op de 2e plaats minder dan 3, dan vervalt de 2e plaats en krijgt hij de 3e plaats; wie daarna kwam, krijgt geen rang.
 
-**Een factie manipuleren (besloten 27-12-2026, Martijn via chat).** Je mag de rangorde van een factie alleen met een kaart of effect veranderen als je zelf op die factie staat, dus als 1e, 2e of 3e. Gezant Mira maakt van een 2e plaats een 1e en van een 3e een 2e, maar geeft geen plaats aan wie er geen heeft.
+**Een factie manipuleren (besloten 27-12-2026, Martijn via chat).** Je mag de rangorde van een factie alleen met een kaart of effect veranderen als je zelf op die factie staat, dus als 1e, 2e of 3e. Gezant Mira maakt van een 2e plaats een 1e en van een 3e een 2e, maar geeft geen plaats aan wie er geen heeft. De regel geldt niet voor Consul Baret en de Dubbelagent (besloten 28-12-2026, Martijn): Baret verandert de rangorde niet, en de Dubbelagent verplaatst alleen een eigen munt vóór de factieresolutie. Zij werken dus ook bij een factie waar je niet op staat.
 
 **VP-haken — TESTBASELINE (20-12-2026).** Twee Acties van de 1e plaats geven 1 VP bovenop hun gewone effect: de Corporatiekaart (Corporatie) en een claim met een kaart uit de Verkenningsmissie (Prospecteerders). In generatie 5 volgt geen biedfase meer; wie daar zo'n Actie wint, krijgt de 1 VP direct bij de factieresolutie. Het Technisch Gilde krijgt geen VP-haak: zijn kracht is macht over infrastructuur (keuze B3 uit `ontwerp/voorstel-factiebalans.md`).
 
@@ -74,7 +74,7 @@ GEWIJZIGD (20-12-2026) — De 1e plaats krijgt alleen de basis ability en de Act
 
 De vier Gilde-acties: **Reparatie** — herstel 1 inactieve infrastructuur tijdens de biedfase en voer direct één actie uit op deze infrastructuur. **Versnelde Bouw** — bouw 1 infrastructuur tijdens de biedfase (volgens alle normale regels) en voer direct één actie uit op deze infrastructuur. **Gerichte Brownout** — kies 1 infrastructuur; deze kan gedurende de huidige biedfase niet gebruikt worden. **Herstructurering** — verplaats tijdens de biedfase een infrastructuur naar een ander niveau; de functionaliteit blijft hetzelfde, de activeringskosten veranderen mee, andere regels blijven intact.
 
-- **1e plaats:** Direct: +1 technologieontwikkelingstoken, +1 invloedkaart (§14). Én: kies 3 van de vier Gilde-acties (GEWIJZIGD 20-12-2026, was 2). Én: de basis ability.
+- **1e plaats:** Direct: +1 technologieontwikkelingstoken, +1 invloedkaart (§14). Én: kies 3 van de vier Gilde-acties (GEWIJZIGD 20-12-2026, was 2). Én: de basis ability. Én: kies in statusfase stap 7b welke tegels de gemeenschapspot bouwt, en ontvang de ontwikkelingstokens daarvan (§9; GEWIJZIGD 28-12-2026).
 
 - **2e plaats:** kies 1 van de vier Gilde-acties. Én: de basis ability.
 

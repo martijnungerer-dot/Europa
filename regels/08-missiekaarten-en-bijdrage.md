@@ -6,7 +6,7 @@ Elke generatie kent **één missiekaart** — de collectieve opgave van die gene
 
 **Linkerkant — collectief (VP)**
 
-- De linkerkant bevat **N − 1 bijdragevakjes**. Bijdragen is een open actie in de biedfase; spelers vullen vakjes in volgorde van bijdrage, niet in vaste positie.
+- De linkerkant bevat **N − 1 bijdragevakjes**. Bijdragen is een open actie in de biedfase; spelers vullen vakjes in volgorde van bijdrage, niet in vaste positie. Eén familie mag meer dan één vakje vullen, voor de gewone prijs; elk vakje kost een hoofdactie (GEWIJZIGD 28-12-2026, Martijn via keuzepagina).
 
 - **VP-prijs: 4 geld per VP, altijd vast.** Dit is de helft van de VP-ankerwaarde uit §3 (1 VP ≈ 9 geldwaarde) — bijdragen is goedkoper dan de zuivere waarde omdat het ook risico en opportuniteitskost met zich meebrengt.
 
@@ -37,6 +37,8 @@ Legitimiteit blijft een afzonderlijk politiek middel en is niet via de pot-ruil 
 **Rechterkant — persoonlijk (geen VP, geen legitimiteitstoken)**
 
 - De rechterkant biedt **versnellers van je eigen speelstijl**: concrete bordvoordelen met korting die aansluiten op wat een speler toch al doet — bijvoorbeeld een aankoop op de Scheepswerf met 2 geld korting, direct uitgevoerd als onderdeel van de bijdrage (de schepen komen in de Dokring; GEWIJZIGD 9-11-2026, was een schip voor 6 in plaats van 8 geld), factiepositie-voordeel of korting op ontwikkelingskaarten.
+
+- Een versneller mag vaker worden gebruikt, ook door dezelfde familie; elke keer kost een hoofdactie en de volle prijs (GEWIJZIGD 28-12-2026).
 
 - Rechterkant-betalingen geven **geen VP**, maar wel een direct en zeker bordvoordeel.
 
