@@ -61,7 +61,7 @@ Er liggen altijd 9 personages open op een rij. Nieuwe kaarten komen op plek 1 en
 
 **Deckdoorvoer**
 
-Gevallen personages, verlopen gekochte kaarten en verlopen reserveringen gaan naar de aflegstapel van het ontwikkelingsdeck. Een gevallen personage ligt eerst nog bij de familie die hij bezocht (zie hieronder). Afgekochte kaarten gaan definitief uit het spel: de dreiging is afgewend en keert niet terug. Is de trekstapel leeg op een moment dat de lijn moet worden aangevuld, dan wordt de aflegstapel geschud tot nieuwe trekstapel. Kaarten die zo opnieuw verschijnen zijn reguliere kaarten; hun verval geldt opnieuw.
+Gevallen personages, verlopen gekochte kaarten en verlopen reserveringen gaan naar de aflegstapel van het ontwikkelingsdeck. Gekochte kaarten en reserveringen verlopen in statusfase stap 9 (GEWIJZIGD 28-12-2026; was stap 3), zodat personages die in de statusfase werken er dan nog liggen. Een gevallen personage ligt eerst nog bij de familie die hij bezocht (zie hieronder). Afgekochte kaarten gaan definitief uit het spel: de dreiging is afgewend en keert niet terug. Is de trekstapel leeg op een moment dat de lijn moet worden aangevuld, dan wordt de aflegstapel geschud tot nieuwe trekstapel. Kaarten die zo opnieuw verschijnen zijn reguliere kaarten; hun verval geldt opnieuw.
 
 **Het verval**
 

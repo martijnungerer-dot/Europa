@@ -129,9 +129,9 @@ test("Senator Malbrec: de volgende ontdekking kost 1 materiaal; zonder materiaal
     f(x).materialen = materialen;
   };
   const arm = valt("OK-senator-malbrec", vooraf(0));
-  assert.equal(ga(arm, arm.vloten[0]!.id, vak(2, 1)).vraag, null);
+  assert.match(reden(arm, { soort: "beweeg", speler: ORSINI, vloot: arm.vloten[0]!.id, doel: vak(2, 1) })!, /leeg vakje/);
   let s = valt("OK-senator-malbrec", vooraf(2));
-  s = antwoord(ga(s, s.vloten[0]!.id, vak(2, 1)), "ontdekken");
+  s = beantwoord(ga(s, s.vloten[0]!.id, vak(2, 1)));
   assert.deepEqual([f(s).materialen, f(s).bezoek.find((b) => b.kaart === "OK-senator-malbrec")!.wacht], [1, false]);
 });
 
@@ -308,7 +308,7 @@ test("Commodore Rhea: een 4-3 in de Dokring", () => {
 function blokkade(...eigen: string[]): { s: Staat; id: string } {
   const s = koop("OK-smokkelaarsloods");
   f(s).techniek = ["IN-interjovian-motion-systems-l1:upgrade"];
-  s.grid.fill({ kaart: null, gedraaid: false, bezetter: null, ingenomen: [], verkend: null }, 0);
+  s.grid.fill({ kaart: null, gedraaid: false, bezetter: null, ingenomen: [], verkend: null }, 3);
   const id = vloot(s, ORSINI, vak(1, 1), ...(eigen.length > 0 ? eigen : ["2-1"]));
   for (const kolom of [1, 2, 3]) vloot(s, HALDEN, vak(2, kolom), "1-1");
   return { s, id };
