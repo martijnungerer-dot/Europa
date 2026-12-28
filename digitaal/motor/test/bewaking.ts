@@ -84,7 +84,7 @@ export function bewaakt(s: Staat): void {
   assert.ok(s.vraag ? s.vraag.opties.length > 1 : s.beurt !== null || s.fase === "einde");
 }
 
-const TAPKAARTEN = ["de-zwarte-kaper", "kolonel-reyk", "veteraan-kade", "bergingskapitein", "protocolchef", "dubbelagent", "gezant-mira"].map((k) => `OK-${k}`);
+const TAPKAARTEN = ["de-zwarte-kaper", "kolonel-reyk", "veteraan-kade", "bergingskapitein", "protocolchef", "dubbelagent", "gezant-mira", "smokkelaarsloods", "admiraal-thessaly"].map((k) => `OK-${k}`);
 
 const LIGGERS = ["ploegbaas-mei", "sluismeester-kaan", "noor-haddad", "livia-castellane", "amara-diallo"].map((k) => `OK-${k}`);
 

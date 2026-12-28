@@ -16,7 +16,7 @@ export const vlootsnelheid = (tafel: Tafel, speler: string | null) => BASISSNELH
 
 /** Wat deze vloot tijdens deze beweging extra kan door de fiches die ze inzet (§10). */
 export function reishulp(tafel: Tafel, vloot: Vloot, fiches: string[] = []): Reishulp {
-  const hulp = { gaten: 0, blokkades: som(tafel, vloot.eigenaar, "blokkades") };
+  const hulp = { gaten: 0, blokkades: 0 };
   for (const schip of vloot.schepen.filter((x) => fiches.includes(x.id))) {
     const fiche = ficheVan(tafel, schip);
     if (fiche?.actie === "navigator") hulp.gaten += fiche.aantal;
@@ -24,6 +24,15 @@ export function reishulp(tafel: Tafel, vloot: Vloot, fiches: string[] = []): Rei
   }
   return hulp;
 }
+
+const metLoods = (hulp: Reishulp): Reishulp => ({ ...hulp, blokkades: hulp.blokkades + 1 });
+
+/** Waar deze vloot kan komen, ook als ze daarvoor de Smokkelaarsloods moet omdraaien (Bijlage C). */
+export function bestemmingen(tafel: Tafel, vloot: Vloot, stappen: number, hulp = reishulp(tafel, vloot)): Plek[] {
+  const loods = tapbaar(tafel, vloot.eigenaar!, "blokkade").length > 0;
+  return [...bereik(tafel, vloot, stappen, loods ? metLoods(hulp) : hulp).keys()];
+}
+
 /** Gratis schepen uit de startbonus, de missie en Stormoog Autonoe. */
 const BASISSCHEPEN = ["2-1", "1-2"];
 const BEZETTING = { 2: 2, 3: 4 } as const;
@@ -56,13 +65,18 @@ export const magEindigen = (tafel: Tafel, vloot: Vloot, vak: number) =>
   kaartOp(tafel, vak) !== null || tegenstanderOp(tafel, vak, vloot.eigenaar) !== undefined || ontdekopties(tafel, vloot.eigenaar!, vak).length > 0;
 
 const reisdoelen = (tafel: Tafel, vloot: Vloot, stappen: number) =>
-  [...bereik(tafel, vloot, stappen, reishulp(tafel, vloot)).keys()]
+  bestemmingen(tafel, vloot, stappen)
     .filter((p) => p === "basis" || (!eigenVlootOp(tafel, vloot, p) && magEindigen(tafel, vloot, p)));
 
 /** Verplaatst een vloot met de stappen die ze nog heeft en handelt af wat er op het nieuwe vakje gebeurt. */
 export function beweeg(tafel: Tafel, vloot: Vloot, doel: Plek, stappen: number, snelheid: number, hulp = reishulp(tafel, vloot), vandaan = vloot.vak): void {
-  const over = stappen - bereik(tafel, vloot, stappen, hulp).get(doel)!;
-  zet(tafel, vloot, doel, over, snelheid, vandaan);
+  let afstand = bereik(tafel, vloot, stappen, hulp).get(doel);
+  if (afstand === undefined) {
+    // TESTAANNAME (README, vraag 30): de Smokkelaarsloods draait alleen om als deze vloot er anders niet kan komen.
+    draaiOm(tafel, vloot.eigenaar!, tapbaar(tafel, vloot.eigenaar!, "blokkade")[0]!);
+    afstand = bereik(tafel, vloot, stappen, metLoods(hulp)).get(doel)!;
+  }
+  zet(tafel, vloot, doel, stappen - afstand, snelheid, vandaan);
 }
 
 function zet(tafel: Tafel, vloot: Vloot, doel: Plek, over: number, snelheid: number, vandaan: number | null): void {
@@ -161,15 +175,17 @@ function eindGevecht(tafel: Tafel): Stap[] {
   return gesneuveld > 0 ? tafel.staat.beurtvolgorde.map((speler) => ({ doe: "berging", speler, aantal: gesneuveld })) : [];
 }
 
-/** De Zwarte Kaper en Kolonel Reyk: +2 aanval voor één schip in één gevechtsronde. */
+/** De Zwarte Kaper, Kolonel Reyk en Admiraal Thessaly: +2 aanval in één gevechtsronde. */
 const AANVALSKAART = 2;
+/** De kaarten die deze vloot daarvoor kan omdraaien; Thessaly werkt alleen voor een vloot met 3 schepen (Bijlage C). */
+const aanvalskaarten = (tafel: Tafel, { eigenaar, schepen }: Vloot): string[] =>
+  eigenaar ? [...tapbaar(tafel, eigenaar, "aanval"), ...(schepen.length === MAX_SCHEPEN ? tapbaar(tafel, eigenaar, "aanval-bij-drie") : [])] : [];
 
 /** De inzet die deze kant in deze ronde nog kan doen: fiches (§10) en gekochte personages (§14), elk één keer. */
 function inzetten(tafel: Tafel, gevecht: Gevecht, kant: Kant): Keuze[] {
   const vloot = vlootVan(tafel, gevecht[kant])!;
   const vijand = vlootVan(tafel, gevecht[kant === "aanvaller" ? "verdediger" : "aanvaller"])!;
   const werkend = (x: Schip) => !gevecht.emp.includes(x.id) && ficheVan(tafel, x);
-  const personages = vloot.eigenaar ? tapbaar(tafel, vloot.eigenaar, "aanval") : [];
   const fiches = vloot.schepen.flatMap((schip): Keuze[] => {
     const fiche = werkend(schip);
     if (!fiche) return [];
@@ -177,7 +193,7 @@ function inzetten(tafel: Tafel, gevecht: Gevecht, kant: Kant): Keuze[] {
     if (fiche.actie === "decoy") return kant === "verdediger" && vloot.schepen.length === 1 ? [{ inzet: schip.id }] : [];
     return ["schild", "torpedo", "noodschild"].includes(fiche.actie) ? [{ inzet: schip.id }] : [];
   });
-  return [...fiches, ...personages.map((inzet) => ({ inzet }))];
+  return [...fiches, ...aanvalskaarten(tafel, vloot).map((inzet) => ({ inzet }))];
 }
 
 /** Na gebruik gaat het fiche terug naar de voorraad (§10). */
@@ -372,12 +388,13 @@ export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
       const gevecht = tafel.staat.gevecht!;
       const { inzet, doel } = keuze as { inzet: string; doel?: string };
       tafel.eerst(stap);
-      if (tapbaar(tafel, speler, "aanval").includes(inzet)) {
+      const vloot = vlootVan(tafel, gevecht[stap.kant])!;
+      if (aanvalskaarten(tafel, vloot).includes(inzet)) {
         draaiOm(tafel, speler, inzet);
         gevecht.extra[stap.kant] += AANVALSKAART;
         return;
       }
-      const schip = vlootVan(tafel, gevecht[stap.kant])!.schepen.find((x) => x.id === inzet)!;
+      const schip = vloot.schepen.find((x) => x.id === inzet)!;
       const fiche = ficheVan(tafel, schip)!;
       if (fiche.actie === "emp") gevecht.emp.push(doel!);
       else if (fiche.actie === "decoy") gevecht.decoy[schip.id] = fiche.aantal;

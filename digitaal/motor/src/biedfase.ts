@@ -1,5 +1,5 @@
 import { bezet, bordregel, heropener, isDicht, legBlokje, tol, weigerBlokje, weigerTegel } from "./bordpersonages.ts";
-import { aangrenzend, beweeg, magEindigen, reishulp, verbruikFiche, vlootsnelheid } from "./deepspace.ts";
+import { aangrenzend, bestemmingen, beweeg, magEindigen, reishulp, verbruikFiche, vlootsnelheid } from "./deepspace.ts";
 import {
   bereik, DOKRING, eigenVlootOp, laagVan, maakSchip, maakVloot, MAX_SCHEPEN, reach, VAKKEN, verwijderVloot, vlotenVan, vlootlimiet, vlootVan,
 } from "./grid.ts";
@@ -554,7 +554,9 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       const stuwers = fiches.filter((_, i) => ficheVan(tafel, inzet[i]!)!.actie === "stuwers");
       if (stuwers.length > 1) return "Eén keer RCS Stuwers per beweging is genoeg";
       const stappen = gridsnelheid(tafel, speler);
-      const kan = (met: string[]) => bereik(tafel, vloot, stappen, reishulp(tafel, vloot, met)).has(doel);
+      const zonderLoods = (met: string[]) => bereik(tafel, vloot, stappen, reishulp(tafel, vloot, met)).has(doel);
+      // Lukt het met deze fiches alleen, dan mag je zo de Smokkelaarsloods sparen.
+      const kan = zonderLoods(fiches) ? zonderLoods : (met: string[]) => bestemmingen(tafel, vloot, stappen, reishulp(tafel, vloot, met)).includes(doel);
       if (fiches.length === stuwers.length && kan([])) return null;
       const overbodig = fiches.some((x) => !stuwers.includes(x) && kan(fiches.filter((y) => y !== x)));
       if (overbodig) return "Je hebt dit technologiefiche hier niet nodig";

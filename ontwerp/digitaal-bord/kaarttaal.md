@@ -48,7 +48,7 @@ Symbolen staan hier als woord; [tap] is het tapsymbool. Een schuine streep schei
 | **De Tinkerer** | Blijvend: Plaats de Tinkerwerkplaats naast een L1- of L2-tegel. | Je volgende upgrade, technologiefiche of enginekaart kost 2 geld extra. |
 | **Kapitein Voss** | +1 schip 3 aanval 4 verdediging Plaats het eerste hemellichaam uit de laag 2-stapel op een vak zonder schip in laag 2. Zet dit schip erop. | Sla je volgende gridactie over. |
 | **Commodore Rhea** | +1 schip 4 aanval 3 verdediging in een vloot naar keuze in de Dokring | −2 geld → pot |
-| **Smokkelaarsloods** | Deze generatie: [tap] Je vloten passeren blokkades deze ronde. | Je volgende gridactie: vloot +1 snelheid. |
+| **Smokkelaarsloods** | Deze generatie: [tap] Eén vloot passeert één blokkade. | Je volgende gridactie: vloot +1 snelheid. |
 | **Bergingskapitein** | Deze generatie: +1 materiaal [tap] Na combat: per gesneuveld schip. | −1 materiaal |
 | **De Zwarte Kaper** | [tap] +2 aanval schip | Leg de bovenste laag 2-kaart op een leeg vakje in laag 2, met schip 4 aanval 3 verdediging. |
 | **Premiejager Onyx** | Deze generatie: Reserveer 1 ontwikkelingskaart van plek 4 t/m 9. Je koopt hem 2 geld goedkoper. | Leg de laatste Politicus of Magnaat af. |
@@ -75,7 +75,7 @@ Symbolen staan hier als woord; [tap] is het tapsymbool. Een schuine streep schei
 | **Kapitein-Generaal Osei** | Deze generatie: +1 aanval voor elk van je vloten | Plaats een Richtlaser-technologiefiche op 1 schip zonder technologie. |
 | **Squadron Leader Vray** | Deze generatie: Je verdedigende vloot negeert 1 schade per gevechtsronde. | Geef 1 van je schip 1 schade. |
 | **Wapeningenieur Baas** | Plaats gratis 1 L2-technologiefiche op een schip zonder technologie. | +1 materiaal |
-| **Admiraal Thessaly** | Deze generatie: [tap] +2 aanval voor elke vloot met 3 schepen | +1 materiaal +1 geld |
+| **Admiraal Thessaly** | Deze generatie: [tap] +2 aanval voor één vloot met 3 schepen, in één gevechtsronde | +1 materiaal +1 geld |
 | **Kolonel Reyk** | [tap] +2 aanval schip | −3 geld of −1 schip |
 | **Veteraan Kade** | [tap] Combat: verplaats 1 schip van de grid naar de basis. | Plaats een Noodschild-technologiefiche op 1 schip zonder technologie. |
 | **Magistraat Corwin** | Vervang 1 open wetkaart door de bovenste. / Deze generatie: +2 stemkracht bij een wetstemming. | Bekijk de bovenste wetkaart. Laat hem liggen of leg hem onderop. |

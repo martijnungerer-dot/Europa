@@ -36,7 +36,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 | Ontwikkelingslijn: kopen, afkopen, doorschuiven en vallen; het verval van 55 van de 56 personages, met het piratenschip van De Zwarte Kaper, ook wat pas later gebeurt of langs meer families gaat | §14, Bijlage C |
 | Personages die op het bord blijven liggen: Kaan, Mei, Amara, Noor en Livia, met de blokjes en de beloningen | §14 |
 | Koopeffecten van 48 van de 56 personages, met kaarten die je omdraait (eenmalig of 1× per ronde) | §14, Bijlage C |
-| Tegels gebruiken: de vier P-tegels, upgrades, technologiefiches, enginekaarten en de technische subacties; de ability van de Denktank | §7, §9, §10 |
+| Tegels gebruiken: de vier P-tegels van level 1 en 2, upgrades, technologiefiches, enginekaarten en de technische subacties; de ability van de Denktank | §7, §9, §10 |
 | Incentives plaatsen, vervullen en weghalen, met het open factiebod van 5 | §14 |
 | Tijdlijn, Corporatiekaart, pot, inkomen, ruilen, Publieke Werken | §7, §9, §12, §14, §15 |
 | Missie links en rechts, barometer | §8 |
@@ -52,6 +52,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 ## Wat nog niet werkt
 
 - **Deep Space, de rest** (§11): ruilen op een Safe Haven.
+- **Vier tegels van level 3 en 4** (§9, Bijlage A): Academie, Kelpkoepel, De Grote Sluis en Getijdencentrale zijn te koop, maar hun actie is nog niet te gebruiken.
 - **Signaalonderschepping en Juridisch Vetorecht** (enginekaarten, §10): zie vraag 27; het vetorecht hoort bij de wetten.
 - **Wetten** (§19): de varianten staan alleen als tekst in de regels, niet in `data/`.
 - **Personages.** Magistraat Corwin wacht op de nieuwe wetregels, zowel bij kopen als bij verval. Zeven andere koopeffecten zitten er nog niet in: Tinkerer, Vashti, Renn, Baret, Marktspeculant, Vance en Dahl.
@@ -95,7 +96,7 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 27 | Signaalonderschepping kijkt naar biedingen aan het einde van de biedfase, vlak voordat alles open gaat (§10). Wat heb je er dan aan? | Niet te koop |
 | 28 | Verkenner Solveig brengt een schip met RCS Stuwers mee (Bijlage C). En als die fiches op zijn? | Het schip komt zonder fiche |
 | 29 | Senator Voran rekent als je vloot "vanuit een lagere laag" in laag 2 of 3 komt (Bijlage C). Telt een schip dat door een kaart of tegel daar wordt neergezet? | Nee, alleen een beweging |
-| 30 | Bij de Smokkelaarsloods en Admiraal Thessaly draai je de kaart 1× per ronde om (Bijlage C). Geldt het effect dan voor de rest van die ronde? | Ja. Omdraaien kost niets, dus het effect geldt de hele generatie; het tapsymbool voegt hier niets toe |
+| 30 | De Smokkelaarsloods laat 1× per ronde één vloot één blokkade passeren (Bijlage C). Wanneer draait de kaart om? | Vanzelf, zodra je vloot er zonder de kaart niet kan komen. Zet je een Whisperdrive in, dan gaat die voor |
 | 31 | Veteraan Kade haalt een schip weg vóór het verdelen van de schade (Bijlage C). Telt de aanval van dat schip nog mee, en mag het ook een schip buiten het gevecht zijn? | Ja, de aanval stond al vast; alleen een schip uit dit gevecht. Is er geen plaats in de basis, dan gaat het naar de Scheepswerf |
 | 32 | De Zwarte Kaper valt en de getrokken laag-2-kaart is geen hemellichaam (Bijlage C). Waar komt het piratenschip? | Op een vakje naar keuze in laag 2 zonder hemellichaam en zonder vloot; de getrokken kaart doet gewoon haar werk |
 | 34 | Gezant Mira maakt je 2e in het Technisch Gilde 1e. Telt dat ook in het Noodprotocol (§13)? | Ja |

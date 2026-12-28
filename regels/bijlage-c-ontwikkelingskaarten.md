@@ -35,7 +35,7 @@ V21 — Structurele P betekent vaste voorraad, maximaal 3; tijdelijke P mag daar
 |----------------------|-----------|----------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------|--------------------|
 | **Kapitein Voss** | 12 | D ≥ 2 | Trek laag-2-kaarten tot je een hemellichaam hebt; schud de andere getrokken kaarten terug. Leg het in laag 2 over een hemellichaam of op een leeg vakje, waar geen vloot staat. Een leeg vakje mag alleen als het maximum van laag 2 (§11) nog niet is bereikt. Verwijder een bedekt hemellichaam uit het spel. Schip: 3-4. Voss plaatst die 3-4 als vloot op het nieuwe hemellichaam, ook als je al aan je vlootlimiet zit (daarna §11, schepen boven de limiet) | — | 5 → 1 D-token |
 | **Commodore Rhea** | 11 | — | Schip: 4-3. Rhea brengt een 4-3 mee, in een vloot naar keuze in de Dokring | — | 5 → 1 I-token |
-| **Smokkelaarsloods** | 7 | D ≥ 1 | Deze generatie, 1× per ronde: al je vloten passeren in deze ronde blokkades zonder te vechten. | — | 5 → 1 G-token |
+| **Smokkelaarsloods** | 7 | D ≥ 1 | Deze generatie, 1× per ronde: één van je vloten passeert één blokkade zonder te vechten. | — | 5 → 1 G-token |
 | **Bergingskapitein** | 6 | — | Deze generatie, 1× per ronde, na een gevecht: krijg 1 materiaal per schip dat daarin is gesneuveld (van elke speler). | — | 5 → 1 G-token |
 | **De Zwarte Kaper** | 8 | — | 1×: +2 aanval voor één schip in één gevechtsronde. | 4-3 | 8 → 1 I-token |
 | **Premiejager Onyx** | 6 | — | Reserveer 1 kaart van plek 4 t/m 9 van de ontwikkelingslijn; alleen jij mag hem later deze generatie kopen, met 2 geld korting | — | 5 → 1 I-token |
@@ -89,7 +89,7 @@ Politici — Senator Voran; nog vijf ontwerpen staan verderop. GEWIJZIGD (22-12-
 | **Kapitein-Generaal Osei** | 6 | — | Deze generatie: +1 aanval voor elk van je vloten | 5 → 1 D-token |
 | **Squadron Leader Vray** | 5 | — | Deze generatie: als verdediger negeert je vloot 1 schade per gevechtsronde | 5 → 1 D-token |
 | **Wapeningenieur Baas** | 9 | T ≥ 2 | Plaats gratis 1 L2-technologiefiche op een schip zonder tech | 5 → 1 T-token |
-| **Admiraal Thessaly** | 7 | D ≥ 2 | Deze generatie, 1× per ronde: +2 aanval voor elke vloot met 3 schepen. | 5 → 1 D-token |
+| **Admiraal Thessaly** | 7 | D ≥ 2 | Deze generatie, 1× per ronde: +2 aanval voor één vloot met 3 schepen, in één gevechtsronde. | 5 → 1 D-token |
 | **Kolonel Reyk** | 5 | — | 1×: +2 aanval voor één schip in één gevechtsronde. | 5 → 1 G-token |
 | **Veteraan Kade** | 7 | — | 1×, tijdens een gevecht, vóór het verdelen van de schade: verplaats één van je schepen van de grid naar de basis. | 5 → 1 I-token |
 

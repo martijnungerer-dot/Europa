@@ -260,9 +260,9 @@ Categoriekleuren: **Combat** **Economisch** **Manipulatie (concepten)** **Popula
 | **Onderhoudscorps**     | T ≥ 2          | Verlaag de onderhoudskosten van de gemeenschapspot deze generatie met 4 geld. | Ontvang 2 non-populatietokens naar keuze. Geeft géén bijdragescore of missiepositie.                    |
 | **Rekruteringscentrum** | T ≥ 2          | Leg tot 3 ontwikkelingskaarten van plek 4 t/m 9 van de lijn op de aflegstapel, zonder verval; de lijn schuift door en wordt aangevuld.  | Reserveer 1 kaart van plek 4 t/m 9 van de nieuwe lijn: alleen jij mag deze kopen tot het einde van de generatie, met 2 geld korting. |
 
-T-toegang hieronder volgt de levels. GEWIJZIGD (27-12-2026, Martijn via chat): de D ≥ 3 op L3- en L4-tegels blijft. Die eis geldt voor het kopen van de tegel en staat los van Reach 3 (T ≥ 6 en D ≥ 4). InterJovian Motion Systems L3 en het Commandocentrum geven zelf een D-token, zodat een koper met D3 meteen op D4 komt.
+T-toegang hieronder volgt de levels. GEWIJZIGD (27-12-2026, Martijn via chat): de D ≥ 3 op L3- en L4-tegels blijft. Die eis geldt voor het kopen van de tegel en staat los van Reach 3 (T ≥ 6 en D ≥ 4). InterJovian Motion Systems L3 geeft zelf een D-token, zodat een koper met D3 meteen op D4 komt.
 
-**LEVEL 3 — Geavanceerd (3 plekken bij 4 spelers)**
+**LEVEL 3 — Geavanceerd (3 plekken bij 4 spelers; 5 ontwerpen — selectie per spel)**
 
 <table>
 <colgroup>
@@ -333,7 +333,25 @@ D ≥ 3</td>
 </tbody>
 </table>
 
-**LEVEL 4 — High-end (2 plekken bij 4 spelers; meerdere kolommen tegelijk gevuld)**
+**Actietegel Level 3.** TOEGEVOEGD (28-12-2026) — TESTBASELINE. Wens van Martijn via chat; teksten en getallen zijn een voorstel van Claude.
+
+| **Naam** | **Aanschaf & voorwaarde** | **Ontw.token** | **Activeren** | **Actie** |
+|---|---|---|---|---|
+| **Academie** | 6 geld + 3 mat. \| T ≥ 6 | 1 Geld | 6 geld en een hoofdactie | Zet één spoor 1 stap terug. Zet andere sporen samen 3 stappen vooruit, hooguit 2 per spoor. |
+
+Sporen zijn hier G, T, D en I. Een spoor op 0 kan niet terug. Zakt een spoor onder een drempel, dan vervalt de toegang die daarbij hoort; wat je al hebt gekocht, houd je.
+
+**Populatie-infrastructuur Level 3 (voorwaarde bewust onder de levelnorm).** TOEGEVOEGD (28-12-2026) — TESTBASELINE. Wens van Martijn via chat; teksten en getallen zijn een voorstel van Claude.
+
+| **Naam** | **Aanschaf & voorwaarde** | **Ontw.token** | **Systeembreed effect** | **Persoonlijke winst** |
+|---|---|---|---|---|
+| **Kelpkoepel** | 6 geld + 3 mat. \| T ≥ 5 | 1 Geld | De vaste populatie kost de gemeenschapspot deze generatie geen onderhoud. | Krijg 4 geld per hemellichaam in laag 2 en 3 waar een vloot staat, van welke familie ook; hooguit 16 geld. |
+
+Een Safe Haven telt niet als hemellichaam.
+
+**LEVEL 4 — High-end (2 plekken bij 4 spelers; 4 ontwerpen — selectie per spel; meerdere kolommen tegelijk gevuld)**
+
+GEWIJZIGD (28-12-2026, Martijn via chat): het Commandocentrum geeft de koper 2 Invloed (was 1 Tech + 1 Deep Space) en Het Conglomeraat 2 Geld (was 1 Invloed + 1 Tech). De koper staat al op T9, het maximum, dus de stap op Tech ging verloren.
 
 <table>
 <colgroup>
@@ -365,7 +383,7 @@ D ≥ 3</td>
 <td>8 geld + 4 mat.</td>
 <td>T ≥ 9<br />
 D ≥ 3</td>
-<td>1 Tech + 1 Deep Space</td>
+<td>2 Invloed</td>
 <td><p>Gevechtscoördinatie AI II</p>
 <p>Nog eens +1 aanval voor elke vloot met 3 schepen (stapelt met AI: samen +2)</p>
 <p><em>28 geld</em></p></td>
@@ -381,7 +399,7 @@ D ≥ 3</td>
 <td>4</td>
 <td>8 geld + 4 mat.</td>
 <td>T ≥ 9</td>
-<td>1 Invloed + 1 Tech</td>
+<td>2 Geld</td>
 <td><p>Fabricator Unit</p>
 <p>Elke claim van je vloten in laag 3 levert de unieke actiebonus twee keer</p>
 <p><em>28 geld</em></p></td>
@@ -392,5 +410,21 @@ D ≥ 3</td>
 </tr>
 </tbody>
 </table>
+
+**Actietegel Level 4.** TOEGEVOEGD (28-12-2026) — TESTBASELINE. Wens van Martijn via chat; teksten en getallen zijn een voorstel van Claude.
+
+| **Naam** | **Aanschaf & voorwaarde** | **Ontw.token** | **Activeren** | **Actie** |
+|---|---|---|---|---|
+| **Getijdencentrale** | 8 geld + 4 mat. \| T ≥ 9 | 1 Geld + 1 Invloed | 8 geld en een hoofdactie | Gebruik twee andere tegels na elkaar (niet het Pompstation of de Scheepswerf), ook als ze deze biedfase al gebruikt zijn. Je betaalt daarbij geen P, wel alle andere kosten. |
+
+Een tegel gebruiken is de actie van die tegel uitvoeren of er één upgrade, technologiefiche of enginekaart kopen. Dat kost geen extra hoofdactie. Voorwaarden, geld, materialen en voorraad blijven gelden. Het Pompstation, de Scheepswerf, de Getijdencentrale zelf en ondergelopen tegels mag je niet kiezen. Een tegel die nog open was, is daarna gebruikt.
+
+**Populatie-infrastructuur Level 4 (voorwaarde bewust onder de levelnorm).** TOEGEVOEGD (28-12-2026) — TESTBASELINE. Wens van Martijn via chat; teksten en getallen zijn een voorstel van Claude.
+
+| **Naam** | **Aanschaf & voorwaarde** | **Ontw.token** | **Systeembreed effect** | **Persoonlijke winst** |
+|---|---|---|---|---|
+| **De Grote Sluis** | 8 geld + 4 mat. \| T ≥ 7 | 1 Deep Space + 1 Geld | Alle vloten van alle families hebben tot het einde van deze generatie +1 snelheid. | Verplaats één van je vloten naar een vakje naar keuze binnen je Reach. Staat daar een vijandelijke vloot, dan vecht je. |
+
+De verplaatsing kost geen gridactie, maar geldt verder als een beweging (§11): voor een leeg vakje gelden de gewone regels van ontdekken en op een Safe Haven krijg je de extra hoofdactie. Hyperlanes, snelheid en blokkades tellen voor deze ene verplaatsing niet.
 
 *Progressief principe: hetzelfde infrastructuurtype op L1–L3 houdt dezelfde vlootbrede upgrade; het technologiefiche schaalt per level. Stapelen van gelijksoortige upgrades kan uitsluitend via verschillende levels (Railgun-sloten L1 + Gevechtscoördinatie AI L1 + AI II L4 = maximaal +3 aanval voor een vloot van 3; Verstevigde Romp L2 + L3 en Reactive Armor = maximaal 3 schade negeren in de eerste ronde). GEWIJZIGD 10-11-2026: aangepast aan het vlootsysteem (`ontwerp/aanpassingen-kaarten-vloten.md`, deel 1). Mijnbouwlaser en Fabricator Unit zijn upgrades geworden; de Constructiewerf heeft de tech Dronehangar.*
