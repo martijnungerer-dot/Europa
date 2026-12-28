@@ -208,7 +208,6 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
         { doe: "facties" },
         { doe: "kaarten-op" },
         { doe: "deep-space" },
-        { doe: "safe-havens" },
         { doe: "inkomen" },
         { doe: "onderhoud" },
         { doe: "aanschaf", beurt: 0, passen: 0, gekocht: {} },

@@ -245,17 +245,6 @@ test("§11 Safe Haven met een piratenschip: het wacht daar en doet niets", () =>
   assert.deepEqual([s.gevecht, van(s, piraat)!.vak, van(s, a)!.vak, s.beurt!.hoofdacties], [null, vak(2, 1), vak(2, 1), 2]);
 });
 
-test("een Safe Haven met een piratenschip verdwijnt: het piratenschip blijft, de vloten gaan naar de basis", () => {
-  const haven = [...inhoud.hemellichamen.values()].find((h) => h.laag === 2 && h.soort === "safe haven" && !/piratenschip/.test(h.verval))!.id;
-  let s = tafel();
-  leg(s, vak(2, 1), haven);
-  const piraat = vloot(s, null, vak(2, 1), "4-3");
-  van(s, piraat)!.tot = 2;
-  const a = vloot(s, ORSINI, vak(2, 1), "2-1");
-  s = totVraag(s, "aanschaf");
-  assert.deepEqual([s.grid[vak(2, 1)]!.kaart, van(s, piraat)!.vak, van(s, a)!.vak], [null, vak(2, 1), null]);
-});
-
 // ---------------------------------------------------------------- kopen en tappen
 
 test("De Zwarte Kaper en Kolonel Reyk: één keer +2 aanval in één gevechtsronde", () => {
