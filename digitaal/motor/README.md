@@ -58,7 +58,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 - **Wetten** (§19): de varianten staan alleen als tekst in de regels, niet in `data/`.
 - **Verdedigingswerk** (§11): kopen op de Scheepswerf, meenemen, plaatsen en ermee vechten kan nog niet.
 - **Personages.** Magistraat Corwin wacht op de nieuwe wetregels, zowel bij kopen als bij verval. Zeven andere koopeffecten zitten er nog niet in: Tinkerer, Vashti, Renn, Baret, Marktspeculant, Vance en Dahl.
-- **Kaartteksten.** Eenvoudige teksten ("+2 invloed", "Verlies 2 geld aan…") leest de motor zelf uit `data/`. Bijzondere teksten staan letterlijk in `src/personages.ts` en `src/techniek.ts`. Verandert zo'n tekst in `data/`, dan kent de motor hem niet meer en meldt een test dat. Van de versnellers werken er 8 van de 12, van de eventkaarten 26 van de 38.
+- **Kaartteksten.** Eenvoudige teksten ("+2 invloed", "Verlies 2 geld aan…") leest de motor zelf uit `data/`. Bijzondere teksten staan letterlijk in `src/personages.ts` en `src/techniek.ts`. Verandert zo'n tekst in `data/`, dan kent de motor hem niet meer en meldt een test dat. Van de versnellers werken er 8 van de 12, van de eventkaarten 13 van de 38 (de veertien grote gebeurtenissen van 28-12-2026 meldt hij als `open-effect`).
 - **De overige factie-acties en basis abilities**: de motor houdt bij wie ze heeft, maar voert ze niet uit. Wel klaar: de Corporatiekaart, Verkenningsmissie, Deep Space Integratie en de abilities van de Prospecteerders en de Denktank.
 - **Eenmalige effecten van de familieborden** (§4), behalve de snelheid van Huis Marek.
 - **Invloedskaarten** (§14): alleen het aantal wordt bijgehouden.
