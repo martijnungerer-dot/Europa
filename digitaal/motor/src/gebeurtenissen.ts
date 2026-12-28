@@ -1,5 +1,5 @@
 import { SCHEEPSPRIJS } from "./biedfase.ts";
-import { beweeg, reisdoelen, ruimOp, verdelingen, vlootsnelheid } from "./deepspace.ts";
+import { reisDoor, reiskeuzes, ruimOp, verdelingen, vlootsnelheid } from "./deepspace.ts";
 import { DOKRING, laagVan, maakSchip, maakVloot, MAX_SCHEPEN, noem, vlootlimiet, vlootVan, vlotenVan } from "./grid.ts";
 import type { Boete, Spoor } from "./opbrengst.ts";
 import { SPOREN } from "./opbrengst.ts";
@@ -148,7 +148,7 @@ export const EVENTSTAPPEN: { [D in Eventstap]: Afhandeling<StapVan<D>> } = {
   },
   "jupiter-vloot": {
     voer(tafel, { speler }) {
-      const opties = vlotenVan(tafel, speler).filter((v) => reisdoelen(tafel, v, vlootsnelheid(tafel, speler)).length > 0).map((v) => v.id);
+      const opties = vlotenVan(tafel, speler).filter((v) => reiskeuzes(tafel, v, vlootsnelheid(tafel, speler)).length > 0).map((v) => v.id);
       return { speler, tekst: "Welke vloot beweeg je gratis?", opties: [NIET, ...opties] };
     },
     antwoord(tafel, { speler }, keuze) {
@@ -159,11 +159,11 @@ export const EVENTSTAPPEN: { [D in Eventstap]: Afhandeling<StapVan<D>> } = {
     voer: (tafel, { speler, vloot }) => ({
       speler,
       tekst: "Waar gaat je vloot heen?",
-      opties: reisdoelen(tafel, vlootVan(tafel, vloot)!, vlootsnelheid(tafel, speler)).map((p) => (p === "basis" ? p : { vak: p })),
+      opties: reiskeuzes(tafel, vlootVan(tafel, vloot)!, vlootsnelheid(tafel, speler)),
     }),
     antwoord(tafel, { speler, vloot }, keuze) {
       const snelheid = vlootsnelheid(tafel, speler);
-      beweeg(tafel, vlootVan(tafel, vloot)!, keuze === "basis" ? keuze : (keuze as { vak: number }).vak, snelheid, snelheid);
+      reisDoor(tafel, vlootVan(tafel, vloot)!, keuze, snelheid, snelheid);
     },
   },
   meteoor: {

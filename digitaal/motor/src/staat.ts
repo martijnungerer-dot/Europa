@@ -12,6 +12,8 @@ export type Keuze =
   | string
   | Plekkeuze
   | { vak: number }
+  /** Doorreizen: deze schepen gaan mee, de rest blijft als eigen vloot achter. */
+  | { doel: number | "basis"; mee: string[] }
   /** Losse invloed in de vuist voor de beurtvolgorde. */
   | { invloed: number }
   /** Materialen om een tegel te redden (De Bodem Scheurt en Het IJs Breekt). */
@@ -65,8 +67,12 @@ export type Zet =
   | { soort: "blokje"; speler: string; kaart: string }
   | { soort: "herstel"; speler: string; tegel: string }
   | { soort: "legitimiteit-omzetten"; speler: string }
-  /** `fiches`: schepen in deze vloot die hun technologiefiche voor deze beweging gebruiken. */
-  | { soort: "beweeg"; speler: string; vloot: string; doel: number | "basis"; fiches?: string[] }
+  /**
+   * `fiches`: vertrekkende schepen die hun technologiefiche voor deze beweging gebruiken.
+   * `route`: waar de vloot onderweg schepen achterlaat of oppikt, in volgorde; de eerste mag het vertrekpunt zijn.
+   * `bij`: de eigen vloot in de Dokring of de basis waar ze aan het einde bij gaat.
+   */
+  | { soort: "beweeg"; speler: string; vloot: string; doel: number | "basis"; fiches?: string[]; route?: Tussenstop[]; bij?: string }
   | { soort: "dronehangar"; speler: string; schip: string }
   /** `schip` alleen bij een technologiefiche: het schip dat het fiche krijgt. */
   | { soort: "koop-techniek"; speler: string; techniek: string; schip: string | null; subactie: boolean }
@@ -75,7 +81,6 @@ export type Zet =
   | { soort: "snelheid"; speler: string; bron: "FA-prospecteerders" | "familiebord" }
   /** Koop schepen en haal schepen terug, samen hooguit 3, voor één vloot in de Dokring. */
   | { soort: "scheepswerf"; speler: string; vloot: string; vak: number | null; koop: Scheepstype[]; terug: string[] }
-  | { soort: "vloot-wisselen"; speler: string; van: string; naar: string; geef: string[]; neem: string[] }
   | { soort: "verkenningsmissie"; speler: string; missie: Verkenningsmissie; laag: 2 | 3 }
   | { soort: "incentive"; speler: string; doel: Incentivedoel; deelnemers: string[]; ultiem: boolean }
   | { soort: "beeindig-beurt"; speler: string }
@@ -127,6 +132,12 @@ export interface Schip {
   fiche: string | null;
   /** Verdwijnt aan het einde van de generatie. */
   drone: boolean;
+}
+
+/** Een vakje (null is de basis) waar een vloot van samenstelling verandert: alleen de schepen in `mee` vliegen verder (§11). */
+export interface Tussenstop {
+  vak: number | null;
+  mee: string[];
 }
 
 export interface Vloot {
@@ -278,7 +289,9 @@ export type Stap =
   | { doe: "redden"; tegel: string; nodig: number; wachtend: string[] }
   | { doe: "gratis-herstel"; aantal: number }
   | { doe: "bouwploeg" | "missie-tegel" | "missie-haven"; speler: string }
-  | ({ doe: "aankomst" | "uitwijk" } & Reis)
+  /** `samen`: er lag al een eigen vloot, dus een Safe Haven geeft geen extra hoofdactie. */
+  | ({ doe: "aankomst"; samen?: boolean } & Reis)
+  | ({ doe: "uitwijk" } & Reis)
   | ({ doe: "ontdek"; opties: string[] } & Reis)
   | { doe: "leg-kaart"; speler: string; vak: number; vloot: string | null; kaart: string; verkend: string | null }
   | { doe: "boorlaag"; speler: string; lagen: (2 | 3)[] }

@@ -82,7 +82,8 @@ function Incentives({ zetten }: { zetten: MogelijkeZet[] }) {
 export function Acties({ zetten }: { zetten: MogelijkeZet[] }) {
   const werf = zetten.filter((z) => z.zet.soort === "scheepswerf");
   const incentives = zetten.filter((z) => z.zet.soort === "incentive");
-  const gewoon = zetten.filter((z) => !["scheepswerf", "incentive"].includes(z.zet.soort));
+  // Vertrekken met een deel van de vloot kies je op het grid; hier zou elke combinatie een eigen regel zijn.
+  const gewoon = zetten.filter((z) => !["scheepswerf", "incentive"].includes(z.zet.soort) && !(z.zet.soort === "beweeg" && z.zet.route));
   const mag = gewoon.filter((z) => !z.reden);
   // Hetzelfde "kan niet" hoeft er niet voor elke variant te staan.
   const nee = gewoon.filter((z, i) => z.reden && gewoon.findIndex((x) => x.reden === z.reden && x.zet.soort === z.zet.soort) === i && !mag.some((x) => x.zet.soort === z.zet.soort));
@@ -159,7 +160,7 @@ function Bereik({ id }: { id: string }) {
 
 const GROEPEN: Record<string, string> = {
   bied: "Bieden", "bied-dubbel": "Bieden", "koop-kaart": "Kaarten kopen", "koop-af": "Kaarten afkopen", "missie-links": "Missie", "missie-rechts": "Missie",
-  "koop-techniek": "Techniek", afluisteren: "Signaalonderschepping", "publieke-werken": "Publieke Werken", scheepswerf: "Scheepswerf", beweeg: "Vloten bewegen", "vloot-wisselen": "Schepen wisselen", ruil: "Ruilen met de pot",
+  "koop-techniek": "Techniek", afluisteren: "Signaalonderschepping", "publieke-werken": "Publieke Werken", scheepswerf: "Scheepswerf", beweeg: "Vloten bewegen", ruil: "Ruilen met de pot",
 };
 
 /** Voor wie iets niet op het bord kan vinden: alles wat nu mag, per soort. */
@@ -242,7 +243,7 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"]):
       ),
     };
   }
-  const [soort, id, doel] = sleutel.split(":");
+  const [soort, id] = sleutel.split(":");
   switch (soort) {
     case "missie": {
       const missie = inhoud.missies.find((m) => m.id === zicht.missie.id)!;
@@ -329,13 +330,6 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"]):
         ),
       };
     }
-    case "beweeg":
-      return {
-        titel: "Hoe ga je erheen?",
-        tint: "#34408a",
-        inhoud: <p className="zacht">Je kunt hier een technologiefiche voor gebruiken.</p>,
-        eigen: ({ zet }) => zet.soort === "beweeg" && zet.vloot === id && String(zet.doel) === doel,
-      };
     case "deck":
       return { titel: `Stapel van laag ${id}`, tint: "#34408a", inhoud: <p className="zacht">Je ontdekt een kaart door een vloot naar een leeg vakje in deze laag te sturen. Bekijken kan met een Verkenningsmissie van De Prospecteerders.</p> };
     case "huis":

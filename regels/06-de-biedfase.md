@@ -5,7 +5,7 @@ GEWIJZIGD (31-10-2026) — De biedfase heeft **5 rondes** (was 7). Bewegen en la
 **De beurt.** In elke ronde doet elke speler in beurtvolgorde één beurt. Een beurt bestaat uit:
 
 - **één hoofdactie** (hieronder), en
-- **één gridactie** (§11): één vloot bewegen of lanceren, schepen kopen of terughalen bij de Scheepswerf, of schepen van vloot wisselen.
+- **één gridactie** (§11): één vloot bewegen of lanceren, of schepen kopen of terughalen bij de Scheepswerf.
 
 De speler kiest of hij eerst de hoofdactie of eerst de gridactie doet. De gridactie is niet verplicht. Technische subacties, Incentives en kaarttriggers volgen hun eigen expliciete rechten; zij voegen niet vanzelf extra hoofdacties of gridacties toe. Gevechten volgen de procedure in §11.
 

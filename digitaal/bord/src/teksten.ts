@@ -152,8 +152,10 @@ export function zettekst(inhoud: Inhoud, stand: Stand, zet: Zet): string {
         const gevonden = schipVan(stand, id)!;
         return `${inhoud.techniek.get(gevonden.schip.fiche!)!.tekst.split(" Eenmalig")[0]!.split(" Beweeg")[0]} van schip ${gevonden.nummer}`;
       });
+      const vertrek = stand.vloten.find((v) => v.id === zet.vloot)?.vak;
+      const route = (zet.route ?? []).map(({ vak, mee }) => `, ${vak === vertrek ? "alleen" : `vanaf ${plaatsnaam(inhoud, stand, vak)}`} met ${opsomming(mee.map((id) => schipnaam(stand, id)))}`).join("");
       const naar = zet.doel === "basis" ? "terug naar de basis" : `naar ${plaatsnaam(inhoud, stand, zet.doel)}`;
-      return `Beweeg ${vlootnaam(inhoud, stand, zet.vloot)} ${naar}${fiches.length > 0 ? `, met ${opsomming(fiches)}` : ""}`;
+      return `Beweeg ${vlootnaam(inhoud, stand, zet.vloot)} ${naar}${route}${zet.bij ? `, samen met ${vlootnaam(inhoud, stand, zet.bij)}` : ""}${fiches.length > 0 ? `; gebruik ${opsomming(fiches)}` : ""}`;
     }
     case "dronehangar":
       return `Dronehangar: een extra 1-1 bij ${schipnaam(stand, zet.schip)}`;
@@ -165,13 +167,6 @@ export function zettekst(inhoud: Inhoud, stand: Stand, zet: Zet): string {
       return `Deze beurt +1 snelheid, van ${zet.bron === "familiebord" ? "je familiebord" : factienaam(inhoud, zet.bron)}`;
     case "scheepswerf":
       return `Scheepswerf: ${levering(stand, zet.koop, zet.terug)}, naar ${werfdoel(inhoud, stand, zet.vloot, zet.vak)}`;
-    case "vloot-wisselen": {
-      const delen = [
-        ...(zet.geef.length > 0 ? [`${opsomming(zet.geef.map((id) => schipnaam(stand, id)))} gaat naar ${vlootnaam(inhoud, stand, zet.naar)}`] : []),
-        ...(zet.neem.length > 0 ? [`${opsomming(zet.neem.map((id) => schipnaam(stand, id)))} komt bij ${vlootnaam(inhoud, stand, zet.van)}`] : []),
-      ];
-      return `Wissel schepen: ${delen.join("; ")}`;
-    }
     case "verkenningsmissie":
       return `Verkenningsmissie: bekijk ${zet.missie.endsWith("2") ? "2 kaarten" : "1 kaart"} van laag ${zet.laag}`;
     case "incentive":
@@ -212,6 +207,7 @@ function keuzezin(inhoud: Inhoud, stand: Stand, keuze: Keuze): string {
   if ("schade" in keuze) return opsomming(Object.entries(keuze.schade).map(([id, n]) => `${n} schade op ${schipnaam(stand, id)}`));
   if ("munt" in keuze) return `munt van ${keuze.munt} van ${factienaam(inhoud, keuze.van)} naar ${factienaam(inhoud, keuze.naar)}`;
   if ("schip" in keuze) return `${schipkeuze(stand, keuze.schip)} naar ${werfdoel(inhoud, stand, keuze.vloot, keuze.vak)}`;
+  if ("doel" in keuze) return `${keuze.doel === "basis" ? "terug naar de basis" : `naar ${plaatsnaam(inhoud, stand, keuze.doel)}`}, alleen met ${opsomming(keuze.mee.map((id) => schipnaam(stand, id)))}`;
   return plaatsnaam(inhoud, stand, keuze.vak);
 }
 
@@ -273,8 +269,6 @@ export function plekken(inhoud: Inhoud, zet: Zet): string[] {
       return ["IN-scheepswerf-l1"];
     case "beweeg":
       return [`vloot:${zet.vloot}`];
-    case "vloot-wisselen":
-      return [`vloot:${zet.van}`, `vloot:${zet.naar}`];
     case "verkenningsmissie":
       return [`deck:${zet.laag}`];
     case "incentive":

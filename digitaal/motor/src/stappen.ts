@@ -3,7 +3,7 @@ import { barometerdrempel, gebruikTegel, haalVanLijn, tegelzetten, vpOpPositie }
 import { bordplekken, heeftEenWinst, ruimBordOp } from "./bordpersonages.ts";
 import { beloon, bepaalRangorde, bieders, kiesBeloning, plaatsen, schuifMarkerOp } from "./facties.ts";
 import { betaalLoges, laatVallen, neemBezoek } from "./lijn.ts";
-import { herstelSchepen, komAan, resetVloten, RUIMTESTAPPEN, sluisdoelen, vlootsnelheid } from "./deepspace.ts";
+import { herstelSchepen, zet, resetVloten, RUIMTESTAPPEN, sluisdoelen, vlootsnelheid } from "./deepspace.ts";
 import { neemSchip, vlotenVan, vlootVan } from "./grid.ts";
 import { eventeffect, EVENTSTAPPEN } from "./gebeurtenissen.ts";
 import { HEMELSTAPPEN } from "./hemel.ts";
@@ -778,7 +778,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
     }),
     antwoord(tafel, { speler, vloot }, keuze) {
       const zij = vlootVan(tafel, vloot)!;
-      komAan(tafel, zij, (keuze as { vak: number }).vak, 0, vlootsnelheid(tafel, speler), zij.vak);
+      zet(tafel, zij, (keuze as { vak: number }).vak, 0, vlootsnelheid(tafel, speler), zij.vak);
     },
   },
   "herstel-of-materialen": {

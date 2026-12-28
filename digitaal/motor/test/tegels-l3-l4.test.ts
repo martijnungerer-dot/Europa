@@ -116,12 +116,15 @@ test("De Grote Sluis: iedereen +1 snelheid, en je verplaatst een vloot los van s
   const ander = vloot(s, ORSINI, vak(2, 2), "2-1");
   leg(s, vak(6, 1), hemel(3)[0]!);
   const halden = vloot(s, HALDEN, null, "2-1");
+  const vol = structuredClone(s);
+  van(vol, ander)!.schepen.push(...["X1", "X2"].map((id) => ({ ...van(vol, ander)!.schepen[0]!, id })));
+  assert.equal(antwoord(doe(vol, gebruik(SLUIS)), eigen).vraag!.opties.some((o) => (o as { vak: number }).vak === vak(2, 2)), false, "samen zijn dat er 4");
   s = doe(s, gebruik(SLUIS));
   assert.deepEqual([f(s).P, s.vraag!.opties], [4, ["niet", eigen, ander]]);
   assert.deepEqual(antwoord(s, ander).vraag!.opties.some((o) => (o as { vak: number }).vak === vak(2, 2)), false, "niet naar waar ze al ligt");
   s = antwoord(s, eigen);
-  assert.equal(s.vraag!.opties.some((o) => typeof o === "object" && "vak" in o && o.vak === vak(2, 2)), false, "daar ligt al een eigen vloot");
-  assert.equal(s.vraag!.opties.length, 17);
+  assert.equal(s.vraag!.opties.some((o) => typeof o === "object" && "vak" in o && o.vak === vak(2, 2)), true, "samen is dat één vloot van 2 schepen");
+  assert.equal(s.vraag!.opties.length, 18);
   s = antwoord(s, { vak: vak(6, 1) });
   assert.deepEqual([van(s, eigen)!.vak, s.beurt!.gridacties, s.vraag], [vak(6, 1), 1, null]);
   // Halden komt met snelheid 2 vanuit de basis in laag 2.

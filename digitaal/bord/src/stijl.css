@@ -197,6 +197,7 @@ i, em { font-style: normal; }
 .vast { font: 700 9px/1.25 "Barlow Semi Condensed"; text-align: center; text-shadow: 0 1px 3px #000; }
 .sterren { position: absolute; inset: 0 0 54% 0; pointer-events: none; } .sterren i { position: absolute; border-radius: 50%; background: #e0f2fe; animation: twinkel 4.8s ease-in-out infinite; }
 @keyframes twinkel { 0%, 100% { opacity: .3; } 50% { opacity: .95; } }
+.meevliegers { display: flex; align-items: center; gap: 5px; } .meevliegers button { padding: 2px 8px; border-radius: 10px; border: 1px solid #6ee7b7; opacity: .6; text-decoration: line-through; } .meevliegers .aan { background: #ecfdf5; color: #064e3b; opacity: 1; text-decoration: none; } .reisbalk .klein.aan { background: #ecfdf5; color: #064e3b; }
 .reisbalk { position: absolute; z-index: 5; top: 5px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; padding: 4px 14px; border-radius: 20px; background: rgba(4, 120, 87, .96); border: 1px solid #6ee7b7; font-size: 12px; font-weight: 700; white-space: nowrap; }
 
 /* Onderbalk: het eigen huis */
