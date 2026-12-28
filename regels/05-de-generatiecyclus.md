@@ -41,7 +41,7 @@ Kernprincipe: **oogsten → betalen → bouwen → opruimen.**
 
 - 5\. **Inkomen** — geldspoor-inkomen aan spelers; rendabele infrastructuur aan de pot; eventkaarten die na ronde 5 nog op de tijdlijn liggen, worden in volgorde afgehandeld (§14).
 
-- 6\. **Onderhoud & Noodprotocol** — de pot betaalt het onderhoud over de actieve infrastructuur die aan het begin van de statusfase stond (ondergelopen tegels kosten geen onderhoud); bij tekort activeert het Noodprotocol (§13). Is er geen tekort, dan herstelt de pot daarna ondergelopen tegels zolang het geld reikt (level + 2 per tegel, §13).
+- 6\. **Onderhoud & Noodprotocol** — de pot betaalt het onderhoud over de actieve infrastructuur die aan het begin van de statusfase stond (ondergelopen tegels kosten geen onderhoud, ook niet als ze pas in stap 5 door een restkaart onderlopen); bij tekort activeert het Noodprotocol (§13). Is er geen tekort, dan herstelt de pot daarna ondergelopen tegels zolang het geld reikt (level + 2 per tegel, §13).
 
 - 7\. Bouw — infrastructuuraanschaf en de wetstemming.
 

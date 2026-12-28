@@ -8,7 +8,7 @@ Het Noodprotocol activeert in statusfase stap 6 wanneer de pot het verschuldigde
 
 - **Verschuldigd** = 5 (facties) + 1 per vaste P van alle families + 1 per level van elke **actieve** tegel + verhogingen − verlagingen, met een minimum van 0.
 - Alle verhogingen en verlagingen (wetten, Publieke Werken, Onderhoudscorps, Kelpkoepel, Hoofd Onderhoud, Dietz en andere kaarten) tellen op één hoop. Onderhoud daalt nooit onder 0; onbenutte verlaging wordt geen geld (§9).
-- **Ondergelopen tegels kosten geen onderhoud** zolang ze ondergelopen zijn. Nieuwe tegels kosten pas de generatie na aanschaf onderhoud (§5).
+- **Ondergelopen tegels kosten geen onderhoud** zolang ze ondergelopen zijn, ook als ze pas in statusfase stap 5 onderliepen door een restkaart (§14). Nieuwe tegels kosten pas de generatie na aanschaf onderhoud (§5).
 - **Beschikbaar** = de pot na stap 5. Alle inkomsten van deze generatie zitten er dan in: events, missiegeld, afkoop, ruil, de potwaarde van ingenomen hemellichamen (stap 4) en rendabele infrastructuur (stap 5).
 - **Tekort** = verschuldigd − beschikbaar. Is het tekort 0 of minder, dan betaalt de pot het onderhoud en is er geen Noodprotocol (zie *Herstel* voor wat er met het overschot kan gebeuren).
 
