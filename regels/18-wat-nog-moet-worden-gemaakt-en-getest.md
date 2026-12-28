@@ -4,7 +4,7 @@ Auditbasis: de achttien bestaande hoofdstukken en Bijlagen A–D van iteratie 21
 
 ## A. Wetten — geïntegreerd, nu gericht testen
 
-AFGEROND VOOR DE HUIDIGE ONTWERPFASE — §19 legt de werking en elf lichte, blijvende wetkaarten vast (GEWIJZIGD 28-12-2026). OPEN: wanneer de winnaar van de Kolonistenraad 2 VP krijgt; het nieuwe effect van Magistraat Corwin. Nog te doen: stembonussen en bedragen opnieuw testen, 1 VP voor de grootste steun testen, en welke wetten een zwaardere kant krijgen. GEPARKEERD: tijdelijke wetten, Vrienden in het Volk, Wetsblokkade, wet-Incentives en Volksvertegenwoordiger.
+AFGEROND VOOR DE HUIDIGE ONTWERPFASE — §19 legt de werking en elf lichte, blijvende wetkaarten vast (GEWIJZIGD 28-12-2026). OPEN: het nieuwe effect van Magistraat Corwin. Nog te doen: stembonussen en bedragen opnieuw testen, 1 VP voor de grootste steun testen, en welke wetten een zwaardere kant krijgen. GEPARKEERD: tijdelijke wetten, Vrienden in het Volk, Wetsblokkade, wet-Incentives en Volksvertegenwoordiger.
 
 ## B. Ontwerpwerk naast de wetten
 | **Prioriteit** | **Nog te maken**                       | **Concreet resultaat / afhankelijkheid**                                                                                                                                                                       |
