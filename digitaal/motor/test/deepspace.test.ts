@@ -639,6 +639,28 @@ test("§11 Safe Haven in laag 2: samengaan met een eigen vloot geeft geen extra 
   assert.equal(na.beurt!.hoofdacties, 1);
 });
 
+test("§11 oppikken op het eindvak: zelfde claimvolgorde en zelfde Safe Haven-regel als gewoon samengaan", () => {
+  const s = begin();
+  sporen(s, ORSINI, 3, 2, 3);
+  leg(s, 0, "HD-02");
+  const [a, b] = [vloot(s, ORSINI, 1, "2-1"), vloot(s, ORSINI, 0, "1-2")];
+  vloot(s, HALDEN, 0, "2-1");
+  const dok = doe(s, { soort: "beweeg", speler: ORSINI, vloot: a, doel: 0, route: [{ vak: 0, mee: [...ids(s, a), ...ids(s, b)] }] });
+  assert.deepEqual(plekken(dok, ORSINI), ["0:2"]);
+  assert.equal(van(dok, a)!.aankomst, van(s, b)!.aankomst, "wie er het eerst lag, telt voor de claim");
+
+  const haven = (eigenErbij: boolean) => {
+    const t = begin();
+    sporen(t, ORSINI, 3, 2, 3);
+    leg(t, vak(2, 1), "S2-01");
+    const v = vloot(t, ORSINI, 0, "2-1", "1-2");
+    const mee = eigenErbij ? [...ids(t, v), ...ids(t, vloot(t, ORSINI, vak(2, 1), "1-2"))] : ids(t, v).slice(0, 1);
+    return doe(t, { soort: "beweeg", speler: ORSINI, vloot: v, doel: vak(2, 1), route: [{ vak: vak(2, 1), mee }] }).beurt!.hoofdacties;
+  };
+  assert.equal(haven(true), 1, "er lag al een eigen vloot");
+  assert.equal(haven(false), 2, "er lag nog geen eigen vloot");
+});
+
 test("§11 willekeurige routes: geen schip raakt weg en geen vloot wordt te groot", () => {
   const toeval = new Toeval(Toeval.begin("routes"));
   const uit = <T>(lijst: T[]) => lijst[toeval.getal(lijst.length)]!;

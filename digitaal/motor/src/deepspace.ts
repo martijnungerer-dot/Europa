@@ -138,15 +138,22 @@ export function beweeg(tafel: Tafel, vloot: Vloot, doel: Plek, stappen: number, 
     draaiOm(tafel, vloot.eigenaar!, tapbaar(tafel, vloot.eigenaar!, "blokkade")[0]!);
     afstand = bereik(tafel, vloot, stappen, metLoods(hulp), via).get(doel)!;
   }
+  // Of er bij aankomst al een eigen vloot lag; het indelen verandert daar niets meer aan.
+  let samen = false;
   for (const { vak, mee } of route) {
-    if (vak !== vloot.vak) vlieg(tafel, vloot, vak!);
+    if (vak !== vloot.vak) {
+      vlieg(tafel, vloot, vak!);
+      samen = ligtNaastEigen(tafel, vloot);
+    }
     const { teller } = tafel.staat;
     tafel.staat.vloten = deelIn(tafel.staat.vloten, vloot, mee, () => `V${tafel.staat.teller++}`);
     const wat = tafel.staat.teller > teller ? "laat schepen achter" : "verandert van samenstelling";
     tafel.meld("indeling", `Een vloot van ${wie(tafel, vloot)} ${wat} in ${noem(vak ?? "basis")}`, vloot.eigenaar!);
   }
-  zet(tafel, vloot, doel, stappen - afstand, snelheid, vandaan, bij);
+  zet(tafel, vloot, doel, stappen - afstand, snelheid, vandaan, bij, samen);
 }
+
+const ligtNaastEigen = (tafel: Tafel, vloot: Vloot) => vlotenVan(tafel, vloot.eigenaar!).some((v) => v.id !== vloot.id && v.vak === vloot.vak);
 
 function vlieg(tafel: Tafel, vloot: Vloot, doel: Plek): void {
   const omhoog = doel !== "basis" && laagVan(doel) > (vloot.vak === null ? 1 : laagVan(vloot.vak));
@@ -155,14 +162,20 @@ function vlieg(tafel: Tafel, vloot: Vloot, doel: Plek): void {
   tafel.meld("beweging", `Een vloot van ${wie(tafel, vloot)} gaat naar ${noem(doel)}`, vloot.eigenaar!);
 }
 
-function zet(tafel: Tafel, vloot: Vloot, doel: Plek, over: number, snelheid: number, vandaan: number | null, bij?: string): void {
+function zet(tafel: Tafel, vloot: Vloot, doel: Plek, over: number, snelheid: number, vandaan: number | null, bij?: string, lag = false): void {
   const vorig = vloot.vak;
-  vlieg(tafel, vloot, doel);
+  // Na een tussenstop op het eindvak is de vloot er al: ze houdt dan haar aankomst.
+  const alDaar = vorig === doel;
+  if (!alDaar) vlieg(tafel, vloot, doel);
+  const samen = alDaar ? lag : ligtNaastEigen(tafel, vloot);
   if (bij !== undefined) voegSamen(tafel, vloot, vlootVan(tafel, bij)!);
   if (doel === "basis") return;
   const vijand = tegenstanderOp(tafel, doel, vloot.eigenaar);
   const reis: Reis = { vloot: vloot.id, vandaan, snelheid };
-  if (!vijand) return tafel.eerst({ doe: "aankomst", ...reis, ...((sluitAan(tafel, vloot) || bij !== undefined) && { samen: true }) });
+  if (!vijand) {
+    sluitAan(tafel, vloot);
+    return tafel.eerst({ doe: "aankomst", ...reis, ...(samen && { samen: true }) });
+  }
   tafel.eerst({ doe: "doorbraak", ...reis, vak: doel, over });
   // Op een leeg vakje kan de vloot na een patstelling niet terug; dan telt waar de beweging begon.
   begintGevecht(tafel, vloot, vijand, vorig === null || kaartOp(tafel, vorig) ? vorig : vandaan, snelheid);

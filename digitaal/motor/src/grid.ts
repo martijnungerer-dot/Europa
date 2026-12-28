@@ -124,16 +124,20 @@ export function deelIn(vloten: Vloot[], vloot: Vloot, mee: string[], id: () => s
   const hier = andereVloten(vloten, vloot, vloot.vak);
   const blijft = vloot.schepen.filter((x) => !mee.includes(x.id));
   vloot.schepen = vloot.schepen.filter((x) => mee.includes(x.id));
+  let { aankomst } = vloot;
   for (const v of hier) {
     const opgepikt = v.schepen.filter((x) => mee.includes(x.id));
     if (opgepikt.length === 0) continue;
     vloot.schepen.push(...opgepikt);
     vloot.extra &&= v.extra;
     v.schepen = v.schepen.filter((x) => !mee.includes(x.id));
+    // Gaat een hele vloot mee, dan telt voor de claim wie er het eerst lag, net als bij `voegSamen`.
+    if (v.schepen.length === 0) aankomst = Math.min(aankomst, v.aankomst);
   }
   const rest = magLos(vloot.vak) ? undefined : hier.find((v) => v.schepen.length > 0);
   if (rest) rest.schepen = [...rest.schepen, ...blijft];
   else if (blijft.length > 0) vloten = [...vloten, { ...vloot, id: id(), extra: false, schepen: blijft }];
+  vloot.aankomst = aankomst;
   return vloten.filter((v) => !hier.includes(v) || v.schepen.length > 0);
 }
 
