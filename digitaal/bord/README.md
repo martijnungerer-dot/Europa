@@ -38,6 +38,10 @@ De indeling is die van het goedgekeurde bord: plekken en maten komen uit `ontwer
 
 De wetagenda en de aangenomen wetten komen uit de motor. In de smalle kolom staan ze ingekort (`KORT` in `src/Wetten.tsx`); klik een wet aan voor de volledige tekst. Van invloedskaarten zie je alleen het aantal.
 
+## Logboek bewaren
+
+In het logboek staat `Download alle acties`: een CSV met één rij per actie, voor het logboek in Airtable ([`../logboek/`](../logboek/README.md)). Speel je met een afgedekt scherm, dan verschijnt de knop pas na afloop, want de geheime biedingen staan erin.
+
 ## Wat nog niet werkt
 
 - Alles wat de motor nog niet kan (zie zijn README), zoals invloedskaarten en ruilen op een Safe Haven. Het bord doet nooit alsof: een effect dat ontbreekt, staat in het logboek.

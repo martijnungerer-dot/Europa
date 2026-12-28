@@ -81,6 +81,11 @@ export class Verloop {
     return this.#partij.logboekVoor(this.kijker);
   }
 
+  /** Er is niets meer geheim: de partij is klaar, of het scherm wordt nooit afgedekt. */
+  get allesOpen(): boolean {
+    return !this.afdekken || this.staat.uitslag !== null;
+  }
+
   /** Wat er gebeurde sinds deze familie zelf iets deed. */
   get nieuws(): Gebeurtenis[] {
     return this.#partij.logboek.slice(this.#gelezen[this.kijker] ?? 0).filter((g) => !g.alleenVoor || g.alleenVoor === this.kijker);
