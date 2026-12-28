@@ -239,7 +239,7 @@ De stembonussen zijn nog de oude. Ze horen bij de oude effecten en moeten bij de
 ## 6. Wat dit doet
 
 - **Pot.** Vier wetten samen leveren de pot gemiddeld 1 geld per generatie op. Met de vorige lichte teksten was dat 3. In het slechtste geval kosten vier wetten de pot 16 geld; zouden de oude, zware wetten op dezelfde manier stapelen, dan was dat 64. Dat laatste kan nu niet: onder de huidige §19 geldt er maar één wet tegelijk, en die kost hooguit 32.
-- **Kans op een tekort.** Martijn wil die rond de helft. De wetten alleen halen dat niet, want het missiegeld weegt veel zwaarder. Hoeveel daarvan naar de pot gaat, staat als vraag op de keuzepagina. Gemiddeld per generatie, met wetten en zonder rampen:
+- **Kans op een tekort.** Martijn wil die rond de helft. De wetten alleen halen dat niet, want het missiegeld weegt veel zwaarder. Hoeveel daarvan naar de pot gaat, staat als vraag op de keuzepagina. Gemiddeld per generatie, met wetten, maar zonder rampen, bezettingsgeld en verlaging van het onderhoud:
 
 | Missiegeld en afkopen | Vorige lichte teksten | Lagere bedragen | Lagere bedragen, veel gebouwd |
 |---|---|---|---|

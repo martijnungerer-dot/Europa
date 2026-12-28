@@ -1,6 +1,8 @@
 """Kans dat de pot tekortkomt met opgetelde wetten erbij (4 spelers, 5 generaties).
 Elke partij trekt 5 wetkaarten; per generatie wordt een variant
-willekeurig aangenomen en telt vanaf de volgende generatie mee. Alles geschat."""
+willekeurig aangenomen en telt vanaf de volgende generatie mee. Alles geschat.
+Niet meegeteld: rampen, bezettingsgeld van hemellichamen (1 geld per stuk), ruil met de pot,
+verlaging van het onderhoud (zoals Publieke Werken), en beschermen of herstellen door spelers."""
 import csv,random,sys
 D=sys.argv[1]
 W={f:[int(r["waarde"]) for r in csv.DictReader(open(D+"/eventkaarten.csv")) if r["deck"]==f] for f in ("Fase I","Fase II","Fase III")}
@@ -33,8 +35,9 @@ def partij(r,wet,miss,afk,bouw):
         nodig=5+P[g]+sum(act); t0=nodig-pot
         if t0>0:
             pot=0;rest=min(t0,sum(act))
-            for t in sorted(act,reverse=True):
-                if t<=rest: act.remove(t);ond.append(t);rest-=t
+            while rest>0 and act:  # §13: hoogste level dat past, anders het laagste level
+                t=max([x for x in act if x<=rest],default=min(act))
+                act.remove(t);ond.append(t);rest-=t
         else:
             pot-=nodig
             if pot>=div: pot-=div
