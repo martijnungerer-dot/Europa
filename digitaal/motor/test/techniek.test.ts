@@ -120,7 +120,7 @@ test("§10 technische subacties: T2 één fiche, T5 één brede, T8 twee; gebrui
 
 test("§11 snelheid: upgrades geven +1 per level, voor elke beweging", () => {
   let s = tafel();
-  s.grid.fill({ kaart: null, gedraaid: false, bezetter: null, verkend: null }, 3);
+  s.grid.fill({ kaart: null, gedraaid: false, bezetter: null, ingenomen: [], verkend: null }, 3);
   sporen(s, ORSINI, 3, 2);
   const a = vloot(s, ORSINI, null, "2-1");
   assert.match(reden(s, { soort: "beweeg", speler: ORSINI, vloot: a, doel: vak(3, 1) })!, /1 stap/);
@@ -159,7 +159,7 @@ test("Whisperdrive: één blokkade passeren", () => {
   const s = tafel();
   sporen(s, ORSINI, 3, 2);
   f(s).techniek = ["IN-interjovian-motion-systems-l1:upgrade"];
-  s.grid.fill({ kaart: null, gedraaid: false, bezetter: null, verkend: null }, 0);
+  s.grid.fill({ kaart: null, gedraaid: false, bezetter: null, ingenomen: [], verkend: null }, 0);
   const a = vloot(s, ORSINI, vak(1, 1), "2-1");
   vloot(s, HALDEN, vak(2, 1), "2-1");
   vloot(s, HALDEN, vak(2, 2), "2-1");
@@ -191,7 +191,7 @@ function gevecht(aanval: string[], verdediging: string[], vooraf: (s: Staat, a: 
   const a = vloot(s, ORSINI, vak(1, 1), ...aanval);
   const v = vloot(s, HALDEN, vak(2, 1), ...verdediging);
   vooraf(s, a, v);
-  s.grid[vak(2, 1)] = { kaart: null, gedraaid: false, bezetter: null, verkend: null };
+  s.grid[vak(2, 1)] = { kaart: null, gedraaid: false, bezetter: null, ingenomen: [], verkend: null };
   return { s: ga(s, a, vak(2, 1)), a, v };
 }
 const schade = (s: Staat) => Object.values((s.vraag!.opties[0] as { schade: Record<string, number> }).schade).reduce((x, y) => x + y, 0);
