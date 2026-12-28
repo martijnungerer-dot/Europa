@@ -158,15 +158,16 @@ TESTBASELINE (15-12-2026) — Het eventdeck groeit mee met de kolonie. De kaarte
 
 **Grote gebeurtenissen: bijzondere gevallen** (TOEGEVOEGD 28-12-2026, TESTBASELINE)
 
-- **Niet genoeg.** Kun je niet alles betalen, dan geef je wat je hebt. Wat je betaalt of inlevert, gaat naar de bank, niet naar de pot.
-- **Het Eerste Konvooi.** De gewone regels voor vloten gelden (§11). Kopen is geen gridactie.
+- **Niet genoeg.** Kun je niet alles betalen, dan geef je wat je hebt. Wat je betaalt of inlevert, gaat naar de bank, niet naar de pot. Bij De Lange Verduistering moet je de keuze nemen die je helemaal kunt betalen. Kun je geen van beide betalen, dan kies je welke van de twee je zo ver mogelijk inlevert.
+- **Restkaart.** Ook als restkaart werkt een grote gebeurtenis, alsof zij in ronde 5 viel. Bij In de Greep van Jupiter is er dan al ingenomen (stap 4).
+- **Het Eerste Konvooi.** De gewone regels voor vloten gelden (§11). Kopen is geen gridactie. Je betaalt het materiaal van het schip gewoon.
 - **De Grote Zonnevlam.** Valt de kaart in ronde 5, dan geldt hij voor ronde 1 van de volgende generatie. In de laatste ronde van het spel doet hij niets.
 - **De Bodem Scheurt en Het IJs Breekt.**
   - Bij gelijk level kiest de eerste familie in beurtvolgorde de tegels.
   - Een tegel die deze generatie niet kan onderlopen, telt niet mee; neem dan de volgende tegel.
   - De families leggen in beurtvolgorde materialen in. Is het level van een tegel gehaald, dan blijft hij werken.
   - Herstellen gaat zoals in §13.
-- **De Ark Arriveert.** Valt de kaart in ronde 5, dan krijg je de tijdelijke P in statusfase stap 9, na de reset.
+- **De Ark Arriveert.** Valt de kaart in ronde 5, dan krijg je de tijdelijke P in statusfase stap 9, na de reset. In generatie 5 vervalt stap 9; dan doet de kaart niets.
 - **In de Greep van Jupiter.** De beweging volgt de gewone regels van §11 en kost geen gridactie. In ronde 5 is dit de laatste beweging voordat er wordt ingenomen.
 - **De Beurskrach.** Elke aankoop telt, ook twee keer dezelfde versneller. Eén linkerbijdrage in deze generatie is genoeg om niets te betalen.
 
