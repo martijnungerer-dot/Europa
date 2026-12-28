@@ -186,14 +186,13 @@ Voor beide soorten geldt:
 |-------------|-------------|--------------------------------------|-----------------------------|-----------------------|
 | 1           | I ≥ 1       | 1                                    | 2 geld                      | Nee                   |
 | 2           | I ≥ 4       | 1                                    | 3 geld                      | Ja                    |
-| 3           | I ≥ 7       | OPEN                                 | 4 geld                      | Ja                    |
-| 4           | I ≥ 10      | OPEN                                 | 5 geld                      | Ja                    |
+| 3           | I ≥ 7       | 2                                    | 4 geld                      | Ja                    |
+| 4           | I ≥ 10      | 3                                    | 5 geld                      | Ja                    |
 
-De voorraad is het maximum dat je tegelijk open kunt hebben. Er is geen maximum per generatie meer voor gewone Incentives: ze mogen altijd allemaal worden ingezet, en een vervulde mag meteen weer mee.
-
-OPEN (28-12-2026) — Het aantal gewone Incentives op drempel 3 en 4. Martijn noemde voor drempel 2 één gewone plus de ultieme.
+Het totaal is gelijk aan de drempel: op drempel 2 heb je er 2, één gewone en één ultieme. De voorraad is het maximum dat je tegelijk open kunt hebben. Er is geen maximum per generatie meer voor gewone Incentives: ze mogen altijd allemaal worden ingezet, en een vervulde mag meteen weer mee.
 
 TESTBASELINE (28-12-2026, uitwerking van Claude) —
+- De aantallen op drempel 3 en 4 volgen uit wat Martijn voor drempel 2 koos; hij heeft ze niet apart genoemd.
 - De beloning ligt vast bij het plaatsen: de hoogste drempel die de plaatser dan heeft bereikt, staat op de markering en verandert niet meer (zoals op 15-12-2026).
 - Vervult één actie meerdere Incentives waarbij de familie is toegelaten, dan krijgt zij alle beloningen (zoals op 15-12-2026).
 - De ultieme Incentive komt na vervullen ook meteen terug, maar mag pas in de volgende generatie weer worden geplaatst. Ligt hij nog open, dan is er geen tweede.
