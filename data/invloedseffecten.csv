@@ -1,0 +1,34 @@
+id,naam,plek,soort,spelmoment,voorwaarde,effect,status
+IE-achterkamertje,Achterkamertje,bord,gewoon,"Factieresolutie, na het onthullen",—,Betaal 2 invloed. Kies een factie waar je 2e of 3e staat en wissel met de familie direct boven je.,test
+IE-afluisteren,Afluisteren,bord,gewoon,Je eigen beurt in de biedfase,—,Kies 1 factie. Bekijk alle gesloten biedingen die daar nu liggen.,test
+IE-asiel-onder-het-ijs,Asiel onder het ijs,bord,topeffect,Als rood verval bij jou komt,—,Koop dat personage voor 1 populatie en sla zijn verval over. De voorwaarde van het personage geldt.,test
+IE-bouwvergunning,Bouwvergunning,bord,gewoon,Je eigen beurt in de biedfase,—,Koop direct 1 infrastructuurtegel volgens de normale regels en kosten. Hij telt mee voor je maximum van 2 per generatie.,test
+IE-doorbraak,Doorbraak,bord,topeffect,Als je een upgrade of enginekaart koopt,T ≥ 6,"Betaal de helft van de prijs, naar boven afgerond.",test
+IE-doorgestreepte-rekening,Doorgestreepte rekening,bord,gewoon,Als je een personage afkoopt,—,"Betaal 4 geld minder, met een minimum van 2 geld.",test
+IE-dubbele-bijdrage,Dubbele bijdrage,bord,topeffect,Als je links bijdraagt aan de missie,G ≥ 6 of een Magnaat in je huis,Vul meteen ook het volgende linkervakje. Betaal beide.,test
+IE-extra-zitting,Extra zitting,bord,topeffect,Je eigen beurt,een Politicus van 6 geld of meer in je huis,Lever 2 legitimiteit in. Doe een extra hoofdactie.,test
+IE-geleende-pas,Geleende pas,bord,gewoon,Als je de ability wilt gebruiken,—,"Gebruik één keer de basis ability van een factie naar keuze, ook als je daar niet in de top 3 staat. Niet de Kolonistenraad.",test
+IE-het-laatste-woord,Het laatste woord,bord,gewoon,"Beurtvolgorde, nadat iedereen een plek heeft gekozen",—,"Schuif je marker 1 plaats naar links of naar rechts, als dat kan. Je wisselt met wie daar staat.",test
+IE-motie-van-orde,Motie van orde,bord,gewoon,"Wetstemming, na het onthullen van de inzetten",—,"De variant waarop jij stemt, krijgt 2 stemkracht extra.",test
+IE-nog-een-keer,Nog een keer,bord,topeffect,Na je hoofdactie op een tegel,een Ingenieur in je huis,"Gebruik je tegel van level 1, 2 of 3 meteen opnieuw. Betaal opnieuw.",test
+IE-noodherstel,Noodherstel,bord,gewoon,Je eigen beurt in de biedfase,—,"Betaal 2 geld aan de pot. Herstel 1 ondergelopen tegel, van elk level.",test
+IE-noodpomp,Noodpomp,bord,gewoon,"Noodprotocol, na het aanwijzen van de tegels",—,Bescherm 1 aangewezen tegel zonder te betalen. Er wordt geen andere tegel voor aangewezen.,test
+IE-onder-vier-ogen,Onder vier ogen,bord,gewoon,Je eigen beurt in de biedfase,—,"Reserveer 1 personage van plek 4 t/m 9. Koop je het deze generatie, dan betaal je 1 geld minder.",test
+IE-onderonsje,Onderonsje,bord,gewoon,"Factieresolutie, na het onthullen",—,Je wint deze generatie alle gelijke standen bij de facties.,test
+IE-ongeluk-in-de-luchtsluis,Ongeluk in de luchtsluis,bord,gewoon,Je eigen beurt in de biedfase,—,"Betaal 3 geld aan de pot. Leg 1 personage van plek 4 t/m 9 op de aflegstapel, zonder verval.",test
+IE-publieke-garantie,Publieke garantie,bord,gewoon,Als je bijdraagt aan de missie,—,Schuif de barometer 4 extra vooruit.,test
+IE-stoelendans,Stoelendans,bord,gewoon,"Einde van een ronde, vlak voor het verval",—,Wissel de personages op plek 8 en 9. Nu valt het andere.,test
+IE-voldongen-feit,Voldongen feit,bord,topeffect,"Factieresolutie, na het bepalen van de rangorde",top 3 bij 3 facties en een Diplomaat in je huis,Win één factie waar je 2e of 3e staat.,test
+IE-vriendenprijs,Vriendenprijs,bord,gewoon,"Als je een upgrade, tech of enginekaart koopt",—,"Betaal 4 geld minder, met een minimum van 2 geld.",test
+IE-afgesneden-vluchtroute,Afgesneden vluchtroute,grid,gewoon,"Gevecht, begin van een ronde",—,"De vijandelijke vloot kan zich aan het einde van deze gevechtsronde niet terugtrekken, ook niet als dat verplicht is.",test
+IE-extra-vlucht,Extra vlucht,grid,gewoon,Je eigen beurt in de biedfase,—,Doe direct een extra gridactie om 1 vloot te bewegen.,test
+IE-koud-geschut,Koud geschut,grid,gewoon,"Gevecht, begin van een ronde",—,Je vloot krijgt deze gevechtsronde +2 aanval.,test
+IE-naverbrander,Naverbrander,grid,gewoon,Als je een vloot beweegt,—,Die vloot krijgt +1 snelheid voor deze beweging.,test
+IE-nieuwe-grens,Nieuwe Grens,grid,gewoon,Je eigen beurt in de biedfase,—,"Trek 2 kaarten van een laagdeck binnen je Reach. Leg 1 hemellichaam of Safe Haven daarvan op een leeg vakje in die laag. De rest gaat onder de stapel. Trek je alleen non-kaarten, dan heb je pech.",test
+IE-noodsprong,Noodsprong,grid,gewoon,Als jouw vloot zich terugtrekt,—,"Ga naar een aangrenzend vakje met een kaart, in elke richting binnen je Reach, ook zonder hyperlane. Er mag geen vloot of verdedigingswerk van een ander liggen.",test
+IE-reserveschip,Reserveschip,grid,gewoon,Je eigen beurt in de biedfase,—,"Zet gratis een schip 2-1 of 1-2 in een eigen vloot met plaats, in je basis, in de Dokring of op een Safe Haven. Heb je ruimte voor een nieuwe vloot, dan mag het ook als nieuwe vloot in de Dokring.",test
+IE-slagorde,Slagorde,grid,topeffect,"Gevecht, begin van een ronde",—,Tel de aanval mee van hooguit 2 eigen vloten die via een hyperlane aan dit vak grenzen.,test
+IE-smokkelroute,Smokkelroute,grid,gewoon,Als je een vloot beweegt,—,"Kies: passeer 1 blokkade, of gebruik 1 verbinding die er niet is.",test
+IE-tweede-oogst,Tweede oogst,grid,topeffect,Je eigen beurt,een eigen vloot in laag 3,Krijg de VP van één hemellichaam dat je al sinds vorige generatie bezet houdt.,test
+IE-verdedigingsplatform,Verdedigingsplatform,grid,gewoon,Je eigen beurt in de biedfase,—,"Leg gratis een verdedigingswerk (1-3) op een eigen schip zonder tech, in je basis, in de Dokring of op een Safe Haven.",test
+IE-vuur-tijdens-de-terugtocht,Vuur tijdens de terugtocht,grid,gewoon,Als een vijandelijke vloot zich uit jouw gevecht terugtrekt,—,Die vloot krijgt eerst 1 schade. De eigenaar verdeelt.,test

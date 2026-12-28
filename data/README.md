@@ -17,11 +17,13 @@ Alle concrete spelinhoud als CSV-bestanden. Dit is **één bron voor twee doelen
 | `facties.csv` | 5 facties met hun sporen | §7 |
 | `hemellichamen.csv` | 37 kaarten: Dokring (5), laag 2 (20), laag 3 (12), met Safe Havens en non-kaarten; plus 2 kaarten Uitgeputte sector (`U2-01`, `U3-01`, soort `wetkaart-extra`) die pas in het deck komen als wetkaart 11, variant Volledige robotisering, geldt | §11, §19 |
 | `eventkaarten.csv` | 38 kaarten: Fase I (12), Fase II (12), Fase III (10) en Corporatie (4) | §14 |
+| `invloedskaarten.csv` | 24 invloedskaarten, elk 2 keer in de stapel: een middel, een bordeffect en een grideffect | §14 |
+| `invloedseffecten.csv` | 33 effecten op de invloedskaarten: 21 bord en 12 grid, waarvan 8 topeffecten | §14 |
 | `familieborden.csv` | 5 familieborden met startbonus en eenmalig effect | §4 |
 
 ## Regels voor deze map
 
-- **Elk record heeft een vast ID** (`OK-`, `IN-`, `MI-`, `MC-`, `WK-`, `FA-`, voor hemellichamen `HD-`, `H2-`, `H3-`, `S2-`, `S3-`, `N2-`, `N3-`, `U2-`, `U3-`, voor eventkaarten `EV1-`, `EV2-`, `EV3-`, `EC-` en voor familieborden `FB-`). Dat ID verandert nooit, ook niet als de naam verandert.
+- **Elk record heeft een vast ID** (`OK-`, `IN-`, `MI-`, `MC-`, `WK-`, `FA-`, voor hemellichamen `HD-`, `H2-`, `H3-`, `S2-`, `S3-`, `N2-`, `N3-`, `U2-`, `U3-`, voor eventkaarten `EV1-`, `EV2-`, `EV3-`, `EC-` voor familieborden `FB-`, voor invloedskaarten `IK-` en voor hun effecten `IE-`). Dat ID verandert nooit, ook niet als de naam verandert.
 - **Kolom `status`:** `concept-v22` voor alles wat uit v22 komt. Later: `test`, `definitief`, `vervallen`.
 - **Kolom `afkoop`** (ontwikkelingskaarten): afkoopprijs → stap op een spoor, bijvoorbeeld `5 → 1 T-token` (sinds 27-12-2026; G, T, D of I), zoals in Bijlage C.
 - **Kolommen `bijnaam`, `zoekt`, `verval_soort` en `verval`** (ontwikkelingskaarten, sinds 24-12-2026): wat er gebeurt als het personage van plek 9 van de ontwikkelingslijn valt (§14). `zoekt` is wie bezoek krijgt; `verval_soort` is `kost`, `geeft` of `bijzonder` (raakt geen familie op een spoor). Bij `zoekt` met "kiest" kiest die familie alleen waar het personage of schip komt te liggen. `geeft` is groen verval, de andere twee zijn rood. De kolom `kant` (`rat` of `held`) is op 27-12-2026 vervallen. De kolom `effect` bevat alleen nog wat je krijgt als je de kaart koopt.
@@ -30,5 +32,6 @@ Alle concrete spelinhoud als CSV-bestanden. Dit is **één bron voor twee doelen
 - **Kolom `barometer_resultaat`** (missiekaarten, sinds 28-12-2026): wat er bij een volle barometer op het bord komt, of leeg. Uitleg in Bijlage B.
 - **Kolom `chassis`** (missiekaarten, sinds 15-12-2026): het ID van het chassis uit `missiechassis.csv` dat voor de kaart geldt. Het chassis staat één keer vast; de kosten per positie volgen uit `vp_per_positie` × `prijs_per_vp` (12/8/4 geld bij 3/2/1 VP).
 - **Kolom `activeringsprijs`** (infrastructuur, sinds 15-12-2026): de prijs om de tegel te activeren, ingevuld bij de P-tegels (`1 P`) en bij tegels met een actie voor geld (`6 geld`, sinds 28-12-2026) of losse invloed (`2 invloed`). De hoofdactie staat er niet in, omdat elke tegelactivering al een hoofdactie is (§6). Bij het Pompstation blijft deze P-kost betaald (§9).
+- **Kolommen `bord` en `grid`** (invloedskaarten, sinds 28-12-2026): het ID van het effect uit `invloedseffecten.csv`. Eén effect kan op meer kaarten staan.
 - **Effecten staan nu nog als tekst.** Voor de digitale versie worden ze later omgezet naar een gestructureerde vorm die een computer kan uitvoeren. Dat gebeurt per kaart, als aparte taak.
 - **Airtable houdt de voortgang bij** (status, nodig voor test, tijd besteed). De inhoud van een kaart staat hier.
