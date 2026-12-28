@@ -11,7 +11,7 @@
 | **Links — 3e bijdrager (en verder)** | 1 VP                      | 4 geld                                       | Bij N \> 4 taper vlak door op 1 VP / 4 geld                                                              |
 | **Barometer**                        | +1 VP per gevulde positie | drempel = som linkse posities (24 bij 4 sp.) | Genummerd spoor met één gedeelde marker (geen schuifmechanisme); telt ál het missiegeld, links én rechts |
 | **Rechterkant — 2 versnellers**      | geen VP                   | 3–8 geld                                     | Focus-gebonden bordvoordeel; betaling voedt de barometer                                                 |
-| **Geldstromen**                      | —                         | —                                            | 2 geld per gevuld linkervakje gaat naar de gemeenschapspot, de rest naar de bank; geld van de rechterkant gaat helemaal naar de pot (GEWIJZIGD 28-12-2026) |
+| **Geldstromen**                      | —                         | —                                            | 2 geld per gevuld linkervakje en per gebruikte versneller gaat naar de gemeenschapspot, de rest naar de bank (GEWIJZIGD 28-12-2026) |
 
 **De missiekaarten**
 
