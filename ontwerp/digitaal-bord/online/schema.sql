@@ -91,7 +91,9 @@ create table public.waarderingen (
   beoordelaar_ai text,
   moment text not null check (moment in ('papier', 'gespeeld')),
   partij_id uuid references public.partijen (id) on delete cascade,
-  cijfer smallint check (cijfer between 1 and 5),
+  -- Over welke zet het gaat: het volgnummer in het logboek, zonder teruggenomen zetten. Mag leeg.
+  logboek_volgnummer integer check (logboek_volgnummer > 0),
+  cijfer smallint check (cijfer between 1 and 5), -- leeg als iemand alleen een trefwoord of opmerking gaf
   kracht text check (kracht in ('zwak', 'goed', 'sterk')),
   labels text[] not null default '{}',
   opmerking text,
@@ -389,8 +391,8 @@ revoke all on all functions in schema public, hulp from public, anon, authentica
 grant select on public.spelers, public.partijen, public.stoelen, public.zichten, public.gebeurtenissen to authenticated;
 grant update (naam) on public.spelers to authenticated;
 grant select, delete on public.waarderingen to authenticated;
-grant insert (onderdeel_id, onderdeel_soort, onderdeel_versie, beoordelaar_id, moment, partij_id, cijfer, kracht, labels, opmerking),
-  update (onderdeel_versie, cijfer, kracht, labels, opmerking, gewijzigd) on public.waarderingen to authenticated;
+grant insert (onderdeel_id, onderdeel_soort, onderdeel_versie, beoordelaar_id, moment, partij_id, logboek_volgnummer, cijfer, kracht, labels, opmerking),
+  update (onderdeel_versie, logboek_volgnummer, cijfer, kracht, labels, opmerking, gewijzigd) on public.waarderingen to authenticated;
 grant select, insert, update, delete on public.waarderingen to service_role;
 
 grant execute on function hulp.is_beheerder(), hulp.mijn_familie(uuid), hulp.is_klaar(uuid), hulp.samen_aan_tafel(uuid) to authenticated;
