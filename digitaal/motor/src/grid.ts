@@ -25,7 +25,7 @@ export type Plek = number | "basis";
 
 export const laagVan = (vak: number): 1 | 2 | 3 => (vak < 3 ? 1 : vak < 9 ? 2 : 3);
 
-export const leegVak = (kaart: string | null = null): Vak => ({ kaart, gedraaid: false, bezetter: null, verkend: null });
+export const leegVak = (kaart: string | null = null): Vak => ({ kaart, gedraaid: false, bezetter: null, ingenomen: [], verkend: null });
 
 export const omgedraaid = (richting: Richting): Richting => STAPPEN[richting].terug;
 

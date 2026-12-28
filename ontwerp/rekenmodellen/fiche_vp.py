@@ -5,7 +5,7 @@ Aannames bovenop het model: elke generatie worden alle vloten opnieuw ingezet, o
 eerst een hemellichaam zonder eigen fiche waar geen vloot staat (dus ook een onbewaakt hemellichaam van een ander);
 is dat er niet, dan valt zij aan met de kansen uit het model, en anders bewaakt zij een eigen hemellichaam.
 "overnemen" is de kans dat een vloot een onbewaakt hemellichaam van een ander overweegt.
-Een inname geeft altijd de VP op de kaart; een fiche dat blijft liggen geeft ze elke generatie opnieuw.
+Een inname geeft de VP op de kaart één keer per speler per kaart (besluit Martijn 28-12-2026); een fiche dat blijft liggen geeft ze elke generatie opnieuw.
 """
 import copy, importlib.util, sys
 s = importlib.util.spec_from_file_location("vp", sys.argv[1]); m = importlib.util.module_from_spec(s); s.loader.exec_module(m)
@@ -54,9 +54,11 @@ def fiche(routes, g, grid, v, rng, publiek, per_bron, stats, eind):
             geld, pot = m.BEZETTING[h["laag"]], 1; stats["bezettingen"] += 1
         else:
             geld, pot = h["geld"], m.POTWAARDE; stats["innames"] += 1
+        vp = h["vp"] if i == h["houder"] or i not in h.setdefault("gehad", set()) else 0
+        h.setdefault("gehad", set()).add(i)
         h["houder"] = i
         per_bron[i]["ds_geld"] += geld; per_bron[i]["ds_pot"] += pot
-        publiek[i] += h["vp"]; per_bron[i]["deepspace"] += h["vp"]
+        publiek[i] += vp; per_bron[i]["deepspace"] += vp
     stats["l2_vol"][g] += sum(h["laag"] == 2 for h in grid) >= m.MAX_L2
 m.deep_space_bezet = fiche
 

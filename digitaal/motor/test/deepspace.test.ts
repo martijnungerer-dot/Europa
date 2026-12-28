@@ -599,7 +599,7 @@ test("§11 laag 2: inname geeft kaart, VP en 2 geld pot; bezetting 2 geld, VP en
   assert.deepEqual(stand(s), [6, 22, 3]);
 });
 
-test("§11 familiefiche: een ander neemt een onbewaakt hemellichaam in, en terugnemen is een nieuwe inname", () => {
+test("§11 familiefiche: een ander neemt een onbewaakt hemellichaam in, en terugnemen is een nieuwe inname zonder VP", () => {
   let s = begin();
   leg(s, vak(2, 1), "H2-02"); // 2 materialen, 1 VP
   s.grid[vak(2, 1)]!.bezetter = HALDEN;
@@ -614,7 +614,7 @@ test("§11 familiefiche: een ander neemt een onbewaakt hemellichaam in, en terug
   van(s, h)!.vak = null;
   van(s, a)!.vak = vak(2, 1);
   s = volgendeGeneratie(s);
-  assert.deepEqual([s.grid[vak(2, 1)]!.bezetter, vp(s)], [ORSINI, [2, 1]], "terugnemen geeft opnieuw de VP");
+  assert.deepEqual([s.grid[vak(2, 1)]!.bezetter, vp(s)], [ORSINI, [1, 1]], "terugnemen geeft niet opnieuw de VP");
 });
 
 test("§11 familiefiche: onder een piratenschip keert het hemellichaam niet uit, maar het fiche blijft liggen", () => {
@@ -750,7 +750,7 @@ test("§7: de extra VP van een Verkenningsmissie komt maar één keer", () => {
   assert.equal(s.families[ORSINI]!.vp, 2);
   s.grid[vak(2, 1)]!.bezetter = null; // alsof een ander het even had
   s = volgendeGeneratie(s);
-  assert.equal(s.families[ORSINI]!.vp, 3, "alleen de VP op de kaart");
+  assert.equal(s.families[ORSINI]!.vp, 2, "terugnemen geeft geen VP meer");
   assert.ok(van(s, v));
 });
 
