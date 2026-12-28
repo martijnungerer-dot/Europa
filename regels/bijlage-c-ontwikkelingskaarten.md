@@ -97,7 +97,7 @@ Politici — Senator Voran; nog vijf ontwerpen staan verderop. GEWIJZIGD (22-12-
 
 | **Kaart**              | **Prijs** | **Voorwaarde**   | **Gekocht**                                                                                                                                                                                                                                     | **Afkoop → bonus** |
 |------------------------|-----------|------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------|
-| **Magistraat Corwin** | 6 | — | Vervang direct één van de drie openliggende wetkaarten door de bovenste wetkaart van de stapel. Bij een wetstemming in deze generatie heb je +2 stemkracht. | 5 → 1 I-token |
+| **Magistraat Corwin** | 6 | — | Vervang direct één wetkaart in de rij door de bovenste wetkaart van de stapel, op dezelfde plek. Bij een wetstemming in deze generatie heb je +2 stemkracht. | 5 → 1 I-token |
 | **Propagandist Ilva** | 5 | — | +1 legitimiteitstoken + 1 invloed (resource) | 5 → 1 I-token |
 | **Rechter Sebe** | 7 | Legitimiteit ≥ 1 | Deze generatie slaat rood verval jouw familie over; het zoekt de volgende familie op dat spoor (§14) | 5 → 1 I-token |
 | **Senator Malbrec** | 6 | — | +2 legitimiteitstokens. | 5 → 1 T-token |

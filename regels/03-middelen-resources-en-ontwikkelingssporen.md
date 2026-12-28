@@ -1,6 +1,6 @@
 # 3. Middelen: resources en ontwikkelingssporen
 
-G, T, D en I zijn permanente ontwikkelingssporen. P wordt apart bijgehouden als vaste voorraad en beschikbare fiches. Tijdelijke resources en structurele ontwikkeling mogen niet door elkaar worden geboekt. Losse invloed en legitimiteit blijven afzonderlijke politieke middelen. Binnen wetten levert het I-spoor open stemkracht, losse invloed verborgen steun en legitimiteit een inzet van +3 of structurele I-ontwikkeling (§8 en §19).
+G, T, D en I zijn permanente ontwikkelingssporen. P wordt apart bijgehouden als vaste voorraad en beschikbare fiches. Tijdelijke resources en structurele ontwikkeling mogen niet door elkaar worden geboekt. Losse invloed en legitimiteit blijven afzonderlijke politieke middelen. Binnen wetten levert het I-spoor stemkracht, losse invloed gesloten extra steun en legitimiteit een inzet van +3 of structurele I-ontwikkeling (§8 en §19).
 
 | **Middel**          | **Type**                      | **Kernfunctie**                                                                                                                                                           |
 |---------------------|-------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|

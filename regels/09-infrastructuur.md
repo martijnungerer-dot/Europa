@@ -29,6 +29,7 @@ Specifieke tegels kunnen aanvullende voorwaarden hebben (bijv. D ≥ 1). Betalin
 - **Eventueel een actie** — activeerbaar met geld/materialen (baseline: 2/4/6/8 geld per level) of, bij specifieke tegels, met populatie of andere resources zoals invloed.
 
 - **Ontwikkelingstokens** voor de koper bij aanschaf. Tegels die zonder koper op het bord komen (de drie ankertegels bij de opzet, kaarteffecten) geven niemand tokens.
+- **Fiche van de koper.** Koop je een tegel met eigen geld, leg er dan een fiche in jouw kleur op. Wetkaart 10 gebruikt dat (§19). TESTBASELINE (28-12-2026).
 
 - **Eventueel inkomen voor de gemeenschapspot** — maximaal 20% van alle infrastructuur; een deel van de activatiekosten vloeit dan door naar de pot.
 
@@ -42,7 +43,7 @@ Specifieke tegels kunnen aanvullende voorwaarden hebben (bijv. D ≥ 1). Betalin
 
 **Scheepswerf (standaardtegel)**
 
-De **Scheepswerf** is een standaard Level 1-tegel die in elk spel aanwezig is. **Gridactie: koop tot 3 schepen voor één vloot** (2-1 en 1-2: 2 geld + 1 materiaal; 2-2: 4 geld + 1 materiaal). De schepen komen in de Dokring. Daarnaast liggen hier de schepen van een familie die boven haar vlootlimiet zit; terughalen is een gratis gridactie, en een schip dat één beurt op de Scheepswerf ligt, is volledig hersteld (§11). Schepen verkrijgen via eventkaarten, ontwikkelingskaarten of hemellichamen zijn regelbrekende uitzonderingen op dit kanaal. GEWIJZIGD (2 t/m 9-11-2026) — was: één schip voor 4 geld + 2 materialen, één keer per biedfase.
+De **Scheepswerf** is een standaard Level 1-tegel die in elk spel aanwezig is. **Gridactie: koop tot 3 schepen voor één vloot** (2-1 en 1-2: 2 geld + 1 materiaal; 2-2: 4 geld + 1 materiaal). De schepen komen in de Dokring. NIEUW (28-12-2026, Martijn via chat; prijs van Claude, TESTBASELINE): koop daarbij ook verdedigingswerken (1-3) voor schepen van die vloot zonder tech: 1 geld + 1 materiaal per stuk (§11). Daarnaast liggen hier de schepen van een familie die boven haar vlootlimiet zit; terughalen is een gratis gridactie, en een schip dat één beurt op de Scheepswerf ligt, is volledig hersteld (§11). Schepen verkrijgen via eventkaarten, ontwikkelingskaarten of hemellichamen zijn regelbrekende uitzonderingen op dit kanaal. GEWIJZIGD (2 t/m 9-11-2026) — was: één schip voor 4 geld + 2 materialen, één keer per biedfase.
 
 **Populatie-acties op infrastructuur**
 
