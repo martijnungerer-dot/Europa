@@ -416,10 +416,15 @@ test("De Zwarte Kaper met een leeg laagdeck: alleen het piratenschip; na een non
   assert.equal(s.vraag!.opties.length, 5);
 });
 
-test("omgedraaide kaarten zijn na de generatie weer gewoon te gebruiken", () => {
-  const s = koop("OK-kolonel-reyk");
+test("§5 stap 9: gekochte personages liggen de hele statusfase en gaan daarna weg, ook omgedraaid", () => {
+  let s = koop("OK-kolonel-reyk");
   f(s).getapt = ["OK-kolonel-reyk"];
-  assert.deepEqual(f(totVraag(s, "aanschaf")).getapt, []);
+  s = totVraag(s, "aanschaf");
+  assert.deepEqual([f(s).kaarten, f(s).getapt], [["OK-kolonel-reyk"], ["OK-kolonel-reyk"]]);
+  s = beantwoord(s, (x) => (x.vraag!.opties.includes("pas") ? "pas" : x.vraag!.opties[0]!));
+  assert.equal(s.generatie, 2);
+  assert.deepEqual([f(s).kaarten, f(s).getapt], [[], []]);
+  assert.ok(s.aflegstapel.includes("OK-kolonel-reyk"));
 });
 
 test("Bergingskapitein: schepen van beide kanten tellen samen, en zonder gesneuveld schip wordt er niets gevraagd", () => {

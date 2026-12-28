@@ -67,12 +67,10 @@ De motor doet nooit alsof: een kaart of versneller waarvan hij het effect niet k
 
 ## Vragen voor Martijn
 
-Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze; dat is geen besluit. Vraag 11, 13, 15, 33 en 36 zijn beantwoord en staan nu in §11 en Bijlage C.
+Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze; dat is geen besluit. Vraag 1, 2, 11, 13, 15, 33 en 36 zijn beantwoord en staan nu in §5, §7, §11 en Bijlage C.
 
 | Nr. | Vraag | Voorlopig in de motor |
 |---|---|---|
-| 1 | Hoe en wanneer zet je losse invloed in voor de beurtvolgorde (§5)? | Alleen het I-spoor telt |
-| 2 | In welke volgorde worden de facties afgehandeld? Een beloning van de ene factie kan een gelijke stand bij de volgende veranderen. | Eerst alle rangordes vaststellen, dan uitbetalen |
 | 3 | Bij welke I-waarden liggen de vier Incentivedrempels (§14)? | I ≥ 1, 4, 7 en 10 |
 | 4 | Mag één familie meer dan één vakje aan de linkerkant van de missie vullen (§8)? | Ja |
 | 5 | Mag een versneller meer dan één keer per generatie worden gebruikt, ook door dezelfde familie (§8)? | Ja |

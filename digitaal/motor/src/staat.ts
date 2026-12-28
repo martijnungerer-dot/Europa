@@ -14,7 +14,8 @@ export type Keuze =
   | { vak: number }
   /** Doorreizen: deze schepen gaan mee, de rest blijft als eigen vloot achter. */
   | { doel: number | "basis"; mee: string[] }
-  | { geld: number }
+  /** Losse invloed in de vuist voor de beurtvolgorde. */
+  | { invloed: number }
   | { laag: 2 | 3 }
   /** Een schip met een technologiefiche (of een kaart) die in deze gevechtsronde meedoet. */
   | { inzet: string; doel?: string }
@@ -259,6 +260,8 @@ export interface Reis {
 }
 
 export type Stap =
+  /** Losse invloed voor de beurtvolgorde: iedereen kiest gesloten, daarna gaat alles tegelijk open. */
+  | { doe: "vuist"; wachtend: string[]; inzet: Record<string, number> }
   | { doe: "beurtvolgorde"; wachtend: string[]; plekken: (string | null)[] }
   | { doe: "beurt"; nummer: number; speler: string }
   | { doe: "ronde" | "tijdlijn" | "loges" | "verval" | "lijn-aanvullen" | "statusfase" }
