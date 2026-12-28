@@ -96,12 +96,11 @@ export function voegSamen(tafel: Tafel, vloot: Vloot, ander: Vloot): void {
   verwijderVloot(tafel, ander.id);
 }
 
-/** Op een vakje in laag 2 of 3 gaat een vloot vanzelf op in de eigen vloot die er ligt. Geeft terug of dat gebeurde. */
-export function sluitAan(tafel: Tafel, vloot: Vloot): boolean {
-  if (magLos(vloot.vak)) return false;
+/** Op een vakje in laag 2 of 3 gaat een vloot vanzelf op in de eigen vloot die er ligt. */
+export function sluitAan(tafel: Tafel, vloot: Vloot): void {
+  if (magLos(vloot.vak)) return;
   const [ander] = andereVloten(tafel.staat.vloten, vloot, vloot.vak);
   if (ander) voegSamen(tafel, vloot, ander);
-  return ander !== undefined;
 }
 
 /** Waarom de vloot hier niet met precies deze schepen verder kan, of null. */
