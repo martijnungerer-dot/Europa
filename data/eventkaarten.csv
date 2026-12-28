@@ -1,34 +1,34 @@
 id,deck,naam,waarde,effect,status,bron
-EV1-01,Fase I,Bevoorradingsschip,3,,test,§14
+EV1-01,Fase I,Het Eerste Konvooi,3,"In beurtvolgorde mag iedere familie 1 schip kopen voor 1 geld minder. Het komt in de Dokring.",test,§14
 EV1-02,Fase I,Waterwinning,3,,test,§14
-EV1-03,Fase I,Zonnepaneelveld,2,,test,§14
+EV1-03,Fase I,De Lange Verduistering,2,"Iedere familie levert 4 geld of 2 materialen in.",test,§14
 EV1-04,Fase I,Rustige baan,4,,test,§14
-EV1-05,Fase I,Ertsvracht,4,,test,§14
+EV1-05,Fase I,De IJzeren Meteoriet,4,"Iedere familie krijgt 1 materiaal.",test,§14
 EV1-06,Fase I,Proefboring,3,,test,§14
-EV1-07,Fase I,Kleine meevaller,1,,test,§14
+EV1-07,Fase I,De Diepzeekoorts,1,"Iedere familie betaalt 2 geld voor elke beschikbare P die zij nog heeft.",test,§14
 EV1-08,Fase I,Handelskonvooi,3,"Tot het einde van de volgende ronde mag iedere speler één keer 1 materiaal van de pot kopen voor 2 geld in plaats van 3. Dit telt niet als ruilactie.",test,§14
 EV1-09,Fase I,Wervingsgolf,2,"Leg de kaarten op plek 8 en 9 van de ontwikkelingslijn op de aflegstapel, zonder verval. De lijn schuift door en wordt aangevuld. Daarna valt aan het einde van de ronde gewoon de kaart op plek 9.",test,§14
 EV1-10,Fase I,Hulpzending,2,"Iedere speler zonder materialen ontvangt 1 materiaal van de bank.",test,§14
 EV1-11,Fase I,Nieuwe signalen,3,"Draai de bovenste kaart van het laag-2-deck open en leg hem terug bovenop het deck. Wie daar als eerste ontdekt, weet wat er ligt.",test,§14
-EV1-12,Fase I,Ruisstorm,4,,test,§14
+EV1-12,Fase I,De Grote Zonnevlam,4,"In de volgende ronde doet niemand een gridactie.",test,§14
 EV2-01,Fase II,Exportcontract,4,,test,§14
-EV2-02,Fase II,Volle opslag,4,,test,§14
-EV2-03,Fase II,Kolonistenschip,4,,test,§14
+EV2-02,Fase II,De Bodem Scheurt,4,"De 2 tegels met het hoogste level lopen onder. Red een tegel door samen evenveel materialen in te leggen als zijn level.",test,§14
+EV2-03,Fase II,De Ark Arriveert,4,"In beurtvolgorde mag iedere familie 1 tijdelijke P kopen voor 5 geld.",test,§14
 EV2-04,Fase II,Heliumlevering,5,,test,§14
-EV2-05,Fase II,Zware vracht,5,,test,§14
+EV2-05,Fase II,In de Greep van Jupiter,5,"In beurtvolgorde mag iedere familie één vloot gratis bewegen.",test,§14
 EV2-06,Fase II,Gestage groei,3,,test,§14
-EV2-07,Fase II,Leveringsvertraging,2,,test,§14
+EV2-07,Fase II,De Aarde Eist Haar Deel,2,"Iedere familie betaalt geld gelijk aan haar geldspoor.",test,§14
 EV2-08,Fase II,Vrachtcontract,3,"Iedere speler die deze generatie al aan de missiekaart heeft bijgedragen (links of rechts), ontvangt 1 geld van de bank.",test,§14
 EV2-09,Fase II,Komeetsignaal,4,"De speler met het hoogste D-spoor bekijkt de bovenste 2 kaarten van het laag-2-deck en legt ze in zelfgekozen volgorde terug. Bij gelijke stand: de eerste in beurtvolgorde.",test,§14
 EV2-10,Fase II,Herstelploeg,3,"Herstel kosteloos één ondergelopen infrastructuurtegel met het laagste level (bij keuze: de eerste in beurtvolgorde kiest). Ligt er geen ondergelopen tegel, dan geen effect.",test,§14
 EV2-11,Fase II,Handelsdag,5,"Tot het einde van de volgende ronde mag iedere speler één keer 1 materiaal van de pot kopen voor 2 geld in plaats van 3. Dit telt niet als ruilactie.",test,§14
-EV2-12,Fase II,Talentenstroom,4,"Leg de kaarten op plek 8 en 9 van de ontwikkelingslijn op de aflegstapel, zonder verval. De lijn schuift door en wordt aangevuld. Daarna valt aan het einde van de ronde gewoon de kaart op plek 9.",test,§14
+EV2-12,Fase II,De Meteorenstorm,4,"Elke vloot in laag 2 en 3 krijgt 2 schade. De eigenaar verdeelt de schade.",test,§14
 EV3-01,Fase III,Exportboom,6,,test,§14
-EV3-02,Fase III,Bloeiende markt,5,,test,§14
+EV3-02,Fase III,De Beurskrach,5,"Betaal 5 geld voor elke keer dat je deze generatie een versneller kocht. Droeg je links aan de missie bij? Dan betaal je niets.",test,§14
 EV3-03,Fase III,Volle dokken,5,,test,§14
 EV3-04,Fase III,Groot transport,6,,test,§14
 EV3-05,Fase III,Stabiele baan,5,,test,§14
-EV3-06,Fase III,Tegenvaller,3,,test,§14
+EV3-06,Fase III,Het IJs Breekt,3,"De 3 tegels met het hoogste level lopen onder. Red een tegel door samen evenveel materialen in te leggen als zijn level.",test,§14
 EV3-07,Fase III,Rijke ader,4,"Iedere speler die deze generatie een hemellichaam in laag 2 of 3 heeft geclaimd of ontdekt, ontvangt 1 materiaal van de bank.",test,§14
 EV3-08,Fase III,Diepe signalen,5,"Draai de bovenste kaart van het laag-3-deck open en leg hem terug bovenop het deck. Wie daar als eerste ontdekt, weet wat er ligt.",test,§14
 EV3-09,Fase III,Grote herstelploeg,4,"Herstel kosteloos tot twee ondergelopen infrastructuurtegels, laagste level eerst (bij keuze: de eerste in beurtvolgorde kiest).",test,§14

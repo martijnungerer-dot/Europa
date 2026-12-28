@@ -154,7 +154,21 @@ TESTBASELINE (15-12-2026) — Het eventdeck groeit mee met de kolonie. De kaarte
 - **Extra eventkaart** (bijvoorbeeld Noodsignaal N3-01, §11): trek de bovenste kaart van het hoogste fasedeck dat deze generatie op de tijdlijn ligt. Is dat deck leeg, neem dan het eerstvolgende lagere deck.
 - **Leeg fasedeck bij de voorbereiding:** trek de ontbrekende kaarten uit het eerstvolgende hogere deck, of als dat er niet is, uit het eerstvolgende lagere deck.
 - **Restkaarten.** Liggen er aan het einde van ronde 5 nog eventkaarten op de tijdlijn (doordat er kaarten zijn toegevoegd), dan worden ze in statusfase stap 5 in volgorde alsnog afgehandeld: waarde naar de pot, effect uitvoeren. Zo staat hun geld in de pot vóór het onderhoud. Een effect dat alleen in de biedfase iets doet (een effect op de ontwikkelingslijn, of een voordeel "tot het einde van de volgende ronde"), vervalt bij een restkaart; dan telt alleen de waarde.
-- **Effecten.** Ongeveer een derde van de kaarten heeft naast de waarde een klein effect. Effecten raken nooit het onderhoud of het Noodprotocol zelf; ze zijn een kleine prikkel om te bijdragen, te ontdekken of te herstellen.
+- **Effecten.** GEWIJZIGD (28-12-2026) — TESTBASELINE. Twaalf kaarten zijn een **grote gebeurtenis** die alle families raakt: vier goede en acht slechte. Elf kaarten hebben een klein effect, een kleine prikkel om te bijdragen, te ontdekken of te herstellen. De andere elf geven alleen hun waarde. Vervallen: "effecten raken nooit het onderhoud of het Noodprotocol". De Bodem Scheurt en Het IJs Breekt laten wel tegels onderlopen.
+
+**Grote gebeurtenissen: bijzondere gevallen** (TOEGEVOEGD 28-12-2026, TESTBASELINE)
+
+- **Niet genoeg.** Kun je niet alles betalen, dan geef je wat je hebt. Wat je betaalt of inlevert, gaat naar de bank, niet naar de pot.
+- **Het Eerste Konvooi.** De gewone regels voor vloten gelden (§11). Kopen is geen gridactie.
+- **De Grote Zonnevlam.** Valt de kaart in ronde 5, dan geldt hij voor ronde 1 van de volgende generatie. In de laatste ronde van het spel doet hij niets.
+- **De Bodem Scheurt en Het IJs Breekt.**
+  - Bij gelijk level kiest de eerste familie in beurtvolgorde de tegels.
+  - Een tegel die deze generatie niet kan onderlopen, telt niet mee; neem dan de volgende tegel.
+  - De families leggen in beurtvolgorde materialen in. Is het level van een tegel gehaald, dan blijft hij werken.
+  - Herstellen gaat zoals in §13.
+- **De Ark Arriveert.** Valt de kaart in ronde 5, dan krijg je de tijdelijke P in statusfase stap 9, na de reset.
+- **In de Greep van Jupiter.** De beweging volgt de gewone regels van §11 en kost geen gridactie. In ronde 5 is dit de laatste beweging voordat er wordt ingenomen.
+- **De Beurskrach.** Elke aankoop telt, ook twee keer dezelfde versneller. Eén linkerbijdrage in deze generatie is genoeg om niets te betalen.
 
 **Corporatiekaarten.** De winnaar van de Corporatie mag als Actie (§7) een Corporatiekaart in de tijdlijn leggen, direct achter de actieve eventkaart. Trek de bovenste van het Corporatiestapeltje (4 kaarten, waarde 3–5); de waarde gaat naar de pot zodra de kaart actief wordt, en het effect (meestal een kleine opbrengst voor de plaatser) wordt dan uitgevoerd. Een gebruikte Corporatiekaart gaat terug onder het stapeltje. GEWIJZIGD (20-12-2026): wie de kaart legt, krijgt direct 1 VP (§7).
 

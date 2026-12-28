@@ -35,7 +35,7 @@ Verwerkt in `regels/`/`data/` (als TESTBASELINE of besluit): beurtvolgorde en In
 Open:
 
 - Restpunten uit PR 33: bordlay-out van de familieborden (fysieke voorraden, gebruiksmarkeringen, capaciteit); eventdeck, hemellichamen en familieborden meten in playtest en simulatie (vooral de dekking van het eventdeck bij tafels die veel investeren).
-- Eventkaarten: grotere verhalen en effecten schrijven, passend bij de schuivende ontwikkelingslijn (besluit 24-12-2026, §14).
+- Eventkaarten: twaalf grote gebeurtenissen staan in §14 en `data/eventkaarten.csv` (28-12-2026). Nog open: Iets Leeft onder het IJs (EV3-05), De Dag van Vrijheid (EV3-10) en de namen van de rustige kaarten.
 - Personen en ketencomponenten (Bijlage D).
 - Airtable bijwerken voor de laatste fase.
 - Een volgende fase richting regelmotor en browserversie.
