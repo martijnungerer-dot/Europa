@@ -22,6 +22,8 @@ De gemeenschapspot is de collectieve schatkist van de kolonie; de stand is altij
 
 **GEWIJZIGD:** *Infrastructuuronderhoud volgt het Noodprotocol-document (1 geld per level per tegel) en vervangt de oudere formule uit het Economisch Fundament (3 geld + 1 materiaal per tegel).*
 
+**Bouwen.** Wat na het onderhoud over is, kan de winnaar van het Technisch Gilde in stap 7b besteden aan nieuwe tegels: 4 geld per level (§9; GEWIJZIGD 28-12-2026).
+
 **Ruilkoersen met de pot (vastgesteld 6-7-2026)**
 
 Ruilen is een open actie, maximaal 1× per biedfase en **maximaal 3 conversies per actie** (vastgesteld 6-7-2026). Principe: **de pot rekent altijd een marge** — ruilen is een noodventiel, geen verdienmodel.

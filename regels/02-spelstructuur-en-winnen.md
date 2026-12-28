@@ -14,7 +14,7 @@ TESTBASELINE (15-12-2026) — De VP-bronnen en de eindtelling hieronder zijn een
 |---|---|---|
 | **Missiekaarten** (§8) | Linkerzijde 3/2/1 VP in volgorde van bijdrage; barometerbonus +1 VP per gevuld linkervakje | Statusfase stap 8 |
 | **Publieke Werken** (§9) | 1 VP per actie | Direct |
-| **Deep Space** (§11) | Hemellichaam in laag 2: 1 VP (op 11 van de 14 hemellichamen); laag 3: 3 VP (op 5 van de 6); Dokring: 0 VP | In statusfase stap 4: bij elke inname en opnieuw in elke volgende generatie dat je familiefiche er nog ligt (GEWIJZIGD 27-12-2026) |
+| **Deep Space** (§11) | Hemellichaam in laag 2: 1 VP (op 11 van de 14 hemellichamen); laag 3: 3 VP (op 5 van de 6); Dokring: 0 VP | In statusfase stap 4: bij een inname (één keer per speler per kaart, ook als je haar van een ander afpakt) en opnieuw in elke volgende generatie dat je familiefiche er nog ligt (GEWIJZIGD 27 en 28-12-2026) |
 | **Politiek** (§19) | +2 VP voor elke speler die op de aangenomen variant van een permanente-wetstemming stemde; +2 VP voor de initiatiefnemer van de stemronde | Direct na de stemronde (statusfase stap 7c) |
 | **Sporen** (familiebord) | Per spoor G, T, D en I: niveau 4 = 1 VP, niveau 6 = 2 VP, niveau 8 = 3 VP, top (G9, T9, D10, I10) = 4 VP. Alleen het hoogste bereikte niveau per spoor telt (niet cumulatief); maximaal 16 VP | Alleen bij de eindtelling |
 | **Facties** (§7) | 1 VP via de Corporatiekaart (Corporatie) en via een claim met een kaart uit de Verkenningsmissie (Prospecteerders); in generatie 5 direct bij de factieresolutie. Verder geen VP (GEWIJZIGD 20-12-2026, was 0 VP) | Bij het plaatsen of de opbrengst |

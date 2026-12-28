@@ -282,7 +282,8 @@ function claimLaag(tafel: Tafel, plek: number): void {
     s.pot += 1;
     return tafel.meld("bezetting", `${tafel.huis(speler)} houdt ${kaart.naam} bezet: ${geld} geld en ${kaart.vp} VP; de pot krijgt 1 geld`, speler);
   }
-  const vp = kaart.vp + (vak.verkend === speler ? 1 : 0);
+  const vp = (vak.ingenomen.includes(speler) ? 0 : kaart.vp) + (vak.verkend === speler ? 1 : 0);
+  if (!vak.ingenomen.includes(speler)) vak.ingenomen.push(speler);
   if (vak.verkend === speler) vak.verkend = null;
   familie.vp += vp;
   s.pot += kaart.potwaarde;

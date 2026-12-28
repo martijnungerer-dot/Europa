@@ -147,6 +147,8 @@ export interface Vak {
   gedraaid: boolean;
   /** Wiens familiefiche er ligt: die houdt het hemellichaam bezet, ook zonder vloot (§11). */
   bezetter: string | null;
+  /** Wie de VP bij inname al een keer kreeg. */
+  ingenomen: string[];
   /** Wie 1 VP extra krijgt bij inname, door een Verkenningsmissie. */
   verkend: string | null;
 }
