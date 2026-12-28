@@ -194,11 +194,10 @@ Het totaal is gelijk aan de drempel: op drempel 2 heb je er 2, één gewone en �
 TESTBASELINE (28-12-2026, uitwerking van Claude) —
 - De aantallen op drempel 3 en 4 volgen uit wat Martijn voor drempel 2 koos; hij heeft ze niet apart genoemd.
 - De beloning ligt vast bij het plaatsen: de hoogste drempel die de plaatser dan heeft bereikt, staat op de markering en verandert niet meer (zoals op 15-12-2026).
-- Vervult één actie meerdere Incentives waarbij de familie is toegelaten, dan krijgt zij alle beloningen (zoals op 15-12-2026).
 - De ultieme Incentive komt na vervullen ook meteen terug, maar mag pas in de volgende generatie weer worden geplaatst. Ligt hij nog open, dan is er geen tweede.
 - Staat de uitvoerder al aan het einde van een spoor, dan kiest hij een ander spoor.
 
-Bewust zo gekozen (Martijn, 28-12-2026): twee families mogen elkaar Incentives toespelen, ook als dat een pad naar de overwinning veiligstelt. Te meten in de testpartij: hoeveel geld dat per generatie uit de bank haalt, en of 8 geld voor de ultieme Incentive genoeg is. Is die te goedkoop, dan passen we de prijs aan.
+Bewust zo gekozen (Martijn, 28-12-2026): vervult één actie meerdere Incentives waarbij de familie is toegelaten, dan krijgt zij alle beloningen, ook als ze van dezelfde plaatser zijn. Twee families mogen elkaar Incentives toespelen, ook als dat een pad naar de overwinning veiligstelt. Te meten in de testpartij: hoeveel geld dat per generatie uit de bank haalt, en of 8 geld voor de ultieme Incentive genoeg is. Is die te goedkoop, dan passen we de prijs aan.
 
 Factievoorbeeld: vraag een open bod van 5 op een aangewezen factie. Het plaatsen is de prestatie, niet de latere winst. Wetten kunnen thematisch een doel zijn; welke wetgevingshandeling telt en wanneer deze vervuld is, wordt bij het wettenontwerp bepaald. Dit is een expliciete vervolgnotitie.
 
