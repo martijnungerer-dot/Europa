@@ -9,7 +9,7 @@ A = dict(families=4, activeringen=5, geld_per_activering=3, activering_L3=1,
          tegels=8, zelf_gekocht=3, tweede_tegel=1, collectief=1,
          claims=4, inname_grid=1, tweede_claim=1, claimers=3,
          tech=4, geen_publieke_werken=2, gevechten=1, links=3, niet_missie=1,
-         kolonist=1, afkoop=2, schepen=32, bemand=2)
+         kolonist=1, afkoop=2, schepen=32, vloten=8, activering_L2=2, bemand=2)
 
 def oud(a):
     return {
@@ -28,16 +28,16 @@ def oud(a):
 def nieuw(a):
     return {
      1:(0, a['families'], -a['families']),
-     2:(a['activeringen'], 2*a['activering_L3'], -2),
-     3:(a['claims'], 2*a['tweede_claim'], -a['inname_grid']),
-     4:(a['tech'], 0, 0),
+     2:(a['activering_L2'], a['activering_L3'], -2),
+     3:(a['inname_grid'], a['tweede_claim'], -a['inname_grid']),
+     4:(0, 0, 0),
      5:(2*a['geen_publieke_werken'], 0, 0),
-     6:(0, 2*a['gevechten'], -a['families']),
+     6:(0, 2*a['gevechten'], -a['vloten']),
      7:(2*a['niet_missie'], 0, a['links']),
      8:(0,0,0),
-     9:(-2*a['kolonist'], 0, -a['afkoop']),
+     9:(-2*a['kolonist'], 0, 1),
      10:(2*a['collectief'], 2*a['tweede_tegel'], 0),
-     11:(2*a['bemand'], a['claimers'], 0)}
+     11:(0, a['claimers'], 0)}
 
 def verdeling(w, k):
     c=Counter()
