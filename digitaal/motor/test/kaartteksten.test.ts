@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Staat, Zet } from "../src/staat.ts";
+import { NOODSCHILD } from "../src/techniek.ts";
 import { antwoord, beantwoord, doe, ga, HALDEN, inhoud, leg, LINDQVIST, motor, ORSINI, pas, reden, SARRA, sporen, vak, van, vloot } from "./hulp.ts";
 import { f, koop, legKaart, schipVan, tafel, valt, verder, VIER } from "./personagehulp.ts";
 
@@ -116,8 +117,12 @@ test("Osei en Kade vallen: een Richtlaser of Noodschild op een schip zonder tech
     vloot(x, HALDEN, vak(2, 1), "3-9", "1-9");
     schipVan(x, x.vloten[0]!.id, 1).fiche = "IN-engineering-bay-l1:fiche";
   };
-  // Eén schip is vrij, dus er valt niets te kiezen.
-  let s = valt("OK-kapitein-generaal-osei", vooraf);
+  // Eén schip is vrij; het familiebord kan ook.
+  const opSchip = (x: Staat) => {
+    assert.deepEqual(x.vraag!.opties.map((o) => (o as { schip: string | null }).schip), [schipVan(x, x.vloten[0]!.id).id, null]);
+    return antwoord(x, x.vraag!.opties[0]!);
+  };
+  let s = opSchip(valt("OK-kapitein-generaal-osei", vooraf));
   assert.match(inhoud.techniek.get(schipVan(s, s.vloten[0]!.id).fiche!)!.tekst, /^Richtlaser/);
   const inzet = { inzet: schipVan(s, s.vloten[0]!.id).id };
   s = ga(s, s.vloten[0]!.id, vak(2, 1));
@@ -125,14 +130,14 @@ test("Osei en Kade vallen: een Richtlaser of Noodschild op een schip zonder tech
   s = antwoord(s, inzet);
   assert.deepEqual([schade(s), schipVan(s, s.vloten[0]!.id).fiche], [5, null]);
 
-  s = valt("OK-veteraan-kade", vooraf);
+  s = opSchip(valt("OK-veteraan-kade", vooraf));
   assert.match(inhoud.techniek.get(schipVan(s, s.vloten[0]!.id).fiche!)!.tekst, /^Noodschild/);
   s = antwoord(ga(s, s.vloten[0]!.id, vak(2, 1)), inzet);
   s = antwoord(s, s.vraag!.opties[0]!);
   assert.deepEqual([s.vraag!.speler, schade(s)], [ORSINI, 3]);
 
   s = valt("OK-veteraan-kade");
-  assert.deepEqual([s.vraag, f(s).bezoek.length], [null, 1], "zonder schip mis je het fiche");
+  assert.deepEqual([s.vraag, f(s).bezoek.length, f(s).fiches], [null, 1, [NOODSCHILD]], "zonder schip gaat het fiche naar het familiebord");
 });
 
 test("Richtlaser en Noodschild zijn nergens te koop of gratis te kiezen", () => {
