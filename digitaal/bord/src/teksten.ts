@@ -24,7 +24,6 @@ const VASTE_KEUZES: Record<string, string> = {
   houden: "Houden",
   rechtop: "Rechtop leggen",
   gedraaid: "Een halve slag gedraaid leggen",
-  "niet ontdekken": "Niet ontdekken",
   ontdekken: "Ontdekken: draai de bovenste kaart van de stapel om",
 };
 

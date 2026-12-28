@@ -1,5 +1,5 @@
 import { bezet, bordregel, heropener, isDicht, legBlokje, weigerBlokje, weigerTegel } from "./bordpersonages.ts";
-import { aangrenzend, bestemmingen, beweeg, reishulp, verbruikFiche, vlootsnelheid } from "./deepspace.ts";
+import { aangrenzend, bestemmingen, beweeg, magEindigen, reishulp, verbruikFiche, vlootsnelheid } from "./deepspace.ts";
 import {
   bereik, DOKRING, eigenVlootOp, laagVan, maakSchip, maakVloot, MAX_SCHEPEN, reach, VAKKEN, verwijderVloot, vlotenVan, vlootlimiet, vlootVan,
 } from "./grid.ts";
@@ -571,6 +571,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       const diepste = reach(tafel, speler);
       if (doel !== "basis" && laagVan(doel) > diepste) return `Je Reach is ${diepste}; dit vakje ligt in laag ${laagVan(doel)}`;
       if (doel !== "basis" && eigenVlootOp(tafel, vloot, doel)) return "Daar ligt al een eigen vloot";
+      if (doel !== "basis" && !magEindigen(tafel, vloot, doel)) return "Op een leeg vakje eindig je alleen als je er een kaart kunt ontdekken";
       if (!Array.isArray(fiches) || new Set(fiches).size !== fiches.length) return "Onbekend technologiefiche";
       const inzet = fiches.map((x) => vloot.schepen.find((schip) => schip.id === x));
       if (!inzet.every((schip) => schip && heeftReisfiche(tafel, schip))) return "Dit schip heeft geen technologiefiche voor een beweging";

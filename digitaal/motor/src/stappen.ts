@@ -725,7 +725,8 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       opties: sluisdoelen(tafel, vlootVan(tafel, vloot)!).map((vak) => ({ vak })),
     }),
     antwoord(tafel, { speler, vloot }, keuze) {
-      komAan(tafel, vlootVan(tafel, vloot)!, (keuze as { vak: number }).vak, 0, vlootsnelheid(tafel, speler));
+      const zij = vlootVan(tafel, vloot)!;
+      komAan(tafel, zij, (keuze as { vak: number }).vak, 0, vlootsnelheid(tafel, speler), zij.vak);
     },
   },
   "herstel-of-materialen": {

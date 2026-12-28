@@ -139,8 +139,22 @@ test("De Grote Sluis: alleen binnen je Reach, vechten met een vijand, ontdekken 
   assert.equal(vraag.vraag!.opties.length, 9, "laag 1 en 2");
   assert.equal(antwoord(vraag, { vak: vak(3, 1) }).gevecht?.verdediger ?? "gewonnen", "gewonnen");
   assert.match(motor.doe(vraag, { soort: "antwoord", speler: ORSINI, keuze: { vak: vak(3, 1) } }).gebeurtenissen.map((g) => g.tekst).join(), /valt Huis Halden aan/);
-  assert.equal(antwoord(vraag, { vak: vak(3, 2) }).vraag!.soort, "ontdek");
+  vraag.laagdecks[2] = [hemel(2)[0]!];
+  assert.equal(antwoord(vraag, { vak: vak(3, 2) }).grid[vak(3, 2)]!.kaart, hemel(2)[0], "op een leeg vakje ontdek je meteen");
   assert.equal(antwoord(vraag, { vak: vak(2, 3) }).beurt!.hoofdacties, 1);
+});
+
+test("De Grote Sluis: ook hier staat er nooit een vloot op een leeg vakje", () => {
+  const s = tafel(7, 2, SLUIS);
+  const eigen = vloot(s, ORSINI, vak(1, 1), "2-2");
+  s.laagdecks[2] = [];
+  const zonderDeck = antwoord(doe(s, gebruik(SLUIS)), eigen);
+  assert.deepEqual(zonderDeck.vraag!.opties, [{ vak: vak(1, 2) }, { vak: vak(1, 3) }], "in laag 2 valt niets te ontdekken");
+  // Een non-kaart zonder hemellichaam ernaast: terug naar waar de vloot begon.
+  s.laagdecks[2] = ["N2-02"];
+  const na = antwoord(antwoord(doe(s, gebruik(SLUIS)), eigen), { vak: vak(3, 1) });
+  assert.deepEqual(na.laagdecks[2], [], "de kaart is ontdekt");
+  assert.deepEqual([van(na, eigen)!.vak, na.vraag], [vak(1, 1), null]);
 });
 
 test("De Grote Sluis: zonder vloot geldt alleen de snelheid, en in de volgende generatie niet meer", () => {
