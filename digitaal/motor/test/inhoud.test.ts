@@ -17,7 +17,7 @@ test("csv: velden met komma's, aanhalingstekens en lege velden", () => {
 
 test("data/: aantallen kaarten kloppen met data/README.md", () => {
   assert.equal(inhoud.ontwikkelingskaarten.size, 56);
-  assert.equal(inhoud.tegels.size, 23);
+  assert.equal(inhoud.tegels.size, 27);
   assert.equal(inhoud.facties.length, 5);
   assert.equal(inhoud.families.length, 5);
   assert.equal(inhoud.missies.length, 6);
