@@ -1,12 +1,12 @@
 import { bezet, bordregel, heropener, isDicht, legBlokje, tol, weigerBlokje, weigerTegel } from "./bordpersonages.ts";
-import { aangrenzend, bestemmingen, beweeg, magEindigen, reishulp, verbruikFiche, vlootsnelheid } from "./deepspace.ts";
+import { bestemmingen, beweeg, magEindigen, reishulp, verbruikFiche, vertrekgroepen, viaVan, vlootsnelheid, weigerIndeling } from "./deepspace.ts";
 import {
-  bereik, DOKRING, eigenVlootOp, laagVan, maakSchip, maakVloot, MAX_SCHEPEN, reach, VAKKEN, verwijderVloot, vlotenVan, vlootlimiet, vlootVan,
+  bereik, DOKRING, laagVan, magLos, maakSchip, maakVloot, MAX_SCHEPEN, reach, VAKKEN, vlotenVan, vlootlimiet, vlootVan,
 } from "./grid.ts";
 import { doelen, magOpenBieden, plaatsIncentive, vervul, weigerIncentive } from "./incentives.ts";
 import { activeringsprijs, betaalActivering, betaalOpTegel, draaiOm, koopeffect, tapbaar, verbruik, wachtend } from "./personages.ts";
 import { gebruikPTegel, isPTegel, weigerPTegel } from "./ptegels.ts";
-import type { Bod, Conversie, MogelijkeZet, Scheepstype, Schip, Tegelgebruik, Vloot, Zet } from "./staat.ts";
+import type { Bod, Conversie, MogelijkeZet, Scheepstype, Schip, Tegelgebruik, Tussenstop, Vloot, Zet } from "./staat.ts";
 import { Regelfout, type Tafel } from "./tafel.ts";
 import { alleSchepen, eigenSchepen, ficheVan, LEVELDREMPEL, som as voordeel, subactierecht, voorraad } from "./techniek.ts";
 
@@ -94,8 +94,6 @@ const eigenVloot = (tafel: Tafel, speler: string, id: string) => {
   return vloot?.eigenaar === speler ? vloot : undefined;
 };
 const inDokring = (vloot: Vloot) => vloot.vak !== null && laagVan(vloot.vak) === 1;
-const naastElkaar = (a: Vloot, b: Vloot) =>
-  a.vak !== null && b.vak !== null && (aangrenzend(a.vak, b.vak) || (a.vak === b.vak && inDokring(a)));
 /** De snelheid in deze gridactie, met de Prospecteerders, het familiebord en de Smokkelaarsloods. */
 const gridsnelheid = (tafel: Tafel, speler: string) =>
   vlootsnelheid(tafel, speler) + tafel.staat.beurt!.snelheid + wachtend(tafel, speler, "grid-sneller").length;
@@ -107,6 +105,14 @@ function deelverzamelingen<T>(lijst: T[]): T[][] {
 }
 
 const heeftReisfiche = (tafel: Tafel, schip: Schip) => ["stuwers", "navigator", "blokkade"].includes(ficheVan(tafel, schip)?.actie ?? "");
+/** De eigen vloten in de Dokring of de basis waar deze vloot bij kan gaan (§11). */
+const eigenVlotenOp = (tafel: Tafel, speler: string, vloot: Vloot, doel: number | "basis") => {
+  const vak = doel === "basis" ? null : doel;
+  return magLos(vak) && vak !== vloot.vak ? vlotenVan(tafel, speler).filter((v) => v.vak === vak).map((v) => v.id) : [];
+};
+/** De schepen waarmee een beweging begint, na een tussenstop op het vertrekpunt. */
+const vertrekkers = (tafel: Tafel, vloot: Vloot, route: Tussenstop[]) =>
+  route[0]?.vak === vloot.vak ? eigenSchepen(tafel, vloot.eigenaar!).filter((x) => route[0]!.mee.includes(x.id)) : vloot.schepen;
 const vlootMet = (tafel: Tafel, speler: string, schip: string) => vlotenVan(tafel, speler).find((v) => v.schepen.some((x) => x.id === schip));
 
 /** De ability van de Denktank: één keer per biedfase kopen wat deze biedfase al verkocht is (§7). */
@@ -533,43 +539,61 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     kost: ({ fiches }, tafel) => (fiches && alleSchepen(tafel.staat).some((x) => fiches.includes(x.id) && ficheVan(tafel, x)?.actie === "stuwers") ? null : "gridactie"),
     kandidaten: (tafel, speler) =>
       vlotenVan(tafel, speler).flatMap((vloot) =>
-        deelverzamelingen(vloot.schepen.filter((x) => heeftReisfiche(tafel, x)).map((x) => x.id)).flatMap((fiches) =>
-          (["basis", ...Array(VAKKEN).keys()] as const).map((doel) => ({
-            soort: "beweeg" as const, speler, vloot: vloot.id, doel, ...(fiches.length > 0 && { fiches }),
-          })),
-        ),
+        // Van de routes staat alleen het vertrek met een deel van de vloot erbij: alle tussenstops zijn er te veel. Ze mogen wel (README).
+        vertrekgroepen(tafel, vloot).flatMap((mee, i) => {
+          const schepen = vloot.schepen.filter((x) => mee.includes(x.id));
+          return deelverzamelingen(schepen.filter((x) => heeftReisfiche(tafel, x)).map((x) => x.id)).flatMap((fiches) => {
+            // Van een deel van de vloot staan alleen de vakjes erbij die ze kan bereiken.
+            const doelen = i === 0 ? (["basis", ...Array(VAKKEN).keys()] as const) : bestemmingen(tafel, vloot, gridsnelheid(tafel, speler), reishulp(tafel, { ...vloot, schepen }, fiches));
+            return doelen.flatMap((doel) =>
+              [undefined, ...eigenVlotenOp(tafel, speler, vloot, doel)].map((bij) => ({
+                soort: "beweeg" as const, speler, vloot: vloot.id, doel,
+                ...(fiches.length > 0 && { fiches }),
+                ...(i > 0 && { route: [{ vak: vloot.vak, mee }] }),
+                ...(bij && { bij }),
+              })),
+            );
+          });
+        }),
       ),
-    weiger(tafel, { speler, vloot: id, doel, fiches = [] }) {
+    weiger(tafel, { speler, vloot: id, doel, fiches = [], route = [], bij }) {
       const vloot = eigenVloot(tafel, speler, id);
       if (!vloot) return "Dit is niet jouw vloot";
       if (doel !== "basis" && !tafel.staat.grid[doel]) return "Dit vakje bestaat niet";
-      if ((vloot.vak ?? "basis") === doel) return "Je vloot ligt daar al";
+      if (!Array.isArray(route) || !route.every((stop, i) => (stop?.vak === vloot.vak ? i === 0 || stop.vak !== null : tafel.staat.grid[stop?.vak as number]))) return "Deze route bestaat niet";
+      const via = viaVan(vloot, route);
+      if ((vloot.vak ?? "basis") === doel && (doel === "basis" || via.length === 0)) return "Je vloot ligt daar al";
       const diepste = reach(tafel, speler);
       if (doel !== "basis" && laagVan(doel) > diepste) return `Je Reach is ${diepste}; dit vakje ligt in laag ${laagVan(doel)}`;
-      if (doel !== "basis" && eigenVlootOp(tafel, vloot, doel)) return "Daar ligt al een eigen vloot";
+      const indeling = weigerIndeling(tafel, vloot, doel, route, bij);
+      if (indeling) return indeling;
       if (doel !== "basis" && !magEindigen(tafel, vloot, doel)) return "Op een leeg vakje eindig je alleen als je er een kaart kunt ontdekken";
       if (!Array.isArray(fiches) || new Set(fiches).size !== fiches.length) return "Onbekend technologiefiche";
-      const inzet = fiches.map((x) => vloot.schepen.find((schip) => schip.id === x));
+      // Alleen schepen die vanaf het begin meegaan, kunnen hun fiche inzetten.
+      const mee = vertrekkers(tafel, vloot, route);
+      const inzet = fiches.map((x) => mee.find((schip) => schip.id === x));
       if (!inzet.every((schip) => schip && heeftReisfiche(tafel, schip))) return "Dit schip heeft geen technologiefiche voor een beweging";
       const stuwers = fiches.filter((_, i) => ficheVan(tafel, inzet[i]!)!.actie === "stuwers");
       if (stuwers.length > 1) return "Eén keer RCS Stuwers per beweging is genoeg";
       const stappen = gridsnelheid(tafel, speler);
-      const zonderLoods = (met: string[]) => bereik(tafel, vloot, stappen, reishulp(tafel, vloot, met)).has(doel);
+      const hulp = (met: string[]) => reishulp(tafel, { ...vloot, schepen: mee }, met);
+      const zonderLoods = (met: string[]) => bereik(tafel, vloot, stappen, hulp(met), via).has(doel);
       // Lukt het met deze fiches alleen, dan mag je zo de Smokkelaarsloods sparen.
-      const kan = zonderLoods(fiches) ? zonderLoods : (met: string[]) => bestemmingen(tafel, vloot, stappen, reishulp(tafel, vloot, met)).includes(doel);
+      const kan = zonderLoods(fiches) ? zonderLoods : (met: string[]) => bestemmingen(tafel, vloot, stappen, hulp(met), via).includes(doel);
       if (fiches.length === stuwers.length && kan([])) return null;
       const overbodig = fiches.some((x) => !stuwers.includes(x) && kan(fiches.filter((y) => y !== x)));
       if (overbodig) return "Je hebt dit technologiefiche hier niet nodig";
       return kan(fiches) ? null : `Niet bereikbaar in ${stappen} stap${stappen > 1 ? "pen" : ""} via open hyperlanes`;
     },
-    voer(tafel, { speler, vloot: id, doel, fiches = [] }) {
+    voer(tafel, { speler, vloot: id, doel, fiches = [], route = [], bij }) {
       const beurt = tafel.staat.beurt!;
       const vloot = eigenVloot(tafel, speler, id)!;
       const snelheid = gridsnelheid(tafel, speler);
-      const hulp = reishulp(tafel, vloot, fiches);
-      for (const schip of vloot.schepen) if (fiches.includes(schip.id)) verbruikFiche(tafel, speler, schip);
+      const mee = vertrekkers(tafel, vloot, route);
+      const hulp = reishulp(tafel, { ...vloot, schepen: mee }, fiches);
+      for (const schip of mee) if (fiches.includes(schip.id)) verbruikFiche(tafel, speler, schip);
       beurt.snelheid = 0;
-      beweeg(tafel, vloot, doel, snelheid, snelheid, hulp);
+      beweeg(tafel, vloot, doel, snelheid, snelheid, { hulp, route, ...(bij !== undefined && { bij }) });
     },
   },
 
@@ -651,43 +675,6 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       const schepen = [...koop.map((type) => maakSchip(tafel, type)), ...familie.werf.filter((x) => terug.includes(x.id))];
       familie.werf = familie.werf.filter((x) => !terug.includes(x.id));
       brengNaarDokring(tafel, speler, id, vak, schepen);
-    },
-  },
-
-  "vloot-wisselen": {
-    paragraaf: "§11",
-    kost: () => "gridactie",
-    kandidaten(tafel, speler) {
-      const vloten = vlotenVan(tafel, speler);
-      return vloten.flatMap((a, i) =>
-        vloten.slice(i + 1).filter((b) => naastElkaar(a, b)).flatMap((b) =>
-          deelverzamelingen(a.schepen.map((x) => x.id)).flatMap((geef) =>
-            deelverzamelingen(b.schepen.map((x) => x.id))
-              .filter((neem) => geef.length + neem.length > 0)
-              .map((neem) => ({ soort: "vloot-wisselen" as const, speler, van: a.id, naar: b.id, geef, neem })),
-          ),
-        ),
-      );
-    },
-    weiger(tafel, { speler, van, naar, geef, neem }) {
-      const [a, b] = [eigenVloot(tafel, speler, van), eigenVloot(tafel, speler, naar)];
-      if (!a || !b || a === b) return "Kies twee eigen vloten";
-      if (!naastElkaar(a, b)) return "De vloten liggen niet op aangrenzende vakken";
-      if (!Array.isArray(geef) || !Array.isArray(neem) || geef.length + neem.length === 0) return "Kies minstens één schip";
-      const klopt = (ids: string[], vloot: Vloot) => new Set(ids).size === ids.length && ids.every((id) => vloot.schepen.some((x) => x.id === id));
-      if (!klopt(geef, a) || !klopt(neem, b)) return "Dit schip zit niet in deze vloot";
-      const verschil = neem.length - geef.length;
-      return a.schepen.length + verschil > MAX_SCHEPEN || b.schepen.length - verschil > MAX_SCHEPEN ? "Een vloot heeft hooguit 3 schepen" : null;
-    },
-    voer(tafel, { speler, van, naar, geef, neem }) {
-      const [a, b] = [eigenVloot(tafel, speler, van)!, eigenVloot(tafel, speler, naar)!];
-      const alle = [...a.schepen, ...b.schepen];
-      const inA = (id: string) => (a.schepen.some((x) => x.id === id) ? !geef.includes(id) : neem.includes(id));
-      const [naA, naB] = [alle.filter((x) => inA(x.id)), alle.filter((x) => !inA(x.id))];
-      a.schepen = naA;
-      b.schepen = naB;
-      for (const vloot of [a, b]) if (vloot.schepen.length === 0) verwijderVloot(tafel, vloot.id);
-      tafel.meld("wisselen", `${tafel.huis(speler)} wisselt schepen tussen twee vloten`, speler);
     },
   },
 
