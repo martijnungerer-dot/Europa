@@ -50,7 +50,7 @@ Zonder hoofdactie: technische subacties volgens T (§10), herstel van ondergelop
 - Een open bod van 5 (Incentive, Dubbelagent) telt volledig mee in het totaalbod.
 - Een Incentive voor een open bod betaalt uit direct nadat het bod is geplaatst.
 - Er is geen vrijwillig open bod.
-- Tiebreak bij gelijk totaalbod: eerst kaarteffecten, dan de meeste invloed (I-spoor plus losse invloed), dan de hoogste positie in de beurtvolgorde.
+- Tiebreak bij gelijk totaalbod: eerst kaarteffecten (hebben twee families Achterkamerpolitiek, dan winnen ze allebei van de anderen en gaat het tussen hen verder met de volgende stap; TOEGEVOEGD 28-12-2026, Martijn via keuzepagina), dan de meeste invloed (I-spoor plus losse invloed), dan de hoogste positie in de beurtvolgorde.
 
 **Dicht bieden in de digitale versie — TESTBASELINE (15-12-2026)**
 

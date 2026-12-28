@@ -42,6 +42,12 @@ Legitimiteit blijft een afzonderlijk politiek middel en is niet via de pot-ruil 
 
 - Rechterkant-betalingen geven **geen VP**, maar wel een direct en zeker bordvoordeel.
 
+**Wat er naar de pot gaat**
+
+- Van elk gevuld linkervakje gaat **2 geld naar de gemeenschapspot**; de rest gaat naar de bank (GEWIJZIGD 28-12-2026, Martijn via keuzepagina; was: alles naar de pot). De bijdrager betaalt evenveel, krijgt evenveel VP en de barometer telt het hele bedrag.
+
+- Een betaling aan de rechterkant gaat helemaal naar de pot.
+
 **De barometer**
 
 Elke betaling aan de missiekaart — links én rechts — verhoogt de **publiek zichtbare barometer**, geteld in geld. **Drempel: de som van alle linkse posities** (bij 4 spelers: 12 + 8 + 4 = 24; schaalt automatisch mee met N). Wordt de drempel gehaald, dan krijgt elk gevuld linkervakje **+1 VP** extra bij de uitkering. Fysiek is de barometer een **genummerd spoor met één gedeelde marker** — geen schuifmechanisme: elke betaling schuift de marker het betaalde bedrag vooruit en het drempelvakje is duidelijk gemarkeerd.
@@ -51,6 +57,10 @@ Elke betaling aan de missiekaart — links én rechts — verhoogt de **publiek 
 - Rechterkant-spelers trekken de pool dus omhoog zonder er zelf uit te ontvangen: het communicerend vat tussen eigenbelang en collectief.
 
 Zo ontstaan **drie posities** per generatie: **links** (nu met eerste-bijdrager-voordeel in plaats van -nadeel), **rechts** (laag risico, zeker voordeel) en **niet meedoen** (actie elders, maar zichtbaar gemis). Er is geen onderhandeling nodig; stille individuele keuzes beïnvloeden elkaar onvermijdelijk. VP worden uitgekeerd in de statusfase.
+
+**Missies met een resultaat**
+
+TOEGEVOEGD (28-12-2026, Martijn via keuzepagina) — TESTBASELINE. Twee missiekaarten leggen iets op het bord als de barometer aan het einde van de generatie de drempel heeft gehaald: een tegel of een Safe Haven (Bijlage B). Dat gebeurt in statusfase stap 8, na de VP. De eerste bijdrager aan de linkerkant kiest. Heeft niemand links bijgedragen, of past er niets, dan gebeurt er niets.
 
 **Speler-archetypes voor de rechterkant**
 
@@ -66,4 +76,4 @@ Rechterkant-opties worden ontworpen rond vijf archetypes, met per archetype twee
 
 - **De Diplomaat** — politieke macht via de Kolonistenraad, wetten en stemmingen; inhoud wacht bewust op het eventdeck en de invloedkaarten.
 
-**OPEN:** *Openstaand: de taper bij N \> 4 spelers (voorstel: vlak op 1 VP/4 geld na de tweede bijdrager — te bevestigen).* TESTBASELINE (15-12-2026): er zijn nu zes missiekaarten (Bijlage B), genoeg voor 5 generaties zonder herhaling.
+**OPEN:** *Openstaand: de taper bij N \> 4 spelers (voorstel: vlak op 1 VP/4 geld na de tweede bijdrager — te bevestigen).* TESTBASELINE (15-12-2026): er zijn genoeg missiekaarten voor 5 generaties zonder herhaling (Bijlage B); sinds 28-12-2026 acht.

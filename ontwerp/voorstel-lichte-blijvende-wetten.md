@@ -1,6 +1,6 @@
 # Voorstel: lichte, blijvende wetten en een snellere stemming
 
-**Status:** verwerkt in `regels/` en `data/` op 28-12-2026, op één punt na: wanneer de winnaar van de Kolonistenraad 2 VP krijgt. `regels/` is leidend; dit document is naslag. **Datum:** 27-12-2026, bijgewerkt 28-12-2026. **Auteur:** Claude.
+**Status:** verwerkt in `regels/` en `data/` op 28-12-2026. `regels/` is leidend; dit document is naslag. **Datum:** 27-12-2026, bijgewerkt 28-12-2026. **Auteur:** Claude.
 **Raakt:** §2, §3, §5, §6, §7, §9, §18, §19, later §11 (verdedigingswerk), `data/hemellichamen.csv`, Magistraat Corwin (Bijlage C en `data/`) en `BESLUITEN.md`.
 **Toelichting met rekenwerk:** Claude Doc [Elf lichte, blijvende wetten](https://claude.ai/artifact/DhkDfChhi7N5dxYxyffsmp).
 
@@ -19,9 +19,9 @@
 - **De elf wetten:** alle teksten zijn goed, op Immigratiestop en Menselijke arbeid voorop na.
 - **De pot mag van de wetten niet rijker worden:** "Nee, meteen minder."
 
-## 2. Nog open voor Martijn
+## 2. Daarna gekozen
 
-**2 VP voor de winnaar van de Kolonistenraad.** Krijgt hij die altijd, of alleen als zijn keuze wint? Deze vraag staat op de keuzepagina. *Advies: alleen als zijn keuze wint.*
+**2 VP voor de winnaar van de Kolonistenraad.** Hij krijgt die altijd, ook als zijn keuze verliest. Gekozen door Martijn op 28-12-2026; het advies was: alleen als zijn keuze wint.
 
 De lagere bedragen, de nieuwe Immigratiestop en het verdedigingswerk koos Martijn op 28-12-2026:
 
@@ -59,7 +59,7 @@ De lagere bedragen, de nieuwe Immigratiestop en het verdedigingswerk koos Martij
 >
 > **7. Inzet is weg.** Alle ingezette losse invloed en legitimiteit is uitgegeven, ook als je variant verliest.
 >
-> **8. Punten.** Elke familie die op de aangenomen variant stemde, krijgt 2 VP. De familie die daar de meeste stemkracht op legde, krijgt 1 VP extra; bij een gelijke stand krijgt niemand die (testregel). *OPEN: wanneer de winnaar van de Kolonistenraad 2 VP krijgt.*
+> **8. Punten.** Elke familie die op de aangenomen variant stemde, krijgt 2 VP. De familie die daar de meeste stemkracht op legde, krijgt 1 VP extra; bij een gelijke stand krijgt niemand die (testregel). De winnaar van de Kolonistenraad krijgt daarnaast 2 VP, ook als hij op een andere variant stemde.
 >
 > **9. Niet genoeg geld.** Kun je een betaling uit een wet niet helemaal doen, dan betaal je wat je hebt.
 >
@@ -219,11 +219,11 @@ De stembonussen zijn nog de oude. Ze horen bij de oude effecten en moeten bij de
 
 | Plek | Nieuwe tekst |
 |---|---|
-| §2, rij Politiek | +2 VP voor elke speler die op de aangenomen variant stemde; +1 VP voor de grootste steun achter die variant (testregel). *OPEN: wanneer de winnaar van de Kolonistenraad 2 VP krijgt (nu: de initiatiefnemer, altijd).* |
+| §2, rij Politiek | +2 VP voor elke speler die op de aangenomen variant stemde; +1 VP voor de grootste steun achter die variant (testregel). +2 VP voor de winnaar van de Kolonistenraad, altijd. |
 | §5, spelopzet | Trek willekeurig vijf wetkaarten en leg ze op volgorde (was: drie open wetkaarten, vernieuwd na een stemronde). |
 | §5, stap 2 | Toevoegen: de winnaar van de Kolonistenraad mag één wetkaart bovenaan leggen. |
 | §5, stap 7c | Elke generatie stemt iedereen tegelijk en gesloten over de bovenste wetkaart (§19), ook als niemand de Kolonistenraad won. |
-| §7, 1e plaats Kolonistenraad | Europa Verenigd: je mag één wetkaart uit de rij bovenaan leggen. Bij de stemming heb je +1 stemkracht, je beslist bij gelijkspel. *OPEN: wanneer je 2 VP krijgt.* |
+| §7, 1e plaats Kolonistenraad | Europa Verenigd: je mag één wetkaart uit de rij bovenaan leggen. Bij de stemming heb je +1 stemkracht, je beslist bij gelijkspel en je krijgt 2 VP. |
 | §9, wet 10 | Leg bij aanschaf een fiche in je kleur op de tegel. |
 | §11 | Verdedigingswerk toevoegen (eigen pull request). |
 | §18 | De regel over wetten bijwerken: stembonussen en bedragen opnieuw testen. |

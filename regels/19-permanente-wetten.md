@@ -27,7 +27,7 @@ Een effect dat je zelf mag inzetten, zoals dat van Huis Sarra (§4), kies je ges
 
 **7. Inzet is weg.** Alle ingezette losse invloed en legitimiteit is uitgegeven, ook als je variant verliest.
 
-**8. Punten.** Elke familie die op de aangenomen variant stemde, krijgt 2 VP. De familie die daar de meeste stemkracht op legde, krijgt 1 VP extra; bij een gelijke stand krijgt niemand die (testregel). De winnaar van de Kolonistenraad krijgt daarnaast 2 VP, ook als hij op een andere variant stemde. *OPEN: Martijn kiest nog wanneer de winnaar deze 2 VP krijgt.*
+**8. Punten.** Elke familie die op de aangenomen variant stemde, krijgt 2 VP. De familie die daar de meeste stemkracht op legde, krijgt 1 VP extra; bij een gelijke stand krijgt niemand die (testregel). De winnaar van de Kolonistenraad krijgt daarnaast 2 VP, ook als hij op een andere variant stemde.
 
 **9. Niet genoeg geld.** Kun je een betaling uit een wet niet helemaal doen, dan betaal je wat je hebt.
 
