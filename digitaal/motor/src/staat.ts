@@ -146,9 +146,9 @@ export interface Vak {
   kaart: string | null;
   /** De kaart ligt een halve slag gedraaid. */
   gedraaid: boolean;
-  /** Wiens familiefiche er ligt: die houdt het hemellichaam bezet, ook zonder vloot (§11). */
+  /** Wiens familiefiche in het midden ligt: die houdt het hemellichaam bezet, ook zonder vloot (§11). */
   bezetter: string | null;
-  /** Wie de VP bij inname al een keer kreeg. */
+  /** Wie de VP bij inname al een keer kreeg. Wie hier staat en niet de bezetter is, heeft een fiche aan de rand (§11). */
   ingenomen: string[];
   /** Wie 1 VP extra krijgt bij inname, door een Verkenningsmissie. */
   verkend: string | null;
