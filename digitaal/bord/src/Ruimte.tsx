@@ -62,7 +62,7 @@ export function Ruimte({ gekozen, kiesVloot }: { gekozen: string | null; kiesVlo
   };
 
   const vakje = (vak: number) => {
-    const { kaart, bezetter } = zicht.grid[vak]!;
+    const { kaart, bezetter, ingenomen } = zicht.grid[vak]!;
     const hemel = kaart ? inhoud.hemellichamen.get(kaart)! : null;
     const doel = doelen.has(vak) || vakopties.has(vak);
     return (
@@ -80,6 +80,7 @@ export function Ruimte({ gekozen, kiesVloot }: { gekozen: string | null; kiesVlo
             <span><small>{hemel.soort === "safe haven" ? "Safe Haven" : rijen.hemel[kaart!]!.links}</small>{hemel.vp > 0 && <em>{hemel.vp}VP</em>}{bezetter && <i className="stip" style={{ background: HUIS[bezetter]!.kleur }} title={`Bezet door ${huis(inhoud, bezetter)}`} />}</span>
           </span>
         )}
+        <span className="rand">{ingenomen.filter((f) => f !== bezetter).map((f) => <i key={f} className="stip" style={{ background: HUIS[f]!.kleur }} title={`${huis(inhoud, f)} kreeg hier de VP al; telt niet als bezet`} />)}</span>
         <Merk plek={`vak:${vak}`} />
         <span className="vloten">{zicht.vloten.filter((v) => v.vak === vak).map(fiche)}</span>
       </div>

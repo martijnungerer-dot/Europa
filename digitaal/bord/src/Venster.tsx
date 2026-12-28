@@ -297,7 +297,8 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"]):
       return { titel: "Eigen kaarten", tint: NEUTRAAL, inhoud: null };
     case "vak": {
       const vak = Number(id);
-      const { kaart: hemel, bezetter } = zicht.grid[vak]!;
+      const { kaart: hemel, bezetter, ingenomen } = zicht.grid[vak]!;
+      const aanDeRand = ingenomen.filter((f) => f !== bezetter);
       const rij = hemel ? rijen.hemel[hemel]! : null;
       return {
         titel: plaatsnaam(inhoud, zicht, vak)[0]!.toUpperCase() + plaatsnaam(inhoud, zicht, vak).slice(1),
@@ -306,6 +307,7 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"]):
           <>
             {rij ? <><Regel kop="Opbrengst">{rij.links}</Regel><Regel kop="VP">{rij.vp}</Regel><Regel kop="Voor de pot">{rij.rechts === "—" ? "" : rij.rechts}</Regel></> : <p className="zacht">Hier ligt nog niets.</p>}
             {bezetter && <Regel kop="Bezet door">{huis(inhoud, bezetter)}</Regel>}
+            {aanDeRand.length > 0 && <Regel kop="Fiche aan de rand">{aanDeRand.map((f) => huis(inhoud, f)).join(", ")} (kreeg de VP al)</Regel>}
             {zicht.vloten.filter((v) => v.vak === vak).map((v) => <Regel key={v.id} kop={huis(inhoud, v.eigenaar)}>{v.schepen.map(schipkort).join(", ")}</Regel>)}
           </>
         ),
