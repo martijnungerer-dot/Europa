@@ -490,8 +490,8 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     paragraaf: "§9",
     kost: () => "hoofdactie",
     kandidaten: (tafel, speler) => tafel.staat.tegels.filter((t) => isPTegel(t.id)).map(({ id }) => ({ soort: "p-tegel", speler, tegel: id })),
-    weiger: (tafel, { speler, tegel }) => weigerPTegel(tafel, speler, tegel, true),
-    voer: (tafel, { speler, tegel }) => gebruikPTegel(tafel, speler, tegel),
+    weiger: (tafel, { speler, tegel }) => weigerPTegel(tafel, speler, tegel, false),
+    voer: (tafel, { speler, tegel }) => gebruikPTegel(tafel, speler, tegel, false),
   },
 
   herstel: {
@@ -768,8 +768,8 @@ function reden(tafel: Tafel, handeling: Handeling<Beurtzet>, zet: Beurtzet): str
  * Alles wat deze familie nu op deze tegel kan doen, ook als de tegel deze biedfase al gebruikt is.
  * TESTAANNAME: de Scheepswerf kost dan geen gridactie (README, vraag 39).
  */
-export function tegelzetten(tafel: Tafel, speler: string, tegel: string): Tegelgebruik[] {
-  tafel.vrijeTegel = tegel;
+export function tegelzetten(tafel: Tafel, speler: string, tegel: string, zonderP = false): Tegelgebruik[] {
+  Object.assign(tafel, { vrijeTegel: tegel, zonderP });
   const zetten = (["p-tegel", "koop-techniek", "scheepswerf"] as const).flatMap((soort) =>
     (vind(soort).kandidaten(tafel, speler) as Tegelgebruik[]).filter((zet) => {
       if (zet.soort === "koop-techniek" && zet.subactie) return false;
@@ -777,14 +777,14 @@ export function tegelzetten(tafel: Tafel, speler: string, tegel: string): Tegelg
       return waar === tegel && vind(soort).weiger(tafel, zet) === null;
     }),
   );
-  tafel.vrijeTegel = null;
+  Object.assign(tafel, { vrijeTegel: null, zonderP: false });
   return zetten;
 }
 
-export function gebruikTegel(tafel: Tafel, tegel: string, zet: Tegelgebruik): void {
-  tafel.vrijeTegel = tegel;
+export function gebruikTegel(tafel: Tafel, tegel: string, zet: Tegelgebruik, zonderP = false): void {
+  Object.assign(tafel, { vrijeTegel: tegel, zonderP });
   vind(zet.soort).voer(tafel, zet);
-  tafel.vrijeTegel = null;
+  Object.assign(tafel, { vrijeTegel: null, zonderP: false });
 }
 
 /** Alle zetten van de familie die aan de beurt is, met de reden als iets niet mag. */

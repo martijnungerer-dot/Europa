@@ -67,6 +67,7 @@ export type Zet =
   | { soort: "dronehangar"; speler: string; schip: string }
   /** `schip` alleen bij een technologiefiche: het schip dat het fiche krijgt. */
   | { soort: "koop-techniek"; speler: string; techniek: string; schip: string | null; subactie: boolean }
+  /** De eigen actie van een tegel, voor P of (level 3 en 4) voor geld. */
   | { soort: "p-tegel"; speler: string; tegel: string }
   | { soort: "snelheid"; speler: string; bron: "FA-prospecteerders" | "familiebord" }
   /** Koop schepen en haal schepen terug, samen hooguit 3, voor één vloot in de Dokring. */
@@ -275,7 +276,11 @@ export type Stap =
   | { doe: "uitbetalen"; alsTweede: { speler: string; factie: string }[] }
   | { doe: "leg-personage"; speler: string; kaart: string }
   /** Gebruik deze tegel meteen, buiten je hoofdactie om. */
-  | { doe: "tegelgebruik"; speler: string; tegel: string }
+  | { doe: "tegelgebruik"; speler: string; tegel: string; zonderP?: true }
+  /** Getijdencentrale: `gebruikt` zijn de tegels die al gekozen zijn. */
+  | { doe: "andere-tegels"; speler: string; gebruikt: string[] }
+  | { doe: "spoor-terug" | "sluisvloot"; speler: string }
+  | { doe: "sluisdoel"; speler: string; vloot: string }
   | { doe: "sabotage" | "soldij"; speler: string; kaart: string }
   | { doe: "boete"; speler: string; kaart: string; opties: Boete[] }
   | { doe: "gevechtsronde" | "treffen" | "ronde-einde" | "deep-space" | "safe-havens" }
@@ -330,6 +335,10 @@ export interface Staat {
   families: Record<string, Familie>;
   pot: number;
   onderhoudsverlaging: number;
+  /** Kelpkoepel: de vaste P kost deze generatie geen onderhoud. */
+  populatieGratis: boolean;
+  /** De Grote Sluis: extra snelheid voor alle vloten in deze generatie. */
+  snelheid: number;
   noodtoestand: boolean;
   tijdlijn: { kaart: string; plaatser: string | null }[];
   eventdecks: Record<string, string[]>;
@@ -344,7 +353,7 @@ export interface Staat {
   aanbod: string[];
   /** Tegels die deze generatie niet kunnen onderlopen. */
   beschermd: string[];
-  /** P-tegels die deze biedfase gebruikt zijn, en upgrades en enginekaarten die verkocht zijn, met door wie. */
+  /** Tegels waarvan de eigen actie deze biedfase gebruikt zijn, en upgrades en enginekaarten die verkocht zijn, met door wie. */
   bezet: Record<string, string[]>;
   /** Personages die op het bord liggen. */
   opBord: Bordpersonage[];

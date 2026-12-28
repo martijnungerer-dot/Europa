@@ -122,6 +122,8 @@ export function zetOp(inhoud: Inhoud, opties: Spelopties): Tafel {
     families: Object.fromEntries(families.map((id) => [id, nieuweFamilie(id)])),
     pot: 0,
     onderhoudsverlaging: 0,
+    populatieGratis: false,
+    snelheid: 0,
     noodtoestand: false,
     tijdlijn: [],
     eventdecks: {},

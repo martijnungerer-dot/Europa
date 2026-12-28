@@ -2,11 +2,12 @@ import { bezet, heropener, isDicht, weigerTegel } from "./bordpersonages.ts";
 import { hemellagen } from "./hemel.ts";
 import { vervul } from "./incentives.ts";
 import { activeringsprijs, betaalActivering, draaiOm } from "./personages.ts";
-import { MAX_VLOTEN, reach, vlotenVan } from "./grid.ts";
-import type { Tafel } from "./tafel.ts";
+import { kaartOp, laagVan, MAX_VLOTEN, reach, vlotenVan } from "./grid.ts";
+import { Tafel } from "./tafel.ts";
+import { tegelzetten } from "./biedfase.ts";
 
 interface Actie {
-  /** Waarom deze actie nu niet kan, los van P en de voorwaarde. */
+  /** Waarom deze actie nu niet kan, los van de prijs en de voorwaarde. Het geld is er dan al af. */
   weiger?(tafel: Tafel, speler: string): string | null;
   voer(tafel: Tafel, speler: string): void;
 }
@@ -21,6 +22,16 @@ export const boorschepen = (tafel: Tafel, speler: string) => {
     .filter((v) => v.vak === null && (v.schepen.length === 1 || vloten.length < MAX_VLOTEN))
     .flatMap((v) => v.schepen.map((x) => x.id));
 };
+
+const GETIJDENCENTRALE = "IN-getijdencentrale-l4";
+const NIET_VIA_GETIJDEN = ["IN-pompstation-l1", "IN-scheepswerf-l1", GETIJDENCENTRALE];
+const [KELPGELD, KELPMAXIMUM] = [4, 16];
+
+/** De tegels die deze familie via de Getijdencentrale nog kan gebruiken, zonder P (Bijlage A). */
+export const andereTegels = (tafel: Tafel, speler: string, gebruikt: string[]): string[] =>
+  tafel.staat.tegels
+    .map((t) => t.id)
+    .filter((id) => !NIET_VIA_GETIJDEN.includes(id) && !gebruikt.includes(id) && tegelzetten(tafel, speler, id, true).length > 0);
 
 const ACTIES: Record<string, Actie> = {
   "IN-pompstation-l1": { voer: (tafel, speler) => tafel.eerst({ doe: "pompstation", speler }) },
@@ -37,6 +48,27 @@ const ACTIES: Record<string, Actie> = {
       tafel.geef(speler, [{ soort: "keuzetoken", uit: ["G", "T", "D", "I"], aantal: 2 }], "Onderhoudscorps");
     },
   },
+  "IN-academie-l3": { voer: (tafel, speler) => tafel.eerst({ doe: "spoor-terug", speler }) },
+  "IN-kelpkoepel-l3": {
+    voer(tafel, speler) {
+      const { grid, vloten } = tafel.staat;
+      tafel.staat.populatieGratis = true;
+      const bevoorraad = grid.filter((_, vak) => laagVan(vak) > 1 && kaartOp(tafel, vak)?.soort === "hemellichaam" && vloten.some((v) => v.vak === vak && v.eigenaar));
+      const geld = Math.min(KELPMAXIMUM, KELPGELD * bevoorraad.length);
+      if (geld > 0) tafel.geef(speler, [{ soort: "geld", aantal: geld }], "Kelpkoepel");
+    },
+  },
+  "IN-de-grote-sluis-l4": {
+    voer(tafel, speler) {
+      // TESTAANNAME: de sluis telt één keer, ook als hij twee keer wordt gebruikt (README, vraag 45).
+      tafel.staat.snelheid = 1;
+      tafel.eerst({ doe: "sluisvloot", speler });
+    },
+  },
+  [GETIJDENCENTRALE]: {
+    weiger: (tafel, speler) => (andereTegels(tafel, speler, []).length === 0 ? "Er is geen andere tegel die je hierna kunt gebruiken" : null),
+    voer: (tafel, speler) => tafel.eerst({ doe: "andere-tegels", speler, gebruikt: [] }),
+  },
   "IN-rekruteringscentrum-l2": {
     voer: (tafel, speler) => tafel.eerst({ doe: "wegleggen", speler, gekozen: [] }, { doe: "reserveer", speler }),
   },
@@ -44,32 +76,47 @@ const ACTIES: Record<string, Actie> = {
 
 export const isPTegel = (tegel: string) => Object.hasOwn(ACTIES, tegel);
 
-/** Mag deze familie de actie van deze P-tegel nu gebruiken (§9)? Amara heropent een tegel alleen als hoofdactie. */
-export function weigerPTegel(tafel: Tafel, speler: string, tegel: string, hoofdactie: boolean): string | null {
-  if (!isPTegel(tegel)) return "Deze tegel heeft geen actie voor P";
+/** Een tegel via het Pompstation kost geen geld, wel P; via de Getijdencentrale is het omgekeerd (§9, Bijlage A). */
+function kosten(tafel: Tafel, tegel: string, gratis: boolean): { P: number; geld: number } {
+  const { P, geld } = tafel.tegel(tegel).activering!;
+  return { P: tafel.zonderP ? 0 : P, geld: gratis ? 0 : geld };
+}
+
+/** De tafel zoals zij is nadat deze familie dit geld heeft betaald. */
+function naBetaling(tafel: Tafel, speler: string, geld: number): Tafel {
+  const familie = tafel.familie(speler);
+  return new Tafel({ ...tafel.staat, families: { ...tafel.staat.families, [speler]: { ...familie, geld: familie.geld - geld } } }, tafel.inhoud);
+}
+
+/** Mag deze familie de eigen actie van deze tegel nu gebruiken (§9)? `gratis`: via het Pompstation. Amara heropent een tegel alleen als hoofdactie. */
+export function weigerPTegel(tafel: Tafel, speler: string, tegel: string, gratis: boolean): string | null {
+  if (!isPTegel(tegel)) return "Deze tegel heeft geen actie";
   const opBord = tafel.staat.tegels.find((t) => t.id === tegel);
   if (!opBord) return "Deze tegel is niet in het spel";
   if (!opBord.actief) return "Deze tegel is ondergelopen";
   const amara = weigerTegel(tafel, tegel);
   if (amara) return amara;
-  if (isDicht(tafel, tegel, tegel) && !(hoofdactie && heropener(tafel, speler, tegel))) return "Deze tegel is deze biedfase al gebruikt";
-  const toeslag = activeringsprijs(tafel, speler, tegel, 0, false);
+  if (isDicht(tafel, tegel, tegel) && (gratis || !heropener(tafel, speler, tegel))) return "Deze tegel is deze biedfase al gebruikt";
+  const prijs = kosten(tafel, tegel, gratis);
+  const geld = activeringsprijs(tafel, speler, tegel, prijs.geld, false);
+  const familie = tafel.familie(speler);
   return (
     tafel.tekort(speler, tafel.tegel(tegel).gebruik!) ??
-    (tafel.familie(speler).P < 1 ? "Dit kost 1 P; je hebt er 0" : null) ??
-    (tafel.familie(speler).geld < toeslag ? `Dit kost nu ook ${toeslag} geld; je hebt er ${tafel.familie(speler).geld}` : null) ??
-    ACTIES[tegel]!.weiger?.(tafel, speler) ??
+    (familie.P < prijs.P ? `Dit kost ${prijs.P} P; je hebt er ${familie.P}` : null) ??
+    (familie.geld < geld ? `Dit kost nu ${prijs.P > 0 ? "ook " : ""}${geld} geld; je hebt er ${familie.geld}` : null) ??
+    ACTIES[tegel]!.weiger?.(naBetaling(tafel, speler, geld), speler) ??
     null
   );
 }
 
-export function gebruikPTegel(tafel: Tafel, speler: string, tegel: string): void {
+export function gebruikPTegel(tafel: Tafel, speler: string, tegel: string, gratis: boolean): void {
   if (isDicht(tafel, tegel, tegel)) draaiOm(tafel, speler, heropener(tafel, speler, tegel)!);
-  tafel.familie(speler).P -= 1;
-  betaalActivering(tafel, speler, tegel, 0, false);
+  const prijs = kosten(tafel, tegel, gratis);
+  tafel.familie(speler).P -= prijs.P;
+  const geld = betaalActivering(tafel, speler, tegel, prijs.geld, false);
   bezet(tafel, speler, tegel);
-  tafel.meld("p-tegel", `${tafel.huis(speler)} gebruikt ${tafel.tegel(tegel).naam} voor 1 P`, speler);
+  const betaald = [...(prijs.P > 0 ? [`${prijs.P} P`] : []), ...(geld > 0 ? [`${geld} geld`] : [])].join(" en ");
+  tafel.meld("p-tegel", `${tafel.huis(speler)} gebruikt ${tafel.tegel(tegel).naam}${betaald ? ` voor ${betaald}` : ""}`, speler);
   vervul(tafel, speler, { soort: "tegel", actie: "gebruiken", tegel });
   ACTIES[tegel]!.voer(tafel, speler);
 }
-

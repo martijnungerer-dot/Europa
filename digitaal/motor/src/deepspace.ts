@@ -1,6 +1,6 @@
 import {
   bereik, buren, DOKRING, eigenVlootOp, isSafeHaven, kaartOp, laagVan, leegVak, maakSchip, maakVloot, maximum, MAX_SCHEPEN, noem, omgedraaid,
-  tegenstanderOp, terugwegen, verwijderVloot, vlotenVan, vlootlimiet, vlootVan, type Plek, type Reishulp,
+  reach, tegenstanderOp, terugwegen, verwijderVloot, vlotenVan, vlootlimiet, vlootVan, type Plek, type Reishulp,
 } from "./grid.ts";
 import type { Hemellichaam, Laagbonus } from "./inhoud.ts";
 import { vervul } from "./incentives.ts";
@@ -12,8 +12,8 @@ import { ficheVan, som } from "./techniek.ts";
 import { HANDLIMIET, type Tafel } from "./tafel.ts";
 
 const BASISSNELHEID = 1;
-/** De snelheid zonder tijdelijke bonus (§11). */
-export const vlootsnelheid = (tafel: Tafel, speler: string | null) => BASISSNELHEID + som(tafel, speler, "snelheid");
+/** De snelheid zonder de bonus van één gridactie (§11). */
+export const vlootsnelheid = (tafel: Tafel, speler: string | null) => BASISSNELHEID + tafel.staat.snelheid + som(tafel, speler, "snelheid");
 
 /** Wat deze vloot tijdens deze beweging extra kan door de fiches die ze inzet (§10). */
 export function reishulp(tafel: Tafel, vloot: Vloot, fiches: string[] = []): Reishulp {
@@ -59,7 +59,17 @@ export function beweeg(tafel: Tafel, vloot: Vloot, doel: Plek, stappen: number, 
     draaiOm(tafel, vloot.eigenaar!, tapbaar(tafel, vloot.eigenaar!, "blokkade")[0]!);
     afstand = bereik(tafel, vloot, stappen, metLoods(hulp)).get(doel)!;
   }
-  const over = stappen - afstand;
+  komAan(tafel, vloot, doel, stappen - afstand, snelheid);
+}
+
+/** De Grote Sluis: elk vakje binnen de Reach, los van hyperlanes, snelheid en blokkades (Bijlage A). */
+export function sluisdoelen(tafel: Tafel, vloot: Vloot): number[] {
+  const diepste = reach(tafel, vloot.eigenaar!);
+  return [...tafel.staat.grid.keys()].filter((vak) => vak !== vloot.vak && laagVan(vak) <= diepste && !eigenVlootOp(tafel, vloot, vak));
+}
+
+/** Zet de vloot op het nieuwe vakje, met `over` stappen om na een gewonnen gevecht door te reizen. */
+export function komAan(tafel: Tafel, vloot: Vloot, doel: Plek, over: number, snelheid: number): void {
   const vandaan = vloot.vak;
   const omhoog = doel !== "basis" && laagVan(doel) > (vloot.vak === null ? 1 : laagVan(vloot.vak));
   verplaats(tafel, vloot, doel);

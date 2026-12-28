@@ -36,7 +36,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 | Ontwikkelingslijn: kopen, afkopen, doorschuiven en vallen; het verval van 55 van de 56 personages, met het piratenschip van De Zwarte Kaper, ook wat pas later gebeurt of langs meer families gaat | §14, Bijlage C |
 | Personages die op het bord blijven liggen: Kaan, Mei, Amara, Noor en Livia, met de blokjes en de beloningen | §14 |
 | Koopeffecten van 48 van de 56 personages, met kaarten die je omdraait (eenmalig of 1× per ronde) | §14, Bijlage C |
-| Tegels gebruiken: de vier P-tegels van level 1 en 2, upgrades, technologiefiches, enginekaarten en de technische subacties; de ability van de Denktank | §7, §9, §10 |
+| Tegels gebruiken: alle P-tegels, de Academie en de Getijdencentrale (voor geld), upgrades, technologiefiches, enginekaarten en de technische subacties; de ability van de Denktank | §7, §9, §10 |
 | Incentives plaatsen, vervullen en weghalen, met het open factiebod van 5 | §14 |
 | Tijdlijn, Corporatiekaart, pot, inkomen, ruilen, Publieke Werken | §7, §9, §12, §14, §15 |
 | Missie links en rechts, barometer | §8 |
@@ -52,7 +52,6 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 ## Wat nog niet werkt
 
 - **Deep Space, de rest** (§11): ruilen op een Safe Haven en factiegebonden verval ("1 minder goed", de motor meldt het als `open-effect`).
-- **Vier tegels van level 3 en 4** (§9, Bijlage A): Academie, Kelpkoepel, De Grote Sluis en Getijdencentrale zijn te koop, maar hun actie is nog niet te gebruiken.
 - **Signaalonderschepping en Juridisch Vetorecht** (enginekaarten, §10): zie vraag 27; het vetorecht hoort bij de wetten.
 - **Wetten** (§19): de varianten staan alleen als tekst in de regels, niet in `data/`.
 - **Personages.** Magistraat Corwin wacht op de nieuwe wetregels, zowel bij kopen als bij verval. Zeven andere koopeffecten zitten er nog niet in: Tinkerer, Vashti, Renn, Baret, Marktspeculant, Vance en Dahl.
@@ -108,3 +107,5 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 41 | Na de onthulling mag de ene familie een munt verplaatsen (Dubbelagent) en een andere haar bod met 2 verhogen (Livia, gekocht). Wie gaat eerst? | Eerst de munt, dan het hogere bod |
 | 42 | Met Noor wint een familie hooguit één factie (§14). Blijft zij in het Technisch Gilde wel de hoogste bieder voor het Noodprotocol (§13)? | Ja; alleen de 1e plaats vervalt, en het geld voor beschermen gaat dan naar de pot |
 | 43 | Je kocht Amara en hebt ook de ability van de Denktank. Welke gebruik je bij een upgrade die al verkocht is? | Eerst de Denktank; Amara blijft dan over voor later |
+| 44 | Moet je voor het gebruiken van de Academie en de Getijdencentrale ook de T-eis van de koop halen (§9, Bijlage A)? | Ja: T ≥ 6 en T ≥ 9, net als bij een upgrade van dat level |
+| 45 | De Grote Sluis kan in één generatie twee keer worden gebruikt, bijvoorbeeld via de Getijdencentrale. Hebben alle vloten dan +2 snelheid? | Nee, het blijft +1; de verplaatsing krijg je wel twee keer |

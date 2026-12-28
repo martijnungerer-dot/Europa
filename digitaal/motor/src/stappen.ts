@@ -2,7 +2,7 @@ import { barometerdrempel, brengNaarDokring, gebruikTegel, haalVanLijn, tegelzet
 import { bordplekken, heeftEenWinst, ruimBordOp, weigerTegel } from "./bordpersonages.ts";
 import { beloon, bepaalRangorde, bieders, kiesBeloning, plaatsen, schuifMarkerOp } from "./facties.ts";
 import { betaalLoges, laatVallen, neemBezoek } from "./lijn.ts";
-import { herstelSchepen, resetVloten, RUIMTESTAPPEN } from "./deepspace.ts";
+import { herstelSchepen, komAan, resetVloten, RUIMTESTAPPEN, sluisdoelen, vlootsnelheid } from "./deepspace.ts";
 import { maakSchip, neemSchip, vlotenVan, vlootVan } from "./grid.ts";
 import { HEMELSTAPPEN } from "./hemel.ts";
 import { vervul } from "./incentives.ts";
@@ -12,7 +12,7 @@ import {
 import type { Boete, Spoor } from "./opbrengst.ts";
 import { SPOREN } from "./opbrengst.ts";
 import { beurtvolgordeStap, maakTijdlijn, onthulMissie } from "./opzet.ts";
-import { gebruikPTegel, isPTegel, weigerPTegel } from "./ptegels.ts";
+import { andereTegels, gebruikPTegel, isPTegel, weigerPTegel } from "./ptegels.ts";
 import type { Afhandeling, Keuze, Plekkeuze, Stap, StapVan, Tegelgebruik } from "./staat.ts";
 import { beschrijf, GENERATIES, HANDLIMIET, RONDES, TOP, type Tafel } from "./tafel.ts";
 import { eigenSchepen, som, voorraad } from "./techniek.ts";
@@ -26,6 +26,7 @@ const HOUD = "houden";
 const MATERIALEN = "2 materialen";
 const WERF = "IN-scheepswerf-l1";
 const MAX_WEGLEGGEN = 3;
+const GETIJDENTEGELS = 2;
 const SOLDIJ = 3;
 const INKOMEN = [0, 1, 2, 4, 6, 9, 12, 14, 16, 18];
 const MAX_AANSCHAF = 2;
@@ -367,7 +368,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       const s = tafel.staat;
       const levels = tafel.actieveLevels();
       const vasteP = Object.values(s.families).reduce((som, f) => som + f.vasteP, 0);
-      const verschuldigd = Math.max(0, 5 + vasteP + levels - s.onderhoudsverlaging);
+      const verschuldigd = Math.max(0, 5 + (s.populatieGratis ? 0 : vasteP) + levels - s.onderhoudsverlaging);
       const tekort = verschuldigd - s.pot;
       const posities = noodposities(tafel);
       if (tekort <= 0) {
@@ -520,6 +521,8 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       s.beschermd = [];
       s.bezet = {};
       s.onderhoudsverlaging = 0;
+      s.populatieGratis = false;
+      s.snelheid = 0;
       s.generatie += 1;
       s.ronde = 0;
       s.fase = "voorbereiding";
@@ -546,17 +549,17 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       tafel.staat.beschermd.push(tegel);
       tafel.meld("bescherming", `${tafel.tegel(tegel).naam} kan deze generatie niet onderlopen`, speler);
       if (tegel === WERF && !weigerTegel(tafel, WERF)) tafel.eerst({ doe: "gratis-werf", speler });
-      else if (isPTegel(tegel) && !weigerPTegel(tafel, speler, tegel, false)) tafel.eerst({ doe: "pompactie", speler, tegel });
+      else if (isPTegel(tegel) && !weigerPTegel(tafel, speler, tegel, true)) tafel.eerst({ doe: "pompactie", speler, tegel });
     },
   },
   pompactie: {
-    voer: (tafel, { speler, tegel }) => ({
-      speler,
-      tekst: `Gebruik je ook de actie van ${tafel.tegel(tegel).naam}? Dat kost 1 P`,
-      opties: [NIET, "gebruiken"],
-    }),
+    voer(tafel, { speler, tegel }) {
+      const { naam, activering } = tafel.tegel(tegel);
+      const prijs = activering!.P > 0 ? `Dat kost ${activering!.P} P` : "Dat is gratis";
+      return { speler, tekst: `Gebruik je ook de actie van ${naam}? ${prijs}`, opties: [NIET, "gebruiken"] };
+    },
     antwoord(tafel, { speler, tegel }, keuze) {
-      if (keuze !== NIET) gebruikPTegel(tafel, speler, tegel);
+      if (keuze !== NIET) gebruikPTegel(tafel, speler, tegel, true);
     },
   },
   /** De gratis actie van het Pompstation op de Scheepswerf: geen geld, materialen of gridactie (README, vraag 23). */
@@ -636,12 +639,57 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
   },
   /** Wie Amara wegstuurt, mag haar tegel meteen gebruiken, ook als hij deze biedfase al gebruikt is (§14). */
   tegelgebruik: {
-    voer(tafel, { speler, tegel }) {
-      const opties = tegelzetten(tafel, speler, tegel);
+    voer(tafel, { speler, tegel, zonderP }) {
+      const opties = tegelzetten(tafel, speler, tegel, zonderP);
       if (opties.length > 0) return { speler, tekst: `Gebruik je ${tafel.tegel(tegel).naam} meteen?`, opties: [NIET, ...opties] };
     },
-    antwoord(tafel, { tegel }, keuze) {
-      if (keuze !== NIET) gebruikTegel(tafel, tegel, keuze as Tegelgebruik);
+    antwoord(tafel, { tegel, zonderP }, keuze) {
+      if (keuze !== NIET) gebruikTegel(tafel, tegel, keuze as Tegelgebruik, zonderP);
+    },
+  },
+  /** Getijdencentrale: twee verschillende andere tegels na elkaar (Bijlage A). */
+  "andere-tegels": {
+    voer(tafel, { speler, gebruikt }) {
+      const opties = andereTegels(tafel, speler, gebruikt);
+      if (opties.length > 0) return { speler, tekst: `Welke tegel gebruik je als ${gebruikt.length === 0 ? "eerste" : "tweede"}?`, opties: [NIET, ...opties] };
+    },
+    antwoord(tafel, { speler, gebruikt }, keuze) {
+      if (keuze === NIET) return;
+      const nu = [...gebruikt, keuze as string];
+      tafel.eerst(
+        { doe: "tegelgebruik", speler, tegel: keuze as string, zonderP: true },
+        ...(nu.length < GETIJDENTEGELS ? [{ doe: "andere-tegels", speler, gebruikt: nu } as const] : []),
+      );
+    },
+  },
+  /** Academie: één spoor terug, andere sporen samen 3 vooruit, hooguit 2 per spoor (Bijlage A). */
+  "spoor-terug": {
+    voer: (tafel, { speler }) => ({ speler, tekst: "Welk spoor gaat 1 stap terug?", opties: SPOREN.filter((spoor) => tafel.familie(speler).sporen[spoor] > 0) }),
+    antwoord(tafel, { speler }, keuze) {
+      const terug = keuze as Spoor;
+      tafel.familie(speler).sporen[terug] -= 1;
+      tafel.meld("ontwikkeling", `${tafel.huis(speler)} gaat 1 stap terug op het ${terug}-spoor`, speler);
+      tafel.eerst({ doe: "kies-token", speler, uit: SPOREN.filter((spoor) => spoor !== terug), aantal: 3, hooguit: 2 });
+    },
+  },
+  /** De Grote Sluis: één vloot naar een vakje naar keuze. Het kost geen gridactie, maar is verder een beweging (Bijlage A). */
+  sluisvloot: {
+    voer(tafel, { speler }) {
+      const opties = vlotenVan(tafel, speler).map((v) => v.id);
+      if (opties.length > 0) return { speler, tekst: "Welke vloot verplaats je?", opties: [NIET, ...opties] };
+    },
+    antwoord(tafel, { speler }, keuze) {
+      if (keuze !== NIET) tafel.eerst({ doe: "sluisdoel", speler, vloot: keuze as string });
+    },
+  },
+  sluisdoel: {
+    voer: (tafel, { speler, vloot }) => ({
+      speler,
+      tekst: "Naar welk vakje gaat je vloot?",
+      opties: sluisdoelen(tafel, vlootVan(tafel, vloot)!).map((vak) => ({ vak })),
+    }),
+    antwoord(tafel, { speler, vloot }, keuze) {
+      komAan(tafel, vlootVan(tafel, vloot)!, (keuze as { vak: number }).vak, 0, vlootsnelheid(tafel, speler));
     },
   },
   "herstel-of-materialen": {

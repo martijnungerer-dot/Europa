@@ -19,6 +19,8 @@ export class Tafel {
   onthuld = false;
   /** Deze tegel mag nu gebruikt worden, ook als hij deze biedfase al gebruikt is. */
   vrijeTegel: string | null = null;
+  /** Een tegel gebruiken kost nu geen P. */
+  zonderP = false;
 
   constructor(staat: Staat, inhoud: Inhoud) {
     this.staat = staat;

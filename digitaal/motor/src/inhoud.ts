@@ -33,7 +33,9 @@ export interface Tegel {
   aanschafGeld: number;
   aanschafMaterialen: number;
   voorwaarde: Voorwaarde;
-  /** De voorwaarde om de actie voor P te gebruiken; null als de tegel die niet heeft. */
+  /** Wat de eigen actie van deze tegel kost; null als de tegel die niet heeft. */
+  activering: { P: number; geld: number } | null;
+  /** De voorwaarde om die actie te gebruiken. */
   gebruik: Voorwaarde | null;
   tokens: Baat[];
 }
@@ -190,6 +192,8 @@ function leesTegel(rij: Rij): Tegel {
   // P-tegels hebben in data/ geen aanschafprijs of koopvoorwaarde; daar geldt de tabel in §9.
   const prijs = lees(/^(\d+) geld \+ (\d+) mat\.$/, rij.aanschaf || `${level * 2} geld + ${level} mat.`, id);
   const drempel = [1, 3, 6, 9][level - 1]!;
+  const activering = rij.activeringsprijs ? lees(/^(\d+) (P|geld)$/, rij.activeringsprijs, id) : null;
+  const voorwaarde = leesVoorwaarde(rij.koopvoorwaarde || `T ≥ ${drempel}`);
   const tokens = rij.ontw_token
     ? rij.ontw_token.split(" + ").map((deel): Baat => {
         const [, aantal, naam] = lees(/^(\d+) (Tech|Deep Space|Invloed|Geld)$/, deel, id);
@@ -203,8 +207,10 @@ function leesTegel(rij: Rij): Tegel {
     level,
     aanschafGeld: Number(prijs[1]),
     aanschafMaterialen: Number(prijs[2]),
-    voorwaarde: leesVoorwaarde(rij.koopvoorwaarde || `T ≥ ${drempel}`),
-    gebruik: rij.voorwaarde ? leesVoorwaarde(rij.voorwaarde) : null,
+    voorwaarde,
+    activering: activering && { P: 0, geld: 0, [activering[2]!]: Number(activering[1]) },
+    // TESTAANNAME: voor een actie voor geld geldt dezelfde voorwaarde als bij het kopen (README, vraag 44).
+    gebruik: rij.voorwaarde ? leesVoorwaarde(rij.voorwaarde) : activering && voorwaarde,
     tokens,
   };
 }
