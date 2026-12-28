@@ -37,7 +37,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 | Personages die op het bord blijven liggen: Kaan, Mei, Amara, Noor en Livia, met de blokjes en de beloningen | §14 |
 | Koopeffecten van 48 van de 56 personages, met kaarten die je omdraait (eenmalig of 1× per ronde) | §14, Bijlage C |
 | Tegels gebruiken: alle P-tegels, de Academie en de Getijdencentrale (voor geld), upgrades, technologiefiches, enginekaarten en de technische subacties; de ability van de Denktank | §7, §9, §10 |
-| Incentives plaatsen, vervullen en weghalen, met het open factiebod van 5 | §14 |
+| Gewone en ultieme Incentives plaatsen, vervullen en in stap 9 weghalen, met het open factiebod van 5 | §14 |
 | Tijdlijn, Corporatiekaart, pot, inkomen, ruilen, Publieke Werken | §7, §9, §12, §14, §15 |
 | Missie links en rechts, barometer | §8 |
 | Onderhoud en het hele Noodprotocol, met aanwijzen, beschermen en herstellen | §13 |
@@ -64,13 +64,12 @@ De motor doet nooit alsof: een kaart of versneller waarvan hij het effect niet k
 
 ## Vragen voor Martijn
 
-Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze; dat is geen besluit. Vraag 11, 15, 33 en 36 zijn beantwoord en staan nu in §11 en Bijlage C.
+Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze; dat is geen besluit. Vraag 3, 11, 15, 25, 33 en 36 zijn beantwoord en staan nu in §11, §14 en Bijlage C.
 
 | Nr. | Vraag | Voorlopig in de motor |
 |---|---|---|
 | 1 | Hoe en wanneer zet je losse invloed in voor de beurtvolgorde (§5)? | Alleen het I-spoor telt |
 | 2 | In welke volgorde worden de facties afgehandeld? Een beloning van de ene factie kan een gelijke stand bij de volgende veranderen. | Eerst alle rangordes vaststellen, dan uitbetalen |
-| 3 | Bij welke I-waarden liggen de vier Incentivedrempels (§14)? | I ≥ 1, 4, 7 en 10 |
 | 4 | Mag één familie meer dan één vakje aan de linkerkant van de missie vullen (§8)? | Ja |
 | 5 | Mag een versneller meer dan één keer per generatie worden gebruikt, ook door dezelfde familie (§8)? | Ja |
 | 6 | Mag je je hoofdactie overslaan (§6)? | Ja |
@@ -89,8 +88,7 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 21 | Wanneer kies je de factie voor het Onderhandelingsmandaat (§10)? | Geheim, aan het einde van de biedfase |
 | 22 | Geldt korting op de Scheepswerf per schip of per aankoop (§10)? | Per aankoop, dus één keer per gridactie |
 | 23 | Het Pompstation geeft de actie van de gekozen tegel. Op de Scheepswerf zijn dat drie gratis schepen (§9). Is dat de bedoeling? Het is erg sterk. | Ja: schepen kosten dan geen geld, materialen of gridactie |
-| 24 | Welke acties mag je met een Incentive vragen, en mag je er ook in de statusfase een plaatsen (§14)? | Tegel kopen, gebruiken of herstellen, kaart kopen of afkopen, missie links of rechts, open bod van 5, vloot op een vakje; alleen plaatsen in je eigen biedbeurt |
-| 25 | Krijg je je inzet terug als je je eigen Incentive weghaalt (§14)? | Nee |
+| 24 | Welke acties mag je met een Incentive vragen, en wanneer in de statusfase is het je beurt om er een te plaatsen (§14)? | Tegel kopen, gebruiken of herstellen, kaart kopen of afkopen, missie links of rechts, open bod van 5, vloot op een vakje; in de statusfase kan het als jij aan de beurt bent bij de aanschaf van tegels (stap 7) |
 | 26 | Wat is een "infrastructuuractivatie" bij Contractarbeiders, Chef-Werktuigbouw en Hoofd Onderhoud (Bijlage C)? P-tegels hebben geen geldprijs, dus korting doet daar niets. | Een P-tegel gebruiken en elke aankoop op een tegel; de Scheepswerf niet |
 | 27 | Signaalonderschepping kijkt naar biedingen aan het einde van de biedfase, vlak voordat alles open gaat (§10). Wat heb je er dan aan? | Niet te koop |
 | 28 | Verkenner Solveig brengt een schip met RCS Stuwers mee (Bijlage C). En als die fiches op zijn? | Het schip komt zonder fiche |
