@@ -244,11 +244,11 @@ De stembonussen zijn nog de oude. Ze horen bij de oude effecten en moeten bij de
 | Missiegeld en afkopen | Vorige lichte teksten | Lagere bedragen | Lagere bedragen, veel gebouwd |
 |---|---|---|---|
 | Zoals nu | 0% | 0% | 0% |
-| 2 geld per vakje, afkopen 5 | 3% | 6% | 21% |
-| 2 geld per vakje, afkopen 2 | 8% | 11% | 30% |
-| 1 geld per vakje, afkopen 2 | 13% | 17% | 39% |
+| 2 geld per vakje, afkopen 5 | 4% | 6% | 22% |
+| 2 geld per vakje, afkopen 2 | 9% | 13% | 31% |
+| 1 geld per vakje, afkopen 2 | 14% | 18% | 40% |
 
-  In generatie 1 en 2 is de kans klein; in generatie 5 is ze met 2 per vakje en 2 per afkoop 34%, en 94% als er veel wordt gebouwd.
+  In generatie 1 en 2 is de kans klein; in generatie 5 is ze met 2 per vakje en 2 per afkoop 38%, en 95% als er veel wordt gebouwd.
 - **Tijd.** De stemming gaat naar schatting van 5 à 7 minuten naar 2 à 3 minuten.
 - **Kolonistenraad.** De winnaar kiest vrij uit alle wetten die nog in de rij liggen, eerst vijf en in generatie 4 nog twee. Hij stemt niet meer als laatste. Wat dat samen voor de waarde van de factie doet, is niet doorgerekend.
 

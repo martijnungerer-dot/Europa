@@ -8,7 +8,10 @@ TREK=[(5,0,0),(3,2,0),(1,3,1),(0,3,2),(0,1,4)]
 NORM=[[1,1,1],[1,2,2],[1,2,3],[2,3],[]]; VEEL=[[1,1,1,1],[1,2,2,2],[2,2,3,3],[3,4,4],[]]
 P=[8,8,9,10,10]; INN=[0,1,2,3,3]; PLEK=(8,5,3,2); VLOTEN=[4,5,6,8,8]
 # potwaarde per wet: links, midden, rechts. 'v' = min 1 per vloot;
-# 'd' = Burgerdividend: 4 geld na het onderhoud, alleen als de pot dat heeft
+# 'd' = Burgerdividend: 4 geld na het onderhoud, alleen als de pot dat heeft.
+# Drie wetten werken pas na het onderhoud (stap 6): Gereguleerde aanbesteding in stap 7a,
+# Gemeenschappelijke productie als korting per tegel in stap 7b, Collectieve plicht in stap 8.
+PLICHT=(6,0); PRODUCTIE=(9,0); AANBESTEDING=(9,1)
 GEEN=None
 # Potwaarde per generatie voor de lichte teksten van 27-12 (VORIG) en 28-12 (LAGER).
 VORIG=[(0,4,'d'),(5,2,-2),(4,2,-1),(4,0,0),(4,0,0),(0,2,-4),(2,0,3),(0,0,0),(-2,0,-2),(2,2,0),(4,3,0)]
@@ -18,11 +21,14 @@ def partij(r,wet,miss,afk,bouw):
     pot=0;act=[1,1,1];ond=[];uit=[]
     for g in range(5):
         pot+=sum(d[i].pop() for i in range(3) for _ in range(TREK[g][i]))+miss+afk+2*INN[g]
-        div=0
+        div=korting=bouwgeld=missiegeld=0
         if wet:
             for w,k in list(zip(rij,keus))[:g]:
                 e=wet[w][k]
                 if e=='d': div=4
+                elif (w,k)==PRODUCTIE: korting=e
+                elif (w,k)==AANBESTEDING: bouwgeld=e
+                elif (w,k)==PLICHT: missiegeld=e
                 else: pot+=-VLOTEN[g] if e=='v' else e
         nodig=5+P[g]+sum(act); t0=nodig-pot
         if t0>0:
@@ -36,10 +42,12 @@ def partij(r,wet,miss,afk,bouw):
                 if pot>=t+2: pot-=t+2;ond.remove(t);act.append(t)
         for t in bouw[g]:
             if (act+ond).count(t)<PLEK[t-1]: act.append(t)
+        pot+=bouwgeld
         for _ in range(9):
             for t in (4,3,2,1):
-                if t<=g+1 and pot>=4*t and (act+ond).count(t)<PLEK[t-1]: pot-=4*t;act.append(t);break
+                if t<=g+1 and pot>=4*t-korting and (act+ond).count(t)<PLEK[t-1]: pot-=4*t-korting;act.append(t);break
             else: break
+        pot+=missiegeld
         uit.append(t0>0)
     return uit
 if __name__=="__main__":
