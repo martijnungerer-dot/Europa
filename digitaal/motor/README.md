@@ -44,7 +44,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 | Tegels kopen in de statusfase | §5, §9 |
 | Deep Space: grid van 18 vakjes, laagdecks, Reach, vlootlimiet, Scheepswerf, bewegen over hyperlanes, ontdekken en kaarten draaien, non-kaarten | §11 |
 | Gevechten: schade verdelen, terugtrekken, cascade, doorbraak, herstel | §11 |
-| Claims, inname, bezetting en de bonussen van laag 3; het familiefiche; Safe Havens met extra hoofdactie en samen afkopen | §11, §12 |
+| Claims, inname, bezetting en de bonussen van laag 3; het familiefiche; Safe Havens met extra hoofdactie, die blijven liggen | §11, §12 |
 | Prospecteerders (ability en Verkenningsmissie), Deep Space Integratie, startschip en snelheid van Huis Marek | §4, §7, §11 |
 | Eindtelling en gelijkspel | §2 |
 | Ongedaan maken binnen de beurt, opslaan en terugspelen | besluit K3b |

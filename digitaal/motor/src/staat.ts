@@ -276,14 +276,13 @@ export type Stap =
   | { doe: "tegelgebruik"; speler: string; tegel: string }
   | { doe: "sabotage" | "soldij"; speler: string; kaart: string }
   | { doe: "boete"; speler: string; kaart: string; opties: Boete[] }
-  | { doe: "gevechtsronde" | "treffen" | "ronde-einde" | "deep-space" | "safe-havens" }
+  | { doe: "gevechtsronde" | "treffen" | "ronde-einde" | "deep-space" }
   | { doe: "schade"; vloot: string; aantal: number }
   | { doe: "terugtocht"; kant: "aanvaller" | "verdediger"; verplicht: boolean }
   | { doe: "doorbraak"; vloot: string; vak: number; over: number; snelheid: number }
   | { doe: "schip"; speler: string; waarden?: string }
   | { doe: "vloot-weg" | "terugkeer"; speler: string }
   | { doe: "verkenning"; speler: string; laag: 2 | 3; kaarten: string[]; vp: boolean }
-  | { doe: "toezegging"; vak: number; wachtend: string[]; toegezegd: Record<string, number> }
   | { doe: "evacuatie"; kant: "aanvaller" | "verdediger" }
   | { doe: "berging"; speler: string; aantal: number }
   /** Een piratenschip zonder nieuwe kaart; `leeg`: alleen op een vakje zonder hemellichaam. */

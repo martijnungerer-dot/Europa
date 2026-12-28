@@ -100,7 +100,6 @@ export interface Hemellichaam {
   potwaarde: number;
   /** Actieve hyperlanes als de kaart rechtop ligt. */
   lanes: Richting[];
-  afkoop: number;
   effecttekst: string;
 }
 
@@ -261,7 +260,6 @@ function leesHemellichaam(rij: Rij): Hemellichaam {
     vp: Number(rij.vp),
     potwaarde: rij.rechts === "—" ? 0 : Number(lees(/^(\d+) geld$/, rij.rechts!, id)[1]),
     lanes: lanes as Richting[],
-    afkoop: rij.afkoop ? Number(lees(/^(\d+) geld$/, rij.afkoop, id)[1]) : 0,
     effecttekst: rij.effect!,
   };
 }
