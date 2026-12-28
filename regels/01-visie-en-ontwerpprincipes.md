@@ -18,4 +18,6 @@ Europa is een strategisch bordspel over SciFi-kolonisatie en -exploratie op en r
 
 - **Eén definitie per begrip.** Terugkerende mechanieken (reserveren, blokkeren, verval) hebben overal exact dezelfde definitie; varianten alleen als het écht niet anders kan.
 
+- **Nieuwe schepen en verdedigingswerken komen ergens vandaan.** Een effect dat er een geeft, doet dat op Europa (je basis), in de Dokring of op een Safe Haven, niet zomaar op een hemellichaam (Martijn, 28-12-2026). OPEN: de wet Menselijke arbeid voorop (§19) en Kapitein Voss (Bijlage C) wijken hier nog van af.
+
 - Besluiten en testwaarden onderscheiden. De gekozen machtsvormen en vastgelegde ladders vormen de huidige ontwerpstand. Prijzen, opbrengsten en nog ontbrekende drempels worden gericht getest; een balansaudit opent niet automatisch alle mechanieken opnieuw.

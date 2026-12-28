@@ -233,7 +233,39 @@ GEWIJZIGD (28-12-2026), Martijn via de keuzepagina — TESTBASELINE. *Eerder gol
 - **Zoveel als je wilt.** Er is geen maximum per beurt, per gevechtsronde of per stap van de statusfase. Goed rijgen onderscheidt een goede speler. Je handelt elke kaart eerst helemaal af voordat je de volgende speelt (zoals bij ketens, §10; uitwerking van Claude).
 - **Aflegstapel.** Een gespeelde kaart gaat open op de aflegstapel. Is de trekstapel leeg, dan schud je de aflegstapel tot nieuwe trekstapel. Een kaart die op het bord blijft liggen, gaat naar de aflegstapel zodra hij daar verdwijnt.
 
-De kaarten zelf, met de voorwaarden bij de sterkste effecten, zijn nog in ontwerp (§18).
+- **Twee keer dezelfde kaart.** Een kaart met dezelfde naam werkt maar één keer op dezelfde aankoop of in dezelfde gevechtsronde. Verschillende kaarten mag je altijd rijgen. Bij twee kortingen op één aankoop kies je zelf de volgorde.
+- **Middelen** (3 geld, 1 invloed of 2 materialen) neem je in je eigen beurt.
+- **Meer families tegelijk.** Willen in de statusfase meer families op hetzelfde moment een kaart spelen, dan gaat het om en om in beurtvolgorde, tot iedereen past (uitwerking van Claude, naar het voorbeeld van het gevecht).
+
+**De kaarten**
+
+TOEGEVOEGD (28-12-2026), Martijn via de keuzepagina — TESTBASELINE. Er zijn 24 verschillende kaarten, elk twee keer: samen 48. Welke drie mogelijkheden op een kaart staan, staat in `data/invloedskaarten.csv`; de volledige tekst van elk effect in `data/invloedseffecten.csv`.
+
+Op acht kaarten staat een **topeffect**: sterk, met een voorwaarde waar je naartoe bouwt.
+
+| **Topeffect** | **Wanneer** | **Voorwaarde** | **Effect** |
+|---|---|---|---|
+| **Dubbele bijdrage** | als je links bijdraagt aan de missie | G ≥ 6, of een Magnaat in je huis | Vul meteen ook het volgende linkervakje. Betaal beide. |
+| **Nog een keer** | na je hoofdactie op een tegel | een Ingenieur in je huis | Gebruik je tegel van level 1, 2 of 3 meteen opnieuw. Betaal opnieuw. |
+| **Voldongen feit** | factieresolutie, na het bepalen van de rangorde | top 3 bij 3 facties, en een Diplomaat in je huis | Win één factie waar je 2e of 3e staat. |
+| **Extra zitting** | je eigen beurt | een Politicus van 6 geld of meer in je huis | Lever 2 legitimiteit in. Doe een extra hoofdactie. |
+| **Tweede oogst** | je eigen beurt | een eigen vloot in laag 3 | Krijg de VP van één hemellichaam dat je al sinds vorige generatie bezet houdt. |
+| **Doorbraak** | als je een upgrade of enginekaart koopt | T ≥ 6 | Betaal de helft van de prijs, naar boven afgerond. |
+| **Asiel onder het ijs** | als rood verval bij jou komt | geen extra | Koop dat personage voor 1 P en sla zijn verval over. De voorwaarde van het personage geldt. |
+| **Slagorde** | begin van een gevechtsronde | geen extra | Tel de aanval mee van hooguit twee eigen vloten die via een hyperlane aan dit vak grenzen. |
+
+De andere 25 effecten zijn gewoon goed op het juiste moment.
+
+**In je huis** betekent: een personage dat je deze generatie hebt gekocht. Het telt tot het in statusfase stap 9 weggaat. Bij een Politicus van 6 geld of meer telt de prijs op de kaart, zonder korting.
+
+Uitwerking per kaart (van Claude, TESTBASELINE):
+
+- **Dubbele bijdrage** is samen één hoofdactie. Elk vakje geeft zijn eigen VP en legitimiteit.
+- **Nog een keer** heft alleen het sluiten van de tegel op. Voorraad, voorwaarden en alle andere kosten gelden opnieuw.
+- **Voldongen feit** en **Achterkamertje** speel je voordat iemand een beloning kiest. De families die je voorbijgaat, zakken één plaats.
+- **Het laatste woord:** je wisselt van plaats met de familie naast je. Wie al vooraan of achteraan staat, kan maar één kant op.
+- **Reserveschip** en **Verdedigingsplatform:** nieuwe schepen en verdedigingswerken komen van Europa, de Dokring of een Safe Haven, nooit zomaar op een hemellichaam (Martijn, 28-12-2026). Voor Verdedigingsplatform heb je Railgun-sloten niet nodig (§11).
+- **Nieuwe Grens:** het maximum van de laag geldt. Een non-kaart die je zo trekt, heeft geen effect. De vloot van niemand claimt de nieuwe kaart.
 
 ## Bestaande effecten om te herontwerpen
 Tijdlijn verschuiven (schuif de actieve eventkaart 1 positie terug) — beloont met +1 geldontwikkelingstoken (Econoom). Spelmoment: bij het kopen of afkopen van een ontwikkelingskaart.
