@@ -415,7 +415,7 @@ D ≥ 3</td>
 
 | **Naam** | **Aanschaf & voorwaarde** | **Ontw.token** | **Activeren** | **Actie** |
 |---|---|---|---|---|
-| **Getijdencentrale** | 8 geld + 4 mat. \| T ≥ 9 | 1 Geld + 1 Invloed | 8 geld en een hoofdactie | Gebruik twee andere tegels na elkaar, ook als ze deze biedfase al gebruikt zijn. Je betaalt daarbij geen P. |
+| **Getijdencentrale** | 8 geld + 4 mat. \| T ≥ 9 | 1 Geld + 1 Invloed | 8 geld en een hoofdactie | Gebruik twee andere tegels na elkaar (niet het Pompstation of de Scheepswerf), ook als ze deze biedfase al gebruikt zijn. Je betaalt daarbij geen P, wel alle andere kosten. |
 
 Een tegel gebruiken is de actie van die tegel uitvoeren of er één upgrade, technologiefiche of enginekaart kopen. Dat kost geen extra hoofdactie. Voorwaarden, geld, materialen en voorraad blijven gelden. Het Pompstation, de Scheepswerf, de Getijdencentrale zelf en ondergelopen tegels mag je niet kiezen. Een tegel die nog open was, is daarna gebruikt.
 
