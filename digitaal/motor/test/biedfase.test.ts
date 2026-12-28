@@ -84,7 +84,7 @@ test("zicht: geen zaad, toeval of volgorde van stapels", () => {
   for (const veld of ["zaad", "toeval", "stappen"]) assert.ok(!(veld in zicht), veld);
   assert.equal(zicht.ontwikkelstapel, 47);
   assert.deepEqual(zicht.eventdecks, { "Fase I": 7, "Fase II": 12, "Fase III": 10, Corporatie: 4 });
-  assert.equal(zicht.missiestapel, 5);
+  assert.equal(zicht.missiestapel, 7);
 });
 
 test("§14 kopen: prijs naar de bank, tokens tellen direct, de lijn schuift door", () => {

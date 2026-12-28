@@ -1,6 +1,6 @@
 # 9. Infrastructuur
 
-Infrastructuur is de motor achter technologische en ruimtelijke ontwikkeling en is **altijd eigendom van de gemeenschap**. Aanschaf gebeurt uitsluitend in de **statusfase** (uitzondering: Versnelde Bouw van het Technisch Gilde). Gebruik gebeurt in de **biedfase**.
+Infrastructuur is de motor achter technologische en ruimtelijke ontwikkeling en is **altijd eigendom van de gemeenschap**. Aanschaf gebeurt uitsluitend in de **statusfase** (uitzonderingen: Versnelde Bouw van het Technisch Gilde en Bouwploeg op een missiekaart, Bijlage B). Gebruik gebeurt in de **biedfase**.
 
 **Levels, plekken en aanschaf**
 
@@ -28,7 +28,7 @@ Specifieke tegels kunnen aanvullende voorwaarden hebben (bijv. D ≥ 1). Betalin
 
 - **Eventueel een actie** — activeerbaar met geld/materialen (baseline: 2/4/6/8 geld per level) of, bij specifieke tegels, met populatie of andere resources zoals invloed.
 
-- **Ontwikkelingstokens** voor de koper bij aanschaf. Tegels die zonder koper op het bord komen (de drie ankertegels bij de opzet, kaarteffecten) geven niemand tokens.
+- **Ontwikkelingstokens** voor de koper bij aanschaf. Tegels die zonder koper op het bord komen (de drie ankertegels bij de opzet, kaarteffecten, het resultaat van een missie) geven niemand tokens.
 - **Fiche van de koper.** Koop je een tegel met eigen geld, leg er dan een fiche in jouw kleur op. Wetkaart 10 gebruikt dat (§19). TESTBASELINE (28-12-2026).
 
 - **Eventueel inkomen voor de gemeenschapspot** — maximaal 20% van alle infrastructuur; een deel van de activatiekosten vloeit dan door naar de pot.

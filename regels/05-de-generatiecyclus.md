@@ -41,7 +41,7 @@ Kernprincipe: **oogsten → betalen → bouwen → opruimen.**
 
 - 5\. **Inkomen** — geldspoor-inkomen aan spelers; rendabele infrastructuur aan de pot; eventkaarten die na ronde 5 nog op de tijdlijn liggen, worden in volgorde afgehandeld (§14).
 
-- 6\. **Onderhoud & Noodprotocol** — de pot betaalt het onderhoud over de actieve infrastructuur die aan het begin van de statusfase stond (ondergelopen tegels kosten geen onderhoud); bij tekort activeert het Noodprotocol (§13). Is er geen tekort, dan herstelt de pot daarna ondergelopen tegels zolang het geld reikt (level + 2 per tegel, §13).
+- 6\. **Onderhoud & Noodprotocol** — de pot betaalt het onderhoud over de actieve infrastructuur die aan het begin van de statusfase stond (ondergelopen tegels kosten geen onderhoud, ook niet als ze pas in stap 5 door een restkaart onderlopen); bij tekort activeert het Noodprotocol (§13). Is er geen tekort, dan herstelt de pot daarna ondergelopen tegels zolang het geld reikt (level + 2 per tegel, §13).
 
 - 7\. Bouw — infrastructuuraanschaf en de wetstemming.
 
@@ -55,7 +55,7 @@ Kernprincipe: **oogsten → betalen → bouwen → opruimen.**
 >
 > *Nieuwe tegels kosten pas onderhoud vanaf de volgende generatie (zie Ontwerprationale hieronder).*
 
-- 8\. **Missie-uitkering** — VP volgens de barometer (§8).
+- 8\. **Missie-uitkering** — VP volgens de barometer; daarna het resultaat van de missie, als de kaart er een heeft (§8, TOEGEVOEGD 28-12-2026).
 
 - 9\. Reset en voorbereiding — in generatie 5 vervalt deze stap: na de laatste statusfase volgt direct de eindtelling (§2; GEWIJZIGD 27-12-2026). In de andere generaties: beschikbare P eerst precies naar de vaste voorraad; daarna ontvangt de winnaar van de Kolonistenraad +1 tijdelijke P voor de volgende biedfase. De nieuw aangenomen wet treedt nu in werking. Vloten blijven op het grid staan; elke speler mag elk van zijn vloten gratis naar de basis halen. Vloten die deze generatie in de Dokring hebben geclaimd, zijn al in stap 4 teruggekeerd (§11, GEWIJZIGD 21-12-2026; was: alle vloten keren terug, behalve vloten op een bezet hemellichaam). Alle resterende schade verdwijnt, ook bij vloten die blijven staan; bijdragescores en missiekaart worden opgeruimd; de gekochte ontwikkelingskaarten van deze generatie en de niet-gekochte reserveringen verlopen (GEWIJZIGD 28-12-2026; was stap 3); gevallen personages die bij een familie liggen gaan naar de aflegstapel, behalve die uit ronde 5 van deze generatie: die blijven nog één generatie liggen (§14, GEWIJZIGD 24-12-2026); hetzelfde geldt voor Ploegbaas Mei op het bord; de andere personages op het bord blijven met hun blokjes liggen tot ze zijn opgelost (§14, TOEGEVOEGD 27-12-2026); een nieuwe tijdlijn wordt voorbereid, de ontwikkelingslijn blijft liggen; beurtvolgorde wordt bepaald. Iedere familie trekt 2 invloedskaarten (§14, GEWIJZIGD 28-12-2026, was 1), plus eventuele extra kaarten door speciale effecten. Handhaaf daarna de handlimiet van 5. Incentives vervallen niet; iedere speler mag eigen onvervulde Incentives nu weghalen, zonder het betaalde geld terug te krijgen, en mag de ultieme Incentive daarna weer één keer per generatie plaatsen (§14, GEWIJZIGD 28-12-2026).
 
