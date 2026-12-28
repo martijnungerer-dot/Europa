@@ -7,19 +7,23 @@ W={f:[int(r["waarde"]) for r in csv.DictReader(open(D+"/eventkaarten.csv")) if r
 TREK=[(5,0,0),(3,2,0),(1,3,1),(0,3,2),(0,1,4)]
 NORM=[[1,1,1],[1,2,2],[1,2,3],[2,3],[]]; VEEL=[[1,1,1,1],[1,2,2,2],[2,2,3,3],[3,4,4],[]]
 P=[8,8,9,10,10]; INN=[0,1,2,3,3]; PLEK=(8,5,3,2); VLOTEN=[4,5,6,8,8]
-# potwaarde per wet: links, midden, rechts. 'v' = min 1 per vloot
+# potwaarde per wet: links, midden, rechts. 'v' = min 1 per vloot;
+# 'd' = Burgerdividend: 4 geld na het onderhoud, alleen als de pot dat heeft
 GEEN=None
 # Potwaarde per generatie voor de lichte teksten van 27-12 (VORIG) en 28-12 (LAGER).
-VORIG=[(0,4,-4),(5,2,-2),(4,2,-1),(4,0,0),(4,0,0),(0,2,-4),(2,0,3),(0,0,0),(-2,0,-2),(2,2,0),(4,3,0)]
-LAGER=[(0,4,-4),(2,1,-2),(1,1,-1),(0,0,0),(4,0,0),(0,2,'v'),(2,0,3),(0,0,0),(-2,0,1),(2,2,0),(0,3,0)]
+VORIG=[(0,4,'d'),(5,2,-2),(4,2,-1),(4,0,0),(4,0,0),(0,2,-4),(2,0,3),(0,0,0),(-2,0,-2),(2,2,0),(4,3,0)]
+LAGER=[(0,4,'d'),(2,1,-2),(1,1,-1),(0,0,0),(4,0,0),(0,2,'v'),(2,0,3),(0,0,0),(-2,0,1),(2,2,0),(0,3,0)]
 def partij(r,wet,miss,afk,bouw):
     d=[r.sample(W[f],len(W[f])) for f in W]; rij=r.sample(range(11),5); keus=[r.randrange(3) for _ in rij]
     pot=0;act=[1,1,1];ond=[];uit=[]
     for g in range(5):
         pot+=sum(d[i].pop() for i in range(3) for _ in range(TREK[g][i]))+miss+afk+2*INN[g]
+        div=0
         if wet:
             for w,k in list(zip(rij,keus))[:g]:
-                e=wet[w][k]; pot+=-VLOTEN[g] if e=='v' else e
+                e=wet[w][k]
+                if e=='d': div=4
+                else: pot+=-VLOTEN[g] if e=='v' else e
         nodig=5+P[g]+sum(act); t0=nodig-pot
         if t0>0:
             pot=0;rest=min(t0,sum(act))
@@ -27,6 +31,7 @@ def partij(r,wet,miss,afk,bouw):
                 if t<=rest: act.remove(t);ond.append(t);rest-=t
         else:
             pot-=nodig
+            if pot>=div: pot-=div
             for t in sorted(ond):
                 if pot>=t+2: pot-=t+2;ond.remove(t);act.append(t)
         for t in bouw[g]:

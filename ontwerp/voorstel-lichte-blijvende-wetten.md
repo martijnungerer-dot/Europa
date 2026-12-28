@@ -238,17 +238,17 @@ De stembonussen zijn nog de oude. Ze horen bij de oude effecten en moeten bij de
 
 ## 6. Wat dit doet
 
-- **Pot.** Vier wetten samen leveren de pot gemiddeld 1 geld per generatie op. Met de vorige lichte teksten was dat 3. In het slechtste geval kosten vier wetten de pot 16 geld; met de oude §19 is dat 64.
+- **Pot.** Vier wetten samen leveren de pot gemiddeld 1 geld per generatie op. Met de vorige lichte teksten was dat 3. In het slechtste geval kosten vier wetten de pot 16 geld; zouden de oude, zware wetten op dezelfde manier stapelen, dan was dat 64. Dat laatste kan nu niet: onder de huidige §19 geldt er maar één wet tegelijk, en die kost hooguit 32.
 - **Kans op een tekort.** Martijn wil die rond de helft. De wetten alleen halen dat niet, want het missiegeld weegt veel zwaarder. Hoeveel daarvan naar de pot gaat, staat als vraag op de keuzepagina. Gemiddeld per generatie, met wetten en zonder rampen:
 
 | Missiegeld en afkopen | Vorige lichte teksten | Lagere bedragen | Lagere bedragen, veel gebouwd |
 |---|---|---|---|
 | Zoals nu | 0% | 0% | 0% |
-| 2 geld per vakje, afkopen 5 | 4% | 7% | 22% |
-| 2 geld per vakje, afkopen 2 | 9% | 13% | 31% |
-| 1 geld per vakje, afkopen 2 | 15% | 18% | 40% |
+| 2 geld per vakje, afkopen 5 | 3% | 6% | 21% |
+| 2 geld per vakje, afkopen 2 | 8% | 11% | 30% |
+| 1 geld per vakje, afkopen 2 | 13% | 17% | 39% |
 
-  In generatie 1 en 2 is de kans klein; in generatie 5 is ze met 2 per vakje en 2 per afkoop 38%, en 94% als er veel wordt gebouwd.
+  In generatie 1 en 2 is de kans klein; in generatie 5 is ze met 2 per vakje en 2 per afkoop 34%, en 94% als er veel wordt gebouwd.
 - **Tijd.** De stemming gaat naar schatting van 5 à 7 minuten naar 2 à 3 minuten.
 - **Kolonistenraad.** De winnaar kiest vrij uit alle wetten die nog in de rij liggen, eerst vijf en in generatie 4 nog twee. Hij stemt niet meer als laatste. Wat dat samen voor de waarde van de factie doet, is niet doorgerekend.
 
