@@ -339,3 +339,31 @@ test("§14 tijdlijn: samenstelling per generatie volgens de tabel, en een leeg d
   assert.deepEqual(decks(5), ["II", "III", "III", "III", "III"]);
   assert.deepEqual(decks(3, (x) => { x.eventdecks["Fase I"] = []; }), ["II", "II", "II", "II", "III"]);
 });
+
+test("§5 beurtvolgorde: losse invloed gesloten, plus het I-spoor; bij gelijke stand kiest het hoogste spoor later", () => {
+  let s = tot(naarStatusfase(laatsteBeurt((x) => {
+    x.families[ORSINI]!.sporen.I = 3;
+    x.families[ORSINI]!.invloed = 0;
+    Object.assign(x.families[HALDEN]!, { invloed: 3 });
+    x.families[HALDEN]!.sporen.I = 0;
+    Object.assign(x.families[SARRA]!, { invloed: 2 });
+    x.families[SARRA]!.sporen.I = 3;
+  })), "vuist");
+  const los = s.families[SARRA]!.invloed;
+  while (s.vraag!.soort === "vuist") {
+    const { speler } = s.vraag!;
+    assert.notEqual(speler, ORSINI, "zonder losse invloed valt er niets te kiezen");
+    const ander = speler === HALDEN ? SARRA : HALDEN;
+    assert.deepEqual(motor.zicht(s, ander).vraag!.opties, []);
+    assert.equal(s.families[SARRA]!.invloed, los, "pas betalen als alles open gaat");
+    s = antwoord(s, { invloed: speler === HALDEN ? 3 : 2 });
+  }
+  // Lindqvist 0, Halden 0 + 3, Orsini 3 + 0, Sarra 3 + 2.
+  assert.deepEqual([s.families[HALDEN]!.invloed, s.families[SARRA]!.invloed], [0, los - 2]);
+  const kiezers: string[] = [];
+  while (s.vraag?.soort === "beurtvolgorde") {
+    kiezers.push(s.vraag.speler);
+    s = antwoord(s, s.vraag.opties[0]!);
+  }
+  assert.deepEqual(kiezers, [LINDQVIST, HALDEN, ORSINI, SARRA]);
+});

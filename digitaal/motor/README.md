@@ -31,7 +31,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 
 | Onderdeel | Regels |
 |---|---|
-| Opzet voor 3 tot en met 5 families, beurtvolgorde kiezen, 5 generaties van 5 rondes | §5, §6 |
+| Opzet voor 3 tot en met 5 families, beurtvolgorde kiezen met losse invloed in de vuist, 5 generaties van 5 rondes | §5, §6 |
 | Bieden met geheime factie, rangorde, minimumbod voor plaats 2, beloningen en keuzes | §6, §7 |
 | Ontwikkelingslijn: kopen, afkopen, doorschuiven en vallen; het verval van 55 van de 56 personages, met het piratenschip van De Zwarte Kaper, ook wat pas later gebeurt of langs meer families gaat | §14, Bijlage C |
 | Personages die op het bord blijven liggen: Kaan, Mei, Amara, Noor en Livia, met de blokjes en de beloningen | §14 |
@@ -64,12 +64,10 @@ De motor doet nooit alsof: een kaart of versneller waarvan hij het effect niet k
 
 ## Vragen voor Martijn
 
-Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze; dat is geen besluit. Vraag 3, 4, 5, 8, 11, 15, 23, 25, 26, 27, 31, 33, 36, 38 en 39 zijn beantwoord en staan nu in §8, §9, §11, §14 en Bijlage A en C.
+Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze; dat is geen besluit. Vraag 1, 2, 3, 4, 5, 8, 11, 15, 23, 25, 26, 27, 31, 33, 36, 38 en 39 zijn beantwoord en staan nu in §5, §7, §8, §9, §11, §14 en Bijlage A en C.
 
 | Nr. | Vraag | Voorlopig in de motor |
 |---|---|---|
-| 1 | Hoe en wanneer zet je losse invloed in voor de beurtvolgorde (§5)? | Alleen het I-spoor telt |
-| 2 | In welke volgorde worden de facties afgehandeld? Een beloning van de ene factie kan een gelijke stand bij de volgende veranderen. | Eerst alle rangordes vaststellen, dan uitbetalen |
 | 6 | Mag je je hoofdactie overslaan (§6)? | Ja |
 | 7 | Wat gebeurt er bij ruilen als de pot te weinig geld heeft (§12)? | Die ruil kan dan niet |
 | 9 | Welke koopvoorwaarde hebben de P-tegels? In `data/` staat alleen de voorwaarde om ze te gebruiken. | De gewone voorwaarde van het level (T ≥ 1 of T ≥ 3) |

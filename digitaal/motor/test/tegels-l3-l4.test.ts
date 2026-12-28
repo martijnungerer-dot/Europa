@@ -140,7 +140,7 @@ test("De Grote Sluis: alleen binnen je Reach, vechten met een vijand, ontdekken 
   assert.equal(antwoord(vraag, { vak: vak(3, 1) }).gevecht?.verdediger ?? "gewonnen", "gewonnen");
   assert.match(motor.doe(vraag, { soort: "antwoord", speler: ORSINI, keuze: { vak: vak(3, 1) } }).gebeurtenissen.map((g) => g.tekst).join(), /valt Huis Halden aan/);
   vraag.laagdecks[2] = [hemel(2)[0]!];
-  assert.equal(antwoord(vraag, { vak: vak(3, 2) }).grid[vak(3, 2)]!.kaart, hemel(2)[0], "op een leeg vakje ontdek je meteen");
+  assert.equal(antwoord(vraag, { vak: vak(3, 2) }).vraag!.soort, "leg-kaart", "op een leeg vakje ontdek je meteen");
   assert.equal(antwoord(vraag, { vak: vak(2, 3) }).beurt!.hoofdacties, 1);
 });
 

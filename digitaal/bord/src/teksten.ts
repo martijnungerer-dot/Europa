@@ -198,7 +198,7 @@ function keuzezin(inhoud: Inhoud, stand: Stand, keuze: Keuze): string {
   if (typeof keuze === "string") return woordkeuze(inhoud, stand, keuze);
   if ("soort" in keuze) return zettekst(inhoud, stand, keuze);
   if ("plek" in keuze) return `plek ${keuze.plek}${keuze.richting ? `, de rest schuift ${keuze.richting}` : ""}`;
-  if ("geld" in keuze) return `${keuze.geld} geld`;
+  if ("invloed" in keuze) return keuze.invloed === 0 ? "geen losse invloed" : `${keuze.invloed} losse invloed`;
   if ("laag" in keuze) return `laag ${keuze.laag}`;
   if ("inzet" in keuze) {
     const kaart = inhoud.ontwikkelingskaarten.get(keuze.inzet);

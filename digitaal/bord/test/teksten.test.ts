@@ -45,7 +45,7 @@ test("elke zet en elke keuze heeft een eigen, leesbare tekst en een plek op het 
     }
   }
   assert.deepEqual([...fouten].slice(0, 25), []);
-  for (const soort of ["spoor-terug", "sluisvloot", "sluisdoel", "andere-tegels", "tegelgebruik"]) assert.ok(vragen.has(soort), `${soort} komt voor`);
+  for (const soort of ["vuist", "pot-bouwt", "spoor-terug", "sluisvloot", "sluisdoel", "andere-tegels", "tegelgebruik"]) assert.ok(vragen.has(soort), `${soort} komt voor`);
   assert.ok(soorten.has("afluisteren"), "Signaalonderschepping komt voor");
   assert.ok(soorten.size > 18, [...soorten].join());
 });
