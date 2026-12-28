@@ -108,7 +108,8 @@ De uitwerking hieronder is van Claude:
 
 - Op een leeg vakje of een vakje met een vloot van een ander in laag 2 of 3 kun je niets achterlaten. Op een Safe Haven kan het wel.
 - Schepen die je onderweg op een Safe Haven achterlaat, geven geen extra hoofdactie. Alleen de vloot die er haar beweging eindigt, doet dat.
-- Schade en technologiefiches blijven bij hun schip.
+- Er vliegt altijd minstens één schip van de bewegende vloot zelf verder. Je kunt de stappen dus niet doorgeven aan een andere vloot.
+- Schade en technologiefiches blijven bij hun schip. Alleen een schip dat bij het begin van de beweging vertrekt, kan zijn technologiefiche ervoor inzetten.
 - Win je een gevecht en reis je door, dan mag je op dat vakje ook schepen achterlaten.
 
 **Voorbeeld.** Een vloot van 3 schepen met snelheid 2 vliegt van de Dokring naar laag 2. Op het eerste hemellichaam laat zij 1 schip achter, met de andere 2 vliegt zij door naar het volgende. Dat zijn nu twee vloten, dus dit kan vanaf I ≥ 3 en D ≥ 2.

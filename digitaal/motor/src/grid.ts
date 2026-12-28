@@ -76,9 +76,66 @@ export const tegenstanderOp = (tafel: Tafel, vak: number, eigenaar: string | nul
 /** Een vijandelijk vak kun je niet passeren, behalve in de Dokring en op een Safe Haven (§11, Blokkades). */
 const geblokkeerd = (tafel: Tafel, vak: number, eigenaar: string | null) => tegenstanderOp(tafel, vak, eigenaar) !== undefined;
 
-/** Twee eigen vloten op één vak mag alleen in de Dokring (§11). */
-export const eigenVlootOp = (tafel: Tafel, vloot: Vloot, vak: number) =>
-  laagVan(vak) > 1 && tafel.staat.vloten.some((v) => v.id !== vloot.id && v.eigenaar === vloot.eigenaar && v.vak === vak);
+/** Buiten de Dokring en de basis zijn je schepen op één vakje altijd samen één vloot (§11). */
+export const magLos = (vak: number | null) => vak === null || laagVan(vak) === 1;
+
+const andereVloten = (vloten: Vloot[], vloot: Vloot, vak: number | null) =>
+  vloten.filter((v) => v.id !== vloot.id && v.eigenaar === vloot.eigenaar && v.vak === vak);
+
+const telSchepen = (vloten: Vloot[]) => vloten.reduce((n, v) => n + v.schepen.length, 0);
+
+/** Past deze vloot op dit vakje, samen met de eigen schepen die er al liggen? */
+export const pastOp = (tafel: Tafel, vloot: Vloot, vak: number, vloten = tafel.staat.vloten) =>
+  magLos(vak) || vloot.schepen.length + telSchepen(andereVloten(vloten, vloot, vak)) <= MAX_SCHEPEN;
+
+/** Voegt deze vloot samen met een andere eigen vloot; de vloot die beweegt houdt haar ID. */
+export function voegSamen(tafel: Tafel, vloot: Vloot, ander: Vloot): void {
+  vloot.schepen.push(...ander.schepen);
+  vloot.aankomst = Math.min(vloot.aankomst, ander.aankomst);
+  vloot.extra &&= ander.extra;
+  verwijderVloot(tafel, ander.id);
+}
+
+/** Op een vakje in laag 2 of 3 gaat een vloot vanzelf op in de eigen vloot die er ligt. Geeft terug of dat gebeurde. */
+export function sluitAan(tafel: Tafel, vloot: Vloot): boolean {
+  if (magLos(vloot.vak)) return false;
+  const [ander] = andereVloten(tafel.staat.vloten, vloot, vloot.vak);
+  if (ander) voegSamen(tafel, vloot, ander);
+  return ander !== undefined;
+}
+
+/** Waarom de vloot hier niet met precies deze schepen verder kan, of null. */
+export function weigerStop(tafel: Tafel, vloten: Vloot[], vloot: Vloot, mee: unknown): string | null {
+  const hier = andereVloten(vloten, vloot, vloot.vak);
+  const eigen = vloot.schepen.map((x) => x.id);
+  const alle = [...eigen, ...hier.flatMap((v) => v.schepen.map((x) => x.id))];
+  if (!Array.isArray(mee) || mee.length === 0 || new Set(mee).size !== mee.length || !mee.every((x) => alle.includes(x))) return "Deze schepen liggen hier niet";
+  if (mee.length > MAX_SCHEPEN) return "Een vloot heeft hooguit 3 schepen";
+  if (!eigen.some((x) => mee.includes(x))) return "Minstens één schip van de vloot vliegt verder";
+  if (mee.length === eigen.length && eigen.every((x) => mee.includes(x))) return "Hier verandert niets aan je vloot";
+  if (magLos(vloot.vak) || eigen.every((x) => mee.includes(x))) return null;
+  if (!kaartOp(tafel, vloot.vak!)) return "Op een leeg vakje kun je geen schepen achterlaten";
+  if (tegenstanderOp(tafel, vloot.vak!, vloot.eigenaar)) return "Naast een vloot van een ander kun je geen schepen achterlaten";
+  return alle.length - mee.length > MAX_SCHEPEN ? "Een vloot heeft hooguit 3 schepen" : null;
+}
+
+/** Deelt de schepen op dit vakje in: `mee` vliegt verder, de rest blijft liggen (§11). Geeft de nieuwe lijst vloten. */
+export function deelIn(vloten: Vloot[], vloot: Vloot, mee: string[], id: () => string): Vloot[] {
+  const hier = andereVloten(vloten, vloot, vloot.vak);
+  const blijft = vloot.schepen.filter((x) => !mee.includes(x.id));
+  vloot.schepen = vloot.schepen.filter((x) => mee.includes(x.id));
+  for (const v of hier) {
+    const opgepikt = v.schepen.filter((x) => mee.includes(x.id));
+    if (opgepikt.length === 0) continue;
+    vloot.schepen.push(...opgepikt);
+    vloot.extra &&= v.extra;
+    v.schepen = v.schepen.filter((x) => !mee.includes(x.id));
+  }
+  const rest = magLos(vloot.vak) ? undefined : hier.find((v) => v.schepen.length > 0);
+  if (rest) rest.schepen = [...rest.schepen, ...blijft];
+  else if (blijft.length > 0) vloten = [...vloten, { ...vloot, id: id(), extra: false, schepen: blijft }];
+  return vloten.filter((v) => !hier.includes(v) || v.schepen.length > 0);
+}
 
 export function reach(tafel: Tafel, speler: string): 1 | 2 | 3 {
   const { T, D } = tafel.familie(speler).sporen;
@@ -106,30 +163,31 @@ export interface Reishulp {
 }
 export const GEEN_HULP: Reishulp = { gaten: 0, blokkades: 0 };
 
-/** Alle vakjes waar een vloot van deze speler binnen dit aantal stappen kan eindigen, met de kortste afstand. */
-export function bereik(tafel: Tafel, vloot: Vloot, stappen: number, hulp: Reishulp = GEEN_HULP): Map<Plek, number> {
+/** Alle vakjes waar een vloot van deze speler binnen dit aantal stappen kan eindigen, met de kortste afstand langs de vakjes in `via`. */
+export function bereik(tafel: Tafel, vloot: Vloot, stappen: number, hulp: Reishulp = GEEN_HULP, via: number[] = []): Map<Plek, number> {
   const diepste = reach(tafel, vloot.eigenaar!);
   const afstand = new Map<Plek, number>();
   const gezien = new Set<string>();
-  type Stand = Reishulp & { vak: number };
+  type Stand = Reishulp & { vak: number; langs: number };
   let rand: Stand[] = [];
-  const bezoek = (vak: number, stap: number, over: Reishulp, volgende: Stand[]) => {
-    const sleutel = `${vak}:${over.gaten}:${over.blokkades}`;
-    if (vak === vloot.vak || gezien.has(sleutel) || laagVan(vak) > diepste) return;
+  const bezoek = (vak: number, stap: number, over: Reishulp & { langs: number }, volgende: Stand[]) => {
+    const langs = over.langs + (via[over.langs] === vak ? 1 : 0);
+    const sleutel = `${vak}:${over.gaten}:${over.blokkades}:${langs}`;
+    if ((vak === vloot.vak && langs === 0) || gezien.has(sleutel) || laagVan(vak) > diepste) return;
     gezien.add(sleutel);
-    if (!afstand.has(vak)) afstand.set(vak, stap);
+    if (langs === via.length && !afstand.has(vak)) afstand.set(vak, stap);
     const blokkades = over.blokkades - (geblokkeerd(tafel, vak, vloot.eigenaar) ? 1 : 0);
-    if (blokkades >= 0) volgende.push({ vak, gaten: over.gaten, blokkades });
+    if (blokkades >= 0) volgende.push({ vak, langs, gaten: over.gaten, blokkades });
   };
   for (let stap = 1; stap <= stappen; stap++) {
     const volgende: Stand[] = [];
-    if (vloot.vak === null && stap === 1) for (const vak of DOKRING) bezoek(vak, stap, hulp, volgende);
-    for (const van of stap === 1 && vloot.vak !== null ? [{ vak: vloot.vak, ...hulp }] : rand) {
+    if (vloot.vak === null && stap === 1) for (const vak of DOKRING) bezoek(vak, stap, { ...hulp, langs: 0 }, volgende);
+    for (const van of stap === 1 && vloot.vak !== null ? [{ vak: vloot.vak, langs: 0, ...hulp }] : rand) {
       // De basis is alleen vanuit de Dokring bereikbaar, met één stap.
-      if (vloot.vak !== null && laagVan(van.vak) === 1 && !afstand.has("basis")) afstand.set("basis", stap);
+      if (vloot.vak !== null && laagVan(van.vak) === 1 && van.langs === via.length && !afstand.has("basis")) afstand.set("basis", stap);
       for (const { vak, richting } of buren(van.vak)) {
         const gaten = van.gaten - (verbonden(tafel, van.vak, vak, richting) ? 0 : 1);
-        if (gaten >= 0) bezoek(vak, stap, { gaten, blokkades: van.blokkades }, volgende);
+        if (gaten >= 0) bezoek(vak, stap, { gaten, blokkades: van.blokkades, langs: van.langs }, volgende);
       }
     }
     rand = volgende;
@@ -153,7 +211,7 @@ export function terugwegen(tafel: Tafel, vloot: Vloot, stappen: number): Map<num
     }
     rand = volgende;
   }
-  for (const vak of [...uit.keys()]) if (eigenVlootOp(tafel, vloot, vak)) uit.delete(vak);
+  for (const vak of [...uit.keys()]) if (!pastOp(tafel, vloot, vak)) uit.delete(vak);
   return new Map([...uit].sort(([a], [b]) => a - b));
 }
 
