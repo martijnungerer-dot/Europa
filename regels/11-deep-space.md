@@ -142,7 +142,7 @@ Een actie kan via volledig afgehandelde effecten en expliciete triggers vervolga
 - **Familiefiche.** GEWIJZIGD (27-12-2026, Martijn via chat): *eerder hield je een hemellichaam alleen bezet zolang je vloot er lag.* Een fiche in jouw familiekleur op een hemellichaam in laag 2 of 3 betekent dat jij het bezet houdt. Er ligt hooguit één familiefiche op een hemellichaam. Fiches zijn niet schaars. TESTBASELINE.
 - **Inname.** Ligt in statusfase stap 4 jouw vloot op een hemellichaam in laag 2 of 3 waar jouw fiche nog niet ligt, dan neem je het in. Je krijgt de opbrengst links op de kaart, inclusief een eventuele actiebonus, en de VP op de kaart; de pot krijgt de potwaarde (2 geld). Leg je fiche neer; een fiche van een ander gaat terug naar de eigenaar. Een inname is een **claim** voor kaarten, tegels en wetten die over een claim spreken.
 - **VP bij inname, één keer per speler per kaart.** Bevestigd op 28-12-2026 (Martijn via de keuzepagina). Neem je een hemellichaam terug dat eerder van jou was, dan krijg je de opbrengst links op de kaart, maar niet opnieuw de VP. Houd je het daarna vast, dan krijg je de VP wel weer elke generatie, via de bezettingsopbrengst. Leg ter herinnering een marker van je kleur op de kaart. OPEN: hoe je het handigst bijhoudt wie de VP al kreeg.
-- **Bezet houden.** Je fiche blijft liggen tot een ander het hemellichaam inneemt of het wordt bedekt. Je vloot hoeft er niet te blijven: vertrekt of sneuvelt zij, dan houd je het hemellichaam nog steeds bezet. Een fiche blokkeert niemand en verdedigt niet; een ander kan een onbewaakt hemellichaam dus zonder gevecht innemen.
+- **Bezet houden.** Je fiche blijft liggen tot een ander het hemellichaam inneemt of het wordt bedekt. Je vloot hoeft er niet te blijven: vertrekt of sneuvelt zij, dan houd je het hemellichaam nog steeds bezet. Een fiche blokkeert niemand en verdedigt niet; een ander kan een onbewaakt hemellichaam dus zonder gevecht innemen, tenzij er een verdedigingswerk staat (zie Verdedigingswerk).
 - **Bezettingsopbrengst.** Ligt jouw fiche er in stap 4 al en neemt niemand anders het hemellichaam in, dan krijg je de bezettingsopbrengst: **laag 2: 2 geld, laag 3: 4 geld**, plus **opnieuw de VP op de kaart**, en de pot krijgt **1 geld**. Geen kaartopbrengst en geen actiebonus. De bezettingsopbrengst is geen claim. Elk hemellichaam keert zo per generatie aan hooguit één familie uit. (VP en potgeld bij bezetting: besluit 21-12-2026, `ontwerp/voorstel-hemellichamen-bezet-houden.md`, paragraaf 7.)
 - **Piratenschip.** Zolang er een piratenschip op het hemellichaam ligt, keert het aan niemand uit; het fiche blijft liggen (Bijlage C).
 - **Vloten blijven staan.** GEWIJZIGD (21-12-2026, Martijn via chat): *eerder keerden alle vloten in stap 9 terug naar de basis.* Vloten blijven aan het einde van de generatie staan waar ze zijn, ook op Safe Havens. In stap 9 mag elke speler elk van zijn vloten gratis naar de basis halen. Uitzondering: een vloot die in de Dokring claimt, keert in stap 4 verplicht terug (zie hieronder), anders blijft dezelfde speler elke generatie als eerste op die kaart. TESTBASELINE.
@@ -150,6 +150,20 @@ Een actie kan via volledig afgehandelde effecten en expliciete triggers vervolga
 - **Het grid loopt vol.** Omdat hemellichamen blijven liggen, wordt het maximum per laag (N + 2 en N + 5) in de loop van het spel bereikt; daarna kan in die laag niet meer worden ontdekt. Met minder dan 4 spelers blijft er dan in elke laag minstens één leeg vakje over, waar je alleen doorheen kunt vliegen; een vloot met snelheid 1 komt er dus niet langs. Het spel verschuift zo van verkennen naar veroveren. Een kaart die een route afsluit, blijft dat doen.
 - Hemellichamen zijn de **primaire bron van persoonlijk inkomen en ontwikkelingstokens** (alle sporen behalve populatie).
 - **Alleen aanwezigheid** telt: het aantal schepen heeft geen invloed op de beloning zelf.
+
+## Verdedigingswerk
+
+**NIEUW (28-12-2026, Martijn via chat):** *een verdedigingswerk bewaakt een hemellichaam, ook als je vloot weg is. Martijn koos de sterkte 1-3; de uitwerking hieronder is van Claude.* TESTBASELINE.
+
+Een verdedigingswerk is een vast schip van **1-3**. Je krijgt het alleen via kaarten, missies of wetten die het noemen. OPEN: welke dat zijn.
+
+- **Waar.** Op een hemellichaam in laag 2 of 3 waar jouw familiefiche ligt en geen vloot van een ander of piratenschip ligt. Hooguit één per hemellichaam en twee per familie. Niet in de Dokring en niet op een Safe Haven.
+- **Vechten.** Eindigt een vloot van een ander haar beweging daar, dan volgt een gewoon gevecht (zie Gevechten), ook als jouw vloot er niet ligt. Het verdedigingswerk vecht mee als een schip. Een ander kan het hemellichaam dus pas innemen als het verdedigingswerk kapot is.
+- **Samen met je vloot.** Ligt je vloot er ook, dan vechten ze samen en verdeel jij de schade over beide. Het verdedigingswerk telt niet mee voor de 3 schepen in een vloot. Trekt je vloot terug, dan vecht het verdedigingswerk alleen door.
+- **Vast.** Het kan niet bewegen, niet terugtrekken en geen tech dragen. Je upgrades voor vloten gelden er niet voor. Het telt niet als vloot en niet mee voor je vlootlimiet.
+- **Geen blokkade.** Anderen mogen er langs vliegen als er geen vloot ligt.
+- **Niet te bedekken.** Een effect dat een kaart of piratenschip op een vakje zonder vloot legt, mag dit vakje niet kiezen.
+- **Wanneer het weggaat.** Het blijft liggen, ook in de volgende generaties, tot het in een gevecht kapotgaat. Schade verdwijnt in stap 9, zoals bij schepen.
 
 ## Safe Haven
 
