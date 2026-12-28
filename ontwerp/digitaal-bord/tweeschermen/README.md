@@ -27,7 +27,7 @@ De opbouw, kleuren en bediening zijn gelijk gebleven. Alleen de inhoud volgt nu 
 | Missie | drempel 24, bijdrage 2 geld | drempel 28 bij 5 spelers; 12, 8, 4 en 4 geld | §8 |
 | Eventkaarten | verzonnen effecten, "potonderhoud" | effecten uit `data/`, waarde gaat naar de pot | §14 |
 | Facties | verzonnen beloningen | beloningen uit §7, bod is geheim | §6, §7 |
-| Infrastructuur | deels verzonnen tegels en prijzen | tegels uit `data/`: 9 op L1, 6 op L2, 3 op L3, 2 op L4 | §9 |
+| Infrastructuur | deels verzonnen tegels en prijzen | tegels uit `data/`: 9 op L1, 6 op L2, 4 op L3, 3 op L4 | §9 |
 | Afkopen | pot +3 | het hele afkoopbedrag naar de pot, een stap op een spoor voor de speler | §12, §14 |
 | Sporen | alle tot 9 | D en I tot 10 | §3 |
 | Families | andere rollen en effecten | uit `data/familieborden.csv` | §4 |
@@ -35,7 +35,7 @@ De opbouw, kleuren en bediening zijn gelijk gebleven. Alleen de inhoud volgt nu 
 | Vloten | overal te plaatsen, één per vakje | vlootlimiet, Reach, samen in de Dokring | §11 |
 | Draaien | altijd | alleen bij het leggen | §11 |
 
-De stand op het bord (geld, sporen, vloten, wie wat bouwde) is een voorbeeld met 5 spelers. L3 en L4 hebben bij 5 spelers een plek meer dan er tegels in `data/` staan.
+De stand op het bord (geld, sporen, vloten, wie wat bouwde) is een voorbeeld met 5 spelers.
 
 ## De schuivende lijn
 
