@@ -44,7 +44,7 @@ Basis ability: na het terugzetten van beschikbare P naar de vaste voorraad ontva
 
 GEWIJZIGD (20-12-2026) — De 1e plaats krijgt alleen de basis ability en de Actie; Direct en Indirect gaan samen naar de 2e plaats (`ontwerp/voorstel-factiebalans.md`, keuze A1).
 
-- 1e plaats — Actie: Europa Verenigd — kies één van de drie openbare wetkaarten en initieer een stemronde over haar drie varianten. Voor deze stemming heb je +1 extra stemkracht. Er is maximaal één permanente wet actief; een nieuwe wet vervangt de bestaande en treedt aan het begin van de volgende generatie in werking (§19).
+- 1e plaats — Actie: Europa Verenigd — je mag direct één wetkaart uit de rij bovenaan leggen; daarover wordt deze generatie gestemd. Bij die stemming heb je +1 stemkracht, beslis je bij gelijkspel en krijg je 2 VP (§2, §19). *OPEN: Martijn kiest nog wanneer de winnaar deze 2 VP krijgt.* GEWIJZIGD (28-12-2026) — was: kies één van drie open wetkaarten en start een stemronde; hooguit één wet tegelijk.
 
 - 2e plaats — TESTBASELINE (GEWIJZIGD 20-12-2026), later opnieuw te beoordelen: kies Direct én Indirect samen (+1 invloed (resource) en +1 invloedontwikkelingstoken) of Vrienden in de Vakbond — betaal 3 losse invloed voor +1 tijdelijke P. Vrienden in het Volk en tijdelijke wetten zijn verwijderd en GEPARKEERD.
 

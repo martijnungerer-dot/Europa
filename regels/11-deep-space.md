@@ -155,11 +155,11 @@ Een actie kan via volledig afgehandelde effecten en expliciete triggers vervolga
 
 **NIEUW (28-12-2026, Martijn via chat):** *een verdedigingswerk bewaakt een hemellichaam, ook als je vloot weg is. Van Martijn: het is een 1-3 die je plaatst, geen vloot; een schip neemt het mee in plaats van een tech; je koopt het op de Scheepswerf voor iets minder dan een schip. De precieze prijs en de verdere uitwerking zijn van Claude.* TESTBASELINE.
 
-Een verdedigingswerk is een fiche met **1 aanval en 3 verdediging**. Het is geen vloot en geen schip. OPEN: welke missies of wetten er ook een geven.
+Een verdedigingswerk is een fiche met **1 aanval en 3 verdediging**. Het is geen vloot en geen schip. OPEN: welke missies er ook een geven.
 
 - **Kopen.** Op de Scheepswerf, voor **1 geld + 1 materiaal** per stuk (een schip kost minstens 2 geld + 1 materiaal). Dat doe je in de gridactie Schepen kopen, met of zonder nieuw schip erbij. Leg elk gekocht verdedigingswerk meteen op een schip zonder tech van de vloot waarvoor je koopt; die vloot ligt in de Dokring of in je basis. Het telt niet mee voor de 3 schepen per gridactie.
 - **Meenemen.** Een schip draagt het **in plaats van een technologiefiche** (§10): een schip draagt één tech óf één verdedigingswerk, en ongebruikt blijft het op het schip liggen. Onderweg doet het niets. Sneuvelt het schip, dan ben je het kwijt.
-- **Direct plaatsen.** Een wet, missie of kaart kan een verdedigingswerk ook meteen op een hemellichaam zetten, zonder schip, als dat er staat. De andere regels hier blijven gelden.
+- **Direct plaatsen.** Een wet, missie of kaart kan een verdedigingswerk ook meteen op een hemellichaam zetten, zonder schip, als dat er staat. Dat doet de wet Menselijke arbeid voorop, links (§19). De andere regels hier blijven gelden.
 - **Plaatsen.** Je zet het neer op het hemellichaam in laag 2 of 3 waar het schip ligt: bij je inname in statusfase stap 4, of later in je beurt als jouw familiefiche er al ligt. Dat is gratis. Het schip kan daarna weer een tech dragen. Hooguit één per hemellichaam en twee geplaatst per familie. Niet in de Dokring en niet op een Safe Haven.
 - **Vechten.** Eindigt een vloot van een ander haar beweging daar, dan volgt een gevecht volgens de gewone regels (zie Gevechten), ook als jouw vloot er niet ligt. Het verdedigingswerk doet 1 schade en gaat kapot bij 3 schade. Voor de aanvaller telt het als een schip dat hij kan doden. Een ander kan het hemellichaam pas innemen als het verdedigingswerk kapot is.
 - **Samen met je vloot.** Ligt je vloot er ook, dan vechten ze samen en verdeel jij de schade over beide. Trekt je vloot terug, dan vecht het verdedigingswerk alleen door.

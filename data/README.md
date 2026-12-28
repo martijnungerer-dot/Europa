@@ -15,7 +15,7 @@ Alle concrete spelinhoud als CSV-bestanden. Dit is **één bron voor twee doelen
 | `missiechassis.csv` | 1 gedeeld missiechassis (`MC-standaard`): bijdragevakjes, VP en prijs per positie, legitimiteit, barometer, versnellers en geldbestemming | Bijlage B, §8 |
 | `wetkaarten.csv` | 11 wetkaarten (alleen naam en thema; de volledige tekst staat in `regels/19-permanente-wetten.md`) | §19.2 |
 | `facties.csv` | 5 facties met hun sporen | §7 |
-| `hemellichamen.csv` | 37 kaarten: Dokring (5), laag 2 (20), laag 3 (12), met Safe Havens en non-kaarten; plus 2 kaarten Uitgeputte sector (`U2-01`, `U3-01`, soort `wetkaart-extra`) die alleen in het deck zitten zolang wetkaart 11, variant Volledige robotisering, geldt | §11, §19 |
+| `hemellichamen.csv` | 37 kaarten: Dokring (5), laag 2 (20), laag 3 (12), met Safe Havens en non-kaarten; plus 2 kaarten Uitgeputte sector (`U2-01`, `U3-01`, soort `wetkaart-extra`) die pas in het deck komen als wetkaart 11, variant Volledige robotisering, geldt | §11, §19 |
 | `eventkaarten.csv` | 38 kaarten: Fase I (12), Fase II (12), Fase III (10) en Corporatie (4) | §14 |
 | `familieborden.csv` | 5 familieborden met startbonus en eenmalig effect | §4 |
 

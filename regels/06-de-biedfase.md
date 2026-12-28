@@ -31,7 +31,7 @@ GEPARKEERD — Gesloten factie-acties uitvoeren: een aparte, verborgen hoofdacti
 
 - Bijdragen aan de missiekaart — linkerkant of rechterkant (§8).
 
-- Open factie-acties uitvoeren: de Acties die je bij de factieresolutie hebt gewonnen (§7), zoals de Gilde-acties, Verkenningsmissie, de Corporatiekaart of Technological Prowess. TESTBASELINE (15-12-2026): elke gewonnen Actie gebruik je één keer, als open hoofdactie in de volgende biedfase, tenzij §7 een ander moment noemt (Europa Verenigd volgt §5 stap 7c en §19; Deep Space Integratie geldt zonder hoofdactie tot de volgende statusfase). Niet gebruikt vóór de volgende statusfase, dan vervalt hij.
+- Open factie-acties uitvoeren: de Acties die je bij de factieresolutie hebt gewonnen (§7), zoals de Gilde-acties, Verkenningsmissie, de Corporatiekaart of Technological Prowess. TESTBASELINE (15-12-2026): elke gewonnen Actie gebruik je één keer, als open hoofdactie in de volgende biedfase, tenzij §7 een ander moment noemt (Europa Verenigd volgt §5 stap 2 en 7c en §19; Deep Space Integratie geldt zonder hoofdactie tot de volgende statusfase). Niet gebruikt vóór de volgende statusfase, dan vervalt hij.
 
 - Ruilen met de gemeenschapspot (vaste conversie, geeft geen bijdragescore).
 
