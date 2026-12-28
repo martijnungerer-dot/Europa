@@ -2,6 +2,13 @@
 
 Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovenaan. Voorstellen die nog niet zijn bevestigd staan onder "Openstaande voorstellen".
 
+## 2026-12-28
+
+- **Vier nieuwe infrastructuurtegels voor level 3 en 4 (TESTBASELINE).** Level 3: Academie en Kelpkoepel. Level 4: De Grote Sluis en Getijdencentrale. Er zijn nu 5 ontwerpen voor level 3 en 4 voor level 4, zodat er elk spel een andere selectie ligt, ook met vijf spelers. Martijn koos via chat om ze alle vier te proberen; teksten en getallen zijn een voorstel van Claude. Verwerkt in §9, §12, §13, §18, Bijlage A en `data/infrastructuur.csv`. De regelmotor kan de tegels kopen, maar hun acties nog niet uitvoeren.
+- **Commandocentrum geeft 2 Invloed, Het Conglomeraat 2 Geld (TESTBASELINE).** Was 1 Tech + 1 Deep Space en 1 Invloed + 1 Tech. De koper staat al op T9, het maximum, dus de stap op Tech ging verloren. Besluit van Martijn via chat. Verwerkt in Bijlage A en `data/infrastructuur.csv`.
+- **Admiraal Thessaly: +2 aanval in één gevechtsronde (TESTBASELINE).** Eén keer omdraaien per ronde geeft één vloot met 3 schepen +2 aanval in één gevechtsronde. Vervangt "elke vloot met 3 schepen", de hele generatie. Zelfde reden als bij de Smokkelaarsloods hieronder; prijs en voorwaarde blijven gelijk. Voorstel van Claude, gekozen door Martijn via keuzekaart. Verwerkt in Bijlage C, `data/ontwikkelingskaarten.csv`, de kaartweergave en de regelmotor.
+- **Smokkelaarsloods: één keer omdraaien, één blokkade (TESTBASELINE).** Eén van je vloten passeert per ronde één blokkade zonder te vechten. Vervangt "al je vloten passeren in deze ronde blokkades"; dat was de hele generatie gratis, waardoor het omdraaien niets toevoegde. Besluit van Martijn via chat; dat het 1× per ronde blijft, is de lezing van Claude. Verwerkt in Bijlage C, `data/ontwikkelingskaarten.csv`, de kaartweergave en de regelmotor.
+
 ## 2026-12-27
 
 - **Familiefiche op een hemellichaam (TESTBASELINE).** Wie een hemellichaam in laag 2 of 3 inneemt, legt er zijn familiefiche neer. Dat blijft liggen tot een ander het hemellichaam inneemt, ook als de vloot weg is. Ligt je fiche er in stap 4 al, dan krijg je alleen de bezettingsopbrengst met opnieuw de VP. De regel "VP bij inname één keer per speler per kaart" vervalt. Vervangt op dit punt de besluiten van 20 en 21-12-2026. In het rekenmodel (`ontwerp/rekenmodellen/fiche_vp.py`) stijgt de Expansionist van ongeveer 3% naar 16% winst, en met een hoog invloedspoor van 15% naar 42%; let daar in de testpartij op. Idee en keuzes van Martijn via het document over de statusfase; het vervallen van de uitzondering en de uitwerking zijn een voorstel van Claude.
