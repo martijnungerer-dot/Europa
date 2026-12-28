@@ -1,7 +1,7 @@
 # Voorstel: lichte, blijvende wetten en een snellere stemming
 
-**Status:** voorstel, wacht op akkoord van Martijn. Er is niets gewijzigd in `regels/` of `data/`. **Datum:** 27-12-2026, bijgewerkt 28-12-2026. **Auteur:** Claude.
-**Raakt na akkoord:** §2, §5, §7, §9, §11, §18, §19, `data/hemellichamen.csv`, Magistraat Corwin (Bijlage C en `data/`) en `BESLUITEN.md`.
+**Status:** verwerkt in `regels/` en `data/` op 28-12-2026, op één punt na: wanneer de winnaar van de Kolonistenraad 2 VP krijgt. `regels/` is leidend; dit document is naslag. **Datum:** 27-12-2026, bijgewerkt 28-12-2026. **Auteur:** Claude.
+**Raakt:** §2, §3, §5, §6, §7, §9, §18, §19, later §11 (verdedigingswerk), `data/hemellichamen.csv`, Magistraat Corwin (Bijlage C en `data/`) en `BESLUITEN.md`.
 **Toelichting met rekenwerk:** Claude Doc [Elf lichte, blijvende wetten](https://claude.ai/artifact/DhkDfChhi7N5dxYxyffsmp).
 
 ## 1. Gekozen door Martijn (27 en 28-12-2026)
@@ -21,12 +21,11 @@
 
 ## 2. Nog open voor Martijn
 
-1. **Lagere bedragen voor de pot.** Vijf teksten uit wet 2, 3 en 4 leveren de pot minder op. Zie de tabel hieronder.
-2. **Immigratiestop** krijgt een nieuwe tekst, want goedkoper afkopen versnelde de sporen te veel.
-3. **Menselijke arbeid voorop** krijgt een nieuwe tekst: voor 1 P zet je een verdedigingswerk neer. Hoe sterk dat is, kiest Martijn in het [voorstel voor het verdedigingswerk](https://claude.ai/artifact/WVveH8YSXPw1hDMDdezVLX).
-4. **2 VP voor de winnaar van de Kolonistenraad.** Krijgt hij die altijd, of alleen als zijn keuze wint? Deze vraag staat op de keuzepagina. *Advies: alleen als zijn keuze wint.*
+**2 VP voor de winnaar van de Kolonistenraad.** Krijgt hij die altijd, of alleen als zijn keuze wint? Deze vraag staat op de keuzepagina. *Advies: alleen als zijn keuze wint.*
 
-| Wet | Was | Nieuw voorstel | Pot per generatie |
+De lagere bedragen, de nieuwe Immigratiestop en het verdedigingswerk koos Martijn op 28-12-2026:
+
+| Wet | Was | Nieuw | Pot per generatie |
 |---|---|---|---|
 | Publieke exploitatie | Geldt voor elke activering | Geldt vanaf level 2 | +5 → +2 |
 | Gebruikersbijdrage | 2 geld extra | 1 geld extra | +2 → +1 |
@@ -212,7 +211,7 @@ De stembonussen zijn nog de oude. Ze horen bij de oude effecten en moeten bij de
 - **Bestuursstatuut** (wet 8): geldt per factie. Is er geen 2e plaats, dan gebeurt er bij Coalitiebestuur en Consultatierecht niets. Heeft de winnaar geen losse invloed, dan geeft hij niets.
 - **Quotum** (wet 9): telt voor de hele tafel samen, niet per familie.
 - **Gemeenschappelijke productie** (wet 10): de winnaar van het Technisch Gilde kiest wat de pot bouwt, zoveel tegels als de pot kan betalen (besloten 28-12-2026).
-- **Verdedigingswerk** (wet 11, nieuw): advies is een vast schip van 1-3 op een hemellichaam waar je familiefiche ligt. Het vecht ook zonder je vloot en blijft tot het kapot is. De regels staan in het [aparte voorstel](https://claude.ai/artifact/WVveH8YSXPw1hDMDdezVLX). Kiest Martijn daar voor geen verdedigingswerk, dan krijgt deze variant een ander effect.
+- **Verdedigingswerk** (wet 11, nieuw): een vast schip van 1-3 op een hemellichaam waar je familiefiche ligt (gekozen door Martijn op 28-12-2026). Het vecht ook zonder je vloot en blijft tot het kapot is. Zie het [aparte voorstel](https://claude.ai/artifact/WVveH8YSXPw1hDMDdezVLX).
 - **Vloten tellen** (wet 6): alle vloten op het grid en in de basis, op het moment van het onderhoud.
 - **Uitgeputte sector** (wet 11): de kaarten blijven na het trekken in het deck, zoals nu. Ze gaan er niet meer uit, want de wet vervalt niet.
 
@@ -226,7 +225,7 @@ De stembonussen zijn nog de oude. Ze horen bij de oude effecten en moeten bij de
 | §5, stap 7c | Elke generatie stemt iedereen tegelijk en gesloten over de bovenste wetkaart (§19), ook als niemand de Kolonistenraad won. |
 | §7, 1e plaats Kolonistenraad | Europa Verenigd: je mag één wetkaart uit de rij bovenaan leggen. Bij de stemming heb je +1 stemkracht, je beslist bij gelijkspel. *OPEN: wanneer je 2 VP krijgt.* |
 | §9, wet 10 | Leg bij aanschaf een fiche in je kleur op de tegel. |
-| §11 | Verdedigingswerk toevoegen, na akkoord op wet 11. |
+| §11 | Verdedigingswerk toevoegen (eigen pull request). |
 | §18 | De regel over wetten bijwerken: stembonussen en bedragen opnieuw testen. |
 | `data/hemellichamen.csv`, `U2-01` en `U3-01` | "Zolang WK-11 geldt" wordt "vanaf het moment dat WK-11 geldt". |
 
