@@ -6,7 +6,7 @@
 
 - Alleen bij de spelopzet worden 9 ontwikkelingskaarten open op de ontwikkelingslijn gelegd, op plek 1 t/m 9 (§14). GEWIJZIGD (24-12-2026): daarna blijft de lijn het hele spel liggen; er komt geen nieuwe rij meer per generatie.
 
-- Alleen bij de spelopzet worden drie wetkaarten opengelegd als openbare politieke agenda; daarna wordt de agenda uitsluitend na een stemronde vernieuwd (§19).
+- Alleen bij de spelopzet: trek willekeurig vijf wetkaarten en leg ze op volgorde onder elkaar, één per generatie. De bovenste ligt open; van de andere zie je de naam, en je mag ze bekijken (§19). GEWIJZIGD (28-12-2026) — was: drie open wetkaarten, vernieuwd na een stemronde.
 
 - De missiekaart van deze generatie wordt onthuld.
 
@@ -33,7 +33,7 @@ Kernprincipe: **oogsten → betalen → bouwen → opruimen.**
 
 - 1\. **Onthulling** — gesloten biedingen en gesloten acties worden zichtbaar; verborgen tokens worden bijgeschreven en worden actief.
 
-- 2\. **Factieresolutie** — eerst wordt bij alle vijf de facties de rangorde bepaald; daarna kiest en neemt iedereen tegelijk zijn beloningen (GEWIJZIGD 28-12-2026, §7); abilities gelden in de volgende biedfase.
+- 2\. **Factieresolutie** — eerst wordt bij alle vijf de facties de rangorde bepaald; daarna kiest en neemt iedereen tegelijk zijn beloningen (GEWIJZIGD 28-12-2026, §7); abilities gelden in de volgende biedfase. De winnaar van de Kolonistenraad mag nu één wetkaart uit de rij bovenaan leggen (§19).
 
 - 3\. **Ontwikkelingskaarten** — resterende verplichte activeringen worden afgehandeld. Gekochte kaarten en reserveringen blijven liggen tot stap 9 (GEWIJZIGD 28-12-2026). GEWIJZIGD (24-12-2026): hier is geen verval meer; dat gebeurt aan het einde van elke ronde. De ontwikkelingslijn blijft liggen.
 
@@ -43,7 +43,7 @@ Kernprincipe: **oogsten → betalen → bouwen → opruimen.**
 
 - 6\. **Onderhoud & Noodprotocol** — de pot betaalt het onderhoud over de actieve infrastructuur die aan het begin van de statusfase stond (ondergelopen tegels kosten geen onderhoud); bij tekort activeert het Noodprotocol (§13). Is er geen tekort, dan herstelt de pot daarna ondergelopen tegels zolang het geld reikt (level + 2 per tegel, §13).
 
-- 7\. Bouw — infrastructuuraanschaf en Europa Verenigd.
+- 7\. Bouw — infrastructuuraanschaf en de wetstemming.
 
 > **a) Persoonlijke aanschaf:** in beurtvolgorde koopt elke speler desgewenst één infrastructuurtegel per beurt (voorwaarden, plekken en kosten volgens §9; betaling met persoonlijk geld; de koper ontvangt de ontwikkelingstokens en deze tellen direct). Dit herhaalt in rondes tot alle spelers direct na elkaar passen. **Baseline: maximaal 2 tegels persoonlijke aanschaf per speler per generatie.**
 >
@@ -51,7 +51,7 @@ Kernprincipe: **oogsten → betalen → bouwen → opruimen.**
 >
 > **b) Collectieve aanschaf:** de winnaar van het Technisch Gilde (1e plaats in stap 2 van deze statusfase) mag met geld uit de gemeenschapspot tegels bouwen, zoveel als de pot kan betalen (§9). Won niemand het Gilde, dan bouwt de pot niet. GEWIJZIGD (28-12-2026, Martijn via keuzepagina).
 >
-> c\) Indien de winnaar van de Kolonistenraad Europa Verenigd heeft verkregen, wordt de permanente-wetstemming volgens §19 uitgevoerd. De aangenomen wet treedt pas aan het begin van de volgende generatie in werking.
+> **c) Wetstemming:** elke generatie stemt iedereen tegelijk en gesloten over de bovenste wetkaart (§19), ook als niemand de Kolonistenraad won. De aangenomen wet treedt aan het begin van de volgende generatie in werking en blijft het hele spel gelden. In generatie 5 gaat het alleen om de VP. GEWIJZIGD (28-12-2026) — was: alleen een stemming als de winnaar van de Kolonistenraad Europa Verenigd had.
 >
 > *Nieuwe tegels kosten pas onderhoud vanaf de volgende generatie (zie Ontwerprationale hieronder).*
 
