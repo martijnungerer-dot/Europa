@@ -148,6 +148,7 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"]):
       inhoud: (
         <>
           <p className="zacht">{staat ? (staat.actief ? "Gebouwd en actief" : "Ondergelopen: herstellen kan") : "Nog niet gebouwd. Kopen doe je in de statusfase."}</p>
+          {((sleutel === "IN-kelpkoepel-l3" && zicht.populatieGratis) || (sleutel === "IN-de-grote-sluis-l4" && zicht.snelheid > 0)) && <p>Gebruikt: het effect voor de hele kolonie geldt tot het einde van deze generatie.</p>}
           {!staat && <Regel kop="Prijs">{tegel.aanschafGeld} geld en {tegel.aanschafMaterialen} materialen, {voorwaarde(tegel.voorwaarde)}</Regel>}
           {(["upgrade", "technologiefiche", "enginekaart", "actie", "voorwaarde", "systeembreed_effect", "persoonlijke_winst", "activeringsprijs"] as const).map((veld) => {
             const tekst = rij[veld];

@@ -59,7 +59,7 @@ i, em { font-style: normal; }
 .familiekop, .familievoet { display: flex; align-items: center; gap: 6px; }
 .familiekop b { font-size: 14px; } .familiekop em { margin-left: auto; color: #f3d48c; font-weight: 700; }
 .familievoet { justify-content: space-between; margin-top: 3px; font-size: 12px; color: var(--zacht); }
-.kijker { flex: 1; min-width: 0; position: relative; overflow: hidden; }
+.kijker { flex: 1; min-width: 0; position: relative; overflow: clip; }
 .baan { display: flex; width: 200%; height: 100%; transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
 .scherm { width: 50%; height: 100%; position: relative; overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .baan { transition: none; } }
@@ -179,6 +179,9 @@ header > button { padding: 2px 7px; }
 details { margin-top: 8px; } details .zet { margin-top: 5px; } summary { cursor: pointer; font-weight: 700; padding: 4px 0; }
 
 .vraag { position: absolute; z-index: 10; left: 50%; bottom: 10px; transform: translateX(-50%); width: max-content; max-width: min(860px, 94%); padding: 10px 14px; border-radius: 14px; border: 2px solid var(--koper-licht); background: rgba(10, 20, 29, .96); box-shadow: 0 10px 40px rgba(0, 0, 0, .8); }
+/* Een vraag over het grid staat rechts tussen de stapels, zodat elk vakje vrij blijft. */
+.vraag.opgrid { left: auto; right: 10px; bottom: auto; top: 44.5%; transform: translateY(-50%); box-sizing: border-box; width: 118px; padding: 8px 9px; }
+.opgrid .vraagkop { display: grid; gap: 2px; font-size: 15px; line-height: 1.2; }
 .vraagkop { display: flex; gap: 12px; align-items: baseline; font-size: 17px; } .vraagkop small { color: var(--koper-licht); font-weight: 700; }
 .vraag p { margin: 6px 0 0; } .gevechtregel { color: #ffc2b5; }
 .antwoorden { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; max-height: 168px; overflow: auto; }

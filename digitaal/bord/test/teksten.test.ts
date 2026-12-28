@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { Partij } from "../../motor/src/index.ts";
+import { Partij, type Staat } from "../../motor/src/index.ts";
 import { plekken, zettekst } from "../src/teksten.ts";
 import { dobbel, motor } from "./hulp.ts";
 
@@ -8,14 +8,27 @@ const { inhoud } = motor;
 /** Een ID uit data/ of uit de motor, dat een speler nooit mag zien. */
 const ID = /\b(OK|IN|FA|FB|EV\d|MI|H[D23]|S[23]|KO)-|\b[SVI]\d+\b|undefined|null|\[object|\b(technological-prowess|deep-space-integratie|versnelde-bouw|gerichte-brownout|direct-en-indirect|verkenningsmissie-\d)\b/i;
 
+/** Alle tegels gebouwd en families die alles kunnen gebruiken. */
+function rijk(s: Staat): void {
+  s.tegels = [...inhoud.tegels.keys()].map((id) => ({ id, actief: true }));
+  s.aanbod = [];
+  for (const f of Object.values(s.families)) {
+    Object.assign(f, { geld: 400, materialen: 60, P: 5 });
+    Object.assign(f.sporen, { T: 9, D: 7, I: 8 });
+  }
+}
+
 test("elke zet en elke keuze heeft een eigen, leesbare tekst en een plek op het bord", () => {
   const soorten = new Set<string>();
   const fouten = new Set<string>();
-  for (let zaad = 1; zaad <= 12; zaad++) {
+  const vragen = new Set<string>();
+  for (let zaad = 1; zaad <= 18; zaad++) {
     const partij = Partij.nieuw(motor, { zaad: `tekst-${zaad}`, families: ["FB-01", "FB-02", "FB-03", "FB-04", "FB-05"].slice(0, 3 + (zaad % 3)) });
+    if (zaad > 12) rijk(partij.staat);
     const kies = dobbel(zaad);
     for (let i = 0; partij.staat.fase !== "einde" && i < 3000; i++) {
       const { staat } = partij;
+      if (staat.vraag) vragen.add(staat.vraag.soort);
       const zetten = motor.zetten(staat);
       const gezien = new Set<string>();
       for (const { zet } of zetten) {
@@ -32,5 +45,6 @@ test("elke zet en elke keuze heeft een eigen, leesbare tekst en een plek op het 
     }
   }
   assert.deepEqual([...fouten].slice(0, 25), []);
+  for (const soort of ["spoor-terug", "sluisvloot", "sluisdoel", "andere-tegels", "tegelgebruik"]) assert.ok(vragen.has(soort), `${soort} komt voor`);
   assert.ok(soorten.size > 18, [...soorten].join());
 });

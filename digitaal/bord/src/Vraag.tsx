@@ -1,4 +1,3 @@
-import { laagVan } from "../../motor/src/grid.ts";
 import { inhoud } from "./spel.ts";
 import { useBlad } from "./Deel.tsx";
 import { huis, keuzetekst, plaatsnaam, schipkort } from "./teksten.ts";
@@ -9,14 +8,14 @@ export function Vraag() {
   const { vraag, gevecht } = zicht;
   if (!vraag) return null;
   const gekozen = spel.concept?.soort === "antwoord" ? JSON.stringify(spel.concept.keuze) : null;
-  const opGrid = !gevecht && vraag.opties.every((o) => typeof o === "object" && Object.keys(o).join() === "vak" && laagVan((o as { vak: number }).vak) > 1);
+  const opGrid = !gevecht && vraag.opties.every((o) => typeof o === "object" && Object.keys(o).join() === "vak");
   const prijs = (keuze: unknown) => {
     if (vraag.soort !== "aanschaf" || typeof keuze !== "string") return null;
     const tegel = inhoud.tegels.get(keuze);
     return tegel ? `${tegel.aanschafGeld} geld en ${tegel.aanschafMaterialen} mat.` : null;
   };
   return (
-    <div className="vraag" role="dialog" aria-label="Keuze">
+    <div className={opGrid ? "vraag opgrid" : "vraag"} role="dialog" aria-label="Keuze">
       <div className="vraagkop">
         <small>{huis(inhoud, vraag.speler)}</small>
         <b>{vraag.tekst}</b>

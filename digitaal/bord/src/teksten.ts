@@ -166,8 +166,13 @@ export function zettekst(inhoud: Inhoud, stand: Stand, zet: Zet): string {
       return `Verkenningsmissie: bekijk ${zet.missie.endsWith("2") ? "2 kaarten" : "1 kaart"} van laag ${zet.laag}`;
     case "incentive":
       return `Incentive van ${zet.inzet} geld voor ${zet.deelnemers.map((id) => huis(inhoud, id)).join(", ")}: ${incentivetekst(inhoud, stand, zet.doel)}`;
-    case "incentive-weg":
-      return `Haal je Incentive weg: ${incentivetekst(inhoud, stand, stand.incentives.find((i) => i.id === zet.incentive)!.doel)}`;
+    case "incentive-weg": {
+      const { eigenaar, inzet, deelnemers, doel } = stand.incentives.find((i) => i.id === zet.incentive)!;
+      // Twee contracten op hetzelfde doel krijgen een nummer, anders zijn ze niet uit elkaar te houden.
+      const zelfde = stand.incentives.filter((i) => i.eigenaar === eigenaar && JSON.stringify(i.doel) === JSON.stringify(doel)).map((i) => i.id);
+      const nummer = zelfde.length > 1 ? `, nummer ${zelfde.indexOf(zet.incentive) + 1}` : "";
+      return `Haal je Incentive van ${inzet} geld voor ${deelnemers.map((id) => huis(inhoud, id)).join(", ")} weg: ${incentivetekst(inhoud, stand, doel)}${nummer}`;
+    }
     case "beeindig-beurt":
       return "Volgende";
     case "antwoord":
