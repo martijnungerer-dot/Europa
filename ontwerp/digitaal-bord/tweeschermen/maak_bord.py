@@ -20,7 +20,7 @@ SPOOR = {
     "Magnaten": "G", "Ingenieurs": "T", "Wetenschappers": "T", "Kapiteins & Piraten": "D",
     "Commandanten": "D", "Politici": "I", "Diplomaten": "I", "Kolonisten": "P",
 }
-TOKEN = {"Tech": "T", "Deep Space": "D", "Invloed": "I"}
+TOKEN = {"Tech": "T", "Deep Space": "D", "Invloed": "I", "Geld": "G"}
 
 # Voorbeeldstand: wat er open ligt
 # Symbool in de kopband, gelijk aan kaarten/maak_kaarten.py
@@ -33,13 +33,14 @@ MARKT = ["OK-systeemarchitect", "OK-pioniersfamilie", "OK-hoofd-onderhoud",
 # Generatie 2: 3 kaarten Fase I en 2 kaarten Fase II (§14)
 TIJDLIJN = ["EV1-01", "EV1-02", "EV1-03", "EV2-01", "EV2-11"]
 MISSIE = "MI-het-buitenringkonvooi"
-# Per spel een selectie: bij 5 spelers 9 plekken op L1 en 6 op L2 (§9). L3 en L4 hebben meer plekken dan tegels.
+# Per spel een selectie: bij 5 spelers 9 plekken op L1 en 6 op L2 (§9). 4 op L3 en 3 op L4.
 TEGELS = ["engineering-bay-l1", "scheepswerf-l1", "pompstation-l1", "interjovian-motion-systems-l1",
           "sensorpost-l1", "constructiewerf-l1", "diepteboorstation-l1", "extractieplatform-l1", "datacentrum-l1",
           "wapendepot-l2", "interjovian-motion-systems-l2", "schildfaciliteit-l2", "raffinaderij-l2",
           "inlichtingendienst-l2", "onderhoudscorps-l2",
           "interjovian-motion-systems-l3", "wapenarsenaal-l3", "hooggerechtshof-l3",
-          "commandocentrum-l4", "het-conglomeraat-l4"]
+          "kelpkoepel-l3",
+          "commandocentrum-l4", "het-conglomeraat-l4", "de-grote-sluis-l4"]
 GEBOUWD = {"engineering-bay-l1": ("Kolonie", "#2c6e7a"), "scheepswerf-l1": ("Kolonie", "#2c6e7a"),
            "pompstation-l1": ("Kolonie", "#2c6e7a"), "sensorpost-l1": ("Huis Halden", "#1d6a8c"),
            "interjovian-motion-systems-l1": ("Huis Marek", "#d97228")}
@@ -99,7 +100,7 @@ def tegel(r):
         # P-tegels hebben geen eigen prijs in data/; dan geldt de prijs van het level (§9)
         "costG": int(prijs[1]) if prijs else 2 * level, "costM": int(prijs[2]) if prijs else level,
         "req": leeg(r["koopvoorwaarde"]) or leeg(r["voorwaarde"]), "token": tokens or "—",
-        "tokens": [TOKEN[t] for t in re.findall("Tech|Deep Space|Invloed", tokens)],
+        "tokens": [TOKEN[t] for n, t in re.findall("(\\d) (Tech|Deep Space|Invloed|Geld)", tokens) for _ in range(int(n))],
         "delen": [d for d in delen if d[1]], "built": bool(eigenaar), "owner": eigenaar, "ownerColor": kleur,
     }
 
