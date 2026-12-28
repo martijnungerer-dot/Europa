@@ -43,6 +43,7 @@ export function kaartOp(tafel: Tafel, vak: number): Hemellichaam | null {
   return kaart ? tafel.inhoud.hemellichamen.get(kaart)! : null;
 }
 
+/** De kaart is een Safe Haven, ook als er een piratenschip op ligt. */
 export const isSafeHaven = (tafel: Tafel, vak: number) => kaartOp(tafel, vak)?.soort === "safe haven";
 
 /** Een leeg vakje heeft alle hyperlanes open; een gedraaide kaart ligt een halve slag om (§11). */
@@ -64,12 +65,16 @@ export const vlotenVan = (tafel: Tafel, speler: string) => tafel.staat.vloten.fi
 export const vijandOp = (tafel: Tafel, vak: number, eigenaar: string | null) =>
   tafel.staat.vloten.find((v) => v.vak === vak && v.eigenaar !== eigenaar);
 
+/** Vrijplaats: geen gevechten en geen blokkade; ook een piratenschip doet er niets (§11). */
+export const isVrijplaats = (tafel: Tafel, vak: number) =>
+  laagVan(vak) === 1 || isSafeHaven(tafel, vak);
+
 /** De vloot waarmee hier gevochten wordt: niet in de Dokring en niet op een Safe Haven (§11). */
 export const tegenstanderOp = (tafel: Tafel, vak: number, eigenaar: string | null) =>
-  laagVan(vak) === 1 || isSafeHaven(tafel, vak) ? undefined : vijandOp(tafel, vak, eigenaar);
+  isVrijplaats(tafel, vak) ? undefined : vijandOp(tafel, vak, eigenaar);
 
-/** Een vijandelijk vak kun je niet passeren, behalve in de Dokring (§11, Blokkades). */
-const geblokkeerd = (tafel: Tafel, vak: number, eigenaar: string | null) => laagVan(vak) > 1 && vijandOp(tafel, vak, eigenaar) !== undefined;
+/** Een vijandelijk vak kun je niet passeren, behalve in de Dokring en op een Safe Haven (§11, Blokkades). */
+const geblokkeerd = (tafel: Tafel, vak: number, eigenaar: string | null) => tegenstanderOp(tafel, vak, eigenaar) !== undefined;
 
 /** Twee eigen vloten op één vak mag alleen in de Dokring (§11). */
 export const eigenVlootOp = (tafel: Tafel, vloot: Vloot, vak: number) =>

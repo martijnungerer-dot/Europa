@@ -36,8 +36,8 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 | Ontwikkelingslijn: kopen, afkopen, doorschuiven en vallen; het verval van 55 van de 56 personages, met het piratenschip van De Zwarte Kaper, ook wat pas later gebeurt of langs meer families gaat | §14, Bijlage C |
 | Personages die op het bord blijven liggen: Kaan, Mei, Amara, Noor en Livia, met de blokjes en de beloningen | §14 |
 | Koopeffecten van 48 van de 56 personages, met kaarten die je omdraait (eenmalig of 1× per ronde) | §14, Bijlage C |
-| Tegels gebruiken: de vier P-tegels, upgrades, technologiefiches, enginekaarten en de technische subacties; de ability van de Denktank | §7, §9, §10 |
-| Incentives plaatsen, vervullen en weghalen, met het open factiebod van 5 | §14 |
+| Tegels gebruiken: de vier P-tegels van level 1 en 2, upgrades, technologiefiches, enginekaarten en de technische subacties; de ability van de Denktank | §7, §9, §10 |
+| Incentives plaatsen, vervullen en weghalen, met het open factiebod van 5 (nog met de oude regel, zie hieronder) | §14 |
 | Tijdlijn, Corporatiekaart, pot, inkomen, ruilen, Publieke Werken | §7, §9, §12, §14, §15 |
 | Missie links en rechts, barometer | §8 |
 | Onderhoud en het hele Noodprotocol, met aanwijzen, beschermen en herstellen | §13 |
@@ -52,6 +52,8 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 ## Wat nog niet werkt
 
 - **Deep Space, de rest** (§11): ruilen op een Safe Haven en factiegebonden verval ("1 minder goed", de motor meldt het als `open-effect`).
+- **Vier tegels van level 3 en 4** (§9, Bijlage A): Academie, Kelpkoepel, De Grote Sluis en Getijdencentrale zijn te koop, maar hun actie is nog niet te gebruiken.
+- **Nieuwe Incentives** (§14, 28-12-2026): de motor werkt nog met de vrije inzet. Nog om te zetten: vaste prijs van 2 geld, beloning 2 tot 5, minstens 2 families, meteen terug na vervullen, weghalen alleen in stap 9, en de ultieme Incentive van 8 geld.
 - **Signaalonderschepping en Juridisch Vetorecht** (enginekaarten, §10): zie vraag 27; het vetorecht hoort bij de wetten.
 - **Wetten** (§19): de varianten staan alleen als tekst in de regels, niet in `data/`.
 - **Personages.** Magistraat Corwin wacht op de nieuwe wetregels, zowel bij kopen als bij verval. Zeven andere koopeffecten zitten er nog niet in: Tinkerer, Vashti, Renn, Baret, Marktspeculant, Vance en Dahl.
@@ -64,7 +66,7 @@ De motor doet nooit alsof: een kaart of versneller waarvan hij het effect niet k
 
 ## Vragen voor Martijn
 
-Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze; dat is geen besluit.
+Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze; dat is geen besluit. Vraag 11, 15, 33 en 36 zijn beantwoord en staan nu in §11 en Bijlage C.
 
 | Nr. | Vraag | Voorlopig in de motor |
 |---|---|---|
@@ -78,11 +80,9 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 8 | Wie mag met potgeld tegels kopen in stap 7b? Geen enkele factie heeft die actie (§5, §7). | Stap 7b wordt overgeslagen |
 | 9 | Welke koopvoorwaarde hebben de P-tegels? In `data/` staat alleen de voorwaarde om ze te gebruiken. | De gewone voorwaarde van het level (T ≥ 1 of T ≥ 3) |
 | 10 | Liggen de tegels die in dit spel te koop zijn vanaf het begin open (§9)? | Ja, geloot bij de opzet |
-| 11 | Een Safe Haven in laag 2 of 3 verdwijnt terwijl er vloten van meer families liggen, of er komt een piratenschip op het vakje. Waar gaan die vloten heen (§11)? | Allemaal terug naar de basis; een vloot die er alleen ligt, blijft staan |
 | 12 | Telt een vloot die je net in de Dokring koopt als aangekomen, zodat zij daar kan claimen zonder te bewegen (§11)? | Ja |
 | 13 | Mag je een vloot splitsen in twee vloten, en mag je schepen wisselen tussen vloten in de basis (§11)? | Nee; een nieuwe vloot ontstaat alleen met schepen van de Scheepswerf, en wisselen kan alleen op het grid |
 | 14 | Geeft terugtrekken naar een Safe Haven ook de extra hoofdactie (§11)? | Nee |
-| 15 | Blokkeert een vloot van een ander op een Safe Haven in laag 2 of 3 de doorgang (§11)? Er wordt daar niet gevochten, maar alleen de Dokring is als uitzondering genoemd. | Ja; er eindigen mag wel |
 | 16 | Hoeveel technologiefiches van elke soort zijn er (§10)? En mag een gekocht fiche op elk eigen schip, waar het ook ligt? | N − level, minstens 1, net als bij upgrades; ja, op elk schip |
 | 17 | Geldt voor een aankoop op een tegel ook de D-voorwaarde van die tegel (§10)? | Nee, alleen de T-drempel van het level: 1, 3, 6 of 9 |
 | 18 | Wie zet in een gevechtsronde het eerst technologiefiches in (§10, §11)? | Eerst de aanvaller, dan de verdediger |
@@ -97,13 +97,11 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 27 | Signaalonderschepping kijkt naar biedingen aan het einde van de biedfase, vlak voordat alles open gaat (§10). Wat heb je er dan aan? | Niet te koop |
 | 28 | Verkenner Solveig brengt een schip met RCS Stuwers mee (Bijlage C). En als die fiches op zijn? | Het schip komt zonder fiche |
 | 29 | Senator Voran rekent als je vloot "vanuit een lagere laag" in laag 2 of 3 komt (Bijlage C). Telt een schip dat door een kaart of tegel daar wordt neergezet? | Nee, alleen een beweging |
-| 30 | Bij de Smokkelaarsloods en Admiraal Thessaly draai je de kaart 1× per ronde om (Bijlage C). Geldt het effect dan voor de rest van die ronde? | Ja. Omdraaien kost niets, dus het effect geldt de hele generatie; het tapsymbool voegt hier niets toe |
+| 30 | De Smokkelaarsloods laat 1× per ronde één vloot één blokkade passeren (Bijlage C). Wanneer draait de kaart om? | Vanzelf, zodra je vloot er zonder de kaart niet kan komen. Zet je een Whisperdrive in, dan gaat die voor |
 | 31 | Veteraan Kade haalt een schip weg vóór het verdelen van de schade (Bijlage C). Telt de aanval van dat schip nog mee, en mag het ook een schip buiten het gevecht zijn? | Ja, de aanval stond al vast; alleen een schip uit dit gevecht. Is er geen plaats in de basis, dan gaat het naar de Scheepswerf |
 | 32 | De Zwarte Kaper valt en de getrokken laag-2-kaart is geen hemellichaam (Bijlage C). Waar komt het piratenschip? | Op een vakje naar keuze in laag 2 zonder hemellichaam en zonder vloot; de getrokken kaart doet gewoon haar werk |
-| 33 | Wie het piratenschip verslaat, claimt het hemellichaam "direct" (Bijlage C). Betaalt statusfase stap 4 daarna nog bezetting in dezelfde generatie? | Nee; de inname is meteen in de biedfase, stap 4 betaalt dezelfde familie niet nog eens |
 | 34 | Gezant Mira maakt je 2e in het Technisch Gilde 1e. Telt dat ook in het Noodprotocol (§13)? | Ja |
 | 35 | Je volgende factiebod ligt open door de Dubbelagent, en je legt met de Protocolchef twee munten. Liggen ze allebei open? | Ja |
-| 36 | Op een Safe Haven met een piratenschip liggen ook vloten, en de Safe Haven verdwijnt (§11, Bijlage C). Wie blijft er? | Het piratenschip; de vloten gaan naar de basis |
 | 37 | Geldt de Bergingskapitein ook na een gevecht waar je zelf niet bij was (Bijlage C)? | Ja, na elk gevecht |
 | 38 | Kaan maakt elke activatie en aankoop op zijn level 1 geld duurder (§14). Gaat een korting, zoals die van Hoofd Onderhoud, daar ook van af? En betaal je per schip op de Scheepswerf? | Ja, de korting gaat van het hele bedrag af en de pot krijgt wat er van Kaans geld overblijft; één keer per aankoop, niet per schip |
 | 39 | Wie Amara wegstuurt van de Scheepswerf, gebruikt die tegel meteen (§14). Kost dat ook de gridactie? | Nee, wel het geld en de materialen |

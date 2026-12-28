@@ -11,7 +11,7 @@ G0–G9 met inkomen tot 18; T1–T9 met toegang 1/3/6/9 en compressie 2/5/8; D1�
 
 Terugtocht gaat naar de lagere laag en kan direct nieuw combat veroorzaken. Eigen kaartvenster, vrije ketens en handverbruik; geen algemene één-kaartlimiet of claimlimiet ingevoerd.
 
-I gebruikt Incentives met inzet van minstens 1 en openbare, niet-schaarse markeringen. Vrij plaatsen tijdens de eigen beurt in elke fase. Vier Incentivedrempels geven achtereenvolgens 1–4 open/jaarlijkse Incentives van inzet +2 tot inzet +5; alleen de verdeling over de uiteindelijke spoorlengte wordt later gekalibreerd.
+I gebruikt openbare Incentives met een vaste prijs van 2 geld. Vrij plaatsen tijdens de eigen beurt in elke fase. Vier drempels (I 1, 4, 7 en 10) geven de uitvoerder 2 tot 5 geld uit de bank; vanaf de tweede drempel is er ook een ultieme Incentive van 8 geld die een spoorstap geeft (§14, GEWIJZIGD 28-12-2026).
 
 P: vaste voorraad 2, uitzonderlijk maximaal 3; beschikbare voorraad reset exact naar de basis. Tijdelijke instroom mag opnieuw worden gebruikt. Overbevolkingsstraffen geparkeerd; Publieke Werken toegevoegd.
 

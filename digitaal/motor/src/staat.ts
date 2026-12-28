@@ -151,8 +151,6 @@ export interface Vak {
   ingenomen: string[];
   /** Wie 1 VP extra krijgt bij inname, door een Verkenningsmissie. */
   verkend: string | null;
-  /** In deze biedfase al ingenomen door een piratenschip te verslaan. */
-  direct?: true;
 }
 
 export interface Gevecht {
@@ -160,6 +158,8 @@ export interface Gevecht {
   ronde: number;
   aanvaller: string;
   verdediger: string;
+  /** Waar de aanvaller vandaan kwam; null is de basis. */
+  vandaan: number | null;
   /** Stappen die elke kant nog kan terugtrekken. */
   terug: { aanvaller: number; verdediger: number };
   /** Extra aanval in deze ronde, en schepen met een schild in deze ronde. */
@@ -173,10 +173,12 @@ export interface Gevecht {
   emp: string[];
   /** Gesneuvelde schepen in dit gevecht, van beide kanten. */
   gesneuveld: number;
+  /** Kreeg een schip deze ronde schade? */
+  geraakt: boolean;
 }
 
 /** Waar een kaart buiten een beweging om mag komen. */
-export type Plaatswijze = "leeg" | "zonder-schip" | "leeg-of-over" | "leeg-anders-over";
+export type Plaatswijze = "leeg" | "zonder-schip" | "leeg-of-over" | "leeg-anders-over" | "leeg-desnoods-over";
 /** Het schip dat meekomt: uit de basis naar keuze, een piratenschip, of een nieuw schip. */
 export type Meekomer = "basis" | "piraat" | { waarden: string; fiche: string | null };
 

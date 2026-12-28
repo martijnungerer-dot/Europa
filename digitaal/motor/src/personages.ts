@@ -14,7 +14,7 @@ export type Wacht =
   | "laag-tol" | "ontdek-tol" | "bod-open" | "geen-bescherming";
 
 /** Effecten waarvoor je de gekochte kaart omdraait (§14, Tapsymbool). */
-export type Tap = "aanval" | "evacuatie" | "berging" | "twee-munten" | "munt-verplaatsen" | "marker-hoger" | "bod-hoger" | "dichte-tegel";
+export type Tap = "aanval" | "evacuatie" | "berging" | "twee-munten" | "munt-verplaatsen" | "marker-hoger" | "bod-hoger" | "dichte-tegel" | "blokkade" | "aanval-bij-drie";
 
 interface Verval {
   wacht?: Wacht;
@@ -107,17 +107,17 @@ const KOOP: Record<string, Koop> = {
   },
   "Trek 2 laag-3-kaarten, kies er 1 en plaats hem op een leeg vakje naar keuze in laag 3. Schip: 2-2 met RCS Stuwers. Solveig plaatst dit schip als vloot op het nieuwe hemellichaam, ook als je al aan je vlootlimiet zit (daarna §11, schepen boven de limiet).": {
     weiger(tafel) {
-      if (hemelplekken(tafel, 3, "leeg").length === 0) return "Er is geen leeg vakje in laag 3 waar een kaart bij kan";
+      if (hemelplekken(tafel, 3, "leeg-desnoods-over").length === 0) return "Er is in laag 3 geen vakje waar een kaart bij kan";
       return tafel.staat.laagdecks[3].some((k) => tafel.inhoud.hemellichamen.get(k)!.soort !== "non-kaart") ? null : "In het deck van laag 3 ligt geen hemellichaam meer";
     },
     voer(tafel, speler) {
       const kaarten = trekTwee(tafel, speler, 3);
-      tafel.eerst({ doe: "kies-hemel", speler, laag: 3, kaarten, wijze: "leeg", schip: SOLVEIG });
+      tafel.eerst({ doe: "kies-hemel", speler, laag: 3, kaarten, wijze: "leeg-desnoods-over", schip: SOLVEIG });
     },
   },
   "Schip: 4-3. Rhea brengt een 4-3 mee, in een vloot naar keuze in de Dokring": { voer: (tafel, speler) => tafel.eerst({ doe: "schip", speler, waarden: "4-3" }) },
   // TESTAANNAME: het effect geldt de hele ronde waarin je tapt en tappen kost niets, dus het geldt altijd (README, vraag 30).
-  "Deze generatie, 1× per ronde: al je vloten passeren in deze ronde blokkades zonder te vechten.": { geeft: { blokkades: Infinity } },
+  "Deze generatie, 1× per ronde: één van je vloten passeert één blokkade zonder te vechten.": { tap: "blokkade", perRonde: true },
   "Deze generatie, 1× per ronde, na een gevecht: krijg 1 materiaal per schip dat daarin is gesneuveld (van elke speler).": { tap: "berging", perRonde: true },
   "1×: +2 aanval voor één schip in één gevechtsronde.": { tap: "aanval" },
   "1×, tijdens een gevecht, vóór het verdelen van de schade: verplaats één van je schepen van de grid naar de basis.": { tap: "evacuatie" },
@@ -139,7 +139,7 @@ const KOOP: Record<string, Koop> = {
     voer: (tafel, speler) => tafel.eerst({ doe: "kies-token", speler, uit: ["G", "T", "D", "I"], aantal: 3, hooguit: 2 }),
   },
   "Deze generatie: +1 aanval voor elk van je vloten": { geeft: { aanval: 1 } },
-  "Deze generatie, 1× per ronde: +2 aanval voor elke vloot met 3 schepen.": { geeft: { aanvalBijDrie: 2 } },
+  "Deze generatie, 1× per ronde: +2 aanval voor één vloot met 3 schepen, in één gevechtsronde.": { tap: "aanval-bij-drie", perRonde: true },
   "Deze generatie: als verdediger negeert je vloot 1 schade per gevechtsronde": { geeft: { negeerAlsVerdediger: 1 } },
   "Deze generatie slaat rood verval jouw familie over; het zoekt de volgende familie op dat spoor (§14)": { geeft: { zonderRood: 1 } },
 };

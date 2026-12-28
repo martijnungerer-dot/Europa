@@ -265,6 +265,86 @@ test("§11: een leeg vakje is geen weg terug; dan gaat het gevecht door tot een 
   assert.deepEqual([van(s, a), van(s, v)], [undefined, undefined]);
 });
 
+/** Twee 1-2's met Reactive Armor: in de eerste ronde krijgt niemand schade. */
+function patstelling(terugweg: boolean) {
+  let s = begin();
+  for (const f of [ORSINI, HALDEN]) {
+    sporen(s, f, 3, 2);
+    s.families[f]!.techniek = ["IN-schildfaciliteit-l2:upgrade"];
+  }
+  leg(s, vak(3, 2), "H2-06");
+  if (terugweg) leg(s, vak(2, 1), "H2-02");
+  const a = vloot(s, ORSINI, vak(2, 2), "1-2");
+  const v = vloot(s, HALDEN, vak(3, 2), "1-2");
+  return { s: ga(s, a, vak(3, 2)), a, v };
+}
+
+test("§11 niemand raakt iemand: de aanvaller gaat terug naar waar hij vandaan kwam", () => {
+  const { s, a, v } = patstelling(false);
+  assert.deepEqual([s.gevecht, s.vraag, van(s, a)!.vak, van(s, v)!.vak], [null, null, vak(2, 2), vak(3, 2)]);
+});
+
+test("§11 niemand raakt iemand: ook als er een gewone terugweg is", () => {
+  const { s, a, v } = patstelling(true);
+  assert.deepEqual([s.gevecht, van(s, a)!.vak, van(s, v)!.vak], [null, vak(2, 2), vak(3, 2)]);
+});
+
+test("§11 niemand raakt iemand: ook Vergeten Station Eurydome, van boven aangevallen", () => {
+  let s = begin();
+  for (const f of [ORSINI, HALDEN]) {
+    sporen(s, f, 6, 4);
+    s.families[f]!.techniek = ["IN-schildfaciliteit-l2:upgrade"];
+  }
+  leg(s, vak(4, 2), "H3-03", true);
+  const a = vloot(s, ORSINI, vak(5, 2), "1-2");
+  const v = vloot(s, HALDEN, vak(4, 2), "1-2");
+  s = ga(s, a, vak(4, 2));
+  assert.deepEqual([s.gevecht, van(s, a)!.vak, van(s, v)!.vak], [null, vak(5, 2), vak(4, 2)]);
+});
+
+test("§11 niemand raakt iemand: na een terugtocht ligt de winnaar op het oude vakje, dus gaat de vloot naar de basis", () => {
+  let s = begin();
+  for (const f of [ORSINI, HALDEN]) {
+    sporen(s, f, 3, 2);
+    s.families[f]!.techniek = ["IN-schildfaciliteit-l2:upgrade", "IN-interjovian-motion-systems-l1:upgrade"];
+  }
+  leg(s, vak(3, 2), "H2-06");
+  leg(s, vak(2, 2), "H2-02");
+  const a = vloot(s, ORSINI, vak(3, 1), "1-2");
+  const sterk = vloot(s, HALDEN, vak(3, 2), "2-2");
+  const zwak = vloot(s, HALDEN, vak(2, 2), "1-2");
+  // 1 schade en niets gedood: verplicht terug, en daar kan niemand iemand raken.
+  s = ga(s, a, vak(3, 2));
+  assert.deepEqual([s.gevecht, van(s, a)!.vak, van(s, a)!.schepen[0]!.schade], [null, null, 1]);
+  assert.deepEqual([van(s, sterk)!.vak, van(s, zwak)!.vak], [vak(3, 2), vak(2, 2)]);
+});
+
+test("§11: twee 1-2's met Verstevigde Romp raken elkaar wel en sneuvelen na ronde 2", () => {
+  let s = begin();
+  for (const f of [ORSINI, HALDEN]) {
+    sporen(s, f, 3, 2);
+    s.families[f]!.techniek = ["IN-wapendepot-l2:upgrade"];
+  }
+  const a = vloot(s, ORSINI, vak(2, 2), "1-2");
+  const v = vloot(s, HALDEN, vak(3, 2), "1-2");
+  s = ga(s, a, vak(3, 2)); // geen weg terug
+  assert.deepEqual([van(s, a), van(s, v)], [undefined, undefined]);
+});
+
+test("§11: een vloot op een Safe Haven blokkeert de doorgang niet", () => {
+  const s = begin();
+  sporen(s, ORSINI, 3, 2);
+  s.families[ORSINI]!.techniek = ["IN-interjovian-motion-systems-l1:upgrade"];
+  for (const [kolom, kaart] of [[1, "H2-02"], [2, "S2-01"], [3, "H2-06"]] as const) {
+    leg(s, vak(2, kolom), kaart);
+    vloot(s, HALDEN, vak(2, kolom), "2-1");
+  }
+  const a = vloot(s, ORSINI, vak(1, 2), "2-1");
+  assert.equal(beweegReden(s, a, vak(3, 2)), null);
+  leg(s, vak(2, 2), "H2-09");
+  assert.notEqual(beweegReden(s, a, vak(3, 2)), null);
+});
+
 test("§11: eerst zegt de aanvaller of hij terugtrekt, daarna de verdediger; anders volgt een ronde", () => {
   const { s, a, v } = gevecht(["2-2", "1-2"], ["1-2", "1-2"]);
   const klein = van(s, a)!.schepen[1]!.id;
@@ -556,7 +636,7 @@ test("§7: de extra VP van een Verkenningsmissie komt maar één keer", () => {
   assert.ok(van(s, v));
 });
 
-test("Safe Haven weg: één vloot blijft staan, meer vloten of een piraat sturen iedereen naar de basis (README, vraag 11)", () => {
+test("Safe Haven weg: één vloot blijft staan, meer vloten of een piraat sturen iedereen naar de basis (§11)", () => {
   const na = (kaart: string, ...families: string[]) => {
     const s = begin();
     leg(s, vak(2, 2), kaart);
