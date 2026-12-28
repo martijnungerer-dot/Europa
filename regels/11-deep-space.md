@@ -58,7 +58,7 @@ Het absolute maximum is 5 vloten (15 schepen), ook met tijdelijke effecten. D al
 
 **Boven de vlootlimiet.** Sommige effecten mogen een vloot boven de limiet plaatsen (het Diepteboorstation, kapiteins met een schip, §9 en §14). Zolang een familie boven haar limiet zit, mag zij verder geen nieuwe vloot vormen. Valt een tijdelijke extra vloot weg, of passen schepen om een andere reden niet in een toegestane vloot, dan gaan die schepen **naar de Scheepswerf**. Ze blijven van de familie en komen pas terug als er plaats is in een vloot of ruimte voor een nieuwe vloot.
 
-**Techs en upgrades.** Een schip draagt **hooguit 1 technologiefiche**; een vloot dus hooguit 3. Techs blijven eenmalig (§10). Upgrades gelden voor **elke vloot als geheel**, of die nu 1, 2 of 3 schepen heeft: "+1 aanval" geeft de vloot één keer +1. Een verdedigingsbonus voor een vloot werkt als **"de vloot negeert X schade per gevechtsronde"**. Verstevigde Romp laat altijd minstens 1 schade door als de tegenstander schade doet; reken die upgrade eerst, daarna pas andere effecten die schade negeren (GEWIJZIGD 27-12-2026, Martijn via chat; de volgorde is een uitwerking van Claude).
+**Techs en upgrades.** Een schip draagt **hooguit 1 technologiefiche**; een vloot dus hooguit 3. Techs blijven eenmalig (§10). In plaats van een tech kan een schip een verdedigingswerk meenemen (zie Verdedigingswerk). Upgrades gelden voor **elke vloot als geheel**, of die nu 1, 2 of 3 schepen heeft: "+1 aanval" geeft de vloot één keer +1. Een verdedigingsbonus voor een vloot werkt als **"de vloot negeert X schade per gevechtsronde"**. Verstevigde Romp laat altijd minstens 1 schade door als de tegenstander schade doet; reken die upgrade eerst, daarna pas andere effecten die schade negeren (GEWIJZIGD 27-12-2026, Martijn via chat; de volgorde is een uitwerking van Claude).
 
 ## De gridactie
 
@@ -153,17 +153,18 @@ Een actie kan via volledig afgehandelde effecten en expliciete triggers vervolga
 
 ## Verdedigingswerk
 
-**NIEUW (28-12-2026, Martijn via chat):** *een verdedigingswerk bewaakt een hemellichaam, ook als je vloot weg is. Martijn koos de sterkte 1-3; de uitwerking hieronder is van Claude.* TESTBASELINE.
+**NIEUW (28-12-2026, Martijn via chat):** *een verdedigingswerk bewaakt een hemellichaam, ook als je vloot weg is. Van Martijn: het is een 1-3 die je plaatst, geen vloot, en een schip neemt het mee in plaats van een tech. De verdere uitwerking is van Claude.* TESTBASELINE.
 
-Een verdedigingswerk is een vast schip van **1-3**. Je krijgt het alleen via kaarten, missies of wetten die het noemen. OPEN: welke dat zijn.
+Een verdedigingswerk is een fiche met **1 aanval en 3 verdediging**. Het is geen vloot en geen schip. Je krijgt het alleen via kaarten, missies of wetten die het noemen. OPEN: welke dat zijn.
 
-- **Waar.** Op een hemellichaam in laag 2 of 3 waar jouw familiefiche ligt en geen vloot van een ander of piratenschip ligt. Hooguit één per hemellichaam en twee per familie. Niet in de Dokring en niet op een Safe Haven.
-- **Vechten.** Eindigt een vloot van een ander haar beweging daar, dan volgt een gewoon gevecht (zie Gevechten), ook als jouw vloot er niet ligt. Het verdedigingswerk vecht mee als een schip. Een ander kan het hemellichaam dus pas innemen als het verdedigingswerk kapot is.
-- **Samen met je vloot.** Ligt je vloot er ook, dan vechten ze samen en verdeel jij de schade over beide. Het verdedigingswerk telt niet mee voor de 3 schepen in een vloot. Trekt je vloot terug, dan vecht het verdedigingswerk alleen door.
-- **Vast.** Het kan niet bewegen, niet terugtrekken en geen tech dragen. Je upgrades voor vloten gelden er niet voor. Het telt niet als vloot en niet mee voor je vlootlimiet.
+- **Meenemen.** Een schip draagt het **in plaats van een technologiefiche** (§10), met dezelfde regels: je legt het op een schip als dat op het grid komt, een schip draagt één tech óf één verdedigingswerk, en ongebruikt blijft het op het schip liggen. Onderweg doet het niets. Sneuvelt het schip, dan ben je het kwijt.
+- **Plaatsen.** Je zet het neer op het hemellichaam in laag 2 of 3 waar het schip ligt: bij je inname in statusfase stap 4, of later in je beurt als jouw familiefiche er al ligt. Dat is gratis. Het schip kan daarna weer een tech dragen. Hooguit één per hemellichaam en twee geplaatst per familie. Niet in de Dokring en niet op een Safe Haven.
+- **Vechten.** Eindigt een vloot van een ander haar beweging daar, dan volgt een gevecht volgens de gewone regels (zie Gevechten), ook als jouw vloot er niet ligt. Het verdedigingswerk doet 1 schade en gaat kapot bij 3 schade. Voor de aanvaller telt het als een schip dat hij kan doden. Een ander kan het hemellichaam pas innemen als het verdedigingswerk kapot is.
+- **Samen met je vloot.** Ligt je vloot er ook, dan vechten ze samen en verdeel jij de schade over beide. Trekt je vloot terug, dan vecht het verdedigingswerk alleen door.
+- **Vast.** Eenmaal geplaatst kan het niet meer weg en niet terugtrekken. Upgrades en techs voor vloten en schepen gelden er niet voor. Het telt niet mee voor de 3 schepen in een vloot en niet voor je vlootlimiet.
 - **Geen blokkade.** Anderen mogen er langs vliegen als er geen vloot ligt.
 - **Niet te bedekken.** Een effect dat een kaart of piratenschip op een vakje zonder vloot legt, mag dit vakje niet kiezen.
-- **Wanneer het weggaat.** Het blijft liggen, ook in de volgende generaties, tot het in een gevecht kapotgaat. Schade verdwijnt in stap 9, zoals bij schepen.
+- **Wanneer het weggaat.** Het blijft staan, ook in de volgende generaties, tot het in een gevecht kapotgaat. Dan gaat het terug naar de voorraad. Schade verdwijnt in stap 9, zoals bij schepen.
 
 ## Safe Haven
 
