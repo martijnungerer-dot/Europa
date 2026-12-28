@@ -82,6 +82,11 @@ export const magLos = (vak: number | null) => vak === null || laagVan(vak) === 1
 const andereVloten = (vloten: Vloot[], vloot: Vloot, vak: number | null) =>
   vloten.filter((v) => v.id !== vloot.id && v.eigenaar === vloot.eigenaar && v.vak === vak);
 
+/** Gaat een hele vloot op in een andere, dan gaat haar bonus van Loodsen mee. TESTAANNAME (README, vraag 48). */
+function neemLoodsen(vloot: Vloot, ander: Vloot): void {
+  if (ander.loodsen) vloot.loodsen = (vloot.loodsen ?? 0) + ander.loodsen;
+}
+
 const telSchepen = (vloten: Vloot[]) => vloten.reduce((n, v) => n + v.schepen.length, 0);
 
 /** Past deze vloot op dit vakje, samen met de eigen schepen die er al liggen? */
@@ -93,6 +98,7 @@ export function voegSamen(tafel: Tafel, vloot: Vloot, ander: Vloot): void {
   vloot.schepen.push(...ander.schepen);
   vloot.aankomst = Math.min(vloot.aankomst, ander.aankomst);
   vloot.extra &&= ander.extra;
+  neemLoodsen(vloot, ander);
   verwijderVloot(tafel, ander.id);
 }
 
@@ -131,11 +137,16 @@ export function deelIn(vloten: Vloot[], vloot: Vloot, mee: string[], id: () => s
     vloot.extra &&= v.extra;
     v.schepen = v.schepen.filter((x) => !mee.includes(x.id));
     // Gaat een hele vloot mee, dan telt voor de claim wie er het eerst lag, net als bij `voegSamen`.
-    if (v.schepen.length === 0) aankomst = Math.min(aankomst, v.aankomst);
+    if (v.schepen.length > 0) continue;
+    aankomst = Math.min(aankomst, v.aankomst);
+    neemLoodsen(vloot, v);
   }
   const rest = magLos(vloot.vak) ? undefined : hier.find((v) => v.schepen.length > 0);
   if (rest) rest.schepen = [...rest.schepen, ...blijft];
-  else if (blijft.length > 0) vloten = [...vloten, { ...vloot, id: id(), extra: false, schepen: blijft }];
+  else if (blijft.length > 0) {
+    const { loodsen, ...basis } = vloot;
+    vloten = [...vloten, { ...basis, id: id(), extra: false, schepen: blijft }];
+  }
   vloot.aankomst = aankomst;
   return vloten.filter((v) => !hier.includes(v) || v.schepen.length > 0);
 }

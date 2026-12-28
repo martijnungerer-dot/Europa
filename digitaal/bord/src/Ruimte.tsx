@@ -4,7 +4,7 @@ import type { Vloot } from "../../motor/src/index.ts";
 import { achter } from "./beelden.ts";
 import { HUIS, inhoud, rijen } from "./spel.ts";
 import { Icoon, kanHier, Kop, Merk, useBlad } from "./Deel.tsx";
-import { beginReis, eindes, schepenHier, stop, tussenstops, wissel, type Beweging, type Reis } from "./reis.ts";
+import { beginReis, bezwaar, eindes, schepenHier, stop, tussenstops, wissel, type Beweging, type Reis } from "./reis.ts";
 import { huis, plaatsnaam, schipkort, zettekst } from "./teksten.ts";
 
 const EINDE = { N: [50, 0], NO: [100, 0], O: [100, 50], ZO: [100, 100], Z: [50, 100], ZW: [0, 100], W: [0, 50], NW: [0, 0] } as const;
@@ -20,6 +20,7 @@ export function Ruimte({ gekozen, kiesVloot }: { gekozen: string | null; kiesVlo
   const vloot = zicht.vloten.find((v) => v.id === gekozen);
   const reis = vloot ? (bezig?.vloot === gekozen ? bezig : beginReis(spel.staat, vloot.id)) : null;
   const bewegingen = reis ? eindes(inhoud, spel.staat, reis) : [];
+  const reden = reis && bezwaar(inhoud, spel.staat, reis);
   const stops = reis ? tussenstops(inhoud, spel.staat, reis) : [];
   const stopkeuze = stopt && stops.length > 0;
   const doelen = new Set<number | "basis">(stopkeuze ? stops : bewegingen.map((z) => z.doel));
@@ -62,7 +63,7 @@ export function Ruimte({ gekozen, kiesVloot }: { gekozen: string | null; kiesVlo
         tabIndex={0}
         className={`vloot ${eigen ? "kan" : ""} ${gekozen === vloot.id ? "gekozen" : ""}`}
         style={{ background: kleur }}
-        title={`${huis(inhoud, vloot.eigenaar)}: ${vloot.schepen.map(schipkort).join(", ") || "leeg"}${eigen ? ". Klik om te bewegen" : ""}`}
+        title={`${huis(inhoud, vloot.eigenaar)}: ${vloot.schepen.map(schipkort).join(", ") || "leeg"}${vloot.loodsen ? `, +${vloot.loodsen} snelheid` : ""}${eigen ? ". Klik om te bewegen" : ""}`}
         onClick={(e) => {
           e.stopPropagation();
           if (eigen && gekozen !== vloot.id) kies(vloot.id);
@@ -98,7 +99,9 @@ export function Ruimte({ gekozen, kiesVloot }: { gekozen: string | null; kiesVlo
             <span><small>{hemel.soort === "safe haven" ? "Safe Haven" : rijen.hemel[kaart!]!.links}</small>{hemel.vp > 0 && <em>{hemel.vp}VP</em>}{bezetter && <i className="stip" style={{ background: HUIS[bezetter]!.kleur }} title={`Bezet door ${huis(inhoud, bezetter)}`} />}</span>
           </span>
         )}
-        <span className="rand">{ingenomen.filter((f) => f !== bezetter).map((f) => <i key={f} className="stip" style={{ background: HUIS[f]!.kleur }} title={`${huis(inhoud, f)} kreeg hier de VP al; telt niet als bezet`} />)}</span>
+        <span className="rand">{ingenomen.filter((f) => f !== bezetter).map((f) => <i key={f} className="stip" style={{ background: HUIS[f]!.kleur }} title={`${huis(inhoud, f)} kreeg hier de VP al; telt niet als bezet`} />)}
+          {zicht.havenrechten.filter((h) => h.vak === vak).map(({ speler }, i) => <i key={`h${i}`} className="havenmarker" style={{ background: HUIS[speler]!.kleur }} title={`Havenrechten: ${huis(inhoud, speler)} krijgt 2 geld als hier een vloot van een ander aankomt`}>2</i>)}
+        </span>
         <Merk plek={`vak:${vak}`} />
         <span className="vloten">{zicht.vloten.filter((v) => v.vak === vak).map(fiche)}</span>
       </div>
@@ -121,7 +124,7 @@ export function Ruimte({ gekozen, kiesVloot }: { gekozen: string | null; kiesVlo
       {reis && (
         <div className="reisbalk">
           {reis.route.length > 0 || reis.hier !== vloot!.vak ? `Bij ${plaatsnaam(inhoud, zicht, reis.hier)}. ` : ""}
-          {stopkeuze ? "Klik het vakje aan waar je onderweg stopt." : reis.mee.length === 0 ? "Kies minstens één schip dat verder vliegt." : "Klik een oplichtend vakje aan om daarheen te gaan."}
+          {stopkeuze ? "Klik het vakje aan waar je onderweg stopt." : reis.mee.length === 0 ? "Kies minstens één schip dat verder vliegt." : bewegingen.length === 0 ? `Zo kun je nergens heen${reden ? `: ${reden[0]!.toLowerCase()}${reden.slice(1)}` : ""}.` : "Klik een oplichtend vakje aan om daarheen te gaan."}
           {schepenHier(spel.staat, reis).length > 1 && (
             <span className="meevliegers">
               Vliegt mee:

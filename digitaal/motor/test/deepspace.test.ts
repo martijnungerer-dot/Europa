@@ -973,3 +973,71 @@ test("§11: een ondergelopen Scheepswerf verkoopt niets, en een schip dat daar l
   s.tegels.find((t) => t.id === "IN-scheepswerf-l1")!.actief = false;
   assert.match(reden(s, { soort: "scheepswerf", speler: HALDEN, vloot: "nieuw", vak: 0, koop: ["2-1"], terug: [] })!, /ondergelopen/);
 });
+
+/** De Nieuwe Vrijhaven als missie, met een Safe Haven in de Dokring en in laag 2. */
+function vrijhaven(): Staat {
+  const s = begin();
+  s.missie.id = "MI-de-nieuwe-vrijhaven";
+  s.grid[0]!.kaart = "HD-05";
+  s.grid[1]!.kaart = "HD-01";
+  sporen(s, HALDEN, 3, 2);
+  return s;
+}
+const versneller = (nummer: number): Zet => ({ soort: "missie-rechts", speler: ORSINI, versneller: nummer });
+/** De beurt gaat naar Halden, zonder de rest van de ronde te spelen. */
+const aanHalden = (s: Staat): Staat => {
+  s.beurt = { speler: HALDEN, hoofdacties: 1, gridacties: 1, snelheid: 0, commando: false };
+  return s;
+};
+
+test("Bijlage B Havenrechten: elke aankomst van een ander geeft 2 geld van de bank, tot en met stap 9", () => {
+  let s = vrijhaven();
+  const havens = s.grid.flatMap((v, i) => (v.kaart && inhoud.hemellichamen.get(v.kaart)!.soort === "safe haven" ? [i] : []));
+  s = doe(s, versneller(0));
+  if (s.vraag) {
+    assert.deepEqual(s.vraag.opties, havens.map((v) => ({ vak: v })));
+    s = antwoord(s, { vak: 0 });
+  }
+  assert.deepEqual(s.havenrechten, [{ vak: 0, speler: ORSINI }]);
+  const eigen = vloot(s, ORSINI, null, "2-1");
+  const { geld } = s.families[ORSINI]!;
+  assert.equal(ga(structuredClone(s), eigen, 0).families[ORSINI]!.geld, geld, "niet voor een eigen vloot");
+  const een = vloot(s, HALDEN, null, "2-1");
+  const twee = vloot(s, HALDEN, null, "2-1");
+  const [pot, halden] = [s.pot, s.families[HALDEN]!.geld];
+  s = ga(aanHalden(s), een, 0);
+  assert.deepEqual([s.families[ORSINI]!.geld, s.families[HALDEN]!.geld, s.pot], [geld + 2, halden, pot]);
+  s = ga(aanHalden(s), twee, 0);
+  assert.equal(s.families[ORSINI]!.geld, geld + 2, "daar lag al een eigen vloot van Halden");
+  assert.deepEqual(volgendeGeneratie(s).havenrechten, []);
+});
+
+test("Bijlage B Havenrechten: alleen te koop als er een Safe Haven ligt", () => {
+  const s = vrijhaven();
+  for (const v of s.grid) if (v.kaart && inhoud.hemellichamen.get(v.kaart)!.soort === "safe haven") v.kaart = "HD-01";
+  assert.match(reden(s, versneller(0))!, /Safe Haven/);
+});
+
+test("Bijlage B Loodsen: één eigen vloot heeft deze generatie +1 snelheid, bovenop andere bonussen", () => {
+  let s = vrijhaven();
+  assert.match(reden(s, versneller(1))!, /vloot/);
+  sporen(s, ORSINI, 3, 4, 6);
+  leg(s, vak(2, 1), "H2-01");
+  const een = vloot(s, ORSINI, null, "2-1", "1-2");
+  const twee = vloot(s, ORSINI, null, "2-1");
+  s = doe(s, versneller(1));
+  assert.deepEqual(s.vraag!.opties, [een, twee]);
+  s = antwoord(s, een);
+  assert.equal(beweegReden(s, een, vak(2, 1)), null);
+  assert.match(beweegReden(s, twee, vak(2, 1))!, /1 stap/);
+  s.snelheid = 1;
+  assert.equal(beweegReden(s, twee, vak(2, 1)), null);
+  // Splitst de vloot, dan gaat de bonus mee met het deel dat vertrekt.
+  const mee = [van(s, een)!.schepen[0]!.id];
+  const na = doe(s, { soort: "beweeg", speler: ORSINI, vloot: een, doel: 1, route: [{ vak: null, mee }] });
+  assert.deepEqual(na.vloten.filter((v) => v.loodsen).map((v) => v.id), [een]);
+  // Gaan twee vloten samen, dan houdt de nieuwe vloot de bonus.
+  const samen = doe(s, { soort: "beweeg", speler: ORSINI, vloot: twee, doel: 1, route: [{ vak: null, mee: [...van(s, twee)!.schepen, ...van(s, een)!.schepen].map((x) => x.id) }] });
+  assert.deepEqual(samen.vloten.filter((v) => v.loodsen).map((v) => v.id), [twee]);
+  assert.ok(volgendeGeneratie(na).vloten.every((v) => !v.loodsen));
+});

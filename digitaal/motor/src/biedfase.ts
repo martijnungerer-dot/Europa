@@ -1,6 +1,6 @@
 import { koopbareTegels, MAX_AANSCHAF } from "./aanschaf.ts";
 import { bezet, bordregel, heropener, isDicht, legBlokje, weigerBlokje, weigerTegel } from "./bordpersonages.ts";
-import { bestemmingen, beweeg, magEindigen, reishulp, verbruikFiche, vertrekgroepen, viaVan, vlootsnelheid, weigerIndeling } from "./deepspace.ts";
+import { bestemmingen, beweeg, magEindigen, reishulp, safeHavens, verbruikFiche, vertrekgroepen, viaVan, vlootsnelheid, weigerIndeling } from "./deepspace.ts";
 import {
   bereik, DOKRING, laagVan, magLos, maakSchip, maakVloot, MAX_SCHEPEN, reach, VAKKEN, vlotenVan, vlootlimiet, vlootVan,
 } from "./grid.ts";
@@ -105,8 +105,8 @@ const eigenVloot = (tafel: Tafel, speler: string, id: string) => {
 };
 const inDokring = (vloot: Vloot) => vloot.vak !== null && laagVan(vloot.vak) === 1;
 /** De snelheid in deze gridactie, met de Prospecteerders, het familiebord en de Smokkelaarsloods. */
-export const gridsnelheid = (tafel: Tafel, speler: string) =>
-  vlootsnelheid(tafel, speler) + tafel.staat.beurt!.snelheid + wachtend(tafel, speler, "grid-sneller").length;
+export const gridsnelheid = (tafel: Tafel, vloot: Vloot) =>
+  vlootsnelheid(tafel, vloot) + tafel.staat.beurt!.snelheid + wachtend(tafel, vloot.eigenaar!, "grid-sneller").length;
 const moetOpenBieden = (tafel: Tafel, speler: string) => wachtend(tafel, speler, "bod-open").length > 0;
 const heeftSnelheidsbord = (tafel: Tafel, speler: string) => tafel.inhoud.families.find((f) => f.id === speler)!.snelheid;
 
@@ -335,6 +335,8 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       return (
         genoeg(tafel.familie(speler).geld, keuze.prijs, "geld") ??
         (keuze.stap === "bouwploeg" ? weigerBouwploeg(tafel, speler, keuze.prijs) : null) ??
+        (keuze.stap === "havenrechten" && safeHavens(tafel).length === 0 ? "Er ligt geen Safe Haven op het grid" : null) ??
+        (keuze.stap === "loodsen" && vlotenVan(tafel, speler).length === 0 ? "Je hebt geen vloot" : null) ??
         (keuze.opbrengst || keuze.stap ? null : "De motor kan het effect van deze versneller nog niet uitvoeren")
       );
     },
@@ -581,7 +583,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
           const schepen = vloot.schepen.filter((x) => mee.includes(x.id));
           return deelverzamelingen(schepen.filter((x) => heeftReisfiche(tafel, x)).map((x) => x.id)).flatMap((fiches) => {
             // Van een deel van de vloot staan alleen de vakjes erbij die ze kan bereiken.
-            const doelen = i === 0 ? (["basis", ...Array(VAKKEN).keys()] as const) : bestemmingen(tafel, vloot, gridsnelheid(tafel, speler), reishulp(tafel, { ...vloot, schepen }, fiches));
+            const doelen = i === 0 ? (["basis", ...Array(VAKKEN).keys()] as const) : bestemmingen(tafel, vloot, gridsnelheid(tafel, vloot), reishulp(tafel, { ...vloot, schepen }, fiches));
             return doelen.flatMap((doel) =>
               [undefined, ...eigenVlotenOp(tafel, speler, vloot, doel)].map((bij) => ({
                 soort: "beweeg" as const, speler, vloot: vloot.id, doel,
@@ -612,7 +614,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       if (!inzet.every((schip) => schip && heeftReisfiche(tafel, schip))) return "Dit schip heeft geen technologiefiche voor een beweging";
       const stuwers = fiches.filter((_, i) => ficheVan(tafel, inzet[i]!)!.actie === "stuwers");
       if (stuwers.length > 1) return "Eén keer RCS Stuwers per beweging is genoeg";
-      const stappen = gridsnelheid(tafel, speler);
+      const stappen = gridsnelheid(tafel, vloot);
       const hulp = (met: string[]) => reishulp(tafel, { ...vloot, schepen: mee }, met);
       const zonderLoods = (met: string[]) => bereik(tafel, vloot, stappen, hulp(met), via).has(doel);
       // Lukt het met deze fiches alleen, dan mag je zo de Smokkelaarsloods sparen.
@@ -625,7 +627,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     voer(tafel, { speler, vloot: id, doel, fiches = [], route = [], bij }) {
       const beurt = tafel.staat.beurt!;
       const vloot = eigenVloot(tafel, speler, id)!;
-      const snelheid = gridsnelheid(tafel, speler);
+      const snelheid = gridsnelheid(tafel, vloot);
       const mee = vertrekkers(tafel, vloot, route);
       const hulp = reishulp(tafel, { ...vloot, schepen: mee }, fiches);
       for (const schip of mee) if (fiches.includes(schip.id)) verbruikFiche(tafel, speler, schip);

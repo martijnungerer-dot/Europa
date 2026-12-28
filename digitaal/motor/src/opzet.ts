@@ -126,6 +126,7 @@ export function zetOp(inhoud: Inhoud, opties: Spelopties): Tafel {
     onderhoudsverlaging: 0,
     populatieGratis: false,
     snelheid: 0,
+    havenrechten: [],
     zonnevlam: null,
     noodtoestand: false,
     tijdlijn: [],

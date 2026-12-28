@@ -311,6 +311,7 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"]):
             {rij ? <><Regel kop="Opbrengst">{rij.links}</Regel><Regel kop="VP">{rij.vp}</Regel><Regel kop="Voor de pot">{rij.rechts === "—" ? "" : rij.rechts}</Regel></> : <p className="zacht">Hier ligt nog niets.</p>}
             {bezetter && <Regel kop="Bezet door">{huis(inhoud, bezetter)}</Regel>}
             {aanDeRand.length > 0 && <Regel kop="Fiche aan de rand">{aanDeRand.map((f) => huis(inhoud, f)).join(", ")} (kreeg de VP al)</Regel>}
+            {zicht.havenrechten.filter((h) => h.vak === vak).map(({ speler }, i) => <Regel key={i} kop="Havenrechten">{huis(inhoud, speler)} krijgt 2 geld van de bank als hier een vloot van een ander aankomt</Regel>)}
             {zicht.vloten.filter((v) => v.vak === vak).map((v) => <Regel key={v.id} kop={huis(inhoud, v.eigenaar)}>{v.schepen.map(schipkort).join(", ")}</Regel>)}
           </>
         ),
@@ -323,6 +324,7 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"]):
         tint: vloot?.eigenaar ? HUIS[vloot.eigenaar]!.kleur : "#444",
         inhoud: (
           <ul>
+            {vloot?.loodsen && <li>Loodsen: +{vloot.loodsen} snelheid deze generatie</li>}
             {vloot?.schepen.map((s) => (
               <li key={s.id}>Aanval {s.aanval}, verdediging {s.verdediging}{s.schade > 0 && `, ${s.schade} schade`}{s.fiche && ` · ${inhoud.techniek.get(s.fiche)!.tekst}`}{s.drone && " · drone"}</li>
             ))}

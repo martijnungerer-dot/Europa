@@ -148,7 +148,7 @@ export const EVENTSTAPPEN: { [D in Eventstap]: Afhandeling<StapVan<D>> } = {
   },
   "jupiter-vloot": {
     voer(tafel, { speler }) {
-      const opties = vlotenVan(tafel, speler).filter((v) => reiskeuzes(tafel, v, vlootsnelheid(tafel, speler)).length > 0).map((v) => v.id);
+      const opties = vlotenVan(tafel, speler).filter((v) => reiskeuzes(tafel, v, vlootsnelheid(tafel, v)).length > 0).map((v) => v.id);
       return { speler, tekst: "Welke vloot beweeg je gratis?", opties: [NIET, ...opties] };
     },
     antwoord(tafel, { speler }, keuze) {
@@ -159,11 +159,12 @@ export const EVENTSTAPPEN: { [D in Eventstap]: Afhandeling<StapVan<D>> } = {
     voer: (tafel, { speler, vloot }) => ({
       speler,
       tekst: "Waar gaat je vloot heen?",
-      opties: reiskeuzes(tafel, vlootVan(tafel, vloot)!, vlootsnelheid(tafel, speler)),
+      opties: reiskeuzes(tafel, vlootVan(tafel, vloot)!, vlootsnelheid(tafel, vlootVan(tafel, vloot)!)),
     }),
-    antwoord(tafel, { speler, vloot }, keuze) {
-      const snelheid = vlootsnelheid(tafel, speler);
-      reisDoor(tafel, vlootVan(tafel, vloot)!, keuze, snelheid, snelheid);
+    antwoord(tafel, { vloot: id }, keuze) {
+      const vloot = vlootVan(tafel, id)!;
+      const snelheid = vlootsnelheid(tafel, vloot);
+      reisDoor(tafel, vloot, keuze, snelheid, snelheid);
     },
   },
   meteoor: {

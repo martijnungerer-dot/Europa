@@ -620,6 +620,8 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       s.onderhoudsverlaging = 0;
       s.populatieGratis = false;
       s.snelheid = 0;
+      s.havenrechten = [];
+      for (const vloot of s.vloten) delete vloot.loodsen;
       s.generatie += 1;
       s.ronde = 0;
       s.fase = "voorbereiding";
@@ -776,9 +778,9 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       tekst: "Naar welk vakje gaat je vloot?",
       opties: sluisdoelen(tafel, vlootVan(tafel, vloot)!).map((vak) => ({ vak })),
     }),
-    antwoord(tafel, { speler, vloot }, keuze) {
+    antwoord(tafel, { vloot }, keuze) {
       const zij = vlootVan(tafel, vloot)!;
-      zet(tafel, zij, (keuze as { vak: number }).vak, 0, vlootsnelheid(tafel, speler), zij.vak);
+      zet(tafel, zij, (keuze as { vak: number }).vak, 0, vlootsnelheid(tafel, zij), zij.vak);
     },
   },
   "herstel-of-materialen": {

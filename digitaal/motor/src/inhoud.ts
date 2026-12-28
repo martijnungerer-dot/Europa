@@ -49,13 +49,15 @@ export interface Event {
   plaatser: Baat[] | null;
 }
 
+export type Versnellerstap = "bouwploeg" | "havenrechten" | "loodsen";
+
 export interface Versneller {
   naam: string;
   prijs: number;
   effecttekst: string;
   opbrengst: Baat[] | null;
   /** Een versneller die een vraag stelt in plaats van iets te geven. */
-  stap: "bouwploeg" | null;
+  stap: Versnellerstap | null;
 }
 
 export interface Missie {
@@ -233,8 +235,10 @@ function leesEvent(rij: Rij): Event {
 }
 
 /** Versnellers en resultaten die niet als opbrengst te lezen zijn, letterlijk uit `data/`. */
-const VERSNELLERSTAP: Record<string, "bouwploeg"> = {
+const VERSNELLERSTAP: Record<string, Versnellerstap> = {
   "koop direct een infrastructuurtegel volgens de gewone regels": "bouwploeg",
+  "leg een marker op een Safe Haven; komt daar deze generatie een vloot van een ander aan, dan krijg jij 2 geld van de bank": "havenrechten",
+  "één van je vloten heeft deze generatie +1 snelheid": "loodsen",
 };
 const MISSIERESULTAAT: Record<string, "missie-tegel" | "missie-haven"> = {
   "De eerste bijdrager legt een P-tegel naar keuze op het bord, van hooguit level 3 en niet hoger dan de generatie. Geen tokens.": "missie-tegel",

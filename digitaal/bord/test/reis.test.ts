@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Partij, type Staat } from "../../motor/src/index.ts";
-import { beginReis, eindes, schepenHier, stop, tussenstops, wissel } from "../src/reis.ts";
+import { beginReis, bezwaar, eindes, schepenHier, stop, tussenstops, wissel } from "../src/reis.ts";
 import { zettekst } from "../src/teksten.ts";
 import { dobbel, motor } from "./hulp.ts";
 
@@ -38,6 +38,16 @@ test("een deel van de vloot vertrekt, de rest blijft liggen", () => {
   assert.deepEqual(zet.route, [{ vak: 1, mee: ["A"] }]);
   const na = motor.doe(s, zet).staat;
   assert.deepEqual(na.vloten.map((v) => [v.vak, v.schepen.map((x) => x.id).sort()]), [[4, ["A", "D"]], [1, ["B", "C"]]]);
+});
+
+test("splitsen boven de vlootlimiet kan nergens heen, met de reden", () => {
+  const { s, speler } = stand();
+  Object.assign(s.families[speler]!.sporen, { D: 2, I: 0 });
+  s.vloten.pop();
+  const reis = wissel(beginReis(s, "V1"), "A");
+  assert.deepEqual(eindes(inhoud, s, reis), []);
+  assert.equal(bezwaar(inhoud, s, reis), "Je mag 1 vloot hebben");
+  assert.equal(bezwaar(inhoud, s, beginReis(s, "V1")), null);
 });
 
 test("onderweg oppikken: na een tussenstop vliegen de schepen die daar lagen mee", () => {

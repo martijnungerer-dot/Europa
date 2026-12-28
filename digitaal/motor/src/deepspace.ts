@@ -11,8 +11,10 @@ import { ficheVan, som } from "./techniek.ts";
 import { HANDLIMIET, type Tafel } from "./tafel.ts";
 
 const BASISSNELHEID = 1;
+const HAVENGELD = 2;
 /** De snelheid zonder de bonus van één gridactie (§11). */
-export const vlootsnelheid = (tafel: Tafel, speler: string | null) => BASISSNELHEID + tafel.staat.snelheid + som(tafel, speler, "snelheid");
+export const vlootsnelheid = (tafel: Tafel, { eigenaar, loodsen = 0 }: Vloot) => BASISSNELHEID + tafel.staat.snelheid + loodsen + som(tafel, eigenaar, "snelheid");
+export const safeHavens = (tafel: Tafel): number[] => [...tafel.staat.grid.keys()].filter((vak) => isSafeHaven(tafel, vak));
 
 /** Wat deze vloot tijdens deze beweging extra kan door de fiches die ze inzet (§10). */
 export function reishulp(tafel: Tafel, vloot: Vloot, fiches: string[] = []): Reishulp {
@@ -194,7 +196,7 @@ function begintGevecht(tafel: Tafel, aanvaller: Vloot, verdediger: Vloot, vandaa
     aanvaller: aanvaller.id,
     verdediger: verdediger.id,
     vandaan,
-    terug: { aanvaller: terug, verdediger: vlootsnelheid(tafel, verdediger.eigenaar) },
+    terug: { aanvaller: terug, verdediger: vlootsnelheid(tafel, verdediger) },
     extra: { aanvaller: 0, verdediger: 0 },
     schild: [],
     dekking: { aanvaller: 0, verdediger: 0 },
@@ -316,6 +318,9 @@ function naarWerf(tafel: Tafel, speler: string, schepen: Schip[]): void {
 
 /** Komt een vloot aan op een Safe Haven waar nog geen eigen vloot lag (`samen` bij de aankomst), dan krijgt de speler een extra hoofdactie (§11). */
 function safeHavenActie(tafel: Tafel, vloot: Vloot): void {
+  for (const { vak, speler } of tafel.staat.havenrechten) {
+    if (vak === vloot.vak && speler !== vloot.eigenaar) tafel.geef(speler, [{ soort: "geld", aantal: HAVENGELD }], "Havenrechten");
+  }
   const { beurt } = tafel.staat;
   // TESTAANNAME: een gratis beweging buiten een beurt geeft geen extra hoofdactie (README, vraag 47).
   if (!beurt) return;
@@ -388,7 +393,7 @@ function claimLaag(tafel: Tafel, plek: number): void {
 }
 
 type Ruimtestap =
-  | "aankomst" | "ontdek" | "uitwijk" | "leg-kaart" | "gevechtsronde" | "gevechtsinzet" | "treffen" | "commando" | "schade" | "ronde-einde" | "terugtocht" | "doorbraak" | "schip" | "evacuatie" | "berging"
+  | "havenrechten" | "loodsen" | "aankomst" | "ontdek" | "uitwijk" | "leg-kaart" | "gevechtsronde" | "gevechtsinzet" | "treffen" | "commando" | "schade" | "ronde-einde" | "terugtocht" | "doorbraak" | "schip" | "evacuatie" | "berging"
   | "verkenning" | "vloot-weg" | "deep-space" | "terugkeer";
 
 export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
@@ -443,6 +448,22 @@ export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
       return { speler: vloot.eigenaar!, tekst: "Hier is geen hemellichaam. Naar welk vakje ernaast gaat je vloot?", opties: doelen.map((vak) => ({ vak: vak as number })) };
     },
     antwoord: (tafel, { vloot, vandaan, snelheid }, keuze) => zet(tafel, vlootVan(tafel, vloot)!, vakVan(keuze), 0, snelheid, vandaan),
+  },
+  havenrechten: {
+    voer: (tafel, { speler }) => ({ speler, tekst: "Op welke Safe Haven leg je de marker van Havenrechten?", opties: safeHavens(tafel).map((vak) => ({ vak })) }),
+    antwoord(tafel, { speler }, keuze) {
+      const vak = vakVan(keuze);
+      tafel.staat.havenrechten.push({ vak, speler });
+      tafel.meld("missie", `${tafel.huis(speler)} legt een marker op ${kaartOp(tafel, vak)!.naam}`, speler);
+    },
+  },
+  loodsen: {
+    voer: (tafel, { speler }) => ({ speler, tekst: "Welke vloot krijgt deze generatie +1 snelheid?", opties: vlotenVan(tafel, speler).map((v) => v.id) }),
+    antwoord(tafel, { speler }, keuze) {
+      const vloot = vlootVan(tafel, keuze as string)!;
+      vloot.loodsen = (vloot.loodsen ?? 0) + 1;
+      tafel.meld("missie", `Een vloot van ${tafel.huis(speler)} heeft deze generatie +1 snelheid`, speler);
+    },
   },
   "leg-kaart": {
     voer(tafel, { speler, kaart }) {
@@ -610,14 +631,14 @@ export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
     voer(tafel, { vloot: id }) {
       const vloot = vlootVan(tafel, id);
       if (!vloot || !tafel.staat.beurt || tafel.staat.beurt.commando || som(tafel, vloot.eigenaar, "naWinst") === 0) return;
-      const opties = [BLIJF, ...reiskeuzes(tafel, vloot, vlootsnelheid(tafel, vloot.eigenaar))];
+      const opties = [BLIJF, ...reiskeuzes(tafel, vloot, vlootsnelheid(tafel, vloot))];
       return { speler: vloot.eigenaar!, tekst: "Doe je met deze vloot een extra beweging?", opties };
     },
     antwoord(tafel, { vloot: id }, keuze) {
       if (keuze === BLIJF) return;
       tafel.staat.beurt!.commando = true;
       const vloot = vlootVan(tafel, id)!;
-      const snelheid = vlootsnelheid(tafel, vloot.eigenaar);
+      const snelheid = vlootsnelheid(tafel, vloot);
       reisDoor(tafel, vloot, keuze, snelheid, snelheid);
     },
   },

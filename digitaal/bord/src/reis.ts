@@ -1,5 +1,5 @@
 import { gridsnelheid, weigerBeurtzet } from "../../motor/src/biedfase.ts";
-import { bestemmingen, viaVan } from "../../motor/src/deepspace.ts";
+import { bestemmingen, viaVan, weigerIndeling } from "../../motor/src/deepspace.ts";
 import { kaartOp, magLos, tegenstanderOp, VAKKEN } from "../../motor/src/grid.ts";
 import type { Inhoud, Schip, Staat, Zet } from "../../motor/src/index.ts";
 import type { Tussenstop } from "../../motor/src/staat.ts";
@@ -68,13 +68,19 @@ export function eindes(inhoud: Inhoud, staat: Staat, reis: Reis): Beweging[] {
   }).filter((zet) => weigerBeurtzet(tafel, zet) === null);
 }
 
+/** Waarom deze indeling van je schepen niet mag, bijvoorbeeld door de vlootlimiet, of null. */
+export function bezwaar(inhoud: Inhoud, staat: Staat, reis: Reis): string | null {
+  const vloot = vlootVan(staat, reis.vloot);
+  return vloot && reis.mee.length > 0 ? weigerIndeling(new Tafel(staat, inhoud), vloot, "basis", routeVan(reis)) : null;
+}
+
 /** De vakjes waar deze vloot onderweg schepen kan achterlaten of oppikken en daarna nog verder kan. */
 export function tussenstops(inhoud: Inhoud, staat: Staat, reis: Reis): number[] {
   const vloot = vlootVan(staat, reis.vloot);
   if (!vloot || !staat.beurt || staat.beurt.gridacties < 1 || reis.mee.length === 0) return [];
   const tafel = new Tafel(staat, inhoud);
   const route = routeVan(reis);
-  return bestemmingen(tafel, vloot, gridsnelheid(tafel, vloot.eigenaar!) - 1, undefined, viaVan(vloot, route)).filter((vak): vak is number => {
+  return bestemmingen(tafel, vloot, gridsnelheid(tafel, vloot) - 1, undefined, viaVan(vloot, route)).filter((vak): vak is number => {
     if (vak === "basis" || vak === reis.hier || tegenstanderOp(tafel, vak, vloot.eigenaar)) return false;
     const ligtEr = staat.vloten.some((v) => v.id !== vloot.id && v.eigenaar === vloot.eigenaar && v.vak === vak);
     return ligtEr || (reis.mee.length > 1 && kaartOp(tafel, vak) !== null);

@@ -152,6 +152,8 @@ export interface Vloot {
   tot: number | null;
   /** Door een kaart of tegel geplaatst; mag boven de vlootlimiet blijven staan. */
   extra: boolean;
+  /** Loodsen: zoveel extra snelheid deze generatie. */
+  loodsen?: number;
   schepen: Schip[];
 }
 
@@ -288,7 +290,7 @@ export type Stap =
   | { doe: "scheur"; aantal: number; gekozen: string[] }
   | { doe: "redden"; tegel: string; nodig: number; wachtend: string[] }
   | { doe: "gratis-herstel"; aantal: number }
-  | { doe: "bouwploeg" | "missie-tegel" | "missie-haven"; speler: string }
+  | { doe: "bouwploeg" | "havenrechten" | "loodsen" | "missie-tegel" | "missie-haven"; speler: string }
   /** `samen`: er lag al een eigen vloot, dus een Safe Haven geeft geen extra hoofdactie. */
   | ({ doe: "aankomst"; samen?: boolean } & Reis)
   | ({ doe: "uitwijk" } & Reis)
@@ -377,6 +379,8 @@ export interface Staat {
   populatieGratis: boolean;
   /** De Grote Sluis: extra snelheid voor alle vloten in deze generatie. */
   snelheid: number;
+  /** Havenrechten: wie deze generatie geld krijgt als een ander op dit vakje aankomt. */
+  havenrechten: { vak: number; speler: string }[];
   /** De Grote Zonnevlam: `komt` tot de volgende ronde begint, dan `nu`. */
   zonnevlam: "komt" | "nu" | null;
   noodtoestand: boolean;
