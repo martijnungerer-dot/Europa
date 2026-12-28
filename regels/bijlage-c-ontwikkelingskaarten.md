@@ -135,7 +135,7 @@ GEWIJZIGD (27-12-2026) — TESTBASELINE. De kaart zegt alleen wat je plaatst; de
 
 Noodschild en Richtlaser zijn niet te koop. Ze volgen de regels voor technologiefiches (§10): hooguit één per schip en weg na gebruik. Heb je geen schip zonder tech, dan mis je het fiche.
 
-Veteraan Kade (besloten 27-12-2026): je haalt het schip weg vóór stap 4 van de gevechtsronde (§11), dus vóór het verdelen van de schade. Schade die al op het schip lag, blijft liggen. De Zwarte Kaper en Kolonel Reyk hebben hetzelfde effect; hun prijs verschilt (8 en 5).
+Veteraan Kade (besloten 27-12-2026): je haalt het schip weg vóór stap 4 van de gevechtsronde (§11), dus vóór het verdelen van de schade. Het moet een schip uit dit gevecht zijn, en zijn aanval telt deze ronde nog mee (besloten 28-12-2026). Schade die al op het schip lag, blijft liggen. De Zwarte Kaper en Kolonel Reyk hebben hetzelfde effect; hun prijs verschilt (8 en 5).
 
 **De cast: wat gebeurt er als niemand hen koopt**
 

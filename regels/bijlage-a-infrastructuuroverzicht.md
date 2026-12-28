@@ -146,7 +146,7 @@ Categoriekleuren: **Combat** **Economisch** **Manipulatie (concepten)** **Popula
 
 | **Naam**              | **Voorwaarde** | **Systeembreed effect**                                                                                                            | **Persoonlijke winst**                                                                                        |
 |-----------------------|----------------|------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|
-| **Pompstation**       | T ≥ 1          | Kies 1 infrastructuurtegel; kan deze generatie niet onderlopen.                                                                    | Voer direct gratis de actie van die tegel uit.                                                                |
+| **Pompstation**       | T ≥ 1          | Kies 1 andere tegel dan de Scheepswerf; kan deze generatie niet onderlopen.                                                                    | Voer direct gratis de actie van die tegel uit.                                                                |
 | **Diepteboorstation** | T ≥ 1, D ≥ 1   | Kies een laagdeck (laag ≤ jouw Reach); het gekozen hemellichaam komt op een leeg vakje naar keuze in die laag. Ligt het maximum van die laag er al, leg de kaart dan over een hemellichaam in die laag waar geen vloot staat; de oude kaart gaat uit het spel. Kan ook dat niet, dan mag je deze laag niet kiezen. | Activering: 1 P en een hoofdactie. Trek 2 kaarten van het gekozen laagdeck en kies er 1 (twee non-kaarten: trek opnieuw 2). Neem één schip uit een vloot in de basis; het staat als eigen vloot direct op dat hemellichaam, buiten de beweging om en niet blokkeerbaar, ook boven je vlootlimiet (daarna §11, schepen boven de limiet). |
 
 **Standaard actietegel Level 1 (altijd in het spel)**
@@ -247,7 +247,7 @@ Categoriekleuren: **Combat** **Economisch** **Manipulatie (concepten)** **Popula
 <td>—</td>
 <td>—</td>
 <td><p>Signaalonderschepping</p>
-<p>Bekijk de gesloten biedingen van 1 tegenstander op 1 factie (einde biedfase)</p>
+<p>1× per generatie in je eigen beurt: bekijk de gesloten biedingen van 1 tegenstander op 1 factie</p>
 <p><em>16 geld</em></p></td>
 </tr>
 </tbody>

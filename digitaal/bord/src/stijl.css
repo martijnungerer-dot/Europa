@@ -76,6 +76,9 @@ i, em { font-style: normal; }
 .events button span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .events button b { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: rgba(0, 0, 0, .5); }
 .events .nu { background: linear-gradient(180deg, #8a651a, #4f380b); border-color: var(--koper-licht); color: #fff; }
+.werken { height: 100%; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 10px; border-radius: 8px; border: 1px solid rgba(110, 200, 150, .45); background: linear-gradient(180deg, rgba(28, 74, 54, .9), rgba(12, 38, 28, .95)); color: #cfe9da; font-size: 12px; white-space: nowrap; }
+.werken b { font-size: 13px; color: #fff; }
+.werken .prijs { padding: 1px 6px; border-radius: 6px; background: rgba(0, 0, 0, .4); }
 .pot { height: 100%; padding: 0 12px; border-radius: 8px; background: var(--goud); color: #3a2903; font-weight: 700; } .pot b { font-size: 16px; }
 .markt { flex: 1.15; min-height: 118px; display: flex; flex-direction: column; }
 .lijn { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, .55fr)) repeat(6, minmax(0, 1fr)); gap: 8px; }

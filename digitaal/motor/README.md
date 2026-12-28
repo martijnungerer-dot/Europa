@@ -52,7 +52,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 ## Wat nog niet werkt
 
 - **Deep Space, de rest** (§11): ruilen op een Safe Haven en factiegebonden verval ("1 minder goed", de motor meldt het als `open-effect`).
-- **Signaalonderschepping en Juridisch Vetorecht** (enginekaarten, §10): zie vraag 27; het vetorecht hoort bij de wetten.
+- **Juridisch Vetorecht** (enginekaart, §10): hoort bij de wetten.
 - **Wetten** (§19): de varianten staan alleen als tekst in de regels, niet in `data/`.
 - **Personages.** Magistraat Corwin wacht op de nieuwe wetregels, zowel bij kopen als bij verval. Zeven andere koopeffecten zitten er nog niet in: Tinkerer, Vashti, Renn, Baret, Marktspeculant, Vance en Dahl.
 - **Kaartteksten.** Eenvoudige teksten ("+2 invloed", "Verlies 2 geld aan…") leest de motor zelf uit `data/`. Bijzondere teksten staan letterlijk in `src/personages.ts` en `src/techniek.ts`. Verandert zo'n tekst in `data/`, dan kent de motor hem niet meer en meldt een test dat. Van de versnellers werken er 8 van de 12, van de eventkaarten 26 van de 38.
@@ -64,7 +64,7 @@ De motor doet nooit alsof: een kaart of versneller waarvan hij het effect niet k
 
 ## Vragen voor Martijn
 
-Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze; dat is geen besluit. Vraag 3, 11, 15, 25, 33 en 36 zijn beantwoord en staan nu in §11, §14 en Bijlage C.
+Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze; dat is geen besluit. Vraag 3, 11, 15, 23, 25, 26, 27, 31, 33, 36, 38 en 39 zijn beantwoord en staan nu in §9, §11, §14 en Bijlage A en C.
 
 | Nr. | Vraag | Voorlopig in de motor |
 |---|---|---|
@@ -87,21 +87,15 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 20 | Het Noodprotocol wijst tegels aan, maar alle tegels die nog over zijn, zijn beschermd door het Pompstation (§9, §13). Wat gebeurt er met de rest van het tekort? | Die vervalt |
 | 21 | Wanneer kies je de factie voor het Onderhandelingsmandaat (§10)? | Geheim, aan het einde van de biedfase |
 | 22 | Geldt korting op de Scheepswerf per schip of per aankoop (§10)? | Per aankoop, dus één keer per gridactie |
-| 23 | Het Pompstation geeft de actie van de gekozen tegel. Op de Scheepswerf zijn dat drie gratis schepen (§9). Is dat de bedoeling? Het is erg sterk. | Ja: schepen kosten dan geen geld, materialen of gridactie |
 | 24 | Welke acties mag je met een Incentive vragen, en wanneer in de statusfase is het je beurt om er een te plaatsen (§14)? | Tegel kopen, gebruiken of herstellen, kaart kopen of afkopen, missie links of rechts, open bod van 5, vloot op een vakje; in de statusfase kan het als jij aan de beurt bent bij de aanschaf van tegels (stap 7) |
-| 26 | Wat is een "infrastructuuractivatie" bij Contractarbeiders, Chef-Werktuigbouw en Hoofd Onderhoud (Bijlage C)? P-tegels hebben geen geldprijs, dus korting doet daar niets. | Een P-tegel gebruiken en elke aankoop op een tegel; de Scheepswerf niet |
-| 27 | Signaalonderschepping kijkt naar biedingen aan het einde van de biedfase, vlak voordat alles open gaat (§10). Wat heb je er dan aan? | Niet te koop |
 | 28 | Verkenner Solveig brengt een schip met RCS Stuwers mee (Bijlage C). En als die fiches op zijn? | Het schip komt zonder fiche |
 | 29 | Senator Voran rekent als je vloot "vanuit een lagere laag" in laag 2 of 3 komt (Bijlage C). Telt een schip dat door een kaart of tegel daar wordt neergezet? | Nee, alleen een beweging |
 | 30 | De Smokkelaarsloods laat 1× per ronde één vloot één blokkade passeren (Bijlage C). Wanneer draait de kaart om? | Vanzelf, zodra je vloot er zonder de kaart niet kan komen. Zet je een Whisperdrive in, dan gaat die voor |
-| 31 | Veteraan Kade haalt een schip weg vóór het verdelen van de schade (Bijlage C). Telt de aanval van dat schip nog mee, en mag het ook een schip buiten het gevecht zijn? | Ja, de aanval stond al vast; alleen een schip uit dit gevecht. Is er geen plaats in de basis, dan gaat het naar de Scheepswerf |
 | 32 | De Zwarte Kaper valt en de getrokken laag-2-kaart is geen hemellichaam (Bijlage C). Waar komt het piratenschip? | Op een vakje naar keuze in laag 2 zonder hemellichaam en zonder vloot; de getrokken kaart doet gewoon haar werk |
 | 34 | Gezant Mira maakt je 2e in het Technisch Gilde 1e. Telt dat ook in het Noodprotocol (§13)? | Ja |
 | 35 | Je volgende factiebod ligt open door de Dubbelagent, en je legt met de Protocolchef twee munten. Liggen ze allebei open? | Ja |
 | 37 | Geldt de Bergingskapitein ook na een gevecht waar je zelf niet bij was (Bijlage C)? | Ja, na elk gevecht |
-| 38 | Kaan maakt elke activatie en aankoop op zijn level 1 geld duurder (§14). Gaat een korting, zoals die van Hoofd Onderhoud, daar ook van af? En betaal je per schip op de Scheepswerf? | Ja, de korting gaat van het hele bedrag af en de pot krijgt wat er van Kaans geld overblijft; één keer per aankoop, niet per schip |
-| 39 | Wie Amara wegstuurt van de Scheepswerf, gebruikt die tegel meteen (§14). Kost dat ook de gridactie? | Nee, wel het geld en de materialen |
-| 40 | Amara of Kaan ligt op een tegel en je krijgt via een ander personage gratis een upgrade of fiche, of via het Pompstation gratis schepen (§9, Bijlage C). Telt dat als de tegel gebruiken? | Gratis upgrades, fiches en enginekaarten van een personage gaan altijd door, zonder geld voor Kaan. Het Pompstation geeft geen gratis schepen zolang Amara op de Scheepswerf ligt; bij Kaan wel, zonder extra geld |
+| 40 | Amara of Kaan ligt op een tegel en je krijgt via een ander personage gratis een upgrade of fiche (§9, Bijlage C). Telt dat als de tegel gebruiken? | Gratis upgrades, fiches en enginekaarten van een personage gaan altijd door, zonder geld voor Kaan. |
 | 41 | Na de onthulling mag de ene familie een munt verplaatsen (Dubbelagent) en een andere haar bod met 2 verhogen (Livia, gekocht). Wie gaat eerst? | Eerst de munt, dan het hogere bod |
 | 42 | Met Noor wint een familie hooguit één factie (§14). Blijft zij in het Technisch Gilde wel de hoogste bieder voor het Noodprotocol (§13)? | Ja; alleen de 1e plaats vervalt, en het geld voor beschermen gaat dan naar de pot |
 | 43 | Je kocht Amara en hebt ook de ability van de Denktank. Welke gebruik je bij een upgrade die al verkocht is? | Eerst de Denktank; Amara blijft dan over voor later |

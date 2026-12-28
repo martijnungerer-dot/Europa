@@ -2,7 +2,7 @@ import { reach, vlootlimiet } from "../../motor/src/grid.ts";
 import { Tafel, TOP } from "../../motor/src/tafel.ts";
 import { HUIS, inhoud, rijen, SPOORKLEUR } from "./spel.ts";
 import { Icoon, kanHier, kleur, useBlad } from "./Deel.tsx";
-import { huis, SPOORNAAM } from "./teksten.ts";
+import { factienaam, huis, SPOORNAAM } from "./teksten.ts";
 
 const SPOREN = ["G", "T", "D", "I"] as const;
 
@@ -93,6 +93,7 @@ export function Huisbalk() {
           ))}
           {f.techniek.map((t) => <button key={t} className="techniek" title={inhoud.techniek.get(t)!.tekst} onClick={() => open(inhoud.techniek.get(t)!.tegel)}>{inhoud.techniek.get(t)!.tekst}</button>)}
           {f.verkenning.map((v, i) => v.kaart && <button key={i} className="techniek">Geheim: {inhoud.hemellichamen.get(v.kaart)!.naam}</button>)}
+          {f.afgeluisterd && <button className="techniek" title={`${huis(inhoud, f.afgeluisterd.familie)} op ${factienaam(inhoud, f.afgeluisterd.factie)}`} onClick={() => open(f.afgeluisterd!.factie)}>Onderschept: {f.afgeluisterd.munten.join(" + ") || "niets"}</button>}
           {eigenkaarten.length + f.techniek.length + f.verkenning.length === 0 && <span className="leeg">Nog geen kaarten</span>}
         </div>
       </div>

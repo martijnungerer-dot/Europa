@@ -205,10 +205,8 @@ test("Amara: niemand kan haar tegel gebruiken: niet activeren, niets kopen en ge
 });
 
 test("Amara: het Pompstation beschermt haar tegel wel, maar geeft de actie niet", () => {
-  for (const tegel of [WERF, CORPS]) {
-    const s = antwoord(doe(ligt(AMARA, tegel, [], (x) => erbij(x, CORPS)), gebruik(POMP)), tegel);
-    assert.deepEqual([s.beschermd, s.vraag], [[tegel], null], tegel);
-  }
+  const s = antwoord(doe(ligt(AMARA, CORPS, [], (x) => erbij(x, CORPS)), gebruik(POMP)), CORPS);
+  assert.deepEqual([s.beschermd, s.vraag], [[CORPS], null]);
 });
 
 test("Amara: twee blokjes van twee verschillende families", () => {
@@ -228,7 +226,7 @@ test("Amara: wie het laatste blokje legt, mag de tegel meteen gebruiken; de ande
   assert.deepEqual([antwoord(s, gebruik(CORPS)).onderhoudsverlaging, antwoord(s, gebruik(CORPS)).beurt!.hoofdacties], [4, 0]);
 });
 
-test("Amara: op een tegel met aankopen kies je wat je koopt; op de Scheepswerf kost dat geen gridactie", () => {
+test("Amara: op een tegel met aankopen kies je wat je koopt; op de Scheepswerf kost dat je gridactie", () => {
   let s = ligt(AMARA, BAY, [HALDEN]);
   const v = vloot(s, ORSINI, null, "2-1");
   s = doe(s, blokje(AMARA));
@@ -239,7 +237,40 @@ test("Amara: op een tegel met aankopen kies je wat je koopt; op de Scheepswerf k
   s = doe(ligt(AMARA, WERF, [HALDEN]), blokje(AMARA));
   const { geld } = f(s);
   s = antwoord(s, werf(["2-1"]));
-  assert.deepEqual([f(s).geld, s.beurt!.gridacties, s.vloten.at(-1)!.vak], [geld - 2, 1, vak(1, 1)]);
+  assert.deepEqual([f(s).geld, s.beurt!.gridacties, s.vloten.at(-1)!.vak], [geld - 2, 0, vak(1, 1)]);
+});
+
+test("Amara: wie zijn gridactie al gebruikt heeft, krijgt niets op de Scheepswerf", () => {
+  let s = ligt(AMARA, WERF, [HALDEN]);
+  s.beurt!.gridacties = 0;
+  f(s).werf = [{ id: "S-oud", aanval: 2, verdediging: 1, schade: 0, fiche: null, drone: false }];
+  s = doe(s, blokje(AMARA));
+  assert.deepEqual([s.opBord, s.vraag], [[], null]);
+});
+
+// ---------------------------------------------------------------- activatie
+
+test("§9 schepen kopen is één activatie: korting gaat van het hele bedrag af, ook van Kaans geld", () => {
+  const chef = [...motor.inhoud.ontwikkelingskaarten.values()].find((k) => /infrastructuuractivaties 2 geld minder/.test(k.effecttekst))!;
+  const betaald = (s: Staat, koop: ("2-1" | "2-2")[]) => {
+    f(s).kaarten = [chef.id];
+    return f(s).geld - f(doe(s, werf(koop))).geld;
+  };
+  assert.deepEqual([betaald(tafel(), ["2-1"]), betaald(tafel(), ["2-1", "2-2", "2-2"])], [0, 8], "één keer korting, niet per schip");
+  assert.equal(betaald(ligt(KAAN, "level 1"), ["2-1", "2-2", "2-2"]), 9);
+});
+
+test("§9 schepen kopen gebruikt een kaart op je volgende activatie op; terughalen niet", () => {
+  const kaart = (tekst: RegExp) => [...motor.inhoud.ontwikkelingskaarten.values()].find((k) => tekst.test(JSON.stringify(k)))!.id;
+  for (const [tekst, prijs] of [[/volgende infrastructuuractivatie kost 2 geld extra/, 8], [/volgende infrastructuuractivatie kost 2 geld minder/, 4]] as const) {
+    const s = tafel();
+    f(s).bezoek = [{ kaart: kaart(tekst), wacht: true } as never];
+    f(s).werf = [{ id: "S-oud", aanval: 2, verdediging: 1, schade: 0, fiche: null, drone: false }];
+    const terug = doe(s, werf([], ["S-oud"]));
+    assert.deepEqual([f(terug).geld, f(terug).bezoek[0]!.wacht], [f(s).geld, true]);
+    const na = doe(s, werf(["2-1", "2-2"]));
+    assert.deepEqual([f(s).geld - f(na).geld, f(na).bezoek[0]!.wacht], [prijs, false]);
+  }
 });
 
 test("Amara: is de tegel ondergelopen of kun je niets betalen, dan komt er geen vraag", () => {

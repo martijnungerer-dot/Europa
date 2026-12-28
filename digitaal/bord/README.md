@@ -20,7 +20,7 @@ Besluit van Martijn (28-12-2026): je mag alle acties terugnemen tot je op Volgen
 - een getrokken of omgedraaide kaart, ook de nieuwe kaart die op de ontwikkelingslijn komt als je koopt of afkoopt;
 - een ontdekking op het grid;
 - iets wat door loting wordt bepaald;
-- een onthuld bod;
+- een onthuld bod, of een gesloten bod dat je met Signaalonderschepping bekijkt;
 - een keuze die een andere familie door jouw actie maakt.
 
 Vanaf dat moment kun je niet verder terug. Wat je daarna doet, kun je wel weer terugnemen. Moet je buiten je eigen beurt kiezen, dan staat je keuze pas vast na Volgende.
@@ -33,7 +33,7 @@ Vanaf dat moment kun je niet verder terug. Wat je daarna doet, kun je wel weer t
 
 De speler ziet deze lijst op het startscherm en in de Speelhulp (`NOG_NIET` in `src/Begin.tsx`).
 
-De donkere stijl volgt het voorstel in kaartstijl. Martijn heeft nog niet besloten of die het gewone bord vervangt.
+De donkere stijl volgt het voorstel in kaartstijl. Die vervangt het gewone bord nog niet (Martijn, 28-12-2026).
 
 ## Opbouw
 

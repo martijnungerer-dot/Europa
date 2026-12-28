@@ -54,6 +54,7 @@ export function nieuweFamilie(id: string): Familie {
     reserveringen: [],
     mandaat: null,
     bodbonus: null,
+    afgeluisterd: null,
     ultiem: false,
   };
 }

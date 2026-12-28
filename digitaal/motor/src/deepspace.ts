@@ -420,7 +420,7 @@ export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
       );
     },
   },
-  /** Veteraan Kade. TESTAANNAME: alleen een schip uit dit gevecht, en zijn aanval telt deze ronde nog mee (README, vraag 31). */
+  /** Veteraan Kade. Alleen een schip uit dit gevecht, en zijn aanval telt deze ronde nog mee (Bijlage C). */
   evacuatie: {
     voer(tafel, { kant }) {
       const { id, eigenaar, schepen } = vlootVan(tafel, tafel.staat.gevecht![kant])!;

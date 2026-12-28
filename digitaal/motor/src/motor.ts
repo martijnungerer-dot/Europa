@@ -76,7 +76,7 @@ export class Motor {
         Object.entries(families).map(([id, familie]) => {
           const geheim = id !== kijker && !staat.biedingenOpen;
           const verkenning = familie.verkenning.map((k) => (id === kijker ? k : { ...k, kaart: null }));
-          return [id, { ...familie, verkenning, mandaat: geheim ? null : familie.mandaat, biedingen: familie.biedingen.map((b) => (geheim && !b.open ? { factie: null, munt: b.munt } : b)) }];
+          return [id, { ...familie, verkenning, afgeluisterd: id === kijker ? familie.afgeluisterd : null, mandaat: geheim ? null : familie.mandaat, biedingen: familie.biedingen.map((b) => (geheim && !b.open ? { factie: null, munt: b.munt } : b)) }];
         }),
       ),
     };

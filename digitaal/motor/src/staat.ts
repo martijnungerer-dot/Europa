@@ -54,6 +54,8 @@ export type Zet =
   | { soort: "missie-links"; speler: string }
   | { soort: "missie-rechts"; speler: string; versneller: number }
   | { soort: "publieke-werken"; speler: string }
+  /** Signaalonderschepping: de gesloten biedingen van één tegenstander op één factie (§10). */
+  | { soort: "afluisteren"; speler: string; familie: string; factie: string }
   | { soort: "ruil"; speler: string; conversies: Conversie[] }
   | { soort: "corporatiekaart"; speler: string }
   | { soort: "loge-wegsturen"; speler: string; kaart: string }
@@ -235,6 +237,8 @@ export interface Familie {
   mandaat: string | null;
   /** De factie waar het totaalbod deze generatie 2 hoger telt. */
   bodbonus: string | null;
+  /** Wat Signaalonderschepping deze generatie liet zien; alleen deze familie weet het. */
+  afgeluisterd: { familie: string; factie: string; munten: Munt[] } | null;
   /** De ultieme Incentive is deze generatie al geplaatst. */
   ultiem: boolean;
 }
@@ -258,7 +262,7 @@ export type Stap =
   | { doe: "kies-hemel"; speler: string; laag: 2 | 3; kaarten: string[]; wijze: Plaatswijze; schip: Meekomer | null }
   | { doe: "plaats-hemel"; speler: string; laag: 2 | 3; kaart: string; wijze: Plaatswijze; schip: Meekomer | null }
   | { doe: "land"; speler: string; vak: number; schip: Meekomer }
-  | { doe: "pompstation" | "gratis-werf" | "reserveer" | "mandaat"; speler: string }
+  | { doe: "pompstation" | "reserveer" | "mandaat"; speler: string }
   | { doe: "pompactie"; speler: string; tegel: string }
   | { doe: "wegleggen"; speler: string; gekozen: string[] }
   | { doe: "gratis-fiche"; speler: string; level: number; aantal: number; fiche?: string }

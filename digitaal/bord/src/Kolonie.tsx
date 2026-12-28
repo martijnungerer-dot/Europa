@@ -1,3 +1,4 @@
+import { PUBLIEKE_WERKEN as W } from "../../motor/src/biedfase.ts";
 import { CATEGORIE, FACTIE, HUIS, inhoud, SPOORKLEUR } from "./spel.ts";
 import { Icoon, kanHier, Merk, kleur, Kop, useBlad } from "./Deel.tsx";
 import { factienaam, huis } from "./teksten.ts";
@@ -42,6 +43,9 @@ export function Kolonie() {
           {zicht.tijdlijn.length === 0 && <span className="leeg">De tijdlijn is leeg</span>}
         </div>
         {kan.has("tijdlijn") && <button className="klein kan" onClick={() => open("tijdlijn")}>Corporatiekaart</button>}
+        <button className={`werken ${kan.has("publieke-werken") ? "kan" : ""}`} onClick={() => open("publieke-werken")} title={`Publieke Werken: betaal ${W.P} P en je hoofdactie. Je krijgt ${W.vp} VP en ${W.materialen} materialen, en het onderhoud daalt ${W.onderhoud} geld.`}>
+          <b>Publieke Werken</b><span className="prijs">{W.P} P</span><span>{W.vp} VP · {W.materialen} mat. · onderhoud −{W.onderhoud}</span>
+        </button>
         <button className={`pot ${kan.has("pot") ? "kan" : ""}`} onClick={() => open("pot")}>Pot <b>{zicht.pot}</b></button>
       </div>
 

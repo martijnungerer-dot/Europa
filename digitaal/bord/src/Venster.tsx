@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { PUBLIEKE_WERKEN as W } from "../../motor/src/biedfase.ts";
 import { BELONINGEN } from "../../motor/src/facties.ts";
 import { incentivebeloning } from "../../motor/src/incentives.ts";
 import type { MogelijkeZet, Zet } from "../../motor/src/index.ts";
@@ -102,7 +103,8 @@ function Regel({ kop, children }: { kop: string; children: ReactNode }) {
 }
 
 export function Venster({ sleutel, sluit }: { sleutel: string; sluit(): void }) {
-  const { zetten, zicht } = useBlad();
+  const { zetten, zicht, spel } = useBlad();
+  const afgeluisterd = spel.actief ? zicht.families[spel.actief]!.afgeluisterd : null;
   const { titel, tint, inhoud: tekst, eigen } = beschrijf(sleutel, zicht);
   const hier = eigen ? zetten.filter(eigen) : zetten.filter((z) => plekken(inhoud, z.zet).includes(sleutel));
   return (
@@ -112,6 +114,7 @@ export function Venster({ sleutel, sluit }: { sleutel: string; sluit(): void }) 
         <div className="vensterlijf">
           {tekst}
           {zicht.incentives.filter((i) => doelplek(i.doel) === sleutel || sleutel === `familie:${i.eigenaar}`).map((i) => <Regel key={i.id} kop={`Incentive van ${huis(inhoud, i.eigenaar)}:`}>{openIncentive(inhoud, zicht, i)}</Regel>)}
+          {afgeluisterd?.factie === sleutel && <Regel kop="Onderschept:">{huis(inhoud, afgeluisterd.familie)} {afgeluisterd.munten.length > 0 ? `had hier gesloten liggen: ${afgeluisterd.munten.join(" + ")}` : "had hier geen gesloten bod"}</Regel>}
           {sleutel === "alles" ? <Alles /> : <Acties zetten={hier} />}
         </div>
       </div>
@@ -121,7 +124,7 @@ export function Venster({ sleutel, sluit }: { sleutel: string; sluit(): void }) 
 
 const GROEPEN: Record<string, string> = {
   bied: "Bieden", "bied-dubbel": "Bieden", "koop-kaart": "Kaarten kopen", "koop-af": "Kaarten afkopen", "missie-links": "Missie", "missie-rechts": "Missie",
-  "koop-techniek": "Techniek", scheepswerf: "Scheepswerf", beweeg: "Vloten bewegen", "vloot-wisselen": "Schepen wisselen", ruil: "Ruilen met de pot",
+  "koop-techniek": "Techniek", afluisteren: "Signaalonderschepping", "publieke-werken": "Publieke Werken", scheepswerf: "Scheepswerf", beweeg: "Vloten bewegen", "vloot-wisselen": "Schepen wisselen", ruil: "Ruilen met de pot",
 };
 
 /** Voor wie iets niet op het bord kan vinden: alles wat nu mag, per soort. */
@@ -228,6 +231,18 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"]):
       return { titel: "Tijdlijn", tint: "#8a651a", inhoud: null };
     case "pot":
       return { titel: `De pot: ${zicht.pot} geld`, tint: "#a87a22", inhoud: <p className="zacht">Hieruit betaalt de kolonie het onderhoud. Je kunt ermee ruilen.</p> };
+    case "publieke-werken":
+      return {
+        titel: "Publieke Werken",
+        tint: "#3f7d5c",
+        inhoud: (
+          <>
+            <Regel kop="Je betaalt">{W.P} P en je hoofdactie</Regel>
+            <Regel kop="Je krijgt">{W.vp} VP en {W.materialen} materialen</Regel>
+            <Regel kop="Voor de kolonie">het onderhoud daalt {W.onderhoud} geld{zicht.onderhoudsverlaging > 0 && ` (deze generatie al ${zicht.onderhoudsverlaging} lager)`}</Regel>
+          </>
+        ),
+      };
     case "vak": {
       const vak = Number(id);
       const { kaart: hemel, bezetter } = zicht.grid[vak]!;

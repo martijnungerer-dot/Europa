@@ -1,3 +1,4 @@
+import { PUBLIEKE_WERKEN as W } from "../../motor/src/biedfase.ts";
 import { BELONINGEN } from "../../motor/src/facties.ts";
 import { laagVan } from "../../motor/src/grid.ts";
 import type { Conversie, Familie, Incentive, Incentivedoel, Keuze, Schip, Staat, Vloot, Zet } from "../../motor/src/index.ts";
@@ -132,7 +133,9 @@ export function zettekst(inhoud: Inhoud, stand: Stand, zet: Zet): string {
       return `Koop versneller ${v.naam}: ${v.effecttekst}`;
     }
     case "publieke-werken":
-      return "Publieke Werken";
+      return `Publieke Werken: ${W.P} P voor ${W.vp} VP, ${W.materialen} materialen en ${W.onderhoud} geld minder onderhoud`;
+    case "afluisteren":
+      return `Bekijk wat ${huis(inhoud, zet.familie)} gesloten bood op ${factienaam(inhoud, zet.factie)}`;
     case "ruil":
       return `Ruil met de pot: ${opsomming(tel(zet.conversies.map((c) => CONVERSIE[c])))}`;
     case "corporatiekaart":
@@ -255,6 +258,9 @@ export function plekken(inhoud: Inhoud, zet: Zet): string[] {
     case "missie-rechts":
       return ["missie"];
     case "publieke-werken":
+      return ["publieke-werken"];
+    case "afluisteren":
+      return [zet.factie, "huis"];
     case "ruil":
       return ["pot"];
     case "corporatiekaart":

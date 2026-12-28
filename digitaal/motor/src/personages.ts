@@ -289,9 +289,8 @@ export function laatGridactieVervallen(tafel: Tafel, speler: string): void {
 }
 
 /**
- * Wat een infrastructuuractivatie kost. TESTAANNAME: een P-tegel gebruiken en iets kopen op een tegel
- * tellen allebei als activatie; de Scheepswerf niet (README, vraag 26).
- * TESTAANNAME: korting gaat ook af van het geld van Kaan (README, vraag 38).
+ * Wat een infrastructuuractivatie kost: een tegel gebruiken of er iets kopen, ook op de Scheepswerf (§9).
+ * Korting gaat van het hele bedrag af, ook van het geld van Kaan (§14).
  */
 export function activeringsprijs(tafel: Tafel, speler: string, tegel: string, prijs: number, techniek: boolean): number {
   const aantal = (wacht: Wacht) => wachtend(tafel, speler, wacht).length;

@@ -30,6 +30,8 @@ export interface Doorlopend {
   voorwaardekorting?: number;
   activeringskorting?: number;
   zonderRood?: number;
+  /** Signaalonderschepping: 1× per generatie gesloten biedingen bekijken. */
+  afluisteren?: number;
 }
 export type Ficheactie = "stuwers" | "navigator" | "blokkade" | "drone" | "decoy" | "schild" | "torpedo" | "emp" | "noodschild";
 export type Werking = { soort: "doorlopend"; geeft: Doorlopend } | { soort: "fiche"; actie: Ficheactie; aantal: number };
@@ -51,6 +53,7 @@ const fiche = (actie: Ficheactie, aantal = 1): Werking => ({ soort: "fiche", act
 
 /** De hele tekst moet kloppen: verandert een kaart in `data/`, dan doet de motor niet alsof hij haar nog kent. */
 const TEKSTEN: [RegExp, (getal: number, tweede: number, derde: number) => Werking][] = [
+  [/^Signaalonderschepping 1× per generatie in je eigen beurt: bekijk de gesloten biedingen van 1 tegenstander op 1 factie$/, () => geeft({ afluisteren: 1 })],
   [/^Railgun-sloten \+(\d) aanval voor elk van je vloten$/, (n) => geeft({ aanval: n })],
   [/^Snelle Reactieprotocollen \+(\d) snelheid voor elk van je vloten \(stapelt over L1–L3 tot snelheid 4\)$/, (n) => geeft({ snelheid: n })],
   [/^Gevechtscoördinatie AI \+(\d) aanval voor elke vloot met 3 schepen \(tel aan het begin van elke gevechtsronde\)$/, (n) => geeft({ aanvalBijDrie: n })],

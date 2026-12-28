@@ -1,9 +1,9 @@
-import { barometerdrempel, brengNaarDokring, gebruikTegel, haalVanLijn, tegelzetten, vpOpPositie, werfleveringen } from "./biedfase.ts";
-import { bordplekken, heeftEenWinst, ruimBordOp, weigerTegel } from "./bordpersonages.ts";
+import { barometerdrempel, gebruikTegel, haalVanLijn, tegelzetten, vpOpPositie } from "./biedfase.ts";
+import { bordplekken, heeftEenWinst, ruimBordOp } from "./bordpersonages.ts";
 import { beloon, bepaalRangorde, bieders, kiesBeloning, plaatsen, schuifMarkerOp } from "./facties.ts";
 import { betaalLoges, laatVallen, neemBezoek } from "./lijn.ts";
 import { herstelSchepen, komAan, resetVloten, RUIMTESTAPPEN, sluisdoelen, vlootsnelheid } from "./deepspace.ts";
-import { maakSchip, neemSchip, vlotenVan, vlootVan } from "./grid.ts";
+import { neemSchip, vlotenVan, vlootVan } from "./grid.ts";
 import { HEMELSTAPPEN } from "./hemel.ts";
 import { kanPlaatsen, vervul } from "./incentives.ts";
 import {
@@ -521,6 +521,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
           ruilacties: 0,
           extraAanschaf: 0,
           subacties: 0,
+          afgeluisterd: null,
           ultiem: false,
           mandaat: null,
           bodbonus: null,
@@ -555,14 +556,13 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
     voer: (tafel, { speler }) => ({
       speler,
       tekst: "Welke tegel kan deze generatie niet onderlopen?",
-      opties: tafel.staat.tegels.filter((t) => t.actief).map((t) => t.id),
+      opties: tafel.staat.tegels.filter((t) => t.actief && t.id !== WERF).map((t) => t.id),
     }),
     antwoord(tafel, { speler }, keuze) {
       const tegel = keuze as string;
       tafel.staat.beschermd.push(tegel);
       tafel.meld("bescherming", `${tafel.tegel(tegel).naam} kan deze generatie niet onderlopen`, speler);
-      if (tegel === WERF && !weigerTegel(tafel, WERF)) tafel.eerst({ doe: "gratis-werf", speler });
-      else if (isPTegel(tegel) && !weigerPTegel(tafel, speler, tegel, true)) tafel.eerst({ doe: "pompactie", speler, tegel });
+      if (isPTegel(tegel) && !weigerPTegel(tafel, speler, tegel, true)) tafel.eerst({ doe: "pompactie", speler, tegel });
     },
   },
   pompactie: {
@@ -573,15 +573,6 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
     },
     antwoord(tafel, { speler, tegel }, keuze) {
       if (keuze !== NIET) gebruikPTegel(tafel, speler, tegel, true);
-    },
-  },
-  /** De gratis actie van het Pompstation op de Scheepswerf: geen geld, materialen of gridactie (README, vraag 23). */
-  "gratis-werf": {
-    voer: (tafel, { speler }) => ({ speler, tekst: "Welke schepen neem je gratis?", opties: [NIET, ...werfleveringen(tafel, speler)] }),
-    antwoord(tafel, { speler }, keuze) {
-      if (keuze === NIET) return;
-      const { vloot, vak, koop } = keuze as Extract<Keuze, { koop: unknown }>;
-      brengNaarDokring(tafel, speler, vloot, vak, koop.map((type) => maakSchip(tafel, type)));
     },
   },
   wegleggen: {
