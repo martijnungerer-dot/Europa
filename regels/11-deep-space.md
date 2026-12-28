@@ -120,7 +120,7 @@ Een gevecht ontstaat **direct in de biedfase** zodra een vloot haar beweging ein
 
 **Per gevechtsronde:**
 
-1. **Invloedskaarten.** Kaarten worden open gespeeld: een speler zegt dat hij een kaart speelt en draait hem open; daarna mag de ander ook een kaart spelen. Normaal speelt elke speler hooguit **één invloedskaart per ronde**, tenzij een kaart zelf zegt dat er meer mag.
+1. **Invloedskaarten.** Kaarten worden open gespeeld: een speler zegt dat hij een kaart speelt en draait hem open; daarna mag de ander ook een kaart spelen. Er is **geen maximum** (GEWIJZIGD 28-12-2026, Martijn via de keuzepagina; was één per ronde). Het gaat om en om, de aanvaller eerst, tot beide spelers na elkaar passen (uitwerking van Claude).
 2. Beide kanten tellen hun **aanval** op, inclusief upgrades en techs.
 3. **Beide kanten doen tegelijk schade** gelijk aan hun totale aanval.
 4. **De ontvanger verdeelt** de schade over zijn eigen schepen, tenzij een kaart of effect dat expliciet doorbreekt. **Geen overkill:** een schip krijgt geen schade meer zodra het genoeg heeft om te sneuvelen; de rest moet naar een ander schip, zolang er schepen zijn. De ontvanger kiest de volgorde. Schade die niemand meer kan krijgen, verdwijnt.

@@ -49,6 +49,8 @@ const ACTIES: Record<string, Actie> = {
       tafel.geef(speler, [{ soort: "keuzetoken", uit: ["G", "T", "D", "I"], aantal: 2 }], "Onderhoudscorps");
     },
   },
+  "IN-diplomatiek-kantoor-l1": { voer: (tafel, speler) => tafel.geef(speler, [{ soort: "invloedskaarten", aantal: 2 }], "Diplomatiek Kantoor") },
+  "IN-inlichtingendienst-l2": { voer: (tafel, speler) => tafel.geef(speler, [{ soort: "invloedskaarten", aantal: 3 }], "Inlichtingendienst") },
   "IN-academie-l3": { voer: (tafel, speler) => tafel.eerst({ doe: "spoor-terug", speler }) },
   "IN-kelpkoepel-l3": {
     voer(tafel, speler) {
@@ -77,18 +79,20 @@ const ACTIES: Record<string, Actie> = {
 
 export const isPTegel = (tegel: string) => Object.hasOwn(ACTIES, tegel);
 
-/** Een tegel via het Pompstation kost geen geld, wel P; via de Getijdencentrale is het omgekeerd (§9, Bijlage A). */
-function kosten(tafel: Tafel, tegel: string, gratis: boolean): { P: number; geld: number } {
-  const { P, geld } = tafel.tegel(tegel).activering!;
-  return { P: tafel.zonderP ? 0 : P, geld: gratis ? 0 : geld };
+type Prijs = { P: number; geld: number; invloed: number };
+
+/** Een tegel via het Pompstation kost geen geld, wel P en invloed; via de Getijdencentrale is het omgekeerd (§9, Bijlage A). */
+function kosten(tafel: Tafel, tegel: string, gratis: boolean): Prijs {
+  const { P, geld, invloed } = tafel.tegel(tegel).activering!;
+  return { P: tafel.zonderP ? 0 : P, geld: gratis ? 0 : geld, invloed };
 }
 
 /** Een kopie van de tafel nadat deze familie de activatie heeft betaald, met de kaarten die daarbij opraken. */
-function naBetaling(tafel: Tafel, speler: string, tegel: string, prijs: { P: number; geld: number }): Tafel {
+function naBetaling(tafel: Tafel, speler: string, tegel: string, prijs: Prijs): Tafel {
   // Een wet kan ook geld naar een andere familie brengen, dus alle families gaan mee in de kopie.
   const kopie = new Tafel({ ...tafel.staat, families: structuredClone(tafel.staat.families) }, tafel.inhoud);
   betaalActivering(kopie, speler, tegel, prijs.geld, false);
-  if (prijs.P > 0 || prijs.geld > 0) wetNaActivering(kopie, speler, tegel);
+  if (prijs.P > 0 || prijs.geld > 0 || prijs.invloed > 0) wetNaActivering(kopie, speler, tegel);
   return kopie;
 }
 
@@ -108,7 +112,8 @@ export function weigerPTegel(tafel: Tafel, speler: string, tegel: string, gratis
     tafel.tekort(speler, tafel.tegel(tegel).gebruik!) ??
     (familie.P < prijs.P ? `Dit kost ${prijs.P} P; je hebt er ${familie.P}` : null) ??
     (familie.geld < geld ? `Dit kost nu ${prijs.P > 0 ? "ook " : ""}${geld} geld; je hebt er ${familie.geld}` : null) ??
-    ACTIES[tegel]!.weiger?.(naBetaling(tafel, speler, tegel, { P: prijs.P, geld: prijs.geld }), speler) ??
+    (familie.invloed < prijs.invloed ? `Dit kost ${prijs.invloed} invloed; je hebt er ${familie.invloed}` : null) ??
+    ACTIES[tegel]!.weiger?.(naBetaling(tafel, speler, tegel, prijs), speler) ??
     null
   );
 }
@@ -117,9 +122,10 @@ export function gebruikPTegel(tafel: Tafel, speler: string, tegel: string, grati
   if (isDicht(tafel, tegel, tegel)) draaiOm(tafel, speler, heropener(tafel, speler, tegel)!);
   const prijs = kosten(tafel, tegel, gratis);
   tafel.familie(speler).P -= prijs.P;
+  tafel.familie(speler).invloed -= prijs.invloed;
   const geld = betaalActivering(tafel, speler, tegel, prijs.geld, false);
   bezet(tafel, speler, tegel);
-  const betaald = [...(prijs.P > 0 ? [`${prijs.P} P`] : []), ...(geld > 0 ? [`${geld} geld`] : [])].join(" en ");
+  const betaald = [...(prijs.P > 0 ? [`${prijs.P} P`] : []), ...(geld > 0 ? [`${geld} geld`] : []), ...(prijs.invloed > 0 ? [`${prijs.invloed} invloed`] : [])].join(" en ");
   tafel.meld("p-tegel", `${tafel.huis(speler)} gebruikt ${tafel.tegel(tegel).naam}${betaald ? ` voor ${betaald}` : ""}`, speler);
   if (betaald) wetNaActivering(tafel, speler, tegel);
   vervul(tafel, speler, { soort: "tegel", actie: "gebruiken", tegel });

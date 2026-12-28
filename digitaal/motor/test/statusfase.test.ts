@@ -241,7 +241,7 @@ test("§8 uitkering: 3/2/1 VP, en +1 per vakje als de barometer de drempel haalt
   assert.deepEqual([met.families[SARRA]!.vp, met.families[ORSINI]!.vp], [4, 3]);
 });
 
-test("§5 stap 9: P terug naar vast, 1 invloedskaart met handlimiet 5, nieuwe missie en tijdlijn", () => {
+test("§5 stap 9: P terug naar vast, 2 invloedskaarten met handlimiet 5, nieuwe missie en tijdlijn", () => {
   const na = tot(naarStatusfase(laatsteBeurt((x) => {
     x.pot = 50;
     x.families[ORSINI]!.P = 4;
@@ -255,7 +255,7 @@ test("§5 stap 9: P terug naar vast, 1 invloedskaart met handlimiet 5, nieuwe mi
   })), "beurtvolgorde");
   const f = na.families[ORSINI]!;
   assert.deepEqual([na.generatie, f.P, na.families[HALDEN]!.P], [2, 2, 2]);
-  assert.deepEqual([f.invloedskaarten, na.families[HALDEN]!.invloedskaarten], [3, 5]);
+  assert.deepEqual([f.invloedskaarten, na.families[HALDEN]!.invloedskaarten], [4, 5]);
   assert.deepEqual(f.kaarten, []);
   assert.ok(na.aflegstapel.includes("OK-dr-yuen") && na.aflegstapel.includes("OK-astrofysica-chen"));
   assert.ok(f.bezoek.some((b) => b.kaart === "OK-wapensmid"));

@@ -34,7 +34,7 @@ export interface Tegel {
   aanschafMaterialen: number;
   voorwaarde: Voorwaarde;
   /** Wat de eigen actie van deze tegel kost; null als de tegel die niet heeft. */
-  activering: { P: number; geld: number } | null;
+  activering: { P: number; geld: number; invloed: number } | null;
   /** De voorwaarde om die actie te gebruiken. */
   gebruik: Voorwaarde | null;
   tokens: Baat[];
@@ -201,7 +201,7 @@ function leesTegel(rij: Rij): Tegel {
   // P-tegels hebben in data/ geen aanschafprijs of koopvoorwaarde; daar geldt de tabel in §9.
   const prijs = lees(/^(\d+) geld \+ (\d+) mat\.$/, rij.aanschaf || `${level * 2} geld + ${level} mat.`, id);
   const drempel = [1, 3, 6, 9][level - 1]!;
-  const activering = rij.activeringsprijs ? lees(/^(\d+) (P|geld)$/, rij.activeringsprijs, id) : null;
+  const activering = rij.activeringsprijs ? lees(/^(\d+) (P|geld|invloed)$/, rij.activeringsprijs, id) : null;
   const voorwaarde = leesVoorwaarde(rij.koopvoorwaarde || `T ≥ ${drempel}`);
   const tokens = rij.ontw_token
     ? rij.ontw_token.split(" + ").map((deel): Baat => {
@@ -217,7 +217,7 @@ function leesTegel(rij: Rij): Tegel {
     aanschafGeld: Number(prijs[1]),
     aanschafMaterialen: Number(prijs[2]),
     voorwaarde,
-    activering: activering && { P: 0, geld: 0, [activering[2]!]: Number(activering[1]) },
+    activering: activering && { P: 0, geld: 0, invloed: 0, [activering[2]!]: Number(activering[1]) },
     // TESTAANNAME: voor een actie voor geld geldt dezelfde voorwaarde als bij het kopen (README, vraag 44).
     gebruik: rij.voorwaarde ? leesVoorwaarde(rij.voorwaarde) : activering && voorwaarde,
     tokens,

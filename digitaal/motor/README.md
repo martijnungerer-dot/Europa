@@ -37,7 +37,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 | Ontwikkelingslijn: kopen, afkopen, doorschuiven en vallen; het verval van 55 van de 56 personages, met het piratenschip van De Zwarte Kaper, ook wat pas later gebeurt of langs meer families gaat | §14, Bijlage C |
 | Personages die op het bord blijven liggen: Kaan, Mei, Amara, Noor en Livia, met de blokjes en de beloningen | §14 |
 | Koopeffecten van 48 van de 56 personages, met kaarten die je omdraait (eenmalig of 1× per ronde) | §14, Bijlage C |
-| Tegels gebruiken: alle P-tegels, de Academie en de Getijdencentrale (voor geld), upgrades, technologiefiches, enginekaarten en de technische subacties; de ability van de Denktank | §7, §9, §10 |
+| Tegels gebruiken: alle P-tegels, de Academie en de Getijdencentrale (voor geld), het Diplomatiek Kantoor en de Inlichtingendienst (voor invloed), upgrades, technologiefiches, enginekaarten en de technische subacties; de ability van de Denktank | §7, §9, §10 |
 | Gewone en ultieme Incentives plaatsen, vervullen en in stap 9 weghalen, met het open factiebod van 5 | §14 |
 | Tijdlijn, Corporatiekaart, pot, inkomen, ruilen, Publieke Werken | §7, §9, §12, §14, §15 |
 | De veertien grote gebeurtenissen, ook als restkaart in stap 5 | §14 |
@@ -61,7 +61,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 - **Kaartteksten.** Eenvoudige teksten ("+2 invloed", "Verlies 2 geld aan…") leest de motor zelf uit `data/`. Bijzondere teksten staan letterlijk in `src/personages.ts`, `src/techniek.ts` en `src/gebeurtenissen.ts`. Verandert zo'n tekst in `data/`, dan kent de motor hem niet meer en meldt een test dat. Van de versnellers werken er 13 van de 16, van de eventkaarten 35 van de 38 (niet: Handelskonvooi, Handelsdag en Rijke ader).
 - **De overige factie-acties en basis abilities**: de motor houdt bij wie ze heeft, maar voert ze niet uit. Wel klaar: de Corporatiekaart, Verkenningsmissie, Deep Space Integratie en de abilities van de Prospecteerders en de Denktank.
 - **Eenmalige effecten van de familieborden** (§4), behalve de snelheid van Huis Marek en de stemkracht van Huis Sarra.
-- **Invloedskaarten** (§14): alleen het aantal wordt bijgehouden.
+- **Invloedskaarten** (§14): alleen het aantal wordt bijgehouden. Kiezen uit 4 bij de start (§5) en spelen komen zodra de kaarten vaststaan.
 
 De motor doet nooit alsof: een kaart of versneller waarvan hij het effect niet kan uitvoeren, is niet te koop (afkopen kan wel). Een verval- of eventtekst die hij niet kan uitvoeren, meldt hij als `open-effect`.
 

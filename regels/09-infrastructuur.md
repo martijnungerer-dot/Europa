@@ -62,6 +62,8 @@ Een beperkt aantal tegels heeft een actie die met **1 populatie** wordt geactive
 
 **Acties voor geld.** TESTBASELINE (28-12-2026) — Twee tegels hebben een actie die je met geld activeert, volgens de baseline van 2 geld per level: de **Academie** (level 3, 6 geld) en de **Getijdencentrale** (level 4, 8 geld). Ze kosten een hoofdactie en sluiten na één gebruik per biedfase, zoals elke tegel. De teksten staan in Bijlage A.
 
+**Acties voor invloed.** TESTBASELINE (28-12-2026, Martijn via de keuzepagina) — Op het **Diplomatiek Kantoor** (level 1) betaal je 2 losse invloed en trek je 2 invloedskaarten, op de **Inlichtingendienst** (level 2) betaal je 3 losse invloed en trek je er 3 (§14). Het kost een hoofdactie en de tegel sluit na één gebruik per biedfase, zoals elke tegel. Via het Pompstation betaal je de invloed gewoon: dat maakt alleen geld, materialen en de hoofdactie gratis (uitwerking van Claude).
+
 ## Publieke Werken — vaste P-bestemming
 TESTBASELINE — Betaal 1 P en besteed één hoofdactie: ontvang 1 VP en 3 materialen en verlaag het onderhoud van de gemeenschapspot deze generatie met 3 geld. Deze bordactie is altijd beschikbaar, herhaalbaar en niet geblokkeerd na gebruik door een familie.
 

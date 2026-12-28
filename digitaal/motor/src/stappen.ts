@@ -614,7 +614,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
           bonussen: familie.straks,
           straks: [],
           gebruikt: familie.gebruikt.filter((x) => x === "familiebord"),
-          invloedskaarten: Math.min(HANDLIMIET, familie.invloedskaarten + 1),
+          invloedskaarten: Math.min(HANDLIMIET, familie.invloedskaarten + 2),
         });
       }
       s.biedingenOpen = false;
