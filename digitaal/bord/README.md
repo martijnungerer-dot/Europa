@@ -57,6 +57,7 @@ De donkere stijl volgt het voorstel in kaartstijl. Die vervangt het gewone bord 
 | `src/spel.ts` | Leest `data/` in en legt iconen en kleuren vast |
 | `src/App.tsx` | Het geheel: bovenbalk, twee schermen, nieuws, logboek en uitslag |
 | `src/Kolonie.tsx`, `src/Ruimte.tsx` | De twee schermen |
+| `src/reis.ts` | De route die je op het grid samenstelt; de motor keurt elke zet |
 | `src/Wetten.tsx`, `src/Huisbalk.tsx` | De linkerkolom met wetten en Publieke Werken, en de onderbalk van je eigen huis |
 | `src/beelden.ts` | De art en de achtergronden |
 | `src/Venster.tsx`, `src/Vraag.tsx` | Wat je met een onderdeel kunt doen, en de vragen van de motor |
