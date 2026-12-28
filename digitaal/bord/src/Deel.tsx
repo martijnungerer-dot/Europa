@@ -12,6 +12,9 @@ export interface Tafelblad {
   doe(zet: Zet): void;
   antwoord(keuze: Keuze): void;
   open(venster: string): void;
+  /** Beurt beëindigen of een gemaakte keuze vastleggen. */
+  volgende(): void;
+  terug(): void;
 }
 const Blad = createContext<Tafelblad | null>(null);
 export const BladAanbieder = Blad.Provider;
@@ -41,9 +44,9 @@ export function Icoon({ naam, maat = 14, uitleg }: { naam: string; maat?: number
 
 export const kleur = (k: string) => ({ "--k": k }) as React.CSSProperties;
 
-export function Kop({ children, rechts }: { children: ReactNode; rechts?: ReactNode }) {
+export function Kop({ children, rechts, tint = "" }: { children: ReactNode; rechts?: ReactNode; tint?: string }) {
   return (
-    <div className="kop">
+    <div className={`kop ${tint}`}>
       <span>{children}</span>
       {rechts && <span className="kop-rechts">{rechts}</span>}
     </div>

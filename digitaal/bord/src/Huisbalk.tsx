@@ -1,47 +1,30 @@
-import { reach, vlootlimiet } from "../../motor/src/grid.ts";
-import { Tafel, TOP } from "../../motor/src/tafel.ts";
-import { HUIS, inhoud, rijen, SPOORKLEUR } from "./spel.ts";
+import { HANDLIMIET, TOP } from "../../motor/src/tafel.ts";
+import { achter, huisbeeld } from "./beelden.ts";
+import { CATEGORIE, HUIS, inhoud, rijen, SPOORKLEUR } from "./spel.ts";
 import { Icoon, kanHier, kleur, useBlad } from "./Deel.tsx";
-import { factienaam, huis, SPOORNAAM } from "./teksten.ts";
+import { huis, SPOORNAAM } from "./teksten.ts";
 
 const SPOREN = ["G", "T", "D", "I"] as const;
-
-export function Tegenstanders() {
-  const { zicht, open, spel } = useBlad();
-  return (
-    <aside className="tegenstanders">
-      <span className="label">Families</span>
-      {zicht.beurtvolgorde.map((id) => {
-        const f = zicht.families[id]!;
-        const { kleur: k, symbool } = HUIS[id]!;
-        return (
-          <button key={id} className={`familie kader ${id === spel.actief ? "aan-zet" : ""}`} style={kleur(k)} onClick={() => open(`familie:${id}`)}>
-            <span className="familiekop"><i className="zegel"><Icoon naam={symbool} maat={12} /></i><b>{huis(inhoud, id).replace("Huis ", "")}</b><em>{f.vp} VP</em></span>
-            <span className="familievoet"><span>{f.geld}G · {f.materialen}M</span><span>{f.P}/{f.vasteP}P</span></span>
-          </button>
-        );
-      })}
-    </aside>
-  );
-}
+/** De eenmalige actie van elk huis in een paar woorden; de hele tekst staat in data/familieborden.csv. */
+const EENMALIG: Record<string, string> = {
+  "FB-01": "ruil zonder ruilactie",
+  "FB-02": "−2 geld op infra",
+  "FB-03": "+1 snelheid",
+  "FB-04": "win een gelijke stand",
+  "FB-05": "+1 stemkracht",
+};
 
 export function Middelen({ id }: { id: string }) {
   const { zicht } = useBlad();
   const f = zicht.families[id]!;
-  const rij: [string, string | number, string, string][] = [
-    ["geld", f.geld, "Geld", "goud"],
-    ["materiaal", f.materialen, "Mat.", "grijs"],
-    ["populatie", `${f.P}/${f.vasteP}`, "Pop.", "groen"],
-    ["invloed", f.invloed, "Invl.", "roze"],
-    ["legitimiteit", f.legitimiteit, "Leg.", "blauw"],
+  const rij: [string | number, string, string][] = [
+    [f.geld, "Geld", "goudfiche"],
+    [f.materialen, "Mat.", "grijs"],
+    [`${f.P}/${f.vasteP}`, "Pop.", "groen"],
+    [f.invloed, "Invl.", "roze"],
+    [f.legitimiteit, "Leg.", "blauw"],
   ];
-  return (
-    <div className="middelen">
-      {rij.map(([icoon, n, naam, tint]) => (
-        <span key={icoon}><i className={`fiche ${tint}`}>{n}</i><small>{naam}</small></span>
-      ))}
-    </div>
-  );
+  return <div className="middelen">{rij.map(([n, naam, tint]) => <span key={naam}><i className={`fiche ${tint}`}>{n}</i><small>{naam}</small></span>)}</div>;
 }
 
 export function Sporen({ id }: { id: string }) {
@@ -50,11 +33,50 @@ export function Sporen({ id }: { id: string }) {
   return (
     <div className="sporen">
       {SPOREN.map((spoor) => (
-        <div key={spoor} className="spoor" style={kleur(SPOORKLEUR[spoor])} title={`${SPOORNAAM[spoor]}: ${sporen[spoor]}`}>
+        <div key={spoor} className="spoor" style={kleur(SPOORKLEUR[spoor])} title={`${SPOORNAAM[spoor]}: ${sporen[spoor]}. Goud: hier krijg je VP.`}>
           <b>{spoor}</b>
-          {Array.from({ length: TOP[spoor] }, (_, i) => <i key={i} className={i < sporen[spoor] ? "vol" : ""}>{i + 1}</i>)}
+          {Array.from({ length: TOP[spoor] }, (_, i) => i + 1).map((n) => <i key={n} className={`${n <= sporen[spoor] ? "vol" : ""} ${[4, 6, 8, TOP[spoor]].includes(n) ? "vp" : ""}`}>{n}</i>)}
         </div>
       ))}
+    </div>
+  );
+}
+
+/** Beëindigen en ongedaan maken staan op beide schermen rechtsonder. */
+export function Beurtknoppen() {
+  const { spel, volgende, terug } = useBlad();
+  return (
+    <div className="beurt">
+      <button className="goud" disabled={!spel.kanVolgende} onClick={volgende}>{spel.staat.vraag ? "Volgende" : "Beurt beëindigen"}</button>
+      <button className="stil" disabled={!spel.kanTerug} onClick={terug}>↶ Ongedaan maken</button>
+    </div>
+  );
+}
+
+interface Stapelkaart {
+  id: string;
+  naam: string;
+  regel: string;
+  tint: string;
+  kan: boolean;
+  weg?: boolean;
+}
+
+/** Van elke kaart blijft de kopregel zichtbaar. Wat je nu kunt gebruiken, ligt vooraan. */
+function Stapel({ titel, kaarten }: { titel: string; kaarten: Stapelkaart[] }) {
+  const { open } = useBlad();
+  const rij = [...kaarten].sort((a, b) => Number(a.kan) - Number(b.kan)).slice(-4);
+  return (
+    <div className="stapel">
+      <span className="stapelkop"><span>{titel}</span><span>{kaarten.length}</span></span>
+      <div>
+        {rij.map((k, i) => (
+          <button key={`${k.id}${i}`} className={`${k.kan ? "kan" : ""} ${k.weg ? "getapt" : ""}`} style={{ ...kleur(k.tint), top: i * 15 }} onClick={() => open(k.id)}>
+            <b>{k.naam}</b><small>{k.regel}</small>
+          </button>
+        ))}
+        {rij.length === 0 && <span className="leegvak" />}
+      </div>
     </div>
   );
 }
@@ -64,39 +86,52 @@ export function Huisbalk() {
   const id = spel.kijker;
   const f = zicht.families[id]!;
   const kan = kanHier(zetten);
-  const tafel = new Tafel(spel.staat, inhoud);
   const { kleur: k, symbool } = HUIS[id]!;
-  const eigenkaarten = [...f.kaarten, ...f.bezoek.map((b) => b.kaart)];
+  const personen = [...f.kaarten, ...f.bezoek.map((b) => b.kaart)].map((kaart): Stapelkaart => {
+    const { naam, categorie, effecttekst } = inhoud.ontwikkelingskaarten.get(kaart)!;
+    return { id: kaart, naam, regel: effecttekst, tint: SPOORKLEUR[CATEGORIE[categorie]!.tint], kan: kan.has(kaart), weg: f.getapt.includes(kaart) };
+  });
+  const engine = f.techniek.map((t): Stapelkaart => {
+    const { tegel, tekst } = inhoud.techniek.get(t)!;
+    return { id: tegel, naam: inhoud.tegels.get(tegel)!.naam, regel: tekst, tint: "#0f7f8c", kan: false };
+  });
+  const gebruikt = f.gebruikt.includes("familiebord");
+  const eenmaligKan = zetten.some((z) => !z.reden && z.zet.soort === "snelheid" && z.zet.bron === "familiebord");
+  const extra = kan.has("huis");
+  // De motor kent van de eenmalige acties alleen die van Huis Marek.
+  const werkt = inhoud.families.find((x) => x.id === id)!.snelheid;
   return (
     <footer className="balk" style={kleur(k)}>
-      <button className="balkhuis" onClick={() => open(`familie:${id}`)}>
-        <small>Jouw huis</small>
-        <b><Icoon naam={symbool} maat={18} /> {huis(inhoud, id)}</b>
-        <span>{rijen.families[id]!.richting}</span>
-        <em>{f.vp} VP</em>
+      <button className="balkhuis" onClick={() => open(`familie:${id}`)} title="Open je familiebord">
+        <span className="art" style={achter(huisbeeld(huis(inhoud, id)))} /><span className="tint" />
+        <small>Eigen homestead</small>
+        <b>{huis(inhoud, id)}</b>
+        <span className="rol"><Icoon naam={symbool} maat={12} /> {rijen.families[id]!.richting}</span>
+        <em>VP {f.vp}</em>
       </button>
-      <div className="vak">
+      <div className="vak vak-middelen">
         <Middelen id={id} />
-        <div className="beurtregel">
-          <span>Reach {reach(tafel, id)}</span>
-          <span>Vloten {zicht.vloten.filter((v) => v.eigenaar === id).length}/{vlootlimiet(tafel, id)}</span>
-          <span>Invloedskaarten {f.invloedskaarten}</span>
-        </div>
-        {kan.has("huis") && <button className="klein kan" onClick={() => open("huis")}>Extra's van je huis</button>}
+        <button className={`eenmalig ${extra ? "kan" : ""} ${gebruikt && !extra ? "op" : ""}`} title={rijen.families[id]!.eenmalig_effect} onClick={() => open(extra ? "huis" : `familie:${id}`)}>
+          <span>{extra && !eenmaligKan ? "Extra's van je huis" : `Eenmalig: ${EENMALIG[id]}`}</span>
+          <i className={extra || werkt ? "" : "volgt"}>{extra ? "Kan nu" : gebruikt ? "Gebruikt" : werkt ? "Actief" : "Volgt"}</i>
+        </button>
       </div>
-      <div className="vak"><Sporen id={id} /></div>
-      <div className="vak eigen">
-        <small className="label">Eigen kaarten</small>
-        <div className="stapel">
-          {eigenkaarten.map((kaart) => (
-            <button key={kaart} className={`${f.getapt.includes(kaart) ? "getapt" : ""} ${kan.has(kaart) ? "kan" : ""}`} onClick={() => open(kaart)}>{inhoud.ontwikkelingskaarten.get(kaart)!.naam}</button>
+      <div className="vak vak-sporen"><Sporen id={id} /></div>
+      <div className="vak vak-hand">
+        <span className="vakkop"><span className="kolomkop">Hand · invloedskaarten</span><small>{f.invloedskaarten} van {HANDLIMIET}</small></span>
+        <div className="hand">
+          {Array.from({ length: f.invloedskaarten }, (_, i) => (
+            <button key={i} style={{ left: `min(${i * 110}px, calc((100% - 104px) * ${i / Math.max(1, f.invloedskaarten - 1)}))`, zIndex: i }} onClick={() => open("invloedskaart")}>
+              <b><Icoon naam="invloed" maat={11} /> Invloedskaart</b><span /><small>Werkt nog niet in het speelbare bord</small>
+            </button>
           ))}
-          {f.techniek.map((t) => <button key={t} className="techniek" title={inhoud.techniek.get(t)!.tekst} onClick={() => open(inhoud.techniek.get(t)!.tegel)}>{inhoud.techniek.get(t)!.tekst}</button>)}
-          {f.verkenning.map((v, i) => v.kaart && <button key={i} className="techniek">Geheim: {inhoud.hemellichamen.get(v.kaart)!.naam}</button>)}
-          {f.afgeluisterd && <button className="techniek" title={`${huis(inhoud, f.afgeluisterd.familie)} op ${factienaam(inhoud, f.afgeluisterd.factie)}`} onClick={() => open(f.afgeluisterd!.factie)}>Onderschept: {f.afgeluisterd.munten.join(" + ") || "niets"}</button>}
-          {eigenkaarten.length + f.techniek.length + f.verkenning.length === 0 && <span className="leeg">Nog geen kaarten</span>}
         </div>
       </div>
+      <div className="vak vak-eigen">
+        <span className="vakkop"><span className="kolomkop">Eigen kaarten</span><button onClick={() => open("bezit")}>alles bekijken ›</button></span>
+        <div className="stapels"><Stapel titel="Engine" kaarten={engine} /><Stapel titel="Personen" kaarten={personen} /></div>
+      </div>
+      <Beurtknoppen />
     </footer>
   );
 }

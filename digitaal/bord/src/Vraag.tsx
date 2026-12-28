@@ -5,7 +5,7 @@ import { huis, keuzetekst, plaatsnaam, schipkort, zettekst } from "./teksten.ts"
 
 /** De vraag die de motor stelt, met alle geldige antwoorden. */
 export function Vraag() {
-  const { spel, zicht, antwoord } = useBlad();
+  const { spel, zicht, antwoord, open } = useBlad();
   const { vraag, gevecht } = zicht;
   if (!vraag) return null;
   const gekozen = spel.concept?.soort === "antwoord" ? JSON.stringify(spel.concept.keuze) : null;
@@ -43,7 +43,7 @@ export function Vraag() {
           );
         })}
       </div>}
-      {vraag.incentive && <p>{spel.concept?.soort === "incentive" ? `Gekozen: ${zettekst(inhoud, zicht, spel.concept)}` : "Je mag eerst een Incentive plaatsen: klik iets op het bord aan, of op Alle acties."}</p>}
+      {vraag.incentive && <p>{spel.concept?.soort === "incentive" ? `Gekozen: ${zettekst(inhoud, zicht, spel.concept)}` : "Je mag eerst een Incentive plaatsen: klik iets op het bord aan."} <button className="klein" onClick={() => open("alles")}>Alle mogelijkheden</button></p>}
       {vraag.speler !== zicht.beurt?.speler && <p className="zacht">{spel.concept ? "Klopt het? Druk op Volgende." : "Je keuze staat pas vast als je op Volgende drukt."}</p>}
     </div>
   );

@@ -1,14 +1,20 @@
 import { useEffect, useRef, useState } from "react";
 import { NOG_NIET, Begin } from "./Begin.tsx";
+import { barometerdrempel } from "../../motor/src/biedfase.ts";
+import { laagVan } from "../../motor/src/grid.ts";
+import type { Staat } from "../../motor/src/index.ts";
+import { Tafel } from "../../motor/src/tafel.ts";
+import { achter } from "./beelden.ts";
 import { BladAanbieder, kleur, type Tafelblad } from "./Deel.tsx";
-import { Huisbalk, Tegenstanders } from "./Huisbalk.tsx";
-import { Kolonie } from "./Kolonie.tsx";
+import { Beurtknoppen, Huisbalk } from "./Huisbalk.tsx";
+import { Kolonie, Tegenstanders } from "./Kolonie.tsx";
 import { Ruimte } from "./Ruimte.tsx";
 import { HUIS, inhoud, motor } from "./spel.ts";
 import { huis } from "./teksten.ts";
 import { Venster } from "./Venster.tsx";
 import { Verloop } from "./verloop.ts";
 import { Vraag } from "./Vraag.tsx";
+import { Wetten } from "./Wetten.tsx";
 
 const OPSLAG = "europa-partij";
 
@@ -71,6 +77,8 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
         e.preventDefault();
         op.click();
       }
+      if (e.key === "ArrowRight") schuif(1);
+      if (e.key === "ArrowLeft") schuif(0);
       if (e.key !== "Escape") return;
       open(null);
       zetPaneel(null);
@@ -108,8 +116,10 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
     doe: (zet) => voer(() => spel.kies(zet)),
     antwoord: (keuze) => voer(() => spel.kies({ soort: "antwoord", speler: staat.vraag!.speler, keuze })),
     open,
+    volgende: () => voer(() => spel.volgende()),
+    terug: () => voer(() => spel.terug()),
   };
-  const { beurt, vraag } = staat;
+  const fasenaam = { voorbereiding: "Voorbereiding", biedfase: "Biedfase", statusfase: "Statusfase", einde: "Einde" }[staat.fase];
   const wie = spel.actief && huis(inhoud, spel.actief);
 
   if (spel.bedekt) {
@@ -127,77 +137,104 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
     );
   }
 
+  const vloten = (laag: number) => {
+    const n = blad.zicht.vloten.filter((v) => v.vak !== null && laagVan(v.vak) === laag).length;
+    return `${n} ${n === 1 ? "vloot" : "vloten"}`;
+  };
+  const eigen = blad.zicht.families[spel.kijker]!;
   return (
     <BladAanbieder value={blad}>
       <header className="top">
         <span className="stand">
+          <i className="lampje" />
           <b>Generatie {staat.generatie} · Ronde {staat.ronde}</b>
-          <span>{{ voorbereiding: "Voorbereiding", biedfase: "Biedfase", statusfase: "Statusfase", einde: "Einde" }[staat.fase]}</span>
-          {wie && <span className="wie" style={kleur(HUIS[spel.actief!]!.kleur)}>{wie} is aan zet</span>}
+          <s />
+          <span className="fase">{fasenaam}{wie && ` — ${wie}: ${opdracht(staat)}`}</span>
         </span>
         <span className="knoppen">
-          <button onClick={() => schuif(scherm ? 0 : 1)}>{scherm ? "← Kolonie" : "Deep Space →"}</button>
           <button onClick={() => zetPaneel(paneel === "logboek" ? null : "logboek")}>Logboek</button>
           <button onClick={() => zetPaneel(paneel === "hulp" ? null : "hulp")}>Speelhulp</button>
-          <button onClick={stop}>Stoppen</button>
         </span>
       </header>
 
-      <div className="midden">
-        <Tegenstanders />
-        <div className="kijker" onPointerDown={(e) => !(e.target as Element).closest(".nieuws") && sluitNieuws(true)}>
-          <div className="baan" style={{ transform: `translateX(-${scherm * 50}%)` }}>
-            <div className="scherm" inert={scherm !== 0}><Kolonie /></div>
-            <div className="scherm" inert={scherm !== 1}><Ruimte gekozen={vloot} kiesVloot={kiesVloot} /></div>
-          </div>
-          {!nieuwsWeg && spel.nieuws.length > 0 && !venster && (
-            <aside className="nieuws">
-              <header><b>Sinds je laatste actie</b><button onClick={() => sluitNieuws(true)} aria-label="Sluiten">✕</button></header>
-              <ol>{spel.nieuws.slice(-14).map((g, i) => <li key={i}>{g.tekst}</li>)}</ol>
-            </aside>
-          )}
-          <Vraag />
-          {venster && <Venster key={venster} sleutel={venster} sluit={() => open(null)} />}
-          {staat.uitslag && <Uitslag spel={spel} stop={stop} />}
+      <main className={`kijker op-${scherm}`} onPointerDown={(e) => !(e.target as Element).closest(".nieuws") && sluitNieuws(true)}>
+        <div className="baan" style={{ transform: `translateX(-${scherm * 50}%)` }}>
+          <section className="scherm" inert={scherm !== 0} aria-label="De kolonie">
+            <div className="bodem" style={achter("hoofdbord-koepelstad")}>
+              <div className="boven">
+                <aside className="kolom"><Wetten /><Tegenstanders /></aside>
+                <Kolonie />
+              </div>
+              <Huisbalk />
+            </div>
+            <button className="strook naar-ruimte" onClick={() => schuif(1)} title="Naar Deep Space">
+              <span className="strookkop"><i>→</i>Deep Space</span>
+              <span className="strookvakken">
+                <span><small>Missie</small><b>{staat.missie.barometer}/{barometerdrempel(new Tafel(staat, inhoud))}</b></span>
+                <span><small>Laag 3</small>{vloten(3)}</span>
+                <span><small>Laag 2</small>{vloten(2)}</span>
+                <span><small>Dokring</small>{vloten(1)}</span>
+              </span>
+              <span className="strookvoet">Grid →</span>
+            </button>
+          </section>
+          <section className="scherm" inert={scherm !== 1} aria-label="Deep Space">
+            <button className="strook naar-kolonie" onClick={() => schuif(0)} title="Terug naar de kolonie">
+              <span className="strookkop"><i>←</i>Kolonie</span>
+              <span className="strookvakken">
+                <span className="potvak"><small>Pot</small><b>{staat.pot}</b></span>
+                <span><small>Fase</small>{fasenaam.replace("fase", "")}</span>
+                <span style={{ background: HUIS[spel.kijker]!.kleur }}><small>{huis(inhoud, spel.kijker).replace("Huis ", "")}</small>{eigen.geld} G<em>{eigen.materialen}M·{eigen.P}P·{eigen.invloed}I</em></span>
+              </span>
+              <span className="strookvoet">← Terug</span>
+            </button>
+            <Ruimte gekozen={vloot} kiesVloot={kiesVloot} />
+            <aside className="kolom rechts"><Tegenstanders /><Beurtknoppen /></aside>
+          </section>
         </div>
+        {!nieuwsWeg && spel.nieuws.length > 0 && !venster && (
+          <aside className="nieuws">
+            <header><b>Sinds je laatste actie</b><button onClick={() => sluitNieuws(true)} aria-label="Sluiten">✕</button></header>
+            <ol>{spel.nieuws.slice(-14).map((g, i) => <li key={i}>{g.tekst}</li>)}</ol>
+          </aside>
+        )}
+        <Vraag />
+        {venster && <Venster key={venster} sleutel={venster} sluit={() => open(null)} />}
         {paneel && (
           <aside className="paneel">
             <header><b>{paneel === "logboek" ? "Logboek" : "Speelhulp"}</b><button onClick={() => zetPaneel(null)} aria-label="Sluiten">✕</button></header>
-            {paneel === "logboek" ? <ol>{spel.logboek.toReversed().slice(0, 200).map((g, i) => <li key={i}>{g.tekst}</li>)}</ol> : <Hulp />}
+            {paneel === "logboek" ? <ol>{spel.logboek.toReversed().slice(0, 200).map((g, i) => <li key={i}>{g.tekst}</li>)}</ol> : <Hulp alles={() => (zetPaneel(null), open("alles"))} stop={stop} />}
           </aside>
         )}
-      </div>
-
-      <div className="onder">
-        <Huisbalk />
-        <div className="beurt">
-          {beurt && !vraag && (
-            <span className="acties-over">
-              <i className={beurt.hoofdacties > 0 ? "" : "op"}>Hoofdactie{beurt.hoofdacties > 1 && ` ×${beurt.hoofdacties}`}</i>
-              <i className={beurt.gridacties > 0 ? "" : "op"}>Gridactie{beurt.gridacties > 1 && ` ×${beurt.gridacties}`}</i>
-            </span>
-          )}
-          <button className="goud" disabled={!spel.kanVolgende} onClick={() => voer(() => spel.volgende())}>Volgende</button>
-          <button className="stil" disabled={!spel.kanTerug} onClick={() => voer(() => spel.terug())}>↶ Terugnemen</button>
-          <button className="stil" disabled={vraag ? !vraag.incentive : !beurt} onClick={() => open("alles")}>Alle acties</button>
-        </div>
-      </div>
+        {staat.uitslag && <Uitslag spel={spel} stop={stop} />}
+      </main>
       {melding && <div className="melding" role="status">{melding}</div>}
     </BladAanbieder>
   );
 }
 
-function Hulp() {
+/** Wat de familie die aan zet is nu moet doen. */
+function opdracht({ beurt, vraag }: Staat): string {
+  if (vraag) return "maak een keuze";
+  const over = [
+    ...(beurt!.hoofdacties > 0 ? [beurt!.hoofdacties > 1 ? `${beurt!.hoofdacties} hoofdacties` : "een hoofdactie"] : []),
+    ...(beurt!.gridacties > 0 ? [beurt!.gridacties > 1 ? `${beurt!.gridacties} gridacties` : "een gridactie"] : []),
+  ];
+  return over.length > 0 ? `kies ${over.join(" of ")}` : "je acties zijn op, beëindig je beurt";
+}
+
+function Hulp({ alles, stop }: { alles(): void; stop(): void }) {
   return (
     <div className="hulp">
+      <p className="knoppen"><button className="klein" onClick={alles}>Alles wat je nu kunt doen</button><button className="klein" onClick={stop}>Partij stoppen</button></p>
       <h4>Je beurt</h4>
       <p>Je hebt één hoofdactie en één gridactie. Wat nu kan, heeft een gouden rand. Klik erop om te zien wat je kunt doen en wat het kost.</p>
       <h4>Vloten</h4>
-      <p>Klik op Deep Space op je vloot en daarna op een oplichtend vakje. Nieuwe schepen koop je bij de Scheepswerf in de kolonie.</p>
+      <p>Klik rechts op de strook Deep Space, of druk op de pijltjestoets. Klik daar op je vloot en daarna op een oplichtend vakje. Het cijfer bij een vloot is het aantal schepen. Nieuwe schepen koop je bij de Scheepswerf in de kolonie.</p>
       <h4>Incentives</h4>
       <p>Vanaf I 1 kun je geld bieden voor een actie van een ander. Plaatsen kost 2 geld, een ultieme 8. Klik op het onderdeel van het bord en kies Incentive plaatsen. Waar er een ligt, staat een roze label met de beloning.</p>
       <h4>Terugnemen</h4>
-      <p>Alles wat je doet kun je terugnemen, tot je op Volgende drukt. Dat kan niet meer als je nieuwe informatie hebt gekregen: een kaart van een stapel (ook de nieuwe kaart op de lijn als je koopt of afkoopt), een ontdekking op het grid, of een keuze van een andere familie. Wat je daarna doet, kun je wel weer terugnemen.</p>
+      <p>Alles wat je doet kun je terugnemen, tot je je beurt beëindigt. Dat kan niet meer als je nieuwe informatie hebt gekregen: een kaart van een stapel (ook de nieuwe kaart op de lijn als je koopt of afkoopt), een ontdekking op het grid, of een keuze van een andere familie. Wat je daarna doet, kun je wel weer terugnemen.</p>
       <h4>Wat nog niet werkt</h4>
       <ul>{NOG_NIET.map((x) => <li key={x}>{x}</li>)}</ul>
     </div>

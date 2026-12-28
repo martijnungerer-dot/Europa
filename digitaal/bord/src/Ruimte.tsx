@@ -1,8 +1,9 @@
 import { buren, laagVan, omgedraaid } from "../../motor/src/grid.ts";
 import type { Vloot, Zet } from "../../motor/src/index.ts";
+import { achter } from "./beelden.ts";
 import { HUIS, inhoud, rijen } from "./spel.ts";
-import { kanHier, Kop, Merk, useBlad } from "./Deel.tsx";
-import { huis, plaatsnaam, schipkort } from "./teksten.ts";
+import { Icoon, kanHier, Kop, Merk, useBlad } from "./Deel.tsx";
+import { huis, schipkort } from "./teksten.ts";
 
 type Beweging = Extract<Zet, { soort: "beweeg" }>;
 const EINDE = { N: [50, 0], NO: [100, 0], O: [100, 50], ZO: [100, 100], Z: [50, 100], ZW: [0, 100], W: [0, 50], NW: [0, 0] } as const;
@@ -53,20 +54,19 @@ export function Ruimte({ gekozen, kiesVloot }: { gekozen: string | null; kiesVlo
           }
         }}
       >
-        <b>{vloot.eigenaar ? huis(inhoud, vloot.eigenaar).replace("Huis ", "")[0] : "☠"}</b>
-        {vloot.schepen.map((s) => (
-          <i key={s.id} className={s.schade > 0 ? "schade" : ""}>{schipkort(s)}{s.fiche ? "•" : ""}</i>
-        ))}
+        {vloot.eigenaar ? huis(inhoud, vloot.eigenaar).replace("Huis ", "")[0] : "☠"}
+        {vloot.schepen.length > 1 && <i className={vloot.schepen.some((s) => s.schade > 0) ? "schade" : ""}>{vloot.schepen.length}</i>}
+        {vloot.schepen.length === 1 && vloot.schepen[0]!.schade > 0 && <i className="schade">!</i>}
       </span>
     );
   };
 
   const vakje = (vak: number) => {
-    const { kaart, gedraaid, bezetter } = zicht.grid[vak]!;
+    const { kaart, bezetter } = zicht.grid[vak]!;
     const hemel = kaart ? inhoud.hemellichamen.get(kaart)! : null;
     const doel = doelen.has(vak) || vakopties.has(vak);
     return (
-      <div key={vak} role="button" tabIndex={0} className={`cel ${hemel ? "" : "onbekend"} ${doel ? "doel" : ""} ${gekozenVak === vak ? "gekozen" : ""} ${zicht.gevecht?.vak === vak ? "gevecht" : ""}`} onClick={() => klik(vak)}>
+      <div key={vak} role="button" tabIndex={0} className={`cel ${hemel ? "" : "onbekend"} ${hemel?.soort === "safe haven" ? "haven" : ""} ${doel ? "doel" : ""} ${gekozenVak === vak ? "gekozen" : ""} ${zicht.gevecht?.vak === vak ? "gevecht" : ""}`} onClick={() => klik(vak)}>
         <svg className="lanes" viewBox="0 0 100 100" preserveAspectRatio="none">
           {RICHTINGEN.filter((r) => laneOpen(vak, r)).map((r) => {
             const buur = buren(vak).find((b) => b.richting === r);
@@ -74,11 +74,12 @@ export function Ruimte({ gekozen, kiesVloot }: { gekozen: string | null; kiesVlo
             return <line key={r} x1={50} y1={50} x2={EINDE[r][0]} y2={EINDE[r][1]} className={verbonden ? (hemel ? "open" : "leeg") : "dicht"} vectorEffect="non-scaling-stroke" />;
           })}
         </svg>
-        <span className="kern">
-          <b>{hemel?.naam ?? "Onbekend"}</b>
-          {hemel && <small>{hemel.soort === "safe haven" ? "Safe Haven" : rijen.hemel[kaart!]!.links}{hemel.vp > 0 && <em>{hemel.vp} VP</em>}{gedraaid && " ↻"}</small>}
-          {bezetter && <small className="bezet" style={{ color: HUIS[bezetter]!.kleur }}>bezet door {huis(inhoud, bezetter)}</small>}
-        </span>
+        {hemel && (
+          <span className="kern" style={bezetter ? { borderColor: HUIS[bezetter]!.kleur } : undefined} title={rijen.hemel[kaart!]!.links}>
+            <b>{hemel.soort === "safe haven" && <Icoon naam="schild" maat={12} uitleg="Safe Haven" />} {hemel.naam}</b>
+            <span><small>{hemel.soort === "safe haven" ? "Safe Haven" : rijen.hemel[kaart!]!.links}</small>{hemel.vp > 0 && <em>{hemel.vp}VP</em>}{bezetter && <i className="stip" style={{ background: HUIS[bezetter]!.kleur }} title={`Bezet door ${huis(inhoud, bezetter)}`} />}</span>
+          </span>
+        )}
         <Merk plek={`vak:${vak}`} />
         <span className="vloten">{zicht.vloten.filter((v) => v.vak === vak).map(fiche)}</span>
       </div>
@@ -86,9 +87,10 @@ export function Ruimte({ gekozen, kiesVloot }: { gekozen: string | null; kiesVlo
   };
 
   const basis = zicht.vloten.filter((v) => v.vak === null && v.schepen.length > 0);
+  const naarBasis = doelen.has("basis") || opties.includes("basis");
   return (
-    <div className="ruimte">
-      <Heelal />
+    <div className="ruimte" style={achter("grid-europa-jupiter")}>
+      <Sterren />
       {gekozen && (
         <div className="reisbalk">
           Klik een oplichtend vakje aan om daarheen te gaan.
@@ -98,22 +100,26 @@ export function Ruimte({ gekozen, kiesVloot }: { gekozen: string | null; kiesVlo
       )}
       {([3, 2, 1] as const).map((laag) => (
         <section key={laag} className={`zone zone-${laag}`}>
-          <Kop rechts={laag === 1 ? "Neutraal terrein · hier vecht niemand" : undefined}>{["", "Laag 1 · Dokring", "Laag 2 · Strategische zone", "Laag 3 · Wilde grens"][laag]}</Kop>
+          <Kop rechts={["", "Neutraal terrein · alle 8 routes open", "5–8 routes", "Blauwe lijnen = aangesloten route · klik een tegel voor details"][laag]}>
+            {["", "Laag 1 · Dokring", "Laag 2 · Strategische zone", "Laag 3 · Wilde grens"][laag]}
+            {laag === 3 && <i className="pil">Grootste opbrengst · 1–8 routes</i>}
+          </Kop>
           <div className="zonerij">
             <div className="cellen">{RIJEN.flatMap((rij) => [0, 1, 2].map((k) => rij * 3 + k)).filter((vak) => laagVan(vak) === laag).map(vakje)}</div>
-            {laag === 1 ? (
-              <button className={`deck basis ${doelen.has("basis") || opties.includes("basis") ? "doel" : ""}`} onClick={() => (doelen.has("basis") ? naar("basis") : opties.includes("basis") && antwoord("basis"))}>
-                <small>Basis</small>
-                <span className="vloten">{basis.map(fiche)}</span>
-                {basis.length === 0 && <small>{plaatsnaam(inhoud, zicht, null) && "leeg"}</small>}
-              </button>
-            ) : (
-              <button className={`deck ${kan.has(`deck:${laag}`) ? "kan" : ""}`} onClick={() => open(`deck:${laag}`)}>
-                <small>Laag {laag}</small>
-                <b>Stapel</b>
-                <small>{zicht.laagdecks[laag]} kaarten</small>
-              </button>
-            )}
+            <div className="zijde">
+              {laag > 1 ? (
+                <button className={`deck ${kan.has(`deck:${laag}`) ? "kan" : ""}`} onClick={() => open(`deck:${laag}`)}>
+                  <small>Laag {laag}</small>
+                  <i>{laag === 3 ? "✦" : "◈"}</i>
+                  <span><b>Deck</b><small>{zicht.laagdecks[laag as 2 | 3]} kaarten</small></span>
+                </button>
+              ) : basis.length > 0 || naarBasis ? (
+                <button className={`deck ${naarBasis ? "doel" : ""}`} onClick={() => (doelen.has("basis") ? naar("basis") : opties.includes("basis") && antwoord("basis"))}>
+                  <small>Basis</small>
+                  <span className="vloten">{basis.map(fiche)}</span>
+                </button>
+              ) : <span className="vast">Dokring ligt vast bij start</span>}
+            </div>
           </div>
         </section>
       ))}
@@ -121,33 +127,11 @@ export function Ruimte({ gekozen, kiesVloot }: { gekozen: string | null; kiesVlo
   );
 }
 
-/** Jupiter in de verte en Europa met de groene gloed van de koepels onder de Dokring; naar het voorstel in kaartstijl. */
-function Heelal() {
+/** Een paar twinkelende sterren in laag 3, voor het beeld van Jupiter en Europa. */
+function Sterren() {
   return (
-    <svg className="heelal" viewBox="0 0 1200 860" preserveAspectRatio="xMidYMid slice" aria-hidden>
-      <defs>
-        <radialGradient id="nevel"><stop offset="0" stopColor="#3a5fb8" stopOpacity=".34" /><stop offset="1" stopColor="#3a5fb8" stopOpacity="0" /></radialGradient>
-        <radialGradient id="gloed"><stop offset="0" stopColor="#ffb46a" stopOpacity=".4" /><stop offset="1" stopColor="#e8823f" stopOpacity="0" /></radialGradient>
-        <radialGradient id="schaduw" cx=".3" cy=".22" r=".85"><stop offset="0" stopColor="#fff" stopOpacity=".1" /><stop offset=".4" stopColor="#000" stopOpacity=".05" /><stop offset="1" stopColor="#02030c" stopOpacity=".9" /></radialGradient>
-        <radialGradient id="ijs" cx=".5" cy="0" r="1"><stop offset="0" stopColor="#9fd6c4" /><stop offset=".12" stopColor="#2f8f78" /><stop offset=".5" stopColor="#0f4a40" /><stop offset="1" stopColor="#062019" /></radialGradient>
-        <clipPath id="jup"><circle cx="1085" cy="470" r="170" /></clipPath>
-        <filter id="wolk"><feTurbulence type="fractalNoise" baseFrequency=".004 .06" numOctaves={3} seed={7} result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale={22} /><feGaussianBlur stdDeviation={1.2} /></filter>
-      </defs>
-      <ellipse cx="260" cy="150" rx="420" ry="190" fill="url(#nevel)" />
-      <ellipse cx="760" cy="90" rx="380" ry="150" fill="url(#nevel)" />
-      {Array.from({ length: 90 }, (_, i) => <circle key={i} cx={(i * 397) % 1200} cy={(i * 211) % 640} r={0.6 + (i % 4) * 0.4} fill="#dbe9ff" opacity={0.25 + (i % 5) * 0.14} />)}
-      <circle cx="1085" cy="470" r="400" fill="url(#gloed)" />
-      <g clipPath="url(#jup)">
-        <rect x="900" y="290" width="400" height="360" fill="#ad6836" />
-        <g filter="url(#wolk)" transform="rotate(-14 1085 470)">
-          {["#d39a5c", "#a86a43", "#dba768", "#8e5536", "#c88a55", "#e3b577", "#b3714a", "#cf9a63", "#96593a", "#cc8f52"].map((k, i) => <rect key={i} x="850" y={290 + i * 36} width="500" height={20 + (i % 3) * 7} fill={k} />)}
-          <ellipse cx="1030" cy="540" rx="30" ry="13" fill="#b4472c" />
-        </g>
-        <circle cx="1085" cy="470" r="170" fill="url(#schaduw)" />
-      </g>
-      <circle cx="600" cy="2650" r="1960" fill="#4be0a8" opacity=".12" />
-      <circle cx="600" cy="2650" r="1935" fill="#4be0a8" opacity=".12" />
-      <circle cx="600" cy="2650" r="1910" fill="url(#ijs)" />
-    </svg>
+    <div className="sterren" aria-hidden>
+      {Array.from({ length: 40 }, (_, i) => <i key={i} style={{ left: `${(i * 29 + 7) % 98}%`, top: `${(i * 19 + 11) % 94}%`, width: i % 3 ? 1.4 : 2.2, height: i % 3 ? 1.4 : 2.2, animationDelay: `${(i % 6) * 0.6}s` }} />)}
+    </div>
   );
 }

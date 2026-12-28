@@ -1,12 +1,16 @@
 import { useState, type ReactNode } from "react";
 import { PUBLIEKE_WERKEN as W } from "../../motor/src/biedfase.ts";
 import { BELONINGEN } from "../../motor/src/facties.ts";
+import { reach, vlootlimiet } from "../../motor/src/grid.ts";
 import { incentivebeloning } from "../../motor/src/incentives.ts";
 import type { MogelijkeZet, Zet } from "../../motor/src/index.ts";
+import { Tafel } from "../../motor/src/tafel.ts";
 import { CATEGORIE, FACTIE, HUIS, inhoud, rijen, SPOORKLEUR } from "./spel.ts";
 import { kleur, useBlad } from "./Deel.tsx";
+import { beeld } from "./beelden.ts";
 import { Middelen, Sporen } from "./Huisbalk.tsx";
 import { voorwaarde } from "./Kolonie.tsx";
+import { WETTEN } from "./Wetten.tsx";
 import { doelplek, factienaam, huis, levering, openIncentive, plaatsnaam, plekken, schipkort, tegelnaam, vlootnaam, zettekst } from "./teksten.ts";
 
 type Werfzet = Extract<Zet, { soort: "scheepswerf" }>;
@@ -107,11 +111,15 @@ export function Venster({ sleutel, sluit }: { sleutel: string; sluit(): void }) 
   const afgeluisterd = spel.actief ? zicht.families[spel.actief]!.afgeluisterd : null;
   const { titel, tint, inhoud: tekst, eigen } = beschrijf(sleutel, zicht);
   const hier = eigen ? zetten.filter(eigen) : zetten.filter((z) => plekken(inhoud, z.zet).includes(sleutel));
+  const plaatje = beeld(sleutel);
   return (
     <div className="achter" onClick={sluit}>
       <div className="venster" role="dialog" aria-label={titel} style={kleur(tint)} onClick={(e) => e.stopPropagation()}>
         <header><b>{titel}</b><button onClick={sluit} aria-label="Sluiten">✕</button></header>
+        {plaatje && <div className={`vensterbeeld ${sleutel.startsWith("OK-") ? "portret" : ""}`} style={{ backgroundImage: `url(${plaatje})` }} />}
         <div className="vensterlijf">
+          {sleutel === "bezit" && <Bezit />}
+          {sleutel.startsWith("familie:") && <Bereik id={sleutel.slice(8)} />}
           {tekst}
           {zicht.incentives.filter((i) => doelplek(i.doel) === sleutel || sleutel === `familie:${i.eigenaar}`).map((i) => <Regel key={i.id} kop={`Incentive van ${huis(inhoud, i.eigenaar)}:`}>{openIncentive(inhoud, zicht, i)}</Regel>)}
           {afgeluisterd?.factie === sleutel && <Regel kop="Onderschept:">{huis(inhoud, afgeluisterd.familie)} {afgeluisterd.munten.length > 0 ? `had hier gesloten liggen: ${afgeluisterd.munten.join(" + ")}` : "had hier geen gesloten bod"}</Regel>}
@@ -120,6 +128,33 @@ export function Venster({ sleutel, sluit }: { sleutel: string; sluit(): void }) 
       </div>
     </div>
   );
+}
+
+/** Alles wat van je huis is, ook wat niet in de twee stapels van de balk past. */
+function Bezit() {
+  const { zicht, spel, open } = useBlad();
+  const f = zicht.families[spel.kijker]!;
+  const groepen: [string, [id: string | null, tekst: string][]][] = [
+    ["Personen", [...f.kaarten, ...f.bezoek.map((b) => b.kaart)].map((k) => [k, `${inhoud.ontwikkelingskaarten.get(k)!.naam}${f.getapt.includes(k) ? " (gebruikt)" : ""}`])],
+    ["Engine", f.techniek.map((t) => [inhoud.techniek.get(t)!.tegel, `${tegelnaam(inhoud, inhoud.techniek.get(t)!.tegel)}: ${inhoud.techniek.get(t)!.tekst}`])],
+    ["Geheime kaarten", f.verkenning.flatMap((v) => (v.kaart ? [[null, `${inhoud.hemellichamen.get(v.kaart)!.naam}, laag ${v.laag}`] as [null, string]] : []))],
+    ["Onderschept", f.afgeluisterd ? [[f.afgeluisterd.factie, `${huis(inhoud, f.afgeluisterd.familie)} op ${factienaam(inhoud, f.afgeluisterd.factie)}: ${f.afgeluisterd.munten.join(" + ") || "niets"}`]] : []],
+    ["Alleen voor jou te koop, met 2 geld korting", f.reserveringen.map((k) => [k, inhoud.ontwikkelingskaarten.get(k)!.naam])],
+  ];
+  const vol = groepen.filter(([, lijst]) => lijst.length > 0);
+  if (vol.length === 0) return <p className="zacht">Je hebt nog geen kaarten.</p>;
+  return vol.map(([naam, lijst]) => (
+    <div key={naam} className="acties">
+      <h4>{naam}</h4>
+      {lijst.map(([id, tekst], i) => (id ? <button key={i} className="zet" onClick={() => open(id)}>{tekst}</button> : <p key={i}>{tekst}</p>))}
+    </div>
+  ));
+}
+
+function Bereik({ id }: { id: string }) {
+  const { zicht, spel } = useBlad();
+  const tafel = new Tafel(spel.staat, inhoud);
+  return <p className="zacht">Reach {reach(tafel, id)} · vloten {zicht.vloten.filter((v) => v.eigenaar === id).length} van {vlootlimiet(tafel, id)} · plaats {zicht.beurtvolgorde.indexOf(id) + 1} in de beurtvolgorde</p>;
 }
 
 const GROEPEN: Record<string, string> = {
@@ -243,6 +278,23 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"]):
           </>
         ),
       };
+    case "wet": {
+      const wet = WETTEN[Number(id)]!;
+      return {
+        titel: wet.naam,
+        tint: "#6a4a9a",
+        inhoud: (
+          <>
+            {wet.varianten.map(([naam, tekst]) => <Regel key={naam} kop={`${naam}:`}>{tekst}</Regel>)}
+            <p className="zacht">Dit is een voorbeeld, met de tekst van de wetten ingekort. Stemmen kan nog niet, en de wet verandert nog niets in dit spel.</p>
+          </>
+        ),
+      };
+    }
+    case "invloedskaart":
+      return { titel: "Invloedskaart", tint: SPOORKLEUR.I, inhoud: <p>Je ziet alleen hoeveel invloedskaarten je hebt. Uitspelen kan nog niet, want de regelmotor kent de kaarten zelf nog niet.</p> };
+    case "bezit":
+      return { titel: "Eigen kaarten", tint: NEUTRAAL, inhoud: null };
     case "vak": {
       const vak = Number(id);
       const { kaart: hemel, bezetter } = zicht.grid[vak]!;

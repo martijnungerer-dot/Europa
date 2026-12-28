@@ -1,7 +1,7 @@
 import { PUBLIEKE_WERKEN as W } from "../../motor/src/biedfase.ts";
 import { BELONINGEN } from "../../motor/src/facties.ts";
 import { laagVan } from "../../motor/src/grid.ts";
-import type { Conversie, Familie, Incentive, Incentivedoel, Keuze, Schip, Staat, Vloot, Zet } from "../../motor/src/index.ts";
+import type { Conversie, Familie, Gebeurtenis, Incentive, Incentivedoel, Keuze, Schip, Staat, Vloot, Zet } from "../../motor/src/index.ts";
 import type { Inhoud } from "../../motor/src/inhoud.ts";
 
 /** Wat het scherm nodig heeft van de staat om namen te maken; ook het zicht van één speler past. */
@@ -286,4 +286,12 @@ export function plekken(inhoud: Inhoud, zet: Zet): string[] {
     case "antwoord":
       return ["beurt"];
   }
+}
+
+/** De events van deze generatie die al van de tijdlijn af zijn, in volgorde. Die blijven afgevinkt op het bord staan. */
+export function voorbijeEvents(inhoud: Inhoud, logboek: readonly Gebeurtenis[]): string[] {
+  return logboek.slice(logboek.findLastIndex((g) => g.soort === "generatie") + 1).flatMap((g) => {
+    const event = g.soort === "event" && [...inhoud.events.values()].find((e) => g.tekst.startsWith(`${e.naam}: `));
+    return event ? [event.id] : [];
+  });
 }

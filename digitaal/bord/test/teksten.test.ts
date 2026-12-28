@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Partij, type Staat } from "../../motor/src/index.ts";
-import { plekken, zettekst } from "../src/teksten.ts";
+import { plekken, voorbijeEvents, zettekst } from "../src/teksten.ts";
 import { dobbel, motor } from "./hulp.ts";
 
 const { inhoud } = motor;
@@ -48,4 +48,23 @@ test("elke zet en elke keuze heeft een eigen, leesbare tekst en een plek op het 
   for (const soort of ["vuist", "pot-bouwt", "spoor-terug", "sluisvloot", "sluisdoel", "andere-tegels", "tegelgebruik"]) assert.ok(vragen.has(soort), `${soort} komt voor`);
   assert.ok(soorten.has("afluisteren"), "Signaalonderschepping komt voor");
   assert.ok(soorten.size > 18, [...soorten].join());
+});
+
+test("de tijdlijn houdt de events van deze generatie die al geweest zijn", () => {
+  const partij = Partij.nieuw(motor, { zaad: "tijdlijn", families: ["FB-01", "FB-02", "FB-03"] });
+  const kies = dobbel(5);
+  const geweest = () => voorbijeEvents(inhoud, partij.logboek);
+  let [generatie, vorige, gezien] = [partij.staat.generatie, partij.staat.tijdlijn.map((t) => t.kaart), [] as string[]];
+  assert.deepEqual(geweest(), []);
+  while (partij.staat.generatie < 3 && partij.staat.fase !== "einde") {
+    const kan = motor.zetten(partij.staat).filter((z) => !z.reden);
+    partij.doe(kan[kies(kan.length)]!.zet);
+    const { staat } = partij;
+    if (staat.generatie !== generatie) {
+      assert.ok(gezien.length >= 4, "er zijn events geweest");
+      [generatie, gezien] = [staat.generatie, []];
+    } else gezien.push(...vorige.filter((k) => !staat.tijdlijn.some((t) => t.kaart === k)));
+    vorige = staat.tijdlijn.map((t) => t.kaart);
+    assert.deepEqual(geweest(), gezien);
+  }
 });

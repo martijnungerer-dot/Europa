@@ -25,10 +25,22 @@ Besluit van Martijn (28-12-2026): je mag alle acties terugnemen tot je op Volgen
 
 Vanaf dat moment kun je niet verder terug. Wat je daarna doet, kun je wel weer terugnemen. Moet je buiten je eigen beurt kiezen, dan staat je keuze pas vast na Volgende.
 
+## Indeling
+
+De indeling is die van het goedgekeurde bord: plekken en maten komen uit `ontwerp/digitaal-bord/tweeschermen/bron/bord.bron.html`. Verander ze niet zonder Martijn (28-12-2026). Wat er voor het spelen bij kwam:
+
+- linksboven staan de wetten (akkoord 28-12-2026) en daaronder Publieke Werken (wens 28-12-2026), daarna de tegenstanders;
+- op Deep Space staan de knoppen Beurt beëindigen en Ongedaan maken ook rechtsonder, want daar is geen onderbalk;
+- een cijfer bij een vloot is het aantal schepen; vloten in de basis liggen naast de Dokring;
+- een gouden rand laat zien wat je nu kunt doen.
+
+De wetten zijn een voorbeeld (`src/Wetten.tsx`): de motor kent ze nog niet. Van invloedskaarten zie je alleen het aantal.
+
 ## Wat nog niet werkt
 
 - Alles wat de motor nog niet kan (zie zijn README), zoals wetten, invloedskaarten en ruilen op een Safe Haven. Het bord doet nooit alsof: een effect dat ontbreekt, staat in het logboek.
-- De nieuwe art. Die mag in de repo (Martijn, 28-12-2026), maar zit er nog niet in.
+- Art voor de personages die Martijn nog niet heeft gekozen, vier tegels en de hemellichamen. Daar staat een kleurverloop. De beelden die er zijn, staan in `ontwerp/digitaal-bord/kaartstijl/`.
+- De eenmalige acties van de huizen, behalve die van Huis Marek.
 - Op afstand spelen, computertegenstanders en een indeling voor telefoons. Het bord is bedoeld voor een scherm van minstens 1080 punten breed.
 
 De speler ziet deze lijst op het startscherm en in de Speelhulp (`NOG_NIET` in `src/Begin.tsx`).
@@ -44,6 +56,8 @@ De donkere stijl volgt het voorstel in kaartstijl. Die vervangt het gewone bord 
 | `src/spel.ts` | Leest `data/` in en legt iconen en kleuren vast |
 | `src/App.tsx` | Het geheel: bovenbalk, twee schermen, nieuws, logboek en uitslag |
 | `src/Kolonie.tsx`, `src/Ruimte.tsx` | De twee schermen |
+| `src/Wetten.tsx`, `src/Huisbalk.tsx` | De linkerkolom met wetten en Publieke Werken, en de onderbalk van je eigen huis |
+| `src/beelden.ts` | De art en de achtergronden |
 | `src/Venster.tsx`, `src/Vraag.tsx` | Wat je met een onderdeel kunt doen, en de vragen van de motor |
 
 Het bord kent zelf geen spelregels. Wat mag, wat iets kost en waarom iets niet kan, komt uit de motor.
