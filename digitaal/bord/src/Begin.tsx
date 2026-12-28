@@ -5,10 +5,10 @@ import { Icoon, kleur } from "./Deel.tsx";
 export const NOG_NIET = [
   "Wetten en stemmingen, dus ook Magistraat Corwin",
   "De invloedskaarten: je ziet alleen hoeveel je er hebt",
-  "Ruilen op een Safe Haven en verval dat aan een factie hangt",
+  "Ruilen op een Safe Haven",
   "Het koopeffect van zeven personages en een deel van de factie-acties; die staan in het logboek als \"voert de motor nog niet uit\"",
   "Het effect van 12 van de 38 eventkaarten; de kaart komt wel langs en legt geld in de pot",
-  "De nieuwe art: die komt erin als je daar akkoord op geeft",
+  "De nieuwe art",
 ];
 
 export function Begin({ start, verder }: { start(families: string[], afdekken: boolean): void; verder: (() => void) | null }) {

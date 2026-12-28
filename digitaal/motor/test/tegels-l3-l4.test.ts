@@ -87,18 +87,20 @@ test("Kelpkoepel: de vaste populatie kost deze generatie geen onderhoud, ook nie
   const s = tafel(5, 2, KELP);
   const speel = (na: Staat) => {
     f(na).vasteP = 3;
+    let tekst = "";
+    const lees = (uit: ReturnType<typeof pas>): Staat => {
+      tekst += uit.gebeurtenissen.filter((g) => g.soort === "onderhoud").map((g) => g.tekst).join();
+      return uit.staat;
+    };
     while (na.beurt) {
       na.tijdlijn = [];
-      na = pas(na).staat;
+      na.pot = 100;
+      na = lees(pas(na));
       if (na.fase === "biedfase") na = beantwoord(na);
     }
-    na.pot = 100;
-    let tekst = "";
     while (na.vraag || na.fase === "statusfase") {
-      const keuze = na.vraag!.opties.includes("pas") ? "pas" : na.vraag!.soort === "toezegging" ? { geld: 0 } : na.vraag!.opties[0]!;
-      const uit = motor.doe(na, { soort: "antwoord", speler: na.vraag!.speler, keuze });
-      tekst += uit.gebeurtenissen.filter((g) => g.soort === "onderhoud").map((g) => g.tekst).join();
-      na = uit.staat;
+      const keuze = na.vraag!.opties.includes("pas") ? "pas" : na.vraag!.opties[0]!;
+      na = lees(motor.doe(na, { soort: "antwoord", speler: na.vraag!.speler, keuze }));
     }
     return { na, bedrag: Number(/betaalt (\d+)/.exec(tekst)![1]) };
   };
@@ -147,7 +149,7 @@ test("De Grote Sluis: zonder vloot geldt alleen de snelheid, en in de volgende g
   s.pot = 100;
   while (s.fase !== "voorbereiding") {
     s.tijdlijn = [];
-    s = s.beurt && !s.vraag ? pas(s).staat : antwoord(s, s.vraag!.opties.includes("pas") ? "pas" : s.vraag!.soort === "toezegging" ? { geld: 0 } : s.vraag!.opties[0]!);
+    s = s.beurt && !s.vraag ? pas(s).staat : antwoord(s, s.vraag!.opties.includes("pas") ? "pas" : s.vraag!.opties[0]!);
   }
   assert.equal(s.snelheid, 0);
 });

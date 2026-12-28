@@ -102,10 +102,6 @@ export interface Hemellichaam {
   potwaarde: number;
   /** Actieve hyperlanes als de kaart rechtop ligt. */
   lanes: Richting[];
-  verval: string;
-  /** De factie die geraakt wordt bij factiegebonden verval. */
-  factie: string | null;
-  afkoop: number;
   effecttekst: string;
 }
 
@@ -270,9 +266,6 @@ function leesHemellichaam(rij: Rij): Hemellichaam {
     vp: Number(rij.vp),
     potwaarde: rij.rechts === "—" ? 0 : Number(lees(/^(\d+) geld$/, rij.rechts!, id)[1]),
     lanes: lanes as Richting[],
-    verval: rij.verval!,
-    factie: /^factiegebonden: (.+)$/.exec(rij.verval_soort!)?.[1] ?? null,
-    afkoop: rij.afkoop ? Number(lees(/^(\d+) geld$/, rij.afkoop, id)[1]) : 0,
     effecttekst: rij.effect!,
   };
 }

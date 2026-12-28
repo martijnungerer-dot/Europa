@@ -41,7 +41,7 @@ function statusfase(s: Staat): Staat {
     s = pas(s).staat;
     if (s.vraag && s.fase === "biedfase") s = beantwoord(s);
   }
-  return beantwoord(s, (x) => (x.vraag!.opties.includes("pas") ? "pas" : x.vraag!.soort === "toezegging" ? { geld: 0 } : x.vraag!.opties[0]!));
+  return beantwoord(s, (x) => (x.vraag!.opties.includes("pas") ? "pas" : x.vraag!.opties[0]!));
 }
 
 test("data/: elke upgrade, elk fiche en elke enginekaart is gelezen, met een prijs", () => {

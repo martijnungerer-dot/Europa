@@ -28,7 +28,7 @@ Vanaf dat moment kun je niet verder terug. Wat je daarna doet, kun je wel weer t
 ## Wat nog niet werkt
 
 - Alles wat de motor nog niet kan (zie zijn README), zoals wetten, invloedskaarten en ruilen op een Safe Haven. Het bord doet nooit alsof: een effect dat ontbreekt, staat in het logboek.
-- De nieuwe art. De repo is openbaar; die beelden komen erin na akkoord van Martijn.
+- De nieuwe art. Die mag in de repo (Martijn, 28-12-2026), maar zit er nog niet in.
 - Op afstand spelen, computertegenstanders en een indeling voor telefoons. Het bord is bedoeld voor een scherm van minstens 1080 punten breed.
 
 De speler ziet deze lijst op het startscherm en in de Speelhulp (`NOG_NIET` in `src/Begin.tsx`).

@@ -145,7 +145,7 @@ export interface Vak {
   kaart: string | null;
   /** De kaart ligt een halve slag gedraaid. */
   gedraaid: boolean;
-  /** Wie dit hemellichaam in de vorige statusfase bezet hield. */
+  /** Wiens familiefiche er ligt: die houdt het hemellichaam bezet, ook zonder vloot (§11). */
   bezetter: string | null;
   /** Wie de VP bij inname al een keer kreeg. */
   ingenomen: string[];
@@ -286,18 +286,15 @@ export type Stap =
   | { doe: "sluisdoel"; speler: string; vloot: string }
   | { doe: "sabotage" | "soldij"; speler: string; kaart: string }
   | { doe: "boete"; speler: string; kaart: string; opties: Boete[] }
-  | { doe: "gevechtsronde" | "treffen" | "ronde-einde" | "deep-space" | "safe-havens" }
+  | { doe: "gevechtsronde" | "treffen" | "ronde-einde" | "deep-space" }
   | { doe: "schade"; vloot: string; aantal: number }
   | { doe: "terugtocht"; kant: "aanvaller" | "verdediger"; verplicht: boolean }
   | { doe: "doorbraak"; vloot: string; vak: number; over: number; snelheid: number }
   | { doe: "schip"; speler: string; waarden?: string }
   | { doe: "vloot-weg" | "terugkeer"; speler: string }
   | { doe: "verkenning"; speler: string; laag: 2 | 3; kaarten: string[]; vp: boolean }
-  | { doe: "toezegging"; vak: number; wachtend: string[]; toegezegd: Record<string, number> }
-  | { doe: "verlies-schip"; vloot: string }
   | { doe: "evacuatie"; kant: "aanvaller" | "verdediger" }
   | { doe: "berging"; speler: string; aantal: number }
-  | { doe: "piraat"; vak: number; schip: string }
   /** Een piratenschip zonder nieuwe kaart; `leeg`: alleen op een vakje zonder hemellichaam. */
   | { doe: "piraat-plek"; speler: string; leeg: boolean };
 

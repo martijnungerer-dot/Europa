@@ -252,7 +252,7 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"]):
         tint: "#34408a",
         inhoud: (
           <>
-            {rij ? <><Regel kop="Opbrengst">{rij.links}</Regel><Regel kop="VP">{rij.vp}</Regel><Regel kop="Voor de pot">{rij.rechts === "—" ? "" : rij.rechts}</Regel><Regel kop="Verval">{rij.verval}</Regel><Regel kop="Afkopen">{rij.afkoop}</Regel></> : <p className="zacht">Hier ligt nog niets.</p>}
+            {rij ? <><Regel kop="Opbrengst">{rij.links}</Regel><Regel kop="VP">{rij.vp}</Regel><Regel kop="Voor de pot">{rij.rechts === "—" ? "" : rij.rechts}</Regel></> : <p className="zacht">Hier ligt nog niets.</p>}
             {bezetter && <Regel kop="Bezet door">{huis(inhoud, bezetter)}</Regel>}
             {zicht.vloten.filter((v) => v.vak === vak).map((v) => <Regel key={v.id} kop={huis(inhoud, v.eigenaar)}>{v.schepen.map(schipkort).join(", ")}</Regel>)}
           </>

@@ -1,6 +1,6 @@
 # Voorstel: factiegebonden verval per kaart en tegel
 
-**Status:** BESLOTEN als TESTBASELINE (15-12-2026, Martijn via chat): keuze 1 en 2 akkoord; keuze 3 vervangen door regel E (het grid valt buiten de verzwakking), waarmee keuze 4 ook beantwoord is. Verwerkt in §11, §18 en `data/README.md`.
+**Status:** VERVALLEN (27-12-2026, Martijn via chat): Safe Havens hebben geen verval meer (§11). Eerder: BESLOTEN als TESTBASELINE (15-12-2026, Martijn via chat): keuze 1 en 2 akkoord; keuze 3 vervangen door regel E (het grid valt buiten de verzwakking), waarmee keuze 4 ook beantwoord is. Verwerkt in §11, §18 en `data/README.md`.
 **Aanleiding:** Martijn vroeg op 15-12-2026 (via chat) om "werkt 1 minder goed" bij factiegebonden verval van een Safe Haven sterk uit te werken, door Codex te laten reviewen en daarna toe te voegen.
 **Bronnen:** §11 (Safe Haven, factiegebonden verval, vaste volgorde), §7 (facties), §9 (infrastructuur), `data/hemellichamen.csv` (S2-03, S2-04), `data/ontwikkelingskaarten.csv` en `data/infrastructuur.csv` (kolom `factie`), `ontwerp/voorstel-hemellichamen-decks.md` paragraaf 8.
 
