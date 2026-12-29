@@ -1,7 +1,8 @@
 import { BORDKORTING, bouw, koopbareTegels, koopTegel, koopTussendoor, MAX_AANSCHAF, plekVrij } from "./aanschaf.ts";
 import { barometerdrempel, gebruikTegel, haalVanLijn, tegelzetten, vpOpPositie } from "./biedfase.ts";
 import { bordplekken, heeftEenWinst, ruimBordOp } from "./bordpersonages.ts";
-import { beloon, bepaalRangorde, bieders, geefAbility, gelijkeStanden, kiesBeloning, plaatsen, schuifMarkerOp } from "./facties.ts";
+import { beloon, bepaalRangorde, bieders, geefAbility, geefGeschenk, gelijkeStanden, kiesBeloning, plaatsen, schuifMarkerOp, weggeefbaar } from "./facties.ts";
+import { isWet } from "./wetkaarten.ts";
 import { betaalLoges, geefDoor, laatVallen, neemBezoek } from "./lijn.ts";
 import { herstelSchepen, zet, resetVloten, RUIMTESTAPPEN, sluisdoelen, vlootsnelheid } from "./deepspace.ts";
 import { neemSchip, vlotenVan, vlootVan } from "./grid.ts";
@@ -15,12 +16,12 @@ import {
 } from "./personages.ts";
 import type { Boete, Spoor } from "./opbrengst.ts";
 import { SPOREN } from "./opbrengst.ts";
-import { beurtvolgordeStap, maakTijdlijn, onthulMissie } from "./opzet.ts";
+import { beurtvolgordeStap, onthulMissie } from "./opzet.ts";
 import { andereTegels, gebruikPTegel, isPTegel, voerTegelactie, weigerPTegel } from "./ptegels.ts";
 import type { Afhandeling, Keuze, Plekkeuze, Stap, StapVan, Tegelgebruik } from "./staat.ts";
 import { beschrijf, BORD, GENERATIES, RONDES, TOP, type Tafel } from "./tafel.ts";
 import { eigenSchepen, legFiche, som, voorraad } from "./techniek.ts";
-import { betaalWet, geldt, onderhoudDoorWetten, potkorting, tegelprijs, treedInWerking, wetBijInkomen, wetBijMissie, WETSTAPPEN, wetVoorOnderhoud } from "./wetten.ts";
+import { betaalWet, geldt, onderhoudDoorWetten, potkorting, tegelprijs, wetBijInkomen, wetBijMissie, WETSTAPPEN, wetVoorOnderhoud } from "./wetten.ts";
 
 const PAS = "pas";
 const KLAAR = "klaar";
@@ -68,9 +69,11 @@ function plaats(plekken: (string | null)[], speler: string, keuze: Plekkeuze): (
   return uit;
 }
 
+/** De voorste kaart van de tijdlijn: een event, of een wet waar de tafel dan over stemt (§14, §19.1). */
 function handelEventAf(tafel: Tafel): void {
   const s = tafel.staat;
   const { kaart, plaatser } = s.tijdlijn.shift()!;
+  if (isWet(kaart)) return tafel.eerst({ doe: "stemming", wet: kaart, door: plaatser!, herstemming: false });
   const event = tafel.inhoud.events.get(kaart)!;
   s.pot += event.waarde;
   tafel.meld("event", `${event.naam}: ${event.waarde} geld naar de pot`);
@@ -131,6 +134,18 @@ function bouwbaarMetPot(tafel: Tafel): string[] {
     return pot >= potprijs(tafel, level) && plekVrij(tafel, level) && beurtvolgorde.some((speler) => tafel.tekort(speler, voorwaarde) === null);
   });
 }
+
+/** Geeft de winnaar van deze factie iets aan de 2e plaats? Bij de Kolonistenraad valt er niets te geven (§19.4). */
+function deeltMacht(tafel: Tafel, factie: string): boolean {
+  const [eerste, tweede] = tafel.staat.rangorde[factie]!;
+  return eerste !== null && tweede !== null && geldt(tafel, "Coalitiebestuur") && Object.keys(weggeefbaar(factie)).length > 0;
+}
+/** De beloningen van plaats 1 t/m 3. `geeft`: wat de winnaar aan de 2e plaats geeft. */
+const beloningen = (tafel: Tafel, factie: string, geeft?: string): Stap[] =>
+  tafel.staat.rangorde[factie]!.flatMap((speler, i): Stap[] => (speler ? [
+    { doe: "beloon", speler, factie, plaats: i + 1, ...(i === 0 && geeft !== undefined && { zonder: geeft }) },
+    ...(i === 1 && geeft !== undefined ? [{ doe: "geschenk", speler, factie, deel: geeft } as const] : []),
+  ] : []));
 
 function spoorVp(sporen: Record<Spoor, number>): number {
   return SPOREN.reduce((som, spoor) => {
@@ -229,6 +244,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       tafel.eerst(
         ...s.beurtvolgorde.map((speler, nummer): Stap => ({ doe: "beurt", nummer, speler })),
         { doe: "tijdlijn" },
+        { doe: "herstemmen" },
         { doe: "loges" },
         kaartmoment("verval", s.beurtvolgorde),
         { doe: "verval" },
@@ -278,7 +294,6 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
         { doe: "dividend" },
         { doe: "aanschaf", beurt: 0, passen: 0, gekocht: {} },
         { doe: "pot-bouwt" },
-        { doe: "wetten" },
         { doe: "missie" },
         ...(s.generatie < GENERATIES
           ? [...s.beurtvolgorde.flatMap((speler): Stap[] => [{ doe: "terugkeer", speler }, { doe: "incentive-weg", speler }]), { doe: "kaarten-op" } as const, { doe: "reset" } as const]
@@ -336,13 +351,13 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       for (const familie of Object.values(tafel.staat.families)) familie.abilities = [];
       tafel.eerst(...tafel.inhoud.facties.flatMap(({ id: factie }) => [
         ...alsTweede.filter((x) => x.factie === factie).map(({ speler }): Stap => ({ doe: "beloon", speler, factie, plaats: 2 })),
-        ...rangorde[factie]!.flatMap((speler, i): Stap[] => (speler ? [{ doe: "beloon", speler, factie, plaats: i + 1 }] : [])),
+        ...(deeltMacht(tafel, factie) ? [{ doe: "coalitie", factie } as const] : beloningen(tafel, factie)),
         { doe: "bestuurswet", factie } as const,
       ]), ...tafel.staat.beurtvolgorde.map((speler): Stap => ({
         doe: "basis-ability",
         speler,
         geplaatst: tafel.inhoud.facties.map((f) => f.id).filter((id) => rangorde[id]!.includes(speler) || alsTweede.some((x) => x.speler === speler && x.factie === id)),
-      })), { doe: "wet-bovenaan" });
+      })));
     },
   },
   /** Consul Baret, ook bij een factie waar je niet op staat (§7). Na generatie 5 komt er geen biedfase meer. */
@@ -423,13 +438,21 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
     },
   },
   beloon: {
-    voer(tafel, { speler, factie, plaats }) {
+    voer(tafel, { speler, factie, plaats, zonder }) {
       tafel.meld("factie", `${tafel.huis(speler)} staat op plaats ${plaats} bij ${tafel.factie(factie)}`, speler);
-      beloon(tafel, speler, factie, plaats);
+      beloon(tafel, speler, factie, plaats, zonder);
     },
   },
+  /** Wet 8 links: de winnaar kiest eerst wat hij weggeeft en krijgt dat zelf niet; de 2e plaats krijgt het erbij (§19.4). */
+  coalitie: {
+    voer(tafel, { factie }) {
+      return { speler: tafel.staat.rangorde[factie]![0]!, tekst: `Coalitiebestuur: welke beloning van ${tafel.factie(factie)} geef je aan ${tafel.huis(tafel.staat.rangorde[factie]![1]!)}?`, opties: Object.keys(weggeefbaar(factie)), factie };
+    },
+    antwoord: (tafel, { factie }, keuze) => tafel.eerst(...beloningen(tafel, factie, keuze as string)),
+  },
+  geschenk: { voer: (tafel, { speler, factie, deel }) => geefGeschenk(tafel, speler, factie, deel) },
   factiekeuze: {
-    voer: (tafel, { speler, factie, opties }) => ({ speler, tekst: `Kies je beloning van ${tafel.factie(factie)}`, opties }),
+    voer: (tafel, { speler, factie, opties }) => ({ speler, tekst: `Kies je beloning van ${tafel.factie(factie)}`, opties, factie }),
     antwoord: (tafel, { speler, factie, plaats }, keuze) => kiesBeloning(tafel, speler, factie, plaats, keuze as string),
   },
   "kies-token": {
@@ -736,9 +759,8 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       s.ronde = 0;
       s.fase = "voorbereiding";
       tafel.meld("generatie", `Generatie ${s.generatie} begint`);
-      treedInWerking(tafel);
+      s.wetten.herstemd = [];
       onthulMissie(tafel);
-      maakTijdlijn(tafel);
       const schepen = s.beurtvolgorde.flatMap((speler) =>
         tafel.familie(speler).bonussen.filter((b) => b === "schip").map((): Stap => ({ doe: "schip", speler })),
       );
@@ -747,7 +769,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
         tafel.meld("invloedskaart", `${tafel.huis(speler)} trekt ${KAARTEN_PER_GENERATIE} invloedskaarten`, speler);
       }
       const handen = s.beurtvolgorde.map((speler): Stap => ({ doe: "handlimiet", speler }));
-      tafel.eerst(...handen, ...schepen, { doe: "vuist", wachtend: s.beurtvolgorde, inzet: {}, metGeld: {} });
+      tafel.eerst({ doe: "wet-kiezen" }, ...handen, ...schepen, { doe: "vuist", wachtend: s.beurtvolgorde, inzet: {}, metGeld: {} });
     },
   },
   ...RUIMTESTAPPEN,

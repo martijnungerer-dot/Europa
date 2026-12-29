@@ -1,25 +1,27 @@
 import { laagVan } from "./grid.ts";
 import { geldkeuzes, inkoopbaar, kaartmoment, koopInvloed } from "./invloedskaarten.ts";
+import { maakTijdlijn } from "./opzet.ts";
 import type { Afhandeling, StapVan, Stem, Variant } from "./staat.ts";
-import { BORD, GENERATIES, type Tafel } from "./tafel.ts";
+import { type Tafel } from "./tafel.ts";
 import { som } from "./techniek.ts";
 import { WETTEN, wetkaart, type Variantnaam } from "./wetkaarten.ts";
 
 const RAAD = "FA-kolonistenraad";
-const AANTAL = 5;
+/** Zoveel wetten trekt de winnaar van de Kolonistenraad om er één uit te kiezen. */
+const TREKKEN = 3;
 const NIET = "niet";
 const LEGITIMITEIT = 3;
-const VP = { voor: 2, grootste: 1, raad: 2 };
+const VP = { voor: 2, grootste: 1 };
 const VARIANTEN = [0, 1, 2] as const;
 
-/** Vijf willekeurige wetten, op volgorde; de bovenste komt eerst in stemming (§19.1). */
-export function legAgenda(tafel: Tafel): void {
-  tafel.staat.wetten = { agenda: tafel.schud(WETTEN.map((w) => w.id)).slice(0, AANTAL), aangenomen: [] };
+/** Alle elf wetten vormen één gesloten stapel (§19.1). */
+export function legWetten(tafel: Tafel): void {
+  tafel.staat.wetten = { stapel: tafel.schud(WETTEN.map((w) => w.id)), stemming: null, aangenomen: [], herstemmingen: [], herstemd: [] };
 }
 
-/** Is deze variant aangenomen, en is haar generatie al begonnen? */
+/** Is deze variant aangenomen? Een wet geldt direct na de stemming (§19.1). */
 export const geldt = (tafel: Tafel, naam: Variantnaam): boolean =>
-  tafel.staat.wetten.aangenomen.some(({ wet, variant, vanaf }) => vanaf <= tafel.staat.generatie && wetkaart(wet).varianten[variant].naam === naam);
+  tafel.staat.wetten.aangenomen.some(({ wet, variant }) => wetkaart(wet).varianten[variant].naam === naam);
 
 /** Een betaling uit een wet: wie te weinig heeft, betaalt wat hij heeft (§19.1). `aan` is de pot of een familie. */
 export function betaalWet(tafel: Tafel, speler: string, bedrag: number, aan: string, naam: Variantnaam): void {
@@ -49,7 +51,7 @@ export function wetBijInkomen(tafel: Tafel, inkomen: Record<string, number>): vo
   }
   if (!geldt(tafel, "Progressieve herverdeling")) return;
   const [rijk, arm] = [alleen(tafel, "G", 1), alleen(tafel, "G", -1)];
-  if (rijk && arm) betaalWet(tafel, rijk, 2, arm, "Progressieve herverdeling");
+  if (rijk && arm) betaalWet(tafel, rijk, 4, arm, "Progressieve herverdeling");
 }
 
 /** Wet 5 links: vlak voor het onderhoud, zodat de pot het geld al heeft. */
@@ -60,13 +62,13 @@ export function wetVoorOnderhoud(tafel: Tafel): void {
 
 /** Wat wetten bij het onderhoud optellen of eraf halen. */
 export const onderhoudDoorWetten = (tafel: Tafel): number =>
-  (geldt(tafel, "Deregulering van de bouw") ? 2 : 0) +
+  (geldt(tafel, "Deregulering van de bouw") ? 4 : 0) +
   (geldt(tafel, "Gemilitariseerde grens") ? tafel.staat.vloten.filter((v) => v.eigenaar).length : 0) -
   (geldt(tafel, "Immigratiestop") ? 1 : 0);
 
 /** Zelf bouwen (wet 2). */
 export const tegelprijs = (tafel: Tafel, id: string): number =>
-  Math.max(0, tafel.tegel(id).aanschafGeld - (geldt(tafel, "Deregulering van de bouw") ? 1 : 0));
+  Math.max(0, tafel.tegel(id).aanschafGeld - (geldt(tafel, "Deregulering van de bouw") ? 2 : 0));
 
 /** Wet 2 en 10: nadat een familie een tegel activeerde en daar iets voor betaalde. */
 export function wetNaActivering(tafel: Tafel, speler: string, tegel: string): void {
@@ -81,7 +83,7 @@ export function wetNaActivering(tafel: Tafel, speler: string, tegel: string): vo
 export function wetNaClaim(tafel: Tafel, speler: string, vak: number): void {
   const familie = tafel.familie(speler);
   familie.claims += 1;
-  if (geldt(tafel, "Volledige robotisering")) krijg(tafel, speler, "geld", 1, "Volledige robotisering");
+  if (geldt(tafel, "Volledige robotisering")) krijg(tafel, speler, "geld", 3, "Volledige robotisering");
   if (geldt(tafel, "Gereguleerde automatisering") && familie.claims === 1) {
     krijg(tafel, speler, "geld", 1, "Gereguleerde automatisering");
     tafel.staat.pot += 1;
@@ -143,27 +145,56 @@ export function kolonistprijs(tafel: Tafel, prijs: number): { prijs: number; uit
 /** Wet 10 links. */
 export const potkorting = (tafel: Tafel): number => (geldt(tafel, "Gemeenschappelijke productie") ? 2 : 0);
 
-/** Aan het begin van een generatie treedt de laatst aangenomen wet in werking. */
-export function treedInWerking(tafel: Tafel): void {
+/** Zolang wet 11 rechts geldt, zitten de kaarten Uitgeputte sector in hun laagdeck; anders liggen ze apart (§19.4). */
+function verplaatsSectoren(tafel: Tafel): void {
   const s = tafel.staat;
-  const nieuw = s.wetten.aangenomen.find((w) => w.vanaf === s.generatie);
-  if (!nieuw) return;
-  const { naam, tekst } = wetkaart(nieuw.wet).varianten[nieuw.variant];
-  tafel.meld("wet", `Vanaf nu geldt ${naam}: ${tekst}`);
-  if (naam !== "Volledige robotisering") return;
+  const erin = geldt(tafel, "Volledige robotisering");
   for (const laag of ["2", "3"] as const) {
-    const erbij = s.hemelWeg.filter((id) => tafel.inhoud.hemellichamen.get(id)!.wet && String(tafel.inhoud.hemellichamen.get(id)!.laag) === laag);
-    s.laagdecks[laag] = tafel.schud([...s.laagdecks[laag], ...erbij]);
-    s.hemelWeg = s.hemelWeg.filter((id) => !erbij.includes(id));
+    const vanWet = (id: string) => tafel.inhoud.hemellichamen.get(id)!.wet && String(tafel.inhoud.hemellichamen.get(id)!.laag) === laag;
+    const kaarten = (erin ? s.hemelWeg : s.laagdecks[laag]).filter(vanWet);
+    if (kaarten.length === 0) continue;
+    const zonder = (lijst: string[]) => lijst.filter((id) => !kaarten.includes(id));
+    s.laagdecks[laag] = tafel.schud(erin ? [...s.laagdecks[laag], ...kaarten] : zonder(s.laagdecks[laag]));
+    s.hemelWeg = erin ? zonder(s.hemelWeg) : [...s.hemelWeg, ...kaarten];
   }
 }
 
+/** De wetten waarover de tafel deze generatie nog een keer mag stemmen (§19.2). */
+export const herstembaar = (tafel: Tafel): string[] => {
+  const { aangenomen, herstemd } = tafel.staat.wetten;
+  return aangenomen.map((w) => w.wet).filter((wet) => !herstemd.includes(wet));
+};
+
+/** De tafel stemt aan het einde van deze ronde opnieuw over deze wet (§19.2). */
+export function beginHerstemming(tafel: Tafel, speler: string, wet: string): void {
+  const { wetten } = tafel.staat;
+  wetten.herstemd.push(wet);
+  wetten.herstemmingen.push({ wet, door: speler });
+  tafel.meld("wet", `${tafel.huis(speler)} laat de tafel aan het einde van deze ronde opnieuw stemmen over ${wetkaart(wet).naam}`, speler);
+}
+
+/** De wet stopt meteen en de kaart gaat uit het spel; een herstemming die nog moest komen, vervalt (§19.2). */
+export function haalWetWeg(tafel: Tafel, speler: string, wet: string): void {
+  const { wetten } = tafel.staat;
+  const { variant } = wetten.aangenomen.find((w) => w.wet === wet)!;
+  wetten.aangenomen = wetten.aangenomen.filter((w) => w.wet !== wet);
+  wetten.herstemmingen = wetten.herstemmingen.filter((h) => h.wet !== wet);
+  tafel.meld("wet", `${tafel.huis(speler)} haalt ${wetkaart(wet).varianten[variant].naam} weg; de kaart gaat uit het spel`, speler);
+  verplaatsSectoren(tafel);
+}
+
 const raadwinnaar = (tafel: Tafel): string | null => tafel.staat.rangorde[RAAD]?.[0] ?? null;
+const inStemming = (tafel: Tafel) => {
+  const stemming = tafel.staat.wetten.stemming!;
+  return { ...stemming, kaart: wetkaart(stemming.wet) };
+};
 
 /** De stemkracht die een familie op haar eigen variant legt (§19.1). */
-function kracht(tafel: Tafel, speler: string, { invloed, metGeld, legitimiteit, bord }: Stem): number {
+function kracht(tafel: Tafel, speler: string, { invloed, metGeld, legitimiteit }: Stem): number {
   const { sporen, stembonus } = tafel.familie(speler);
-  return sporen.I + invloed + metGeld + LEGITIMITEIT * legitimiteit + (bord ? 1 : 0) + stembonus + (raadwinnaar(tafel) === speler ? 1 : 0);
+  const { door, herstemming } = tafel.staat.wetten.stemming!;
+  // Wie een herstemming begint, krijgt de stemkracht voor het brengen van de wet niet (§19.2).
+  return sporen.I + invloed + metGeld + LEGITIMITEIT * legitimiteit + stembonus + (door === speler && !herstemming ? 1 : 0);
 }
 
 const reeks = (n: number) => [...Array(n + 1).keys()];
@@ -174,39 +205,59 @@ function geefVp(tafel: Tafel, speler: string, vp: number, waarvoor: string): voi
   tafel.meld("vp", `${tafel.huis(speler)} krijgt ${vp} VP ${waarvoor}`, speler);
 }
 
-type Wetstap = "wet-bovenaan" | "wetten" | "stem" | "stemmen-open" | "vetorecht" | "stemuitslag" | "bestuurswet" | "dividend" | "agendazetter";
+type Wetstap = "wet-kiezen" | "stemming" | "herstemmen" | "kies-herstemming" | "kies-weghalen" | "stem" | "stemmen-open" | "vetorecht" | "stemuitslag" | "bestuurswet" | "dividend" | "agendazetter";
 
 export const WETSTAPPEN: { [D in Wetstap]: Afhandeling<StapVan<D>> } = {
-  /** De winnaar van de Kolonistenraad mag één wet bovenaan leggen (§7, §19.1). */
-  "wet-bovenaan": {
+  /** De winnaar van de Kolonistenraad trekt geheim drie wetten en legt er één op de volgende tijdlijn (§7, §19.1). */
+  "wet-kiezen": {
     voer(tafel) {
-      const [speler, { agenda }] = [raadwinnaar(tafel), tafel.staat.wetten];
-      if (speler && agenda.length > 1) return { speler, tekst: "Over welke wet stemt iedereen deze generatie?", opties: agenda };
+      const [speler, { stapel }] = [raadwinnaar(tafel), tafel.staat.wetten];
+      if (!speler || stapel.length === 0) return maakTijdlijn(tafel);
+      tafel.onthuld = true;
+      return { speler, tekst: "Welke wet komt op de volgende tijdlijn? De andere gaan terug in de stapel", opties: stapel.slice(0, TREKKEN), geheim: true };
     },
     antwoord(tafel, _, keuze, speler) {
       const { wetten } = tafel.staat;
-      if (keuze === wetten.agenda[0]) return;
-      wetten.agenda = [keuze as string, ...wetten.agenda.filter((id) => id !== keuze)];
-      tafel.meld("wet", `${tafel.huis(speler)} legt ${wetkaart(keuze as string).naam} bovenaan`, speler);
+      const wet = keuze as string;
+      wetten.stapel = tafel.schud(wetten.stapel.filter((id) => id !== wet));
+      tafel.meld("wet", `${tafel.huis(speler)} legt ${wetkaart(wet).naam} op de tijdlijn`, speler);
+      maakTijdlijn(tafel, { kaart: wet, plaatser: speler });
     },
   },
-  wetten: {
-    voer(tafel) {
-      const { wetten, beurtvolgorde, families } = tafel.staat;
-      for (const familie of Object.values(families)) familie.acties = familie.acties.filter((a) => a !== "europa-verenigd");
-      if (wetten.agenda.length > 0) tafel.eerst({ doe: "stem", wachtend: beurtvolgorde, stemmen: {}, nu: {} });
+  /** Begint een stemming: over de wet die nu op de tijdlijn aan de beurt is, of opnieuw over een geldende wet. */
+  stemming: {
+    voer(tafel, { doe: _, ...stemming }) {
+      const { wetten, beurtvolgorde } = tafel.staat;
+      wetten.stemming = stemming;
+      tafel.meld("wet", `De tafel stemt ${stemming.herstemming ? "opnieuw " : ""}over ${wetkaart(stemming.wet).naam}`);
+      tafel.eerst({ doe: "stem", wachtend: beurtvolgorde, stemmen: {}, nu: {} });
     },
+  },
+  /** Na de tijdlijn, in de volgorde waarin ze begonnen (§19.2). */
+  herstemmen: {
+    voer(tafel) {
+      const volgende = tafel.staat.wetten.herstemmingen.shift();
+      if (volgende) tafel.eerst({ doe: "stemming", ...volgende, herstemming: true }, { doe: "herstemmen" });
+    },
+  },
+  "kies-herstemming": {
+    voer: (tafel, { speler }) => ({ speler, tekst: "Over welke wet stemt de tafel aan het einde van deze ronde opnieuw?", opties: herstembaar(tafel) }),
+    antwoord: (tafel, { speler }, keuze) => beginHerstemming(tafel, speler, keuze as string),
+  },
+  "kies-weghalen": {
+    voer: (tafel, { speler }) => ({ speler, tekst: "Welke geldende wet haal je weg?", opties: tafel.staat.wetten.aangenomen.map((w) => w.wet) }),
+    antwoord: (tafel, { speler }, keuze) => haalWetWeg(tafel, speler, keuze as string),
   },
   /** Iedereen kiest gesloten; op één scherm gaat dat na elkaar. Wat je niet hebt, wordt niet gevraagd. */
   stem: {
     voer(tafel, { wachtend, stemmen, nu }) {
       const speler = wachtend[0];
       if (!speler) return tafel.eerst({ doe: "stemmen-open", stemmen });
-      const wet = wetkaart(tafel.staat.wetten.agenda[0]!);
+      const { kaart } = inStemming(tafel);
       const { invloed, legitimiteit } = tafel.familie(speler);
       const verder = (deel: Partial<Stem>) => tafel.eerst({ doe: "stem", wachtend, stemmen, nu: { ...nu, ...deel } });
       const geheim = true;
-      if (nu.variant === undefined) return { speler, tekst: `${wet.naam}: op welke variant stem je?`, opties: VARIANTEN.map((variant) => ({ variant })), geheim };
+      if (nu.variant === undefined) return { speler, tekst: `${kaart.naam}: op welke variant stem je?`, opties: VARIANTEN.map((variant) => ({ variant })), geheim };
       if (nu.invloed === undefined) {
         if (invloed === 0) return verder({ invloed: 0 });
         return { speler, tekst: "Hoeveel losse invloed leg je bij je stem? Je bent die altijd kwijt", opties: reeks(invloed).map((n) => ({ invloed: n })), geheim };
@@ -220,21 +271,15 @@ export const WETSTAPPEN: { [D in Wetstap]: Afhandeling<StapVan<D>> } = {
         if (legitimiteit === 0) return verder({ legitimiteit: 0 });
         return { speler, tekst: "Hoeveel legitimiteit leg je erbij? Elk token telt als 3, en je bent ze kwijt", opties: reeks(legitimiteit).map((n) => ({ legitimiteit: n })), geheim };
       }
-      if (nu.bord === undefined) {
-        const kan = tafel.bordOver(speler, "stemkracht");
-        if (!kan) return verder({ bord: false });
-        return { speler, tekst: "Gebruik je het effect van je familiebord voor 1 extra stemkracht? Dat kan één keer per spel", opties: [NIET, BORD], geheim };
-      }
       tafel.eerst({ doe: "stem", wachtend: wachtend.slice(1), stemmen: { ...stemmen, [speler]: nu as Stem }, nu: {} });
     },
     antwoord(tafel, stap, keuze) {
-      const deel = typeof keuze === "string" ? { bord: keuze === BORD } : (keuze as Partial<Stem>);
-      tafel.eerst({ ...stap, nu: { ...stap.nu, ...deel } });
+      tafel.eerst({ ...stap, nu: { ...stap.nu, ...(keuze as Partial<Stem>) } });
     },
   },
   "stemmen-open": {
     voer(tafel, { stemmen }) {
-      const wet = wetkaart(tafel.staat.wetten.agenda[0]!);
+      const { kaart } = inStemming(tafel);
       const { beurtvolgorde } = tafel.staat;
       for (const speler of beurtvolgorde) {
         const stem = stemmen[speler]!;
@@ -242,8 +287,7 @@ export const WETSTAPPEN: { [D in Wetstap]: Afhandeling<StapVan<D>> } = {
         familie.invloed -= stem.invloed;
         koopInvloed(tafel, speler, stem.metGeld);
         familie.legitimiteit -= stem.legitimiteit;
-        if (stem.bord) familie.gebruikt.push(BORD);
-        tafel.meld("stem", `${tafel.huis(speler)} stemt met ${kracht(tafel, speler, stem)} stemkracht op ${wet.varianten[stem.variant].naam}`, speler);
+        tafel.meld("stem", `${tafel.huis(speler)} stemt met ${kracht(tafel, speler, stem)} stemkracht op ${kaart.varianten[stem.variant].naam}`, speler);
       }
       tafel.eerst(kaartmoment("stemmen", beurtvolgorde), { doe: "vetorecht", wachtend: beurtvolgorde, stemmen, minder: [0, 0, 0] });
     },
@@ -263,7 +307,7 @@ export const WETSTAPPEN: { [D in Wetstap]: Afhandeling<StapVan<D>> } = {
         const { variant } = keuze as { variant: Variant };
         const sterkte = som(tafel, speler, "vetorecht");
         nu[variant]! += sterkte;
-        const { naam } = wetkaart(tafel.staat.wetten.agenda[0]!).varianten[variant];
+        const { naam } = inStemming(tafel).kaart.varianten[variant];
         tafel.meld("wet", `Met Juridisch Vetorecht van ${tafel.huis(speler)} telt ${naam} ${sterkte} stemkracht minder`, speler);
       }
       tafel.eerst({ doe: "vetorecht", wachtend: wachtend.slice(1), stemmen, minder: nu });
@@ -271,43 +315,44 @@ export const WETSTAPPEN: { [D in Wetstap]: Afhandeling<StapVan<D>> } = {
   },
   stemuitslag: {
     voer(tafel, { stemmen, minder }) {
-      const wet = wetkaart(tafel.staat.wetten.agenda[0]!);
+      const { kaart, door } = inStemming(tafel);
       const { beurtvolgorde } = tafel.staat;
       // TESTAANNAME: een variant zonder stemmen kan door haar stembonus winnen (README, vraag 50).
       const totaal = VARIANTEN.map((variant) =>
-        beurtvolgorde.filter((id) => stemmen[id]!.variant === variant).reduce((n, id) => n + kracht(tafel, id, stemmen[id]!), wet.varianten[variant].stembonus - minder[variant]!),
+        beurtvolgorde.filter((id) => stemmen[id]!.variant === variant).reduce((n, id) => n + kracht(tafel, id, stemmen[id]!), kaart.varianten[variant].stembonus - minder[variant]!),
       );
-      tafel.meld("wet", `Stemkracht met de bonus op de kaart: ${VARIANTEN.map((v) => `${wet.varianten[v].naam} ${totaal[v]}`).join(", ")}`);
+      tafel.meld("wet", `Stemkracht met de bonus op de kaart: ${VARIANTEN.map((v) => `${kaart.varianten[v].naam} ${totaal[v]}`).join(", ")}`);
       const opties = VARIANTEN.filter((v) => totaal[v] === Math.max(...totaal)).map((variant) => ({ variant }));
-      const hoogsteI = [...beurtvolgorde].sort((a, b) => tafel.familie(b).sporen.I - tafel.familie(a).sporen.I)[0]!;
-      return { speler: raadwinnaar(tafel) ?? hoogsteI, tekst: "Gelijke stand. Welke variant wordt aangenomen?", opties };
+      return { speler: door, tekst: "Gelijke stand. Welke variant wordt aangenomen?", opties };
     },
     antwoord(tafel, { stemmen }, keuze) {
       const s = tafel.staat;
       const { variant } = keuze as { variant: Variant };
-      const wet = s.wetten.agenda.shift()!;
-      const { naam } = wetkaart(wet).varianten[variant];
-      const laatste = s.generatie === GENERATIES;
-      tafel.meld("wet", `${naam} is aangenomen${laatste ? "; in de laatste generatie telt dat alleen voor de VP" : " en geldt vanaf de volgende generatie"}`);
-      if (!laatste) s.wetten.aangenomen.push({ wet, variant, vanaf: s.generatie + 1 });
+      const { kaart, wet, herstemming } = inStemming(tafel);
+      const { naam, tekst, pot } = kaart.varianten[variant];
+      s.wetten.aangenomen = [...s.wetten.aangenomen.filter((w) => w.wet !== wet), { wet, variant, vanaf: s.generatie }];
+      tafel.meld("wet", `${naam} is aangenomen en geldt direct: ${tekst}`);
+      if (!herstemming) {
+        s.pot += pot;
+        tafel.meld("wet", `De pot krijgt ${pot} geld bij ${naam}`);
+      }
+      verplaatsSectoren(tafel);
       const voor = s.beurtvolgorde.filter((id) => stemmen[id]!.variant === variant);
-      for (const id of voor) geefVp(tafel, id, VP.voor, `voor een stem op ${naam}`);
+      if (!herstemming) for (const id of voor) geefVp(tafel, id, VP.voor, `voor een stem op ${naam}`);
       const hoogste = Math.max(...voor.map((id) => kracht(tafel, id, stemmen[id]!)));
       const grootste = voor.filter((id) => kracht(tafel, id, stemmen[id]!) === hoogste);
       if (grootste.length === 1) geefVp(tafel, grootste[0]!, VP.grootste, "voor de grootste steun");
-      const raad = raadwinnaar(tafel);
-      if (raad) geefVp(tafel, raad, VP.raad, "als winnaar van de Kolonistenraad");
+      // De Agendazetter telt alleen bij de eerstvolgende stemming (Bijlage B).
+      for (const familie of Object.values(s.families)) familie.stembonus = 0;
+      s.wetten.stemming = null;
     },
   },
-  /** Wet 8, per factie en na de beloningen. */
+  /** Wet 8 midden en rechts, per factie en na de beloningen. Coalitiebestuur zit in de beloningen zelf (`coalitie`). */
   bestuurswet: {
     voer(tafel, { factie }) {
       const [eerste, tweede] = tafel.staat.rangorde[factie]!;
       if (eerste && geldt(tafel, "Mandaat van de winnaar")) krijg(tafel, eerste, "invloed", 1, "Mandaat van de winnaar");
       if (tweede && geldt(tafel, "Consultatierecht")) krijg(tafel, tweede, "invloed", 1, "Consultatierecht");
-      if (!eerste || !tweede || !geldt(tafel, "Coalitiebestuur") || tafel.familie(eerste).invloed === 0) return;
-      tafel.neem(eerste, [{ soort: "invloed", aantal: 1 }], false, "Coalitiebestuur");
-      krijg(tafel, tweede, "invloed", 1, "Coalitiebestuur");
     },
   },
   /** Wet 1 rechts, na het onderhoud en het Noodprotocol. */

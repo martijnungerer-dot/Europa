@@ -55,9 +55,9 @@ TOEGEVOEGD (29-12-2026, Martijn via keuzepagina; uitwerking van Claude).
 |---|---|---|
 | Magistraat Corwin (Bijlage C) | Herstemming | 6 geld; daarnaast +2 stemkracht bij elke wetstemming deze generatie, ook bij een herstemming |
 | Huis Sarra (§4) | Herstemming | Eén keer per spel, vanaf generatie 3, in je eigen beurt |
+| Invloedskaart Herstemming (§14) | Herstemming | Betaal 2 invloed, in je eigen beurt in de biedfase |
 | Senator Malbrec (Bijlage C) | Weghalen | 8 geld, I ≥ 4, en lever 2 legitimiteit in |
-
-Er komen nog twee invloedskaarten bij, gekozen door Martijn: Herstemming (betaal 2 invloed) en het topeffect Nietig verklaard (I ≥ 6, een Politicus in je huis, lever 2 legitimiteit in; weghalen). Zij volgen als de invloedskaarten in `data/` staan.
+| Invloedskaart Nietig verklaard (§14, topeffect) | Weghalen | I ≥ 6 en een Politicus in je huis; lever 2 legitimiteit in, in je eigen beurt in de biedfase |
 
 ## 19.3 Afspraken voor de kaarten
 
@@ -194,11 +194,11 @@ De kolom "Herkenbaar als" is uitleg en komt niet op de kaart. De stembonus telt 
 - **Deregulering van de bouw** (wet 2): de prijs in geld daalt nooit onder 0. Materiaal betaal je gewoon. Het geldt niet voor tegels die de pot betaalt.
 - **Demilitarisering** (wet 6): de aanval daalt nooit onder 0.
 - **Bestuursstatuut** (wet 8): geldt per factie. Is er geen 2e plaats, dan gebeurt er bij Coalitiebestuur en Consultatierecht niets.
-- **Coalitiebestuur** (wet 8): de winnaar kiest welke beloning hij weggeeft en krijgt die zelf niet. De 2e plaats krijgt haar naast zijn eigen keuze. De winnaar kiest eerst. Bij de Kolonistenraad verandert er niets, want daar krijgt de 2e plaats Direct en Indirect al. De basis ability geef je nooit weg.
+- **Coalitiebestuur** (wet 8): de winnaar kiest welke beloning hij weggeeft en krijgt die zelf niet. De 2e plaats krijgt haar naast zijn eigen keuze. De winnaar kiest eerst. Uitwerking van Claude: een Actie die hij mag kiezen, is één beloning. Bij de Denktank geeft hij dus een van de twee Acties weg en krijgt hij er zelf geen; bij het Technisch Gilde geeft hij één Gilde-actie weg en kiest hij er zelf nog twee uit de andere drie. Bij de Kolonistenraad verandert er niets, want daar krijgt de 2e plaats Direct en Indirect al. De basis ability geef je nooit weg.
 - **Betalingen aan "de pot"** gaan naar de gemeenschapspot. Staat er geen ontvanger bij, dan gaat het geld naar de bank (wet 4 links, wet 9).
 - **Beschermde concessies** (wet 10): een fiche in de kleur van de koper ligt op de tegel (§9). Ankertegels en tegels die de pot bouwt, hebben geen koper; daar betaal je niets extra.
 - **Quotum** (wet 9): telt voor de hele tafel samen, niet per familie.
 - **Gemeenschappelijke productie** (wet 10): de winnaar van het Technisch Gilde kiest wat de pot bouwt, zoveel tegels als de pot kan betalen (§9).
 - **Menselijke arbeid voorop** (wet 11): een verdedigingswerk is een 1-3 die een hemellichaam bewaakt. Het is geen vloot. De regels, ook voor hoeveel je er mag hebben, staan in §11. Normaal neemt een schip het mee in plaats van een tech; met deze wet zet je het direct neer op het hemellichaam dat je inneemt, zonder dat een schip het meebrengt. De arbeiders zijn met je vloot meegekomen en bouwen het ter plekke (bevestigd 29-12-2026, Martijn via de keuzepagina).
 - **Vloten tellen** (wet 6): alle vloten op het grid en in de basis, op het moment van het onderhoud.
-- **Uitgeputte sector** (wet 11): er zijn 4 exemplaren, twee voor laag 2 en twee voor laag 3 (`U2-01`, `U2-02`, `U3-01` en `U3-02` in `data/hemellichamen.csv`; was 2, GEWIJZIGD 29-12-2026); de Dokring krijgt er geen. Wordt de wet aangenomen, schud dan elke kaart direct in haar laagdeck. Trek je zo'n kaart, dan komt er geen hemellichaam en eindigt de ontdekking zonder claimmogelijkheid; schud haar terug in het deck. Zij telt als non-kaart. De kaarten blijven in het deck zolang de wet geldt. Vervalt de wet, zoek ze dan op, haal ze eruit en schud de decks.
+- **Uitgeputte sector** (wet 11): er zijn 4 exemplaren, twee voor laag 2 en twee voor laag 3 (`U2-01`, `U2-02`, `U3-01` en `U3-02` in `data/hemellichamen.csv`; was 2, GEWIJZIGD 29-12-2026); de Dokring krijgt er geen. Wordt de wet aangenomen, schud dan elke kaart direct in haar laagdeck. Trek je zo'n kaart, dan komt er geen hemellichaam en eindigt de ontdekking zonder claimmogelijkheid; schud haar terug in het deck. Zij telt als non-kaart. De kaarten blijven in het deck zolang de wet geldt. Vervalt de wet, zoek ze dan op, haal ze eruit en schud de decks. Zat er een bij een familie in de hand (Verkenningsmissie), dan gaat die uit het spel zodra zij hem speelt.

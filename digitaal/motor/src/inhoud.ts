@@ -75,7 +75,7 @@ export interface Missie {
   resultaat: "missie-tegel" | "missie-haven" | null;
 }
 
-export type Bordeffect = "ruil" | "aanschafkorting" | "snelheid" | "gelijke-stand" | "stemkracht";
+export type Bordeffect = "ruil" | "aanschafkorting" | "snelheid" | "gelijke-stand" | "herstemming";
 export interface Familiebord {
   id: string;
   naam: string;
@@ -268,7 +268,7 @@ const BORDEFFECT: Record<string, Bordeffect> = {
   "Eén keer per spel: 2 geld korting op een persoonlijke infrastructuuraanschaf in statusfase stap 7a.": "aanschafkorting",
   "Eén keer per spel: één gridactie geeft je vloot +1 snelheid.": "snelheid",
   "Eén keer per spel: win één gelijke stand bij de factieresolutie (na kaarteffecten, vóór de invloedsvergelijking).": "gelijke-stand",
-  "Eén keer per spel: +1 stemkracht bij één wetstemming.": "stemkracht",
+  "Eén keer per spel, vanaf generatie 3, in je eigen beurt: laat de tafel aan het einde van de ronde opnieuw stemmen over één geldende wet.": "herstemming",
 };
 
 /** Versnellers en resultaten die niet als opbrengst te lezen zijn, letterlijk uit `data/`. */

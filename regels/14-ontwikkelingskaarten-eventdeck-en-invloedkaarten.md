@@ -242,7 +242,7 @@ GEWIJZIGD (28-12-2026), Martijn via de keuzepagina — TESTBASELINE. *Eerder gol
 
 TOEGEVOEGD (28-12-2026), Martijn via de keuzepagina — TESTBASELINE. Er zijn 24 verschillende kaarten, elk twee keer: samen 48. Welke drie mogelijkheden op een kaart staan, staat in `data/invloedskaarten.csv`; de volledige tekst van elk effect in `data/invloedseffecten.csv`.
 
-Op acht kaarten staat een **topeffect**: sterk, met een voorwaarde waar je naartoe bouwt.
+Op negen kaarten staat een **topeffect**: sterk, met een voorwaarde waar je naartoe bouwt.
 
 | **Topeffect** | **Wanneer** | **Voorwaarde** | **Effect** |
 |---|---|---|---|
@@ -253,9 +253,12 @@ Op acht kaarten staat een **topeffect**: sterk, met een voorwaarde waar je naart
 | **Tweede oogst** | je eigen beurt | een eigen vloot in laag 3 | Krijg de VP van één hemellichaam dat je al sinds vorige generatie bezet houdt. |
 | **Doorbraak** | als je een upgrade of enginekaart koopt | T ≥ 6 | Betaal de helft van de prijs, naar boven afgerond. |
 | **Asiel onder het ijs** | als rood verval bij jou komt | geen extra | Koop dat personage voor 1 P en sla zijn verval over. De voorwaarde van het personage geldt. |
+| **Nietig verklaard** | je eigen beurt | I ≥ 6, en een Politicus in je huis | Lever 2 legitimiteit in. Haal een geldende wet weg (§19.2). |
 | **Slagorde** | begin van een gevechtsronde | geen extra | Tel de aanval mee van hooguit twee eigen vloten die via een hyperlane aan dit vak grenzen. |
 
-De andere 25 effecten zijn gewoon goed op het juiste moment.
+De andere 26 effecten zijn gewoon goed op het juiste moment.
+
+TOEGEVOEGD (29-12-2026), Martijn via de keuzepagina: **Herstemming** (gewoon, op `IK-14`) en **Nietig verklaard** (topeffect, op `IK-16`). Zij komen in de plaats van het tweede kaartontwerp met Onder vier ogen en met Ongeluk in de luchtsluis; die twee effecten staan nu elk op één kaart.
 
 **In je huis** betekent: een personage dat je deze generatie hebt gekocht. Het telt tot het in statusfase stap 9 weggaat. Bij een Politicus van 6 geld of meer telt de prijs op de kaart, zonder korting.
 
@@ -268,6 +271,7 @@ Uitwerking per kaart (van Claude, TESTBASELINE):
 - **Asiel onder het ijs:** elke familie waar het personage aankomt, mag de kaart spelen, ook als een ander het doorgeeft. Geld dat al op het personage ligt, gaat naar de bank (GEWIJZIGD 29-12-2026, Martijn via de keuzepagina).
 - **Rijke ader** (eventkaart): telt voor wie deze generatie zelf een kaart in laag 2 of 3 ontdekte, of daar een hemellichaam innam (bevestigd 29-12-2026, Martijn via de keuzepagina).
 - **Het laatste woord:** je wisselt van plaats met de familie naast je. Wie al vooraan of achteraan staat, kan maar één kant op.
+- **Herstemming:** betaal 2 invloed in je eigen beurt in de biedfase en wijs een geldende wet aan. De tafel stemt aan het einde van deze ronde opnieuw (§19.2). Je speelt hem niet als er over elke geldende wet deze generatie al een herstemming is begonnen.
 - **Reserveschip** en **Verdedigingsplatform:** nieuwe schepen en verdedigingswerken komen van Europa, de Dokring of een Safe Haven, nooit zomaar op een hemellichaam (Martijn, 28-12-2026). Voor Verdedigingsplatform heb je Railgun-sloten niet nodig (§11).
 - **Nieuwe Grens:** het maximum van de laag geldt. Een non-kaart die je zo trekt, heeft geen effect. De vloot van niemand claimt de nieuwe kaart.
 

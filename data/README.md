@@ -19,7 +19,7 @@ Alle concrete spelinhoud als CSV-bestanden. Dit is **één bron voor twee doelen
 | `hemellichamen.csv` | 37 kaarten: Dokring (5), laag 2 (20), laag 3 (12), met Safe Havens en non-kaarten; plus 4 kaarten Uitgeputte sector (`U2-01`, `U2-02`, `U3-01`, `U3-02`, soort `wetkaart-extra`) die pas in het deck komen als wetkaart 11, variant Volledige robotisering, geldt | §11, §19 |
 | `eventkaarten.csv` | 38 kaarten: Fase I (12), Fase II (12), Fase III (10) en Corporatie (4) | §14 |
 | `invloedskaarten.csv` | 24 invloedskaarten, elk 2 keer in de stapel: een middel, een bordeffect en een grideffect | §14 |
-| `invloedseffecten.csv` | 33 effecten op de invloedskaarten: 21 bord en 12 grid, waarvan 8 topeffecten | §14 |
+| `invloedseffecten.csv` | 35 effecten op de invloedskaarten: 23 bord en 12 grid, waarvan 9 topeffecten | §14 |
 | `familieborden.csv` | 5 familieborden met startbonus en eenmalig effect | §4 |
 
 ## Regels voor deze map

@@ -20,8 +20,8 @@ export function begin(families: string[] = [ORSINI, HALDEN, LINDQVIST, SARRA], z
   staat.beurt!.speler = families[0]!;
   // De invloedskaarten hebben eigen tests in invloedskaarten.test.ts; hier begint iedereen met een lege hand.
   for (const familie of Object.values(staat.families)) staat.invloedstapel.push(...familie.invloedskaarten.splice(0));
-  // De stemming heeft eigen tests in wetten.test.ts; zonder agenda slaat de motor haar over.
-  staat.wetten.agenda = [];
+  // De stemming heeft eigen tests in wetten.test.ts; zonder stapel komt er geen wet op de tijdlijn.
+  staat.wetten.stapel = [];
   staat.stappen = staat.stappen.map((s) => (s.doe === "beurt" ? { ...s, speler: families[s.nummer]! } : s));
   return staat;
 }

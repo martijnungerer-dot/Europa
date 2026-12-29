@@ -1,6 +1,6 @@
 # Plan: wetten op de tijdlijn
 
-GEKOZEN door Martijn (29-12-2026, keuzepagina): alle tien keuzes volgens het advies, en vier zwaardere wetten. De regels en data zijn aangepast; `regels/19-permanente-wetten.md` is leidend. Dit document bewaart de onderbouwing. Nog te doen: Corwin en Malbrec (bij de spooropbouw), de twee invloedskaarten (na PR 96), het digitale bord en de regelmotor.
+GEKOZEN door Martijn (29-12-2026, keuzepagina): alle tien keuzes volgens het advies, en vier zwaardere wetten. De regels en data zijn aangepast; `regels/19-permanente-wetten.md` is leidend. Dit document bewaart de onderbouwing. Ook de twee invloedskaarten, de regelmotor en het digitale bord zijn aangepast. Nog te doen: Corwin en Malbrec (bij de spooropbouw).
 
 ## In het kort
 
