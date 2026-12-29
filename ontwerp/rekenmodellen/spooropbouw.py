@@ -55,6 +55,18 @@ NIEUW = {'engineering-bay-l1': 'T',
 KAARTEN_NIEUW = dict(enumerate([(5, 'T'), (8, 'G'), (5, 'D'), (8, 'I'), (5, 'I'), (8, 'I'), (9, 'T'), (5, 'G'), (8, 'D'), (3, 'T'), (5, 'D')]))
 
 
+# Per factie: spoor, stappen 1e plaats, (stappen 2e plaats, kans dat die gekozen wordt), stappen 3e plaats
+_CORP, _RAAD = ("G", "GG", ("GG", .4), ""), ("I", "", ("I", .8), "")
+_PROS, _GILDE = ("D", "DT", ("D", .6), "G"), ("I", "T", ("", 0), "")
+FACTIES = {
+    "nu": [_CORP, ("T", "TTI", ("TTI", .5), ""), _RAAD, _PROS, _GILDE],
+    "denktank": [_CORP, ("T", "TI", ("TI", .5), ""), _RAAD, _PROS, _GILDE],
+    "denktank en 2e plaats": [("G", "GG", ("G", .4), ""), ("T", "TI", ("T", .5), ""), _RAAD, _PROS, _GILDE],
+    "denktank en corporatie": [("G", "G", ("G", .4), ""), ("T", "TI", ("TI", .5), ""), _RAAD, _PROS, _GILDE],
+    "gilde en prospecteerders": [_CORP, ("T", "TTI", ("TTI", .5), ""), _RAAD, ("D", "D", ("D", .6), "G"), ("I", "", ("", 0), "")],
+}
+
+
 def tegels_nu():
     uit = []
     for r in csv.DictReader(open(os.path.join(DATA, "infrastructuur.csv"), encoding="utf-8")):
@@ -71,7 +83,7 @@ def tegels_nu():
     return uit
 
 
-def speel(rng, nieuw, bank, p_kaart=.38, p_afkoop=.30, kiezen=False):
+def speel(rng, nieuw, bank, p_kaart=.38, p_afkoop=.30, kiezen=False, facties="nu"):
     sp = [dict(G=0, T=1, D=1, I=0) for _ in range(4)]
     bron, verspild = Counter(), 0
     drempel = [[None] * 3 for _ in range(4)]            # generatie waarin T3, T6 en T9 is gehaald
@@ -129,8 +141,7 @@ def speel(rng, nieuw, bank, p_kaart=.38, p_afkoop=.30, kiezen=False):
             v = rng.sample(range(4), 4)
             v.sort(key=lambda i: rng.random() ** (1 / (4 - VOORKEUR[i].index(spoor))), reverse=True)
             return [v[k] if rng.random() < kans else None for k, kans in enumerate((.9, .5, .15))]
-        for spoor, een, twee, drie in (("G", "GG", ("GG", .4), ""), ("T", "TTI", ("TTI", .5), ""), ("I", "", ("I", .8), ""),
-                                       ("D", "DT", ("D", .6), "G"), ("I", "T", ("", 0), "")):
+        for spoor, een, twee, drie in FACTIES[facties]:
             a, b, c = plaatsen(spoor)
             if a is not None: [stap(a, s, "facties") for s in een]
             if b is not None and rng.random() < twee[1]: [stap(b, s, "facties") for s in twee[0]]
@@ -183,5 +194,7 @@ if __name__ == "__main__":
     meet("VOORSTEL, afkoop willekeurig", n, nieuw=True, bank=False)
     meet("VOORSTEL, iedereen zoekt de spoorkaarten", n, nieuw=True, bank=False, kiezen=True)
     meet("VOORSTEL met Koloniebank", n, nieuw=True, bank=True, kiezen=True)
+    for v in list(FACTIES)[1:]:
+        meet(f"VOORSTEL met bank, facties: {v}", n, nieuw=True, bank=True, kiezen=True, facties=v)
     meet("NU, veel afkopen (de helft van 0,5 per beurt)", n, nieuw=False, bank=False, p_kaart=.5, p_afkoop=.5)
-    meet("VOORSTEL, veel afkopen", n, nieuw=True, bank=True, kiezen=True, p_kaart=.5, p_afkoop=.5)
+    meet("VOORSTEL met facties lager, veel afkopen", n, nieuw=True, bank=True, kiezen=True, facties="denktank en 2e plaats", p_kaart=.5, p_afkoop=.5)

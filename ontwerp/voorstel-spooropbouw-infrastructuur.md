@@ -10,17 +10,13 @@ Schatting per familie over een hele partij (`ontwerp/rekenmodellen/spooropbouw.p
 
 | **Bron** | **Nu** | **Voorstel** |
 |---|---|---|
-| Facties | 10,2 | 9,9 |
-| Infrastructuur | 3,5 | 7,1 |
+| Facties | 10,2 | 7,9 |
+| Infrastructuur | 3,5 | 7,2 |
 | Afkopen | 2,8 | 1,2 |
-| Personages kopen | 2,2 | 2,1 |
-| Hemellichamen | 2,6 | 2,6 |
-| Missie en overig | 1,6 | 1,6 |
-| **Totaal** | **22,9** | **24,5** |
+| Personages kopen, hemellichamen, missie en overig | 6,4 | 6,3 |
+| **Totaal** | **22,9** | **22,6** |
 
-Kopen families veel meer af (de helft van 0,5 kaart per beurt), dan is het nu 6,2 stappen uit afkopen en straks 1,9; het totaal gaat dan van 25,6 naar 24,9. Bouwen families minder (ongeveer 13 van de 15 vrije plekken), dan gaan de tegels van 2,4 naar 4,8 stappen.
-
-De facties blijven de grootste bron, ook na dit voorstel. Dat is een aparte vraag aan Martijn.
+De spoor-VP aan het einde blijven ook gelijk (8,3 nu, 8,1 straks). Kopen families veel meer af (de helft van 0,5 kaart per beurt), dan komt nu 6,2 van de 25,6 stappen uit afkopen; in het voorstel ongeveer 1,8. Bouwen families minder (ongeveer 13 van de 15 vrije plekken), dan gaan de tegels van 2,4 naar 4,8 stappen.
 
 **Grenzen van het model.** Het is geen spelsimulatie. Hoe vaak families kopen, afkopen, bouwen en claimen zijn aannames, in beide kolommen dezelfde. In het voorstel zoekt iedereen bij het afkopen gericht naar de goedkope spoorkaarten; dat is de ongunstige kant.
 
@@ -61,6 +57,19 @@ De facties blijven de grootste bron, ook na dit voorstel. Dat is een aparte vraa
 - **Diepteboorstation, Onderhoudscorps, Rekruteringscentrum en Pompstation** hebben in `data/` nog geen aanschafprijs. Voorstel: de gewone prijs van hun level, net als de Kelpkoepel en De Grote Sluis.
 - **Bouwen met de pot (§9):** de winnaar van het Technisch Gilde krijgt per tegel 1 stap, op een van de sporen van die tegel. Anders krijgt hij tot 4 gratis stappen per tegel.
 - **Koloniebank (nieuw, level 1):** 2 geld + 1 materiaal, T ≥ 1, 1 Geld voor de koper. Actie: betaal 5 geld en een hoofdactie, zet 1 stap op het geldspoor. Naar het voorbeeld van Martijn; de getallen zijn van Claude. Met de bank ligt er in 83% van de partijen een geldtegel van level 1, zonder in 63%.
+
+## Facties
+
+Martijn wil de facties van ongeveer 10 naar ongeveer 8 stappen brengen (29-12-2026, projectchat). Hoe, is een voorstel van Claude:
+
+| **Variant** | **Facties** | **Totaal** | **Haalt T6** |
+|---|---|---|---|
+| Nu, met de nieuwe tegels en afkopen | 9,9 | 24,5 | 89% |
+| **Denktank 1 Tech + 1 Invloed (was 2 + 1) en Corporatie 1 Geld (was 2), ook op de 2e plaats (advies)** | 7,9 | 22,6 | 82% |
+| Denktank idem, 2e plaats alleen 1 Tech; Corporatie alleen op de 2e plaats 1 Geld | 8,6 | 23,2 | 82% |
+| Gilde geen Tech, Prospecteerders alleen 1 Deep Space | 8,5 | 22,8 | 71% |
+
+In het advies eindigt het geldspoor gemiddeld op 5,1 (nu 5,8). De actie van de Koloniebank zit niet in het model en kan dat opvangen. Alle andere beloningen van de facties blijven gelijk.
 
 ## Afkopen
 
@@ -132,7 +141,7 @@ De facties blijven de grootste bron, ook na dit voorstel. Dat is een aparte vraa
 
 ## Wat meeverandert bij akkoord
 
-- §9 (stappen, bouwen met de pot), §14 (afkopen, kaartanatomie), §15 (prijs per stap), §16, Bijlage A en Bijlage C, `data/infrastructuur.csv`, `data/ontwikkelingskaarten.csv`, de regelmotor, de kaartbeelden en het bord.
+- §7 (Denktank en Corporatie), §9 (stappen, bouwen met de pot), §14 (afkopen, kaartanatomie), §15 (prijs per stap), §16, Bijlage A en Bijlage C, `data/infrastructuur.csv`, `data/ontwikkelingskaarten.csv`, de regelmotor, de kaartbeelden en het bord.
 - **Propaganda-array** (8 geld, 1 geld korting op afkopen), het afkoopdeel van **Monopolie-positie** en de invloedskaart **Doorgestreepte rekening** (4 geld korting, minimaal 2 betalen; PR 96) worden minder waard, omdat afkopen goedkoper wordt. Die hebben daarna een nieuwe tekst nodig.
 
 ## Te meten in de testpartij
