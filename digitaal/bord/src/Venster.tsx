@@ -1,7 +1,8 @@
 import { useState, type ReactNode } from "react";
-import { PUBLIEKE_WERKEN as W, weigerBeurtzet } from "../../motor/src/biedfase.ts";
+import { PUBLIEKE_WERKEN as W, RESERVEERKORTING, weigerBeurtzet } from "../../motor/src/biedfase.ts";
 import { BELONINGEN } from "../../motor/src/facties.ts";
 import { reach, vlootlimiet } from "../../motor/src/grid.ts";
+import { isBeurteffect } from "../../motor/src/invloedskaarten.ts";
 import { incentivebeloning } from "../../motor/src/incentives.ts";
 import type { MogelijkeZet, Vloot, Zet } from "../../motor/src/index.ts";
 import { Tafel } from "../../motor/src/tafel.ts";
@@ -12,8 +13,9 @@ import { kleur, useBlad } from "./Deel.tsx";
 import { beeld } from "./beelden.ts";
 import { Middelen, Sporen } from "./Huisbalk.tsx";
 import { voorwaarde } from "./Kolonie.tsx";
-import { doelplek, factienaam, fichenaam, huis, levering, openIncentive, plaatsnaam, plekken, schipkort, tegelnaam, vlootnaam, zettekst } from "./teksten.ts";
+import { doelplek, factienaam, fichenaam, huis, kaartactie, levering, middeltekst, openIncentive, plaatsnaam, plekken, schipkort, tegelnaam, vlootnaam, zettekst } from "./teksten.ts";
 
+type Kaartzet = Extract<Zet, { soort: "invloedskaart" }>;
 type Werfzet = Extract<Zet, { soort: "scheepswerf" }>;
 
 function Zetknop({ mogelijk: { zet, reden }, tekst }: { mogelijk: MogelijkeZet; tekst?: string }) {
@@ -97,6 +99,36 @@ function Incentives({ zetten }: { zetten: MogelijkeZet[] }) {
   );
 }
 
+/** Je gebruikt een invloedskaart op één van drie manieren: het middel, het bordeffect of het grideffect (§14). */
+function Invloedskaart({ id }: { id: string }) {
+  const { zetten, zicht, spel } = useBlad();
+  const kaart = inhoud.invloedskaarten.get(id)!;
+  const tafel = new Tafel(spel.staat, inhoud);
+  const knoppen = (gebruik: Kaartzet["gebruik"]) => (
+    <div className="acties">
+      {gebruik !== "middel" && !isBeurteffect(tafel, kaart[gebruik]) ? <p className="zacht">Het bord vraagt je erom zodra dit kan.</p> : zetten.flatMap(({ zet, ...z }, i) => (zet.soort === "invloedskaart" && zet.kaart === id && zet.gebruik === gebruik ? [<Zetknop key={i} mogelijk={{ ...z, zet }} tekst={kaartactie(inhoud, zicht, zet)} />] : []))}
+    </div>
+  );
+  return (
+    <>
+      <p className="zacht">Gebruik de kaart op één van deze drie manieren. Daarna is hij weg.</p>
+      <h4>Middel: {middeltekst(inhoud, id)}</h4>
+      {knoppen("middel")}
+      {(["bord", "grid"] as const).map((plek) => {
+        const { naam, spelmoment, voorwaarde: eis, tekst } = inhoud.invloedseffecten.get(kaart[plek])!;
+        return (
+          <div key={plek}>
+            <h4>{plek === "bord" ? "Bord" : "Grid"}: {naam}</h4>
+            <p>{tekst}</p>
+            <p className="zacht">{spelmoment}.{eis && ` Nodig: ${eis}.`}</p>
+            {knoppen(plek)}
+          </div>
+        );
+      })}
+    </>
+  );
+}
+
 /** Alle zetten die bij dit onderdeel horen: wat mag, wat niet mag met de reden, en Incentives apart. */
 export function Acties({ zetten }: { zetten: MogelijkeZet[] }) {
   const werf = zetten.filter((z) => z.zet.soort === "scheepswerf");
@@ -143,12 +175,15 @@ export function Venster({ sleutel, sluit }: { sleutel: string; sluit(): void }) 
           {tekst}
           {zicht.incentives.filter((i) => doelplek(i.doel) === sleutel || sleutel === `familie:${i.eigenaar}`).map((i) => <Regel key={i.id} kop={`Incentive van ${huis(inhoud, i.eigenaar)}:`}>{openIncentive(inhoud, zicht, i)}</Regel>)}
           {afgeluisterd?.factie === sleutel && <Regel kop="Onderschept:">{huis(inhoud, afgeluisterd.familie)} {afgeluisterd.munten.length > 0 ? `had hier gesloten liggen: ${afgeluisterd.munten.join(" + ")}` : "had hier geen gesloten bod"}</Regel>}
+          {spel.actief && zicht.families[spel.kijker]!.ingezien.filter((x) => x.factie === sleutel).map((x, i) => <Regel key={i} kop="Afgeluisterd, gesloten:">{gesloten(x.biedingen)}</Regel>)}
           {sleutel === "alles" ? <Alles /> : <Acties zetten={hier} />}
         </div>
       </div>
     </div>
   );
 }
+
+const gesloten = (biedingen: { familie: string; munten: number[] }[]) => biedingen.map(({ familie, munten }) => `${huis(inhoud, familie)} ${munten.join(" + ")}`).join(", ") || "geen gesloten biedingen";
 
 /** Alles wat van je huis is, ook wat niet in de twee stapels van de balk past. */
 function Bezit() {
@@ -160,7 +195,8 @@ function Bezit() {
     ["Gesloten op je familiebord", f.fiches.map((x) => [null, x ? fichenaam(inhoud, x) : "Fiche"])],
     ["Geheime kaarten", f.verkenning.flatMap((v) => (v.kaart ? [[null, `${inhoud.hemellichamen.get(v.kaart)!.naam}, laag ${v.laag}`] as [null, string]] : []))],
     ["Onderschept", f.afgeluisterd ? [[f.afgeluisterd.factie, `${huis(inhoud, f.afgeluisterd.familie)} op ${factienaam(inhoud, f.afgeluisterd.factie)}: ${f.afgeluisterd.munten.join(" + ") || "niets"}`]] : []],
-    ["Alleen voor jou te koop, met 2 geld korting", f.reserveringen.map((k) => [k, inhoud.ontwikkelingskaarten.get(k)!.naam])],
+    ["Afgeluisterd", f.ingezien.map(({ factie, biedingen }) => [factie, `${factienaam(inhoud, factie)}: ${gesloten(biedingen)}`])],
+    ["Alleen voor jou te koop", f.reserveringen.map((k) => [k, `${inhoud.ontwikkelingskaarten.get(k)!.naam}, met ${f.reservekorting[k] ?? RESERVEERKORTING} geld korting`])],
   ];
   const vol = groepen.filter(([, lijst]) => lijst.length > 0);
   if (vol.length === 0) return <p className="zacht">Je hebt nog geen kaarten.</p>;
@@ -180,7 +216,7 @@ function Bereik({ id }: { id: string }) {
 
 const GROEPEN: Record<string, string> = {
   bied: "Bieden", "bied-dubbel": "Bieden", "koop-kaart": "Kaarten kopen", "koop-af": "Kaarten afkopen", "missie-links": "Missie", "missie-rechts": "Missie",
-  "koop-techniek": "Techniek", afluisteren: "Signaalonderschepping", "publieke-werken": "Publieke Werken", scheepswerf: "Scheepswerf", beweeg: "Vloten bewegen", ruil: "Ruilen met de pot",
+  "koop-techniek": "Techniek", afluisteren: "Signaalonderschepping", "publieke-werken": "Publieke Werken", scheepswerf: "Scheepswerf", invloedskaart: "Invloedskaarten", beweeg: "Vloten bewegen", ruil: "Ruilen met de pot",
 };
 
 /** Voor wie iets niet op het bord kan vinden: alles wat nu mag, per soort. */
@@ -228,6 +264,7 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
       ),
     };
   }
+  if (inhoud.invloedskaarten.has(sleutel)) return { titel: "Invloedskaart", tint: SPOORKLEUR.I, inhoud: <Invloedskaart id={sleutel} />, eigen: () => false };
   if (inhoud.tegels.has(sleutel)) {
     const rij = rijen.tegels[sleutel]!;
     const staat = zicht.tegels.find((t) => t.id === sleutel);
@@ -324,8 +361,6 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
         ),
       };
     }
-    case "invloedskaart":
-      return { titel: "Invloedskaart", tint: SPOORKLEUR.I, inhoud: <p>Je ziet alleen hoeveel invloedskaarten je hebt. Uitspelen kan nog niet, want de regelmotor kent de kaarten zelf nog niet.</p> };
     case "bezit":
       return { titel: "Eigen kaarten", tint: NEUTRAAL, inhoud: null };
     case "vak": {

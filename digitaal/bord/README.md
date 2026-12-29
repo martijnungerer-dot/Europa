@@ -36,11 +36,13 @@ De indeling is die van het goedgekeurde bord: plekken en maten komen uit `ontwer
 - een cijfer bij een vloot is het aantal schepen; vloten in de basis liggen naast de Dokring;
 - een gouden rand laat zien wat je nu kunt doen.
 
-De wetagenda en de aangenomen wetten komen uit de motor. In de smalle kolom staan ze ingekort (`KORT` in `src/Wetten.tsx`); klik een wet aan voor de volledige tekst. Van invloedskaarten zie je alleen het aantal.
+De wetagenda en de aangenomen wetten komen uit de motor. In de smalle kolom staan ze ingekort (`KORT` in `src/Wetten.tsx`); klik een wet aan voor de volledige tekst.
+
+Je invloedskaarten liggen in je huisbalk, met het middel en de twee effecten. Klik er een aan om hem te gebruiken. Sommige effecten leg je klaar voor je volgende actie; op de kaart staat dan `Ligt klaar`, en met dezelfde knop neem je hem terug. Effecten die buiten je beurt horen, vraagt het bord je zodra ze kunnen. Een gouden rand om een kaart betekent dat een van de effecten nu kan; als middel kan elke kaart altijd.
 
 ## Wat nog niet werkt
 
-- Alles wat de motor nog niet kan (zie zijn README), zoals invloedskaarten en ruilen op een Safe Haven. Het bord doet nooit alsof: een effect dat ontbreekt, staat in het logboek.
+- Alles wat de motor nog niet kan (zie zijn README), zoals ruilen op een Safe Haven. Het bord doet nooit alsof: een effect dat ontbreekt, staat in het logboek.
 - Art voor de personages die Martijn nog niet heeft gekozen, vier tegels en de hemellichamen. Daar staat een kleurverloop. De beelden die er zijn, staan in `ontwerp/digitaal-bord/kaartstijl/`.
 - De eenmalige acties van de huizen, behalve die van Huis Marek.
 - Op afstand spelen, computertegenstanders en een indeling voor telefoons. Het bord is bedoeld voor een scherm van minstens 1080 punten breed.

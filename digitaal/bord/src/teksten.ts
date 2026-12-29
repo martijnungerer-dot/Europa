@@ -1,12 +1,13 @@
 import { PUBLIEKE_WERKEN as W } from "../../motor/src/biedfase.ts";
 import { BELONINGEN } from "../../motor/src/facties.ts";
 import { laagVan } from "../../motor/src/grid.ts";
+import { isKlaarlegger } from "../../motor/src/invloedskaarten.ts";
 import type { Conversie, Familie, Gebeurtenis, Incentive, Incentivedoel, Keuze, Schip, Staat, Vloot, Zet } from "../../motor/src/index.ts";
 import type { Inhoud } from "../../motor/src/inhoud.ts";
 import { WETTEN, wetkaart } from "../../motor/src/wetkaarten.ts";
 
 /** Wat het scherm nodig heeft van de staat om namen te maken; ook het zicht van één speler past. */
-export type Stand = Pick<Staat, "vloten" | "grid" | "incentives" | "missie" | "wetten"> & { families: Record<string, Pick<Familie, "werf">> };
+export type Stand = Pick<Staat, "vloten" | "grid" | "incentives" | "missie" | "wetten" | "beurt"> & { families: Record<string, Pick<Familie, "werf">> };
 
 export const SPOORNAAM = { G: "Geld", T: "Technologie", D: "Deep Space", I: "Invloed" } as const;
 const SPOORZIN = { G: "Geldspoor", T: "Technologiespoor", D: "Deep Space-spoor", I: "Invloedspoor" } as const;
@@ -37,6 +38,35 @@ export const huis = (inhoud: Inhoud, id: string | null) => (id ? (inhoud.familie
 export const factienaam = (inhoud: Inhoud, id: string) => inhoud.facties.find((f) => f.id === id)!.naam;
 /** Met het level erbij: sommige tegels bestaan op meer levels. */
 export const tegelnaam = (inhoud: Inhoud, id: string) => `${inhoud.tegels.get(id)!.naam} L${inhoud.tegels.get(id)!.level}`;
+/** Een invloedskaart heeft geen eigen naam; de twee effecten samen zeggen welke het is. */
+export function invloedskaartnaam(inhoud: Inhoud, id: string): string {
+  const { bord, grid } = inhoud.invloedskaarten.get(id)!;
+  return `${inhoud.invloedseffecten.get(bord)!.naam} / ${inhoud.invloedseffecten.get(grid)!.naam}`;
+}
+export const middeltekst = (inhoud: Inhoud, id: string) => {
+  const { soort, aantal } = inhoud.invloedskaarten.get(id)!.middel;
+  return `${aantal} ${soort}`;
+};
+/** Het effect, met het andere effect op de kaart erbij: hetzelfde effect staat soms op meer kaarten. */
+function effectnaam(inhoud: Inhoud, id: string, effect: string): string {
+  const { bord, grid } = inhoud.invloedskaarten.get(id)!;
+  return `${inhoud.invloedseffecten.get(effect)!.naam} (de kaart met ${inhoud.invloedseffecten.get(effect === bord ? grid : bord)!.naam})`;
+}
+/** Waar je een effect op richt, als er iets te kiezen valt. */
+function effectdoel(inhoud: Inhoud, doel: string | undefined): string {
+  if (doel === undefined) return "";
+  const vast: Record<string, string> = { blokkade: "door een blokkade", verbinding: "langs een verbinding die er niet is" };
+  return `, ${vast[doel] ?? inhoud.facties.find((f) => f.id === doel)?.naam ?? (inhoud.tegels.has(doel) ? tegelnaam(inhoud, doel) : doel)}`;
+}
+/** Wat je met een invloedskaart in je eigen beurt doet, zonder erbij te zeggen welke kaart het is. */
+export function kaartactie(inhoud: Inhoud, stand: Stand, { kaart, gebruik, keuze }: Extract<Zet, { soort: "invloedskaart" }>, naam?: string): string {
+  if (gebruik === "middel") return `Lever ${naam ? `de kaart ${naam}` : "deze kaart"} in voor ${middeltekst(inhoud, kaart)}`;
+  const effect = inhoud.invloedskaarten.get(kaart)![gebruik];
+  const wat = naam ?? inhoud.invloedseffecten.get(effect)!.naam;
+  if (!isKlaarlegger(effect)) return `Speel ${wat}${effectdoel(inhoud, keuze)}`;
+  const ligt = stand.beurt?.klaar.some((k) => k.kaart === kaart && k.gebruik === gebruik && k.keuze === keuze);
+  return `${ligt ? "Neem" : "Leg"} ${wat}${effectdoel(inhoud, keuze)} ${ligt ? "terug in je hand" : "klaar voor je volgende actie"}`;
+}
 export const vaknaam = (vak: number) => `rij ${(vak < 3 ? 0 : vak < 9 ? Math.floor(vak / 3) - 1 : Math.floor(vak / 3) - 3) + 1}, vakje ${(vak % 3) + 1}`;
 
 /** Een vakje heet naar zijn hemellichaam, of naar zijn plaats als er nog niets ligt. */
@@ -187,6 +217,10 @@ export function zettekst(inhoud: Inhoud, stand: Stand, zet: Zet): string {
       return `Verkenningsmissie: bekijk ${zet.missie.endsWith("2") ? "2 kaarten" : "1 kaart"} van laag ${zet.laag}`;
     case "incentive":
       return `${zet.ultiem ? "Ultieme" : "Gewone"} Incentive voor ${zet.deelnemers.map((id) => huis(inhoud, id)).join(", ")}: ${incentivetekst(inhoud, stand, zet.doel)}`;
+    case "invloedskaart": {
+      const effect = zet.gebruik === "middel" ? null : inhoud.invloedskaarten.get(zet.kaart)![zet.gebruik];
+      return kaartactie(inhoud, stand, zet, effect ? effectnaam(inhoud, zet.kaart, effect) : invloedskaartnaam(inhoud, zet.kaart));
+    }
     case "beeindig-beurt":
       return "Volgende";
     case "antwoord":
@@ -208,6 +242,8 @@ export function keuzetekst(inhoud: Inhoud, stand: Stand, keuze: Keuze): string {
 function keuzezin(inhoud: Inhoud, stand: Stand, keuze: Keuze): string {
   if (typeof keuze === "string") return woordkeuze(inhoud, stand, keuze);
   if ("soort" in keuze) return zettekst(inhoud, stand, keuze);
+  if ("kaarten" in keuze) return opsomming(keuze.kaarten.map((id) => invloedskaartnaam(inhoud, id)));
+  if ("speelt" in keuze) return `speel ${effectnaam(inhoud, keuze.speelt, keuze.effect)}${effectdoel(inhoud, keuze.doel)}${keuze.vak === undefined ? "" : `, naar ${plaatsnaam(inhoud, stand, keuze.vak)}`}`;
   if ("plek" in keuze) return `plek ${keuze.plek}${keuze.richting ? `, de rest schuift ${keuze.richting}` : ""}`;
   if ("invloed" in keuze) return keuze.invloed === 0 ? "geen losse invloed" : `${keuze.invloed} losse invloed`;
   if ("legitimiteit" in keuze) return keuze.legitimiteit === 0 ? "geen legitimiteit" : `${keuze.legitimiteit} legitimiteit`;
@@ -247,6 +283,7 @@ function woordkeuze(inhoud: Inhoud, stand: Stand, keuze: string): string {
     inhoud.families.find((f) => f.id === keuze)?.naam ??
     WETTEN.find((w) => w.id === keuze)?.naam;
   if (naam) return naam;
+  if (inhoud.invloedskaarten.has(keuze)) return invloedskaartnaam(inhoud, keuze);
   if (inhoud.techniek.has(keuze)) return techniektekst(inhoud, keuze);
   if (stand.vloten.some((v) => v.id === keuze)) return vlootnaam(inhoud, stand, keuze);
   if (schipVan(stand, keuze)) return schipnaam(stand, keuze);
@@ -270,6 +307,8 @@ export function plekken(inhoud: Inhoud, zet: Zet): string[] {
     case "koop-af":
     case "loge-wegsturen":
     case "blokje":
+      return [zet.kaart];
+    case "invloedskaart":
       return [zet.kaart];
     case "missie-links":
     case "missie-rechts":

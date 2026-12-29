@@ -37,7 +37,7 @@ function weigerPlek(tafel: Tafel, kaart: string, alleenBekijken = 3): string | n
 }
 
 /** Een gereserveerde kaart heeft alleen de korting van de reservering, niet die van plek 8 en 9 (§14). */
-const RESERVEERKORTING = 2;
+export const RESERVEERKORTING = 2;
 const gereserveerd = (tafel: Tafel, speler: string, kaart: string) => tafel.familie(speler).reserveringen.includes(kaart);
 const isKolonist = (tafel: Tafel, kaart: string) => tafel.kaart(kaart).categorie === "Kolonisten";
 /** De prijs in geld, met wat de pot bij een Kolonist meebetaalt (§14, wet 9). */

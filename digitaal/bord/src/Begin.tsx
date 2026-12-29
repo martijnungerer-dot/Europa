@@ -4,7 +4,6 @@ import { Icoon, kleur } from "./Deel.tsx";
 
 export const NOG_NIET = [
   "Magistraat Corwin",
-  "De invloedskaarten: je ziet alleen hoeveel je er hebt",
   "Ruilen op een Safe Haven",
   "Het koopeffect van zeven personages en een deel van de factie-acties; die staan in het logboek als \"voert de motor nog niet uit\"",
   "Het effect van 12 van de 38 eventkaarten; de kaart komt wel langs en legt geld in de pot",

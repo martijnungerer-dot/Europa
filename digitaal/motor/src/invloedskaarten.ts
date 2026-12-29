@@ -356,6 +356,19 @@ export function effectVan(tafel: Tafel, id: string): Effect | null {
   return effect?.tekst === tekst && (effect.voorwaarde ?? "") === voorwaarde ? effect : null;
 }
 
+/** Leg je dit effect in je beurt klaar voor de actie waar het bij hoort, in plaats van het meteen te spelen? */
+export const isKlaarlegger = (id: string): boolean => {
+  const effect = EFFECTEN[id];
+  return effect !== undefined && "klaar" in effect;
+};
+
+/** Speel je dit effect zelf in je beurt? Anders vraagt de motor ernaar als het zover is. */
+export function isBeurteffect(tafel: Tafel, id: string): boolean {
+  const effect = effectVan(tafel, id);
+  return effect !== null && inBeurt(effect);
+}
+const inBeurt = (effect: Effect): effect is Effect & Beurteffect => !("moment" in effect || "bij" in effect);
+
 /** Een gespeelde kaart gaat open op de aflegstapel (§14). */
 function legAf(tafel: Tafel, speler: string, kaart: string): void {
   const { invloedskaarten } = tafel.familie(speler);
@@ -402,7 +415,7 @@ export function weigerKaart(tafel: Tafel, zet: Kaartzet): string | null {
   const id = tafel.inhoud.invloedskaarten.get(kaart)![gebruik];
   const effect = effectVan(tafel, id);
   if (!effect) return "De motor kan dit effect nog niet uitvoeren";
-  if ("moment" in effect || "bij" in effect) return `Dit speel je op een ander moment: ${tafel.inhoud.invloedseffecten.get(id)!.spelmoment}`;
+  if (!inBeurt(effect)) return `Dit speel je op een ander moment: ${tafel.inhoud.invloedseffecten.get(id)!.spelmoment}`;
   if (effect.keuzes ? !effect.keuzes(tafel, speler).includes(keuze!) : keuze !== undefined) return "Die keuze staat niet op de kaart";
   if (effect.klaar && klaar.some((k) => k.effect === id)) return "Een kaart met deze naam werkt maar één keer op dezelfde actie";
   return effect.weiger?.(tafel, speler, keuze) ?? null;

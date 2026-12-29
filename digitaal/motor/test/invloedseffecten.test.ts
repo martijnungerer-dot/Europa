@@ -15,8 +15,8 @@ function kaartMet(naam: string): { kaart: string; gebruik: "bord" | "grid" } {
 }
 function geef(s: Staat, naam: string, speler: string = ORSINI): Staat {
   const { gebruik } = kaartMet(naam);
-  const kaart = [...s.invloedstapel].sort().find((k) => inhoud.invloedskaarten.get(k)![gebruik] === ID(naam))!;
-  s.invloedstapel = s.invloedstapel.filter((k) => k !== kaart);
+  const kaart = [...s.invloedstapel].sort().find((k) => inhoud.invloedskaarten.get(k)![gebruik] === ID(naam) && !f(s, speler).invloedskaarten.includes(k))!;
+  s.invloedstapel.splice(s.invloedstapel.indexOf(kaart), 1);
   f(s, speler).invloedskaarten.push(kaart);
   return s;
 }
@@ -306,17 +306,21 @@ test("Stoelendans: het personage van plek 8 valt in plaats van dat op plek 9", (
   assert.ok(s.lijn.includes("OK-smokkelaarsloods") && !s.lijn.includes("OK-bergingskapitein"));
 });
 
-test("Onderonsje: je wint elke gelijke stand, ook met de minste invloed", () => {
+test("Onderonsje: je wint elke gelijke stand; hebben twee families het, dan beslist invloed tussen hen", () => {
   const start = eindeBiedfase((x) => {
     for (const id of [ORSINI, HALDEN, SARRA]) bied(x, id, "corporatie", 3);
     Object.assign(f(x, HALDEN), { invloed: 9 });
     Object.assign(f(x, SARRA), { invloed: 5 });
     geef(x, "onderonsje");
+    geef(x, "onderonsje", SARRA);
   });
   let s = tot(start, "kaartmoment", "onthuld");
   assert.equal(s.vraag!.speler, ORSINI);
   s = antwoord(s, keuzes(s, "onderonsje")[0]!);
   assert.deepEqual(tot(s, "wet").rangorde["FA-corporatie"]?.[0], ORSINI);
+  assert.equal(s.vraag!.speler, SARRA);
+  const beide = antwoord(s, keuzes(s, "onderonsje")[0]!);
+  assert.deepEqual(tot(beide, "wet").rangorde["FA-corporatie"], [SARRA, ORSINI, HALDEN]);
 });
 
 const gilde = (x: Staat) => {

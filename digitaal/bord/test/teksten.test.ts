@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Partij, type Staat } from "../../motor/src/index.ts";
-import { plekken, voorbijeEvents, zettekst } from "../src/teksten.ts";
+import { keuzetekst, plekken, voorbijeEvents, zettekst } from "../src/teksten.ts";
 import { dobbel, motor } from "./hulp.ts";
 
 const { inhoud } = motor;
@@ -45,8 +45,8 @@ test("elke zet en elke keuze heeft een eigen, leesbare tekst en een plek op het 
     }
   }
   assert.deepEqual([...fouten].slice(0, 25), []);
-  for (const soort of ["vuist", "pot-bouwt", "spoor-terug", "sluisvloot", "sluisdoel", "andere-tegels", "tegelgebruik", "wet-bovenaan", "stem", "vetorecht", "stemuitslag", "werk-plaatsen", "werk-door-wet"]) assert.ok(vragen.has(soort), `${soort} komt voor`);
-  for (const soort of ["laad-fiche", "plaats-werk"]) assert.ok(soorten.has(soort), `${soort} komt voor`);
+  for (const soort of ["vuist", "pot-bouwt", "spoor-terug", "sluisvloot", "sluisdoel", "andere-tegels", "tegelgebruik", "wet-bovenaan", "stem", "vetorecht", "stemuitslag", "werk-plaatsen", "werk-door-wet", "startkaarten", "kaartmoment", "bezoek", "bouwvergunning", "luchtsluis", "inzien"]) assert.ok(vragen.has(soort), `${soort} komt voor`);
+  for (const soort of ["laad-fiche", "plaats-werk", "invloedskaart"]) assert.ok(soorten.has(soort), `${soort} komt voor`);
   assert.ok(soorten.has("afluisteren"), "Signaalonderschepping komt voor");
   assert.ok(soorten.size > 18, [...soorten].join());
 });
@@ -68,4 +68,18 @@ test("de tijdlijn houdt de events van deze generatie die al geweest zijn", () =>
     vorige = staat.tijdlijn.map((t) => t.kaart);
     assert.deepEqual(geweest(), gezien);
   }
+});
+
+test("een invloedskaart die je klaarlegt, neem je met dezelfde zet terug; de knop zegt welke van de twee het is", () => {
+  const partij = Partij.nieuw(motor, { zaad: "klaar", families: ["FB-01", "FB-02", "FB-03"] });
+  while (partij.staat.vraag) partij.doe({ soort: "antwoord", speler: partij.staat.vraag.speler, keuze: partij.staat.vraag.opties[0]! });
+  const { speler } = partij.staat.beurt!;
+  partij.staat.families[speler]!.invloedskaarten = ["IK-07"];
+  const zet = { soort: "invloedskaart", speler, kaart: "IK-07", gebruik: "bord" } as const;
+  assert.equal(zettekst(inhoud, partij.staat, zet), "Leg Vriendenprijs (de kaart met Tweede oogst) klaar voor je volgende actie");
+  partij.doe(zet);
+  assert.equal(zettekst(inhoud, partij.staat, zet), "Neem Vriendenprijs (de kaart met Tweede oogst) terug in je hand");
+  assert.equal(zettekst(inhoud, partij.staat, { ...zet, gebruik: "middel" }), "Lever de kaart Vriendenprijs / Tweede oogst in voor 2 materialen");
+  // Bij de handlimiet kies je een hele kaart.
+  assert.equal(keuzetekst(inhoud, partij.staat, "IK-07"), "Vriendenprijs / Tweede oogst");
 });
