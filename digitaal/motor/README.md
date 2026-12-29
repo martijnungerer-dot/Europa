@@ -25,6 +25,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 - **Staat.** De hele stand staat in één object dat je als JSON kunt opslaan. `motor.doe` geeft een nieuwe staat en laat de oude heel.
 - **Vraag.** Moet een speler iets kiezen buiten een gewone zet om (beurtvolgorde, factiebeloning, tegel kopen), dan staat dat in `staat.vraag` met alle geldige antwoorden.
 - **Route.** Een beweging kan onderweg schepen achterlaten en oppikken, met `route: [{ vak, mee }]`: op dat vakje vliegen alleen de schepen in `mee` verder. `motor.zetten` noemt alleen het vertrek met een deel van de vloot; langere routes stelt het scherm zelf samen en `motor.doe` keurt ze.
+- **Doorreizen met tussenstops.** Na een gewonnen gevecht, met Strategisch Commando en bij In de Greep van Jupiter mag je onderweg schepen achterlaten en oppikken. Staat `reis` bij de vraag, dan neemt de motor ook een antwoord `{ doel, route, bij }` aan dat niet bij de opties staat.
 - **Ruil op een Safe Haven.** De zet `handel` is een voorstel; de andere familie krijgt daarna de vraag of ze akkoord gaat. `motor.zetten` noemt alleen eenvoudige ruilen (één soort tegen een andere); gemengde stelt het scherm samen.
 - **Verdedigingswerk.** Kopen gaat met `werken` in de zet `scheepswerf`; `motor.zetten` noemt alleen kopen zonder schepen (`vloot: "geen"`), samen met schepen mag ook. Het gekochte werk komt in `familie.fiches` en gaat met `laad-fiche` op een schip. Geplaatst staat het in `grid[vak].werk`; het is van de bezetter en doet in een gevecht mee aan de kant van de verdediger. `gevecht.verdediger` is null als er geen vloot bij ligt.
 - **Zaad.** Hetzelfde zaad en dezelfde zetten geven altijd hetzelfde spel.
@@ -60,7 +61,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 
 ## Wat nog niet werkt
 
-- **Deep Space, de rest** (§11): tussenstops bij het doorreizen na een gewonnen gevecht, met Strategisch Commando of door In de Greep van Jupiter (een deel achterlaten bij vertrek en samengaan bij aankomst kan wel). Nog geen enkel effect in de motor voegt tijdens een gevecht een schip toe, dus de regel voor meer dan 3 schepen na een gevecht zit er nog niet in.
+- **Meer dan 3 schepen na een gevecht** (§11): geen enkel effect voegt nu tijdens een gevecht een schip toe zonder zelf plaats te vragen, dus die regel zit er nog niet in.
 - **Magistraat Corwin** wacht op zijn nieuwe kaarttekst, zowel bij kopen als bij verval.
 - **Herstructurering**, een van de vier acties van het Technisch Gilde (vraag 68). De winnaar krijgt nu de andere drie, de 2e plaats kiest uit die drie.
 - **Kaartteksten.** Eenvoudige teksten ("+2 invloed", "Verlies 2 geld aan…") leest de motor zelf uit `data/`. Bijzondere teksten staan letterlijk in `src/personages.ts`, `src/techniek.ts`, `src/gebeurtenissen.ts`, `src/invloedskaarten.ts` en `src/inhoud.ts`. Verandert zo'n tekst in `data/`, dan kent de motor hem niet meer en meldt een test dat.

@@ -2,12 +2,12 @@ import { MARKTPRIJS, PUBLIEKE_WERKEN as W, SPECULATIEPRIJS } from "../../motor/s
 import { BELONINGEN } from "../../motor/src/facties.ts";
 import { laagVan } from "../../motor/src/grid.ts";
 import { isKlaarlegger } from "../../motor/src/invloedskaarten.ts";
-import type { Conversie, Familie, Gebeurtenis, Handelswaar, Incentive, Incentivedoel, Keuze, Schip, Staat, Tegelgebruik, Vloot, Werkplaats, Zet } from "../../motor/src/index.ts";
+import type { Conversie, Familie, Gebeurtenis, Handelswaar, Incentive, Incentivedoel, Keuze, Schip, Staat, Tegelgebruik, Tussenstop, Vloot, Werkplaats, Zet } from "../../motor/src/index.ts";
 import type { Inhoud } from "../../motor/src/inhoud.ts";
 import { WETTEN, wetkaart } from "../../motor/src/wetkaarten.ts";
 
 /** Wat het scherm nodig heeft van de staat om namen te maken; ook het zicht van één speler past. */
-export type Stand = Pick<Staat, "vloten" | "grid" | "incentives" | "missie" | "wetten" | "beurt"> & { families: Record<string, Pick<Familie, "werf">> };
+export type Stand = Pick<Staat, "vloten" | "grid" | "incentives" | "missie" | "wetten" | "beurt" | "vraag"> & { families: Record<string, Pick<Familie, "werf">> };
 
 export const SPOORNAAM = { G: "Geld", T: "Technologie", D: "Deep Space", I: "Invloed" } as const;
 const SPOORZIN = { G: "Geldspoor", T: "Technologiespoor", D: "Deep Space-spoor", I: "Invloedspoor" } as const;
@@ -174,6 +174,13 @@ const inWerkplaats = (zet: Tegelgebruik, ervoor = " ") => (zet.werkplaats === "t
 /** De versnellers van een missie op het bord. */
 const versneller = (inhoud: Inhoud, stand: Stand, nummer: number) => inhoud.missies.find((m) => m.id === stand.missie.id)!.versnellers[nummer]!;
 
+/** Waar een vloot heen gaat, en met welke schepen na elke tussenstop. */
+function reistekst(inhoud: Inhoud, stand: Stand, vloot: string, { doel, route = [], bij }: { doel: number | "basis"; route?: Tussenstop[]; bij?: string }): string {
+  const vertrek = stand.vloten.find((v) => v.id === vloot)?.vak;
+  const stops = route.map(({ vak, mee }) => `, ${vak === vertrek ? "alleen" : `vanaf ${plaatsnaam(inhoud, stand, vak)}`} met ${opsomming(mee.map((id) => schipnaam(stand, id)))}`).join("");
+  return `${doel === "basis" ? "terug naar de basis" : `naar ${plaatsnaam(inhoud, stand, doel)}`}${stops}${bij ? `, samen met ${vlootnaam(inhoud, stand, bij)}` : ""}`;
+}
+
 export function zettekst(inhoud: Inhoud, stand: Stand, zet: Zet): string {
   const kaart = (id: string) => inhoud.ontwikkelingskaarten.get(id)!.naam;
   switch (zet.soort) {
@@ -214,10 +221,7 @@ export function zettekst(inhoud: Inhoud, stand: Stand, zet: Zet): string {
         const gevonden = schipVan(stand, id)!;
         return `${inhoud.techniek.get(gevonden.schip.fiche!)!.tekst.split(" Eenmalig")[0]!.split(" Beweeg")[0]} van schip ${gevonden.nummer}`;
       });
-      const vertrek = stand.vloten.find((v) => v.id === zet.vloot)?.vak;
-      const route = (zet.route ?? []).map(({ vak, mee }) => `, ${vak === vertrek ? "alleen" : `vanaf ${plaatsnaam(inhoud, stand, vak)}`} met ${opsomming(mee.map((id) => schipnaam(stand, id)))}`).join("");
-      const naar = zet.doel === "basis" ? "terug naar de basis" : `naar ${plaatsnaam(inhoud, stand, zet.doel)}`;
-      return `Beweeg ${vlootnaam(inhoud, stand, zet.vloot)} ${naar}${route}${zet.bij ? `, samen met ${vlootnaam(inhoud, stand, zet.bij)}` : ""}${fiches.length > 0 ? `; gebruik ${opsomming(fiches)}` : ""}`;
+      return `Beweeg ${vlootnaam(inhoud, stand, zet.vloot)} ${reistekst(inhoud, stand, zet.vloot, zet)}${fiches.length > 0 ? `; gebruik ${opsomming(fiches)}` : ""}`;
     }
     case "dronehangar":
       return `Dronehangar: een extra 1-1 bij ${schipnaam(stand, zet.schip)}`;
@@ -309,6 +313,7 @@ function keuzezin(inhoud: Inhoud, stand: Stand, keuze: Keuze): string {
   if ("schade" in keuze) return opsomming(Object.entries(keuze.schade).map(([id, n]) => `${n} schade op ${schipnaam(stand, id)}`)) || "je vloot vangt alles op en negeert het";
   if ("munt" in keuze) return `munt van ${keuze.munt} van ${factienaam(inhoud, keuze.van)} naar ${factienaam(inhoud, keuze.naar)}`;
   if ("schip" in keuze) return `${schipkeuze(stand, keuze.schip)} naar ${werfdoel(inhoud, stand, keuze.vloot, keuze.vak)}`;
+  if ("route" in keuze) return reistekst(inhoud, stand, stand.vraag!.reis!.vloot, keuze);
   if ("doel" in keuze) return `${keuze.doel === "basis" ? "terug naar de basis" : `naar ${plaatsnaam(inhoud, stand, keuze.doel)}`}, alleen met ${opsomming(keuze.mee.map((id) => schipnaam(stand, id)))}`;
   return plaatsnaam(inhoud, stand, keuze.vak);
 }

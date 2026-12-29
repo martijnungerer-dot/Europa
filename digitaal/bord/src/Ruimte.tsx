@@ -1,27 +1,38 @@
 import { useState } from "react";
 import { buren, laagVan, omgedraaid } from "../../motor/src/grid.ts";
-import type { Vloot, Zicht } from "../../motor/src/index.ts";
+import type { Vloot, Zet, Zicht } from "../../motor/src/index.ts";
 import { achter } from "./beelden.ts";
 import { HUIS, inhoud, rijen } from "./spel.ts";
 import { Icoon, kanHier, Kop, Merk, useBlad } from "./Deel.tsx";
-import { beginReis, bezwaar, eindes, schepenHier, stop, tussenstops, wissel, type Beweging, type Reis } from "./reis.ts";
+import { beginReis, bezwaar, doorreizen, eindes, schepenHier, stop, tussenstops, wissel, type Reis } from "./reis.ts";
 import { huis, plaatsnaam, schipkort, zettekst } from "./teksten.ts";
 
 const EINDE = { N: [50, 0], NO: [100, 0], O: [100, 50], ZO: [100, 100], Z: [50, 100], ZW: [0, 100], W: [0, 50], NW: [0, 0] } as const;
 const RICHTINGEN = Object.keys(EINDE) as (keyof typeof EINDE)[];
 const RIJEN = [5, 4, 3, 2, 1, 0];
 
-export function Ruimte({ gekozen, kiesVloot }: { gekozen: string | null; kiesVloot(id: string | null): void }) {
+/** Waar een reis kan eindigen, met de zet die dat doet. */
+interface Einde {
+  doel: number | "basis";
+  zet: Zet;
+}
+
+export function Ruimte({ gekozen: aangeklikt, kiesVloot }: { gekozen: string | null; kiesVloot(id: string | null): void }) {
   const { zicht, zetten, doe, antwoord, open, spel } = useBlad();
   const kan = kanHier(zetten);
   /** Vakjes waar een schip van jou nu zijn verdedigingswerk kan neerzetten. */
   const werkhier = new Set(zetten.flatMap((z) => (z.zet.soort === "plaats-werk" && !z.reden ? werkplek(zicht, z.zet.schip) : [])));
   const [bezig, zetReis] = useState<Reis | null>(null);
   const [stopt, zetStopt] = useState(false);
-  const [keuzes, zetKeuzes] = useState<Beweging[]>([]);
+  const [keuzes, zetKeuzes] = useState<Einde[]>([]);
+  // Vraagt de motor of een vloot doorreist, dan stel je die reis hier net zo samen als een gewone beweging.
+  const door = spel.bedekt ? undefined : zicht.vraag?.reis;
+  const gekozen = door?.vloot ?? aangeklikt;
   const vloot = zicht.vloten.find((v) => v.id === gekozen);
   const reis = vloot ? (bezig?.vloot === gekozen ? bezig : beginReis(spel.staat, vloot.id)) : null;
-  const bewegingen = reis ? eindes(inhoud, spel.staat, reis) : [];
+  const bewegingen: Einde[] = !reis ? [] : door
+    ? doorreizen(inhoud, spel.staat, reis).map((keuze) => ({ doel: keuze.doel, zet: { soort: "antwoord", speler: zicht.vraag!.speler, keuze } }))
+    : eindes(inhoud, spel.staat, reis).map((zet) => ({ doel: zet.doel, zet }));
   const reden = reis && bezwaar(inhoud, spel.staat, reis);
   const stops = reis ? tussenstops(inhoud, spel.staat, reis) : [];
   const stopkeuze = stopt && stops.length > 0;
@@ -37,22 +48,27 @@ export function Ruimte({ gekozen, kiesVloot }: { gekozen: string | null; kiesVlo
   };
   const opties = spel.bedekt ? [] : (zicht.vraag?.opties ?? []);
   const vakopties = new Set(opties.flatMap((o) => (typeof o === "object" && Object.keys(o).length === 1 && "vak" in o ? [o.vak] : [])));
-  const gekozenVak = spel.concept?.soort === "antwoord" && typeof spel.concept.keuze === "object" && "vak" in spel.concept.keuze ? spel.concept.keuze.vak : null;
+  const concept = spel.concept?.soort === "antwoord" && typeof spel.concept.keuze === "object" ? spel.concept.keuze : null;
+  const gekozenVak = !concept ? null : "vak" in concept ? concept.vak : "doel" in concept ? concept.doel : null;
 
   const laneOpen = (vak: number, r: keyof typeof EINDE) => {
     const { kaart, gedraaid } = zicht.grid[vak]!;
     return !kaart || inhoud.hemellichamen.get(kaart)!.lanes.includes(gedraaid ? omgedraaid(r) : r);
   };
+  const voer = (zet: Zet) => {
+    kies(null);
+    if (zet.soort === "antwoord") antwoord(zet.keuze);
+    else doe(zet);
+  };
   const naar = (doel: number | "basis") => {
     if (stopkeuze) return verander(stop(reis!, doel as number));
     const zet = bewegingen.filter((z) => z.doel === doel);
     if (zet.length > 1) return zetKeuzes(zet);
-    kies(null);
-    doe(zet[0]!);
+    voer(zet[0]!.zet);
   };
   const klik = (vak: number) => {
-    if (vakopties.has(vak)) antwoord({ vak });
-    else if (doelen.has(vak)) naar(vak);
+    if (doelen.has(vak)) naar(vak);
+    else if (vakopties.has(vak) && !door) antwoord({ vak });
     else open(`vak:${vak}`);
   };
   const fiche = (vloot: Vloot) => {
@@ -85,7 +101,7 @@ export function Ruimte({ gekozen, kiesVloot }: { gekozen: string | null; kiesVlo
   const vakje = (vak: number) => {
     const { kaart, bezetter, ingenomen, werk } = zicht.grid[vak]!;
     const hemel = kaart ? inhoud.hemellichamen.get(kaart)! : null;
-    const doel = doelen.has(vak) || vakopties.has(vak);
+    const doel = doelen.has(vak) || (vakopties.has(vak) && !door);
     return (
       <div key={vak} role="button" tabIndex={0} className={`cel ${hemel ? "" : "onbekend"} ${hemel?.soort === "safe haven" ? "haven" : ""} ${werkhier.has(vak) ? "kan" : ""} ${doel ? "doel" : ""} ${gekozenVak === vak ? "gekozen" : ""} ${zicht.gevecht?.vak === vak ? "gevecht" : ""}`} onClick={() => klik(vak)}>
         <svg className="lanes" viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -112,7 +128,7 @@ export function Ruimte({ gekozen, kiesVloot }: { gekozen: string | null; kiesVlo
   };
 
   const basis = zicht.vloten.filter((v) => v.vak === null && v.schepen.length > 0);
-  const naarBasis = doelen.has("basis") || opties.includes("basis");
+  const naarBasis = doelen.has("basis") || (opties.includes("basis") && !door);
   return (
     <div className="ruimte" style={achter("grid-europa-jupiter")}>
       <Sterren />
@@ -120,7 +136,7 @@ export function Ruimte({ gekozen, kiesVloot }: { gekozen: string | null; kiesVlo
         <div className="vraag" role="dialog" aria-label="Hoe ga je erheen?">
           <div className="vraagkop"><b>Hoe ga je erheen?</b></div>
           <div className="antwoorden">
-            {keuzes.map((zet) => <button key={JSON.stringify(zet)} onClick={() => { kies(null); doe(zet); }}>{zettekst(inhoud, zicht, zet)}</button>)}
+            {keuzes.map(({ zet }) => <button key={JSON.stringify(zet)} onClick={() => voer(zet)}>{zettekst(inhoud, zicht, zet)}</button>)}
           </div>
         </div>
       )}
@@ -140,7 +156,7 @@ export function Ruimte({ gekozen, kiesVloot }: { gekozen: string | null; kiesVlo
           )}
           {stops.length > 0 && <button className={`klein ${stopkeuze ? "aan" : ""}`} aria-pressed={stopkeuze} title="Laat onderweg schepen achter of pik er op" onClick={() => zetStopt(!stopt)}>Tussenstop</button>}
           <button className="klein" onClick={() => open(`vloot:${gekozen}`)}>Schepen bekijken</button>
-          <button className="klein" onClick={() => kies(null)}>Annuleren</button>
+          <button className="klein" onClick={() => kies(null)}>{door ? "Opnieuw" : "Annuleren"}</button>
         </div>
       )}
       {([3, 2, 1] as const).map((laag) => (

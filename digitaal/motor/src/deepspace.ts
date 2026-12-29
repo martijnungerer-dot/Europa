@@ -7,7 +7,7 @@ import { vervul } from "./incentives.ts";
 import { kaartmoment, noodsprongen, speelNoodsprong } from "./invloedskaarten.ts";
 import { voerNonKaart } from "./lijn.ts";
 import { draaiOm, tapbaar, verbruik, wachtend } from "./personages.ts";
-import type { Afhandeling, Gevecht, Keuze, Reis, Schip, Speelkeuze, Stap, StapVan, Tussenstop, Vloot } from "./staat.ts";
+import type { Afhandeling, Doorreis, Gevecht, Keuze, Reis, Schip, Speelkeuze, Stap, StapVan, Tussenstop, Vloot } from "./staat.ts";
 import { ficheVan, som, VERDEDIGINGSWERK } from "./techniek.ts";
 import { HANDLIMIET, type Tafel } from "./tafel.ts";
 import { aanvalDoorWet, betaalWet, geldt, wetNaClaim } from "./wetten.ts";
@@ -100,6 +100,38 @@ export function weigerIndeling(tafel: Tafel, bewegend: Vloot, doel: Plek, route:
   return over > limiet ? `Je mag ${limiet} ${limiet > 1 ? "vloten" : "vloot"} hebben` : null;
 }
 
+export const teVer = (stappen: number) => `Niet bereikbaar in ${stappen} stap${stappen > 1 ? "pen" : ""} via open hyperlanes`;
+
+/** Waarom deze vloot niet zo naar dit doel mag, los van haar stappen, of null (§11). */
+export function weigerRoute(tafel: Tafel, vloot: Vloot, doel: Plek, route: Tussenstop[], bij?: string): string | null {
+  const { grid } = tafel.staat;
+  if (doel !== "basis" && !grid[doel]) return "Dit vakje bestaat niet";
+  if (!Array.isArray(route) || !route.every((stop, i) => (stop?.vak === vloot.vak ? i === 0 || stop.vak !== null : grid[stop?.vak as number]))) return "Deze route bestaat niet";
+  if ((vloot.vak ?? "basis") === doel && (doel === "basis" || viaVan(vloot, route).length === 0)) return "Je vloot ligt daar al";
+  const diepste = reach(tafel, vloot.eigenaar!);
+  if (doel !== "basis" && laagVan(doel) > diepste) return `Je Reach is ${diepste}; dit vakje ligt in laag ${laagVan(doel)}`;
+  const indeling = weigerIndeling(tafel, vloot, doel, route, bij);
+  if (indeling) return indeling;
+  return doel !== "basis" && !magEindigen(tafel, vloot, doel) ? "Op een leeg vakje eindig je alleen als je er een kaart kunt ontdekken" : null;
+}
+
+/** Waarom een vloot zo niet kan doorreizen, of null. Fiches inzetten kan alleen bij het begin van een beweging. */
+export function weigerDoorreis(tafel: Tafel, { vloot: id, stappen }: { vloot: string; stappen: number }, { doel, route, bij }: Doorreis): string | null {
+  const vloot = vlootVan(tafel, id)!;
+  return weigerRoute(tafel, vloot, doel, route, bij) ?? (bestemmingen(tafel, vloot, stappen, undefined, viaVan(vloot, route)).includes(doel) ? null : teVer(stappen));
+}
+
+/** De vakjes waar deze vloot schepen kan achterlaten of oppikken en daarna nog verder kan (§11). */
+export const stopvakken = (tafel: Tafel, vloot: Vloot, stappen: number, aantal = vloot.schepen.length, hulp?: Reishulp, via?: number[]): number[] =>
+  bestemmingen(tafel, vloot, stappen - 1, hulp, via).filter((vak): vak is number => {
+    if (vak === "basis" || tegenstanderOp(tafel, vak, vloot.eigenaar)) return false;
+    return eigenErbij(tafel, vloot, vak) || (aantal > 1 && kaartOp(tafel, vak) !== null);
+  });
+
+/** Bij een vraag: de vloot en haar stappen, als ze onderweg schepen kan achterlaten of oppikken. */
+export const metReis = (tafel: Tafel, vloot: Vloot, stappen: number) =>
+  stappen > 0 && (eigenErbij(tafel, vloot, vloot.vak) || stopvakken(tafel, vloot, stappen).length > 0) && { reis: { vloot: vloot.id, stappen } };
+
 /** De hele vloot, en dan elk deel ervan dat hier alleen kan vertrekken. */
 export function vertrekgroepen(tafel: Tafel, vloot: Vloot): string[][] {
   const heel = vloot.schepen.map((x) => x.id);
@@ -110,7 +142,7 @@ export function vertrekgroepen(tafel: Tafel, vloot: Vloot): string[][] {
 const reisdoelen = (tafel: Tafel, vloot: Vloot, stappen: number) =>
   bestemmingen(tafel, vloot, stappen).filter((p) => p === "basis" || magEindigen(tafel, vloot, p));
 
-/** Doorreizen met de hele vloot of een deel ervan. Tussenstops zijn hier niet mogelijk (README). */
+/** Doorreizen met de hele vloot of een deel ervan. Tussenstops onderweg zijn er te veel om te noemen; ze mogen wel (`Doorreis`). */
 export function reiskeuzes(tafel: Tafel, vloot: Vloot, stappen: number): Keuze[] {
   const doelen = reisdoelen(tafel, vloot, stappen);
   return vertrekgroepen(tafel, vloot).flatMap((mee, i) =>
@@ -121,6 +153,7 @@ export function reiskeuzes(tafel: Tafel, vloot: Vloot, stappen: number): Keuze[]
 }
 
 export function reisDoor(tafel: Tafel, vloot: Vloot, keuze: Keuze, stappen: number, snelheid: number, vandaan = vloot.vak): void {
+  if (typeof keuze === "object" && "route" in keuze) return beweeg(tafel, vloot, keuze.doel, stappen, snelheid, { vandaan, route: keuze.route, ...(keuze.bij !== undefined && { bij: keuze.bij }) });
   if (typeof keuze === "object" && "mee" in keuze) return beweeg(tafel, vloot, keuze.doel, stappen, snelheid, { vandaan, route: [{ vak: vloot.vak, mee: keuze.mee }] });
   beweeg(tafel, vloot, keuze === "basis" ? keuze : vakVan(keuze), stappen, snelheid, { vandaan });
 }
@@ -163,7 +196,8 @@ export function sluisdoelen(tafel: Tafel, vloot: Vloot): number[] {
   return [...tafel.staat.grid.keys()].filter((vak) => vak !== vloot.vak && laagVan(vak) <= diepste && pastOp(tafel, vloot, vak) && magEindigen(tafel, vloot, vak));
 }
 
-const ligtNaastEigen = (tafel: Tafel, vloot: Vloot) => vlotenVan(tafel, vloot.eigenaar!).some((v) => v.id !== vloot.id && v.vak === vloot.vak);
+const eigenErbij = (tafel: Tafel, vloot: Vloot, vak: number | null) => vlotenVan(tafel, vloot.eigenaar!).some((v) => v.id !== vloot.id && v.vak === vak);
+const ligtNaastEigen = (tafel: Tafel, vloot: Vloot) => eigenErbij(tafel, vloot, vloot.vak);
 
 function vlieg(tafel: Tafel, vloot: Vloot, doel: Plek): void {
   const omhoog = doel !== "basis" && laagVan(doel) > (vloot.vak === null ? 1 : laagVan(vloot.vak));
@@ -715,7 +749,7 @@ export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
     voer(tafel, { vloot: id, vak, over }) {
       const vloot = vlootVan(tafel, id);
       if (!vloot || vloot.vak !== vak) return;
-      return { speler: vloot.eigenaar!, tekst: "Je wint. Blijf je, of reis je door?", opties: [BLIJF, ...reiskeuzes(tafel, vloot, over)] };
+      return { speler: vloot.eigenaar!, tekst: "Je wint. Blijf je, of reis je door?", opties: [BLIJF, ...reiskeuzes(tafel, vloot, over)], ...metReis(tafel, vloot, over) };
     },
     antwoord(tafel, { vloot, vandaan, over, snelheid }, keuze) {
       tafel.eerst({ doe: "commando", vloot });
@@ -729,8 +763,8 @@ export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
     voer(tafel, { vloot: id }) {
       const vloot = vlootVan(tafel, id);
       if (!vloot || !tafel.staat.beurt || tafel.staat.beurt.commando || som(tafel, vloot.eigenaar, "naWinst") === 0) return;
-      const opties = [BLIJF, ...reiskeuzes(tafel, vloot, vlootsnelheid(tafel, vloot))];
-      return { speler: vloot.eigenaar!, tekst: "Doe je met deze vloot een extra beweging?", opties };
+      const snelheid = vlootsnelheid(tafel, vloot);
+      return { speler: vloot.eigenaar!, tekst: "Doe je met deze vloot een extra beweging?", opties: [BLIJF, ...reiskeuzes(tafel, vloot, snelheid)], ...metReis(tafel, vloot, snelheid) };
     },
     antwoord(tafel, { vloot: id }, keuze) {
       if (keuze === BLIJF) return;

@@ -1,8 +1,9 @@
 import { beurtzetten, statusIncentives, voerBeurtzetUit } from "./biedfase.ts";
+import { weigerDoorreis } from "./deepspace.ts";
 import { plaatsIncentive, weigerIncentive } from "./incentives.ts";
 import type { Inhoud } from "./inhoud.ts";
 import { zetOp, type Spelopties } from "./opzet.ts";
-import type { MogelijkeZet, Staat, Uitkomst, Zet, Zicht } from "./staat.ts";
+import type { Keuze, MogelijkeZet, Staat, Uitkomst, Zet, Zicht } from "./staat.ts";
 import { beantwoordVraag, gaVerder } from "./stappen.ts";
 import { Regelfout, Tafel } from "./tafel.ts";
 import { Toeval } from "./toeval.ts";
@@ -50,7 +51,7 @@ export class Motor {
         tafel.staat.vraag = null;
         return this.#rondAf(tafel);
       }
-      const keuze = vraag.opties.find((o) => zelfde(o, zet.keuze));
+      const keuze = vraag.opties.find((o) => zelfde(o, zet.keuze)) ?? this.#doorreis(tafel, zet.keuze);
       if (keuze === undefined) throw new Regelfout("Die keuze kan niet");
       beantwoordVraag(tafel, keuze);
       // De keuze van een tegenstander in jouw beurt is nieuwe informatie; terugdraaien mag dan niet meer.
@@ -85,6 +86,15 @@ export class Motor {
         }),
       ),
     };
+  }
+
+  /** Een doorreis met tussenstops staat niet bij de opties, maar mag wel als de vraag over een reis gaat. */
+  #doorreis(tafel: Tafel, keuze: Keuze): Keuze | undefined {
+    const { reis } = tafel.staat.vraag!;
+    if (!reis || typeof keuze !== "object" || !("route" in keuze)) return undefined;
+    const nee = weigerDoorreis(tafel, reis, keuze);
+    if (nee) throw new Regelfout(`${nee} (§11)`);
+    return keuze;
   }
 
   #rondAf(tafel: Tafel): Uitkomst {

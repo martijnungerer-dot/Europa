@@ -1025,7 +1025,7 @@ export function gaVerder(tafel: Tafel): void {
     s.stappen.shift();
     const vraag = vind(stap).voer(tafel, stap);
     if (!vraag) continue;
-    if (vraag.opties.length === 1 && !vraag.incentive) vind(stap).antwoord!(tafel, stap, vraag.opties[0]!, vraag.speler);
+    if (vraag.opties.length === 1 && !vraag.incentive && !vraag.reis) vind(stap).antwoord!(tafel, stap, vraag.opties[0]!, vraag.speler);
     else {
       s.stappen.unshift(stap);
       s.vraag = { soort: stap.doe, ...vraag };

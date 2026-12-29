@@ -1,8 +1,8 @@
 import { beweeghulp, gridsnelheid, kanBewegen, weigerBeurtzet } from "../../motor/src/biedfase.ts";
-import { bestemmingen, viaVan, weigerIndeling } from "../../motor/src/deepspace.ts";
-import { kaartOp, magLos, tegenstanderOp, VAKKEN } from "../../motor/src/grid.ts";
+import { stopvakken, viaVan, weigerDoorreis, weigerIndeling } from "../../motor/src/deepspace.ts";
+import { magLos, VAKKEN } from "../../motor/src/grid.ts";
 import type { Inhoud, Schip, Staat, Zet } from "../../motor/src/index.ts";
-import type { Tussenstop } from "../../motor/src/staat.ts";
+import type { Doorreis, Tussenstop } from "../../motor/src/staat.ts";
 import { Tafel } from "../../motor/src/tafel.ts";
 
 export type Beweging = Extract<Zet, { soort: "beweeg" }>;
@@ -46,6 +46,20 @@ const routeVan = ({ route, hier, aan, mee }: Reis): Tussenstop[] => (gelijk(aan,
 
 export const stop = (reis: Reis, vak: number): Reis => ({ ...reis, route: routeVan(reis), hier: vak, aan: reis.mee });
 
+const eigenIn = (staat: Staat, id: string, vak: number | null) =>
+  magLos(vak) ? staat.vloten.filter((v) => v.eigenaar === vlootVan(staat, id)!.eigenaar && v.vak === vak && v.id !== id).map((v) => v.id) : [];
+
+/** Bij een vraag over doorreizen: alle manieren waarop deze reis hier vandaan kan eindigen. */
+export function doorreizen(inhoud: Inhoud, staat: Staat, reis: Reis): Doorreis[] {
+  const vraag = staat.vraag?.reis;
+  if (vraag?.vloot !== reis.vloot || reis.mee.length === 0) return [];
+  const tafel = new Tafel(staat, inhoud);
+  const route = routeVan(reis);
+  return (["basis", ...Array(VAKKEN).keys()] as const)
+    .flatMap((doel) => [undefined, ...eigenIn(staat, reis.vloot, doel === "basis" ? null : doel)].map((bij): Doorreis => ({ doel, route, ...(bij && { bij }) })))
+    .filter((keuze) => weigerDoorreis(tafel, vraag, keuze) === null);
+}
+
 /** Alle bewegingen waarmee deze reis hier vandaan kan eindigen; de motor keurt ze. */
 export function eindes(inhoud: Inhoud, staat: Staat, reis: Reis): Beweging[] {
   const vloot = vlootVan(staat, reis.vloot);
@@ -58,9 +72,7 @@ export function eindes(inhoud: Inhoud, staat: Staat, reis: Reis): Beweging[] {
   const metFiche = staat.vloten.flatMap((v) => v.schepen).filter((s) => s.fiche && vertrek.includes(s.id)).map((s) => s.id);
   const fiches = metFiche.reduce<string[][]>((uit, x) => [...uit, ...uit.map((g) => [...g, x])], [[]]);
   return (["basis", ...Array(VAKKEN).keys()] as const).flatMap((doel) => {
-    const vak = doel === "basis" ? null : doel;
-    const bij = magLos(vak) ? staat.vloten.filter((v) => v.eigenaar === speler && v.vak === vak && v.id !== vloot.id).map((v) => v.id) : [];
-    return [undefined, ...bij].flatMap((b) =>
+    return [undefined, ...eigenIn(staat, vloot.id, doel === "basis" ? null : doel)].flatMap((b) =>
       fiches.map((f): Beweging => ({
         soort: "beweeg", speler, vloot: vloot.id, doel, ...(f.length > 0 && { fiches: f }), ...(route.length > 0 && { route }), ...(b && { bij: b }),
       })),
@@ -77,13 +89,11 @@ export function bezwaar(inhoud: Inhoud, staat: Staat, reis: Reis): string | null
 /** De vakjes waar deze vloot onderweg schepen kan achterlaten of oppikken en daarna nog verder kan. */
 export function tussenstops(inhoud: Inhoud, staat: Staat, reis: Reis): number[] {
   const vloot = vlootVan(staat, reis.vloot);
-  if (!vloot || !staat.beurt || reis.mee.length === 0) return [];
+  if (!vloot || reis.mee.length === 0) return [];
   const tafel = new Tafel(staat, inhoud);
-  if (!kanBewegen(tafel)) return [];
-  const route = routeVan(reis);
-  return bestemmingen(tafel, vloot, gridsnelheid(tafel, vloot) - 1, beweeghulp(tafel, vloot), viaVan(vloot, route)).filter((vak): vak is number => {
-    if (vak === "basis" || vak === reis.hier || tegenstanderOp(tafel, vak, vloot.eigenaar)) return false;
-    const ligtEr = staat.vloten.some((v) => v.id !== vloot.id && v.eigenaar === vloot.eigenaar && v.vak === vak);
-    return ligtEr || (reis.mee.length > 1 && kaartOp(tafel, vak) !== null);
-  });
+  const via = viaVan(vloot, routeVan(reis));
+  const vraag = staat.vraag?.reis;
+  if (!vraag && (!staat.beurt || !kanBewegen(tafel))) return [];
+  const vakken = vraag ? stopvakken(tafel, vloot, vraag.stappen, reis.mee.length, undefined, via) : stopvakken(tafel, vloot, gridsnelheid(tafel, vloot), reis.mee.length, beweeghulp(tafel, vloot), via);
+  return vakken.filter((vak) => vak !== reis.hier);
 }

@@ -1,7 +1,7 @@
 import { koopbareTegels, koopTussendoor, MAX_AANSCHAF, plekVrij } from "./aanschaf.ts";
 import { bezet, bordregel, heropener, isDicht, legBlokje, weigerBlokje, weigerTegel } from "./bordpersonages.ts";
 import { handelsvoorstellen, weigerHandel } from "./havenhandel.ts";
-import { bestemmingen, beweeg, magEindigen, plaatsWerk, reishulp, safeHavens, verbruikFiche, vertrekgroepen, viaVan, vlootsnelheid, weigerIndeling, weigerWerk } from "./deepspace.ts";
+import { bestemmingen, beweeg, plaatsWerk, reishulp, safeHavens, teVer, verbruikFiche, vertrekgroepen, viaVan, vlootsnelheid, weigerRoute, weigerWerk } from "./deepspace.ts";
 import {
   bereik, DOKRING, laagVan, magLos, maakSchip, maakVloot, MAX_SCHEPEN, reach, VAKKEN, vlotenVan, vlootlimiet, vlootVan, type Reishulp,
 } from "./grid.ts";
@@ -896,15 +896,9 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     weiger(tafel, { speler, vloot: id, doel, fiches = [], route = [], bij }) {
       const vloot = eigenVloot(tafel, speler, id);
       if (!vloot) return "Dit is niet jouw vloot";
-      if (doel !== "basis" && !tafel.staat.grid[doel]) return "Dit vakje bestaat niet";
-      if (!Array.isArray(route) || !route.every((stop, i) => (stop?.vak === vloot.vak ? i === 0 || stop.vak !== null : tafel.staat.grid[stop?.vak as number]))) return "Deze route bestaat niet";
+      const nee = weigerRoute(tafel, vloot, doel, route, bij);
+      if (nee) return nee;
       const via = viaVan(vloot, route);
-      if ((vloot.vak ?? "basis") === doel && (doel === "basis" || via.length === 0)) return "Je vloot ligt daar al";
-      const diepste = reach(tafel, speler);
-      if (doel !== "basis" && laagVan(doel) > diepste) return `Je Reach is ${diepste}; dit vakje ligt in laag ${laagVan(doel)}`;
-      const indeling = weigerIndeling(tafel, vloot, doel, route, bij);
-      if (indeling) return indeling;
-      if (doel !== "basis" && !magEindigen(tafel, vloot, doel)) return "Op een leeg vakje eindig je alleen als je er een kaart kunt ontdekken";
       if (!Array.isArray(fiches) || new Set(fiches).size !== fiches.length) return "Onbekend technologiefiche";
       // Alleen schepen die vanaf het begin meegaan, kunnen hun fiche inzetten.
       const mee = vertrekkers(tafel, vloot, route);
@@ -920,7 +914,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       if (fiches.length === stuwers.length && kan([])) return null;
       const overbodig = fiches.some((x) => !stuwers.includes(x) && kan(fiches.filter((y) => y !== x)));
       if (overbodig) return "Je hebt dit technologiefiche hier niet nodig";
-      return kan(fiches) ? null : `Niet bereikbaar in ${stappen} stap${stappen > 1 ? "pen" : ""} via open hyperlanes`;
+      return kan(fiches) ? null : teVer(stappen);
     },
     voer(tafel, { speler, vloot: id, doel, fiches = [], route = [], bij }) {
       const beurt = tafel.staat.beurt!;

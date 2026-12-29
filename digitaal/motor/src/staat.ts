@@ -14,6 +14,7 @@ export type Keuze =
   | { vak: number }
   /** Doorreizen: deze schepen gaan mee, de rest blijft als eigen vloot achter. */
   | { doel: number | "basis"; mee: string[] }
+  | Doorreis
   /** Losse invloed in de vuist voor de beurtvolgorde. */
   | { invloed: number }
   /** Materialen om een tegel te redden (De Bodem Scheurt en Het IJs Breekt). */
@@ -34,6 +35,13 @@ export type Keuze =
   /** Een geplaatste munt die naar een andere factie gaat. */
   | { munt: Munt; van: string; naar: string }
   | Tegelgebruik;
+
+/** Doorreizen met schepen achterlaten of oppikken onderweg. Staat niet bij de opties; het mag als `Vraag.reis` er staat. */
+export interface Doorreis {
+  doel: number | "basis";
+  route: Tussenstop[];
+  bij?: string;
+}
 
 /** Een invloedskaart op een gevraagd moment: welke kaart, welk effect erop, en waar het op gericht is. `vak` alleen bij Noodsprong. */
 export interface Speelkeuze {
@@ -492,6 +500,8 @@ export interface Vraag {
   opties: Keuze[];
   /** Alleen de speler zelf mag de opties zien. */
   geheim?: boolean;
+  /** Deze vloot mag met zoveel stappen reizen, ook met een `Doorreis` langs tussenstops (§11). */
+  reis?: { vloot: string; stappen: number };
   /** Dit is een eigen beurt in de statusfase: je mag eerst ook een Incentive plaatsen (§14). */
   incentive?: true;
 }

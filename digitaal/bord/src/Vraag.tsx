@@ -45,6 +45,9 @@ export function Vraag() {
   const { werk, bezetter } = gevecht ? zicht.grid[gevecht.vak]! : { werk: null, bezetter: null };
   const gekozen = spel.concept?.soort === "antwoord" ? JSON.stringify(spel.concept.keuze) : null;
   const opGrid = !gevecht && vraag.opties.every((o) => typeof o === "object" && Object.keys(o).join() === "vak");
+  const gekozenRoute = spel.concept?.soort === "antwoord" && typeof spel.concept.keuze === "object" && ("route" in spel.concept.keuze) ? spel.concept.keuze : null;
+  // Een reis stel je op het grid samen; hier blijven dan alleen de andere antwoorden over.
+  const keuzes = vraag.reis ? vraag.opties.filter((o) => typeof o === "string" && o !== "basis") : vraag.opties;
   const tafel = new Tafel(spel.staat, inhoud);
   const prijs = (keuze: Keuze) => {
     if (vraag.soort === "stem" && typeof keuze !== "string" && "variant" in keuze) {
@@ -61,7 +64,7 @@ export function Vraag() {
     return `${tegelprijs(tafel, keuze)} geld en ${tegel.aanschafMaterialen} mat.${viaBord ? " Gebruikt je familiebord: 2 geld korting" : ""}`;
   };
   return (
-    <div className={opGrid ? "vraag opgrid" : "vraag"} role="dialog" aria-label="Keuze">
+    <div className={vraag.reis ? "vraag opgrid reis" : opGrid ? "vraag opgrid" : "vraag"} role="dialog" aria-label="Keuze">
       <div className="vraagkop">
         <small>{huis(inhoud, vraag.speler)}</small>
         <b>{vraag.tekst}</b>
@@ -76,7 +79,7 @@ export function Vraag() {
         </p>
       )}
       {opGrid ? <p>Klik een oplichtend vakje aan.</p> : vraag.soort === "startkaarten" || vraag.soort === "handlimiet" ? <Kaartkeus key={vraag.speler + JSON.stringify(vraag.opties)} opties={vraag.opties} gekozen={gekozen} antwoord={antwoord} /> : <div className="antwoorden">
-        {vraag.opties.map((keuze) => {
+        {keuzes.map((keuze) => {
           const sleutel = JSON.stringify(keuze);
           return (
             <button key={sleutel} className={sleutel === gekozen ? "gekozen" : ""} onClick={() => antwoord(keuze)}>
@@ -87,6 +90,7 @@ export function Vraag() {
         })}
       </div>}
       {vraag.incentive && <p>{spel.concept?.soort === "incentive" ? `Gekozen: ${zettekst(inhoud, zicht, spel.concept)}` : "Je mag eerst een Incentive plaatsen: klik iets op het bord aan."} <button className="klein" onClick={() => open("alles")}>Alle mogelijkheden</button></p>}
+      {gekozenRoute && <p>Gekozen: {keuzetekst(inhoud, zicht, gekozenRoute)}</p>}
       {vraag.speler !== zicht.beurt?.speler && <p className="zacht">{spel.concept ? "Klopt het? Druk op Volgende." : "Je keuze staat pas vast als je op Volgende drukt."}</p>}
     </div>
   );

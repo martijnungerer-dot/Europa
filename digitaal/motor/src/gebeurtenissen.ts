@@ -1,5 +1,5 @@
 import { SCHEEPSPRIJS } from "./biedfase.ts";
-import { reisDoor, reiskeuzes, ruimOp, verdelingen, vlootsnelheid } from "./deepspace.ts";
+import { metReis, reisDoor, reiskeuzes, ruimOp, verdelingen, vlootsnelheid } from "./deepspace.ts";
 import { DOKRING, laagVan, maakSchip, maakVloot, MAX_SCHEPEN, noem, vlootlimiet, vlootVan, vlotenVan } from "./grid.ts";
 import type { Boete, Spoor } from "./opbrengst.ts";
 import { SPOREN } from "./opbrengst.ts";
@@ -168,11 +168,11 @@ export const EVENTSTAPPEN: { [D in Eventstap]: Afhandeling<StapVan<D>> } = {
     },
   },
   "jupiter-doel": {
-    voer: (tafel, { speler, vloot }) => ({
-      speler,
-      tekst: "Waar gaat je vloot heen?",
-      opties: reiskeuzes(tafel, vlootVan(tafel, vloot)!, vlootsnelheid(tafel, vlootVan(tafel, vloot)!)),
-    }),
+    voer(tafel, { speler, vloot: id }) {
+      const vloot = vlootVan(tafel, id)!;
+      const snelheid = vlootsnelheid(tafel, vloot);
+      return { speler, tekst: "Waar gaat je vloot heen?", opties: reiskeuzes(tafel, vloot, snelheid), ...metReis(tafel, vloot, snelheid) };
+    },
     antwoord(tafel, { vloot: id }, keuze) {
       const vloot = vlootVan(tafel, id)!;
       const snelheid = vlootsnelheid(tafel, vloot);

@@ -251,6 +251,8 @@ details { margin-top: 8px; } details .zet { margin-top: 5px; } summary { cursor:
 .op-1 .vraag { bottom: 12px; }
 /* Een vraag over het grid staat in de kopregel van laag 3, zodat elk vakje vrij blijft. */
 .vraag.opgrid { top: 3px; bottom: auto; display: flex; align-items: center; gap: 10px; padding: 3px 14px; border-radius: 20px; border-width: 1px; white-space: nowrap; }
+/* Bij een reis staat de groene balk bovenaan; de vraag komt eronder. */
+.opgrid.reis { top: 38px; } .opgrid .antwoorden { margin: 0; }
 .opgrid .vraagkop { align-items: center; font-size: 13px; } .opgrid .zacht { display: none; } .opgrid p { margin: 0; font-size: 12px; }
 .vraagkop { display: flex; gap: 12px; align-items: baseline; font-size: 17px; } .vraagkop small { color: var(--koper-licht); font-weight: 700; }
 .vraag p { margin: 6px 0 0; } .gevechtregel { color: #ffc2b5; }
