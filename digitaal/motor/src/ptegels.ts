@@ -1,6 +1,7 @@
 import { bezet, heropener, isDicht, weigerTegel } from "./bordpersonages.ts";
 import { hemellagen } from "./hemel.ts";
 import { vervul } from "./incentives.ts";
+import { betaalInvloed, weigerInvloed } from "./invloedskaarten.ts";
 import { activeringsprijs, betaalActivering, draaiOm } from "./personages.ts";
 import { kaartOp, laagVan, MAX_VLOTEN, reach, vlotenVan } from "./grid.ts";
 import { Tafel } from "./tafel.ts";
@@ -113,7 +114,7 @@ export function weigerPTegel(tafel: Tafel, speler: string, tegel: string, gratis
     tafel.tekort(speler, tafel.tegel(tegel).gebruik!) ??
     (familie.P < prijs.P ? `Dit kost ${prijs.P} P; je hebt er ${familie.P}` : null) ??
     (familie.geld < geld ? `Dit kost nu ${prijs.P > 0 ? "ook " : ""}${geld} geld; je hebt er ${familie.geld}` : null) ??
-    (familie.invloed < prijs.invloed ? `Dit kost ${prijs.invloed} invloed; je hebt er ${familie.invloed}` : null) ??
+    weigerInvloed(tafel, speler, prijs.invloed, geld) ??
     ACTIES[tegel]!.weiger?.(naBetaling(tafel, speler, tegel, prijs), speler) ??
     null
   );
@@ -123,7 +124,7 @@ export function gebruikPTegel(tafel: Tafel, speler: string, tegel: string, grati
   if (isDicht(tafel, tegel, tegel)) draaiOm(tafel, speler, heropener(tafel, speler, tegel)!);
   const prijs = kosten(tafel, tegel, gratis);
   tafel.familie(speler).P -= prijs.P;
-  tafel.familie(speler).invloed -= prijs.invloed;
+  betaalInvloed(tafel, speler, prijs.invloed);
   const geld = betaalActivering(tafel, speler, tegel, prijs.geld, null);
   bezet(tafel, speler, tegel);
   const betaald = [...(prijs.P > 0 ? [`${prijs.P} P`] : []), ...(geld > 0 ? [`${geld} geld`] : []), ...(prijs.invloed > 0 ? [`${prijs.invloed} invloed`] : [])].join(" en ");

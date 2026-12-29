@@ -715,6 +715,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       s.tegels = s.tegels.map(({ id, actief, koper }) => ({ id, actief, ...(koper !== undefined && { koper }) }));
       s.bezet = {};
       s.markt = null;
+      s.brownout = [];
       s.onderhoudsverlaging = 0;
       s.populatieGratis = false;
       s.snelheid = 0;

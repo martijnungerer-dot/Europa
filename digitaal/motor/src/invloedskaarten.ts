@@ -482,6 +482,30 @@ export function gebruikAbility(tafel: Tafel, speler: string, factie: string): vo
   if (!gebruikKlaar(tafel, speler, "IE-geleende-pas", factie)) tafel.familie(speler).gebruikt.push(factie);
 }
 
+const CORPORATIE = "FA-corporatie";
+const GELD_PER_INVLOED = 3;
+/** Wat er met de basis ability van de Corporatie in geld bij moet om zoveel invloed te betalen (§7). */
+const aanvulling = (tafel: Tafel, speler: string, nodig: number) => GELD_PER_INVLOED * Math.max(0, nodig - tafel.familie(speler).invloed);
+
+/** Kan deze familie dit betalen? `geld` is wat zij er ook nog aan geld voor kwijt is. */
+export function weigerInvloed(tafel: Tafel, speler: string, nodig: number, geld: number): string | null {
+  const familie = tafel.familie(speler);
+  if (familie.invloed >= nodig) return null;
+  const kan = heeftAbility(tafel, speler, CORPORATIE) && familie.geld - geld >= aanvulling(tafel, speler, nodig);
+  return kan ? null : `Dit kost ${nodig} invloed; je hebt er ${familie.invloed}`;
+}
+
+export function betaalInvloed(tafel: Tafel, speler: string, nodig: number): void {
+  const familie = tafel.familie(speler);
+  const geld = aanvulling(tafel, speler, nodig);
+  familie.invloed = Math.max(0, familie.invloed - nodig);
+  if (geld === 0) return;
+  familie.geld -= geld;
+  // De ability zelf raakt niet op; een Geleende pas wel.
+  gebruikKlaar(tafel, speler, "IE-geleende-pas", CORPORATIE);
+  tafel.meld("factie", `${tafel.huis(speler)} betaalt met de Corporatie ${geld} geld in plaats van ${geld / GELD_PER_INVLOED} invloed`, speler);
+}
+
 /* Kaarten op andere momenten. */
 
 /** Wat deze familie op dit moment kan spelen. */

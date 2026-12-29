@@ -42,7 +42,7 @@ const GILDEACTIES = {
   reparatie: actie("reparatie", "Reparatie"),
   "versnelde-bouw": actie("versnelde-bouw", "Versnelde Bouw"),
   "gerichte-brownout": actie("gerichte-brownout", "Gerichte Brownout"),
-  herstructurering: actie("herstructurering", "Herstructurering"),
+  // Herstructurering is nog niet te kiezen: de regels zeggen niet hoe de activeringskosten meeveranderen (README, vraag 68).
 };
 
 export const BELONINGEN: Record<string, [Beloning, Beloning, Beloning]> = {

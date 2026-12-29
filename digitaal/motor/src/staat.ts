@@ -98,6 +98,12 @@ export type Zet =
   | { soort: "afluisteren"; speler: string; familie: string; factie: string }
   | { soort: "ruil"; speler: string; conversies: Conversie[] }
   | { soort: "corporatiekaart"; speler: string }
+  /** Reparatie of de basis ability Noodreparatie van het Technisch Gilde: herstel een tegel en gebruik hem meteen. */
+  | { soort: "gilde-herstel"; speler: string; tegel: string; bron: "reparatie" | "FA-technisch-gilde" }
+  | { soort: "versnelde-bouw"; speler: string; tegel: string }
+  | { soort: "brownout"; speler: string; tegel: string }
+  /** Technological Prowess: het effect van een kaart met een T-eis, zonder te betalen. */
+  | { soort: "prowess"; speler: string; kaart: string }
   | { soort: "loge-wegsturen"; speler: string; kaart: string }
   /** Een blokje op een personage dat op het bord ligt. */
   | { soort: "blokje"; speler: string; kaart: string }
@@ -537,6 +543,8 @@ export interface Staat {
   bezet: Record<string, string[]>;
   /** Wat Renn, Vashti en de Tinkerer blijvend neerlegden (Bijlage C). */
   werkplaatsen: Werkplaats[];
+  /** Tegels die door Gerichte Brownout deze biedfase dicht zijn. */
+  brownout: string[];
   /** Handelskonvooi of Handelsdag: in deze ronde mogen deze families nog 1 materiaal voor 2 geld kopen. */
   markt: { ronde: number; open: string[] } | null;
   /** Personages die op het bord liggen. */

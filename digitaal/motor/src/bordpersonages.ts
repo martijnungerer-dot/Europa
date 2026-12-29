@@ -54,6 +54,7 @@ export function meebieder(tafel: Tafel, factie: string): string | null {
 
 /** Waarom niemand deze tegel kan gebruiken, of null. */
 export function weigerTegel(tafel: Tafel, tegel: string): string | null {
+  if (tafel.staat.brownout.includes(tegel)) return "Door een Gerichte Brownout gebruikt niemand deze tegel in deze biedfase";
   const amara = zoek(tafel, "dicht", tegel);
   return amara ? `${tafel.kaart(amara.kaart).naam} ligt op deze tegel; niemand kan hem gebruiken` : null;
 }

@@ -1,16 +1,16 @@
-import { koopbareTegels, MAX_AANSCHAF } from "./aanschaf.ts";
+import { koopbareTegels, koopTussendoor, MAX_AANSCHAF, plekVrij } from "./aanschaf.ts";
 import { bezet, bordregel, heropener, isDicht, legBlokje, weigerBlokje, weigerTegel } from "./bordpersonages.ts";
 import { bestemmingen, beweeg, magEindigen, plaatsWerk, reishulp, safeHavens, verbruikFiche, vertrekgroepen, viaVan, vlootsnelheid, weigerIndeling, weigerWerk } from "./deepspace.ts";
 import {
   bereik, DOKRING, laagVan, magLos, maakSchip, maakVloot, MAX_SCHEPEN, reach, VAKKEN, vlotenVan, vlootlimiet, vlootVan, type Reishulp,
 } from "./grid.ts";
 import { incentivezetten, magOpenBieden, plaatsIncentive, vervul, weigerIncentive } from "./incentives.ts";
-import { afkoopkorting, gebruikAbility, gebruikKlaar, heeftAbility, kaartzetten, klaarliggend, speelKaart, weigerKaart } from "./invloedskaarten.ts";
+import { afkoopkorting, betaalInvloed, gebruikAbility, gebruikKlaar, heeftAbility, kaartzetten, klaarliggend, speelKaart, weigerInvloed, weigerKaart } from "./invloedskaarten.ts";
 import { activeringsprijs, betaalActivering, draaiOm, koopeffect, tapbaar, verbruik, wachtend, WERKPLAATSNAAM } from "./personages.ts";
 import { gebruikPTegel, isPTegel, weigerPTegel } from "./ptegels.ts";
 import type { Bod, Conversie, MogelijkeZet, Scheepstype, Schip, Tegelgebruik, Tussenstop, Tweelingplaats, Vloot, Werkplaats, Zet } from "./staat.ts";
 import { Regelfout, type Tafel } from "./tafel.ts";
-import { arbeid, kolonistprijs, missietoeslag, techniekprijs, technischeT, wetNaActivering, wetNaBijdrage, wetNaTechniek } from "./wetten.ts";
+import { arbeid, kolonistprijs, missietoeslag, techniekprijs, tegelprijs, technischeT, wetNaActivering, wetNaBijdrage, wetNaTechniek } from "./wetten.ts";
 import { alleSchepen, eigenSchepen, ficheVan, legFiche, LEVELDREMPEL, som as voordeel, subactierecht, VERDEDIGINGSWERK, voorraad, type Techniek } from "./techniek.ts";
 
 type Beurtzet = Exclude<Zet, { soort: "antwoord" }>;
@@ -49,15 +49,15 @@ const afkoopprijs = (tafel: Tafel, speler: string, kaart: string) =>
   afkoopkorting(tafel, speler, Math.max(0, tafel.kaart(kaart).afkoopprijs - voordeel(tafel, speler, "afkoopkorting")));
 
 /** Het personage komt in huis en doet wat er bij kopen op de kaart staat. */
-export function voerKoopeffect(tafel: Tafel, speler: string, kaart: string): void {
+export function voerKoopeffect(tafel: Tafel, speler: string, kaart: string, gekocht = true): void {
   const { naam, opbrengst, tokens } = tafel.kaart(kaart);
-  if (isKolonist(tafel, kaart)) tafel.staat.kolonisten += 1;
+  if (gekocht && isKolonist(tafel, kaart)) tafel.staat.kolonisten += 1;
   tafel.familie(speler).kaarten.push(kaart);
   const effect = koopeffect(tafel, kaart);
   const baten = effect ? [...(effect.baten ?? []), ...tokens] : opbrengst!;
   if (baten.length > 0) tafel.geef(speler, baten, naam);
   effect?.voer?.(tafel, speler);
-  vervul(tafel, speler, { soort: "kaart", actie: "kopen", kaart });
+  if (gekocht) vervul(tafel, speler, { soort: "kaart", actie: "kopen", kaart });
 }
 
 export function haalVanLijn(tafel: Tafel, kaart: string): void {
@@ -93,10 +93,12 @@ function geefGarantie(tafel: Tafel, speler: string): void {
   if (gebruikKlaar(tafel, speler, "IE-publieke-garantie")) tafel.staat.missie.barometer += GARANTIE;
 }
 
+const weigerMaximum = (tafel: Tafel, speler: string) =>
+  MAX_AANSCHAF + tafel.familie(speler).extraAanschaf <= 0 ? `Je kocht deze generatie al ${MAX_AANSCHAF} tegels` : null;
+
 /** Bouwploeg telt mee voor de tegels die je per generatie mag kopen (Bijlage B). */
 function weigerBouwploeg(tafel: Tafel, speler: string, prijs: number): string | null {
-  if (MAX_AANSCHAF + tafel.familie(speler).extraAanschaf <= 0) return `Je kocht deze generatie al ${MAX_AANSCHAF} tegels`;
-  return koopbareTegels(tafel, speler, prijs).length > 0 ? null : "Er is geen tegel die je daarna nog kunt kopen";
+  return weigerMaximum(tafel, speler) ?? (koopbareTegels(tafel, speler, prijs).length > 0 ? null : "Er is geen tegel die je daarna nog kunt kopen");
 }
 
 function betaalMissie(tafel: Tafel, speler: string, bedrag: number): void {
@@ -124,6 +126,7 @@ const SPECULATIEPRIJS = 3;
 const MARKTPRIJS = 2;
 const KOERIERSLOON = 2;
 const KOERIER = "koeriersdienst";
+const PROWESS = "technological-prowess";
 const CONVERSIES = Object.keys(KOERSEN) as Conversie[];
 const RUILEN = [1, 2, 3].flatMap((aantal) => meervoud(CONVERSIES, aantal));
 
@@ -289,6 +292,13 @@ function inWerkplaats<Z extends Tegelgebruik>(handeling: Handeling<Z>): Handelin
 }
 /** Wat de eigenaar van de bank krijgt als een ander in zijn werkplaats activeert. */
 const WERKPLAATSLOON = 1;
+
+const GILDE = "FA-technisch-gilde";
+const heeftActie = (tafel: Tafel, speler: string, actie: string) => tafel.familie(speler).acties.includes(actie);
+function verbruikActie(tafel: Tafel, speler: string, actie: string): void {
+  const { acties } = tafel.familie(speler);
+  acties.splice(acties.indexOf(actie), 1);
+}
 
 const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
   bied: {
@@ -623,6 +633,96 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       tafel.staat.tijdlijn.splice(1, 0, { kaart, plaatser: speler });
       tafel.onthuld = true;
       tafel.meld("event", `${tafel.huis(speler)} plaatst ${tafel.inhoud.events.get(kaart)!.naam} op de tijdlijn en krijgt 1 VP`, speler);
+    },
+  },
+
+  /** TESTAANNAME: herstellen en de tegel gebruiken zijn samen je hoofdactie (README, vraag 67). */
+  "gilde-herstel": {
+    paragraaf: "§7",
+    kost: () => "hoofdactie",
+    kandidaten: (tafel, speler) =>
+      [...(heeftActie(tafel, speler, "reparatie") ? ["reparatie" as const] : []), ...(heeftAbility(tafel, speler, GILDE) ? [GILDE as typeof GILDE] : [])]
+        .flatMap((bron) => tafel.staat.tegels.filter((t) => !t.actief).map(({ id }) => ({ soort: "gilde-herstel" as const, speler, tegel: id, bron }))),
+    weiger(tafel, { speler, tegel, bron }) {
+      if (bron === "reparatie" ? !heeftActie(tafel, speler, bron) : bron !== GILDE || !heeftAbility(tafel, speler, bron)) {
+        return bron === "reparatie" ? "Je hebt de Actie Reparatie niet gewonnen" : "Je hebt de basis ability van het Technisch Gilde niet, of al gebruikt";
+      }
+      return tafel.staat.tegels.some((t) => t.id === tegel && !t.actief) ? null : "Deze tegel is niet ondergelopen";
+    },
+    voer(tafel, { speler, tegel, bron }) {
+      if (bron === "reparatie") verbruikActie(tafel, speler, bron);
+      else gebruikAbility(tafel, speler, bron);
+      tafel.zetTegel(tegel, true);
+      tafel.meld("herstel", `${tafel.huis(speler)} herstelt ${tafel.tegel(tegel).naam} met ${bron === "reparatie" ? "Reparatie" : "de Noodreparatie van het Technisch Gilde"}`, speler);
+      tafel.eerst({ doe: "tegelgebruik", speler, tegel });
+      vervul(tafel, speler, { soort: "tegel", actie: "herstellen", tegel });
+    },
+  },
+
+  "versnelde-bouw": {
+    paragraaf: "§7",
+    kost: () => "hoofdactie",
+    kandidaten: (tafel, speler) => (heeftActie(tafel, speler, "versnelde-bouw") ? tafel.staat.aanbod.map((tegel) => ({ soort: "versnelde-bouw", speler, tegel })) : []),
+    weiger(tafel, { speler, tegel: id }) {
+      if (!heeftActie(tafel, speler, "versnelde-bouw")) return "Je hebt de Actie Versnelde Bouw niet gewonnen";
+      if (!tafel.staat.aanbod.includes(id)) return "Deze tegel is niet te koop";
+      const { voorwaarde, level, aanschafMaterialen } = tafel.tegel(id);
+      const familie = tafel.familie(speler);
+      return (
+        weigerMaximum(tafel, speler) ??
+        tafel.tekort(speler, voorwaarde) ??
+        (plekVrij(tafel, level) ? null : `Er is geen plek meer op level ${level}`) ??
+        genoeg(familie.geld, tegelprijs(tafel, id), "geld") ??
+        genoeg(familie.materialen, aanschafMaterialen, "materialen")
+      );
+    },
+    voer(tafel, { speler, tegel }) {
+      verbruikActie(tafel, speler, "versnelde-bouw");
+      tafel.eerst({ doe: "tegelgebruik", speler, tegel });
+      koopTussendoor(tafel, speler, tegel, false);
+    },
+  },
+
+  brownout: {
+    paragraaf: "§7",
+    kost: () => "hoofdactie",
+    kandidaten: (tafel, speler) => (heeftActie(tafel, speler, "gerichte-brownout") ? tafel.staat.tegels.map(({ id }) => ({ soort: "brownout", speler, tegel: id })) : []),
+    weiger(tafel, { speler, tegel }) {
+      if (!heeftActie(tafel, speler, "gerichte-brownout")) return "Je hebt de Actie Gerichte Brownout niet gewonnen";
+      if (!tafel.staat.tegels.some((t) => t.id === tegel)) return "Deze tegel is niet in het spel";
+      return tafel.staat.brownout.includes(tegel) ? "Deze tegel is al dicht door een Brownout" : null;
+    },
+    voer(tafel, { speler, tegel }) {
+      verbruikActie(tafel, speler, "gerichte-brownout");
+      tafel.staat.brownout.push(tegel);
+      tafel.meld("factie", `${tafel.huis(speler)} legt ${tafel.tegel(tegel).naam} deze biedfase plat met een Gerichte Brownout`, speler);
+    },
+  },
+
+  /** TESTAANNAME: de kaart komt in je huis, net als een gekochte, maar telt niet als aankoop (README, vraag 69). */
+  prowess: {
+    paragraaf: "§7",
+    kost: () => "hoofdactie",
+    kandidaten: (tafel, speler) => (heeftActie(tafel, speler, PROWESS) ? tafel.staat.lijn.slice(3).map((kaart) => ({ soort: "prowess", speler, kaart })) : []),
+    weiger(tafel, { speler, kaart }) {
+      if (!heeftActie(tafel, speler, PROWESS)) return "Je hebt de Actie Technological Prowess niet gewonnen";
+      const plek = weigerPlek(tafel, kaart);
+      if (plek) return plek;
+      const { voorwaarde, opbrengst } = tafel.kaart(kaart);
+      if (!voorwaarde.T) return "Deze kaart heeft geen technologievoorwaarde";
+      const effect = koopeffect(tafel, kaart);
+      return (
+        tafel.tekort(speler, { T: voorwaarde.T }, voordeel(tafel, speler, "voorwaardekorting")) ??
+        (opbrengst || effect ? null : "De motor kan het effect van deze kaart nog niet uitvoeren") ??
+        effect?.weiger?.(tafel, speler) ??
+        null
+      );
+    },
+    voer(tafel, { speler, kaart }) {
+      verbruikActie(tafel, speler, PROWESS);
+      tafel.meld("factie", `${tafel.huis(speler)} gebruikt ${tafel.kaart(kaart).naam} met Technological Prowess`, speler);
+      haalVanLijn(tafel, kaart);
+      voerKoopeffect(tafel, speler, kaart, false);
     },
   },
 
@@ -1001,13 +1101,13 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       const familie = tafel.familie(speler);
       if (!prijs) return "Er is geen wet die dit toestaat";
       if (familie.arbeid) return "Dit mag één keer per generatie";
-      return genoeg(familie.geld, prijs.geld, "geld") ?? genoeg(familie.invloed, prijs.invloed, "losse invloed");
+      return genoeg(familie.geld, prijs.geld, "geld") ?? weigerInvloed(tafel, speler, prijs.invloed, prijs.geld);
     },
     voer(tafel, { speler }) {
       const { geld, invloed } = arbeid(tafel)!;
       const familie = tafel.familie(speler);
       familie.geld -= geld;
-      familie.invloed -= invloed;
+      betaalInvloed(tafel, speler, invloed);
       familie.arbeid = true;
       tafel.geef(speler, [{ soort: "P", aantal: 1 }], "Het koloniale arbeidsstatuut");
     },
@@ -1016,7 +1116,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
   invloedskaart: {
     paragraaf: "§14",
     kost: () => null,
-    kandidaten: kaartzetten,
+    kandidaten: (tafel, speler) => kaartzetten(tafel, speler),
     weiger: (tafel, zet) => weigerKaart(tafel, zet),
     voer: (tafel, zet) => speelKaart(tafel, zet),
   },
