@@ -177,6 +177,21 @@ test("Bijlage A Juridisch Vetorecht: na het onthullen telt één variant 3 stemk
   assert.equal(antwoord(antwoord(s, op(0)), op(2)).wetten.aangenomen[0]!.variant, 2);
 });
 
+test("Bijlage A Juridisch Vetorecht: één keer per generatie, ook bij een herstemming; niet gebruiken bewaart het", () => {
+  const vraagtVeto = (keuze: Keuze) => {
+    const s = stem(stemming((x) => {
+      f(x, HALDEN).techniek.push("IN-hooggerechtshof-l3:engine");
+      x.wetten.aangenomen = [{ wet: "WK-01", variant: 1, vanaf: 1 }];
+      x.wetten.herstemmingen = [{ wet: "WK-01", door: SARRA }];
+    }, "WK-06", HALDEN), { [ORSINI]: [op(0)], [HALDEN]: [op(0)], [LINDQVIST]: [op(0)], [SARRA]: [op(0)] });
+    assert.equal(s.vraag!.soort, "vetorecht");
+    const tweede = tot(antwoord(s, keuze), "stem");
+    assert.equal(tweede.wetten.stemming!.herstemming, true);
+    return stem(tweede, Object.fromEntries(ALLEN.map((id) => [id, [op(0)]]))).vraag?.soort === "vetorecht";
+  };
+  assert.deepEqual([vraagtVeto(op(2)), vraagtVeto("niet")], [false, true]);
+});
+
 test("§19.1: de pot krijgt eenmalig het bedrag van de variant en de wet geldt direct, ook in generatie 5", () => {
   for (const generatie of [2, 5]) {
     const s = stemming((x) => { x.generatie = generatie; f(x, ORSINI).sporen.I = 5; }, "WK-02");

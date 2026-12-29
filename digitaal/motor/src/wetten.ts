@@ -298,7 +298,7 @@ export const WETSTAPPEN: { [D in Wetstap]: Afhandeling<StapVan<D>> } = {
       const speler = wachtend[0];
       if (!speler) return tafel.eerst({ doe: "stemuitslag", stemmen, minder });
       const sterkte = som(tafel, speler, "vetorecht");
-      if (sterkte === 0) return tafel.eerst({ doe: "vetorecht", wachtend: wachtend.slice(1), stemmen, minder });
+      if (sterkte === 0 || tafel.familie(speler).veto) return tafel.eerst({ doe: "vetorecht", wachtend: wachtend.slice(1), stemmen, minder });
       return { speler, tekst: `Welke variant telt ${sterkte} stemkracht minder?`, opties: [NIET, ...VARIANTEN.map((variant) => ({ variant }))] };
     },
     antwoord(tafel, { wachtend, stemmen, minder }, keuze, speler) {
@@ -307,6 +307,7 @@ export const WETSTAPPEN: { [D in Wetstap]: Afhandeling<StapVan<D>> } = {
         const { variant } = keuze as { variant: Variant };
         const sterkte = som(tafel, speler, "vetorecht");
         nu[variant]! += sterkte;
+        tafel.familie(speler).veto = true;
         const { naam } = inStemming(tafel).kaart.varianten[variant];
         tafel.meld("wet", `Met Juridisch Vetorecht van ${tafel.huis(speler)} telt ${naam} ${sterkte} stemkracht minder`, speler);
       }

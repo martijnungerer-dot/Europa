@@ -363,6 +363,8 @@ export interface Familie {
   publiekeWerken: boolean;
   /** De tijdelijke P van wet 5 is deze generatie al gebruikt. */
   arbeid: boolean;
+  /** Juridisch Vetorecht is deze generatie al gebruikt. */
+  veto: boolean;
   /** Extra stemkracht bij de eerstvolgende stemming van deze generatie. */
   stembonus: number;
   /** Upgrades en enginekaarten. */

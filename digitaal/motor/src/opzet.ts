@@ -66,6 +66,7 @@ export function nieuweFamilie(id: string): Familie {
     claims: 0,
     publiekeWerken: false,
     arbeid: false,
+    veto: false,
     stembonus: 0,
     techniek: [],
     subacties: 0,
