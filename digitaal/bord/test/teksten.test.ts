@@ -112,7 +112,14 @@ test("de werkplaatsen, de factieacties en de markt hebben een eigen tekst en een
     [{ ...werf, werkplaats: "tinkerwerkplaats" }, "Scheepswerf, in de Tinkerwerkplaats: 1× 2-1 nieuw, naar nieuwe vloot bij de basis", [tegel]],
     [{ soort: "p-tegel", speler, tegel, werkplaats: "tinkerwerkplaats" }, "Gebruik Scheepswerf L1 in de Tinkerwerkplaats", [tegel]],
   ];
+  staat.vloten = [{ id: "V1", eigenaar: speler, vak: 4, aankomst: 1, tot: null, extra: false, schepen: [{ id: "S1", aanval: 2, verdediging: 1, schade: 0, fiche: null, drone: false }] }];
+  verwacht.push(
+    [{ soort: "handel", speler, vak: 4, met: "FB-02", geef: { geld: 2, materialen: 1 }, krijg: { materialen: 3 } }, "Stel Huis Halden een ruil voor: 2 geld en 1 materiaal voor 3 materialen", ["vak:4"]],
+    [{ soort: "handel", speler, vak: 4, met: "FB-02", geef: { schip: "S1" }, krijg: { schip: "S1" } }, "Stel Huis Halden een ruil voor: schip 1 (2-1) van vloot 1 voor schip 1 (2-1) van vloot 1", ["vak:4"]],
+    [{ soort: "handel", speler, vak: 4, met: "FB-02", geef: { invloedskaart: "IK-07" }, krijg: {} }, "Stel Huis Halden een ruil voor: Vriendenprijs / Tweede oogst voor een invloedskaart die de ander kiest", ["vak:4"]],
+  );
   for (const [zet, tekst, plek] of verwacht) assert.deepEqual([zettekst(inhoud, staat, zet), plekken(inhoud, zet)], [tekst, plek]);
+  assert.equal(keuzetekst(inhoud, staat, "akkoord"), "Akkoord");
   assert.equal(keuzetekst(inhoud, staat, "familiebord"), "Ja, gebruik je familiebord");
   assert.deepEqual(["reparatie", "corporatiekaart", "verkenningsmissie-2"].map(actienaam), ["Reparatie", "een Corporatiekaart plaatsen", "Verkenningsmissie (2)"]);
 });

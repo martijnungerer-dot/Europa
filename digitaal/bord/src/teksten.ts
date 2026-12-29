@@ -2,7 +2,7 @@ import { MARKTPRIJS, PUBLIEKE_WERKEN as W, SPECULATIEPRIJS } from "../../motor/s
 import { BELONINGEN } from "../../motor/src/facties.ts";
 import { laagVan } from "../../motor/src/grid.ts";
 import { isKlaarlegger } from "../../motor/src/invloedskaarten.ts";
-import type { Conversie, Familie, Gebeurtenis, Incentive, Incentivedoel, Keuze, Schip, Staat, Tegelgebruik, Vloot, Werkplaats, Zet } from "../../motor/src/index.ts";
+import type { Conversie, Familie, Gebeurtenis, Handelswaar, Incentive, Incentivedoel, Keuze, Schip, Staat, Tegelgebruik, Vloot, Werkplaats, Zet } from "../../motor/src/index.ts";
 import type { Inhoud } from "../../motor/src/inhoud.ts";
 import { WETTEN, wetkaart } from "../../motor/src/wetkaarten.ts";
 
@@ -23,6 +23,7 @@ const VASTE_KEUZES: Record<string, string> = {
   niet: "Niet doen",
   pas: "Passen",
   klaar: "Klaar",
+  akkoord: "Akkoord",
   werk: "Ja, voor 1 P",
   familiebord: "Ja, gebruik je familiebord",
   houden: "Houden",
@@ -149,6 +150,19 @@ export function techniektekst(inhoud: Inhoud, id: string): string {
 export const fichenaam = (inhoud: Inhoud, id: string) => inhoud.techniek.get(id)!.tekst;
 const fichedoel = (stand: Stand, isFiche: boolean, schip: string | null) => (!isFiche ? "" : schip ? `, op ${schipnaam(stand, schip)}` : ", gesloten op je familiebord");
 
+/** Eén kant van een ruil op een Safe Haven. */
+export function waartekst(inhoud: Inhoud, stand: Stand, { techniek, schip, kaart, invloedskaart, geld = 0, materialen = 0, invloed = 0 }: Handelswaar): string {
+  return opsomming([
+    ...(techniek ? [techniektekst(inhoud, techniek)] : []),
+    ...(schip ? [schipnaam(stand, schip)] : []),
+    ...(kaart ? [inhoud.ontwikkelingskaarten.get(kaart)!.naam] : []),
+    ...(invloedskaart ? [invloedskaartnaam(inhoud, invloedskaart)] : []),
+    ...(geld ? [`${geld} geld`] : []),
+    ...(materialen ? [`${materialen} ${materialen === 1 ? "materiaal" : "materialen"}`] : []),
+    ...(invloed ? [`${invloed} losse invloed`] : []),
+  ]);
+}
+
 /** De werkplaatsen van de personages, met hun eigen kaart (Bijlage C). */
 export const WERKPLAATS: Record<Werkplaats["soort"], { naam: string; kaart: string }> = {
   koeriersdienst: { naam: "Koeriersdienst", kaart: "OK-koerier-renn" },
@@ -215,6 +229,8 @@ export function zettekst(inhoud: Inhoud, stand: Stand, zet: Zet): string {
       return "Koeriersdienst: trek 1 invloedskaart";
     case "speculeer":
       return `Marktspeculant: verkoop ${zet.aantal} ${zet.aantal === 1 ? "materiaal" : "materialen"} aan de pot voor ${zet.aantal * SPECULATIEPRIJS} geld`;
+    case "handel":
+      return `Stel ${huis(inhoud, zet.met)} een ruil voor: ${waartekst(inhoud, stand, zet.geef)} voor ${waartekst(inhoud, stand, zet.krijg) || "een invloedskaart die de ander kiest"}`;
     case "markt":
       return `Koop 1 materiaal van de pot voor ${MARKTPRIJS} geld, omdat het marktdag is`;
     case "gilde-herstel":
@@ -352,6 +368,8 @@ export function plekken(inhoud: Inhoud, zet: Zet): string[] {
     case "speculeer":
     case "markt":
       return ["pot"];
+    case "handel":
+      return [`vak:${zet.vak}`];
     case "koeriersdienst":
       return ["werkplaats:koeriersdienst"];
     case "prowess":

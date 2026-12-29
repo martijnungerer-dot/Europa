@@ -25,6 +25,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 - **Staat.** De hele stand staat in één object dat je als JSON kunt opslaan. `motor.doe` geeft een nieuwe staat en laat de oude heel.
 - **Vraag.** Moet een speler iets kiezen buiten een gewone zet om (beurtvolgorde, factiebeloning, tegel kopen), dan staat dat in `staat.vraag` met alle geldige antwoorden.
 - **Route.** Een beweging kan onderweg schepen achterlaten en oppikken, met `route: [{ vak, mee }]`: op dat vakje vliegen alleen de schepen in `mee` verder. `motor.zetten` noemt alleen het vertrek met een deel van de vloot; langere routes stelt het scherm zelf samen en `motor.doe` keurt ze.
+- **Ruil op een Safe Haven.** De zet `handel` is een voorstel; de andere familie krijgt daarna de vraag of ze akkoord gaat. `motor.zetten` noemt alleen eenvoudige ruilen (één soort tegen een andere); gemengde stelt het scherm samen.
 - **Verdedigingswerk.** Kopen gaat met `werken` in de zet `scheepswerf`; `motor.zetten` noemt alleen kopen zonder schepen (`vloot: "geen"`), samen met schepen mag ook. Het gekochte werk komt in `familie.fiches` en gaat met `laad-fiche` op een schip. Geplaatst staat het in `grid[vak].werk`; het is van de bezetter en doet in een gevecht mee aan de kant van de verdediger. `gevecht.verdediger` is null als er geen vloot bij ligt.
 - **Zaad.** Hetzelfde zaad en dezelfde zetten geven altijd hetzelfde spel.
 - **Zicht.** Geef een scherm, computerspeler of server alleen `motor.zicht` en `partij.logboekVoor`, nooit de volle staat. Daarin zitten de geheime biedingen en de volgorde van de stapels.
@@ -51,7 +52,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 | Deep Space: grid van 18 vakjes, laagdecks, Reach, vlootlimiet, Scheepswerf, bewegen over hyperlanes, schepen achterlaten en oppikken, ontdekken en kaarten draaien, non-kaarten | §11 |
 | Technologiefiches gesloten bewaren op het familiebord en op een schip leggen; verdedigingswerken kopen, meenemen, plaatsen en ermee vechten | §9, §10, §11 |
 | Gevechten: schade verdelen, terugtrekken, cascade, doorbraak, herstel | §11 |
-| Claims, inname, bezetting en de bonussen van laag 3; het familiefiche; Safe Havens met extra hoofdactie, die blijven liggen | §11, §12 |
+| Claims, inname, bezetting en de bonussen van laag 3; het familiefiche; Safe Havens met extra hoofdactie, die blijven liggen, en de ruil die op elke Safe Haven mag | §11, §12 |
 | Prospecteerders (ability en Verkenningsmissie), Deep Space Integratie, startschip en snelheid van Huis Marek | §4, §7, §11 |
 | Wetten: de agenda, de gesloten stemming met VP, en het effect van alle 33 varianten; Juridisch Vetorecht, Agendazetter en het familiebord van Huis Sarra | §19, Bijlage A en B |
 | Eindtelling en gelijkspel | §2 |
@@ -59,7 +60,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 
 ## Wat nog niet werkt
 
-- **Deep Space, de rest** (§11): ruilen op een Safe Haven, en tussenstops bij het doorreizen na een gewonnen gevecht, met Strategisch Commando of door In de Greep van Jupiter (een deel achterlaten bij vertrek en samengaan bij aankomst kan wel). Nog geen enkel effect in de motor voegt tijdens een gevecht een schip toe, dus de regel voor meer dan 3 schepen na een gevecht zit er nog niet in.
+- **Deep Space, de rest** (§11): tussenstops bij het doorreizen na een gewonnen gevecht, met Strategisch Commando of door In de Greep van Jupiter (een deel achterlaten bij vertrek en samengaan bij aankomst kan wel). Nog geen enkel effect in de motor voegt tijdens een gevecht een schip toe, dus de regel voor meer dan 3 schepen na een gevecht zit er nog niet in.
 - **Magistraat Corwin** wacht op zijn nieuwe kaarttekst, zowel bij kopen als bij verval.
 - **Herstructurering**, een van de vier acties van het Technisch Gilde (vraag 68). De winnaar krijgt nu de andere drie, de 2e plaats kiest uit die drie.
 - **Kaartteksten.** Eenvoudige teksten ("+2 invloed", "Verlies 2 geld aan…") leest de motor zelf uit `data/`. Bijzondere teksten staan letterlijk in `src/personages.ts`, `src/techniek.ts`, `src/gebeurtenissen.ts`, `src/invloedskaarten.ts` en `src/inhoud.ts`. Verandert zo'n tekst in `data/`, dan kent de motor hem niet meer en meldt een test dat.
@@ -128,3 +129,6 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 72 | Mag Consul Baret een factie kiezen waar je niet op bood (Bijlage C)? | Ja; in generatie 5 doet hij niets meer |
 | 73 | Voor wie telt Rijke ader (§14)? | Wie deze generatie zelf een kaart in laag 2 of 3 ontdekte, of er een hemellichaam innam |
 | 74 | Telt een tegel van Versnelde Bouw mee voor de 2 tegels per generatie (§7, §9)? | Ja, en hij betaalt gewoon onderhoud |
+| 75 | Invloedskaarten ruilen op Schuilhaven Hermippe (§11): zie je vooraf wat je krijgt? | Nee, je ruilt blind; ieder kiest zelf welke kaart hij geeft |
+| 76 | Wat zijn "techs" bij een ruil op een Safe Haven (§11)? | Upgrades en enginekaarten; technologiefiches niet. Je kunt geen tech krijgen die je al hebt |
+| 77 | Een geweigerde ruil op een Safe Haven: mag je dezelfde beurt een ander voorstel doen (§11)? | Ja, zolang er nog geen ruil is gelukt; hetzelfde voorstel niet nog een keer |

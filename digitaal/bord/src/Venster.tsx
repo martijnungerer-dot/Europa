@@ -4,8 +4,9 @@ import { BELONINGEN } from "../../motor/src/facties.ts";
 import { reach, vlootlimiet } from "../../motor/src/grid.ts";
 import { isBeurteffect } from "../../motor/src/invloedskaarten.ts";
 import { som as voordeel } from "../../motor/src/techniek.ts";
+import { handelaars, havenruil, haventol, ruilbaar } from "../../motor/src/havenhandel.ts";
 import { incentivebeloning } from "../../motor/src/incentives.ts";
-import type { Conversie, MogelijkeZet, Vloot, Werkplaats, Zet } from "../../motor/src/index.ts";
+import type { Conversie, Handelswaar, MogelijkeZet, Vloot, Werkplaats, Zet } from "../../motor/src/index.ts";
 import { Tafel } from "../../motor/src/tafel.ts";
 import { wetkaart } from "../../motor/src/wetkaarten.ts";
 import { tegelprijs } from "../../motor/src/wetten.ts";
@@ -14,7 +15,7 @@ import { kleur, useBlad } from "./Deel.tsx";
 import { beeld } from "./beelden.ts";
 import { Middelen, Sporen } from "./Huisbalk.tsx";
 import { voorwaarde } from "./Kolonie.tsx";
-import { actienaam, CONVERSIE, doelplek, factienaam, fichenaam, huis, kaartactie, levering, middeltekst, openIncentive, plaatsnaam, plekken, schipkort, tegelnaam, vlootnaam, WERKPLAATS, zettekst } from "./teksten.ts";
+import { actienaam, CONVERSIE, doelplek, factienaam, fichenaam, huis, kaartactie, levering, middeltekst, openIncentive, plaatsnaam, plekken, schipkort, tegelnaam, vlootnaam, waartekst, WERKPLAATS, zettekst } from "./teksten.ts";
 
 type Kaartzet = Extract<Zet, { soort: "invloedskaart" }>;
 type Werfzet = Extract<Zet, { soort: "scheepswerf" }>;
@@ -108,6 +109,55 @@ function Ruilhulp() {
   );
 }
 
+type Handelszet = Extract<Zet, { soort: "handel" }>;
+const EENHEDEN = { geld: "Geld", materialen: "Materialen", invloed: "Losse invloed" } as const;
+
+/** Ruilen op een Safe Haven: kies met wie, wat je geeft en wat je krijgt. De ander beslist daarna zelf (§11). */
+function Havenhandel({ vak }: { vak: number }) {
+  const { zicht, spel, doe } = useBlad();
+  const speler = spel.kijker;
+  const tafel = new Tafel(spel.staat, inhoud);
+  const ruil = havenruil(tafel, vak);
+  const anderen = handelaars(tafel, speler, vak);
+  const [met, kiesMet] = useState(anderen[0]);
+  const [kanten, zetKanten] = useState<{ geef: Handelswaar; krijg: Handelswaar }>({ geef: {}, krijg: {} });
+  if (!ruil || !met || !anderen.includes(met) || zicht.beurt?.speler !== speler || spel.staat.vraag) return null;
+  const { stuk } = ruil;
+  const zet: Handelszet = { soort: "handel", speler, vak, met, ...kanten };
+  const leeg = Object.keys(kanten.geef).length === 0;
+  const nee = weigerBeurtzet(tafel, zet);
+  const kant = (naam: "geef" | "krijg", id: string) => {
+    const waar = kanten[naam];
+    const zetWaar = (nieuw: Handelswaar) => zetKanten({ ...kanten, [naam]: nieuw });
+    // Welke invloedskaart je terugkrijgt, kiest de ander.
+    const stukken = stuk && !(stuk === "invloedskaart" && naam === "krijg") ? ruilbaar(tafel, id, vak, stuk) : [];
+    return (
+      <>
+        <h4>{naam === "geef" ? "Jij geeft" : `${huis(inhoud, id)} geeft`}</h4>
+        {stuk && stukken.length === 0 && <p className="zacht">{stuk === "invloedskaart" && naam === "krijg" ? "Een invloedskaart die de ander kiest. Je ziet hem na de ruil." : "Niets om te ruilen."}</p>}
+        {stukken.length > 0 && <div className="keuzes">
+          {stukken.map((x) => <button key={x} className={`klein ${waar[stuk!] === x ? "gekozen" : ""}`} aria-pressed={waar[stuk!] === x} onClick={() => zetWaar({ ...waar, [stuk!]: x })}>{waartekst(inhoud, zicht, { [stuk!]: x })}</button>)}
+        </div>}
+        {ruil.uit.map((s) => (
+          <div key={s} className="keuzes">
+            {EENHEDEN[s]}:
+            {Array.from({ length: ruil.eenheden + 1 }, (_, n) => <button key={n} className={`klein ${(waar[s] ?? 0) === n ? "gekozen" : ""}`} aria-pressed={(waar[s] ?? 0) === n} onClick={() => zetWaar({ ...waar, [s]: n })}>{n}</button>)}
+          </div>
+        ))}
+      </>
+    );
+  };
+  return (
+    <div className="acties">
+      <p className="zacht">Eén ruil per beurt. Dat kost geen hoofdactie of gridactie; jullie betalen allebei {haventol(vak)} geld aan de pot.</p>
+      {anderen.length > 1 && <div className="keuzes">Met:{anderen.map((id) => <button key={id} className={`klein ${id === met ? "gekozen" : ""}`} aria-pressed={id === met} onClick={() => { kiesMet(id); zetKanten({ geef: {}, krijg: {} }); }}>{huis(inhoud, id)}</button>)}</div>}
+      {kant("geef", speler)}
+      {kant("krijg", met)}
+      {!leeg && <button className="zet" disabled={nee !== null} onClick={() => doe(zet)}><span>{zettekst(inhoud, zicht, zet)}</span><small>{nee}</small></button>}
+    </div>
+  );
+}
+
 type Incentivezet = Extract<Zet, { soort: "incentive" }>;
 
 /** Je kiest eerst wie er mee mag doen, minstens 2 andere families, en dan wat je vraagt (§14). */
@@ -169,16 +219,18 @@ export function Acties({ zetten }: { zetten: MogelijkeZet[] }) {
   const werf = zetten.filter((z) => z.zet.soort === "scheepswerf");
   const incentives = zetten.filter((z) => z.zet.soort === "incentive");
   // Vertrekken met een deel van de vloot kies je op het grid; hier zou elke combinatie een eigen regel zijn.
-  const gewoon = zetten.filter((z) => !["scheepswerf", "incentive"].includes(z.zet.soort) && !(z.zet.soort === "beweeg" && z.zet.route));
+  const gewoon = zetten.filter((z) => !["scheepswerf", "incentive", "handel"].includes(z.zet.soort) && !(z.zet.soort === "beweeg" && z.zet.route));
   const mag = gewoon.filter((z) => !z.reden);
   // Hetzelfde "kan niet" hoeft er niet voor elke variant te staan.
   const nee = gewoon.filter((z, i) => z.reden && gewoon.findIndex((x) => x.reden === z.reden && x.zet.soort === z.zet.soort) === i && !mag.some((x) => x.zet.soort === z.zet.soort));
+  const havens = [...new Set(zetten.flatMap(({ zet }) => (zet.soort === "handel" ? [zet.vak] : [])))];
   if (zetten.length === 0) return null;
   return (
     <div className="acties">
       {mag.map((z, i) => <Zetknop key={`m${i}`} mogelijk={z} />)}
       {nee.map((z, i) => <Zetknop key={`n${i}`} mogelijk={z} />)}
       {[...Map.groupBy(werf, (z) => (z.zet as Werfzet).werkplaats ?? "")].map(([waar, lijst]) => <Scheepswerf key={waar} zetten={lijst} waar={waar && ` in de ${WERKPLAATS[waar].naam}`} />)}
+      {havens.map((vak) => <Havenhandel key={vak} vak={vak} />)}
       {incentives.length > 0 && (
         <details>
           <summary>Incentive plaatsen</summary>
@@ -255,7 +307,7 @@ function Bereik({ id }: { id: string }) {
 
 const GROEPEN: Record<string, string> = {
   bied: "Bieden", "bied-dubbel": "Bieden", "koop-kaart": "Kaarten kopen", "koop-af": "Kaarten afkopen", "missie-links": "Missie", "missie-rechts": "Missie",
-  "koop-techniek": "Techniek", prowess: "Factieacties", brownout: "Factieacties", "gilde-herstel": "Factieacties", "versnelde-bouw": "Factieacties", corporatiekaart: "Factieacties", speculeer: "Ruilen met de pot", markt: "Ruilen met de pot", afluisteren: "Signaalonderschepping", "publieke-werken": "Publieke Werken", scheepswerf: "Scheepswerf", invloedskaart: "Invloedskaarten", beweeg: "Vloten bewegen", ruil: "Ruilen met de pot",
+  "koop-techniek": "Techniek", handel: "Ruilen op een Safe Haven", prowess: "Factieacties", brownout: "Factieacties", "gilde-herstel": "Factieacties", "versnelde-bouw": "Factieacties", corporatiekaart: "Factieacties", speculeer: "Ruilen met de pot", markt: "Ruilen met de pot", afluisteren: "Signaalonderschepping", "publieke-werken": "Publieke Werken", scheepswerf: "Scheepswerf", invloedskaart: "Invloedskaarten", beweeg: "Vloten bewegen", ruil: "Ruilen met de pot",
 };
 
 /** Voor wie iets niet op het bord kan vinden: alles wat nu mag, per soort. */
@@ -432,6 +484,7 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
         inhoud: (
           <>
             {rij ? <><Regel kop="Opbrengst">{rij.links}</Regel><Regel kop="VP">{rij.vp}</Regel><Regel kop="Voor de pot">{rij.rechts === "—" ? "" : rij.rechts}</Regel></> : <p className="zacht">Hier ligt nog niets.</p>}
+            {hemel && inhoud.hemellichamen.get(hemel)!.ruil && <Regel kop="Ruilen">{inhoud.hemellichamen.get(hemel)!.ruil}</Regel>}
             {bezetter && <Regel kop="Bezet door">{huis(inhoud, bezetter)}</Regel>}
             {werk && <Regel kop="Verdedigingswerk">{huis(inhoud, bezetter)}: aanval {werk.aanval}, verdediging {werk.verdediging}{werk.schade > 0 && `, ${werk.schade} schade`}. Wie hier eindigt, moet vechten.</Regel>}
             {aanDeRand.length > 0 && <Regel kop="Fiche aan de rand">{aanDeRand.map((f) => huis(inhoud, f)).join(", ")} (kreeg de VP al)</Regel>}
