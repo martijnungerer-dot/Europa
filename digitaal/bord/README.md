@@ -40,11 +40,12 @@ De wetagenda en de aangenomen wetten komen uit de motor. In de smalle kolom staa
 
 Je invloedskaarten liggen in je huisbalk, met het middel en de twee effecten. Klik er een aan om hem te gebruiken. Sommige effecten leg je klaar voor je volgende actie; op de kaart staat dan `Ligt klaar`, en met dezelfde knop neem je hem terug. Effecten die buiten je beurt horen, vraagt het bord je zodra ze kunnen. Een gouden rand om een kaart betekent dat een van de effecten nu kan; als middel kan elke kaart altijd.
 
+Wat je bij de facties won, staat bovenaan bij `alles bekijken`. De acties zelf vind je op het onderdeel waar ze over gaan: een tegel, een kaart op de lijn of de pot. De Koeriersdienst en de Vashti Fabriek staan rechts in de kop van de infrastructuur, de Tinkerwerkplaats op de tegel ernaast.
+
 ## Wat nog niet werkt
 
 - Alles wat de motor nog niet kan (zie zijn README), zoals ruilen op een Safe Haven. Het bord doet nooit alsof: een effect dat ontbreekt, staat in het logboek.
 - Art voor de personages die Martijn nog niet heeft gekozen, vier tegels en de hemellichamen. Daar staat een kleurverloop. De beelden die er zijn, staan in `ontwerp/digitaal-bord/kaartstijl/`.
-- De eenmalige acties van de huizen, behalve die van Huis Marek.
 - Op afstand spelen, computertegenstanders en een indeling voor telefoons. Het bord is bedoeld voor een scherm van minstens 1080 punten breed.
 
 De speler ziet deze lijst op het startscherm en in de Speelhulp (`NOG_NIET` in `src/Begin.tsx`).
