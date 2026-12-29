@@ -486,6 +486,18 @@ test("Vuur tijdens de terugtocht: de vloot krijgt eerst 1 schade en kan daaraan 
   assert.deepEqual([dood.vloten.length, dood.gevecht, dood.beurt!.speler], [1, null, ORSINI]);
 });
 
+test("een kaart die klaarligt, kun je niet ook nog op een ander moment spelen; een tweede exemplaar wel", () => {
+  const maak = (naam: string, klaar: string, exemplaren: number) =>
+    slag(["1-9"], ["1-9"], (x) => {
+      leg(x, vak(3, 1), "H2-13");
+      const kaart = [...inhoud.invloedskaarten.values()].find((k) => k.grid === ID(naam) && k.bord === ID(klaar))!.id;
+      f(x).invloedskaarten = Array(exemplaren).fill(kaart);
+      x.beurt!.klaar.push({ kaart, gebruik: "bord", effect: ID(klaar) });
+    });
+  assert.notEqual(maak("noodsprong", "publieke-garantie", 1).vraag?.soort, "terugtocht");
+  assert.equal(keuzes(maak("noodsprong", "publieke-garantie", 2), "noodsprong").length, 1);
+});
+
 test("Asiel onder het ijs: rood verval kopen voor 1 P; het verval gaat niet door en de voorwaarde geldt", () => {
   const valt = (vooraf: (s: Staat) => void = () => {}) => {
     let s = tafel();

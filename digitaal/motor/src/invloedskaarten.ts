@@ -381,9 +381,16 @@ function speel(tafel: Tafel, speler: string, kaart: string, effect: string): voi
   tafel.meld("invloedskaart", `${tafel.huis(speler)} speelt ${naam}: ${tekst}`, speler);
 }
 
-/** De kaarten in de hand waar dit effect op staat, elke kaart één keer. */
+/** De kaarten in de hand zonder wat in deze beurt klaarligt: die kun je niet ook nog ruilen of op een ander moment spelen. */
+export function losseKaarten(tafel: Tafel, speler: string): string[] {
+  const hand = [...tafel.familie(speler).invloedskaarten];
+  if (tafel.staat.beurt?.speler === speler) for (const { kaart } of tafel.staat.beurt.klaar) hand.splice(hand.indexOf(kaart), 1);
+  return hand;
+}
+
+/** De losse kaarten waar dit effect op staat, elke kaart één keer. */
 const metEffect = (tafel: Tafel, speler: string, effect: string) =>
-  effectVan(tafel, effect) === null ? [] : [...new Set(tafel.familie(speler).invloedskaarten)].filter((id) => {
+  effectVan(tafel, effect) === null ? [] : [...new Set(losseKaarten(tafel, speler))].filter((id) => {
     const { bord, grid } = tafel.inhoud.invloedskaarten.get(id)!;
     return bord === effect || grid === effect;
   });

@@ -124,3 +124,4 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 79 | Kun je met Herstructurering ook een ondergelopen tegel verplaatsen (§7)? | Ja; hij blijft ondergelopen |
 | 80 | Vanaf wanneer werkt de ability van de Corporatie in de statusfase (§7)? | Vanaf het moment dat je haar wint, tot de beloningen van de volgende factieresolutie |
 | 81 | Wat doet Predictive Analysis (Datacentrum) nu alle kaarten op de lijn te koop zijn (Bijlage A)? | Personages op plek 1 t/m 3 kosten jou ook 1 geld minder |
+| 82 | Afgesneden vluchtroute, en niemand krijgt schade (§11): blijft de aanvaller dan toch vechten? | Nee, het gevecht stopt en de aanvaller gaat terug, zoals §11 zegt |
