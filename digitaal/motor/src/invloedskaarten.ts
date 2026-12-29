@@ -76,9 +76,6 @@ function slagorde(tafel: Tafel, speler: string): number {
 
 const plaatsBij = (tafel: Tafel, speler: string, factie: string) => tafel.staat.rangorde[factie]!.indexOf(speler);
 const facties = (tafel: Tafel) => tafel.inhoud.facties.map((f) => f.id);
-/** De plaats van de dichtstbijzijnde familie boven deze; een lege plaats of die van Livia telt niet (README, vraag 54). */
-const plaatsErboven = (tafel: Tafel, speler: string, factie: string) =>
-  tafel.staat.rangorde[factie]!.findLastIndex((id, i) => id !== null && i < plaatsBij(tafel, speler, factie));
 
 /** Zet deze familie op een hogere plaats. Ook het Noodprotocol gebruikt de nieuwe volgorde van het Technisch Gilde (README, vraag 34). */
 function meldPlaats(tafel: Tafel, speler: string, factie: string, van: number, naar: number): void {
@@ -267,13 +264,15 @@ const EFFECTEN: Record<string, Effect> = {
     voer: (tafel, speler) => void (tafel.familie(speler).onderonsje = true),
   },
   "IE-achterkamertje": {
-    tekst: "Betaal 2 invloed. Kies een factie waar je 2e of 3e staat en wissel met de familie direct boven je.",
+    tekst: "Betaal 2 invloed. Kies een factie waar je 2e of 3e staat en ga daar 1 plaats omhoog. Wie daar stond schuift 1 plaats terug.",
     moment: "rangorde",
-    doelen: (tafel, speler) => (tafel.familie(speler).invloed < ACHTERKAMERPRIJS ? [] : facties(tafel).filter((id) => plaatsErboven(tafel, speler, id) >= 0)),
+    doelen: (tafel, speler) => (weigerInvloed(tafel, speler, ACHTERKAMERPRIJS, 0) ? [] : facties(tafel).filter((id) => plaatsBij(tafel, speler, id) > 0)),
     voer(tafel, speler, factie) {
-      tafel.familie(speler).invloed -= ACHTERKAMERPRIJS;
+      tafel.eerst(...betaalInvloed(tafel, speler, ACHTERKAMERPRIJS));
       const rangorde = tafel.staat.rangorde[factie!]!;
-      const [van, naar] = [plaatsBij(tafel, speler, factie!), plaatsErboven(tafel, speler, factie!)];
+      const van = plaatsBij(tafel, speler, factie!);
+      const naar = van - 1;
+      // Een lege plaats en die van Livia staan allebei als null in de rangorde.
       [rangorde[van], rangorde[naar]] = [rangorde[naar]!, speler];
       nieuweGildevolgorde(tafel, factie!);
       meldPlaats(tafel, speler, factie!, van, naar);
@@ -482,8 +481,8 @@ export function gebruikAbility(tafel: Tafel, speler: string, factie: string): vo
   if (!gebruikKlaar(tafel, speler, "IE-geleende-pas", factie)) tafel.familie(speler).gebruikt.push(factie);
 }
 
-const CORPORATIE = "FA-corporatie";
-const GELD_PER_INVLOED = 3;
+export const CORPORATIE = "FA-corporatie";
+export const GELD_PER_INVLOED = 3;
 /** Wat er met de basis ability van de Corporatie in geld bij moet om zoveel invloed te betalen (§7). */
 const aanvulling = (tafel: Tafel, speler: string, nodig: number) => GELD_PER_INVLOED * Math.max(0, nodig - tafel.familie(speler).invloed);
 
@@ -495,16 +494,31 @@ export function weigerInvloed(tafel: Tafel, speler: string, nodig: number, geld:
   return kan ? null : `Dit kost ${nodig} invloed; je hebt er ${familie.invloed}`;
 }
 
-export function betaalInvloed(tafel: Tafel, speler: string, nodig: number): void {
+/**
+ * Betaalt met losse invloed, en wat je tekortkomt met geld. Geeft de vraag terug of je nog meer met geld wilt betalen;
+ * wie dit aanroept, zet die vooraan. Er komt geen vraag als er niets te kiezen valt.
+ */
+export function betaalInvloed(tafel: Tafel, speler: string, nodig: number): StapVan<"corporatie">[] {
   const familie = tafel.familie(speler);
-  const geld = aanvulling(tafel, speler, nodig);
-  familie.invloed = Math.max(0, familie.invloed - nodig);
-  if (geld === 0) return;
-  familie.geld -= geld;
-  // De ability zelf raakt niet op; een Geleende pas wel.
-  gebruikKlaar(tafel, speler, "IE-geleende-pas", CORPORATIE);
-  tafel.meld("factie", `${tafel.huis(speler)} betaalt met de Corporatie ${geld} geld in plaats van ${geld / GELD_PER_INVLOED} invloed`, speler);
+  const mag = heeftAbility(tafel, speler, CORPORATIE);
+  const betaald = Math.min(familie.invloed, nodig);
+  familie.invloed -= betaald;
+  koopInvloed(tafel, speler, nodig - betaald);
+  return mag && betaald > 0 && familie.geld >= GELD_PER_INVLOED ? [{ doe: "corporatie", speler, betaald }] : [];
 }
+
+/** Betaalt geld in plaats van zoveel invloed. De ability zelf raakt niet op; een Geleende pas wel. */
+export function koopInvloed(tafel: Tafel, speler: string, aantal: number): void {
+  if (aantal === 0) return;
+  tafel.familie(speler).geld -= GELD_PER_INVLOED * aantal;
+  gebruikKlaar(tafel, speler, "IE-geleende-pas", CORPORATIE);
+  tafel.meld("factie", `${tafel.huis(speler)} betaalt met de Corporatie ${GELD_PER_INVLOED * aantal} geld in plaats van ${aantal} invloed`, speler);
+}
+
+/** Hoeveel invloed deze familie met de Corporatie bij een gesloten inzet kan leggen. */
+export const inkoopbaar = (tafel: Tafel, speler: string): number =>
+  heeftAbility(tafel, speler, CORPORATIE) ? Math.floor(tafel.familie(speler).geld / GELD_PER_INVLOED) : 0;
+export const geldkeuzes = (hooguit: number): Keuze[] => [...Array(hooguit + 1).keys()].map((metGeld) => ({ metGeld }));
 
 /* Kaarten op andere momenten. */
 
@@ -566,10 +580,23 @@ function paren(kaarten: string[]): string[][] {
 const speelopties = (kaarten: string[], effect: string): Keuze[] => [PAS, ...kaarten.map((speelt) => ({ speelt, effect }))];
 
 type Invloedstap =
-  | "startkaarten" | "handlimiet" | "kaartmoment" | "bezoek" | "vuur" | "vuurschade" | "trek-terug"
+  | "corporatie" | "startkaarten" | "handlimiet" | "kaartmoment" | "bezoek" | "vuur" | "vuurschade" | "trek-terug"
   | "bouwvergunning" | "noodherstel" | "luchtsluis" | "inzien" | "grenslaag" | "oogst" | "platform";
 
 export const INVLOEDSTAPPEN: { [D in Invloedstap]: Afhandeling<StapVan<D>> } = {
+  /** Met de basis ability van de Corporatie kies je zelf hoeveel je met geld betaalt (§7). */
+  corporatie: {
+    voer: (tafel, { speler, betaald }) => ({
+      speler,
+      tekst: `Je betaalt ${betaald} invloed. Hoeveel daarvan betaal je met de Corporatie, voor 3 geld per stuk?`,
+      opties: geldkeuzes(Math.min(betaald, Math.floor(tafel.familie(speler).geld / GELD_PER_INVLOED))),
+    }),
+    antwoord(tafel, { speler }, keuze) {
+      const { metGeld } = keuze as { metGeld: number };
+      tafel.familie(speler).invloed += metGeld;
+      koopInvloed(tafel, speler, metGeld);
+    },
+  },
   startkaarten: {
     voer(tafel, { wachtend: rij, kaarten, terug }) {
       const speler = rij[0];
@@ -626,8 +653,10 @@ export const INVLOEDSTAPPEN: { [D in Invloedstap]: Afhandeling<StapVan<D>> } = {
       opties: speelopties(kanAsiel(tafel, speler, kaart), "IE-asiel-onder-het-ijs"),
       geheim: true,
     }),
-    antwoord(tafel, { speler, kaart }, keuze) {
-      if (keuze === PAS) return bezoek(tafel, speler, kaart);
+    antwoord(tafel, { speler, kaart, onderweg }, keuze) {
+      if (keuze === PAS) return onderweg ? undefined : bezoek(tafel, speler, kaart);
+      // Het personage zwerft niet verder; geld dat erop lag, gaat naar de bank.
+      if (onderweg) tafel.staat.stappen.shift();
       speel(tafel, speler, (keuze as Speelkeuze).speelt, "IE-asiel-onder-het-ijs");
       tafel.familie(speler).P -= 1;
       tafel.meld("koop", `${tafel.huis(speler)} koopt ${tafel.kaart(kaart).naam} voor 1 P; het verval gaat niet door`, speler);

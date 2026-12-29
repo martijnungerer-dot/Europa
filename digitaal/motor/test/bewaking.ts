@@ -78,7 +78,7 @@ export function bewaakt(s: Staat): void {
   const volgende = s.stappen.find((x) => x.doe === "lijn-aanvullen" || x.doe === "verval");
   assert.ok(s.lijn.length === 9 || (volgende?.doe === "lijn-aanvullen" && s.lijn.length === 8), "de lijn is vol");
   const kaarten = [...s.lijn, ...s.ontwikkelstapel, ...s.aflegstapel, ...s.uitSpel];
-  for (const stap of s.stappen) if (stap.doe === "opvang" || stap.doe === "lading" || stap.doe === "leg-personage" || stap.doe === "bezoek") kaarten.push(stap.kaart);
+  for (const stap of s.stappen) if (stap.doe === "opvang" || stap.doe === "lading" || stap.doe === "leg-personage" || (stap.doe === "bezoek" && !stap.onderweg)) kaarten.push(stap.kaart);
   kaarten.push(...s.opBord.map((p) => p.kaart));
   const opTegel = s.opBord.filter((p) => p.plek.startsWith("IN-")).map((p) => p.plek);
   assert.equal(new Set(opTegel).size, opTegel.length, "op een tegel ligt hooguit één personage");

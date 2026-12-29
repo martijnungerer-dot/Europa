@@ -68,8 +68,8 @@ export class Motor {
     const { zaad: _z, toeval: _t, stappen: _s, ontwikkelstapel, eventdecks, missiestapel, laagdecks, invloedstapel, families, vraag, beurt, ...open } = structuredClone(staat);
     return {
       ...open,
-      // Een kaart die klaarligt of die een ander niet wilde ruilen, blijft geheim.
-      beurt: beurt && beurt.speler !== kijker ? { ...beurt, klaar: [], handel: { geweigerd: [] } } : beurt,
+      // Een kaart die klaarligt, blijft geheim.
+      beurt: beurt && beurt.speler !== kijker ? { ...beurt, klaar: [] } : beurt,
       ontwikkelstapel: ontwikkelstapel.length,
       eventdecks: Object.fromEntries(Object.entries(eventdecks).map(([deck, kaarten]) => [deck, kaarten.length])),
       missiestapel: missiestapel.length,

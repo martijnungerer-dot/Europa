@@ -50,15 +50,15 @@ const afkoopprijs = (tafel: Tafel, speler: string, kaart: string) =>
   afkoopkorting(tafel, speler, Math.max(0, tafel.kaart(kaart).afkoopprijs - voordeel(tafel, speler, "afkoopkorting")));
 
 /** Het personage komt in huis en doet wat er bij kopen op de kaart staat. */
-export function voerKoopeffect(tafel: Tafel, speler: string, kaart: string, gekocht = true): void {
+export function voerKoopeffect(tafel: Tafel, speler: string, kaart: string): void {
   const { naam, opbrengst, tokens } = tafel.kaart(kaart);
-  if (gekocht && isKolonist(tafel, kaart)) tafel.staat.kolonisten += 1;
+  if (isKolonist(tafel, kaart)) tafel.staat.kolonisten += 1;
   tafel.familie(speler).kaarten.push(kaart);
   const effect = koopeffect(tafel, kaart);
   const baten = effect ? [...(effect.baten ?? []), ...tokens] : opbrengst!;
   if (baten.length > 0) tafel.geef(speler, baten, naam);
   effect?.voer?.(tafel, speler);
-  if (gekocht) vervul(tafel, speler, { soort: "kaart", actie: "kopen", kaart });
+  vervul(tafel, speler, { soort: "kaart", actie: "kopen", kaart });
 }
 
 export function haalVanLijn(tafel: Tafel, kaart: string): void {
@@ -130,6 +130,8 @@ export const MARKTPRIJS = 2;
 const KOERIERSLOON = 2;
 const KOERIER = "koeriersdienst";
 const PROWESS = "technological-prowess";
+const HERSTRUCTURERING = "herstructurering";
+const HOOGSTE_LEVEL = 4;
 const CONVERSIES = Object.keys(KOERSEN) as Conversie[];
 const RUILEN = [1, 2, 3].flatMap((aantal) => meervoud(CONVERSIES, aantal));
 
@@ -196,7 +198,8 @@ function kanDenktank(tafel: Tafel, speler: string): boolean {
   return heeftAbility(tafel, speler, DENKTANK);
 }
 
-const prijsVan = (tafel: Tafel, speler: string, { prijs, level }: Techniek) => techniekprijs(tafel, speler, prijs, LEVELDREMPEL[level - 1]!);
+/** De drempel blijft die van de kaart; de prijs schuift mee als de tegel is verplaatst (§7, Herstructurering). TESTAANNAME: ook in de Tinkerwerkplaats (README, vraag 78). */
+const prijsVan = (tafel: Tafel, speler: string, { prijs, level, tegel }: Techniek) => techniekprijs(tafel, speler, prijs + tafel.prijsschuif(tegel), LEVELDREMPEL[level - 1]!);
 
 /** De korting geldt per aankoop, dus één keer per gridactie (README, vraag 22). */
 const scheepsprijs = (tafel: Tafel, speler: string, koop: Scheepstype[], werken: number) =>
@@ -257,10 +260,7 @@ const tegelVan = (tafel: Tafel, zet: Tegelgebruik) =>
 /** De tegel waar je in deze werkplaats hetzelfde kunt doen. */
 const tweeling = (w: Werkplaats) => (w.soort === "tinkerwerkplaats" ? w.tegel : w.soort === "vashti-fabriek" ? WERF : null);
 
-/**
- * Dezelfde handeling, maar dan ook in de Vashti Fabriek of de Tinkerwerkplaats (Bijlage C).
- * TESTAANNAME: is de tegel naast de Tinkerwerkplaats dicht of ondergelopen, dan de werkplaats ook (README, vraag 66).
- */
+/** Dezelfde handeling, maar dan ook in de Vashti Fabriek of de Tinkerwerkplaats (Bijlage C). */
 function inWerkplaats<Z extends Tegelgebruik>(handeling: Handeling<Z>): Handeling<Z> {
   const zoek = (tafel: Tafel, zet: Z) => tafel.staat.werkplaatsen.find((w) => w.soort === zet.werkplaats && tweeling(w) === tegelVan(tafel, zet)) ?? null;
   const met = <T>(tafel: Tafel, zet: Z, wat: () => T): T => {
@@ -648,7 +648,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     },
   },
 
-  /** TESTAANNAME: herstellen en de tegel gebruiken zijn samen je hoofdactie (README, vraag 67). */
+  /** Herstellen en de tegel gebruiken zijn samen je hoofdactie (§7). */
   "gilde-herstel": {
     paragraaf: "§7",
     kost: () => "hoofdactie",
@@ -711,7 +711,29 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     },
   },
 
-  /** TESTAANNAME: de kaart komt in je huis, net als een gekochte, maar telt niet als aankoop (README, vraag 69). */
+  /** TESTAANNAME: een ondergelopen tegel mag ook (README, vraag 79). */
+  herstructurering: {
+    paragraaf: "§7",
+    kost: () => "hoofdactie",
+    kandidaten: (tafel, speler) => (heeftActie(tafel, speler, HERSTRUCTURERING) ? tafel.staat.tegels.filter((t) => t.id !== WERF).flatMap(({ id }) =>
+      [-1, 1].map((stap) => tafel.tegel(id).level + stap).filter((naar) => naar >= 1 && naar <= HOOGSTE_LEVEL).map((naar) => ({ soort: HERSTRUCTURERING, speler, tegel: id, naar }))) : []),
+    weiger(tafel, { speler, tegel, naar }) {
+      if (!heeftActie(tafel, speler, HERSTRUCTURERING)) return "Je hebt de Actie Herstructurering niet gewonnen";
+      if (!tafel.staat.tegels.some((t) => t.id === tegel)) return "Deze tegel is niet in het spel";
+      if (tegel === WERF) return "De Scheepswerf kun je niet verplaatsen";
+      if (![1, 2, 3, 4].includes(naar) || Math.abs(naar - tafel.tegel(tegel).level) !== 1) return "Een tegel gaat precies 1 level omhoog of omlaag";
+      return plekVrij(tafel, naar) ? null : `Er is geen plek meer op level ${naar}`;
+    },
+    voer(tafel, { speler, tegel: id, naar }) {
+      verbruikActie(tafel, speler, HERSTRUCTURERING);
+      const tegel = tafel.staat.tegels.find((t) => t.id === id)!;
+      const { naam, level } = tafel.tegel(id);
+      tafel.meld("factie", `${tafel.huis(speler)} verplaatst ${naam} van level ${level} naar level ${naar} met Herstructurering`, speler);
+      tegel.verschoven = (tegel.verschoven ?? 0) + naar - level;
+    },
+  },
+
+  /** De kaart komt in je huis en telt als een aankoop voor 0 geld; alleen de T-voorwaarde geldt (§7). */
   prowess: {
     paragraaf: "§7",
     kost: () => "hoofdactie",
@@ -732,9 +754,9 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     },
     voer(tafel, { speler, kaart }) {
       verbruikActie(tafel, speler, PROWESS);
-      tafel.meld("factie", `${tafel.huis(speler)} gebruikt ${tafel.kaart(kaart).naam} met Technological Prowess`, speler);
+      tafel.meld("factie", `${tafel.huis(speler)} koopt ${tafel.kaart(kaart).naam} voor 0 geld met Technological Prowess`, speler);
       haalVanLijn(tafel, kaart);
-      voerKoopeffect(tafel, speler, kaart, false);
+      voerKoopeffect(tafel, speler, kaart);
     },
   },
 
@@ -782,9 +804,8 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       const familie = tafel.familie(speler);
       const tegel = tafel.staat.tegels.find((t) => t.id === techniek.tegel);
       if (!tegel) return "Deze tegel is niet in het spel";
-      if (!tegel.actief) return "Deze tegel is ondergelopen";
-      const amara = weigerTegel(tafel, tegel.id);
-      if (amara) return amara;
+      const dicht = weigerTegel(tafel, tegel.id);
+      if (dicht) return dicht;
       // TESTAANNAME: voor een aankoop telt alleen de T-drempel van het level (README, vraag 17).
       const tekort = tafel.tekort(speler, { T: LEVELDREMPEL[techniek.level - 1]! - technischeT(tafel) }, techniek.soort === "fiche" ? voordeel(tafel, speler, "voorwaardekorting") : 0);
       if (tekort) return tekort;
@@ -1113,7 +1134,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       const { geld, invloed } = arbeid(tafel)!;
       const familie = tafel.familie(speler);
       familie.geld -= geld;
-      betaalInvloed(tafel, speler, invloed);
+      tafel.eerst(...betaalInvloed(tafel, speler, invloed));
       familie.arbeid = true;
       tafel.geef(speler, [{ soort: "P", aantal: 1 }], "Het koloniale arbeidsstatuut");
     },

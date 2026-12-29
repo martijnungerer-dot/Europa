@@ -140,7 +140,7 @@ export function Kolonie() {
                 <span className="level">L{level}</span>
                 <div className="tegels">
                   {[...zicht.tegels.map((t) => ({ ...t, gebouwd: true })), ...zicht.aanbod.map((id) => ({ id, actief: false, gebouwd: false }))]
-                    .filter((t) => inhoud.tegels.get(t.id)!.level === level)
+                    .filter((t) => tafel.tegel(t.id).level === level)
                     .map(({ id, actief, gebouwd }) => {
                       const tegel = inhoud.tegels.get(id)!;
                       const personage = zicht.opBord.find((p) => p.plek === id);
@@ -153,6 +153,7 @@ export function Kolonie() {
                             <Merk plek={id} />
                             {personage && <i className="ligt">{inhoud.ontwikkelingskaarten.get(personage.kaart)!.naam}</i>}
                             {zicht.werkplaatsen.some((w) => w.soort === "tinkerwerkplaats" && w.tegel === id) && <i className="ligt">Tinkerwerkplaats</i>}
+                            {tafel.tegel(id).level !== tegel.level && <i className="ligt">was L{tegel.level}</i>}
                             {zicht.brownout.includes(id) && <i className="ligt">Brownout</i>}
                             {(zicht.bezet[id] ?? []).map((wie, i) => <i key={i} className="stip" style={{ background: HUIS[wie]!.kleur }} title={`Gebruikt door ${huis(inhoud, wie)}`} />)}
                           </span>

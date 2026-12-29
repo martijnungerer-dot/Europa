@@ -119,6 +119,24 @@ test("De Tinkerer: een werkplaats naast een tegel van level 1 of 2, met een eige
   assert.match(reden(aanBeurt(s, LINDQVIST), zet(LINDQVIST, "tinkerwerkplaats"))!, /al gebruikt/);
 });
 
+test("De Tinkerer: de werkplaats werkt ook als de tegel ernaast onder water staat of plat ligt", () => {
+  const s = nieuweActie(antwoord(koop("OK-de-tinkerer", (x) => x.tegels.push({ id: KANTOOR, actief: true })), KANTOOR));
+  const zet = (werkplaats?: "tinkerwerkplaats"): Zet => ({ soort: "p-tegel", speler: ORSINI, tegel: KANTOOR, ...(werkplaats && { werkplaats }) });
+  const plat = structuredClone(s);
+  plat.brownout = [KANTOOR];
+  assert.match(reden(plat, zet())!, /Brownout/);
+  assert.equal(reden(plat, zet("tinkerwerkplaats")), null);
+  s.tegels.find((t) => t.id === KANTOOR)!.actief = false;
+  assert.match(reden(s, zet())!, /ondergelopen/);
+  assert.equal(reden(s, zet("tinkerwerkplaats")), null);
+  const BAY = "IN-engineering-bay-l1";
+  s.werkplaatsen[0] = { soort: "tinkerwerkplaats", eigenaar: ORSINI, tegel: BAY };
+  s.tegels = [...s.tegels.filter((t) => t.id !== BAY), { id: BAY, actief: false }];
+  const upgrade = (extra = {}): Zet => ({ soort: "koop-techniek", speler: ORSINI, techniek: `${BAY}:upgrade`, schip: null, subactie: false, ...extra });
+  assert.match(reden(s, upgrade())!, /ondergelopen/);
+  assert.equal(reden(s, upgrade({ werkplaats: "tinkerwerkplaats" })), null);
+});
+
 test("De Tinkerer: in de werkplaats is een upgrade 1 geld goedkoper, en een ander item blijft open bij de tegel zelf", () => {
   const BAY = "IN-engineering-bay-l1";
   const start = koop("OK-de-tinkerer", (x) => {

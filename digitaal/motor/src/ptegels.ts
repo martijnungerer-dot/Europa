@@ -103,7 +103,6 @@ export function weigerPTegel(tafel: Tafel, speler: string, tegel: string, gratis
   if (!isPTegel(tegel)) return "Deze tegel heeft geen actie";
   const opBord = tafel.staat.tegels.find((t) => t.id === tegel);
   if (!opBord) return "Deze tegel is niet in het spel";
-  if (!opBord.actief) return "Deze tegel is ondergelopen";
   const amara = weigerTegel(tafel, tegel);
   if (amara) return amara;
   if (isDicht(tafel, tegel, tegel) && (gratis || !heropener(tafel, speler, tegel))) return "Deze tegel is deze biedfase al gebruikt";
@@ -124,12 +123,15 @@ export function gebruikPTegel(tafel: Tafel, speler: string, tegel: string, grati
   if (isDicht(tafel, tegel, tegel)) draaiOm(tafel, speler, heropener(tafel, speler, tegel)!);
   const prijs = kosten(tafel, tegel, gratis);
   tafel.familie(speler).P -= prijs.P;
-  betaalInvloed(tafel, speler, prijs.invloed);
+  const keuze = betaalInvloed(tafel, speler, prijs.invloed);
   const geld = betaalActivering(tafel, speler, tegel, prijs.geld, null);
   bezet(tafel, speler, tegel);
   const betaald = [...(prijs.P > 0 ? [`${prijs.P} P`] : []), ...(geld > 0 ? [`${geld} geld`] : []), ...(prijs.invloed > 0 ? [`${prijs.invloed} invloed`] : [])].join(" en ");
   tafel.meld("p-tegel", `${tafel.huis(speler)} gebruikt ${tafel.tegel(tegel).naam}${betaald ? ` voor ${betaald}` : ""}`, speler);
   if (betaald) wetNaActivering(tafel, speler, tegel);
   vervul(tafel, speler, { soort: "tegel", actie: "gebruiken", tegel });
-  ACTIES[tegel]!.voer(tafel, speler);
+  // Eerst betalen, dan pas zien wat de tegel oplevert.
+  if (keuze.length > 0) tafel.eerst(...keuze, { doe: "tegelactie", speler, tegel });
+  else voerTegelactie(tafel, speler, tegel);
 }
+export const voerTegelactie = (tafel: Tafel, speler: string, tegel: string): void => ACTIES[tegel]!.voer(tafel, speler);
