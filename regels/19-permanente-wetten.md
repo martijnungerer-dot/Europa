@@ -12,7 +12,7 @@ GEWIJZIGD (28-12-2026, Martijn via chat, keuzekaarten en keuzepagina): wetten zi
 
 **3. Volgorde veranderen.** De winnaar van de Kolonistenraad mag bij de factieresolutie (statusfase stap 2) één wet uit de rij pakken en bovenaan leggen. Over die wet wordt deze generatie gestemd. De andere wetten houden hun volgorde. Heeft niemand op de Kolonistenraad geboden, dan verandert de volgorde niet en gaat de stemming gewoon door.
 
-**4. Stemmen.** In stap 7c kiest elke familie tegelijk en gesloten één variant. Zij legt daar meteen losse invloed en legitimiteit bij. Je stemkracht verdelen mag niet. Daarna gaat alles tegelijk open.
+**4. Stemmen.** In stap 7c kiest elke familie tegelijk en gesloten één variant. Zij legt daar meteen losse invloed en legitimiteit bij. Je stemkracht verdelen mag niet. Met de basis ability van de Corporatie mag je er ook geld bij leggen: 3 geld telt als 1 losse invloed (§7; GEWIJZIGD 29-12-2026, Martijn via de keuzepagina). Daarna gaat alles tegelijk open.
 
 **5. Tellen.** Tel per variant op:
 - het I-spoor van elke familie die erop stemde;

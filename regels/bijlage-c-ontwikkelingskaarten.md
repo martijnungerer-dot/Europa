@@ -127,7 +127,7 @@ GEWIJZIGD (27-12-2026) — TESTBASELINE. De kaart zegt alleen wat je plaatst; de
 
 | **Onderdeel** | **Van** | **Tekst** |
 |---|---|---|
-| **Tinkerwerkplaats** | De Tinkerer | Zelfde actie als de tegel ernaast, 1 geld goedkoper. Gebruikt een ander hem, dan krijgt de eigenaar 1 geld. |
+| **Tinkerwerkplaats** | De Tinkerer | Zelfde actie als de tegel ernaast, 1 geld goedkoper. Gebruikt een ander hem, dan krijgt de eigenaar 1 geld. Hij werkt altijd, ook als de tegel ernaast onder water staat of plat ligt (GEWIJZIGD 29-12-2026, Martijn via de keuzepagina). |
 | **Vashti Fabriek** | Tycoon Vashti | Koop tot 3 schepen voor 1 vloot, met 1 geld korting per aankoop. Koopt een ander er, dan krijgt de eigenaar 1 geld. |
 | **Koeriersdienst** | Koerier Renn | 1× per biedfase: betaal 2 geld aan de eigenaar en trek 1 invloedskaart. De eigenaar betaalt niets. |
 | **Noodschild** (technologiefiche) | Veteraan Kade, verval | Eenmalig: negeer 1 schade. |
@@ -135,7 +135,7 @@ GEWIJZIGD (27-12-2026) — TESTBASELINE. De kaart zegt alleen wat je plaatst; de
 
 Noodschild en Richtlaser zijn niet te koop. Ze volgen de regels voor technologiefiches (§10): hooguit één per schip en weg na gebruik. Heb je geen schip zonder tech, dan leg je het fiche gesloten op je familiebord (GEWIJZIGD 28-12-2026, was: dan mis je het).
 
-Veteraan Kade (besloten 27-12-2026): je haalt het schip weg vóór stap 4 van de gevechtsronde (§11), dus vóór het verdelen van de schade. Schade die al op het schip lag, blijft liggen. De Zwarte Kaper en Kolonel Reyk hebben hetzelfde effect; hun prijs verschilt (8 en 5).
+Veteraan Kade (besloten 27-12-2026): je haalt het schip weg vóór stap 4 van de gevechtsronde (§11), dus vóór het verdelen van de schade. Het moet een schip uit dit gevecht zijn, en zijn aanval telt deze ronde nog mee (besloten 28-12-2026). Schade die al op het schip lag, blijft liggen. De Zwarte Kaper en Kolonel Reyk hebben hetzelfde effect; hun prijs verschilt (8 en 5).
 
 **De cast: wat gebeurt er als niemand hen koopt**
 

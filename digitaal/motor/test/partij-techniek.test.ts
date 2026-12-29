@@ -18,9 +18,14 @@ function rijk(s: Staat): void {
 
 test("40 willekeurige partijen met alle tegels: upgrades, fiches en P-tegels komen aan bod en blijven kloppen", () => {
   const gezien = new Set<string>();
+  const gebruikt = new Set<string>();
   for (let i = 0; i < 40; i++) {
-    for (const g of speelUit(`techniek-${i}`, ALLE.slice(0, 3 + (i % 3)), bewaakt, rijk).logboek) gezien.add(g.soort);
+    for (const g of speelUit(`techniek-${i}`, ALLE.slice(0, 3 + (i % 3)), bewaakt, rijk).logboek) {
+      gezien.add(g.soort);
+      if (g.soort === "p-tegel") gebruikt.add(g.tekst);
+    }
   }
+  for (const naam of ["Academie", "Kelpkoepel", "De Grote Sluis", "Getijdencentrale"]) assert.ok([...gebruikt].some((t) => t.includes(naam)), `${naam} is gebruikt`);
   for (const soort of ["techniek", "fiche", "p-tegel", "landing", "wegleggen", "reservering", "bescherming"]) assert.ok(gezien.has(soort), `${soort} komt voor`);
 });
 

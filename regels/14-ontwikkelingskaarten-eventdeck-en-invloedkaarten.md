@@ -110,8 +110,8 @@ TOEGEVOEGD (27-12-2026) — TESTBASELINE. Vijf personages bezoeken geen familie,
 - **Noor en Livia in ronde 5:** zij tellen pas mee bij de factieresolutie van de volgende generatie, zodat biedingen die al liggen niet veranderen.
 - **Noor:** eerst wordt de rangorde bepaald, met alle kaarteffecten zoals Gezant Mira. Heeft een familie meer dan één 1e plaats, dan kiest zij welke factie zij wint. Bij haar andere 1e plaatsen krijgt zij de beloning van de 2e plaats, en die factie heeft geen winnaar. Voor de andere families verandert er niets.
 - **Livia:** haar bod van 6 telt mee in de rangorde. Bij een gelijk bod gaat de familie voor. De beloning van haar plaats wordt niet uitgekeerd; wordt zij eerste, dan heeft de factie geen winnaar. Wie haar neerlegt, hoeft zelf niet op die factie te staan: dit is verval.
-- **Amara:** zij mag op elke actieve tegel liggen, ook op de Scheepswerf. De tegel blijft actief en kost onderhoud, maar niemand kan hem gebruiken: niet activeren, niets kopen en geen schepen terughalen, ook niet via een kaart of factie. Wie het laatste blokje legt, mag de tegel direct gebruiken, ook als hij deze biedfase al gebruikt is. De gewone kosten en voorwaarden blijven gelden.
-- **Kaan:** het extra geld geldt per activatie en per aankoop, ook bij een aankoop op de Scheepswerf. Schepen terughalen blijft gratis.
+- **Amara:** zij mag op elke actieve tegel liggen, ook op de Scheepswerf. De tegel blijft actief en kost onderhoud, maar niemand kan hem gebruiken: niet activeren, niets kopen en geen schepen terughalen, ook niet via een kaart of factie. Wie het laatste blokje legt, mag de tegel direct gebruiken, ook als hij deze biedfase al gebruikt is. De gewone kosten en voorwaarden blijven gelden. Bij de Scheepswerf kost dat je gridactie; heb je die al gebruikt, dan krijg je niets (GEWIJZIGD 28-12-2026, Martijn via de keuzepagina).
+- **Kaan:** het extra geld geldt per activatie en per aankoop, ook bij een aankoop op de Scheepswerf. Schepen terughalen blijft gratis. Een korting, zoals die van Hoofd Onderhoud, gaat van het hele bedrag af, dus ook van het extra geld; de pot krijgt wat daarvan overblijft (28-12-2026, Martijn via de keuzepagina).
 - **Mei:** de voorraad en het maximum per speler blijven gelden (§10).
 
 **Verwachting** (simulatie van 8.000 partijen met 4 families, aanname: 1 tot 2 aankopen of afkopen per ronde): elke familie krijgt gemiddeld 1,2 keer bezoek per generatie, en in ongeveer 10% van de generaties krijgt één familie drie of meer nadelen. Over een hele partij scheelt het verval een familie gemiddeld hooguit ongeveer 4 geld. Alleen de playtest kan dit bevestigen.
@@ -262,7 +262,10 @@ Uitwerking per kaart (van Claude, TESTBASELINE):
 
 - **Dubbele bijdrage** is samen één hoofdactie. Elk vakje geeft zijn eigen VP en legitimiteit.
 - **Nog een keer** heft alleen het sluiten van de tegel op. Voorraad, voorwaarden en alle andere kosten gelden opnieuw.
-- **Voldongen feit** en **Achterkamertje** speel je voordat iemand een beloning kiest. De families die je voorbijgaat, zakken één plaats.
+- **Voldongen feit** en **Achterkamertje** speel je voordat iemand een beloning kiest, na Gezant Mira. De families die je voorbijgaat, zakken één plaats.
+- **Achterkamertje:** je stijgt altijd precies 1 plaats. Is de plaats boven je leeg, dan schuif je erin. Staat Livia Castellane er, dan wissel je met haar. Je kunt zo dus 2e worden met een bod van minder dan 3 (GEWIJZIGD 29-12-2026, Martijn via de keuzepagina).
+- **Asiel onder het ijs:** elke familie waar het personage aankomt, mag de kaart spelen, ook als een ander het doorgeeft. Geld dat al op het personage ligt, gaat naar de bank (GEWIJZIGD 29-12-2026, Martijn via de keuzepagina).
+- **Rijke ader** (eventkaart): telt voor wie deze generatie zelf een kaart in laag 2 of 3 ontdekte, of daar een hemellichaam innam (bevestigd 29-12-2026, Martijn via de keuzepagina).
 - **Het laatste woord:** je wisselt van plaats met de familie naast je. Wie al vooraan of achteraan staat, kan maar één kant op.
 - **Reserveschip** en **Verdedigingsplatform:** nieuwe schepen en verdedigingswerken komen van Europa, de Dokring of een Safe Haven, nooit zomaar op een hemellichaam (Martijn, 28-12-2026). Voor Verdedigingsplatform heb je Railgun-sloten niet nodig (§11).
 - **Nieuwe Grens:** het maximum van de laag geldt. Een non-kaart die je zo trekt, heeft geen effect. De vloot van niemand claimt de nieuwe kaart.

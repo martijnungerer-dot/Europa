@@ -10,10 +10,11 @@ function laatsteBeurt(pas: (s: Staat) => void = () => {}, families?: string[]): 
     s = volgendeBeurt(s);
   }
   s.pot = 0;
-  s.tijdlijn = [{ kaart: "EV1-07", plaatser: null }]; // 1 geld
+  s.tijdlijn = [];
   s.lijn[8] = "OK-smokkelaarsloods"; // verval zonder middelen
   for (const f of Object.values(s.families)) Object.assign(f, { geld: 10, materialen: 2, invloed: 0, legitimiteit: 0, bezoek: [] });
   pas(s);
+  s.pot += 1; // alsof er een event van 1 geld viel
   return s;
 }
 const bied = (s: Staat, speler: string, factie: string, ...munten: Munt[]) =>
@@ -32,6 +33,7 @@ test("§7 rangorde: totaalbod, dan I-spoor plus losse invloed, dan beurtvolgorde
     bied(x, SARRA, "prospecteerders", 3);
     x.families[SARRA]!.sporen.I = 1;
     x.families[SARRA]!.invloed = 1;
+    x.families[LINDQVIST]!.gebruikt = ["familiebord"];
   });
   const na = naarStatusfase(s);
   assert.deepEqual(na.rangorde["FA-prospecteerders"], [HALDEN, SARRA, ORSINI]);
@@ -187,6 +189,48 @@ test("§5 stap 7a: voorwaarde, prijs, tokens tellen direct en hooguit 2 tegels p
   assert.equal(na.tegels.length, 5);
 });
 
+const GILDE = "technisch-gilde";
+/** Na stap 7a, met zoveel geld in de pot. */
+function potbouw(pot: number, aanbod: string[], pas: (s: Staat) => void = (s) => bied(s, HALDEN, GILDE, 5)): Staat {
+  let s = tot(naarStatusfase(laatsteBeurt((x) => {
+    x.pot = 100;
+    x.aanbod = aanbod;
+    pas(x);
+  })), "aanschaf");
+  s.pot = pot;
+  while (s.vraag?.soort === "aanschaf") s = antwoord(s, "pas");
+  return s;
+}
+
+test("§9 stap 7b: de winnaar van het Technisch Gilde bouwt met de pot, 4 geld per level, en krijgt de tokens", () => {
+  let s = potbouw(13, ["IN-datacentrum-l1", "IN-sensorpost-l1", "IN-mediastation-l1", "IN-constructiewerf-l1"]);
+  assert.deepEqual([s.vraag!.soort, s.vraag!.speler], ["pot-bouwt", HALDEN]);
+  const { geld, materialen, sporen } = s.families[HALDEN]!;
+  for (const [tegel, pot] of [["IN-datacentrum-l1", 9], ["IN-sensorpost-l1", 5], ["IN-mediastation-l1", 1]] as const) {
+    s = antwoord(s, tegel);
+    assert.equal(s.pot, pot);
+    assert.ok(s.tegels.some((t) => t.id === tegel && t.actief) && !s.aanbod.includes(tegel));
+  }
+  assert.notEqual(s.vraag?.soort, "pot-bouwt", "met 1 geld kan de pot niets meer betalen; drie tegels mag wel");
+  assert.ok(s.families[HALDEN]!.geld >= geld && s.families[HALDEN]!.materialen >= materialen, "de familie betaalt zelf niets");
+  assert.ok(s.families[HALDEN]!.sporen.T > sporen.T);
+});
+
+test("§9 stap 7b: één familie die aan de voorwaarde voldoet is genoeg, en de pot moet het level kunnen betalen", () => {
+  const aanbod = ["IN-raffinaderij-l2", "IN-datacentrum-l1"];
+  const met = (T: number) => (s: Staat) => { bied(s, HALDEN, GILDE, 5); s.families[SARRA]!.sporen.T = T; };
+  assert.deepEqual(potbouw(8, aanbod, met(3)).vraag!.opties, ["pas", ...aanbod]);
+  assert.deepEqual(potbouw(8, aanbod, met(1)).vraag!.opties, ["pas", "IN-datacentrum-l1"]);
+  assert.deepEqual(potbouw(7, aanbod, met(3)).vraag!.opties, ["pas", "IN-datacentrum-l1"]);
+});
+
+test("§9 stap 7b: de winnaar mag stoppen, en zonder winnaar bouwt de pot niet", () => {
+  const s = antwoord(potbouw(40, ["IN-datacentrum-l1"]), "pas");
+  assert.deepEqual([s.pot >= 40, s.aanbod], [true, ["IN-datacentrum-l1"]]);
+  assert.notEqual(s.vraag?.soort, "pot-bouwt");
+  assert.notEqual(potbouw(40, ["IN-datacentrum-l1"], () => {}).vraag?.soort, "pot-bouwt");
+});
+
 test("§8 uitkering: 3/2/1 VP, en +1 per vakje als de barometer de drempel haalt", () => {
   const maak = (barometer: number) => tot(naarStatusfase(laatsteBeurt((x) => {
     x.pot = 50;
@@ -198,12 +242,12 @@ test("§8 uitkering: 3/2/1 VP, en +1 per vakje als de barometer de drempel haalt
   assert.deepEqual([met.families[SARRA]!.vp, met.families[ORSINI]!.vp], [4, 3]);
 });
 
-test("§5 stap 9: P terug naar vast, 1 invloedskaart met handlimiet 5, nieuwe missie en tijdlijn", () => {
+test("§5 stap 9: P terug naar vast, 2 invloedskaarten met handlimiet 5, nieuwe missie en tijdlijn", () => {
   const na = tot(naarStatusfase(laatsteBeurt((x) => {
     x.pot = 50;
     x.families[ORSINI]!.P = 4;
     x.families[HALDEN]!.P = 0;
-    x.families[HALDEN]!.invloedskaarten = 5;
+    x.families[HALDEN]!.invloedskaarten = x.invloedstapel.splice(0, 5);
     x.families[ORSINI]!.kaarten = ["OK-dr-yuen"];
     x.families[ORSINI]!.bezoek = [
       { kaart: "OK-astrofysica-chen", generatie: 1, ronde: 2, loge: false, wacht: false },
@@ -212,7 +256,7 @@ test("§5 stap 9: P terug naar vast, 1 invloedskaart met handlimiet 5, nieuwe mi
   })), "beurtvolgorde");
   const f = na.families[ORSINI]!;
   assert.deepEqual([na.generatie, f.P, na.families[HALDEN]!.P], [2, 2, 2]);
-  assert.deepEqual([f.invloedskaarten, na.families[HALDEN]!.invloedskaarten], [3, 5]);
+  assert.deepEqual([f.invloedskaarten.length, na.families[HALDEN]!.invloedskaarten.length], [2, 5]);
   assert.deepEqual(f.kaarten, []);
   assert.ok(na.aflegstapel.includes("OK-dr-yuen") && na.aflegstapel.includes("OK-astrofysica-chen"));
   assert.ok(f.bezoek.some((b) => b.kaart === "OK-wapensmid"));
@@ -324,4 +368,106 @@ test("§5 beurtvolgorde: losse invloed gesloten, plus het I-spoor; bij gelijke s
     s = antwoord(s, s.vraag.opties[0]!);
   }
   assert.deepEqual(kiezers, [LINDQVIST, HALDEN, ORSINI, SARRA]);
+});
+
+test("§5, §7 beurtvolgorde: met de Corporatie leg je ook geld in, 3 per invloed, gesloten", () => {
+  let s = tot(naarStatusfase(laatsteBeurt((x) => {
+    for (const y of Object.values(x.families)) Object.assign(y, { invloed: 0 });
+    for (const y of Object.values(x.families)) y.sporen.I = 0;
+    Object.assign(x.families[HALDEN]!, { geld: 30 });
+    x.families[HALDEN]!.biedingen.push({ factie: "FA-corporatie", munt: 5 });
+  })), "vuist");
+  const { geld, invloed } = s.families[HALDEN]!;
+  while (s.vraag?.soort === "vuist") {
+    const keuze: Keuze = s.vraag.speler === HALDEN && "metGeld" in (s.vraag.opties[0] as object) ? { metGeld: 3 } : { invloed: 0 };
+    if ("metGeld" in (s.vraag.opties[0] as object)) assert.equal(s.vraag.speler, HALDEN);
+    s = antwoord(s, keuze);
+  }
+  assert.deepEqual([geld - s.families[HALDEN]!.geld, s.families[HALDEN]!.invloed], [9, invloed]);
+  assert.deepEqual((s.stappen[0] as { wachtend: string[] }).wachtend.at(-1), HALDEN);
+});
+
+/** Statusfase met een missie waarvan Sarra het eerste linkervakje vulde. */
+const metMissie = (id: string, barometer: number, pas: (s: Staat) => void = () => {}, soort = "missie-tegel") =>
+  tot(naarStatusfase(laatsteBeurt((x) => {
+    x.pot = 100;
+    x.missie = { id, links: [SARRA, ORSINI], barometer };
+    pas(x);
+  })), soort);
+
+test("Bijlage B De Open Bouwplaats: de eerste bijdrager legt gratis een P-tegel neer, ook een uit de doos", () => {
+  const s = metMissie("MI-de-open-bouwplaats", 24, (x) => Object.assign(x, { generatie: 3, aanbod: [] }));
+  assert.deepEqual([s.vraag!.soort, s.vraag!.speler], ["missie-tegel", SARRA]);
+  assert.deepEqual(s.vraag!.opties, ["IN-diepteboorstation-l1", "IN-onderhoudscorps-l2", "IN-rekruteringscentrum-l2", "IN-kelpkoepel-l3"]);
+  const { geld, sporen } = s.families[SARRA]!;
+  const na = antwoord(s, "IN-diepteboorstation-l1");
+  assert.ok(na.tegels.some((t) => t.id === "IN-diepteboorstation-l1" && t.actief));
+  assert.deepEqual([na.families[SARRA]!.geld, na.families[SARRA]!.sporen], [geld, sporen]);
+});
+
+test("Bijlage B De Open Bouwplaats: niets onder de drempel of zonder vrije plek op het level", () => {
+  assert.notEqual(metMissie("MI-de-open-bouwplaats", 23).vraag?.soort, "missie-tegel");
+  const vol = metMissie("MI-de-open-bouwplaats", 24, (x) => {
+    const levelEen = [...inhoud.tegels.values()].filter((t) => t.level === 1 && t.id !== "IN-diepteboorstation-l1").map((t) => t.id);
+    x.tegels = [...new Set([...x.tegels.map((t) => t.id), ...levelEen])].slice(0, 8).map((id) => ({ id, actief: true }));
+    x.aanbod = [];
+  });
+  assert.notEqual(vol.vraag?.soort, "missie-tegel");
+});
+
+test("§9: op een level zonder vrije plek is geen tegel meer te koop", () => {
+  const s = metMissie("MI-het-ganymedes-akkoord", 0, (x) => {
+    const levelEen = [...inhoud.tegels.values()].filter((t) => t.level === 1 && t.id !== "IN-datacentrum-l1").map((t) => t.id);
+    x.tegels = [...new Set([...x.tegels.map((t) => t.id), ...levelEen])].slice(0, 8).map((id) => ({ id, actief: true }));
+    x.aanbod = ["IN-datacentrum-l1", "IN-wapendepot-l2"];
+    for (const f of Object.values(x.families)) Object.assign(f, { geld: 40, materialen: 9, sporen: { G: 0, T: 9, D: 9, I: 0 } });
+  }, "aanschaf");
+  assert.deepEqual([s.vraag!.soort, s.vraag!.opties], ["aanschaf", ["pas", "IN-wapendepot-l2"]]);
+});
+
+/** Een vol laag 2-deck, ook als het verval er onderweg een kaart uit haalde. */
+const laagTwee = (x: Staat) => {
+  x.laagdecks["2"] = [...inhoud.hemellichamen.values()].filter((h) => h.laag === 2).map((h) => h.id);
+  for (let vak = 3; vak < 9; vak++) x.grid[vak]!.kaart = null;
+  x.vloten = [];
+};
+
+test("Bijlage B De Nieuwe Vrijhaven: de eerste bijdrager zoekt een Safe Haven en legt haar op een leeg vakje in laag 2", () => {
+  let s = metMissie("MI-de-nieuwe-vrijhaven", 24, laagTwee, "missie-haven");
+  assert.deepEqual([s.vraag!.speler, [...s.vraag!.opties].sort()], [SARRA, ["S2-01", "S2-02", "S2-03", "S2-04"]]);
+  const deck = s.laagdecks["2"].length;
+  s = antwoord(s, "S2-03");
+  assert.equal(s.laagdecks["2"].length, deck - 1);
+  assert.deepEqual(s.vraag!.opties, [3, 4, 5, 6, 7, 8].map((vak) => ({ vak })));
+  s = antwoord(s, { vak: 4 });
+  while (s.vraag!.soort === "leg-kaart") s = antwoord(s, s.vraag!.opties[0]!);
+  assert.equal(s.grid[4]!.kaart, "S2-03");
+});
+
+test("Bijlage B De Nieuwe Vrijhaven: is laag 2 vol, dan over een hemellichaam zonder vloot of familiefiche", () => {
+  let s = metMissie("MI-de-nieuwe-vrijhaven", 24, (x) => {
+    laagTwee(x);
+    const lichamen = x.laagdecks["2"].filter((k) => inhoud.hemellichamen.get(k)!.soort === "hemellichaam").slice(0, 6);
+    x.laagdecks["2"] = x.laagdecks["2"].filter((k) => !lichamen.includes(k));
+    lichamen.forEach((k, i) => (x.grid[3 + i]!.kaart = k));
+    for (const vak of [3, 4, 5, 6]) x.grid[vak]!.bezetter = HALDEN;
+  }, "missie-haven");
+  const oud = s.grid[8]!.kaart!;
+  s = antwoord(s, "S2-01");
+  assert.deepEqual(s.vraag!.opties, [{ vak: 7 }, { vak: 8 }]);
+  s = antwoord(s, { vak: 8 });
+  assert.ok(s.hemelWeg.includes(oud));
+});
+
+test("Bijlage B Bouwploeg: de tegel kost deze generatie nog geen onderhoud", () => {
+  const pot = (nieuw: boolean) => tot(naarStatusfase(laatsteBeurt((x) => {
+    x.pot = 60;
+    x.tegels.push({ id: "IN-datacentrum-l1", actief: true, ...(nieuw ? { nieuw: true as const } : {}) });
+  })), "aanschaf").pot;
+  assert.equal(pot(true), pot(false) + 1);
+  const later = tot(naarStatusfase(laatsteBeurt((x) => {
+    x.pot = 60;
+    x.tegels.push({ id: "IN-datacentrum-l1", actief: true, nieuw: true });
+  })), "vuist");
+  assert.deepEqual(later.tegels.at(-1), { id: "IN-datacentrum-l1", actief: true });
 });

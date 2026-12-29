@@ -1,21 +1,26 @@
-import { barometerdrempel, brengNaarDokring, gebruikTegel, haalVanLijn, tegelzetten, vpOpPositie, werfleveringen } from "./biedfase.ts";
-import { bordplekken, heeftEenWinst, ruimBordOp, weigerTegel } from "./bordpersonages.ts";
-import { beloon, bepaalRangorde, bieders, kiesBeloning, plaatsen, schuifMarkerOp } from "./facties.ts";
-import { betaalLoges, laatVallen, neemBezoek } from "./lijn.ts";
-import { herstelSchepen, resetVloten, RUIMTESTAPPEN } from "./deepspace.ts";
-import { maakSchip, neemSchip, vlotenVan, vlootVan } from "./grid.ts";
+import { BORDKORTING, bouw, koopbareTegels, koopTegel, koopTussendoor, MAX_AANSCHAF, plekVrij } from "./aanschaf.ts";
+import { barometerdrempel, gebruikTegel, haalVanLijn, tegelzetten, vpOpPositie } from "./biedfase.ts";
+import { bordplekken, heeftEenWinst, ruimBordOp } from "./bordpersonages.ts";
+import { beloon, bepaalRangorde, bieders, geefAbility, gelijkeStanden, kiesBeloning, plaatsen, schuifMarkerOp } from "./facties.ts";
+import { betaalLoges, geefDoor, laatVallen, neemBezoek } from "./lijn.ts";
+import { herstelSchepen, zet, resetVloten, RUIMTESTAPPEN, sluisdoelen, vlootsnelheid } from "./deepspace.ts";
+import { neemSchip, vlotenVan, vlootVan } from "./grid.ts";
+import { eventeffect, EVENTSTAPPEN } from "./gebeurtenissen.ts";
 import { HEMELSTAPPEN } from "./hemel.ts";
-import { vervul } from "./incentives.ts";
+import { HANDELSTAP } from "./havenhandel.ts";
+import { CORPORATIE, geldkeuzes, inkoopbaar, INVLOEDSTAPPEN, kaartmoment, koopInvloed } from "./invloedskaarten.ts";
+import { kanPlaatsen, vervul } from "./incentives.ts";
 import {
-  draaiOm, draaiTerug, gratisTechniek, laatGridactieVervallen, legBovenste, neemOp, tapbaar, verbruik, wachtend,
+  draaiOm, draaiTerug, gratisTechniek, laatGridactieVervallen, legBovenste, neemOp, tapbaar, tinkerplekken, verbruik, wachtend,
 } from "./personages.ts";
 import type { Boete, Spoor } from "./opbrengst.ts";
 import { SPOREN } from "./opbrengst.ts";
 import { beurtvolgordeStap, maakTijdlijn, onthulMissie } from "./opzet.ts";
-import { gebruikPTegel, isPTegel, weigerPTegel } from "./ptegels.ts";
+import { andereTegels, gebruikPTegel, isPTegel, voerTegelactie, weigerPTegel } from "./ptegels.ts";
 import type { Afhandeling, Keuze, Plekkeuze, Stap, StapVan, Tegelgebruik } from "./staat.ts";
-import { beschrijf, GENERATIES, HANDLIMIET, RONDES, TOP, type Tafel } from "./tafel.ts";
+import { beschrijf, BORD, GENERATIES, RONDES, TOP, type Tafel } from "./tafel.ts";
 import { eigenSchepen, legFiche, som, voorraad } from "./techniek.ts";
+import { betaalWet, geldt, onderhoudDoorWetten, potkorting, tegelprijs, treedInWerking, wetBijInkomen, wetBijMissie, WETSTAPPEN, wetVoorOnderhoud } from "./wetten.ts";
 
 const PAS = "pas";
 const KLAAR = "klaar";
@@ -26,9 +31,14 @@ const HOUD = "houden";
 const MATERIALEN = "2 materialen";
 const WERF = "IN-scheepswerf-l1";
 const MAX_WEGLEGGEN = 3;
+const GETIJDENTEGELS = 2;
 const SOLDIJ = 3;
+/** De Open Bouwplaats legt een tegel van hooguit dit level neer (Bijlage B). */
+const MISSIETEGEL_LEVEL = 3;
+const POTPRIJS_PER_LEVEL = 4;
+const SCOUTKAARTEN = 3;
+const KAARTEN_PER_GENERATIE = 2;
 const INKOMEN = [0, 1, 2, 4, 6, 9, 12, 14, 16, 18];
-const MAX_AANSCHAF = 2;
 
 /** Elke plek op de beurtvolgorde, met de richting als beide lege plekken even dichtbij zijn (§5). */
 function plekopties(plekken: (string | null)[]): Keuze[] {
@@ -64,7 +74,9 @@ function handelEventAf(tafel: Tafel): void {
   const event = tafel.inhoud.events.get(kaart)!;
   s.pot += event.waarde;
   tafel.meld("event", `${event.naam}: ${event.waarde} geld naar de pot`);
+  const effect = eventeffect(event.effecttekst);
   if (plaatser && event.plaatser) tafel.geef(plaatser, event.plaatser, event.naam);
+  else if (effect) effect(tafel, event.naam);
   else if (event.effecttekst) tafel.meldOpen(event.naam, event.effecttekst);
   if (event.deck === "Corporatie") s.eventdecks.Corporatie!.push(kaart);
 }
@@ -83,9 +95,12 @@ function noodposities(tafel: Tafel): string[] {
     const volgende = kandidaten.find((id) => !posities.includes(id));
     if (volgende) posities.push(volgende);
   }
-  return posities;
+  // Crisismanager Dahl gaat voor; de rest schuift op en er blijven er hooguit drie (§13).
+  const dahl = beurtvolgorde.find((id) => som(tafel, id, "eerstInNood") > 0);
+  return dahl ? [dahl, ...posities.filter((id) => id !== dahl)].slice(0, criteria.length) : posities;
 }
 
+// TESTAANNAME: een tegel van Bouwploeg kan dezelfde generatie al onderlopen (README, vraag 46).
 function aanwijsbaar(tafel: Tafel, rest: number, aangewezen: string[]): string[] {
   const over = tafel.staat.tegels.filter((t) => t.actief && !aangewezen.includes(t.id) && !tafel.staat.beschermd.includes(t.id)).map((t) => t.id);
   const level = (id: string) => tafel.tegel(id).level;
@@ -95,20 +110,25 @@ function aanwijsbaar(tafel: Tafel, rest: number, aangewezen: string[]): string[]
   return over.filter((id) => level(id) === laagste);
 }
 
+/** Alle tegels zijn aangewezen; nu mag iedereen ze nog redden (§13). */
+function wijsAan(tafel: Tafel, aangewezen: string[]): void {
+  const { beurtvolgorde } = tafel.staat;
+  tafel.eerst(kaartmoment("aangewezen", beurtvolgorde), { doe: "beschermen", wachtend: beurtvolgorde, aangewezen });
+}
+
 function herstelbaar(tafel: Tafel): string[] {
   const { tegels, pot } = tafel.staat;
   return tegels.filter((t) => !t.actief && tafel.tegel(t.id).level + 2 <= pot).map((t) => t.id);
 }
 
-function koopbareTegels(tafel: Tafel, speler: string): string[] {
-  const familie = tafel.familie(speler);
-  return tafel.staat.aanbod.filter((id) => {
-    const tegel = tafel.tegel(id);
-    return (
-      familie.geld >= tegel.aanschafGeld &&
-      familie.materialen >= tegel.aanschafMaterialen &&
-      tafel.tekort(speler, tegel.voorwaarde) === null
-    );
+/** De pot betaalt 4 geld per level; één familie die aan de koopvoorwaarde voldoet, is genoeg (§9). */
+export const potprijs = (tafel: Tafel, level: number) => POTPRIJS_PER_LEVEL * level - potkorting(tafel);
+
+function bouwbaarMetPot(tafel: Tafel): string[] {
+  const { aanbod, pot, beurtvolgorde } = tafel.staat;
+  return aanbod.filter((id) => {
+    const { level, voorwaarde } = tafel.tegel(id);
+    return pot >= potprijs(tafel, level) && plekVrij(tafel, level) && beurtvolgorde.some((speler) => tafel.tekort(speler, voorwaarde) === null);
   });
 }
 
@@ -138,15 +158,30 @@ function eindig(tafel: Tafel, verloren: boolean): void {
   tafel.meld("einde", `${tafel.huis(stand[0]!.speler)} wint met ${stand[0]!.vp} VP`);
 }
 
+/** Eén tegel in stap 7a, met de korting van het bord van Huis Halden als zij die gebruikt. */
+function koopInStap7(tafel: Tafel, speler: string, id: string, beurt: number, gekocht: Record<string, number>, metBord: boolean): void {
+  const { naam, tokens } = tafel.tegel(id);
+  if (metBord) tafel.gebruikBord(speler);
+  koopTegel(tafel, speler, id, false, metBord ? BORDKORTING : 0);
+  if (gekocht[speler] === 1 && geldt(tafel, "Gereguleerde aanbesteding")) betaalWet(tafel, speler, 2, "pot", "Gereguleerde aanbesteding");
+  tafel.eerst({ doe: "aanschaf", beurt: beurt + 1, passen: 0, gekocht: { ...gekocht, [speler]: (gekocht[speler] ?? 0) + 1 } });
+  if (tokens.length > 0) tafel.geef(speler, tokens, naam);
+  vervul(tafel, speler, { soort: "tegel", actie: "kopen", tegel: id });
+}
+
 const noemBoete = ({ baat, naarPot }: Boete) => `${beschrijf([baat])}${naarPot ? " aan de pot" : ""}`;
 
 const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
   vuist: {
-    voer(tafel, { wachtend, inzet }) {
+    voer(tafel, { wachtend, inzet, metGeld }) {
       const speler = wachtend[0];
       if (speler) {
         const { invloed } = tafel.familie(speler);
-        if (invloed === 0) return tafel.eerst({ doe: "vuist", wachtend: wachtend.slice(1), inzet });
+        if (inzet[speler] !== undefined || invloed === 0) {
+          const n = inkoopbaar(tafel, speler);
+          if (n === 0) return tafel.eerst({ doe: "vuist", wachtend: wachtend.slice(1), inzet, metGeld });
+          return { speler, tekst: "Hoeveel invloed leg je er met de Corporatie bij, voor 3 geld per stuk?", opties: geldkeuzes(n), geheim: true };
+        }
         return {
           speler,
           tekst: "Hoeveel losse invloed zet je gesloten in voor de beurtvolgorde? Je bent die altijd kwijt",
@@ -158,10 +193,13 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
         tafel.familie(id).invloed -= aantal;
         tafel.meld("beurtvolgorde", `${tafel.huis(id)} zet ${aantal} losse invloed in`, id);
       }
-      tafel.eerst(beurtvolgordeStap(tafel.staat, inzet));
+      for (const [id, aantal] of Object.entries(metGeld)) koopInvloed(tafel, id, aantal);
+      tafel.eerst(beurtvolgordeStap(tafel.staat, Object.fromEntries(tafel.staat.beurtvolgorde.map((id) => [id, (inzet[id] ?? 0) + (metGeld[id] ?? 0)]))));
     },
-    antwoord(tafel, { wachtend, inzet }, keuze, speler) {
-      tafel.eerst({ doe: "vuist", wachtend: wachtend.slice(1), inzet: { ...inzet, [speler]: (keuze as { invloed: number }).invloed } });
+    antwoord(tafel, { wachtend, inzet, metGeld }, keuze, speler) {
+      if (typeof keuze === "object" && "metGeld" in keuze) return tafel.eerst({ doe: "vuist", wachtend: wachtend.slice(1), inzet, metGeld: { ...metGeld, [speler]: keuze.metGeld } });
+      // Dezelfde familie blijft vooraan: met de Corporatie volgt nog een vraag.
+      tafel.eerst({ doe: "vuist", wachtend, inzet: { ...inzet, [speler]: (keuze as { invloed: number }).invloed }, metGeld });
     },
   },
   beurtvolgorde: {
@@ -175,22 +213,24 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       if (wachtend.length > 1) return tafel.eerst({ doe: "beurtvolgorde", wachtend: wachtend.slice(1), plekken: nieuw });
       const s = tafel.staat;
       s.beurtvolgorde = nieuw as string[];
-      s.fase = "biedfase";
       s.ronde = 0;
       tafel.meld("beurtvolgorde", `Beurtvolgorde: ${s.beurtvolgorde.map((id) => tafel.huis(id)).join(", ")}`);
-      tafel.eerst({ doe: "ronde" });
+      tafel.eerst(kaartmoment("beurtvolgorde", s.beurtvolgorde), { doe: "ronde" });
     },
   },
 
   ronde: {
     voer(tafel) {
       const s = tafel.staat;
+      s.fase = "biedfase";
       s.ronde += 1;
+      s.zonnevlam = s.zonnevlam === "komt" ? "nu" : null;
       draaiTerug(tafel);
       tafel.eerst(
         ...s.beurtvolgorde.map((speler, nummer): Stap => ({ doe: "beurt", nummer, speler })),
         { doe: "tijdlijn" },
         { doe: "loges" },
+        kaartmoment("verval", s.beurtvolgorde),
         { doe: "verval" },
         { doe: "lijn-aanvullen" },
         { doe: s.ronde < RONDES ? "ronde" : "statusfase" },
@@ -201,7 +241,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
     voer(tafel, { speler }) {
       const { bonussen } = tafel.familie(speler);
       const extra = tafel.staat.ronde === 1 && bonussen.includes("gridactie") ? 1 : 0;
-      tafel.staat.beurt = { speler, hoofdacties: 1, gridacties: 1 + extra, snelheid: 0, commando: false };
+      tafel.staat.beurt = { speler, hoofdacties: 1, gridacties: tafel.staat.zonnevlam === "nu" ? 0 : 1 + extra, snelheid: 0, commando: false, klaar: [], laatsteTegel: null };
       laatGridactieVervallen(tafel, speler);
       herstelSchepen(tafel, speler);
     },
@@ -219,8 +259,9 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
     voer(tafel) {
       const s = tafel.staat;
       s.fase = "statusfase";
-      // Niet-gebruikte Acties vervallen nu; abilities golden tot en met de biedfase (§6, §7).
-      for (const familie of Object.values(s.families)) Object.assign(familie, { acties: [], abilities: [] });
+      // TESTAANNAME: de Corporatie werkt door tot de volgende beloningen (README, vraag 80).
+      // Niet-gebruikte Acties vervallen nu; abilities golden tot en met de biedfase (§6, §7), alleen die van de Corporatie tot de beloningen.
+      for (const familie of Object.values(s.families)) Object.assign(familie, { acties: [], abilities: familie.abilities.filter((id) => id === CORPORATIE) });
       tafel.eerst(
         ...s.beurtvolgorde.map((speler): Stap => ({ doe: "vloot-weg", speler })),
         ...s.beurtvolgorde.map((speler): Stap => ({ doe: "mandaat", speler })),
@@ -228,15 +269,19 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
         // TESTAANNAME: eerst de munten van de Dubbelagent, dan het hogere bod van Livia (README, vraag 41).
         ...s.beurtvolgorde.map((speler): Stap => ({ doe: "munt-verplaatsen", speler })),
         ...s.beurtvolgorde.map((speler): Stap => ({ doe: "bod-hoger", speler })),
+        kaartmoment("onthuld", s.beurtvolgorde),
+        ...s.beurtvolgorde.map((speler): Stap => ({ doe: "gelijke-stand", speler })),
         { doe: "facties" },
         { doe: "deep-space" },
         { doe: "inkomen" },
         { doe: "onderhoud" },
+        { doe: "dividend" },
         { doe: "aanschaf", beurt: 0, passen: 0, gekocht: {} },
+        { doe: "pot-bouwt" },
         { doe: "wetten" },
         { doe: "missie" },
         ...(s.generatie < GENERATIES
-          ? [...s.beurtvolgorde.map((speler): Stap => ({ doe: "terugkeer", speler })), { doe: "kaarten-op" } as const, { doe: "reset" } as const]
+          ? [...s.beurtvolgorde.flatMap((speler): Stap[] => [{ doe: "terugkeer", speler }, { doe: "incentive-weg", speler }]), { doe: "kaarten-op" } as const, { doe: "reset" } as const]
           : [{ doe: "eindtelling" } as const]),
       );
     },
@@ -259,6 +304,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       for (const { id } of tafel.inhoud.facties) bepaalRangorde(tafel, id);
       tafel.eerst(
         ...s.beurtvolgorde.map((speler): Stap => ({ doe: "marker-hoger", speler })),
+        kaartmoment("rangorde", s.beurtvolgorde),
         { doe: "een-winst", wachtend: heeftEenWinst(tafel) ? s.beurtvolgorde : [], alsTweede: [] },
       );
     },
@@ -287,10 +333,35 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
   uitbetalen: {
     voer(tafel, { alsTweede }) {
       const { rangorde } = tafel.staat;
+      for (const familie of Object.values(tafel.staat.families)) familie.abilities = [];
       tafel.eerst(...tafel.inhoud.facties.flatMap(({ id: factie }) => [
         ...alsTweede.filter((x) => x.factie === factie).map(({ speler }): Stap => ({ doe: "beloon", speler, factie, plaats: 2 })),
         ...rangorde[factie]!.flatMap((speler, i): Stap[] => (speler ? [{ doe: "beloon", speler, factie, plaats: i + 1 }] : [])),
-      ]));
+        { doe: "bestuurswet", factie } as const,
+      ]), ...tafel.staat.beurtvolgorde.map((speler): Stap => ({
+        doe: "basis-ability",
+        speler,
+        geplaatst: tafel.inhoud.facties.map((f) => f.id).filter((id) => rangorde[id]!.includes(speler) || alsTweede.some((x) => x.speler === speler && x.factie === id)),
+      })), { doe: "wet-bovenaan" });
+    },
+  },
+  /** Consul Baret, ook bij een factie waar je niet op staat (§7). Na generatie 5 komt er geen biedfase meer. */
+  "basis-ability": {
+    voer(tafel, { speler, geplaatst }) {
+      const opties = tafel.inhoud.facties.map((f) => f.id).filter((id) => !geplaatst.includes(id));
+      if (tapbaar(tafel, speler, "basis-ability").length === 0 || opties.length === 0 || tafel.staat.generatie === GENERATIES) return;
+      return { speler, tekst: "Van welke factie krijg je de basis ability?", opties };
+    },
+    antwoord(tafel, { speler }, keuze) {
+      draaiOm(tafel, speler, tapbaar(tafel, speler, "basis-ability")[0]!);
+      geefAbility(tafel, speler, keuze as string);
+    },
+  },
+  tinkerplek: {
+    voer: (tafel, { speler }) => ({ speler, tekst: "Naast welke tegel leg je de Tinkerwerkplaats?", opties: tinkerplekken(tafel) }),
+    antwoord(tafel, { speler }, keuze) {
+      tafel.staat.werkplaatsen.push({ soort: "tinkerwerkplaats", eigenaar: speler, tegel: keuze as string });
+      tafel.meld("werkplaats", `${tafel.huis(speler)} legt de Tinkerwerkplaats naast ${tafel.tegel(keuze as string).naam}`, speler);
     },
   },
   /** Livia Castellane: +2 op je totaalbod bij een factie waar je 1e, 2e of 3e staat. */
@@ -338,6 +409,19 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       schuifMarkerOp(tafel, speler, keuze as string);
     },
   },
+  /** Huis Lindqvist: na de kaarteffecten, vóór de invloed (§4, §6). */
+  "gelijke-stand": {
+    voer(tafel, { speler }) {
+      const opties = tafel.bordOver(speler, "gelijke-stand") ? gelijkeStanden(tafel, speler) : [];
+      if (opties.length > 0) return { speler, tekst: "Win je met je familiebord een gelijke stand? Dat kan één keer per spel", opties: [NIET, ...opties] };
+    },
+    antwoord(tafel, { speler }, keuze) {
+      if (keuze === NIET) return;
+      tafel.gebruikBord(speler);
+      tafel.familie(speler).gelijkstand = keuze as string;
+      tafel.meld("factie", `${tafel.huis(speler)} wint de gelijke stand bij ${tafel.factie(keuze as string)}`, speler);
+    },
+  },
   beloon: {
     voer(tafel, { speler, factie, plaats }) {
       tafel.meld("factie", `${tafel.huis(speler)} staat op plaats ${plaats} bij ${tafel.factie(factie)}`, speler);
@@ -366,29 +450,41 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
     voer(tafel) {
       for (const familie of Object.values(tafel.staat.families)) {
         tafel.staat.aflegstapel.push(...familie.kaarten, ...familie.reserveringen);
-        Object.assign(familie, { kaarten: [], getapt: [], reserveringen: [] });
+        Object.assign(familie, { kaarten: [], getapt: [], reserveringen: [], reservekorting: {}, speculatie: 0 });
       }
     },
   },
 
   inkomen: {
     voer(tafel) {
+      const inkomen: Record<string, number> = {};
       for (const speler of tafel.staat.beurtvolgorde) {
         const familie = tafel.familie(speler);
         const bedrag = INKOMEN[familie.sporen.G]!;
         familie.geld += bedrag;
+        inkomen[speler] = bedrag;
         tafel.meld("inkomen", `${tafel.huis(speler)} ontvangt ${bedrag} inkomen`, speler);
       }
-      while (tafel.staat.tijdlijn.length > 0) handelEventAf(tafel);
+      wetBijInkomen(tafel, inkomen);
+      tafel.eerst({ doe: "restkaart" });
+    },
+  },
+  restkaart: {
+    voer(tafel) {
+      if (tafel.staat.tijdlijn.length === 0) return;
+      tafel.eerst({ doe: "restkaart" });
+      handelEventAf(tafel);
     },
   },
 
   onderhoud: {
     voer(tafel) {
       const s = tafel.staat;
+      wetVoorOnderhoud(tafel);
       const levels = tafel.actieveLevels();
+      const nieuw = s.tegels.filter((t) => t.actief && t.nieuw).reduce((som, t) => som + tafel.tegel(t.id).level, 0);
       const vasteP = Object.values(s.families).reduce((som, f) => som + f.vasteP, 0);
-      const verschuldigd = Math.max(0, 5 + vasteP + levels - s.onderhoudsverlaging);
+      const verschuldigd = Math.max(0, 5 + (s.populatieGratis ? 0 : vasteP) + levels - nieuw + onderhoudDoorWetten(tafel) - s.onderhoudsverlaging);
       const tekort = verschuldigd - s.pot;
       const posities = noodposities(tafel);
       if (tekort <= 0) {
@@ -405,7 +501,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
         if (s.noodtoestand) return eindig(tafel, true);
         s.noodtoestand = true;
         const alles = s.tegels.filter((t) => t.actief && !s.beschermd.includes(t.id)).map((t) => t.id);
-        return tafel.eerst({ doe: "beschermen", wachtend: s.beurtvolgorde, aangewezen: alles });
+        return wijsAan(tafel, alles);
       }
       tafel.eerst({ doe: "aanwijzen", posities, beurt: 0, rest: tekort, aangewezen: [] });
     },
@@ -428,7 +524,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
     voer(tafel, { posities, beurt, rest, aangewezen }) {
       const opties = aanwijsbaar(tafel, rest, aangewezen);
       // Is alles wat over is beschermd door het Pompstation, dan blijft de rest van het tekort liggen (README, vraag 20).
-      if (opties.length === 0) return tafel.eerst({ doe: "beschermen", wachtend: tafel.staat.beurtvolgorde, aangewezen });
+      if (opties.length === 0) return wijsAan(tafel, aangewezen);
       return { speler: posities[beurt % posities.length]!, tekst: `Wijs een tegel aan die onderloopt (nog ${rest} geld tekort)`, opties };
     },
     antwoord(tafel, { posities, beurt, rest, aangewezen }, keuze, speler) {
@@ -436,7 +532,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       const nu = [...aangewezen, keuze as string];
       tafel.meld("aanwijzen", `${tafel.huis(speler)} wijst ${naam} aan`, speler);
       if (rest - level > 0) tafel.eerst({ doe: "aanwijzen", posities, beurt: beurt + 1, rest: rest - level, aangewezen: nu });
-      else tafel.eerst({ doe: "beschermen", wachtend: tafel.staat.beurtvolgorde, aangewezen: nu });
+      else wijsAan(tafel, nu);
     },
   },
   beschermen: {
@@ -471,45 +567,123 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       const { beurtvolgorde } = tafel.staat;
       if (passen >= beurtvolgorde.length) return;
       const speler = beurtvolgorde[beurt % beurtvolgorde.length]!;
-      const mag = (gekocht[speler] ?? 0) < MAX_AANSCHAF + tafel.familie(speler).extraAanschaf ? koopbareTegels(tafel, speler) : [];
-      return { speler, tekst: "Koop een infrastructuurtegel, of pas", opties: [PAS, ...mag] };
+      const mag = (gekocht[speler] ?? 0) < MAX_AANSCHAF + tafel.familie(speler).extraAanschaf ? koopbareTegels(tafel, speler, 0, tafel.bordOver(speler, "aanschafkorting") ? BORDKORTING : 0) : [];
+      return { speler, tekst: "Koop een infrastructuurtegel, of pas", opties: [PAS, ...mag], ...(kanPlaatsen(tafel, speler) ? { incentive: true as const } : {}) };
     },
     antwoord(tafel, { beurt, passen, gekocht }, keuze, speler) {
       if (keuze === PAS) return tafel.eerst({ doe: "aanschaf", beurt: beurt + 1, passen: passen + 1, gekocht });
-      const s = tafel.staat;
-      const tegel = tafel.tegel(keuze as string);
-      const familie = tafel.familie(speler);
-      familie.geld -= tegel.aanschafGeld;
-      familie.materialen -= tegel.aanschafMaterialen;
-      s.aanbod = s.aanbod.filter((id) => id !== tegel.id);
-      s.tegels.push({ id: tegel.id, actief: true });
-      tafel.meld("aanschaf", `${tafel.huis(speler)} koopt ${tegel.naam} (level ${tegel.level})`, speler);
-      tafel.eerst({ doe: "aanschaf", beurt: beurt + 1, passen: 0, gekocht: { ...gekocht, [speler]: (gekocht[speler] ?? 0) + 1 } });
-      if (tegel.tokens.length > 0) tafel.geef(speler, tegel.tokens, tegel.naam);
-      vervul(tafel, speler, { soort: "tegel", actie: "kopen", tegel: tegel.id });
+      const tegel = keuze as string;
+      if (!tafel.bordOver(speler, "aanschafkorting") || tegelprijs(tafel, tegel) === 0) return koopInStap7(tafel, speler, tegel, beurt, gekocht, false);
+      if (tafel.familie(speler).geld < tegelprijs(tafel, tegel)) return koopInStap7(tafel, speler, tegel, beurt, gekocht, true);
+      tafel.eerst({ doe: "bordkorting", speler, tegel, beurt, gekocht });
     },
   },
-  wetten: {
+  bordkorting: {
+    voer: (tafel, { speler, tegel }) => ({
+      speler,
+      tekst: `Gebruik je je familiebord voor ${BORDKORTING} geld korting op ${tafel.tegel(tegel).naam}? Dat kan één keer per spel`,
+      opties: [NIET, BORD],
+    }),
+    antwoord: (tafel, { tegel, beurt, gekocht }, keuze, speler) => koopInStap7(tafel, speler, tegel, beurt, gekocht, keuze === BORD),
+  },
+  /** Bouwploeg: telt mee voor de tegels per generatie en kost pas vanaf de volgende onderhoud (Bijlage B). */
+  bouwploeg: {
+    voer: (tafel, { speler }) => ({ speler, tekst: "Welke tegel koop je met Bouwploeg?", opties: koopbareTegels(tafel, speler) }),
+    antwoord(tafel, _, keuze, speler) {
+      koopTussendoor(tafel, speler, keuze as string, true);
+    },
+  },
+  /** Achterkamerpolitiek: hetzelfde als Onderonsje (Bijlage B). */
+  achterkamer: {
+    voer(tafel, { speler }) {
+      tafel.familie(speler).onderonsje = true;
+      tafel.meld("factie", `${tafel.huis(speler)} wint deze generatie elke gelijke stand bij de facties`, speler);
+    },
+  },
+  talentscout: {
+    voer(tafel, { speler, gelegd = [] }) {
+      const s = tafel.staat;
+      if (gelegd.length === 0) {
+        if (s.ontwikkelstapel.length < SCOUTKAARTEN) s.ontwikkelstapel.push(...tafel.schud(s.aflegstapel.splice(0)));
+        tafel.onthuld = true;
+      }
+      const opties = s.ontwikkelstapel.slice(0, SCOUTKAARTEN).filter((k) => !gelegd.includes(k));
+      return { speler, tekst: `Welke kaart leg je ${gelegd.length === 0 ? "bovenop" : "daaronder"}?`, opties, geheim: true };
+    },
+    antwoord(tafel, { speler, gelegd = [] }, keuze) {
+      const nu = [...gelegd, keuze as string];
+      const stapel = tafel.staat.ontwikkelstapel;
+      const boven = stapel.slice(0, SCOUTKAARTEN);
+      if (nu.length < boven.length - 1) return tafel.eerst({ doe: "talentscout", speler, gelegd: nu });
+      stapel.splice(0, boven.length, ...nu, ...boven.filter((k) => !nu.includes(k)));
+      tafel.meld("verkenning", `${tafel.huis(speler)} legt de bovenste ${boven.length} ontwikkelingskaarten terug in een eigen volgorde`, speler);
+    },
+  },
+  /** Stap 7b: de winnaar van het Technisch Gilde kiest wat de pot bouwt en krijgt de tokens (§9). */
+  "pot-bouwt": {
     voer(tafel) {
-      const winnaar = tafel.staat.rangorde["FA-kolonistenraad"]?.[0];
-      if (!winnaar) return;
-      const familie = tafel.familie(winnaar);
-      familie.acties = familie.acties.filter((a) => a !== "europa-verenigd");
-      tafel.meldOpen("Europa Verenigd", "stemronde over een wetkaart", winnaar);
+      const winnaar = tafel.staat.rangorde["FA-technisch-gilde"]?.[0];
+      const opties = bouwbaarMetPot(tafel);
+      if (winnaar && opties.length > 0) return { speler: winnaar, tekst: `Welke tegel bouwt de pot (${tafel.staat.pot} geld)?`, opties: [PAS, ...opties] };
+    },
+    antwoord(tafel, _, keuze, speler) {
+      if (keuze === PAS) return;
+      const { id, naam, level, tokens } = tafel.tegel(keuze as string);
+      tafel.staat.pot -= potprijs(tafel, level);
+      bouw(tafel, id);
+      tafel.meld("aanschaf", `De pot bouwt ${naam} voor ${potprijs(tafel, level)} geld, gekozen door ${tafel.huis(speler)}`, speler);
+      tafel.eerst({ doe: "pot-bouwt" });
+      if (tokens.length > 0) tafel.geef(speler, tokens, naam);
     },
   },
   missie: {
     voer(tafel) {
-      const { links, barometer } = tafel.staat.missie;
-      const bonus = barometer >= barometerdrempel(tafel) ? 1 : 0;
+      const { id, links, barometer } = tafel.staat.missie;
+      wetBijMissie(tafel);
+      const vol = barometer >= barometerdrempel(tafel);
+      const bonus = vol ? 1 : 0;
       links.forEach((speler, i) => {
         const vp = vpOpPositie(tafel, i) + bonus;
         tafel.familie(speler).vp += vp;
         tafel.meld("vp", `${tafel.huis(speler)} krijgt ${vp} VP van de missie`, speler);
       });
+      const { naam, resultaat, resultaattekst } = tafel.inhoud.missies.find((m) => m.id === id)!;
+      const [eerste] = links;
+      if (!vol || !eerste || !resultaattekst) return;
+      if (resultaat) tafel.eerst({ doe: resultaat, speler: eerste });
+      else tafel.meldOpen(naam, resultaattekst, eerste);
+    },
+  },
+  /** De Open Bouwplaats: een gratis P-tegel, ook uit de doos; niemand krijgt tokens (Bijlage B). */
+  "missie-tegel": {
+    voer(tafel, { speler }) {
+      const { tegels, generatie } = tafel.staat;
+      const hoogste = Math.min(MISSIETEGEL_LEVEL, generatie);
+      const opties = [...tafel.inhoud.tegels.values()]
+        .filter((t) => t.activering?.P === 1 && t.level <= hoogste && plekVrij(tafel, t.level) && !tegels.some((x) => x.id === t.id))
+        .map((t) => t.id);
+      if (opties.length > 0) return { speler, tekst: "Welke tegel legt de missie gratis op het bord?", opties };
+      tafel.meld("missie", "Er is geen tegel die de missie op het bord kan leggen");
+    },
+    antwoord(tafel, _, keuze, speler) {
+      bouw(tafel, keuze as string);
+      tafel.meld("missie", `${tafel.huis(speler)} legt ${tafel.tegel(keuze as string).naam} op het bord, betaald door de missie`, speler);
     },
   },
 
+  /** Alleen nu mag een familie haar eigen onvervulde Incentives weghalen, zonder geld terug (§14). */
+  "incentive-weg": {
+    voer(tafel, { speler }) {
+      const eigen = tafel.staat.incentives.filter((x) => x.eigenaar === speler).map((x) => x.id);
+      if (eigen.length > 0) return { speler, tekst: "Haal je een Incentive weg? Je krijgt geen geld terug", opties: [KLAAR, ...eigen] };
+    },
+    antwoord(tafel, stap, keuze) {
+      if (keuze === KLAAR) return;
+      tafel.staat.incentives = tafel.staat.incentives.filter((x) => x.id !== keuze);
+      tafel.meld("incentive", `${tafel.huis(stap.speler)} haalt een Incentive weg`, stap.speler);
+      tafel.eerst(stap);
+    },
+  },
   reset: {
     voer(tafel) {
       const s = tafel.staat;
@@ -527,66 +701,84 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
           bijdrage: 0,
           ruilacties: 0,
           extraAanschaf: 0,
+          versnellers: 0,
+          claims: 0,
+          publiekeWerken: false,
+          arbeid: false,
+          stembonus: 0,
           subacties: 0,
-          incentives: 0,
+          afgeluisterd: null,
+          ingezien: [],
+          onderonsje: false,
+          gelijkstand: null,
+          hemelvondst: false,
+          ultiem: false,
           mandaat: null,
           bodbonus: null,
           bonussen: familie.straks,
           straks: [],
-          gebruikt: familie.gebruikt.filter((x) => x === "familiebord"),
-          invloedskaarten: Math.min(HANDLIMIET, familie.invloedskaarten + 1),
+          gebruikt: familie.gebruikt.filter((x) => x === BORD),
         });
       }
       s.biedingenOpen = false;
       s.beschermd = [];
+      s.tegels = s.tegels.map(({ nieuw: _, ...tegel }) => tegel);
       s.bezet = {};
+      s.markt = null;
+      s.brownout = [];
       s.onderhoudsverlaging = 0;
+      s.populatieGratis = false;
+      s.snelheid = 0;
+      s.kolonisten = 0;
+      s.havenrechten = [];
+      for (const vloot of s.vloten) delete vloot.loodsen;
       s.generatie += 1;
       s.ronde = 0;
       s.fase = "voorbereiding";
       tafel.meld("generatie", `Generatie ${s.generatie} begint`);
+      treedInWerking(tafel);
       onthulMissie(tafel);
       maakTijdlijn(tafel);
       const schepen = s.beurtvolgorde.flatMap((speler) =>
         tafel.familie(speler).bonussen.filter((b) => b === "schip").map((): Stap => ({ doe: "schip", speler })),
       );
-      tafel.eerst(...schepen, { doe: "vuist", wachtend: s.beurtvolgorde, inzet: {} });
+      for (const speler of s.beurtvolgorde) {
+        tafel.trekInvloedskaarten(speler, KAARTEN_PER_GENERATIE);
+        tafel.meld("invloedskaart", `${tafel.huis(speler)} trekt ${KAARTEN_PER_GENERATIE} invloedskaarten`, speler);
+      }
+      const handen = s.beurtvolgorde.map((speler): Stap => ({ doe: "handlimiet", speler }));
+      tafel.eerst(...handen, ...schepen, { doe: "vuist", wachtend: s.beurtvolgorde, inzet: {}, metGeld: {} });
     },
   },
   ...RUIMTESTAPPEN,
+  ...INVLOEDSTAPPEN,
+  handel: HANDELSTAP,
   ...HEMELSTAPPEN,
+  ...WETSTAPPEN,
+  ...EVENTSTAPPEN,
 
+  tegelactie: { voer: (tafel, { speler, tegel }) => voerTegelactie(tafel, speler, tegel) },
   pompstation: {
     voer: (tafel, { speler }) => ({
       speler,
       tekst: "Welke tegel kan deze generatie niet onderlopen?",
-      opties: tafel.staat.tegels.filter((t) => t.actief).map((t) => t.id),
+      opties: tafel.staat.tegels.filter((t) => t.actief && t.id !== WERF).map((t) => t.id),
     }),
     antwoord(tafel, { speler }, keuze) {
       const tegel = keuze as string;
       tafel.staat.beschermd.push(tegel);
       tafel.meld("bescherming", `${tafel.tegel(tegel).naam} kan deze generatie niet onderlopen`, speler);
-      if (tegel === WERF && !weigerTegel(tafel, WERF)) tafel.eerst({ doe: "gratis-werf", speler });
-      else if (isPTegel(tegel) && !weigerPTegel(tafel, speler, tegel, false)) tafel.eerst({ doe: "pompactie", speler, tegel });
+      if (isPTegel(tegel) && !weigerPTegel(tafel, speler, tegel, true)) tafel.eerst({ doe: "pompactie", speler, tegel });
     },
   },
   pompactie: {
-    voer: (tafel, { speler, tegel }) => ({
-      speler,
-      tekst: `Gebruik je ook de actie van ${tafel.tegel(tegel).naam}? Dat kost 1 P`,
-      opties: [NIET, "gebruiken"],
-    }),
-    antwoord(tafel, { speler, tegel }, keuze) {
-      if (keuze !== NIET) gebruikPTegel(tafel, speler, tegel);
+    voer(tafel, { speler, tegel }) {
+      const { naam, activering } = tafel.tegel(tegel);
+      const prijs = activering!.P > 0 ? `Dat kost ${activering!.P} P` : "Dat is gratis";
+      return { speler, tekst: `Gebruik je ook de actie van ${naam}? ${prijs}`, opties: [NIET, "gebruiken"] };
     },
-  },
-  /** De gratis actie van het Pompstation op de Scheepswerf: geen geld, materialen of gridactie (README, vraag 23). */
-  "gratis-werf": {
-    voer: (tafel, { speler }) => ({ speler, tekst: "Welke schepen neem je gratis?", opties: [NIET, ...werfleveringen(tafel, speler)] }),
-    antwoord(tafel, { speler }, keuze) {
-      if (keuze === NIET) return;
-      const { vloot, vak, koop } = keuze as Extract<Keuze, { koop: unknown }>;
-      brengNaarDokring(tafel, speler, vloot, vak, koop.map((type) => maakSchip(tafel, type)));
+    antwoord(tafel, { speler, tegel }, keuze) {
+      if (keuze !== NIET) gebruikPTegel(tafel, speler, tegel, true);
     },
   },
   wegleggen: {
@@ -607,9 +799,11 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
   },
   reserveer: {
     voer: (tafel, { speler }) => ({ speler, tekst: "Welke kaart reserveer je?", opties: tafel.staat.lijn.slice(3) }),
-    antwoord(tafel, { speler }, keuze) {
+    antwoord(tafel, { speler, korting }, keuze) {
       const kaart = keuze as string;
-      tafel.familie(speler).reserveringen.push(kaart);
+      const familie = tafel.familie(speler);
+      familie.reserveringen.push(kaart);
+      if (korting !== undefined) familie.reservekorting[kaart] = korting;
       haalVanLijn(tafel, kaart);
       tafel.meld("reservering", `${tafel.huis(speler)} reserveert ${tafel.kaart(kaart).naam}`, speler);
     },
@@ -659,12 +853,58 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
   },
   /** Wie Amara wegstuurt, mag haar tegel meteen gebruiken, ook als hij deze biedfase al gebruikt is (§14). */
   tegelgebruik: {
-    voer(tafel, { speler, tegel }) {
-      const opties = tegelzetten(tafel, speler, tegel);
-      if (opties.length > 0) return { speler, tekst: `Gebruik je ${tafel.tegel(tegel).naam} meteen?`, opties: [NIET, ...opties] };
+    voer(tafel, { speler, tegel, zonderP, moet }) {
+      const opties = tegelzetten(tafel, speler, tegel, zonderP);
+      if (opties.length > 0) return { speler, tekst: moet ? `Hoe gebruik je ${tafel.tegel(tegel).naam} opnieuw?` : `Gebruik je ${tafel.tegel(tegel).naam} meteen?`, opties: moet ? opties : [NIET, ...opties] };
     },
-    antwoord(tafel, { tegel }, keuze) {
-      if (keuze !== NIET) gebruikTegel(tafel, tegel, keuze as Tegelgebruik);
+    antwoord(tafel, { tegel, zonderP }, keuze) {
+      if (keuze !== NIET) gebruikTegel(tafel, tegel, keuze as Tegelgebruik, zonderP);
+    },
+  },
+  /** Getijdencentrale: twee verschillende andere tegels na elkaar (Bijlage A). */
+  "andere-tegels": {
+    voer(tafel, { speler, gebruikt }) {
+      const opties = andereTegels(tafel, speler, gebruikt);
+      if (opties.length > 0) return { speler, tekst: `Welke tegel gebruik je als ${gebruikt.length === 0 ? "eerste" : "tweede"}?`, opties: [NIET, ...opties] };
+    },
+    antwoord(tafel, { speler, gebruikt }, keuze) {
+      if (keuze === NIET) return;
+      const nu = [...gebruikt, keuze as string];
+      tafel.eerst(
+        { doe: "tegelgebruik", speler, tegel: keuze as string, zonderP: true },
+        ...(nu.length < GETIJDENTEGELS ? [{ doe: "andere-tegels", speler, gebruikt: nu } as const] : []),
+      );
+    },
+  },
+  /** Academie: één spoor terug, andere sporen samen 3 vooruit, hooguit 2 per spoor (Bijlage A). */
+  "spoor-terug": {
+    voer: (tafel, { speler }) => ({ speler, tekst: "Welk spoor gaat 1 stap terug?", opties: SPOREN.filter((spoor) => tafel.familie(speler).sporen[spoor] > 0) }),
+    antwoord(tafel, { speler }, keuze) {
+      const terug = keuze as Spoor;
+      tafel.familie(speler).sporen[terug] -= 1;
+      tafel.meld("ontwikkeling", `${tafel.huis(speler)} gaat 1 stap terug op het ${terug}-spoor`, speler);
+      tafel.eerst({ doe: "kies-token", speler, uit: SPOREN.filter((spoor) => spoor !== terug), aantal: 3, hooguit: 2 });
+    },
+  },
+  /** De Grote Sluis: één vloot naar een vakje naar keuze. Het kost geen gridactie, maar is verder een beweging (Bijlage A). */
+  sluisvloot: {
+    voer(tafel, { speler }) {
+      const opties = vlotenVan(tafel, speler).map((v) => v.id);
+      if (opties.length > 0) return { speler, tekst: "Welke vloot verplaats je?", opties: [NIET, ...opties] };
+    },
+    antwoord(tafel, { speler }, keuze) {
+      if (keuze !== NIET) tafel.eerst({ doe: "sluisdoel", speler, vloot: keuze as string });
+    },
+  },
+  sluisdoel: {
+    voer: (tafel, { speler, vloot }) => ({
+      speler,
+      tekst: "Naar welk vakje gaat je vloot?",
+      opties: sluisdoelen(tafel, vlootVan(tafel, vloot)!).map((vak) => ({ vak })),
+    }),
+    antwoord(tafel, { vloot }, keuze) {
+      const zij = vlootVan(tafel, vloot)!;
+      zet(tafel, zij, (keuze as { vak: number }).vak, 0, vlootsnelheid(tafel, zij), zij.vak);
     },
   },
   "herstel-of-materialen": {
@@ -692,7 +932,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
     },
     antwoord(tafel, { kaart, wachtend: rij, prijs }, keuze, speler) {
       if (keuze === NEEM_OP) return neemOp(tafel, speler, kaart, prijs);
-      tafel.eerst({ doe: "opvang", kaart, wachtend: rij.slice(1), prijs: prijs - 1 });
+      geefDoor(tafel, { doe: "opvang", kaart, wachtend: rij.slice(1), prijs: prijs - 1 });
     },
   },
   /** De lading van het Handelsraad-lid: houden, of met 2 geld erop naar links doorgeven. De laatste familie houdt haar. */
@@ -711,7 +951,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       }
       tafel.familie(speler).geld -= 2;
       tafel.meld("verval", `${tafel.huis(speler)} legt 2 geld op ${naam} en geeft hem door aan ${tafel.huis(rij[1]!)}`, speler);
-      tafel.eerst({ doe: "lading", kaart, wachtend: rij.slice(1), geld: geld + 2 });
+      geefDoor(tafel, { doe: "lading", kaart, wachtend: rij.slice(1), geld: geld + 2 });
     },
   },
   "heel-vloot": {
@@ -795,7 +1035,7 @@ export function gaVerder(tafel: Tafel): void {
     s.stappen.shift();
     const vraag = vind(stap).voer(tafel, stap);
     if (!vraag) continue;
-    if (vraag.opties.length === 1) vind(stap).antwoord!(tafel, stap, vraag.opties[0]!, vraag.speler);
+    if (vraag.opties.length === 1 && !vraag.incentive && !vraag.reis) vind(stap).antwoord!(tafel, stap, vraag.opties[0]!, vraag.speler);
     else {
       s.stappen.unshift(stap);
       s.vraag = { soort: stap.doe, ...vraag };

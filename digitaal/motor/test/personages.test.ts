@@ -7,7 +7,7 @@ import { f, koop, legKaart, schipVan, tafel, valt, verder, VIER } from "./person
 const pTegel = (tegel: string): Zet => ({ soort: "p-tegel", speler: ORSINI, tegel });
 const railgun: Zet = { soort: "koop-techniek", speler: ORSINI, techniek: "IN-engineering-bay-l1:upgrade", schip: null, subactie: false };
 
-test("welke personages de motor nog niet uitvoert", () => {
+test("alleen Magistraat Corwin voert de motor nog niet uit", () => {
   const s = tafel();
   const niet = [...inhoud.ontwikkelingskaarten.keys()].filter((id) => {
     const x = structuredClone(s);
@@ -18,8 +18,7 @@ test("welke personages de motor nog niet uitvoert", () => {
     return /De motor kan/.test(reden(x, { soort: "koop-kaart", speler: ORSINI, kaart: id, betaal: "geld" }) ?? "");
   });
   assert.deepEqual(niet.sort(), [
-    "OK-consul-baret", "OK-crisismanager-dahl", "OK-de-tinkerer", "OK-koerier-renn",
-    "OK-magistraat-corwin", "OK-marktspeculant", "OK-monopolist-vance", "OK-tycoon-vashti",
+    "OK-magistraat-corwin",
   ]);
 });
 
@@ -452,7 +451,8 @@ test("Onyx reserveert, Dietz geeft hooguit 2 op hetzelfde spoor, Handelsraad-lid
   s = antwoord(antwoord(s, "G"), "G");
   assert.deepEqual(s.vraag!.opties, ["T", "D", "I"]);
   s = koop("OK-handelsraad-lid");
-  f(s).ruilacties = 1;
+  // Het bord van Huis Orsini geeft zelf ook een extra ruil; die is hier al op.
+  Object.assign(f(s), { ruilacties: 1, gebruikt: ["familiebord"] });
   s.beurt!.hoofdacties = 1;
   const ruil: Zet = { soort: "ruil", speler: ORSINI, conversies: ["materiaal-kopen"] };
   assert.equal(reden(s, ruil), null);
@@ -541,7 +541,7 @@ test("elk effect telt alleen voor zijn eigen moment", () => {
   // Een open bod van 3 vervult geen Incentive die om 5 vraagt.
   s = valt("OK-dubbelagent");
   s.beurt!.speler = ORSINI;
-  s.incentives = [{ id: "I1", eigenaar: HALDEN, doel: { soort: "factie", factie: "FA-denktank" }, deelnemers: [ORSINI], inzet: 1, bonus: 2 }];
+  s.incentives = [{ id: "I1", eigenaar: HALDEN, doel: { soort: "factie", factie: "FA-denktank" }, deelnemers: [ORSINI], beloning: 2 }];
   s = doe(s, { soort: "bied", speler: ORSINI, factie: "FA-denktank", munt: 3, open: true });
   assert.equal(s.incentives.length, 1);
   // Met RCS Stuwers beweeg je ook in een gridactie.
