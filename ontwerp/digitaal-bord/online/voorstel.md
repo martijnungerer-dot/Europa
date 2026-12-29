@@ -1,6 +1,6 @@
 # Online spelen: Supabase met een login per speler
 
-**Status:** voorstel van Claude (28-12-2026), op verzoek van Martijn. Bij Supabase staat een leeg gratis project klaar ("Europa bordspel", Frankfurt, 28-12-2026); de tabellen staan er nog niet in. Het spelen aan één scherm blijft gewoon werken.
+**Status:** voorstel van Claude (28-12-2026), op verzoek van Martijn. Sinds 29-12-2026 staan de tabellen en de spelserver in het gratis Supabase-project "Europa bordspel" (Frankfurt). Het bord gebruikt ze nog niet. Het spelen aan één scherm blijft gewoon werken.
 
 **Vraag van Martijn:** "Er moet ook een ruimte worden ingericht in supabase, een login voor meerdere personen met Authentication en dat soort zaken."
 
@@ -47,7 +47,7 @@ De database dwingt dit af, niet het scherm. Een foutje in het bord kan dus geen 
 
 ## Login
 
-Voorstel: **e-mail en wachtwoord, en alleen op uitnodiging.** Zelf aanmelden staat uit. Martijn maakt de accounts aan in Supabase en geeft iedereen een eerste wachtwoord, dat de speler daarna wijzigt.
+**E-mail en wachtwoord** (keuze van Martijn, 29-12-2026), en alleen op uitnodiging. Zelf aanmelden moet daarvoor nog uit, in het dashboard van Supabase. Martijn maakt de accounts aan in Supabase en geeft iedereen een eerste wachtwoord, dat de speler daarna wijzigt.
 
 - Er is geen maildienst nodig. De ingebouwde mail van Supabase stuurt alleen naar leden van je eigen Supabase-team, hooguit 2 berichten per uur ([documentatie](https://supabase.com/docs/guides/auth/auth-smtp)). Een inloglink per mail vraagt dus een eigen maildienst met een domeinnaam.
 - Wachtwoord vergeten: Martijn stelt een nieuw in. Dat is te doen voor een testgroep.
@@ -85,7 +85,7 @@ Gecontroleerd op 28-12-2026:
 - De spelserver staat in `digitaal/server/` en is lokaal getest: een hele partij via de echte servercode, met een inlogbewijs per speler. Hij werkt met de motor op `main` en met die van PR 81.
 - Onzinnige zetten (verkeerde bedragen, vreemde waarden) leverden in een proef op de motor geen voordeel op.
 
-Nog niet gecontroleerd: het echte Supabase (inloggen, seintjes en de spelserver daar).
+Op het echte Supabase gecontroleerd op 29-12-2026, met vier proefaccounts: inloggen, een partij met drie spelers beginnen, 51 zetten waarvan 5 terugnames, seintjes, en een vierde account dat niets te zien krijgt. Een zet duurde daar meestal 0,9 seconde. Een hele partij is alleen lokaal uitgespeeld.
 
 ## Waar we op moeten letten
 
@@ -99,11 +99,11 @@ Nog niet gecontroleerd: het echte Supabase (inloggen, seintjes en de spelserver 
 | Stap | Wat | Wie |
 |---|---|---|
 | 1 | Supabase-account koppelen aan Claude (gedaan) | Martijn |
-| 2 | Project in Frankfurt (gedaan), `schema.sql` erin, zelf aanmelden uit, openbare seintjes uit | Claude, Martijn bevestigt |
-| 3 | Spelserver (gebouwd) op Supabase zetten en daar een hele partij testen | Claude, na het samenvoegen van PR 81 |
+| 2 | Project in Frankfurt (gedaan), `schema.sql` erin (gedaan), zelf aanmelden uit, openbare seintjes uit | Martijn, in het dashboard |
+| 3 | Spelserver op Supabase (gedaan, met de motor van `main`); opnieuw zetten na het samenvoegen van PR 81 | Claude |
 | 4 | Inlogscherm en wachtkamer op het bord | Claude, samen met het werk aan het bord |
 | 5 | Accounts voor de medespelers | Martijn |
 
-## Keuze voor Martijn
+## Gekozen
 
-Hoe loggen de spelers in: e-mail en wachtwoord (aanbevolen), Google, of een inloglink per mail?
+Martijn koos op 29-12-2026 voor inloggen met e-mail en wachtwoord.

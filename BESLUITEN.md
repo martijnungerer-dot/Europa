@@ -2,6 +2,10 @@
 
 Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovenaan. Voorstellen die nog niet zijn bevestigd staan onder "Openstaande voorstellen".
 
+## 2026-12-29
+
+- **Online spelen: inloggen met e-mail en wachtwoord.** Accounts maakt Martijn aan; wie geen account heeft, kan niet meespelen. Voorstel van Claude, gekozen door Martijn op een keuzekaart. Zie `ontwerp/digitaal-bord/online/voorstel.md`.
+
 ## 2026-12-28
 
 - **Technologiefiches bewaren op je familiebord (TESTBASELINE).** Kun je een fiche nog niet op een schip kwijt, dan ligt het gesloten op je familiebord. Anderen zien hoeveel er liggen, niet welke. Besluit van Martijn via de chat. Uitwerking van Claude: laden is gratis in je eigen beurt, op een schip in je basis, de Dokring of op de Scheepswerf; er is geen maximum; ook gratis fiches en verdedigingswerken mag je zo bewaren. Verwerkt in §10, §11, Bijlage C en de regelmotor.
