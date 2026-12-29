@@ -1,5 +1,4 @@
 import { Motor, type Gebeurtenis, type Staat } from "../../motor/src/index.ts";
-import { schuifMarkerOp } from "../../motor/src/facties.ts";
 import { bovenop, HALDEN, leg, LINDQVIST, Loper, MAREK, ORSINI, SARRA, vak, vloot, zetStand, type Stand } from "./basis.ts";
 
 export interface Stap {
@@ -47,18 +46,11 @@ export const SCENARIOS: Scenario[] = [
       const val = "OK-cryo-transport-aurora";
       staat.lijn = [...alles.filter((k) => k !== val).slice(0, 8), val];
       staat.ontwikkelstapel = alles.filter((k) => !staat.lijn.includes(k));
+      // De vier kaarten van Marek liggen vast, zodat de uitleg klopt.
+      for (const stap of staat.stappen) if (stap.doe === "startkaarten") stap.kaarten[MAREK] = ["IK-20", "IK-12", "IK-09", "IK-18"];
       return { staat, gebeurtenissen };
     },
     stappen: [
-      {
-        kop: "Kies 2 van je 4 invloedskaarten",
-        tekst: "Iedere familie trekt 4 kaarten, houdt er 2 en schudt de andere 2 terug. Huis Marek ziet deze vier en houdt de kaarten met Extra vlucht en Nieuwe Grens: die passen bij Deep Space.",
-        regels: ["§5 Opzet", "§14 Handprocedure"],
-        bord: "Vier hele kaarten groot naast elkaar. Alleen de eigen speler ziet ze. Twee aantikken, dan bevestigen.",
-        let: "Kiezen werkt nog niet: het bord telt alleen hoeveel kaarten je hebt.",
-        kaarten: ["IK-20", "IK-12", "IK-09", "IK-18"],
-        scherm: 0,
-      },
       {
         kop: "Huis Marek legt zijn startschip neer",
         tekst: "De startbonus van Huis Marek is een schip 2-1 of 1-2 in de Dokring. Hij kiest 2-1 bij Meetstation Metis. Wie daar het eerst ligt, mag het straks claimen.",
@@ -67,6 +59,15 @@ export const SCENARIOS: Scenario[] = [
         let: "Dat een schip dat je hier neerlegt al als aangekomen telt, is een keuze van Claude (regelvraag 12).",
         scherm: 1,
         doe: (l) => l.antwoord({ schip: "2-1", vloot: "nieuw", vak: 1 }),
+      },
+      {
+        kop: "Kies 2 van je 4 invloedskaarten",
+        tekst: "Iedere familie trekt 4 kaarten, houdt er 2 en schudt de andere 2 terug. Huis Marek ziet deze vier en houdt de kaarten met Extra vlucht en Nieuwe Grens: die passen bij Deep Space.",
+        regels: ["§5 Opzet", "§14 Handprocedure"],
+        bord: "Vier hele kaarten groot naast elkaar. Alleen de eigen speler ziet ze. Twee aantikken, dan bevestigen.",
+        kaarten: ["IK-20", "IK-12", "IK-09", "IK-18"],
+        scherm: 0,
+        doe: (l) => l.zolang("startkaarten", (s) => (s.vraag!.speler === MAREK ? { kaarten: ["IK-12", "IK-20"] } : s.vraag!.opties[0]!)),
       },
       {
         kop: "Beurtvolgorde: wie wacht, ziet het meest",
@@ -114,7 +115,7 @@ export const SCENARIOS: Scenario[] = [
         bord: "In rust na elkaar: event, geld naar de pot, kaart valt, naar welke familie en waarom, de lijn schuift op.",
         kaarten: ["OK-cryo-transport-aurora"],
         scherm: 0,
-        doe: (l) => l.volgende(),
+        doe: (l) => l.volgende().zolang("kaartmoment", (s) => s.vraag!.opties[0]!),
       },
     ],
   },
@@ -127,8 +128,8 @@ export const SCENARIOS: Scenario[] = [
     begin: {
       generatie: 2, ronde: 3, beurt: ORSINI, pot: 9,
       families: {
-        [ORSINI]: { sporen: [3, 2, 1, 1], geld: 14, materialen: 2, vp: 2 },
-        [HALDEN]: { sporen: [1, 3, 1, 0], geld: 9, materialen: 4, vp: 1, bezoek: [{ kaart: "OK-raadsdelegatie", generatie: 2, ronde: 1, loge: true, wacht: false }] },
+        [ORSINI]: { sporen: [3, 2, 1, 1], geld: 14, materialen: 2, vp: 2, invloedskaarten: ["IK-17"] },
+        [HALDEN]: { sporen: [1, 3, 1, 0], geld: 9, materialen: 4, vp: 1, invloedskaarten: ["IK-18"], bezoek: [{ kaart: "OK-raadsdelegatie", generatie: 2, ronde: 1, loge: true, wacht: false }] },
         [MAREK]: { sporen: [1, 2, 2, 1], geld: 8, materialen: 1, vp: 3 },
         [LINDQVIST]: { sporen: [2, 1, 1, 3], geld: 10, materialen: 2, vp: 3, acties: ["corporatiekaart"] },
       },
@@ -158,14 +159,9 @@ export const SCENARIOS: Scenario[] = [
         tekst: "De Systeemarchitect zou bij Halden intrekken, want Halden staat vooraan op T. Halden koopt hem af. Dat kost 5, maar met Doorgestreepte rekening betaalt hij er 2. Die 2 gaan naar de pot en Halden zet een stap op het T-spoor. De kaart is voorgoed uit het spel.",
         regels: ["§14 Kopen en afkopen", "§14 Invloedskaarten"],
         bord: "Bij het afkopen licht de passende invloedskaart in de hand op. Eén klik legt hem erbij en de prijs gaat van 5 naar 2.",
-        let: "De invloedskaart is met de hand nagespeeld.",
         kaarten: ["IK-18", "OK-systeemarchitect"],
         scherm: 0,
-        doe(l) {
-          l.volgende();
-          l.invloedskaart(HALDEN, "Doorgestreepte rekening, 3 geld goedkoper afkopen", (s) => (s.families[HALDEN]!.geld += 3));
-          l.zet({ soort: "koop-af", kaart: "OK-systeemarchitect" });
-        },
+        doe: (l) => l.volgende().kaart("IK-18", "bord").zet({ soort: "koop-af", kaart: "OK-systeemarchitect" }),
       },
       {
         kop: "Huis Marek stuurt de Sluismeester weg",
@@ -189,13 +185,10 @@ export const SCENARIOS: Scenario[] = [
         tekst: "Op plek 9 ligt de Marktspeculant: Orsini staat vooraan op G en zou 3 geld verliezen. Vlak voor het verval speelt Orsini Stoelendans en wisselt plek 8 en 9. Nu valt Handelsmagnaat Kesh en krijgt Orsini juist 2 geld. Daarvoor kreeg iedereen 1 materiaal van De IJzeren Meteoriet en betaalde Halden 1 geld voor de Raadsdelegatie die bij hem woont.",
         regels: ["§5 Einde van de ronde", "§14 Rood en groen verval", "§14 Intrekken"],
         bord: "Vlak voor het verval stopt het spel even, zodat iedereen nog een kaart kan spelen. Je ziet vooraf wie de vallende kaart gaat bezoeken.",
-        let: "De invloedskaart is met de hand nagespeeld. Zo'n stopmoment bestaat nog niet op het bord; het logboek zet de kaart daarom te vroeg.",
+        let: "Het bord stopt alleen als iemand een kaart heeft die nu kan. De tafel kan daaraan merken dat iemand iets in de hand heeft (regelvraag 55).",
         kaarten: ["IK-17", "OK-marktspeculant", "OK-handelsmagnaat-kesh", "EV1-05"],
         scherm: 0,
-        doe(l) {
-          l.invloedskaart(ORSINI, "Stoelendans, plek 8 en 9 wisselen", (s) => ([s.lijn[7], s.lijn[8]] = [s.lijn[8]!, s.lijn[7]!]));
-          l.volgende();
-        },
+        doe: (l) => l.volgende().speel("IK-17"),
       },
     ],
   },
@@ -208,7 +201,7 @@ export const SCENARIOS: Scenario[] = [
     begin: {
       generatie: 3, ronde: 2, beurt: HALDEN, pot: 14,
       families: {
-        [HALDEN]: { sporen: [2, 5, 3, 3], geld: 22, materialen: 6, vp: 6, kaarten: ["OK-hoofd-onderhoud"] },
+        [HALDEN]: { sporen: [2, 5, 3, 3], geld: 22, materialen: 6, vp: 6, kaarten: ["OK-hoofd-onderhoud"], invloedskaarten: ["IK-03"] },
         [ORSINI]: { sporen: [4, 3, 2, 2], geld: 16, materialen: 3, vp: 7, abilities: [DENK] },
         [MAREK]: { sporen: [1, 3, 3, 2], geld: 9, materialen: 2, vp: 8 },
         [LINDQVIST]: { sporen: [2, 2, 2, 4], geld: 11, materialen: 3, vp: 7 },
@@ -233,16 +226,10 @@ export const SCENARIOS: Scenario[] = [
         tekst: "Halden heeft een Ingenieur in huis (Hoofd Onderhoud). Daardoor mag hij met Nog een keer dezelfde tegel meteen weer gebruiken. Hij betaalt opnieuw 1 P: het onderhoud daalt nog eens met 4, en hij kiest T en D. T 8 opent Automatisering: twee technische aankopen per generatie zonder hoofdactie.",
         regels: ["§14 Topeffecten", "§10 T8"],
         bord: "De kaart licht alleen op als de voorwaarde klopt, en zegt waarom: Ingenieur in huis. Een nieuwe drempel op een spoor krijgt een duidelijk moment.",
-        let: "De invloedskaart is met de hand nagespeeld.",
         kaarten: ["IK-03", "OK-hoofd-onderhoud"],
         scherm: 0,
         doe(l) {
-          const tegel = "IN-onderhoudscorps-l2";
-          l.invloedskaart(HALDEN, "Nog een keer, het Onderhoudscorps opnieuw gebruiken", (s) => {
-            delete s.bezet[tegel];
-            s.beurt!.hoofdacties += 1;
-          });
-          l.zet({ soort: "p-tegel", tegel });
+          l.kaart("IK-03", "bord").zolang("tegelgebruik", (s) => s.vraag!.opties[0]!);
           let n = 0;
           l.zolang("kies-token", (s) => (n++ === 0 || !s.vraag!.opties.includes("D") ? "T" : "D"));
         },
@@ -288,7 +275,7 @@ export const SCENARIOS: Scenario[] = [
     begin: {
       generatie: 2, ronde: 2, beurt: MAREK, pot: 8,
       families: {
-        [MAREK]: { sporen: [1, 3, 2, 3], geld: 9, materialen: 2, vp: 2, verkenning: [{ kaart: "H2-06", laag: 2, vp: true }] },
+        [MAREK]: { sporen: [1, 3, 2, 3], geld: 9, materialen: 2, vp: 2, invloedskaarten: ["IK-20"], verkenning: [{ kaart: "H2-06", laag: 2, vp: true }] },
         [HALDEN]: { sporen: [1, 3, 2, 1], geld: 10, materialen: 2, vp: 2 },
         [ORSINI]: { sporen: [3, 3, 2, 1], geld: 12, materialen: 2, vp: 2 },
         [LINDQVIST]: { sporen: [1, 1, 1, 3], geld: 10, materialen: 2, vp: 3 },
@@ -323,12 +310,10 @@ export const SCENARIOS: Scenario[] = [
         tekst: "De gridactie is op, maar Extra vlucht geeft er een bij. Mareks tweede vloot vliegt naar Vrijplaats Mneme. Omdat zij elders begon, krijgt Marek direct een extra hoofdactie.",
         regels: ["§14 Invloedskaarten", "§11 Safe Haven"],
         bord: "De teller springt naar twee hoofdacties, met de naam van de Safe Haven erbij.",
-        let: "De invloedskaart is met de hand nagespeeld. Ruilen op een Safe Haven werkt nog niet.",
         kaarten: ["IK-20"],
         scherm: 1,
         doe(l) {
-          l.invloedskaart(MAREK, "Extra vlucht, een extra gridactie", (s) => (s.beurt!.gridacties += 1));
-          l.zet({ soort: "beweeg", vloot: vlootOp(l.staat, MAREK, 2).id, doel: vak(2, 3) });
+          l.kaart("IK-20", "grid").zet({ soort: "beweeg", vloot: vlootOp(l.staat, MAREK, 2).id, doel: vak(2, 3) });
         },
       },
       {
@@ -376,7 +361,7 @@ export const SCENARIOS: Scenario[] = [
     begin: {
       generatie: 3, ronde: 4, beurt: MAREK, pot: 12,
       families: {
-        [MAREK]: { sporen: [1, 4, 3, 3], geld: 8, materialen: 1, vp: 8, kaarten: ["OK-bergingskapitein"], techniek: ["IN-interjovian-motion-systems-l1:upgrade"] },
+        [MAREK]: { sporen: [1, 4, 3, 3], geld: 8, materialen: 1, vp: 8, kaarten: ["OK-bergingskapitein"], invloedskaarten: ["IK-09", "IK-13"], techniek: ["IN-interjovian-motion-systems-l1:upgrade"] },
         [LINDQVIST]: { sporen: [2, 3, 2, 5], geld: 12, materialen: 2, vp: 9, techniek: ["IN-schildfaciliteit-l2:upgrade"] },
         [ORSINI]: { sporen: [5, 3, 2, 2], geld: 15, materialen: 3, vp: 7 },
         [HALDEN]: { sporen: [2, 6, 2, 2], geld: 9, materialen: 4, vp: 7 },
@@ -408,11 +393,11 @@ export const SCENARIOS: Scenario[] = [
         tekst: "Kaarten gaan om en om, de aanvaller eerst, tot beiden passen. Marek speelt Koud geschut: deze ronde +2 aanval, samen 7. Lindqvist past. Daarna zet Lindqvist zijn Schildgenerator in: dat schip krijgt geen schade, maar valt ook niet aan.",
         regels: ["§11 Per gevechtsronde", "§14 Invloedskaarten", "§10 Technologiefiches"],
         bord: "Een vast gevechtsvenster met links en rechts de schepen, daaronder de gespeelde kaarten. De som loopt mee: 5 + 2 = 7.",
-        let: "De invloedskaart is met de hand nagespeeld. Eerst Marek en dan Lindqvist fiches laten kiezen is een keuze van Claude (regelvraag 18).",
+        let: "Eerst Marek en dan Lindqvist fiches laten kiezen is een keuze van Claude (regelvraag 18).",
         kaarten: ["IK-09"],
         scherm: 1,
         doe(l) {
-          l.invloedskaart(MAREK, "Koud geschut, +2 aanval in deze gevechtsronde", (s) => (s.gevecht!.extra.aanvaller += 2));
+          l.speel("IK-09");
           l.zolang("gevechtsinzet", (s) => s.vraag!.opties.find((o) => typeof o === "object" && "inzet" in o) ?? s.vraag!.opties[0]!);
         },
       },
@@ -435,12 +420,11 @@ export const SCENARIOS: Scenario[] = [
         tekst: "Marek gaat door. Lindqvist trekt zich terug naar een ontdekt vakje in de rij eronder. Marek speelt Vuur tijdens de terugtocht: het vluchtende schip krijgt eerst 1 schade. Het overleeft met een schademarker.",
         regels: ["§11 Terugtocht", "§14 Invloedskaarten", "§11 Schade en herstel"],
         bord: "De mogelijke vluchtroutes lichten op, alleen omlaag en alleen via ontdekte vakjes. De aanvaller krijgt nog een moment voor een kaart.",
-        let: "De invloedskaart is met de hand nagespeeld.",
         kaarten: ["IK-13"],
         scherm: 1,
         doe(l) {
           l.zolang("terugtocht", (s) => (s.vraag!.speler === MAREK ? s.vraag!.opties.find((o) => typeof o === "string")! : s.vraag!.opties.find((o) => typeof o === "object" && "vak" in o && o.vak === vak(2, 3)) ?? s.vraag!.opties.at(-1)!));
-          l.invloedskaart(MAREK, "Vuur tijdens de terugtocht, 1 schade op de vluchtende vloot", (s) => (s.vloten.find((v) => v.eigenaar === LINDQVIST)!.schepen[0]!.schade += 1));
+          l.speel("IK-13").zolang("vuurschade", (s) => s.vraag!.opties[0]!);
         },
       },
       {
@@ -469,7 +453,7 @@ export const SCENARIOS: Scenario[] = [
         [HALDEN]: { sporen: [3, 7, 2, 2], geld: 11, materialen: 3, vp: 14 },
         [ORSINI]: { sporen: [7, 4, 2, 3], geld: 14, materialen: 2, vp: 15 },
         [LINDQVIST]: { sporen: [3, 3, 2, 7], geld: 8, materialen: 2, vp: 17 },
-        [MAREK]: { sporen: [2, 6, 4, 6], geld: 7, materialen: 2, vp: 16, techniek: ["IN-interjovian-motion-systems-l1:upgrade", RAILGUN] },
+        [MAREK]: { sporen: [2, 6, 4, 6], geld: 7, materialen: 2, vp: 16, invloedskaarten: ["IK-07"], techniek: ["IN-interjovian-motion-systems-l1:upgrade", RAILGUN] },
       },
       tijdlijn: ["EV2-12"],
       tegels: [{ id: "IN-interjovian-motion-systems-l1", koper: MAREK }, { id: "IN-wapendepot-l2", koper: HALDEN }, { id: "IN-raffinaderij-l2", koper: ORSINI }],
@@ -510,11 +494,10 @@ export const SCENARIOS: Scenario[] = [
         tekst: "Marek heeft nu een vloot in laag 3 en voldoet aan de voorwaarde. Hij krijgt meteen 1 VP van Carme, die hij al sinds vorige generatie bezet houdt. Daarna biedt hij 5 op de Prospecteerders.",
         regels: ["§14 Topeffecten"],
         bord: "Alleen hemellichamen die meetellen lichten op. De VP vliegt zichtbaar van de kaart naar de stand.",
-        let: "De invloedskaart is met de hand nagespeeld.",
         kaarten: ["IK-07"],
         scherm: 1,
         doe(l) {
-          l.invloedskaart(MAREK, "Tweede oogst, de VP van Kristalveld Carme", (s) => (s.families[MAREK]!.vp += 1));
+          l.kaart("IK-07", "grid").zolang("oogst", (s) => s.vraag!.opties[0]!);
           l.zet({ soort: "bied", factie: PROS, munt: 5 });
         },
       },
@@ -553,9 +536,9 @@ export const SCENARIOS: Scenario[] = [
       generatie: 3, ronde: 3, beurt: SARRA, pot: 7,
       families: {
         [SARRA]: { sporen: [2, 2, 1, 4], geld: 17, materialen: 2, invloed: 3, vp: 7 },
-        [ORSINI]: { sporen: [6, 3, 2, 1], geld: 26, materialen: 3, vp: 8 },
+        [ORSINI]: { sporen: [6, 3, 2, 1], geld: 26, materialen: 3, vp: 8, invloedskaarten: ["IK-01"] },
         [LINDQVIST]: { sporen: [2, 3, 1, 3], geld: 9, materialen: 4, invloed: 1, legitimiteit: 2, vp: 8 },
-        [MAREK]: { sporen: [1, 3, 3, 2], geld: 8, materialen: 2, vp: 9 },
+        [MAREK]: { sporen: [1, 3, 3, 2], geld: 8, materialen: 2, vp: 9, invloedskaarten: ["IK-21"] },
       },
       tijdlijn: ["EV2-02", "EV2-01"],
       missie: "MI-het-buitenringkonvooi",
@@ -578,23 +561,17 @@ export const SCENARIOS: Scenario[] = [
         tekst: "Sarra betaalt 2 losse invloed en trekt 2 invloedskaarten.",
         regels: ["§9 Acties voor invloed", "§14 Handprocedure"],
         bord: "De twee nieuwe kaarten komen open in je hand, alleen voor jou. De tegel gaat dicht.",
-        let: "Het bord telt de kaarten alleen; welke je trekt, bestaat nog niet.",
         scherm: 0,
         doe: (l) => l.zet({ soort: "p-tegel", tegel: "IN-diplomatiek-kantoor-l1" }),
       },
       {
         kop: "Huis Orsini vult twee missievakjes",
-        tekst: "Orsini draagt links bij: 12 geld voor 3 VP en 1 legitimiteit, en krijgt meteen 3 geld van de Incentive. Met G 6 mag hij Dubbele bijdrage spelen en ook het tweede vakje vullen: 8 geld, 2 VP en nog 1 legitimiteit. De barometer staat op 20 van 24. De VP komen in de statusfase.",
+        tekst: "Orsini draagt links bij: 12 geld voor 3 VP en 1 legitimiteit, en krijgt meteen 3 geld van de Incentive. Met G 6 mag hij Dubbele bijdrage spelen en ook het tweede vakje vullen: 8 geld, 2 VP en nog 1 legitimiteit. Samen is dat één hoofdactie. De barometer staat op 20 van 24. De VP komen in de statusfase.",
         regels: ["§8 Linkerkant", "§14 Topeffecten", "§12 Inkomsten van de pot"],
         bord: "De barometer loopt op en laat zien wat er nog mist. In elk vakje staat van wie het is.",
-        let: "De invloedskaart is met de hand nagespeeld. De kaart telt samen als één hoofdactie.",
         kaarten: ["IK-01"],
         scherm: 0,
-        doe(l) {
-          l.volgende().zet({ soort: "missie-links" });
-          l.invloedskaart(ORSINI, "Dubbele bijdrage, ook het volgende vakje", (s) => (s.beurt!.hoofdacties += 1));
-          l.zet({ soort: "missie-links" });
-        },
+        doe: (l) => l.volgende().kaart("IK-01", "bord").zet({ soort: "missie-links" }),
       },
       {
         kop: "Huis Lindqvist herstelt, ruilt en zet legitimiteit om",
@@ -613,13 +590,11 @@ export const SCENARIOS: Scenario[] = [
         tekst: "Marek koopt Konvooischeepsbouw voor 3 geld: meteen een schip in de Dokring, zonder VP. De barometer staat op 23. Met Publieke garantie schuift hij 4 extra door en is de drempel gehaald. Daar verdient hij zelf niets aan, maar elk gevuld linkervakje wordt 1 VP meer waard.",
         regels: ["§8 Rechterkant en barometer", "§14 Invloedskaarten"],
         bord: "Het halen van de drempel is een duidelijk moment voor de hele tafel. Je ziet ook wie ervan profiteert.",
-        let: "De invloedskaart is met de hand nagespeeld.",
         kaarten: ["IK-21"],
         scherm: 0,
         doe(l) {
-          l.volgende().zet({ soort: "missie-rechts", versneller: 0 });
+          l.volgende().kaart("IK-21", "bord").zet({ soort: "missie-rechts", versneller: 0 });
           while (l.staat.vraag) l.antwoord(l.staat.vraag.opties[0]!);
-          l.invloedskaart(MAREK, "Publieke garantie, de barometer 4 vooruit", (s) => (s.missie.barometer += 4));
         },
       },
       {
@@ -653,8 +628,8 @@ export const SCENARIOS: Scenario[] = [
     begin: {
       generatie: 3, ronde: 5, beurt: HALDEN, pot: 25,
       families: {
-        [SARRA]: { sporen: [2, 2, 1, 5], geld: 8, materialen: 2, invloed: 1, vp: 9, kaarten: ["OK-gezant-mira"], biedingen: [{ factie: RAAD, munt: 5 }, { factie: CORP, munt: 3 }, { factie: GILDE, munt: 1 }] },
-        [ORSINI]: { sporen: [5, 3, 2, 1], geld: 10, materialen: 2, invloed: 3, vp: 9, biedingen: [{ factie: CORP, munt: 5 }, { factie: CORP, munt: 3 }, { factie: GILDE, munt: 3 }] },
+        [SARRA]: { sporen: [2, 2, 1, 5], geld: 8, materialen: 2, invloed: 1, vp: 9, kaarten: ["OK-gezant-mira"], biedingen: [{ factie: RAAD, munt: 5 }, { factie: CORP, munt: 3 }, { factie: DENK, munt: 1 }] },
+        [ORSINI]: { sporen: [5, 3, 2, 1], geld: 10, materialen: 2, invloed: 3, vp: 9, invloedskaarten: ["IK-10"], biedingen: [{ factie: CORP, munt: 5 }, { factie: CORP, munt: 3 }, { factie: GILDE, munt: 3 }] },
         [LINDQVIST]: { sporen: [2, 3, 1, 4], geld: 6, materialen: 2, invloed: 1, vp: 11, biedingen: [{ factie: DENK, munt: 5 }, { factie: GILDE, munt: 5 }, { factie: RAAD, munt: 3 }] },
         [HALDEN]: { sporen: [2, 5, 2, 2], geld: 9, materialen: 3, vp: 9, kaarten: ["OK-dubbelagent"], biedingen: [{ factie: DENK, munt: 5 }, { factie: PROS, munt: 3 }] },
       },
@@ -683,41 +658,35 @@ export const SCENARIOS: Scenario[] = [
         kop: "De Dubbelagent verlegt een munt",
         tekst: "Halden en Lindqvist staan bij de Denktank gelijk op 5, en Lindqvist heeft meer invloed. Halden draait de Dubbelagent om en verplaatst een 3 van de Prospecteerders naar de Denktank: 8, en hij wint.",
         regels: ["§7 Factieregel", "Bijlage C Dubbelagent"],
-        bord: "Terwijl je kiest, zie je de nieuwe rangorde al. Hier hoort weer een moment waarop anderen een kaart kunnen spelen.",
+        bord: "Terwijl je kiest, zie je de nieuwe rangorde al. Daarna kunnen anderen nog een kaart spelen, als ze er een hebben die nu past.",
         kaarten: ["OK-dubbelagent"],
         scherm: 0,
         doe: (l) => l.antwoord((o) => o.find((x) => typeof x === "object" && "van" in x && x.van === PROS && x.naar === DENK)),
       },
       {
-        kop: "Invloedskaart: Achterkamertje",
-        tekst: "De rangorde staat vast. Orsini is 2e bij het Technisch Gilde, achter Lindqvist. Hij speelt Achterkamertje en betaalt 2 invloed: de twee wisselen van plaats. Orsini wint nu het Gilde en bepaalt straks ook wat de pot bouwt.",
-        regels: ["§14 Invloedskaarten", "§7 Het Technisch Gilde"],
-        bord: "De twee markers wisselen zichtbaar. De kaart blijft even open liggen, zodat iedereen kan lezen wat er gebeurde.",
-        let: "De invloedskaart is met de hand nagespeeld.",
-        kaarten: ["IK-10"],
-        scherm: 0,
-        doe(l) {
-          l.invloedskaart(ORSINI, "Achterkamertje, 1e bij het Technisch Gilde voor 2 invloed", (s, tafel) => {
-            s.families[ORSINI]!.invloed -= 2;
-            schuifMarkerOp(tafel, ORSINI, GILDE);
-          });
-        },
-      },
-      {
         kop: "Gezant Mira schuift Sarra omhoog",
-        tekst: "Sarra staat 3e bij het Gilde en gebruikt Gezant Mira om 2e te worden. Bij de Corporatie bezet Livia Castellane met haar bod van 6 de 2e plaats: die beloning krijgt niemand. Orsini wint daar met 8.",
+        tekst: "Sarra staat 3e bij de Denktank en gebruikt Gezant Mira om 2e te worden. Lindqvist zakt naar de 3e plaats. Bij de Corporatie bezet Livia Castellane met haar bod van 6 de 2e plaats: die beloning krijgt niemand. Orsini wint daar met 8.",
         regels: ["Bijlage C Gezant Mira", "§14 Livia Castellane"],
         bord: "Livia staat als portret tussen de biedingen, met haar 6. Haar plaats is zichtbaar bezet.",
         kaarten: ["OK-gezant-mira", "OK-livia-castellane"],
         scherm: 0,
-        doe: (l) => l.antwoord(GILDE),
+        doe: (l) => l.antwoord(DENK),
+      },
+      {
+        kop: "Invloedskaart: Achterkamertje",
+        tekst: "De rangorde staat vast. Orsini is 2e bij het Technisch Gilde, achter Lindqvist. Hij speelt Achterkamertje en betaalt 2 invloed: de twee wisselen van plaats. Orsini wint nu het Gilde en bepaalt straks ook wat de pot bouwt.",
+        regels: ["§14 Invloedskaarten", "§7 Het Technisch Gilde"],
+        let: "Dat Gezant Mira voor de invloedskaarten gaat, is een keuze van Claude (regelvraag 61).",
+        bord: "De twee markers wisselen zichtbaar. De kaart blijft even open liggen, zodat iedereen kan lezen wat er gebeurde.",
+        kaarten: ["IK-10"],
+        scherm: 0,
+        doe: (l) => l.speel("IK-10", GILDE),
       },
       {
         kop: "Beloningen kiezen",
         tekst: "Per factie krijgt elke plaats haar beloning. Waar je kunt kiezen, vraagt het bord het. Orsini kiest als winnaar drie van de vier Gilde-acties.",
         regels: ["§7 Beloningen per plaats"],
         bord: "Eén overzicht: vijf facties, drie plaatsen, per vakje de beloning. Iedereen kiest tegelijk; op één scherm gaat dat na elkaar.",
-        let: "De vier Gilde-acties en Technological Prowess kun je wel winnen, maar het bord voert ze nog niet uit.",
         scherm: 0,
         doe: (l) => l.zolang("factiekeuze", (s) => s.vraag!.opties[0]!),
       },
@@ -742,7 +711,7 @@ export const SCENARIOS: Scenario[] = [
       families: {
         [ORSINI]: { sporen: [5, 3, 2, 1], geld: 8, materialen: 3, vp: 9 },
         [LINDQVIST]: { sporen: [2, 3, 1, 4], geld: 4, materialen: 2, legitimiteit: 1, vp: 12, bijdrage: 12 },
-        [HALDEN]: { sporen: [2, 5, 2, 2], geld: 7, materialen: 5, vp: 10, bijdrage: 8 },
+        [HALDEN]: { sporen: [2, 5, 2, 2], geld: 7, materialen: 5, vp: 10, bijdrage: 8, invloedskaarten: ["IK-11"] },
         [SARRA]: { sporen: [2, 2, 1, 6], geld: 5, materialen: 2, invloed: 2, vp: 10, P: 1, publiekeWerken: true },
       },
       tijdlijn: [],
@@ -780,15 +749,9 @@ export const SCENARIOS: Scenario[] = [
         tekst: "Halden wil zijn Wapendepot houden en speelt Noodpomp. De tegel is gered, gratis, en er komt geen andere voor in de plaats.",
         regels: ["§14 Invloedskaarten", "§13 Beschermen"],
         bord: "Aangewezen tegels knipperen rustig. Na de kaart gaat het Wapendepot weer gewoon aan.",
-        let: "De invloedskaart is met de hand nagespeeld.",
         kaarten: ["IK-11"],
         scherm: 0,
-        doe(l) {
-          l.invloedskaart(HALDEN, "Noodpomp, het Wapendepot blijft draaien", (s) => {
-            const stap = s.stappen[0]!;
-            if (stap.doe === "beschermen") stap.aangewezen = stap.aangewezen.filter((t) => t !== "IN-wapendepot-l2");
-          });
-        },
+        doe: (l) => l.speel("IK-11", "IN-wapendepot-l2"),
       },
       {
         kop: "Huis Orsini betaalt voor de Kelpkoepel",
@@ -803,15 +766,16 @@ export const SCENARIOS: Scenario[] = [
         tekst: "In beurtvolgorde mag iedereen tegels kopen, hooguit 2 per generatie. Halden koopt er een van level 1 voor 2 geld en 1 materiaal en krijgt de ontwikkelstap. De anderen passen. De pot is leeg, dus Halden kan als winnaar van het Gilde niets met de pot bouwen.",
         regels: ["§5 Statusfase stap 7", "§9 Aanschaf"],
         bord: "Lege plekken lichten op en de tegels die je kunt betalen liggen ernaast, met voorwaarde en prijs.",
-        let: "Huis Halden krijgt één keer per spel 2 geld korting op een tegel. Dat werkt nog niet.",
+        let: "Huis Halden krijgt één keer per spel 2 geld korting op een tegel. Het bord vraagt of Halden die gebruikt; hier bewaart het huis hem.",
         scherm: 0,
         doe(l) {
           let gekocht = false;
-          l.zolang("aanschaf", (s) => {
+          const kies = (s: Staat) => {
             const tegel = !gekocht && s.vraag!.speler === HALDEN ? s.vraag!.opties.find((o) => typeof o === "string" && o.endsWith("-l1")) : undefined;
             gekocht ||= tegel !== undefined;
             return tegel ?? s.vraag!.opties.find((o) => typeof o === "string" && !o.startsWith("IN-"))!;
-          });
+          };
+          while (l.staat.vraag?.soort === "aanschaf" || l.staat.vraag?.soort === "bordkorting") l.zolang("aanschaf", kies).zolang("bordkorting", () => "niet");
         },
       },
       {
@@ -851,7 +815,7 @@ export const SCENARIOS: Scenario[] = [
     begin: {
       generatie: 5, ronde: 5, pot: 52,
       families: {
-        [LINDQVIST]: { sporen: [3, 4, 2, 8], geld: 5, materialen: 1, invloed: 1, legitimiteit: 2, vp: 25, vpPolitiek: 9, bijdrage: 12 },
+        [LINDQVIST]: { sporen: [3, 4, 2, 8], geld: 5, materialen: 1, invloed: 1, legitimiteit: 2, vp: 25, vpPolitiek: 9, bijdrage: 12, invloedskaarten: ["IK-09"] },
         [ORSINI]: { sporen: [9, 6, 3, 4], geld: 14, materialen: 3, vp: 23, vpPolitiek: 4, bijdrage: 8, techniek: ["IN-hooggerechtshof-l3:engine"] },
         [MAREK]: { sporen: [3, 7, 8, 6], geld: 6, materialen: 2, vp: 27, vpPolitiek: 2 },
         [HALDEN]: { sporen: [4, 9, 4, 5], geld: 7, materialen: 3, invloed: 2, vp: 22, vpPolitiek: 4, bijdrage: 4 },
@@ -904,14 +868,11 @@ export const SCENARIOS: Scenario[] = [
         tekst: "De stemmen zijn open. Lindqvist speelt Motie van orde: 2 stemkracht extra voor links. Orsini heeft het Juridisch Vetorecht van het Hooggerechtshof en haalt 3 van links af. Links wint toch: Lindqvist en Halden krijgen 2 VP, Lindqvist nog 1 voor de grootste steun en 2 als winnaar van de Kolonistenraad.",
         regels: ["§19 Uitslag en punten", "§14 Invloedskaarten", "Bijlage A Hooggerechtshof"],
         bord: "Drie balken met de tussenstand, die verspringen bij elke kaart. Zo is het tot het laatst spannend.",
-        let: "De invloedskaart is met de hand nagespeeld. In welke volgorde de kaart en het vetorecht gaan, staat niet in de regels. Hier speelt Lindqvist eerst.",
+        let: "In welke volgorde de kaart en het vetorecht gaan, staat niet in de regels. De regelmotor doet nu eerst de kaart.",
         kaarten: ["IK-09"],
         scherm: 0,
         doe(l) {
-          l.invloedskaart(LINDQVIST, "Motie van orde, 2 stemkracht extra voor links", (s) => {
-            const stap = s.stappen[0]!;
-            if (stap.doe === "vetorecht") stap.minder[0]! -= 2;
-          });
+          l.speel("IK-09");
           l.antwoord({ variant: 0 });
         },
       },

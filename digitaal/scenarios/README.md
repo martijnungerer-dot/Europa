@@ -13,6 +13,6 @@ Tien uitgewerkte speelsituaties om samen het digitale bord op te zetten. Links s
 - `src/main.tsx`, `src/pagina.css`: de pagina. `src/antwoorden.ts`: Klopt, Anders en opmerkingen.
 - `public/kaarten/`: beelden van de kaarten die in beeld komen. Het zijn plaatjes: verandert een kaart in `data/`, vervang dan ook het beeld.
 
-De regelmotor speelt elke stap echt, met één uitzondering: **invloedskaarten** kent hij nog niet. Hun effect wordt met de hand op de stand gezet (`Loper.invloedskaart`), en dat staat er in de stap en in het logboek bij. Zodra de motor ze kent, vervang je die regels door een gewone zet.
+De regelmotor speelt elke stap echt, ook de invloedskaarten. Alleen de beginstand van elk scenario is met de hand gezet.
 
 De teksten onder "Wat het bord moet laten zien" zijn voorstellen, geen besluiten.

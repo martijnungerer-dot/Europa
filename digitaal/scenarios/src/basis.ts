@@ -1,3 +1,4 @@
+import { kaartmoment } from "../../motor/src/invloedskaarten.ts";
 import { Tafel } from "../../motor/src/tafel.ts";
 import { gaVerder } from "../../motor/src/stappen.ts";
 import type { Gebeurtenis, Keuze, Staat, Stap, Vloot, Zet } from "../../motor/src/staat.ts";
@@ -38,7 +39,7 @@ export function zetStand(motor: Motor, zaad: string, { overig, ...vast }: Stand)
   Object.assign(s, { generatie: stand.generatie, ronde: stand.ronde, fase: stand.beurt ? "biedfase" : "statusfase", beurtvolgorde: volgorde, beurt: null, vraag: null, pot: stand.pot, vloten: [] });
   for (const [id, { sporen, ...wens }] of Object.entries(stand.families)) {
     const familie = s.families[id]!;
-    Object.assign(familie, { invloed: 0, legitimiteit: 0, invloedskaarten: 2 }, wens);
+    Object.assign(familie, { invloed: 0, legitimiteit: 0, invloedskaarten: [] }, wens);
     if (sporen) familie.sporen = { G: sporen[0], T: sporen[1], D: sporen[2], I: sporen[3] };
   }
   const inHuis = Object.values(s.families).flatMap((f) => [...f.kaarten, ...f.bezoek.map((b) => b.kaart)]);
@@ -61,7 +62,7 @@ export function zetStand(motor: Motor, zaad: string, { overig, ...vast }: Stand)
   }
   (stand.dokring ?? ["HD-01", "HD-03", "HD-02"]).forEach((kaart, i) => leg(s, i, kaart));
   overig?.(s);
-  const rest: Stap[] = [{ doe: "tijdlijn" }, { doe: "loges" }, { doe: "verval" }, { doe: "lijn-aanvullen" }, { doe: s.ronde < 5 ? "ronde" : "statusfase" }];
+  const rest: Stap[] = [{ doe: "tijdlijn" }, { doe: "loges" }, kaartmoment("verval", volgorde), { doe: "verval" }, { doe: "lijn-aanvullen" }, { doe: s.ronde < 5 ? "ronde" : "statusfase" }];
   const vanaf = stand.beurt ? volgorde.indexOf(stand.beurt) : 0;
   s.stappen = stand.stappen ?? [...volgorde.map((speler, nummer): Stap => ({ doe: "beurt", nummer, speler })).slice(vanaf), ...rest];
   const tafel = new Tafel(s, motor.inhoud);
@@ -136,20 +137,13 @@ export class Loper {
     return this;
   }
 
-  /** De motor kent invloedskaarten nog niet; het effect wordt hier met de hand op de staat gezet. */
-  invloedskaart(speler: string, effect: string, voer: (staat: Staat, tafel: Tafel) => void): this {
-    const s = structuredClone(this.staat);
-    const tafel = new Tafel(s, this.motor.inhoud);
-    s.families[speler]!.invloedskaarten -= 1;
-    tafel.meld("invloedskaart", `${tafel.huis(speler)} speelt een invloedskaart: ${effect} (met de hand nagespeeld)`, speler);
-    voer(s, tafel);
-    // De open vraag opnieuw stellen, met de nieuwe stand.
-    if (s.vraag) {
-      s.vraag = null;
-      gaVerder(tafel);
-    }
-    this.staat = s;
-    this.gebeurtenissen.push(...tafel.gebeurtenissen);
-    return this;
+  /** Speelt een invloedskaart in de eigen beurt, of legt hem klaar voor de volgende actie. */
+  kaart(kaart: string, gebruik: "bord" | "grid"): this {
+    return this.zet({ soort: "invloedskaart", kaart, gebruik });
+  }
+
+  /** Speelt een invloedskaart op het moment dat de motor ernaar vraagt. */
+  speel(speelt: string, doel?: string): this {
+    return this.antwoord((o) => o.find((x) => typeof x === "object" && "speelt" in x && x.speelt === speelt && x.doel === doel));
   }
 }
