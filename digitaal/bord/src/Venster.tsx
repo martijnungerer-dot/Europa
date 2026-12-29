@@ -7,7 +7,7 @@ import { som as voordeel } from "../../motor/src/techniek.ts";
 import { biedtTerug, handelaars, havenruil, haventol, ruilbaar } from "../../motor/src/havenhandel.ts";
 import { incentivebeloning } from "../../motor/src/incentives.ts";
 import type { Conversie, Handelswaar, MogelijkeZet, Vloot, Werkplaats, Zet } from "../../motor/src/index.ts";
-import { Tafel } from "../../motor/src/tafel.ts";
+import { KORTING_VANAF, Tafel } from "../../motor/src/tafel.ts";
 import { wetkaart } from "../../motor/src/wetkaarten.ts";
 import { tegelprijs } from "../../motor/src/wetten.ts";
 import { CATEGORIE, FACTIE, HUIS, inhoud, rijen, SPOORKLEUR } from "./spel.ts";
@@ -346,7 +346,7 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
       tint: SPOORKLEUR[CATEGORIE[kaart.categorie]!.tint],
       inhoud: (
         <>
-          <p className="zacht">{kaart.categorie}{plek > 0 && ` · plek ${plek} van de lijn${plek <= 3 ? ", nog alleen te bekijken" : plek >= 8 ? ", 1 geld korting" : ""}`}</p>
+          <p className="zacht">{kaart.categorie}{plek > 0 && ` · plek ${plek} van de lijn${plek >= KORTING_VANAF ? ", 1 geld korting" : ""}`}</p>
           <Regel kop="Kopen">{rij.prijs} geld, {voorwaarde(kaart.voorwaarde)}</Regel>
           <Regel kop="Effect">{[rij.effect, rij.tokens].filter((x) => x && x !== "—").join(". Tokens: ")}</Regel>
           <Regel kop="Afkopen">{rij.afkoop!.replace(" → ", " geld, je krijgt ")}</Regel>

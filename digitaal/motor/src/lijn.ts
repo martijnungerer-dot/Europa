@@ -62,7 +62,7 @@ export function voerNonKaart(tafel: Tafel, speler: string, { id, laag, naam, eff
   else if (!/^Blanco/.test(effecttekst)) tafel.meldOpen(naam, effecttekst, speler);
 }
 
-/** De kaart op plek 9 valt en doet zijn verval; aanvullen is een aparte stap (§5, §14). */
+/** De kaart op plek 6 valt en doet zijn verval; aanvullen is een aparte stap (§5, §14). */
 export function laatVallen(tafel: Tafel): void {
   const s = tafel.staat;
   const id = s.lijn.pop()!;

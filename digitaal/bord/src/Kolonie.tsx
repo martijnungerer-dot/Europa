@@ -76,7 +76,7 @@ export function Kolonie() {
       <section className="markt">
         <Kop tint="ijs" rechts={`Nog ${zicht.ontwikkelstapel} in de stapel`}>De markt op het ijs — ontwikkelingskaarten</Kop>
         <div className="lijn">
-          {zicht.lijn.map((id, i) => {
+          {zicht.lijn.map((id) => {
             const kaart = inhoud.ontwikkelingskaarten.get(id)!;
             const { tint, icoon } = CATEGORIE[kaart.categorie]!;
             const { prijs } = koopprijs(tafel, spel.kijker, id);
@@ -84,19 +84,19 @@ export function Kolonie() {
             return (
               <button
                 key={id}
-                className={`kaart kader kleurkader ${i < 3 ? "kijk" : "glans"} ${kan.has(id) ? "kan" : ""} sfeer-${tint}`}
+                className={`kaart kader kleurkader glans ${kan.has(id) ? "kan" : ""} sfeer-${tint}`}
                 style={{ ...kleur(SPOORKLEUR[tint]), ...(portret && { background: `url(${portret}) center 22% / cover` }) }}
                 onClick={() => open(id)}
-                title={i < 3 ? `${kaart.naam}: nog alleen bekijken` : `${kaart.naam}${prijs === kaart.prijs ? "" : `, nu ${prijs} geld`}`}
+                title={`${kaart.naam}${prijs === kaart.prijs ? "" : `, nu ${prijs} geld`}`}
               >
                 <Merk plek={id} />
                 <span className="kaartkop">
-                  <Icoon naam={icoon} uitleg={kaart.categorie} maat={i < 3 ? 11 : 13} />
-                  {i >= 3 && <span className="naam">{kaart.naam}</span>}
-                  {i >= 3 && prijs !== kaart.prijs && <s>{kaart.prijs}</s>}
-                  {i >= 3 && <span className="munt" title="Prijs in geld">{prijs}</span>}
+                  <Icoon naam={icoon} uitleg={kaart.categorie} maat={13} />
+                  <span className="naam">{kaart.naam}</span>
+                  {prijs !== kaart.prijs && <s>{kaart.prijs}</s>}
+                  <span className="munt" title="Prijs in geld">{prijs}</span>
                 </span>
-                <span className="kaartvoet">{i < 3 ? <b>{kaart.naam}</b> : voorwaarde(kaart.voorwaarde)}</span>
+                <span className="kaartvoet">{voorwaarde(kaart.voorwaarde)}</span>
               </button>
             );
           })}

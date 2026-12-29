@@ -4,7 +4,7 @@
 
 - 5 eventkaarten worden open op de tijdlijn geplaatst; de volgorde ligt vast voor de hele generatie. GEWIJZIGD (2-11-2026) — was 7. GEWIJZIGD (15-12-2026) — De kaarten komen uit drie fasedecks volgens de tabel in §14; de opbrengst voor de pot groeit van ±14 geld in generatie 1 naar ±23 in generatie 5.
 
-- Alleen bij de spelopzet worden 9 ontwikkelingskaarten open op de ontwikkelingslijn gelegd, op plek 1 t/m 9 (§14). GEWIJZIGD (24-12-2026): daarna blijft de lijn het hele spel liggen; er komt geen nieuwe rij meer per generatie.
+- Alleen bij de spelopzet worden 6 ontwikkelingskaarten open op de ontwikkelingslijn gelegd, op plek 1 t/m 6 (§14; GEWIJZIGD (30-12-2026, Martijn via chat), was 9). GEWIJZIGD (24-12-2026): daarna blijft de lijn het hele spel liggen; er komt geen nieuwe rij meer per generatie.
 
 - Alleen bij de spelopzet: trek willekeurig vijf wetkaarten en leg ze op volgorde onder elkaar, één per generatie. De bovenste ligt open; van de andere zie je de naam, en je mag ze bekijken (§19). GEWIJZIGD (28-12-2026) — was: drie open wetkaarten, vernieuwd na een stemronde.
 
@@ -24,8 +24,8 @@ Zie §6. GEWIJZIGD (31-10-2026) — was 7 rondes met 1 hoofdactie. Aan het einde
 
 1. **Tijdlijn** — de waarde van de actieve eventkaart vloeit in de gemeenschapspot, directe effecten worden uitgevoerd en de tijdlijn schuift één positie op.
 2. **Ingetrokken personages** — wie een personage heeft dat elke ronde geld kost, betaalt dat; dit gaat vanzelf en kost geen actie (§14).
-3. **Verval** — de ontwikkelingskaart op plek 9 valt en doet zijn verval (§14).
-4. **Lijn** — alle ontwikkelingskaarten schuiven op en de lijn wordt vanaf plek 1 aangevuld tot 9.
+3. **Verval** — de ontwikkelingskaart op plek 6 valt en doet zijn verval (§14).
+4. **Lijn** — alle ontwikkelingskaarten schuiven op en de lijn wordt vanaf plek 1 aangevuld tot 6.
 
 **Statusfase — resolutievolgorde**
 

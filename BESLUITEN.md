@@ -2,6 +2,11 @@
 
 Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovenaan. Voorstellen die nog niet zijn bevestigd staan onder "Openstaande voorstellen".
 
+## 2026-12-30
+
+- **De ontwikkelingslijn heeft 6 kaarten in plaats van 9 (TESTBASELINE).** Ze zijn alle 6 te koop; plekken om alleen te bekijken zijn er niet meer. De 3 kaarten die het eerst vallen (plek 4, 5 en 6) kosten 1 geld minder. Er valt nog steeds elke ronde één kaart. Besluit van Martijn via chat. Vervangt de plekken uit het besluit van 24-12-2026. Verwerkt in §5, §6, §7, §9, §11, §14, Bijlage A, B en C en `data/`.
+- **Kaarten aangepast aan de kortere lijn.** Wervingsgolf en Stoelendans gaan over plek 5 en 6. Rekruteringscentrum, Headhunter, Onyx, Onder vier ogen, Ongeluk in de luchtsluis en Technological Prowess mogen elke kaart van de lijn kiezen. Volgt uit het besluit hierboven.
+
 ## 2026-12-29
 
 - **Achterkamertje: je stijgt altijd precies 1 plaats (TESTBASELINE).** Ook naar een lege plaats of die van Livia Castellane. Besluit van Martijn via de keuzepagina. Verwerkt in §14 en `data/invloedseffecten.csv`.
@@ -199,7 +204,7 @@ Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovena
 
 ## Openstaande voorstellen
 
-- Geen.
+- **Predictive Analysis (Datacentrum), voorstel van Claude, 30-12-2026.** De oude tekst ("Je mag ook de kaart op plek 3 kopen") doet niets meer nu alle kaarten te koop zijn. Voorlopig in de regels, de data en de motor: "Personages op plek 1 t/m 3 van de ontwikkelingslijn kosten jou ook 1 geld minder". Wacht op Martijn.
 
 ## Eerdere besluiten
 

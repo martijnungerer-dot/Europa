@@ -123,3 +123,4 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 78 | De tegel naast de Tinkerwerkplaats is verplaatst met Herstructurering (§7, Bijlage C). Schuift de prijs in de werkplaats mee? | Ja, het is dezelfde actie |
 | 79 | Kun je met Herstructurering ook een ondergelopen tegel verplaatsen (§7)? | Ja; hij blijft ondergelopen |
 | 80 | Vanaf wanneer werkt de ability van de Corporatie in de statusfase (§7)? | Vanaf het moment dat je haar wint, tot de beloningen van de volgende factieresolutie |
+| 81 | Wat doet Predictive Analysis (Datacentrum) nu alle kaarten op de lijn te koop zijn (Bijlage A)? | Personages op plek 1 t/m 3 kosten jou ook 1 geld minder |

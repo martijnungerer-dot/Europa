@@ -19,7 +19,8 @@ export interface Doorlopend {
   laag3Bonus?: number;
   werfkorting?: number;
   afkoopkorting?: number;
-  plek3?: number;
+  /** TESTAANNAME: 1 geld korting op plek 1 t/m 3 van de ontwikkelingslijn (README, vraag 81). */
+  lijnkorting?: number;
   naWinst?: number;
   mandaat?: number;
   /** Alleen van gekochte personages, dus voor één generatie (Bijlage C). */
@@ -71,7 +72,7 @@ const TEKSTEN: [RegExp, (getal: number, tweede: number, derde: number) => Werkin
   [/^Fabricator Unit Elke claim van je vloten in laag 3 levert de unieke actiebonus twee keer$/, () => geeft({ laag3Bonus: 1 })],
   [/^Efficiënte Aandrijving (\d) geld korting per aankoop op de Scheepswerf \(permanent\)$/, (n) => geeft({ werfkorting: n })],
   [/^Industriële Extractie Elke claim van je vloten levert (\d) geld extra$/, (n) => geeft({ claimGeld: n })],
-  [/^Predictive Analysis Je mag ook de kaart op plek 3 van de ontwikkelingslijn kopen$/, () => geeft({ plek3: 1 })],
+  [/^Predictive Analysis Personages op plek 1 t\/m 3 van de ontwikkelingslijn kosten jou ook 1 geld minder$/, () => geeft({ lijnkorting: 1 })],
   [/^Onderhandelingsmandaat \+(\d) invloed bij gelijke stand op 1 factie naar keuze per biedfase$/, (n) => geeft({ mandaat: n })],
   [/^Propaganda-array Betaal (\d) geld minder bij afkopen ontwikkelingskaart$/, (n) => geeft({ afkoopkorting: n })],
   [

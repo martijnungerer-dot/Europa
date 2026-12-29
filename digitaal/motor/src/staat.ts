@@ -562,7 +562,7 @@ export interface Staat {
   noodtoestand: boolean;
   tijdlijn: { kaart: string; plaatser: string | null }[];
   eventdecks: Record<string, string[]>;
-  /** lijn[0] is plek 1, lijn[8] is plek 9. */
+  /** lijn[0] is plek 1, lijn[5] is plek 6. */
   lijn: string[];
   ontwikkelstapel: string[];
   aflegstapel: string[];

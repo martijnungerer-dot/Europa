@@ -112,7 +112,7 @@ Categoriekleuren: **Combat** **Economisch** **Manipulatie (concepten)** **Popula
 <td>—</td>
 <td>—</td>
 <td><p>Predictive Analysis</p>
-<p>Je mag ook de kaart op plek 3 van de ontwikkelingslijn kopen</p>
+<p>Personages op plek 1 t/m 3 van de ontwikkelingslijn kosten jou ook 1 geld minder</p>
 <p><em>8 geld</em></p></td>
 </tr>
 <tr class="odd">
@@ -270,7 +270,7 @@ Categoriekleuren: **Combat** **Economisch** **Manipulatie (concepten)** **Popula
 | **Naam**                | **Voorwaarde** | **Systeembreed effect**                                                       | **Persoonlijke winst**                                                                                  |
 |-------------------------|----------------|-------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------|
 | **Onderhoudscorps**     | T ≥ 2          | Verlaag de onderhoudskosten van de gemeenschapspot deze generatie met 4 geld. | Ontvang 2 non-populatietokens naar keuze. Geeft géén bijdragescore of missiepositie.                    |
-| **Rekruteringscentrum** | T ≥ 2          | Leg tot 3 ontwikkelingskaarten van plek 4 t/m 9 van de lijn op de aflegstapel, zonder verval; de lijn schuift door en wordt aangevuld.  | Reserveer 1 kaart van plek 4 t/m 9 van de nieuwe lijn: alleen jij mag deze kopen tot het einde van de generatie, met 2 geld korting. |
+| **Rekruteringscentrum** | T ≥ 2          | Leg tot 3 ontwikkelingskaarten van de lijn op de aflegstapel, zonder verval; de lijn schuift door en wordt aangevuld.  | Reserveer 1 kaart van de nieuwe lijn: alleen jij mag deze kopen tot het einde van de generatie, met 2 geld korting. |
 
 T-toegang hieronder volgt de levels. GEWIJZIGD (27-12-2026, Martijn via chat): de D ≥ 3 op L3- en L4-tegels blijft. Die eis geldt voor het kopen van de tegel en staat los van Reach 3 (T ≥ 6 en D ≥ 4). InterJovian Motion Systems L3 geeft zelf een D-token, zodat een koper met D3 meteen op D4 komt.
 

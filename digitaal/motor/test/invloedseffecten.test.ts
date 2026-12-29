@@ -36,7 +36,7 @@ function eindeBiedfase(vooraf: (s: Staat) => void): Staat {
   s.ronde = 5;
   s.stappen = s.stappen.filter((x) => x.doe !== "ronde").concat({ doe: "statusfase" });
   s.tijdlijn = [];
-  legKaart(s, 9, "OK-smokkelaarsloods");
+  legKaart(s, 6, "OK-smokkelaarsloods");
   s.pot = 80;
   vooraf(s);
   s = naarStatusfase(s);
@@ -184,18 +184,18 @@ test("Noodherstel: 2 geld aan de pot en een tegel van elk level komt terug", () 
 
 test("Onder vier ogen: reserveren met 1 geld korting", () => {
   let s = geef(tafel(), "onder-vier-ogen");
-  legKaart(s, 9, "OK-bergingskapitein");
+  legKaart(s, 6, "OK-bergingskapitein");
   s = antwoord(doe(s, speel("onder-vier-ogen")), "OK-bergingskapitein");
-  assert.deepEqual([f(s).reserveringen, s.lijn.length], [["OK-bergingskapitein"], 9]);
+  assert.deepEqual([f(s).reserveringen, s.lijn.length], [["OK-bergingskapitein"], 6]);
   const na = doe(s, { soort: "koop-kaart", speler: ORSINI, kaart: "OK-bergingskapitein", betaal: "geld" });
   assert.equal(f(s).geld - f(na).geld, 5);
 });
 
 test("Ongeluk in de luchtsluis: 3 geld aan de pot, het personage gaat zonder verval weg", () => {
   const s = geef(tafel(), "ongeluk-in-de-luchtsluis");
-  const kaart = s.lijn[8]!;
+  const kaart = s.lijn[5]!;
   const na = antwoord(doe(s, speel("ongeluk-in-de-luchtsluis")), kaart);
-  assert.deepEqual([f(s).geld - f(na).geld, na.pot - s.pot, na.aflegstapel, na.lijn.length], [3, 3, [kaart], 9]);
+  assert.deepEqual([f(s).geld - f(na).geld, na.pot - s.pot, na.aflegstapel, na.lijn.length], [3, 3, [kaart], 6]);
 });
 
 test("Extra vlucht: eerst de kaart, dan houd je je gewone gridactie over; niet bij een zonnevlam", () => {
@@ -296,11 +296,11 @@ test("Het laatste woord: wisselen met wie naast je staat", () => {
   assert.deepEqual([na.beurtvolgorde[naar], na.beurtvolgorde[plek], na.beurt!.speler], [HALDEN, oud[naar], na.beurtvolgorde[0]]);
 });
 
-test("Stoelendans: het personage van plek 8 valt in plaats van dat op plek 9", () => {
+test("Stoelendans: het personage van plek 5 valt in plaats van dat op plek 6", () => {
   let s = geef(tafel(), "stoelendans", SARRA);
   while (s.beurt && s.beurt.speler !== SARRA) s = pas(s).staat;
-  legKaart(s, 9, "OK-smokkelaarsloods");
-  legKaart(s, 8, "OK-bergingskapitein");
+  legKaart(s, 6, "OK-smokkelaarsloods");
+  legKaart(s, 5, "OK-bergingskapitein");
   s = pas(s).staat;
   s = antwoord(s, keuzes(s, "stoelendans")[0]!);
   assert.ok(s.lijn.includes("OK-smokkelaarsloods") && !s.lijn.includes("OK-bergingskapitein"));
@@ -494,7 +494,7 @@ test("Asiel onder het ijs: rood verval kopen voor 1 P; het verval gaat niet door
     vooraf(s);
     while (s.beurt!.speler !== SARRA) s = pas(s).staat;
     const rood = [...inhoud.ontwikkelingskaarten.values()].find((k) => k.kleur === "rood" && k.zoekt === "G vooraan" && k.opbrengst && Object.keys(k.voorwaarde).length === 0)!;
-    legKaart(s, 9, rood.id);
+    legKaart(s, 6, rood.id);
     return { s: pas(s).staat, kaart: rood.id };
   };
   const { s, kaart } = valt();
@@ -510,7 +510,7 @@ test("Asiel onder het ijs: ook als het personage wordt doorgegeven; geld op de k
   f(s).sporen.G = 3;
   geef(s, "asiel-onder-het-ijs", HALDEN);
   while (s.beurt!.speler !== SARRA) s = pas(s).staat;
-  legKaart(s, 9, "OK-handelsraad-lid");
+  legKaart(s, 6, "OK-handelsraad-lid");
   s = pas(s).staat;
   s = antwoord(s, "doorgeven");
   assert.deepEqual([s.vraag!.soort, s.vraag!.speler], ["bezoek", HALDEN]);
@@ -541,9 +541,9 @@ test("Achterkamerpolitiek: zelfde effect als Onderonsje, voor 5 geld", () => {
   assert.deepEqual([f(s).onderonsje, f(s).geld], [true, 45]);
 });
 
-test("Headhunter: reserveer een kaart van plek 4 t/m 9, 2 geld goedkoper", () => {
+test("Headhunter: reserveer een kaart van de lijn, 2 geld goedkoper", () => {
   let s = versneller("de-grote-rekrutering", 0);
-  assert.deepEqual([s.vraag!.soort, s.vraag!.opties], ["reserveer", s.lijn.slice(3)]);
+  assert.deepEqual([s.vraag!.soort, s.vraag!.opties], ["reserveer", s.lijn]);
   const kaart = s.lijn[4]!;
   s = extra(antwoord(s, kaart));
   Object.assign(f(s), { geld: inhoud.ontwikkelingskaarten.get(kaart)!.prijs - 2, legitimiteit: 9, sporen: { G: 9, T: 9, D: 9, I: 9 } });

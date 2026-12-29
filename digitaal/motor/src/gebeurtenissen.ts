@@ -84,10 +84,10 @@ const EFFECTEN: Record<string, (tafel: Tafel, naam: string) => void> = {
   "Iedere speler die deze generatie al aan de missiekaart heeft bijgedragen (links of rechts), ontvangt 1 geld van de bank.": perFamilie((tafel, speler, naam) => {
     if (tafel.staat.missie.links.includes(speler) || tafel.familie(speler).versnellers > 0) tafel.geef(speler, [{ soort: "geld", aantal: 1 }], naam);
   }),
-  "Leg de kaarten op plek 8 en 9 van de ontwikkelingslijn op de aflegstapel, zonder verval. De lijn schuift door en wordt aangevuld. Daarna valt aan het einde van de ronde gewoon de kaart op plek 9.": (tafel) => {
+  "Leg de kaarten op plek 5 en 6 van de ontwikkelingslijn op de aflegstapel, zonder verval. De lijn schuift door en wordt aangevuld. Daarna valt aan het einde van de ronde gewoon de kaart op plek 6.": (tafel) => {
     // Als restkaart vervalt een effect op de ontwikkelingslijn (§14, Restkaarten).
     if (tafel.staat.fase !== "biedfase") return;
-    tafel.staat.aflegstapel.push(...tafel.staat.lijn.splice(7, 2));
+    tafel.staat.aflegstapel.push(...tafel.staat.lijn.splice(4, 2));
     tafel.vulLijnAan();
   },
   "Draai de bovenste kaart van het laag-2-deck open en leg hem terug bovenop het deck. Wie daar als eerste ontdekt, weet wat er ligt.": toonBovenste(2),
