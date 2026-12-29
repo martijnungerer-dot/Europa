@@ -1,4 +1,4 @@
-import type { Inhoud, Voorwaarde } from "./inhoud.ts";
+import type { Bordeffect, Inhoud, Voorwaarde } from "./inhoud.ts";
 import { SPOREN, type Baat, type Spoor } from "./opbrengst.ts";
 import type { Familie, Gebeurtenis, Staat, Stap, Vraag } from "./staat.ts";
 import { Toeval } from "./toeval.ts";
@@ -12,6 +12,9 @@ export const TOP: Record<Spoor, number> = { G: 9, T: 9, D: 10, I: 10 };
 export class Regelfout extends Error {}
 
 /** De werktafel tijdens één zet: de nieuwe staat plus wat er gebeurde. */
+/** Zo staat het familiebord bij `gebruikt`, en zo heet het in een keuze. */
+export const BORD = "familiebord";
+
 export class Tafel {
   readonly staat: Staat;
   readonly inhoud: Inhoud;
@@ -158,6 +161,16 @@ export class Tafel {
   /** Nieuwe kaarten komen op plek 1; alles schuift op (§14). */
   vulLijnAan(): void {
     while (this.staat.lijn.length < LIJN) this.staat.lijn.unshift(this.trekKaart());
+  }
+
+  /** Heeft deze familie dit eenmalige effect van haar bord nog (§4)? */
+  bordOver(speler: string, effect: Bordeffect): boolean {
+    return this.inhoud.families.find((f) => f.id === speler)!.eenmalig === effect && !this.familie(speler).gebruikt.includes(BORD);
+  }
+
+  gebruikBord(speler: string): void {
+    this.familie(speler).gebruikt.push(BORD);
+    this.meld("familiebord", `${this.huis(speler)} gebruikt het eenmalige effect van het familiebord`, speler);
   }
 
   actieveLevels(): number {

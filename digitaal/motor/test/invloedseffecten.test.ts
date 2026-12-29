@@ -470,3 +470,50 @@ test("Asiel onder het ijs: rood verval kopen voor 1 P; het verval gaat niet door
   assert.equal(f(antwoord(s, "pas")).bezoek[0]!.kaart, kaart);
   assert.notEqual(valt((x) => void (f(x).P = 0)).s.vraag?.soort, "bezoek");
 });
+
+// ---------------------------------------------------------------- versnellers met hetzelfde effect
+const extra = (s: Staat): Staat => {
+  s.beurt!.hoofdacties = 1;
+  return s;
+};
+const versneller = (missie: string, nummer: number, vooraf: (s: Staat) => void = () => {}): Staat => {
+  const s = tafel();
+  s.missie.id = `MI-${missie}`;
+  vooraf(s);
+  return doe(s, { soort: "missie-rechts", speler: ORSINI, versneller: nummer });
+};
+test("Bijlage B: de motor kent alle 16 versnellers", () => {
+  assert.deepEqual(inhoud.missies.flatMap((m) => m.versnellers).filter((v) => !v.opbrengst && !v.stap).map((v) => v.naam), []);
+});
+
+test("Achterkamerpolitiek: zelfde effect als Onderonsje, voor 5 geld", () => {
+  const s = versneller("het-congres-van-europa", 1);
+  assert.deepEqual([f(s).onderonsje, f(s).geld], [true, 45]);
+});
+
+test("Headhunter: reserveer een kaart van plek 4 t/m 9, 2 geld goedkoper", () => {
+  let s = versneller("de-grote-rekrutering", 0);
+  assert.deepEqual([s.vraag!.soort, s.vraag!.opties], ["reserveer", s.lijn.slice(3)]);
+  const kaart = s.lijn[4]!;
+  s = extra(antwoord(s, kaart));
+  Object.assign(f(s), { geld: inhoud.ontwikkelingskaarten.get(kaart)!.prijs - 2, legitimiteit: 9, sporen: { G: 9, T: 9, D: 9, I: 9 } });
+  assert.ok(!/geld/.test(reden(s, { soort: "koop-kaart", speler: ORSINI, kaart, betaal: "geld" }) ?? ""));
+});
+
+test("Talentscout: alleen jij ziet de bovenste 3 kaarten en je legt ze in je eigen volgorde terug", () => {
+  let s = versneller("de-grote-rekrutering", 1);
+  const [een, twee, drie, vier] = s.ontwikkelstapel as [string, string, string, string];
+  assert.deepEqual([s.vraag!.geheim, s.vraag!.opties], [true, [een, twee, drie]]);
+  s = antwoord(s, drie);
+  assert.deepEqual(s.vraag!.opties, [een, twee]);
+  s = antwoord(s, een);
+  assert.deepEqual([s.vraag, s.ontwikkelstapel.slice(0, 4)], [null, [drie, een, twee, vier]]);
+});
+
+test("Talentscout: liggen er minder dan 3 kaarten, dan komt de geschudde aflegstapel eronder", () => {
+  const s = versneller("de-grote-rekrutering", 1, (x) => {
+    x.aflegstapel = x.ontwikkelstapel.splice(2);
+  });
+  assert.equal(s.vraag!.opties.length, 3);
+  assert.deepEqual(s.aflegstapel, []);
+});

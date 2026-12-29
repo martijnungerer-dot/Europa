@@ -328,6 +328,8 @@ export interface Familie {
   ingezien: { factie: string; biedingen: { familie: string; munten: Munt[] }[] }[];
   /** Wint deze generatie elke gelijke stand bij de facties. */
   onderonsje: boolean;
+  /** De factie waar het familiebord van Huis Lindqvist de gelijke stand beslist. */
+  gelijkstand: string | null;
   /** De ultieme Incentive is deze generatie al geplaatst. */
   ultiem: boolean;
 }
@@ -363,6 +365,9 @@ export type Stap =
   | { doe: "beschermen"; wachtend: string[]; aangewezen: string[] }
   | { doe: "pot-herstel"; posities: string[]; beurt: number }
   | { doe: "aanschaf"; beurt: number; passen: number; gekocht: Record<string, number> }
+  /** Huis Halden kiest of haar bord de prijs van deze tegel 2 geld lager maakt. */
+  | { doe: "bordkorting"; speler: string; tegel: string; beurt: number; gekocht: Record<string, number> }
+  | { doe: "gelijke-stand"; speler: string }
   | { doe: "pot-bouwt" }
   /** `nu` is de stem waar de eerste van `wachtend` mee bezig is. */
   | { doe: "stem"; wachtend: string[]; stemmen: Record<string, Stem>; nu: Partial<Stem> }
@@ -378,7 +383,9 @@ export type Stap =
   | { doe: "scheur"; aantal: number; gekozen: string[] }
   | { doe: "redden"; tegel: string; nodig: number; wachtend: string[] }
   | { doe: "gratis-herstel"; aantal: number }
-  | { doe: "bouwploeg" | "agendazetter" | "havenrechten" | "loodsen" | "missie-tegel" | "missie-haven"; speler: string }
+  | { doe: "bouwploeg" | "agendazetter" | "havenrechten" | "loodsen" | "missie-tegel" | "missie-haven" | "achterkamer"; speler: string }
+  /** `gelegd`: de kaarten die al op volgorde liggen, de bovenste eerst. */
+  | { doe: "talentscout"; speler: string; gelegd?: string[] }
   /** `samen`: er lag al een eigen vloot, dus een Safe Haven geeft geen extra hoofdactie. */
   | ({ doe: "aankomst"; samen?: boolean } & Reis)
   | ({ doe: "uitwijk" } & Reis)

@@ -68,6 +68,7 @@ export function nieuweFamilie(id: string): Familie {
     afgeluisterd: null,
     ingezien: [],
     onderonsje: false,
+    gelijkstand: null,
     ultiem: false,
   };
 }

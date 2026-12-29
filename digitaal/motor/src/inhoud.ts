@@ -49,7 +49,7 @@ export interface Event {
   plaatser: Baat[] | null;
 }
 
-export type Versnellerstap = "bouwploeg" | "havenrechten" | "loodsen" | "agendazetter";
+export type Versnellerstap = "bouwploeg" | "havenrechten" | "loodsen" | "agendazetter" | "achterkamer" | "reserveer" | "talentscout";
 
 export interface Versneller {
   naam: string;
@@ -75,15 +75,14 @@ export interface Missie {
   resultaat: "missie-tegel" | "missie-haven" | null;
 }
 
+export type Bordeffect = "ruil" | "aanschafkorting" | "snelheid" | "gelijke-stand" | "stemkracht";
 export interface Familiebord {
   id: string;
   naam: string;
   starttekst: string;
   startbonus: Baat[] | null;
-  /** Eén keer per spel +1 snelheid bij een gridactie. */
-  snelheid: boolean;
-  /** Eén keer per spel +1 stemkracht bij een wetstemming. */
-  stemkracht: boolean;
+  /** Wat het bord één keer per spel doet. */
+  eenmalig: Bordeffect | null;
 }
 
 export type Richting = "N" | "NO" | "O" | "ZO" | "Z" | "ZW" | "W" | "NW";
@@ -261,12 +260,24 @@ function leesEvent(rij: Rij): Event {
   };
 }
 
+/** De eenmalige effecten van de familieborden (§4), letterlijk uit `data/`. */
+const BORDEFFECT: Record<string, Bordeffect> = {
+  "Eén keer per spel: doe een ruil met de pot zonder dat het je ruilactie van die biedfase kost.": "ruil",
+  "Eén keer per spel: 2 geld korting op een persoonlijke infrastructuuraanschaf in statusfase stap 7a.": "aanschafkorting",
+  "Eén keer per spel: één gridactie geeft je vloot +1 snelheid.": "snelheid",
+  "Eén keer per spel: win één gelijke stand bij de factieresolutie (na kaarteffecten, vóór de invloedsvergelijking).": "gelijke-stand",
+  "Eén keer per spel: +1 stemkracht bij één wetstemming.": "stemkracht",
+};
+
 /** Versnellers en resultaten die niet als opbrengst te lezen zijn, letterlijk uit `data/`. */
 const VERSNELLERSTAP: Record<string, Versnellerstap> = {
   "koop direct een infrastructuurtegel volgens de gewone regels": "bouwploeg",
   "leg een marker op een Safe Haven; komt daar deze generatie een vloot van een ander aan, dan krijg jij 2 geld van de bank": "havenrechten",
   "één van je vloten heeft deze generatie +1 snelheid": "loodsen",
   "+1 invloedontwikkelingstoken en +1 stemkracht bij de eerstvolgende wetstemming in deze generatie": "agendazetter",
+  "win deze generatie alle gelijke standen bij de factieresolutie": "achterkamer",
+  "reserveer 1 kaart van plek 4 t/m 9 van de ontwikkelingslijn; alleen jij mag deze kopen tot einde generatie, met 2 geld korting": "reserveer",
+  "bekijk de bovenste 3 kaarten van de ontwikkelingsstapel en leg ze terug in zelfgekozen volgorde": "talentscout",
 };
 const MISSIERESULTAAT: Record<string, "missie-tegel" | "missie-haven"> = {
   "De eerste bijdrager legt een P-tegel naar keuze op het bord, van hooguit level 3 en niet hoger dan de generatie. Geen tokens.": "missie-tegel",
@@ -373,8 +384,7 @@ export function laadInhoud(bestanden: Record<string, string>): Inhoud {
       naam: r.naam!,
       starttekst: r.startbonus!,
       startbonus: leesOpbrengst(r.startbonus!.replace(/ \(start [^)]*\)$/, "")),
-      snelheid: /één gridactie geeft je vloot \+1 snelheid/.test(r.eenmalig_effect!),
-      stemkracht: /\+1 stemkracht bij één wetstemming/.test(r.eenmalig_effect!),
+      eenmalig: BORDEFFECT[r.eenmalig_effect!] ?? null,
     })),
     hemellichamen: opId(rijen("hemellichamen.csv").map(leesHemellichaam)),
     invloedskaarten: opId(rijen("invloedskaarten.csv").map(leesInvloedskaart)),

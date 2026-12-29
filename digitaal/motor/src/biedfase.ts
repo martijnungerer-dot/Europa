@@ -154,7 +154,7 @@ export const kanBewegen = (tafel: Tafel): boolean => {
 };
 const VLUCHT = "IE-extra-vlucht";
 const moetOpenBieden = (tafel: Tafel, speler: string) => wachtend(tafel, speler, "bod-open").length > 0;
-const heeftSnelheidsbord = (tafel: Tafel, speler: string) => tafel.inhoud.families.find((f) => f.id === speler)!.snelheid;
+const heeftSnelheidsbord = (tafel: Tafel, speler: string) => tafel.inhoud.families.find((f) => f.id === speler)!.eenmalig === "snelheid";
 
 function deelverzamelingen<T>(lijst: T[]): T[][] {
   return lijst.reduce<T[][]>((uit, x) => [...uit, ...uit.map((deel) => [...deel, x])], [[]]);
@@ -455,7 +455,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     weiger(tafel, { speler, conversies }) {
       const familie = tafel.familie(speler);
       const maximum = 1 + voordeel(tafel, speler, "ruilacties");
-      if (familie.ruilacties >= maximum) return `Ruilen met de pot mag ${maximum === 1 ? "één" : maximum} keer per biedfase`;
+      if (familie.ruilacties >= maximum && !tafel.bordOver(speler, "ruil")) return `Ruilen met de pot mag ${maximum === 1 ? "één" : maximum} keer per biedfase`;
       if (!Array.isArray(conversies) || conversies.length < 1 || conversies.length > 3) return "Een ruilactie heeft 1 tot en met 3 conversies";
       if (!conversies.every((c) => CONVERSIES.includes(c))) return "Onbekende ruil";
       const koersen = conversies.map((c) => KOERSEN[c]);
@@ -477,7 +477,9 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
         familie.invloed += KOERSEN[c].invloed;
         tafel.staat.pot -= KOERSEN[c].geld;
       }
-      familie.ruilacties += 1;
+      // Het bord van Huis Orsini gaat pas open als de gewone ruilactie op is (§4).
+      if (familie.ruilacties < 1 + voordeel(tafel, speler, "ruilacties")) familie.ruilacties += 1;
+      else tafel.gebruikBord(speler);
       tafel.meld("ruil", `${tafel.huis(speler)} ruilt met de pot: ${conversies.join(", ")}`, speler);
     },
   },
