@@ -1,6 +1,6 @@
 import type { Bordeffect, Inhoud, Voorwaarde } from "./inhoud.ts";
 import { SPOREN, type Baat, type Spoor } from "./opbrengst.ts";
-import type { Familie, Gebeurtenis, Staat, Stap, Vraag } from "./staat.ts";
+import type { Familie, Gebeurtenis, Staat, Stap, Vraag, Werkplaats } from "./staat.ts";
 import { Toeval } from "./toeval.ts";
 
 export const RONDES = 5;
@@ -11,10 +11,10 @@ export const TOP: Record<Spoor, number> = { G: 9, T: 9, D: 10, I: 10 };
 
 export class Regelfout extends Error {}
 
-/** De werktafel tijdens één zet: de nieuwe staat plus wat er gebeurde. */
 /** Zo staat het familiebord bij `gebruikt`, en zo heet het in een keuze. */
 export const BORD = "familiebord";
 
+/** De werktafel tijdens één zet: de nieuwe staat plus wat er gebeurde. */
 export class Tafel {
   readonly staat: Staat;
   readonly inhoud: Inhoud;
@@ -24,6 +24,8 @@ export class Tafel {
   vrijeTegel: string | null = null;
   /** Een tegel gebruiken kost nu geen P. */
   zonderP = false;
+  /** De activatie gebeurt in deze werkplaats, met haar eigen gebruik per biedfase en 1 geld korting. */
+  werkplaats: Werkplaats | null = null;
 
   constructor(staat: Staat, inhoud: Inhoud) {
     this.staat = staat;

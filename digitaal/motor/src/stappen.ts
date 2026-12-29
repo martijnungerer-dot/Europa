@@ -1,7 +1,7 @@
 import { BORDKORTING, bouw, koopbareTegels, koopTegel, koopTussendoor, MAX_AANSCHAF, plekVrij } from "./aanschaf.ts";
 import { barometerdrempel, gebruikTegel, haalVanLijn, tegelzetten, vpOpPositie } from "./biedfase.ts";
 import { bordplekken, heeftEenWinst, ruimBordOp } from "./bordpersonages.ts";
-import { beloon, bepaalRangorde, bieders, gelijkeStanden, kiesBeloning, plaatsen, schuifMarkerOp } from "./facties.ts";
+import { beloon, bepaalRangorde, bieders, geefAbility, gelijkeStanden, kiesBeloning, plaatsen, schuifMarkerOp } from "./facties.ts";
 import { betaalLoges, laatVallen, neemBezoek } from "./lijn.ts";
 import { herstelSchepen, zet, resetVloten, RUIMTESTAPPEN, sluisdoelen, vlootsnelheid } from "./deepspace.ts";
 import { neemSchip, vlotenVan, vlootVan } from "./grid.ts";
@@ -10,7 +10,7 @@ import { HEMELSTAPPEN } from "./hemel.ts";
 import { INVLOEDSTAPPEN, kaartmoment } from "./invloedskaarten.ts";
 import { kanPlaatsen, vervul } from "./incentives.ts";
 import {
-  draaiOm, draaiTerug, gratisTechniek, laatGridactieVervallen, legBovenste, neemOp, tapbaar, verbruik, wachtend,
+  draaiOm, draaiTerug, gratisTechniek, laatGridactieVervallen, legBovenste, neemOp, tapbaar, tinkerplekken, verbruik, wachtend,
 } from "./personages.ts";
 import type { Boete, Spoor } from "./opbrengst.ts";
 import { SPOREN } from "./opbrengst.ts";
@@ -94,7 +94,9 @@ function noodposities(tafel: Tafel): string[] {
     const volgende = kandidaten.find((id) => !posities.includes(id));
     if (volgende) posities.push(volgende);
   }
-  return posities;
+  // Crisismanager Dahl gaat voor; de rest schuift op en er blijven er hooguit drie (§13).
+  const dahl = beurtvolgorde.find((id) => som(tafel, id, "eerstInNood") > 0);
+  return dahl ? [dahl, ...posities.filter((id) => id !== dahl)].slice(0, criteria.length) : posities;
 }
 
 // TESTAANNAME: een tegel van Bouwploeg kan dezelfde generatie al onderlopen (README, vraag 46).
@@ -326,7 +328,30 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
         ...alsTweede.filter((x) => x.factie === factie).map(({ speler }): Stap => ({ doe: "beloon", speler, factie, plaats: 2 })),
         ...rangorde[factie]!.flatMap((speler, i): Stap[] => (speler ? [{ doe: "beloon", speler, factie, plaats: i + 1 }] : [])),
         { doe: "bestuurswet", factie } as const,
-      ]), { doe: "wet-bovenaan" });
+      ]), ...tafel.staat.beurtvolgorde.map((speler): Stap => ({
+        doe: "basis-ability",
+        speler,
+        geplaatst: tafel.inhoud.facties.map((f) => f.id).filter((id) => rangorde[id]!.includes(speler) || alsTweede.some((x) => x.speler === speler && x.factie === id)),
+      })), { doe: "wet-bovenaan" });
+    },
+  },
+  /** Consul Baret, ook bij een factie waar je niet op staat (§7). Na generatie 5 komt er geen biedfase meer. */
+  "basis-ability": {
+    voer(tafel, { speler, geplaatst }) {
+      const opties = tafel.inhoud.facties.map((f) => f.id).filter((id) => !geplaatst.includes(id));
+      if (tapbaar(tafel, speler, "basis-ability").length === 0 || opties.length === 0 || tafel.staat.generatie === GENERATIES) return;
+      return { speler, tekst: "Van welke factie krijg je de basis ability?", opties };
+    },
+    antwoord(tafel, { speler }, keuze) {
+      draaiOm(tafel, speler, tapbaar(tafel, speler, "basis-ability")[0]!);
+      geefAbility(tafel, speler, keuze as string);
+    },
+  },
+  tinkerplek: {
+    voer: (tafel, { speler }) => ({ speler, tekst: "Naast welke tegel leg je de Tinkerwerkplaats?", opties: tinkerplekken(tafel) }),
+    antwoord(tafel, { speler }, keuze) {
+      tafel.staat.werkplaatsen.push({ soort: "tinkerwerkplaats", eigenaar: speler, tegel: keuze as string });
+      tafel.meld("werkplaats", `${tafel.huis(speler)} legt de Tinkerwerkplaats naast ${tafel.tegel(keuze as string).naam}`, speler);
     },
   },
   /** Livia Castellane: +2 op je totaalbod bij een factie waar je 1e, 2e of 3e staat. */
@@ -415,7 +440,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
     voer(tafel) {
       for (const familie of Object.values(tafel.staat.families)) {
         tafel.staat.aflegstapel.push(...familie.kaarten, ...familie.reserveringen);
-        Object.assign(familie, { kaarten: [], getapt: [], reserveringen: [], reservekorting: {} });
+        Object.assign(familie, { kaarten: [], getapt: [], reserveringen: [], reservekorting: {}, speculatie: 0 });
       }
     },
   },
@@ -676,6 +701,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
           ingezien: [],
           onderonsje: false,
           gelijkstand: null,
+          hemelvondst: false,
           ultiem: false,
           mandaat: null,
           bodbonus: null,
@@ -688,6 +714,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       s.beschermd = [];
       s.tegels = s.tegels.map(({ id, actief, koper }) => ({ id, actief, ...(koper !== undefined && { koper }) }));
       s.bezet = {};
+      s.markt = null;
       s.onderhoudsverlaging = 0;
       s.populatieGratis = false;
       s.snelheid = 0;

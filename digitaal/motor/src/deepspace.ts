@@ -462,6 +462,7 @@ function claimLaag(tafel: Tafel, plek: number): void {
     s.pot += 1;
     return tafel.meld("bezetting", `${tafel.huis(speler)} houdt ${kaart.naam} bezet: ${geld} geld en ${kaart.vp} VP; de pot krijgt 1 geld`, speler);
   }
+  if (kaart.soort === "hemellichaam") familie.hemelvondst = true;
   const vp = (vak.ingenomen.includes(speler) ? 0 : kaart.vp) + (vak.verkend === speler ? 1 : 0);
   if (!vak.ingenomen.includes(speler)) vak.ingenomen.push(speler);
   if (vak.verkend === speler) vak.verkend = null;
@@ -511,6 +512,7 @@ export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
       const kaart = tafel.inhoud.hemellichamen.get(uitHand?.kaart ?? s.laagdecks[laagVan(vak!) as 2 | 3].shift()!)!;
       tafel.onthuld = true;
       tafel.meld("ontdekking", `${tafel.huis(speler)} ontdekt ${kaart.naam}`, speler);
+      if (kaart.soort === "hemellichaam") familie.hemelvondst = true;
       if (kaart.soort !== "non-kaart") {
         return tafel.eerst({ doe: "leg-kaart", speler, vak: vak!, vloot: id, kaart: kaart.id, verkend: uitHand?.vp ? speler : null });
       }

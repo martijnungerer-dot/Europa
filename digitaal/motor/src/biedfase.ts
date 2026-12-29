@@ -6,9 +6,9 @@ import {
 } from "./grid.ts";
 import { incentivezetten, magOpenBieden, plaatsIncentive, vervul, weigerIncentive } from "./incentives.ts";
 import { afkoopkorting, gebruikAbility, gebruikKlaar, heeftAbility, kaartzetten, klaarliggend, speelKaart, weigerKaart } from "./invloedskaarten.ts";
-import { activeringsprijs, betaalActivering, draaiOm, koopeffect, tapbaar, verbruik, wachtend } from "./personages.ts";
+import { activeringsprijs, betaalActivering, draaiOm, koopeffect, tapbaar, verbruik, wachtend, WERKPLAATSNAAM } from "./personages.ts";
 import { gebruikPTegel, isPTegel, weigerPTegel } from "./ptegels.ts";
-import type { Bod, Conversie, MogelijkeZet, Scheepstype, Schip, Tegelgebruik, Tussenstop, Vloot, Zet } from "./staat.ts";
+import type { Bod, Conversie, MogelijkeZet, Scheepstype, Schip, Tegelgebruik, Tussenstop, Tweelingplaats, Vloot, Werkplaats, Zet } from "./staat.ts";
 import { Regelfout, type Tafel } from "./tafel.ts";
 import { arbeid, kolonistprijs, missietoeslag, techniekprijs, technischeT, wetNaActivering, wetNaBijdrage, wetNaTechniek } from "./wetten.ts";
 import { alleSchepen, eigenSchepen, ficheVan, legFiche, LEVELDREMPEL, som as voordeel, subactierecht, VERDEDIGINGSWERK, voorraad, type Techniek } from "./techniek.ts";
@@ -112,6 +112,18 @@ const KOERSEN: Record<Conversie, { geld: number; materialen: number; invloed: nu
   "invloed-voor-geld": { geld: 2, materialen: 0, invloed: -1 },
   "invloed-voor-materiaal": { geld: 0, materialen: 1, invloed: -1 },
 };
+/** Voor Monopolist Vance rekent de pot geen marge (Bijlage C). */
+const MARGEVRIJ: typeof KOERSEN = {
+  ...KOERSEN,
+  "materiaal-kopen": { geld: -2, materialen: 1, invloed: 0 },
+  "invloed-voor-geld": { geld: 3, materialen: 0, invloed: -1 },
+};
+export const ruilkoersen = (tafel: Tafel, speler: string) => (voordeel(tafel, speler, "margevrij") > 0 ? MARGEVRIJ : KOERSEN);
+/** Marktspeculant: wat de pot per materiaal betaalt. */
+const SPECULATIEPRIJS = 3;
+const MARKTPRIJS = 2;
+const KOERIERSLOON = 2;
+const KOERIER = "koeriersdienst";
 const CONVERSIES = Object.keys(KOERSEN) as Conversie[];
 const RUILEN = [1, 2, 3].flatMap((aantal) => meervoud(CONVERSIES, aantal));
 
@@ -233,6 +245,50 @@ function legBod(tafel: Tafel, speler: string, bod: Bod): void {
   tafel.meld("bod", `${tafel.huis(speler)} biedt ${munt} geld op een geheime factie`, speler);
   tafel.fluister("eigen-bod", `Je biedt ${munt} geld op ${tafel.factie(factie)}`, speler);
 }
+
+const tegelVan = (tafel: Tafel, zet: Tegelgebruik) =>
+  zet.soort === "p-tegel" ? zet.tegel : zet.soort === "scheepswerf" ? WERF : tafel.inhoud.techniek.get(zet.techniek)?.tegel;
+/** De tegel waar je in deze werkplaats hetzelfde kunt doen. */
+const tweeling = (w: Werkplaats) => (w.soort === "tinkerwerkplaats" ? w.tegel : w.soort === "vashti-fabriek" ? WERF : null);
+
+/**
+ * Dezelfde handeling, maar dan ook in de Vashti Fabriek of de Tinkerwerkplaats (Bijlage C).
+ * TESTAANNAME: is de tegel naast de Tinkerwerkplaats dicht of ondergelopen, dan de werkplaats ook (README, vraag 66).
+ */
+function inWerkplaats<Z extends Tegelgebruik>(handeling: Handeling<Z>): Handeling<Z> {
+  const zoek = (tafel: Tafel, zet: Z) => tafel.staat.werkplaatsen.find((w) => w.soort === zet.werkplaats && tweeling(w) === tegelVan(tafel, zet)) ?? null;
+  const met = <T>(tafel: Tafel, zet: Z, wat: () => T): T => {
+    tafel.werkplaats = zet.werkplaats ? zoek(tafel, zet) : null;
+    try {
+      return wat();
+    } finally {
+      tafel.werkplaats = null;
+    }
+  };
+  return {
+    ...handeling,
+    kandidaten(tafel, speler) {
+      const zetten = handeling.kandidaten(tafel, speler);
+      const extra = tafel.staat.werkplaatsen.filter(tweeling).flatMap((w) =>
+        zetten
+          .filter((zet) => tegelVan(tafel, zet) === tweeling(w) && (w.soort !== "vashti-fabriek" || (zet.soort === "scheepswerf" && zet.koop.length > 0 && zet.terug.length === 0)))
+          .map((zet) => ({ ...zet, werkplaats: w.soort as Tweelingplaats })),
+      );
+      return [...zetten, ...extra];
+    },
+    weiger: (tafel, zet) => (zet.werkplaats && !zoek(tafel, zet) ? "Deze werkplaats ligt hier niet" : met(tafel, zet, () => handeling.weiger(tafel, zet))),
+    voer(tafel, zet) {
+      const werkplaats = zet.werkplaats ? zoek(tafel, zet) : null;
+      met(tafel, zet, () => handeling.voer(tafel, zet));
+      const activeert = zet.soort !== "scheepswerf" || zet.koop.length + (zet.werken ?? 0) > 0;
+      if (werkplaats && werkplaats.eigenaar !== zet.speler && activeert) {
+        tafel.geef(werkplaats.eigenaar, [{ soort: "geld", aantal: WERKPLAATSLOON }], WERKPLAATSNAAM[werkplaats.soort]);
+      }
+    },
+  };
+}
+/** Wat de eigenaar van de bank krijgt als een ander in zijn werkplaats activeert. */
+const WERKPLAATSLOON = 1;
 
 const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
   bied: {
@@ -456,9 +512,9 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       const familie = tafel.familie(speler);
       const maximum = 1 + voordeel(tafel, speler, "ruilacties");
       if (familie.ruilacties >= maximum && !tafel.bordOver(speler, "ruil")) return `Ruilen met de pot mag ${maximum === 1 ? "één" : maximum} keer per biedfase`;
-      if (!Array.isArray(conversies) || conversies.length < 1 || conversies.length > 3) return "Een ruilactie heeft 1 tot en met 3 conversies";
+      if (!Array.isArray(conversies) || conversies.length < 1 || (conversies.length > 3 && voordeel(tafel, speler, "margevrij") === 0)) return "Een ruilactie heeft 1 tot en met 3 conversies";
       if (!conversies.every((c) => CONVERSIES.includes(c))) return "Onbekende ruil";
-      const koersen = conversies.map((c) => KOERSEN[c]);
+      const koersen = conversies.map((c) => ruilkoersen(tafel, speler)[c]);
       const kosten = (wat: "geld" | "materialen" | "invloed") => som(koersen.map((k) => Math.max(0, -k[wat])));
       const uitPot = som(koersen.map((k) => Math.max(0, k.geld)));
       return (
@@ -472,15 +528,82 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     voer(tafel, { speler, conversies }) {
       const familie = tafel.familie(speler);
       for (const c of conversies) {
-        familie.geld += KOERSEN[c].geld;
-        familie.materialen += KOERSEN[c].materialen;
-        familie.invloed += KOERSEN[c].invloed;
-        tafel.staat.pot -= KOERSEN[c].geld;
+        const koers = ruilkoersen(tafel, speler)[c];
+        familie.geld += koers.geld;
+        familie.materialen += koers.materialen;
+        familie.invloed += koers.invloed;
+        tafel.staat.pot -= koers.geld;
       }
       // Het bord van Huis Orsini gaat pas open als de gewone ruilactie op is (§4).
       if (familie.ruilacties < 1 + voordeel(tafel, speler, "ruilacties")) familie.ruilacties += 1;
       else tafel.gebruikBord(speler);
       tafel.meld("ruil", `${tafel.huis(speler)} ruilt met de pot: ${conversies.join(", ")}`, speler);
+    },
+  },
+
+  /** Marktspeculant. */
+  speculeer: {
+    paragraaf: "§14",
+    kost: () => null,
+    kandidaten: (tafel, speler) => Array.from({ length: tafel.familie(speler).speculatie }, (_, i) => ({ soort: "speculeer", speler, aantal: i + 1 })),
+    weiger(tafel, { speler, aantal }) {
+      const { speculatie, materialen } = tafel.familie(speler);
+      if (speculatie === 0) return "Dit kan alleen met de Marktspeculant, voor hooguit 3 materialen";
+      if (!Number.isInteger(aantal) || aantal < 1 || aantal > speculatie) return `Je mag er nog ${speculatie} verkopen`;
+      const opbrengst = aantal * SPECULATIEPRIJS;
+      return genoeg(materialen, aantal, "materialen") ?? (tafel.staat.pot < opbrengst ? `De pot heeft maar ${tafel.staat.pot} geld` : null);
+    },
+    voer(tafel, { speler, aantal }) {
+      const familie = tafel.familie(speler);
+      const opbrengst = aantal * SPECULATIEPRIJS;
+      familie.speculatie -= aantal;
+      familie.materialen -= aantal;
+      familie.geld += opbrengst;
+      tafel.staat.pot -= opbrengst;
+      tafel.meld("ruil", `${tafel.huis(speler)} verkoopt met de Marktspeculant ${aantal} ${aantal === 1 ? "materiaal" : "materialen"} aan de pot voor ${opbrengst} geld`, speler);
+    },
+  },
+
+  /** Handelskonvooi en Handelsdag. TESTAANNAME: dit kost geen hoofdactie (README, vraag 64). */
+  markt: {
+    paragraaf: "§14",
+    kost: () => null,
+    kandidaten: (tafel, speler) => (tafel.staat.markt?.ronde === tafel.staat.ronde ? [{ soort: "markt", speler }] : []),
+    weiger(tafel, { speler }) {
+      const { markt, ronde } = tafel.staat;
+      if (markt?.ronde !== ronde) return "Er is deze ronde geen Handelskonvooi of Handelsdag";
+      return markt.open.includes(speler) ? genoeg(tafel.familie(speler).geld, MARKTPRIJS, "geld") : "Dit mag één keer";
+    },
+    voer(tafel, { speler }) {
+      const { markt } = tafel.staat;
+      const familie = tafel.familie(speler);
+      markt!.open = markt!.open.filter((id) => id !== speler);
+      familie.geld -= MARKTPRIJS;
+      familie.materialen += 1;
+      tafel.staat.pot += MARKTPRIJS;
+      tafel.meld("ruil", `${tafel.huis(speler)} koopt 1 materiaal van de pot voor ${MARKTPRIJS} geld`, speler);
+    },
+  },
+
+  koeriersdienst: {
+    paragraaf: "§14",
+    kost: () => "hoofdactie",
+    kandidaten: (tafel, speler) => (tafel.staat.werkplaatsen.some((w) => w.soort === KOERIER) ? [{ soort: KOERIER, speler }] : []),
+    weiger(tafel, { speler }) {
+      const dienst = tafel.staat.werkplaatsen.find((w) => w.soort === KOERIER);
+      if (!dienst) return "De Koeriersdienst ligt niet op het bord";
+      if (tafel.staat.bezet[KOERIER]) return "De Koeriersdienst is deze biedfase al gebruikt";
+      return dienst.eigenaar === speler ? null : genoeg(tafel.familie(speler).geld, KOERIERSLOON, "geld");
+    },
+    voer(tafel, { speler }) {
+      const { eigenaar } = tafel.staat.werkplaatsen.find((w) => w.soort === KOERIER)!;
+      if (eigenaar !== speler) {
+        tafel.familie(speler).geld -= KOERIERSLOON;
+        tafel.familie(eigenaar).geld += KOERIERSLOON;
+      }
+      bezet(tafel, speler, KOERIER);
+      tafel.meld("werkplaats", `${tafel.huis(speler)} gebruikt de Koeriersdienst${eigenaar === speler ? "" : ` voor ${KOERIERSLOON} geld aan ${tafel.huis(eigenaar)}`}`, speler);
+      tafel.geef(speler, [{ soort: "invloedskaarten", aantal: 1 }], "de Koeriersdienst");
     },
   },
 
@@ -527,7 +650,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     voer: (tafel, { speler, kaart }) => legBlokje(tafel, speler, kaart),
   },
 
-  "koop-techniek": {
+  "koop-techniek": inWerkplaats({
     paragraaf: "§10",
     kost: ({ subactie }) => (subactie ? null : "hoofdactie"),
     kandidaten(tafel, speler) {
@@ -592,15 +715,15 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       wetNaTechniek(tafel, speler);
       vervul(tafel, speler, { soort: "tegel", actie: "gebruiken", tegel });
     },
-  },
+  }),
 
-  "p-tegel": {
+  "p-tegel": inWerkplaats({
     paragraaf: "§9",
     kost: () => "hoofdactie",
     kandidaten: (tafel, speler) => tafel.staat.tegels.filter((t) => isPTegel(t.id)).map(({ id }) => ({ soort: "p-tegel", speler, tegel: id })),
     weiger: (tafel, { speler, tegel }) => weigerPTegel(tafel, speler, tegel, false),
     voer: (tafel, { speler, tegel }) => gebruikPTegel(tafel, speler, tegel, false),
-  },
+  }),
 
   herstel: {
     paragraaf: "§13",
@@ -783,7 +906,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     },
   },
 
-  scheepswerf: {
+  scheepswerf: inWerkplaats<ZetVan<"scheepswerf">>({
     paragraaf: "§11",
     kost: () => "gridactie",
     kandidaten(tafel, speler) {
@@ -801,9 +924,11 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     },
     weiger(tafel, { speler, vloot: id, vak, koop, terug, werken = 0 }) {
       const familie = tafel.familie(speler);
-      if (!tafel.staat.tegels.some((t) => t.id === WERF && t.actief)) return "De Scheepswerf is ondergelopen";
-      const amara = weigerTegel(tafel, WERF);
+      const inFabriek = tafel.werkplaats?.soort === "vashti-fabriek";
+      if (!inFabriek && !tafel.staat.tegels.some((t) => t.id === WERF && t.actief)) return "De Scheepswerf is ondergelopen";
+      const amara = inFabriek ? null : weigerTegel(tafel, WERF);
       if (amara) return amara;
+      if (inFabriek && (terug.length > 0 || werken > 0)) return "In de Vashti Fabriek koop je alleen schepen";
       if (!Array.isArray(koop) || !Array.isArray(terug) || !Number.isInteger(werken) || werken < 0) return "Onbekende aankoop";
       if (werken > 0 && !kanWerkKopen(tafel, speler)) return `Voor een verdedigingswerk heb je de upgrade ${WERKUPGRADE} nodig`;
       const aantal = koop.length + terug.length;
@@ -830,7 +955,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       familie.werf = familie.werf.filter((x) => !terug.includes(x.id));
       brengNaarDokring(tafel, speler, id, vak, schepen);
     },
-  },
+  }),
 
   verkenningsmissie: {
     paragraaf: "§7",
@@ -930,8 +1055,8 @@ export function tegelzetten(tafel: Tafel, speler: string, tegel: string, zonderP
   Object.assign(tafel, { vrijeTegel: tegel, zonderP });
   const zetten = (["p-tegel", "koop-techniek", "scheepswerf"] as const).flatMap((soort) =>
     (vind(soort).kandidaten(tafel, speler) as Tegelgebruik[]).filter((zet) => {
-      if (zet.soort === "koop-techniek" && zet.subactie) return false;
-      const waar = zet.soort === "p-tegel" ? zet.tegel : zet.soort === "scheepswerf" ? WERF : tafel.inhoud.techniek.get(zet.techniek)!.tegel;
+      if (zet.werkplaats || (zet.soort === "koop-techniek" && zet.subactie)) return false;
+      const waar = tegelVan(tafel, zet);
       if (soort === "scheepswerf" && tafel.staat.beurt!.gridacties < 1) return false;
       return waar === tegel && vind(soort).weiger(tafel, zet) === null;
     }),

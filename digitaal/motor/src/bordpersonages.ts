@@ -61,16 +61,19 @@ export function weigerTegel(tafel: Tafel, tegel: string): string | null {
 /** Het extra geld per activatie of aankoop op deze tegel. */
 export const tol = (tafel: Tafel, tegel: string): number => (zoek(tafel, "duurder", `level ${tafel.tegel(tegel).level}`) ? KAANTOL : 0);
 
+/** De Tinkerwerkplaats heeft een eigen gebruik per biedfase, los van de tegel ernaast (Bijlage C). */
+const plekje = (tafel: Tafel, id: string) => (tafel.werkplaats ? `${id}@${tafel.werkplaats.soort}` : id);
+
 /** Is deze P-tegel, upgrade of enginekaart deze biedfase al gebruikt, en sluit de tegel daardoor? */
 export const isDicht = (tafel: Tafel, id: string, tegel: string): boolean =>
-  tafel.staat.bezet[id] !== undefined && tafel.vrijeTegel !== tegel && !zoek(tafel, "open", tegel);
+  tafel.staat.bezet[plekje(tafel, id)] !== undefined && tafel.vrijeTegel !== tegel && !zoek(tafel, "open", tegel);
 
 /** De gekochte kaart waarmee deze familie toch mag gebruiken wat een ander al gebruikte. */
 export const heropener = (tafel: Tafel, speler: string, id: string): string | undefined =>
-  tafel.staat.bezet[id]?.some((wie) => wie !== speler) ? tapbaar(tafel, speler, "dichte-tegel")[0] : undefined;
+  tafel.staat.bezet[plekje(tafel, id)]?.some((wie) => wie !== speler) ? tapbaar(tafel, speler, "dichte-tegel")[0] : undefined;
 
 export function bezet(tafel: Tafel, speler: string, id: string): void {
-  (tafel.staat.bezet[id] ??= []).push(speler);
+  (tafel.staat.bezet[plekje(tafel, id)] ??= []).push(speler);
 }
 
 export function weigerBlokje(tafel: Tafel, speler: string, kaart: string): string | null {

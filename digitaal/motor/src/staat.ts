@@ -111,9 +111,15 @@ export type Zet =
   | { soort: "beweeg"; speler: string; vloot: string; doel: number | "basis"; fiches?: string[]; route?: Tussenstop[]; bij?: string }
   | { soort: "dronehangar"; speler: string; schip: string }
   /** `schip` alleen bij een technologiefiche: het schip dat het fiche krijgt, of null voor het familiebord. */
-  | { soort: "koop-techniek"; speler: string; techniek: string; schip: string | null; subactie: boolean }
+  | { soort: "koop-techniek"; speler: string; techniek: string; schip: string | null; subactie: boolean; werkplaats?: Tweelingplaats }
   /** De eigen actie van een tegel, voor P of (level 3 en 4) voor geld. */
-  | { soort: "p-tegel"; speler: string; tegel: string }
+  | { soort: "p-tegel"; speler: string; tegel: string; werkplaats?: Tweelingplaats }
+  /** Eén invloedskaart in de Koeriersdienst, voor 2 geld aan de eigenaar. */
+  | { soort: "koeriersdienst"; speler: string }
+  /** Marktspeculant: materialen aan de pot voor 3 geld, zonder ruilactie. */
+  | { soort: "speculeer"; speler: string; aantal: number }
+  /** Handelskonvooi of Handelsdag: 1 materiaal van de pot voor 2 geld. */
+  | { soort: "markt"; speler: string }
   | { soort: "snelheid"; speler: string; bron: "FA-prospecteerders" | "familiebord" }
   /** Een fiche van het familiebord op een schip zonder fiche leggen. */
   | { soort: "laad-fiche"; speler: string; fiche: string; schip: string }
@@ -123,7 +129,7 @@ export type Zet =
    * Koop schepen en haal schepen terug, samen hooguit 3, voor één vloot in de Dokring.
    * `werken`: het aantal verdedigingswerken, die naar het familiebord gaan. Komt er geen schip bij, dan is `vloot` "geen".
    */
-  | { soort: "scheepswerf"; speler: string; vloot: string; vak: number | null; koop: Scheepstype[]; terug: string[]; werken?: number }
+  | { soort: "scheepswerf"; speler: string; vloot: string; vak: number | null; koop: Scheepstype[]; terug: string[]; werken?: number; werkplaats?: Tweelingplaats }
   | { soort: "verkenningsmissie"; speler: string; missie: Verkenningsmissie; laag: 2 | 3 }
   | { soort: "incentive"; speler: string; doel: Incentivedoel; deelnemers: string[]; ultiem: boolean }
   /** Tijdelijke P door het koloniale arbeidsstatuut (wet 5). */
@@ -161,6 +167,12 @@ export interface Bezoek {
   /** Het effect van deze kaart komt nog, op een later moment. */
   wacht: boolean;
 }
+
+export type Werkplaats =
+  | { soort: "koeriersdienst" | "vashti-fabriek"; eigenaar: string }
+  | { soort: "tinkerwerkplaats"; eigenaar: string; tegel: string };
+/** De werkplaatsen waar je hetzelfde doet als op een tegel. */
+export type Tweelingplaats = "vashti-fabriek" | "tinkerwerkplaats";
 
 /** Een gevallen personage dat op het bord blijft liggen (§14). */
 export interface Bordpersonage {
@@ -330,6 +342,10 @@ export interface Familie {
   onderonsje: boolean;
   /** De factie waar het familiebord van Huis Lindqvist de gelijke stand beslist. */
   gelijkstand: string | null;
+  /** Nam of ontdekte deze generatie een hemellichaam in laag 2 of 3. */
+  hemelvondst: boolean;
+  /** Marktspeculant: zoveel materialen mag deze familie nog voor 3 geld aan de pot verkopen. */
+  speculatie: number;
   /** De ultieme Incentive is deze generatie al geplaatst. */
   ultiem: boolean;
 }
@@ -367,7 +383,9 @@ export type Stap =
   | { doe: "aanschaf"; beurt: number; passen: number; gekocht: Record<string, number> }
   /** Huis Halden kiest of haar bord de prijs van deze tegel 2 geld lager maakt. */
   | { doe: "bordkorting"; speler: string; tegel: string; beurt: number; gekocht: Record<string, number> }
-  | { doe: "gelijke-stand"; speler: string }
+  | { doe: "gelijke-stand" | "tinkerplek"; speler: string }
+  /** Consul Baret; `geplaatst`: de facties waar deze familie op plaats 1 t/m 3 eindigde. */
+  | { doe: "basis-ability"; speler: string; geplaatst: string[] }
   | { doe: "pot-bouwt" }
   /** `nu` is de stem waar de eerste van `wachtend` mee bezig is. */
   | { doe: "stem"; wachtend: string[]; stemmen: Record<string, Stem>; nu: Partial<Stem> }
@@ -517,6 +535,10 @@ export interface Staat {
   beschermd: string[];
   /** Tegels waarvan de eigen actie deze biedfase gebruikt zijn, en upgrades en enginekaarten die verkocht zijn, met door wie. */
   bezet: Record<string, string[]>;
+  /** Wat Renn, Vashti en de Tinkerer blijvend neerlegden (Bijlage C). */
+  werkplaatsen: Werkplaats[];
+  /** Handelskonvooi of Handelsdag: in deze ronde mogen deze families nog 1 materiaal voor 2 geld kopen. */
+  markt: { ronde: number; open: string[] } | null;
   /** Personages die op het bord liggen. */
   opBord: Bordpersonage[];
   /** Hoeveel er van elke upgrade en enginekaart uit de voorraad weg zijn. */

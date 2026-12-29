@@ -188,6 +188,10 @@ function keerUit(tafel: Tafel, speler: string, factie: string, onderdeel: Onderd
   }
 }
 
+/** Consul Baret: de basis ability, los van de rangorde (§7). */
+export const geefAbility = (tafel: Tafel, speler: string, factie: string): void =>
+  keerUit(tafel, speler, factie, factie === "FA-kolonistenraad" ? { ...ABILITY, latereP: 1 } : ABILITY);
+
 function combinaties(lijst: string[], aantal: number): string[][] {
   if (aantal === 0) return [[]];
   return lijst.flatMap((eerste, i) => combinaties(lijst.slice(i + 1), aantal - 1).map((rest) => [eerste, ...rest]));

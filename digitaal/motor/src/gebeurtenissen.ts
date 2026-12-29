@@ -40,8 +40,18 @@ const toonBovenste = (laag: 2 | 3) => (tafel: Tafel) => {
   tafel.meld("signaal", `Bovenop het deck van laag ${laag} ligt ${tafel.inhoud.hemellichamen.get(kaart)!.naam}`);
 };
 
+/** De markt is open in de ronde hierna; na ronde 5 en als restkaart vervalt dat voordeel (§14, Restkaarten). */
+const openMarkt = (tafel: Tafel) => {
+  const { fase, ronde, beurtvolgorde } = tafel.staat;
+  if (fase === "biedfase" && ronde < RONDES) tafel.staat.markt = { ronde: ronde + 1, open: [...beurtvolgorde] };
+};
+
 /** Eventteksten letterlijk uit `data/`; verandert een tekst, dan meldt de motor hem als `open-effect`. */
 const EFFECTEN: Record<string, (tafel: Tafel, naam: string) => void> = {
+  "Tot het einde van de volgende ronde mag iedere speler één keer 1 materiaal van de pot kopen voor 2 geld in plaats van 3. Dit telt niet als ruilactie.": openMarkt,
+  "Iedere speler die deze generatie een hemellichaam in laag 2 of 3 heeft geclaimd of ontdekt, ontvangt 1 materiaal van de bank.": perFamilie((tafel, speler, naam) => {
+    if (tafel.familie(speler).hemelvondst) tafel.geef(speler, [{ soort: "materialen", aantal: 1 }], naam);
+  }),
   "In beurtvolgorde mag iedere familie 1 schip kopen voor 1 geld minder. Het komt in de Dokring.": volgorde("konvooi"),
   "Iedere familie levert 4 geld of 2 materialen in.": volgorde("verduistering"),
   "Iedere familie krijgt 1 materiaal.": perFamilie((tafel, speler, naam) => tafel.geef(speler, [{ soort: "materialen", aantal: 1 }], naam)),

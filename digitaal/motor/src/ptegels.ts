@@ -91,6 +91,7 @@ function kosten(tafel: Tafel, tegel: string, gratis: boolean): Prijs {
 function naBetaling(tafel: Tafel, speler: string, tegel: string, prijs: Prijs): Tafel {
   // Een wet kan ook geld naar een andere familie brengen, dus alle families gaan mee in de kopie.
   const kopie = new Tafel({ ...tafel.staat, families: structuredClone(tafel.staat.families) }, tafel.inhoud);
+  kopie.werkplaats = tafel.werkplaats;
   betaalActivering(kopie, speler, tegel, prijs.geld, null);
   if (prijs.P > 0 || prijs.geld > 0 || prijs.invloed > 0) wetNaActivering(kopie, speler, tegel);
   return kopie;

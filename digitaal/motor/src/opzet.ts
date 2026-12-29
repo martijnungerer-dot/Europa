@@ -69,6 +69,8 @@ export function nieuweFamilie(id: string): Familie {
     ingezien: [],
     onderonsje: false,
     gelijkstand: null,
+    hemelvondst: false,
+    speculatie: 0,
     ultiem: false,
   };
 }
@@ -158,6 +160,8 @@ export function zetOp(inhoud: Inhoud, opties: Spelopties): Tafel {
     beschermd: [],
     bezet: {},
     opBord: [],
+    werkplaatsen: [],
+    markt: null,
     verkocht: {},
     incentives: [],
     biedingenOpen: false,

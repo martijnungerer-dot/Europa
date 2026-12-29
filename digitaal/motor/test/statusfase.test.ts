@@ -33,6 +33,7 @@ test("§7 rangorde: totaalbod, dan I-spoor plus losse invloed, dan beurtvolgorde
     bied(x, SARRA, "prospecteerders", 3);
     x.families[SARRA]!.sporen.I = 1;
     x.families[SARRA]!.invloed = 1;
+    x.families[LINDQVIST]!.gebruikt = ["familiebord"];
   });
   const na = naarStatusfase(s);
   assert.deepEqual(na.rangorde["FA-prospecteerders"], [HALDEN, SARRA, ORSINI]);
