@@ -1,5 +1,5 @@
 import { laagVan } from "./grid.ts";
-import { kaartmoment } from "./invloedskaarten.ts";
+import { geldkeuzes, inkoopbaar, kaartmoment, koopInvloed } from "./invloedskaarten.ts";
 import type { Afhandeling, StapVan, Stem, Variant } from "./staat.ts";
 import { BORD, GENERATIES, type Tafel } from "./tafel.ts";
 import { som } from "./techniek.ts";
@@ -161,9 +161,9 @@ export function treedInWerking(tafel: Tafel): void {
 const raadwinnaar = (tafel: Tafel): string | null => tafel.staat.rangorde[RAAD]?.[0] ?? null;
 
 /** De stemkracht die een familie op haar eigen variant legt (§19.1). */
-function kracht(tafel: Tafel, speler: string, { invloed, legitimiteit, bord }: Stem): number {
+function kracht(tafel: Tafel, speler: string, { invloed, metGeld, legitimiteit, bord }: Stem): number {
   const { sporen, stembonus } = tafel.familie(speler);
-  return sporen.I + invloed + LEGITIMITEIT * legitimiteit + (bord ? 1 : 0) + stembonus + (raadwinnaar(tafel) === speler ? 1 : 0);
+  return sporen.I + invloed + metGeld + LEGITIMITEIT * legitimiteit + (bord ? 1 : 0) + stembonus + (raadwinnaar(tafel) === speler ? 1 : 0);
 }
 
 const reeks = (n: number) => [...Array(n + 1).keys()];
@@ -211,6 +211,11 @@ export const WETSTAPPEN: { [D in Wetstap]: Afhandeling<StapVan<D>> } = {
         if (invloed === 0) return verder({ invloed: 0 });
         return { speler, tekst: "Hoeveel losse invloed leg je bij je stem? Je bent die altijd kwijt", opties: reeks(invloed).map((n) => ({ invloed: n })), geheim };
       }
+      if (nu.metGeld === undefined) {
+        const n = inkoopbaar(tafel, speler);
+        if (n === 0) return verder({ metGeld: 0 });
+        return { speler, tekst: "Hoeveel invloed leg je er met de Corporatie bij, voor 3 geld per stuk?", opties: geldkeuzes(n), geheim };
+      }
       if (nu.legitimiteit === undefined) {
         if (legitimiteit === 0) return verder({ legitimiteit: 0 });
         return { speler, tekst: "Hoeveel legitimiteit leg je erbij? Elk token telt als 3, en je bent ze kwijt", opties: reeks(legitimiteit).map((n) => ({ legitimiteit: n })), geheim };
@@ -235,6 +240,7 @@ export const WETSTAPPEN: { [D in Wetstap]: Afhandeling<StapVan<D>> } = {
         const stem = stemmen[speler]!;
         const familie = tafel.familie(speler);
         familie.invloed -= stem.invloed;
+        koopInvloed(tafel, speler, stem.metGeld);
         familie.legitimiteit -= stem.legitimiteit;
         if (stem.bord) familie.gebruikt.push(BORD);
         tafel.meld("stem", `${tafel.huis(speler)} stemt met ${kracht(tafel, speler, stem)} stemkracht op ${wet.varianten[stem.variant].naam}`, speler);

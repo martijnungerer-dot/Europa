@@ -6,7 +6,7 @@ import { wetkaart } from "../../motor/src/wetkaarten.ts";
 import { tegelprijs } from "../../motor/src/wetten.ts";
 import { inhoud } from "./spel.ts";
 import { useBlad } from "./Deel.tsx";
-import { huis, keuzetekst, middeltekst, plaatsnaam, schipkort, zettekst } from "./teksten.ts";
+import { huis, invloedskaartnaam, keuzetekst, middeltekst, plaatsnaam, schipkort, zettekst } from "./teksten.ts";
 
 /** Bij de opzet en bij de handlimiet klik je de invloedskaarten zelf aan, met hun hele tekst. */
 function Kaartkeus({ opties, gekozen, antwoord }: { opties: Keuze[]; gekozen: string | null; antwoord(keuze: Keuze): void }) {
@@ -37,6 +37,11 @@ function Kaartkeus({ opties, gekozen, antwoord }: { opties: Keuze[]; gekozen: st
   );
 }
 
+const kaarttekst = (id: string) => {
+  const { bord, grid } = inhoud.invloedskaarten.get(id)!;
+  return `${middeltekst(inhoud, id)}. ${[bord, grid].map((e) => inhoud.invloedseffecten.get(e)!.tekst).join(" Of: ")}`;
+};
+
 /** De vraag die de motor stelt, met alle geldige antwoorden. */
 export function Vraag() {
   const { spel, zicht, antwoord, open } = useBlad();
@@ -49,12 +54,16 @@ export function Vraag() {
   // Een reis stel je op het grid samen; hier blijven dan alleen de andere antwoorden over.
   const keuzes = vraag.reis ? vraag.opties.filter((o) => typeof o === "string" && o !== "basis") : vraag.opties;
   const tafel = new Tafel(spel.staat, inhoud);
+  // Invloedskaarten ruil je open (§11): wat er geboden is, staat er helemaal bij.
+  const stap = spel.staat.stappen[0];
+  const bod = stap?.doe === "handel" ? [stap.zet.geef.invloedskaart, stap.zet.krijg.invloedskaart].filter((x) => x !== undefined) : [];
   const prijs = (keuze: Keuze) => {
     if (vraag.soort === "stem" && typeof keuze !== "string" && "variant" in keuze) {
       const { stembonus } = wetkaart(zicht.wetten.agenda[0]!).varianten[keuze.variant];
       return `bonus op de kaart: ${stembonus > 0 ? "+" : ""}${stembonus}`;
     }
     if (typeof keuze !== "string") return "speelt" in keuze ? inhoud.invloedseffecten.get(keuze.effect)!.tekst : null;
+    if (vraag.soort === "handel" && inhoud.invloedskaarten.has(keuze)) return kaarttekst(keuze);
     const tegel = inhoud.tegels.get(keuze);
     if (vraag.soort === "pot-bouwt") return tegel ? `${potprijs(tafel, tegel.level)} geld uit de pot` : null;
     if (vraag.soort !== "aanschaf" && vraag.soort !== "bouwploeg") return null;
@@ -78,6 +87,7 @@ export function Vraag() {
           }).concat(werk ? [`verdedigingswerk van ${huis(inhoud, bezetter)} (${schipkort(werk)}${werk.schade > 0 ? `, ${werk.schade} schade` : ""})`] : []).join(" tegen ")}
         </p>
       )}
+      {bod.map((id) => <p key={id}><b>{invloedskaartnaam(inhoud, id)}.</b> {kaarttekst(id)}</p>)}
       {opGrid ? <p>Klik een oplichtend vakje aan.</p> : vraag.soort === "startkaarten" || vraag.soort === "handlimiet" ? <Kaartkeus key={vraag.speler + JSON.stringify(vraag.opties)} opties={vraag.opties} gekozen={gekozen} antwoord={antwoord} /> : <div className="antwoorden">
         {keuzes.map((keuze) => {
           const sleutel = JSON.stringify(keuze);

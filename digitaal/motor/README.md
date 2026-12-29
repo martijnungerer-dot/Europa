@@ -26,7 +26,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 - **Vraag.** Moet een speler iets kiezen buiten een gewone zet om (beurtvolgorde, factiebeloning, tegel kopen), dan staat dat in `staat.vraag` met alle geldige antwoorden.
 - **Route.** Een beweging kan onderweg schepen achterlaten en oppikken, met `route: [{ vak, mee }]`: op dat vakje vliegen alleen de schepen in `mee` verder. `motor.zetten` noemt alleen het vertrek met een deel van de vloot; langere routes stelt het scherm zelf samen en `motor.doe` keurt ze.
 - **Doorreizen met tussenstops.** Na een gewonnen gevecht, met Strategisch Commando en bij In de Greep van Jupiter mag je onderweg schepen achterlaten en oppikken. Staat `reis` bij de vraag, dan neemt de motor ook een antwoord `{ doel, route, bij }` aan dat niet bij de opties staat.
-- **Ruil op een Safe Haven.** De zet `handel` is een voorstel; de andere familie krijgt daarna de vraag of ze akkoord gaat. `motor.zetten` noemt alleen eenvoudige ruilen (één soort tegen een andere); gemengde stelt het scherm samen.
+- **Ruil op een Safe Haven.** De zet `handel` is een voorstel; de andere familie krijgt daarna de vraag of ze akkoord gaat. Bij een invloedskaart en een fiche van het familiebord biedt die iets terug, en beslist de voorsteller. `motor.zetten` noemt alleen eenvoudige ruilen (één soort tegen een andere); gemengde stelt het scherm samen.
 - **Verdedigingswerk.** Kopen gaat met `werken` in de zet `scheepswerf`; `motor.zetten` noemt alleen kopen zonder schepen (`vloot: "geen"`), samen met schepen mag ook. Het gekochte werk komt in `familie.fiches` en gaat met `laad-fiche` op een schip. Geplaatst staat het in `grid[vak].werk`; het is van de bezetter en doet in een gevecht mee aan de kant van de verdediger. `gevecht.verdediger` is null als er geen vloot bij ligt.
 - **Zaad.** Hetzelfde zaad en dezelfde zetten geven altijd hetzelfde spel.
 - **Zicht.** Geef een scherm, computerspeler of server alleen `motor.zicht` en `partij.logboekVoor`, nooit de volle staat. Daarin zitten de geheime biedingen en de volgorde van de stapels.
@@ -42,7 +42,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 | Koopeffecten van 55 van de 56 personages, met kaarten die je omdraait (eenmalig of 1× per ronde), en de drie werkplaatsen: Koeriersdienst, Vashti Fabriek en Tinkerwerkplaats | §14, Bijlage C |
 | Tegels gebruiken: alle P-tegels, de Academie en de Getijdencentrale (voor geld), het Diplomatiek Kantoor en de Inlichtingendienst (voor invloed), upgrades, technologiefiches, enginekaarten en de technische subacties; de ability van de Denktank | §7, §9, §10 |
 | Alle 24 invloedskaarten: 2 uit 4 kiezen, trekken, de handlimiet, inleveren als middel, en de 33 effecten, ook buiten je eigen beurt | §5, §14 |
-| Basis abilities van alle vijf facties, en hun acties op Herstructurering na | §7 |
+| Basis abilities van alle vijf facties, en al hun acties | §7 |
 | Eenmalige effecten van de vijf familieborden | §4 |
 | Gewone en ultieme Incentives plaatsen, vervullen en in stap 9 weghalen, met het open factiebod van 5 | §14 |
 | Tijdlijn, Corporatiekaart, pot, inkomen, ruilen, Publieke Werken | §7, §9, §12, §14, §15 |
@@ -63,14 +63,13 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 
 - **Meer dan 3 schepen na een gevecht** (§11): geen enkel effect voegt nu tijdens een gevecht een schip toe zonder zelf plaats te vragen, dus die regel zit er nog niet in.
 - **Magistraat Corwin** wacht op zijn nieuwe kaarttekst, zowel bij kopen als bij verval.
-- **Herstructurering**, een van de vier acties van het Technisch Gilde (vraag 68). De winnaar krijgt nu de andere drie, de 2e plaats kiest uit die drie.
 - **Kaartteksten.** Eenvoudige teksten ("+2 invloed", "Verlies 2 geld aan…") leest de motor zelf uit `data/`. Bijzondere teksten staan letterlijk in `src/personages.ts`, `src/techniek.ts`, `src/gebeurtenissen.ts`, `src/invloedskaarten.ts` en `src/inhoud.ts`. Verandert zo'n tekst in `data/`, dan kent de motor hem niet meer en meldt een test dat.
 
 De motor doet nooit alsof: een kaart of versneller waarvan hij het effect niet kan uitvoeren, is niet te koop (afkopen kan wel). Een verval- of eventtekst die hij niet kan uitvoeren, meldt hij als `open-effect`.
 
 ## Vragen voor Martijn
 
-Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze; dat is geen besluit. Vraag 1, 2, 3, 4, 5, 8, 11, 13, 15, 23, 25, 26, 27, 31, 33, 36, 38 en 39 zijn beantwoord en staan nu in §5, §7, §8, §9, §11, §14 en Bijlage A en C.
+Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze; dat is geen besluit. Vraag 1, 2, 3, 4, 5, 8, 11, 13, 15, 23, 25, 26, 27, 31, 33, 36, 38, 39, 54, 61, 63, 66 t/m 70, 73 en 75 t/m 77 zijn beantwoord en staan nu in §5, §7, §8, §9, §11, §14, §19 en Bijlage A en C.
 
 | Nr. | Vraag | Voorlopig in de motor |
 |---|---|---|
@@ -109,27 +108,18 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 51 | Geldt Open protocollen (je T telt 1 hoger) ook voor technische subacties (§19)? | Nee, alleen voor het kopen van een upgrade, fiche of enginekaart |
 | 52 | Links bijdragen kost met Vrijwillig initiatief 1 geld extra (§19). Telt dat geld mee voor de barometer? | Nee, het gaat naar de bank |
 | 53 | Telt een tegel van Bouwploeg mee als eerste tegel bij Gereguleerde aanbesteding (§19)? | Nee, alleen tegels uit de bouwstap van de statusfase |
-| 54 | Achterkamertje: "wissel met de familie direct boven je" (§14). En als die plaats leeg is of van Livia Castellane is? | De eerste familie boven je; een lege plaats en Livia sla je over |
 | 55 | Sommige kaarten speel je buiten je beurt (§14). Vraagt het bord iedereen, of alleen wie zo'n kaart heeft? | Alleen wie een kaart heeft die nu kan. Aan de vraag kan de tafel dus merken dat iemand iets in de hand heeft |
 | 56 | Betaalt een tegel van Bouwvergunning dezelfde generatie al onderhoud (§13, §14)? | Ja, anders dan bij Bouwploeg |
 | 57 | Telt de extra stemkracht van Motie van orde mee voor de grootste steun (§14, §19)? | Nee, alleen voor de variant |
 | 58 | Slagorde telt de aanval van naburige vloten mee (§14). Ook hun bonussen? | Nee, alleen de aanval op de schepen zelf |
 | 59 | Geeft Vuur tijdens de terugtocht schade door een schild of Verstevigde Romp heen (§14)? | Ja, die golden voor de ronde die voorbij is |
 | 60 | Werkt Publieke garantie ook als je een versneller koopt (§8, §14)? | Ja, dat is ook bijdragen |
-| 61 | Gezant Mira en Achterkamertje werken allebei na het onthullen (§14). Wie gaat eerst? | Eerst Mira, dan de invloedskaarten in beurtvolgorde |
 | 62 | Leg je een kaart klaar en gebruik je hem niet: ben je hem kwijt (§14)? | Nee, hij blijft in je hand |
-| 63 | Gaat het verval langs meer families, wie mag er dan Asiel onder het ijs spelen (§14)? | Alleen de eerste familie waar het personage komt |
 | 64 | Kost het materiaal van Handelskonvooi of Handelsdag je hoofdactie (§14)? | Nee |
 | 65 | Een personage met een werkplaats komt later weer op de lijn, terwijl zijn werkplaats er nog ligt (Bijlage C). Is hij te koop? | Nee, alleen af te kopen |
-| 66 | Werkt de Tinkerwerkplaats als de tegel ernaast onder water staat of dicht is (Bijlage C)? | Nee |
-| 67 | Reparatie en Noodreparatie: herstel een tegel en voer er direct één actie op uit (§7). Kost dat samen één hoofdactie? | Ja; de activering betaal je gewoon |
-| 68 | Hoe veranderen de activeringskosten door Herstructurering (§7)? | Je kunt de actie nog niet kiezen |
-| 69 | Waar gaat de kaart heen die je met Technological Prowess gebruikt (§7)? | Naar je huis, zoals een gekochte; hij telt niet als aankoop en alleen de T-voorwaarde geldt |
-| 70 | Wanneer mag je met de Corporatie 3 geld als 1 invloed gebruiken (§7)? | In de biedfase, vanzelf als je losse invloed tekortkomt; niet om met de pot te ruilen |
 | 71 | Kosten de Koeriersdienst, de Vashti Fabriek en de Tinkerwerkplaats onderhoud, en kunnen ze onderlopen (§13, Bijlage C)? | Nee, allebei niet |
 | 72 | Mag Consul Baret een factie kiezen waar je niet op bood (Bijlage C)? | Ja; in generatie 5 doet hij niets meer |
-| 73 | Voor wie telt Rijke ader (§14)? | Wie deze generatie zelf een kaart in laag 2 of 3 ontdekte, of er een hemellichaam innam |
 | 74 | Telt een tegel van Versnelde Bouw mee voor de 2 tegels per generatie (§7, §9)? | Ja, en hij betaalt gewoon onderhoud |
-| 75 | Invloedskaarten ruilen op Schuilhaven Hermippe (§11): zie je vooraf wat je krijgt? | Nee, je ruilt blind; ieder kiest zelf welke kaart hij geeft |
-| 76 | Wat zijn "techs" bij een ruil op een Safe Haven (§11)? | Upgrades en enginekaarten; technologiefiches niet. Je kunt geen tech krijgen die je al hebt |
-| 77 | Een geweigerde ruil op een Safe Haven: mag je dezelfde beurt een ander voorstel doen (§11)? | Ja, zolang er nog geen ruil is gelukt; hetzelfde voorstel niet nog een keer |
+| 78 | De tegel naast de Tinkerwerkplaats is verplaatst met Herstructurering (§7, Bijlage C). Schuift de prijs in de werkplaats mee? | Ja, het is dezelfde actie |
+| 79 | Kun je met Herstructurering ook een ondergelopen tegel verplaatsen (§7)? | Ja; hij blijft ondergelopen |
+| 80 | Vanaf wanneer werkt de ability van de Corporatie in de statusfase (§7)? | Vanaf het moment dat je haar wint, tot de beloningen van de volgende factieresolutie |

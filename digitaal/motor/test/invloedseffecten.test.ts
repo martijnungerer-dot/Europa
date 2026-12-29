@@ -328,6 +328,40 @@ const gilde = (x: Staat) => {
   bied(x, SARRA, "technisch-gilde", 3);
   bied(x, ORSINI, "technisch-gilde", 1);
 };
+test("Achterkamertje: je stijgt altijd precies 1 plaats, ook naar een lege plaats of die van Livia", () => {
+  const speel = (vooraf: (x: Staat) => void) => {
+    const s = tot(eindeBiedfase((x) => {
+      bied(x, HALDEN, "corporatie", 5);
+      bied(x, ORSINI, "corporatie", 1);
+      f(x).invloed = 2;
+      vooraf(x);
+      geef(x, "achterkamertje");
+    }), "kaartmoment", "rangorde");
+    return antwoord(s, keuzes(s, "achterkamertje")[0]!).rangorde["FA-corporatie"];
+  };
+  // Met een bod van 1 staat Orsini 3e en is de 2e plaats leeg.
+  assert.deepEqual(speel(() => {}), [HALDEN, ORSINI, null]);
+  // Livia biedt 6 en staat 1e; Orsini wordt 1e, niet hoger dan nodig.
+  const metLivia = speel((x) => {
+    f(x, HALDEN).biedingen = [];
+    f(x).biedingen = [{ factie: "FA-corporatie", munt: 3 }];
+    x.opBord = [{ kaart: "OK-livia-castellane", plek: "FA-corporatie", blokjes: [], generatie: 1, ronde: 1 }];
+  });
+  assert.deepEqual(metLivia, [ORSINI, null, null]);
+});
+
+test("Achterkamertje met de Corporatie: je mag de 2 invloed ook met geld betalen", () => {
+  const s = tot(eindeBiedfase((x) => {
+    gilde(x);
+    Object.assign(f(x), { invloed: 1, geld: 20, abilities: ["FA-corporatie"] });
+    geef(x, "achterkamertje");
+  }), "kaartmoment", "rangorde");
+  const vraag = antwoord(s, keuzes(s, "achterkamertje")[0]!);
+  assert.deepEqual([vraag.vraag!.soort, vraag.vraag!.opties], ["corporatie", [{ metGeld: 0 }, { metGeld: 1 }]]);
+  const na = antwoord(vraag, { metGeld: 1 });
+  assert.deepEqual([f(s).geld - f(na).geld, f(s).invloed - f(na).invloed], [6, 0]);
+});
+
 test("Achterkamertje: voor 2 invloed wissel je met de familie direct boven je", () => {
   const s = tot(eindeBiedfase((x) => {
     gilde(x);
@@ -469,6 +503,22 @@ test("Asiel onder het ijs: rood verval kopen voor 1 P; het verval gaat niet door
   assert.deepEqual([f(na).kaarten, f(na).bezoek, f(s).P - f(na).P >= 0], [[kaart], [], true]);
   assert.equal(f(antwoord(s, "pas")).bezoek[0]!.kaart, kaart);
   assert.notEqual(valt((x) => void (f(x).P = 0)).s.vraag?.soort, "bezoek");
+});
+
+test("Asiel onder het ijs: ook als het personage wordt doorgegeven; geld op de kaart gaat naar de bank", () => {
+  let s = tafel();
+  f(s).sporen.G = 3;
+  geef(s, "asiel-onder-het-ijs", HALDEN);
+  while (s.beurt!.speler !== SARRA) s = pas(s).staat;
+  legKaart(s, 9, "OK-handelsraad-lid");
+  s = pas(s).staat;
+  s = antwoord(s, "doorgeven");
+  assert.deepEqual([s.vraag!.soort, s.vraag!.speler], ["bezoek", HALDEN]);
+  const na = antwoord(s, keuzes(s, "asiel-onder-het-ijs")[0]!);
+  assert.deepEqual([f(na, HALDEN).kaarten, f(na, HALDEN).geld, f(s, HALDEN).P - f(na, HALDEN).P, na.pot], [["OK-handelsraad-lid"], 50, 1, s.pot]);
+  assert.notEqual(na.vraag?.soort, "lading");
+  const nee = antwoord(s, "pas");
+  assert.deepEqual([nee.vraag!.soort, nee.vraag!.speler], ["lading", HALDEN]);
 });
 
 // ---------------------------------------------------------------- versnellers met hetzelfde effect

@@ -2,6 +2,20 @@
 
 Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovenaan. Voorstellen die nog niet zijn bevestigd staan onder "Openstaande voorstellen".
 
+## 2026-12-29
+
+- **Achterkamertje: je stijgt altijd precies 1 plaats (TESTBASELINE).** Ook naar een lege plaats of die van Livia Castellane. Besluit van Martijn via de keuzepagina. Verwerkt in §14 en `data/invloedseffecten.csv`.
+- **Eerst Gezant Mira, dan de invloedskaarten in beurtvolgorde.** Besluit van Martijn via de keuzepagina. Verwerkt in §7 en §14.
+- **Asiel onder het ijs mag elke familie spelen waar het personage aankomt (TESTBASELINE).** Geld dat al op het personage ligt, gaat naar de bank. Besluit van Martijn via de keuzepagina. Verwerkt in §14.
+- **De Tinkerwerkplaats werkt altijd (TESTBASELINE).** Ook als de tegel ernaast onder water staat of plat ligt. Besluit van Martijn via de keuzepagina. Verwerkt in Bijlage C.
+- **Reparatie en Noodreparatie zijn samen met het gebruik van de tegel één hoofdactie.** Besluit van Martijn via de keuzepagina. Verwerkt in §7.
+- **Herstructurering: alles op de tegel schuift mee (TESTBASELINE).** Een tegel gaat 1 level omhoog of omlaag. Wat je er met geld koopt of activeert, wordt 2 geld per level duurder of goedkoper; de voorwaarden blijven gelijk. Niet voor de Scheepswerf. Besluit van Martijn via de keuzepagina. Verwerkt in §7.
+- **Technological Prowess telt als een aankoop voor 0 geld (TESTBASELINE).** De kaart gaat naar je huis. Besluit van Martijn via de keuzepagina. Verwerkt in §7.
+- **Corporatie: je kiest zelf wanneer je met geld betaalt, ook in de statusfase (TESTBASELINE).** Dus ook bij het stemmen en bij de beurtvolgorde. Besluit van Martijn via de keuzepagina. Uitwerking van Claude: de ability loopt van het winnen tot de beloningen van de volgende factieresolutie. Verwerkt in §5, §7 en §19.
+- **Rijke ader telt voor wie deze generatie ontdekte of innam.** Besluit van Martijn via de keuzepagina. Verwerkt in §14.
+- **Eén bod per beurt op elke Safe Haven, open voor allebei (TESTBASELINE).** Na een weigering bied je die beurt niets anders aan. Je ziet elkaars bod, maar past het niet meer aan. Besluit van Martijn via de keuzepagina. Uitwerking van Claude bij invloedskaarten en fiches op het familiebord: na het bod van de ander zeg jij ja of nee. Verwerkt in §11.
+- **Op Safe Havens ruil je alleen technologiefiches (TESTBASELINE).** Geen upgrades of enginekaarten; van schip naar schip of van familiebord naar familiebord. Besluit van Martijn via de keuzepagina. Verwerkt in §11 en `data/hemellichamen.csv`.
+
 ## 2026-12-28
 
 - **Digitaal bord: de indeling van het goedgekeurde bord blijft.** Het speelbare bord had een eigen indeling gekregen, met onder meer Deep Space als knop bovenin en zonder wetten. Martijn wil de oude indeling: Deep Space als strook met informatie rechts, en de wetten en Publieke Werken linksboven. Besluit van Martijn via chat. Publieke Werken stond eerder die dag nog naast de pot.

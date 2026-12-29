@@ -90,6 +90,14 @@ test("§19.1: de winnaar van de Kolonistenraad legt een wet bovenaan; de rest ho
   assert.deepEqual(antwoord(s, "WK-03").wetten.agenda, ["WK-03", "WK-06", "WK-01"]);
 });
 
+test("§19.1, §7 stemmen met de Corporatie: 9 geld bij je stem telt als 3 stemkracht en je bent het kwijt", () => {
+  const s = tot(naarStatusfase(stemming((x) => bied(x, HALDEN, "FA-corporatie", 5))), "stem");
+  const { geld: vooraf, invloed } = f(s, HALDEN);
+  const na = stem(s, { [ORSINI]: [op(1)], [HALDEN]: [op(0), { invloed: 0 }, { metGeld: 3 }], [LINDQVIST]: [op(1)], [SARRA]: [op(1), "niet"] });
+  assert.deepEqual([vooraf - f(na, HALDEN).geld, f(na, HALDEN).invloed], [9, invloed]);
+  assert.equal(na.wetten.aangenomen[0]!.variant, 0);
+});
+
 test("§19.1 stemmen: gesloten, met inzet die je altijd kwijt bent; punten voor de winnaars", () => {
   const begin_ = naarStatusfase(stemming((x) => {
     f(x, ORSINI).sporen.I = 2;

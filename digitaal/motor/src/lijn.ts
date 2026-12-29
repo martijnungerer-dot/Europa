@@ -3,6 +3,7 @@ import { kanAsiel } from "./invloedskaarten.ts";
 import { trekExtraEvent } from "./opzet.ts";
 import type { Spoor } from "./opbrengst.ts";
 import { vervaleffect } from "./personages.ts";
+import type { StapVan } from "./staat.ts";
 import type { Tafel } from "./tafel.ts";
 import { som } from "./techniek.ts";
 
@@ -98,6 +99,13 @@ export function laatVallen(tafel: Tafel): void {
   }
   if (kanAsiel(tafel, speler, id).length > 0) return tafel.eerst({ doe: "bezoek", speler, kaart: id });
   bezoek(tafel, speler, id);
+}
+
+/** Geeft een zwervend personage door. Ook de volgende familie mag er Asiel onder het ijs voor spelen (§14). */
+export function geefDoor(tafel: Tafel, stap: StapVan<"opvang" | "lading">): void {
+  const speler = stap.wachtend[0];
+  const vraag = speler !== undefined && kanAsiel(tafel, speler, stap.kaart).length > 0;
+  tafel.eerst(...(vraag ? [{ doe: "bezoek", speler, kaart: stap.kaart, onderweg: true } as const] : []), stap);
 }
 
 /** Het gevallen personage bezoekt deze familie en doet zijn verval (§14). */

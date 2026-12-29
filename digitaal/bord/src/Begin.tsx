@@ -4,7 +4,6 @@ import { Icoon, kleur } from "./Deel.tsx";
 
 export const NOG_NIET = [
   "Magistraat Corwin",
-  "Herstructurering, een van de vier acties van Het Technisch Gilde",
   "Art voor de overige personages, vier tegels en de hemellichamen",
 ];
 

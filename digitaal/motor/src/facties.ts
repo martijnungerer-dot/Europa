@@ -1,4 +1,5 @@
 import { LIVIABOD, meebieder } from "./bordpersonages.ts";
+import { betaalInvloed, weigerInvloed } from "./invloedskaarten.ts";
 import type { Baat } from "./opbrengst.ts";
 import { GENERATIES, type Tafel } from "./tafel.ts";
 import { som } from "./techniek.ts";
@@ -42,7 +43,7 @@ const GILDEACTIES = {
   reparatie: actie("reparatie", "Reparatie"),
   "versnelde-bouw": actie("versnelde-bouw", "Versnelde Bouw"),
   "gerichte-brownout": actie("gerichte-brownout", "Gerichte Brownout"),
-  // Herstructurering is nog niet te kiezen: de regels zeggen niet hoe de activeringskosten meeveranderen (README, vraag 68).
+  herstructurering: actie("herstructurering", "Herstructurering"),
 };
 
 export const BELONINGEN: Record<string, [Beloning, Beloning, Beloning]> = {
@@ -175,7 +176,7 @@ export function schuifMarkerOp(tafel: Tafel, speler: string, factie: string): vo
 
 function keerUit(tafel: Tafel, speler: string, factie: string, onderdeel: Onderdeel): void {
   const familie = tafel.familie(speler);
-  familie.invloed -= onderdeel.invloed ?? 0;
+  if (onderdeel.invloed) tafel.eerst(...betaalInvloed(tafel, speler, onderdeel.invloed));
   familie.latereP += onderdeel.latereP ?? 0;
   if (onderdeel.ability) familie.abilities.push(factie);
   if (onderdeel.baten) tafel.geef(speler, onderdeel.baten, tafel.factie(factie));
@@ -200,7 +201,7 @@ function combinaties(lijst: string[], aantal: number): string[][] {
 export function beloon(tafel: Tafel, speler: string, factie: string, plaats: number): void {
   const { vast, keuze } = BELONINGEN[factie]![plaats - 1]!;
   if (keuze) {
-    const haalbaar = Object.keys(keuze.uit).filter((id) => (keuze.uit[id]!.invloed ?? 0) <= tafel.familie(speler).invloed);
+    const haalbaar = Object.keys(keuze.uit).filter((id) => weigerInvloed(tafel, speler, keuze.uit[id]!.invloed ?? 0, 0) === null);
     const opties = combinaties(haalbaar, keuze.aantal).map((c) => c.join(" + "));
     tafel.eerst({ doe: "factiekeuze", speler, factie, plaats, opties });
   }

@@ -107,7 +107,7 @@ test("de werkplaatsen, de factieacties en de markt hebben een eigen tekst en een
     [{ soort: "gilde-herstel", speler, tegel, bron: "FA-technisch-gilde" }, "Noodreparatie: herstel Scheepswerf L1 en gebruik hem meteen", [tegel]],
     [{ soort: "versnelde-bouw", speler, tegel }, "Versnelde Bouw: koop Scheepswerf L1 en gebruik hem meteen", [tegel]],
     [{ soort: "brownout", speler, tegel }, "Gerichte Brownout: niemand gebruikt Scheepswerf L1 in deze biedfase", [tegel]],
-    [{ soort: "prowess", speler, kaart: "OK-de-tinkerer" }, "Technological Prowess: neem De Tinkerer zonder te betalen", ["OK-de-tinkerer"]],
+    [{ soort: "prowess", speler, kaart: "OK-de-tinkerer" }, "Technological Prowess: koop De Tinkerer voor 0 geld", ["OK-de-tinkerer"]],
     [{ ...werf, werkplaats: "vashti-fabriek" }, "Vashti Fabriek: 1× 2-1 nieuw, naar nieuwe vloot bij de basis", ["werkplaats:vashti-fabriek"]],
     [{ ...werf, werkplaats: "tinkerwerkplaats" }, "Scheepswerf, in de Tinkerwerkplaats: 1× 2-1 nieuw, naar nieuwe vloot bij de basis", [tegel]],
     [{ soort: "p-tegel", speler, tegel, werkplaats: "tinkerwerkplaats" }, "Gebruik Scheepswerf L1 in de Tinkerwerkplaats", [tegel]],
@@ -116,6 +116,9 @@ test("de werkplaatsen, de factieacties en de markt hebben een eigen tekst en een
   verwacht.push(
     [{ soort: "handel", speler, vak: 4, met: "FB-02", geef: { geld: 2, materialen: 1 }, krijg: { materialen: 3 } }, "Stel Huis Halden een ruil voor: 2 geld en 1 materiaal voor 3 materialen", ["vak:4"]],
     [{ soort: "handel", speler, vak: 4, met: "FB-02", geef: { schip: "S1" }, krijg: { schip: "S1" } }, "Stel Huis Halden een ruil voor: schip 1 (2-1) van vloot 1 voor schip 1 (2-1) van vloot 1", ["vak:4"]],
+    [{ soort: "herstructurering", speler, tegel: "IN-academie-l3", naar: 2 }, "Herstructurering: verplaats Academie L3 naar level 2", ["IN-academie-l3"]],
+    [{ soort: "antwoord", speler, keuze: { metGeld: 2 } }, "6 geld als 2 invloed", ["beurt"]],
+    [{ soort: "antwoord", speler, keuze: { metGeld: 0 } }, "Niets met geld", ["beurt"]],
     [{ soort: "handel", speler, vak: 4, met: "FB-02", geef: { invloedskaart: "IK-07" }, krijg: {} }, "Stel Huis Halden een ruil voor: Vriendenprijs / Tweede oogst voor een invloedskaart die de ander kiest", ["vak:4"]],
   );
   for (const [zet, tekst, plek] of verwacht) assert.deepEqual([zettekst(inhoud, staat, zet), plekken(inhoud, zet)], [tekst, plek]);
