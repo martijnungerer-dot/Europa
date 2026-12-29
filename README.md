@@ -18,7 +18,7 @@ Elke taak in Airtable verwijst naar het bestand of het pull request in GitHub wa
 | `regels/` | De spelregels, één bestand per paragraaf van het leidende document. Dit is de leidende regeltekst. |
 | `data/` | Kaarten, tegels, facties en wetten als CSV. Eén bron voor het printen van prototypes én voor de digitale versie. Zie `data/README.md`. |
 | `ontwerp/` | Uitwerkingen van onderdelen, zoals de biedprocedure en de biedkoker. |
-| `digitaal/` | Plan en (later) code voor de computerversie. Zie `digitaal/README.md`. |
+| `digitaal/` | De computerversie: regelmotor, speelbaar bord, logboek en plan. Zie `digitaal/README.md`. |
 | `export/` | Momentopnamen, zoals het archief van v22 als Word-bestand. Nooit leidend. |
 | `BESLUITEN.md` | Logboek van ontwerpbesluiten: wat, wanneer, waarom. |
 | `WERKAFSPRAKEN.md` | Hoe Martijn, Claude, ChatGPT en Gemini samenwerken. **Lees dit eerst.** |
@@ -35,4 +35,4 @@ git config core.hooksPath .githooks
 
 - Basis: leidend document v22 (9 september 2026), omgezet naar deze repository op 4 oktober 2026.
 - Huidige fase: toewerken naar een eerste speelbare digitale versie, waarmee testpartijen met 4 spelers worden gespeeld (besluit 9-11-2026, zie `BESLUITEN.md` en `digitaal/README.md`). Het fysieke prototype volgt later.
-- Lopend ontwerpwerk: een nieuwe beurtstructuur en een systeem van schepen en vloten (voorstel in pull request #8, `ontwerp/`).
+- De regelmotor en een eerste speelbaar bord staan in `digitaal/`. De actuele stand en het lopende werk staan in `PROJECT-CONTEXT.md`.
