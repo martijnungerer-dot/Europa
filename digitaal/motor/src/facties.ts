@@ -42,7 +42,7 @@ const GILDEACTIES = {
   reparatie: actie("reparatie", "Reparatie"),
   "versnelde-bouw": actie("versnelde-bouw", "Versnelde Bouw"),
   "gerichte-brownout": actie("gerichte-brownout", "Gerichte Brownout"),
-  herstructurering: actie("herstructurering", "Herstructurering"),
+  // Herstructurering is nog niet te kiezen: de regels zeggen niet hoe de activeringskosten meeveranderen (README, vraag 68).
 };
 
 export const BELONINGEN: Record<string, [Beloning, Beloning, Beloning]> = {
@@ -107,19 +107,19 @@ const VP_ACTIES = ["corporatiekaart", "verkenningsmissie-2"];
 
 const BODBONUS = 2;
 
-/** Alle bieders op een factie, van hoog naar laag: totaalbod, invloed, beurtvolgorde (§6). Ook Livia, als haar kaart hier ligt. */
+/** Alle bieders op een factie, van hoog naar laag: totaalbod, Onderonsje, familiebord, invloed, beurtvolgorde (§6). Ook Livia, als haar kaart hier ligt. */
 export function bieders(tafel: Tafel, factie: string): { speler: string; bod: number }[] {
   const s = tafel.staat;
   const livia = meebieder(tafel, factie);
   const families = s.beurtvolgorde.map((speler) => {
     const f = tafel.familie(speler);
     const bod = f.biedingen.filter((b) => b.factie === factie).reduce((som, b) => som + b.munt, f.bodbonus === factie ? BODBONUS : 0);
-    return { speler, bod, invloed: f.sporen.I + f.invloed + som(tafel, speler, "gelijkspel") + (f.mandaat === factie ? som(tafel, speler, "mandaat") : 0) };
+    return { speler, bod, onderonsje: f.onderonsje ? 1 : 0, bord: f.gelijkstand === factie ? 1 : 0, invloed: f.sporen.I + f.invloed + som(tafel, speler, "gelijkspel") + (f.mandaat === factie ? som(tafel, speler, "mandaat") : 0) };
   });
   // Bij een gelijk bod gaat elke familie voor Livia (§14).
-  return [...families, ...(livia ? [{ speler: livia, bod: LIVIABOD, invloed: -1 }] : [])]
+  return [...families, ...(livia ? [{ speler: livia, bod: LIVIABOD, onderonsje: 0, bord: 0, invloed: -1 }] : [])]
     .filter((f) => f.bod > 0)
-    .sort((a, b) => b.bod - a.bod || b.invloed - a.invloed)
+    .sort((a, b) => b.bod - a.bod || b.onderonsje - a.onderonsje || b.bord - a.bord || b.invloed - a.invloed)
     .map(({ speler, bod }) => ({ speler, bod }));
 }
 
@@ -128,6 +128,23 @@ export function plaatsen(volgorde: { speler: string; bod: number }[]): (string |
   const [eerste, tweede, derde] = volgorde;
   if (tweede && tweede.bod < 3) return [eerste!.speler, null, tweede.speler];
   return [eerste?.speler ?? null, tweede?.speler ?? null, derde?.speler ?? null];
+}
+
+/** De facties waar deze familie beter staat als haar bord de gelijke stand beslist (§4). */
+export function gelijkeStanden(tafel: Tafel, speler: string): string[] {
+  const familie = tafel.familie(speler);
+  // Bij het Technisch Gilde telt de hele rij, ook na plaats 3 (§13).
+  const plek = (id: string) => {
+    const rij = bieders(tafel, id);
+    return id === "FA-technisch-gilde" ? rij.map((b) => b.speler).indexOf(speler) : plaatsen(rij).indexOf(speler);
+  };
+  return tafel.inhoud.facties.map((f) => f.id).filter((id) => {
+    const nu = plek(id);
+    familie.gelijkstand = id;
+    const dan = plek(id);
+    familie.gelijkstand = null;
+    return nu !== dan;
+  });
 }
 
 /** Legt plaats 1 t/m 3 van deze factie vast. De plaats van Livia is bezet: niemand krijgt daar iets (§14). */
@@ -170,6 +187,10 @@ function keerUit(tafel: Tafel, speler: string, factie: string, onderdeel: Onderd
     tafel.meld("vp", `${tafel.huis(speler)} krijgt 1 VP voor ${onderdeel.tekst}`, speler);
   }
 }
+
+/** Consul Baret: de basis ability, los van de rangorde (§7). */
+export const geefAbility = (tafel: Tafel, speler: string, factie: string): void =>
+  keerUit(tafel, speler, factie, factie === "FA-kolonistenraad" ? { ...ABILITY, latereP: 1 } : ABILITY);
 
 function combinaties(lijst: string[], aantal: number): string[][] {
   if (aantal === 0) return [[]];

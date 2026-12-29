@@ -18,7 +18,7 @@ function tafel(I = 1): Staat {
 }
 /** Geeft de beurt aan een andere familie, zonder de ronde af te maken. */
 function beurtVan(s: Staat, speler: string): Staat {
-  s.beurt = { speler, hoofdacties: 1, gridacties: 1, snelheid: 0, commando: false };
+  s.beurt = { speler, hoofdacties: 1, gridacties: 1, snelheid: 0, commando: false, klaar: [], laatsteTegel: null };
   return s;
 }
 
@@ -174,6 +174,7 @@ test("§14: een tegel kopen in de statusfase vervult de Incentive", () => {
   const tegel = s.aanbod.find((id) => id.endsWith("-l1"))!;
   s = doe(s, plaats({ soort: "tegel", actie: "kopen", tegel }));
   for (const x of Object.values(s.families)) Object.assign(x.sporen, { T: 3, D: 3 });
+  f(s, HALDEN).gebruikt = ["familiebord"];
   s = tot(s, "aanschaf");
   while (s.vraag!.speler !== HALDEN) s = antwoord(s, "pas");
   const geld = f(s, HALDEN).geld;

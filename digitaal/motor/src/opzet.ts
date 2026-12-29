@@ -21,6 +21,8 @@ const TIJDLIJN = [
   [0, 3, 2],
   [0, 1, 4],
 ];
+/** Hieruit kiest elke familie er 2 (§14). */
+const STARTKAARTEN = 4;
 const FASEN = ["Fase I", "Fase II", "Fase III"];
 
 export function nieuweFamilie(id: string): Familie {
@@ -31,7 +33,7 @@ export function nieuweFamilie(id: string): Familie {
     materialen: 2,
     invloed: 0,
     legitimiteit: 0,
-    invloedskaarten: 2,
+    invloedskaarten: [],
     vasteP: 2,
     P: 2,
     vp: 0,
@@ -60,9 +62,15 @@ export function nieuweFamilie(id: string): Familie {
     techniek: [],
     subacties: 0,
     reserveringen: [],
+    reservekorting: {},
     mandaat: null,
     bodbonus: null,
     afgeluisterd: null,
+    ingezien: [],
+    onderonsje: false,
+    gelijkstand: null,
+    hemelvondst: false,
+    speculatie: 0,
     ultiem: false,
   };
 }
@@ -143,6 +151,8 @@ export function zetOp(inhoud: Inhoud, opties: Spelopties): Tafel {
     ontwikkelstapel: [],
     aflegstapel: [],
     uitSpel: [],
+    invloedstapel: [],
+    invloedsafleg: [],
     missie: { id: "", links: [], barometer: 0 },
     missiestapel: [],
     tegels: ANKERS.map((id) => ({ id, actief: true })),
@@ -150,6 +160,9 @@ export function zetOp(inhoud: Inhoud, opties: Spelopties): Tafel {
     beschermd: [],
     bezet: {},
     opBord: [],
+    werkplaatsen: [],
+    brownout: [],
+    markt: null,
     verkocht: {},
     incentives: [],
     biedingenOpen: false,
@@ -189,6 +202,9 @@ export function zetOp(inhoud: Inhoud, opties: Spelopties): Tafel {
     staat.aanbod.push(...tafel.schud(ids).slice(0, plekken));
   });
 
+  // Een eigen worp, zodat de rest van de opzet niet van het aantal invloedskaarten afhangt.
+  staat.invloedstapel = new Toeval(Toeval.begin(`${zaad}-invloed`)).schud([...inhoud.invloedskaarten.values()].flatMap(({ id, aantal }) => Array<string>(aantal).fill(id)));
+  const startkaarten = Object.fromEntries(families.map((id) => [id, staat.invloedstapel.splice(0, STARTKAARTEN)]));
   for (const id of families) {
     const bord = inhoud.families.find((f) => f.id === id)!;
     if (bord.startbonus) tafel.geef(id, bord.startbonus, "startbonus");
@@ -197,6 +213,6 @@ export function zetOp(inhoud: Inhoud, opties: Spelopties): Tafel {
   // In generatie 1 is de vorige volgorde, die gelijke standen beslist, blind getrokken (§5).
   staat.beurtvolgorde = tafel.schud(families);
   legAgenda(tafel);
-  staat.stappen.push({ doe: "vuist", wachtend: staat.beurtvolgorde, inzet: {} });
+  staat.stappen.push({ doe: "startkaarten", wachtend: staat.beurtvolgorde, kaarten: startkaarten, terug: [] }, { doe: "vuist", wachtend: staat.beurtvolgorde, inzet: {} });
   return tafel;
 }

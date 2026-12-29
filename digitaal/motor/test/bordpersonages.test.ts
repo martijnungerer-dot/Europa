@@ -32,7 +32,7 @@ const blokje = (kaart: string, speler: string = ORSINI): Zet => ({ soort: "blokj
 const gebruik = (tegel: string, speler: string = ORSINI): Tegelgebruik => ({ soort: "p-tegel", speler, tegel });
 const upgrade = (tegel: string, speler: string = ORSINI): Tegelgebruik => ({ soort: "koop-techniek", speler, techniek: `${tegel}:upgrade`, schip: null, subactie: false });
 const werf = (koopt: ("2-1" | "2-2")[], terug: string[] = []): Tegelgebruik => ({ soort: "scheepswerf", speler: ORSINI, vloot: "nieuw", vak: vak(1, 1), koop: koopt, terug });
-const aanZet = (s: Staat, speler: string): Staat => ((s.beurt = { speler, hoofdacties: 1, gridacties: 1, snelheid: 0, commando: false }), s);
+const aanZet = (s: Staat, speler: string): Staat => ((s.beurt = { speler, hoofdacties: 1, gridacties: 1, snelheid: 0, commando: false, klaar: [], laatsteTegel: null }), s);
 const bied = (s: Staat, id: string, ...biedingen: [string, Munt][]) => (f(s, id).biedingen = biedingen.map(([factie, munt]) => ({ factie, munt })));
 /** Speelt door zonder dat er iets anders gebeurt, tot `klaar`. */
 function tot(s: Staat, klaar: (s: Staat) => boolean): Staat {
@@ -109,11 +109,11 @@ test("een blokje kost een hoofdactie; na het laatste gaat de kaart weg en krijgt
 
 test("Kaan is weg na 1 blokje voor 1 materiaal; Livia na 2, ook van dezelfde familie, voor 1 invloedskaart", () => {
   let s = ligt(KAAN, "level 1");
-  const { materialen, invloedskaarten } = f(s);
+  const { materialen } = f(s);
   s = doe(s, blokje(KAAN));
   assert.deepEqual([s.opBord, f(s).materialen], [[], materialen + 1]);
   s = doe(ligt(LIVIA, DENKTANK, [ORSINI]), blokje(LIVIA));
-  assert.deepEqual([s.opBord, f(s).invloedskaarten], [[], invloedskaarten + 1]);
+  assert.deepEqual([s.opBord, f(s).invloedskaarten.length], [[], 1]);
 });
 
 test("een blokje kan alleen op een personage dat met blokjes weggaat", () => {
@@ -300,7 +300,7 @@ test("Noor: wie meer 1e plaatsen heeft, kiest er één; bij de andere krijgt zij
   const keuzes: [string, number][] = [];
   assert.ok(!(s.vraag!.opties[0] as string).includes(" + "), "één actie, zoals op de 2e plaats");
   for (let x: Staat = s; x.vraag?.soort === "factiekeuze"; x = antwoord(x, x.vraag.opties[0]!)) keuzes.push([x.vraag.speler, x.vraag.opties.length]);
-  assert.deepEqual(keuzes, [[ORSINI, 4], [HALDEN, 4], [SARRA, 2]]);
+  assert.deepEqual(keuzes, [[ORSINI, 3], [HALDEN, 3], [SARRA, 2]]);
   assert.deepEqual(antwoord(voor, GILDE).rangorde[CORPORATIE], [null, null, null]);
   assert.ok(!naFacties(start(false)).rangorde[GILDE]!.includes(null), "zonder Noor verandert er niets");
 });
@@ -388,7 +388,7 @@ test("Kaan en Noor kopen: direct wat er staat", () => {
   let na = f(koop(KAAN));
   assert.deepEqual([na.sporen.T, na.materialen], [oud.sporen.T + 1, oud.materialen + 1]);
   na = f(koop(NOOR));
-  assert.deepEqual([na.legitimiteit, na.invloedskaarten], [oud.legitimiteit + 1, oud.invloedskaarten + 1]);
+  assert.deepEqual([na.legitimiteit, na.invloedskaarten.length], [oud.legitimiteit + 1, 1]);
 });
 
 test("Livia kopen: één keer +2 op je totaalbod bij een factie waar je 1e, 2e of 3e staat", () => {

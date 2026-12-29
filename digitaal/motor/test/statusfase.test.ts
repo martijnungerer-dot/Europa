@@ -33,6 +33,7 @@ test("§7 rangorde: totaalbod, dan I-spoor plus losse invloed, dan beurtvolgorde
     bied(x, SARRA, "prospecteerders", 3);
     x.families[SARRA]!.sporen.I = 1;
     x.families[SARRA]!.invloed = 1;
+    x.families[LINDQVIST]!.gebruikt = ["familiebord"];
   });
   const na = naarStatusfase(s);
   assert.deepEqual(na.rangorde["FA-prospecteerders"], [HALDEN, SARRA, ORSINI]);
@@ -246,7 +247,7 @@ test("§5 stap 9: P terug naar vast, 2 invloedskaarten met handlimiet 5, nieuwe 
     x.pot = 50;
     x.families[ORSINI]!.P = 4;
     x.families[HALDEN]!.P = 0;
-    x.families[HALDEN]!.invloedskaarten = 5;
+    x.families[HALDEN]!.invloedskaarten = x.invloedstapel.splice(0, 5);
     x.families[ORSINI]!.kaarten = ["OK-dr-yuen"];
     x.families[ORSINI]!.bezoek = [
       { kaart: "OK-astrofysica-chen", generatie: 1, ronde: 2, loge: false, wacht: false },
@@ -255,7 +256,7 @@ test("§5 stap 9: P terug naar vast, 2 invloedskaarten met handlimiet 5, nieuwe 
   })), "beurtvolgorde");
   const f = na.families[ORSINI]!;
   assert.deepEqual([na.generatie, f.P, na.families[HALDEN]!.P], [2, 2, 2]);
-  assert.deepEqual([f.invloedskaarten, na.families[HALDEN]!.invloedskaarten], [4, 5]);
+  assert.deepEqual([f.invloedskaarten.length, na.families[HALDEN]!.invloedskaarten.length], [2, 5]);
   assert.deepEqual(f.kaarten, []);
   assert.ok(na.aflegstapel.includes("OK-dr-yuen") && na.aflegstapel.includes("OK-astrofysica-chen"));
   assert.ok(f.bezoek.some((b) => b.kaart === "OK-wapensmid"));
