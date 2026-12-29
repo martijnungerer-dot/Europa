@@ -290,7 +290,7 @@ export type Stap =
   | ({ doe: "aankomst"; samen?: boolean } & Reis)
   | ({ doe: "uitwijk" } & Reis)
   | ({ doe: "ontdek"; opties: string[] } & Reis)
-  | { doe: "leg-kaart"; speler: string; vak: number; vloot: string | null; kaart: string; verkend: string | null }
+  | { doe: "leg-kaart"; speler: string; vak: number; vloot: string | null; kaart: string; verkend: string | null; vliegt?: true }
   | { doe: "boorlaag"; speler: string; lagen: (2 | 3)[] }
   | { doe: "kies-hemel"; speler: string; laag: 2 | 3; kaarten: string[]; wijze: Plaatswijze; schip: Meekomer | null }
   | { doe: "plaats-hemel"; speler: string; laag: 2 | 3; kaart: string; wijze: Plaatswijze; schip: Meekomer | null }
