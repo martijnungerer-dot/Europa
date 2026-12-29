@@ -1,6 +1,6 @@
 # Voorstel: sporen opbouwen met infrastructuur
 
-VOORSTEL (29-12-2026), nog geen besluit. Aanleiding: Martijn wil dat sporen vooral met infrastructuur worden opgebouwd en dat minstens 30%, misschien 40%, van de personages bij afkopen niets oplevert. Regels en data zijn niet veranderd. Vervangt bij akkoord het besluit van 27-12-2026 dat bijna elke afkoop 5 geld kost en een spoorstap geeft.
+GEKOZEN door Martijn op 29-12-2026 via de keuzepagina (onderwerp "Sporen via gebouwen"), nog te verwerken in `regels/` en `data/`. Aanleiding: sporen moeten vooral met infrastructuur worden opgebouwd, en 30 tot 40% van de personages hoeft bij afkopen niets op te leveren. Vervangt het besluit van 27-12-2026 dat bijna elke afkoop 5 geld kost en een spoorstap geeft. Martijn loopt daarna alle vernieuwde kaarten en tegels nog één keer na.
 
 ## Wat er nu gebeurt
 
@@ -8,15 +8,18 @@ Alle 56 personages geven bij afkopen een spoorstap, meestal voor 5 geld. Een teg
 
 Schatting per familie over een hele partij (`ontwerp/rekenmodellen/spooropbouw.py`, 4 families):
 
-| **Bron** | **Nu** | **Voorstel** |
-|---|---|---|
-| Facties | 10,2 | 7,9 |
-| Infrastructuur | 3,5 | 7,2 |
-| Afkopen | 2,8 | 1,2 |
-| Personages kopen, hemellichamen, missie en overig | 6,4 | 6,3 |
-| **Totaal** | **22,9** | **22,6** |
+| **Bron** | **Nu** | **Gekozen, gewoon spel** | **Gekozen, iedereen zoekt de spoorkaarten** |
+|---|---|---|---|
+| Facties | 10,2 | 7,9 | 7,8 |
+| Infrastructuur, met de actie van de Koloniebank | 3,5 | 7,3 | 7,2 |
+| Afkopen | 2,8 | 1,1 | 2,1 |
+| Personages kopen, hemellichamen, missie en overig | 6,3 | 6,3 | 6,3 |
+| **Totaal** | **22,9** | **22,6** | **23,4** |
+| Punten van de sporen aan het einde | 8,3 | 8,1 | 8,6 |
+| Haalt T6 / T9 | 89% / 61% | 82% / 53% | 84% / 56% |
+| Verschil tussen hoogste en laagste familie, in stappen | 12,2 | 14,2 | 13,6 |
 
-De spoor-VP aan het einde blijven ook gelijk (8,3 nu, 8,1 straks). Kopen families veel meer af (de helft van 0,5 kaart per beurt), dan komt nu 6,2 van de 25,6 stappen uit afkopen; in het voorstel ongeveer 1,8. Bouwen families minder (ongeveer 13 van de 15 vrije plekken), dan gaan de tegels van 2,4 naar 4,8 stappen.
+Kopen families veel meer af (de helft van 0,5 kaart per beurt, gericht op sporen), dan komen in de keuzes 3,7 van de 24,6 stappen uit afkopen; nu zijn dat er 6,2 van 25,6.
 
 **Grenzen van het model.** Het is geen spelsimulatie. Hoe vaak families kopen, afkopen, bouwen en claimen zijn aannames, in beide kolommen dezelfde. In het voorstel zoekt iedereen bij het afkopen gericht naar de goedkope spoorkaarten; dat is de ongunstige kant.
 
@@ -24,35 +27,35 @@ De spoor-VP aan het einde blijven ook gelijk (8,3 nu, 8,1 straks). Kopen familie
 
 **Regel:** wie een tegel koopt, krijgt evenveel stappen als het level (keuze van Martijn, 29-12-2026). Meer dan 2 op hetzelfde spoor mag, en extremen en onbalans mogen ook. Elke stap kost zo 4 geldwaarde. Prijzen, voorwaarden en het maximum van 2 tegels per generatie blijven gelijk. De ankertegels (Engineering Bay, Pompstation, Scheepswerf) liggen er vanaf de opzet en geven dus normaal niemand iets.
 
-| **Tegel** | **Level** | **Nu voor de koper** | **Voorstel en keuze Martijn** | **Extremer voorstel** |
-|---|---|---|---|---|
-| Engineering Bay | 1 | 1 Tech | 1 Tech |  |
-| InterJovian Motion Systems | 1 | 1 Deep Space | 1 Deep Space |  |
-| Sensorpost | 1 | 1 Tech | 1 Tech |  |
-| Constructiewerf | 1 | 1 Deep Space | 1 Deep Space |  |
-| Extractieplatform | 1 | 1 Deep Space | 1 Geld |  |
-| Datacentrum | 1 | 1 Tech | 1 Tech |  |
-| Diplomatiek Kantoor | 1 | 1 Invloed | 1 Invloed |  |
-| Mediastation | 1 | 1 Invloed | 1 Invloed |  |
-| Pompstation | 1 | — | 1 Tech |  |
-| Diepteboorstation | 1 | — | 1 Geld |  |
-| Scheepswerf | 1 | 1 Deep Space | 1 Deep Space |  |
-| Wapendepot | 2 | 1 Tech | 1 Tech + 1 Deep Space |  |
-| InterJovian Motion Systems | 2 | 1 Deep Space | 2 Deep Space |  |
-| Schildfaciliteit | 2 | 1 Tech | 2 Tech |  |
-| Raffinaderij | 2 | 1 Deep Space | 1 Geld + 1 Deep Space |  |
-| Inlichtingendienst | 2 | 1 Invloed | 1 Invloed + 1 Tech |  |
-| Onderhoudscorps | 2 | — | 1 Tech + 1 Geld |  |
-| Rekruteringscentrum | 2 | — | 2 Invloed | 1 naar keuze |
-| InterJovian Motion Systems | 3 | 1 Deep Space | 2 Deep Space + 1 Tech | 3 Deep Space |
-| Wapenarsenaal | 3 | 1 Tech | 2 Tech + 1 Deep Space |  |
-| Hooggerechtshof | 3 | 1 Invloed | 2 Invloed + 1 Geld | 3 Invloed |
-| Academie | 3 | 1 Geld | 3 Tech |  |
-| Kelpkoepel | 3 | 1 Geld | 3 Geld |  |
-| Commandocentrum | 4 | 2 Invloed | 3 Deep Space + 1 Invloed |  |
-| Het Conglomeraat | 4 | 2 Geld | 2 Geld + 2 Invloed | 3 Geld + 1 Invloed |
-| Getijdencentrale | 4 | 1 Geld + 1 Invloed | 2 Geld + 1 Deep Space + 1 Invloed | 3 naar keuze |
-| De Grote Sluis | 4 | 1 Deep Space + 1 Geld | 2 Deep Space + 2 Geld |  |
+| **Tegel** | **Level** | **Nu voor de koper** | **Gekozen** |
+|---|---|---|---|
+| Engineering Bay | 1 | 1 Tech | 1 Tech |
+| InterJovian Motion Systems | 1 | 1 Deep Space | 1 Deep Space |
+| Sensorpost | 1 | 1 Tech | 1 Tech |
+| Constructiewerf | 1 | 1 Deep Space | 1 Deep Space |
+| Extractieplatform | 1 | 1 Deep Space | 1 Geld |
+| Datacentrum | 1 | 1 Tech | 1 Tech |
+| Diplomatiek Kantoor | 1 | 1 Invloed | 1 Invloed |
+| Mediastation | 1 | 1 Invloed | 1 Invloed |
+| Pompstation | 1 | — | 1 Tech |
+| Diepteboorstation | 1 | — | 1 Geld |
+| Scheepswerf | 1 | 1 Deep Space | 1 Deep Space |
+| Wapendepot | 2 | 1 Tech | 1 Tech + 1 Deep Space |
+| InterJovian Motion Systems | 2 | 1 Deep Space | 2 Deep Space |
+| Schildfaciliteit | 2 | 1 Tech | 2 Tech |
+| Raffinaderij | 2 | 1 Deep Space | 1 Geld + 1 Deep Space |
+| Inlichtingendienst | 2 | 1 Invloed | 1 Invloed + 1 Tech |
+| Onderhoudscorps | 2 | — | 1 Tech + 1 Geld |
+| Rekruteringscentrum | 2 | — | 1 naar keuze |
+| InterJovian Motion Systems | 3 | 1 Deep Space | 3 Deep Space |
+| Wapenarsenaal | 3 | 1 Tech | 2 Tech + 1 Deep Space |
+| Hooggerechtshof | 3 | 1 Invloed | 3 Invloed |
+| Academie | 3 | 1 Geld | 3 Tech |
+| Kelpkoepel | 3 | 1 Geld | 3 Geld |
+| Commandocentrum | 4 | 2 Invloed | 3 Deep Space + 1 Invloed |
+| Het Conglomeraat | 4 | 2 Geld | 3 Geld + 1 Invloed |
+| Getijdencentrale | 4 | 1 Geld + 1 Invloed | 3 naar keuze |
+| De Grote Sluis | 4 | 1 Deep Space + 1 Geld | 2 Deep Space + 2 Geld |
 
 - **Diepteboorstation, Onderhoudscorps, Rekruteringscentrum en Pompstation** hebben in `data/` nog geen aanschafprijs. Voorstel: de gewone prijs van hun level, net als de Kelpkoepel en De Grote Sluis.
 - **Bouwen met de pot (§9):** de winnaar van het Technisch Gilde krijgt geen stappen (keuze van Martijn, 29-12-2026: het Gilde hoort bij de kolonie, niet bij een familie).
@@ -65,7 +68,7 @@ Er zijn 69 combinaties met vaste stappen en 3 met stappen naar keuze; naar keuze
 - **Geld** is het meest waard, vooral vroeg: op level 1 bijna drie keer zoveel als een ander spoor.
 - **Technologie** vervalt op level 4 helemaal, want kopen kan pas bij T9 (De Grote Sluis: T7). Op level 3 vervalt van 3 technologie gemiddeld 1,8 stap, maar de koper kan er wel eerder level 4 mee bereiken.
 - **Naar keuze** is met één stap minder nog steeds beter dan elke combinatie zonder geld.
-- Het extremere voorstel voor vijf tegels verandert het totaal niet: 22,2 stappen per familie, tegen 22,4 zonder.
+- Vijf tegels zijn daarna extremer gemaakt; dat verandert het totaal niet (22,2 stappen per familie, tegen 22,4 zonder).
 
 **Level 1: 4 combinaties**
 
@@ -174,94 +177,87 @@ In het advies eindigt het geldspoor gemiddeld op 5,1 (nu 5,8). De actie van de K
 
 ## Afkopen
 
-20 personages (36%) geven niets, 25 (45%) een klein effect en 11 (20%) een spoorstap.
+12 personages (21%) geven niets, 23 (41%) een klein effect en 21 (38%) een spoorstap. Dat is minder zonder opbrengst dan de 30 tot 40% uit de opdracht, omdat Martijn acht van de twintig voorgestelde kaarten toch iets laat opleveren. OPEN: zo laten, of vijf kaarten extra zonder opbrengst (17 van 56 is 30%).
 
-- **Zonder opbrengst: 2 geld**, helemaal naar de pot. Alleen kaarten met rood verval: je betaalt voor bescherming.
-- **Klein effect: 3 of 4 geld**, waarvan 2 naar de pot. Het effect is ongeveer 3 of 4 geld waard.
-- **Spoorstap: meestal 5 geld.** De Zwarte Kaper (8), Petra (3) en de vier personages die met rood verval op het bord blijven (8 of 9) houden prijs en spoor, volgens eerdere besluiten.
-- De pot krijgt per afkoop evenveel als nu. Kopen verandert niet, het verval alleen bij de kaarten hieronder. Elf personages geven nog steeds spoorstappen als je ze koopt.
+- **Commodore Rhea:** Martijn schreef 4 geld, of een basisschip plus 1. Hier staat 4, gelijk aan Kapitein-Generaal Osei.
+- **Crisismanager Dahl** gaat naar de Ingenieurs; het ID blijft gelijk.
+- **Magistraat Corwin en Senator Malbrec** krijgen een nieuw effect uit het wettenplan (PR 101).
 
-De tabel hieronder is het voorstel. Wat Martijn op 29-12 op de keuzepagina anders koos (Kolonisten, Ingenieurs, Kapiteins & Piraten), is er nog niet in verwerkt.
-
-| **Personage** | **Categorie** | **Nu** | **Voorstel** | **Soort** |
+| **Personage** | **Categorie** | **Nu** | **Gekozen** | **Soort** |
 |---|---|---|---|---|
 | Contractarbeiders | Kolonisten | 5 → 1 G-token | 2 → niets | zonder opbrengst |
 | Verstekelingen | Kolonisten | 5 → 1 I-token | 3 → 1 losse invloed | klein effect |
 | Pioniersfamilie | Kolonisten | 5 → 1 D-token | 3 → 1 materiaal, en één vloot van jou is weer heel | klein effect |
-| Cryo-transport 'Aurora' | Kolonisten | 5 → 1 D-token | 3 → 1 invloedskaart | klein effect |
+| Cryo-transport 'Aurora' | Kolonisten | 5 → 1 D-token | 8 → 1 D-token + 1 invloedskaart | spoorstap |
 | Raadsdelegatie | Kolonisten | 5 → 1 I-token | 2 → niets | zonder opbrengst |
-| Gouverneur van de Instroom | Kolonisten | 5 → 1 G-token | 2 → niets | zonder opbrengst |
-| Werktuigkundige | Ingenieurs | 5 → 1 T-token | 2 → niets | zonder opbrengst |
-| Wapensmid | Ingenieurs | 5 → 1 D-token | 4 → 2 materialen | klein effect |
-| Chef-Werktuigbouw | Ingenieurs | 5 → 1 G-token | 3 → je volgende aankoop op een tegel kost 3 geld minder | klein effect |
+| Gouverneur van de Instroom | Kolonisten | 5 → 1 G-token | 5 → 1 G-token | spoorstap |
+| Werktuigkundige | Ingenieurs | 5 → 1 T-token | 5 → 1 T-token | spoorstap |
+| Wapensmid | Ingenieurs | 5 → 1 D-token | 4 → 1 gridactie | klein effect |
+| Chef-Werktuigbouw | Ingenieurs | 5 → 1 G-token | 3 → je volgende aankoop op een tegel kost 4 geld minder | klein effect |
 | Systeemarchitect | Ingenieurs | 5 → 1 T-token | 5 → 1 T-token | spoorstap |
 | Hoofd Onderhoud | Ingenieurs | 5 → 1 T-token | 3 → herstel gratis 1 ondergelopen tegel, of krijg 1 materiaal | klein effect |
 | Prototype-Navigator | Ingenieurs | 5 → 1 D-token | 3 → één van je vloten heeft deze generatie +1 snelheid | klein effect |
-| De Tinkerer | Ingenieurs | 5 → 1 T-token | 2 → niets | zonder opbrengst |
+| De Tinkerer | Ingenieurs | 5 → 1 T-token | 5 → 1 T-token | spoorstap |
 | Kapitein Voss | Kapiteins & Piraten | 5 → 1 D-token | 5 → 1 D-token | spoorstap |
-| Commodore Rhea | Kapiteins & Piraten | 5 → 1 I-token | 2 → niets | zonder opbrengst |
+| Commodore Rhea | Kapiteins & Piraten | 5 → 1 I-token | 4 → plaats een basisschip naar keuze (2-1 of 1-2) in de Dokring | klein effect |
 | Smokkelaarsloods | Kapiteins & Piraten | 5 → 1 G-token | 4 → 2 materialen | klein effect |
 | Bergingskapitein | Kapiteins & Piraten | 5 → 1 G-token | 2 → niets | zonder opbrengst |
 | De Zwarte Kaper | Kapiteins & Piraten | 8 → 1 I-token | 8 → 1 I-token | spoorstap |
 | Premiejager Onyx | Kapiteins & Piraten | 5 → 1 I-token | 3 → 1 invloedskaart | klein effect |
-| Senator Voran | Politici | 5 → 1 D-token | 2 → niets | zonder opbrengst |
+| Senator Voran | Politici | 5 → 1 D-token | 5 → 1 D-token | spoorstap |
 | Gezant Mira | Diplomaten | 5 → 1 I-token | 3 → 1 losse invloed | klein effect |
 | Protocolchef | Diplomaten | 5 → 1 I-token | 2 → niets | zonder opbrengst |
 | Consul Baret | Diplomaten | 5 → 1 G-token | 3 → 1 invloedskaart | klein effect |
 | Dubbelagent | Diplomaten | 5 → 1 T-token | 2 → niets | zonder opbrengst |
 | Ceremoniemeester | Diplomaten | 5 → 1 G-token | 2 → niets | zonder opbrengst |
-| Ambassadeur van Ganymedes | Diplomaten | 5 → 1 D-token | 3 → 1 invloedskaart | klein effect |
+| Ambassadeur van Ganymedes | Diplomaten | 5 → 1 D-token | 6 → 2 invloedskaarten | klein effect |
 | Handelsmagnaat Kesh | Magnaten | 5 → 1 T-token | 3 → je volgende aankoop op een tegel kost 4 geld minder | klein effect |
 | Marktspeculant | Magnaten | 5 → 1 G-token | 2 → niets | zonder opbrengst |
 | Investeerder Solari | Magnaten | 5 → 1 G-token | 5 → 1 G-token | spoorstap |
-| Monopolist Vance | Magnaten | 5 → 1 G-token | 2 → niets | zonder opbrengst |
-| Tycoon Vashti | Magnaten | 5 → 1 D-token | 4 → 2 materialen | klein effect |
+| Monopolist Vance | Magnaten | 5 → 1 G-token | 5 → 1 G-token | spoorstap |
+| Tycoon Vashti | Magnaten | 5 → 1 D-token | 5 → 1 D-token | spoorstap |
 | Handelsraad-lid | Magnaten | 5 → 1 I-token | 2 → niets | zonder opbrengst |
 | Koerier Renn | Magnaten | 5 → 1 I-token | 3 → 1 invloedskaart | klein effect |
-| Dr. Yuen | Wetenschappers | 5 → 1 T-token | 3 → 1 losse invloed | klein effect |
-| Kwantumfysicus Aldric | Wetenschappers | 5 → 1 D-token | 3 → bekijk de bovenste 3 ontwikkelingskaarten en leg ze terug in een volgorde naar keuze | klein effect |
-| Xenobioloog Petra | Wetenschappers | 3 → 1 T-token | 3 → 1 T-token | spoorstap |
+| Dr. Yuen | Wetenschappers | 5 → 1 T-token | 5 → 1 T-token | spoorstap |
+| Kwantumfysicus Aldric | Wetenschappers | 5 → 1 D-token | 3 → reserveer de bovenste ontwikkelingskaart; je mag hem deze generatie kopen met 2 geld korting | klein effect |
+| Xenobioloog Petra | Wetenschappers | 3 → 1 T-token | 5 → 1 T-token | spoorstap |
 | Onderzoeksdirecteur Holm | Wetenschappers | 5 → 1 I-token | 2 → niets | zonder opbrengst |
 | Astrofysica Chen | Wetenschappers | 5 → 1 D-token | 5 → 1 D-token | spoorstap |
-| Laboratoriumhoofd Dietz | Wetenschappers | 5 → 1 T-token | 2 → niets | zonder opbrengst |
-| Kapitein-Generaal Osei | Commandanten | 5 → 1 D-token | 4 → 2 materialen | klein effect |
+| Laboratoriumhoofd Dietz | Wetenschappers | 5 → 1 T-token | 5 → 1 T-token | spoorstap |
+| Kapitein-Generaal Osei | Commandanten | 5 → 1 D-token | 4 → plaats een basisschip naar keuze (2-1 of 1-2) in de Dokring | klein effect |
 | Squadron Leader Vray | Commandanten | 5 → 1 D-token | 2 → niets | zonder opbrengst |
 | Wapeningenieur Baas | Commandanten | 5 → 1 T-token | 3 → je volgende aankoop op een tegel kost 4 geld minder | klein effect |
 | Admiraal Thessaly | Commandanten | 5 → 1 D-token | 3 → één van je vloten heeft deze generatie +1 snelheid | klein effect |
 | Kolonel Reyk | Commandanten | 5 → 1 G-token | 2 → niets | zonder opbrengst |
 | Veteraan Kade | Commandanten | 5 → 1 I-token | 3 → één van je vloten heeft deze generatie +1 snelheid | klein effect |
 | Magistraat Corwin | Politici | 5 → 1 I-token | 3 → 1 losse invloed | klein effect |
-| Propagandist Ilva | Politici | 5 → 1 I-token | 2 → niets | zonder opbrengst |
+| Propagandist Ilva | Politici | 5 → 1 I-token | 5 → 1 I-token | spoorstap |
 | Rechter Sebe | Politici | 5 → 1 I-token | 5 → 1 I-token | spoorstap |
 | Senator Malbrec | Politici | 5 → 1 T-token | 2 → niets | zonder opbrengst |
 | Crisismanager Dahl | Politici | 5 → 1 T-token | 3 → kies 1 tegel; die kan deze generatie niet onderlopen | klein effect |
 | Verkenner Solveig | Kapiteins & Piraten | 5 → 1 D-token | 3 → bekijk de bovenste 2 kaarten van laag 2 of 3 en leg ze terug in een volgorde naar keuze | klein effect |
-| Ploegbaas Mei Tanaka | Kolonisten | 5 → 1 T-token | 4 → 2 materialen | klein effect |
+| Ploegbaas Mei Tanaka | Kolonisten | 5 → 1 T-token | 4 → 3 materialen | klein effect |
 | Sluismeester Kaan | Ingenieurs | 8 → 1 G-token | 8 → 1 G-token | spoorstap |
-| Noor Haddad | Diplomaten | 9 → 1 T-token | 9 → 1 T-token | spoorstap |
+| Noor Haddad | Diplomaten | 9 → 1 T-token | 9 → 1 I-token | spoorstap |
 | Livia Castellane | Magnaten | 8 → 1 D-token | 8 → 1 D-token | spoorstap |
 | Amara Diallo | Politici | 8 → 1 I-token | 8 → 1 I-token | spoorstap |
 
 ### Standaard: niets doen kost twee keer zoveel als afkopen
 
-Martijn merkte op (29-12-2026) dat afkopen zonder opbrengst vaak evenveel kost als het verval zelf. Voorstel van Claude: afkopen zonder opbrengst blijft 2 geld, het verval van die kaarten wordt ongeveer 4 geld waard (1 materiaal telt als 2 geld, 1 losse invloed als 2 tot 3). Met de keuzes van Martijn tot nu toe blijven 16 van de 56 kaarten (29%) zonder opbrengst. In de simulatie van de ontwikkelingslijn (8.000 partijen, 51 personages) kost dit een familie gemiddeld ongeveer 3 geld extra over een hele partij. De Raadsdelegatie blijft gelijk: die kost al elke ronde 1 geld of een hoofdactie.
+Gekozen (29-12-2026): afkopen zonder opbrengst blijft 2 geld, het verval van die kaarten wordt ongeveer 4 geld waard (1 materiaal telt als 2 geld, 1 losse invloed als 2 tot 3). Uitzonderingen van Martijn: de Dubbelagent houdt zijn verval en de Ceremoniemeester kost 3. De Raadsdelegatie blijft gelijk, die kost al elke ronde 1 geld of een hoofdactie. In de simulatie van de ontwikkelingslijn (8.000 partijen, 51 personages) kost dit een familie gemiddeld 1,4 tot 4 geld extra over een hele partij.
 
-| **Personage** | **Verval nu** | **Voorstel** |
+| **Personage** | **Verval nu** | **Gekozen** |
 |---|---|---|
 | Contractarbeiders | Je volgende infrastructuuractivatie kost 2 geld extra. | Je volgende infrastructuuractivatie kost 4 geld extra. |
 | Bergingskapitein | Verlies 1 materiaal. | Verlies 2 materialen. |
 | Senator Voran | De volgende keer dat een vloot van jou vanuit een lagere laag in laag 2 of 3 komt, betaal je 2 geld aan de pot. | De volgende keer dat een vloot van jou vanuit een lagere laag in laag 2 of 3 komt, betaal je 4 geld aan de pot. |
 | Protocolchef | Verlies 2 geld aan een vormfout. | Verlies 4 geld aan een vormfout. |
-| Dubbelagent | Je volgende factiebod leg je open neer. | Je volgende factiebod leg je open neer. Verlies ook 2 geld. |
-| Ceremoniemeester | Het feest is bij jou. Verlies 2 geld. | Het feest is bij jou. Verlies 4 geld. |
+| Ceremoniemeester | Het feest is bij jou. Verlies 2 geld. | Het feest is bij jou. Verlies 3 geld. |
 | Marktspeculant | Verlies 3 geld. | Verlies 4 geld. |
-| Monopolist Vance | Kies: betaal 3 geld of verlies 1 losse invloed. | Kies: betaal 4 geld of verlies 2 losse invloed. |
 | Handelsraad-lid | Een lading die niemand wil. Kies: houd hem en betaal 4 geld, of leg 2 geld op de kaart en geef hem door naar links. Wie hem houdt, krijgt het geld dat erop ligt. | Een lading die niemand wil. Kies: houd hem en betaal 6 geld, of leg 4 geld op de kaart en geef hem door naar links. Wie hem houdt, krijgt het geld dat erop ligt. |
 | Onderzoeksdirecteur Holm | Verlies 1 losse invloed. | Verlies 2 losse invloed. |
-| Laboratoriumhoofd Dietz | Betaal 2 geld aan de pot. | Betaal 4 geld aan de pot. |
-| Squadron Leader Vray | Eén schip naar jouw keuze krijgt 1 schade. Zou het sneuvelen of heb je geen schip, betaal dan 2 geld. | Twee schepen naar jouw keuze krijgen elk 1 schade. Kan dat niet zonder dat er een sneuvelt, betaal dan 4 geld. |
+| Squadron Leader Vray | Eén schip naar jouw keuze krijgt 1 schade. Zou het sneuvelen of heb je geen schip, betaal dan 2 geld. | Eén schip naar jouw keuze krijgt 2 schade. |
 | Kolonel Reyk | Kies: betaal 3 geld soldij of verlies 1 schip naar jouw keuze. | Kies: betaal 4 geld soldij of verlies 1 schip naar jouw keuze. |
-| Propagandist Ilva | Verlies 1 losse invloed. | Verlies 2 losse invloed. |
 | Senator Malbrec | Je volgende ontdekking kost 1 materiaal. Heb je dat niet, dan mag je niet ontdekken. | Je volgende ontdekking kost 2 materialen. Heb je die niet, dan mag je niet ontdekken. |
 
 ## Wat meeverandert bij akkoord
