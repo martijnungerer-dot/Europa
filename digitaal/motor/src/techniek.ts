@@ -30,6 +30,14 @@ export interface Doorlopend {
   voorwaardekorting?: number;
   activeringskorting?: number;
   zonderRood?: number;
+  /** Crisismanager Dahl: als eerste aan de beurt in het Noodprotocol. */
+  eerstInNood?: number;
+  /** Monopolist Vance: ruilen zonder marge en zonder limiet op het aantal conversies. */
+  margevrij?: number;
+  /** Signaalonderschepping: 1× per generatie gesloten biedingen bekijken. */
+  afluisteren?: number;
+  /** Juridisch Vetorecht: zoveel stemkracht minder voor één variant. */
+  vetorecht?: number;
 }
 export type Ficheactie = "stuwers" | "navigator" | "blokkade" | "drone" | "decoy" | "schild" | "torpedo" | "emp" | "noodschild" | "verdedigingswerk";
 export type Werking = { soort: "doorlopend"; geeft: Doorlopend } | { soort: "fiche"; actie: Ficheactie; aantal: number };
@@ -51,6 +59,8 @@ const fiche = (actie: Ficheactie, aantal = 1): Werking => ({ soort: "fiche", act
 
 /** De hele tekst moet kloppen: verandert een kaart in `data/`, dan doet de motor niet alsof hij haar nog kent. */
 const TEKSTEN: [RegExp, (getal: number, tweede: number, derde: number) => Werking][] = [
+  [/^Signaalonderschepping 1× per generatie in je eigen beurt: bekijk de gesloten biedingen van 1 tegenstander op 1 factie$/, () => geeft({ afluisteren: 1 })],
+  [/^Juridisch Vetorecht 1× per generatie, bij een wetstemming, nadat de gesloten inzetten zijn onthuld: kies één variant\. Die telt (\d) stemkracht minder\.$/, (n) => geeft({ vetorecht: n })],
   [/^Railgun-sloten \+(\d) aanval voor elk van je vloten$/, (n) => geeft({ aanval: n })],
   [/^Snelle Reactieprotocollen \+(\d) snelheid voor elk van je vloten \(stapelt over L1–L3 tot snelheid 4\)$/, (n) => geeft({ snelheid: n })],
   [/^Gevechtscoördinatie AI \+(\d) aanval voor elke vloot met 3 schepen \(tel aan het begin van elke gevechtsronde\)$/, (n) => geeft({ aanvalBijDrie: n })],

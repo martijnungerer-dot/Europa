@@ -12,7 +12,7 @@ GEWIJZIGD (28-12-2026, Martijn via chat, keuzekaarten en keuzepagina): wetten zi
 
 **3. Volgorde veranderen.** De winnaar van de Kolonistenraad mag bij de factieresolutie (statusfase stap 2) één wet uit de rij pakken en bovenaan leggen. Over die wet wordt deze generatie gestemd. De andere wetten houden hun volgorde. Heeft niemand op de Kolonistenraad geboden, dan verandert de volgorde niet en gaat de stemming gewoon door.
 
-**4. Stemmen.** In stap 7c kiest elke familie tegelijk en gesloten één variant. Zij legt daar meteen losse invloed en legitimiteit bij. Je stemkracht verdelen mag niet. Daarna gaat alles tegelijk open.
+**4. Stemmen.** In stap 7c kiest elke familie tegelijk en gesloten één variant. Zij legt daar meteen losse invloed en legitimiteit bij. Je stemkracht verdelen mag niet. Met de basis ability van de Corporatie mag je er ook geld bij leggen: 3 geld telt als 1 losse invloed (§7; GEWIJZIGD 29-12-2026, Martijn via de keuzepagina). Daarna gaat alles tegelijk open.
 
 **5. Tellen.** Tel per variant op:
 - het I-spoor van elke familie die erop stemde;
@@ -160,6 +160,6 @@ De kolom "Herkenbaar als" is uitleg en komt niet op de kaart. De stembonus telt 
 - **Beschermde concessies** (wet 10): een fiche in de kleur van de koper ligt op de tegel (§9). Ankertegels en tegels die de pot bouwt, hebben geen koper; daar betaal je niets extra.
 - **Quotum** (wet 9): telt voor de hele tafel samen, niet per familie.
 - **Gemeenschappelijke productie** (wet 10): de winnaar van het Technisch Gilde kiest wat de pot bouwt, zoveel tegels als de pot kan betalen (§9).
-- **Menselijke arbeid voorop** (wet 11): een verdedigingswerk is een 1-3 die een hemellichaam bewaakt. Het is geen vloot. De regels, ook voor hoeveel je er mag hebben, staan in §11. Normaal neemt een schip het mee in plaats van een tech; met deze wet zet je het direct neer op het hemellichaam dat je inneemt, zonder dat een schip het meebrengt.
+- **Menselijke arbeid voorop** (wet 11): een verdedigingswerk is een 1-3 die een hemellichaam bewaakt. Het is geen vloot. De regels, ook voor hoeveel je er mag hebben, staan in §11. Normaal neemt een schip het mee in plaats van een tech; met deze wet zet je het direct neer op het hemellichaam dat je inneemt, zonder dat een schip het meebrengt. De arbeiders zijn met je vloot meegekomen en bouwen het ter plekke (bevestigd 29-12-2026, Martijn via de keuzepagina).
 - **Vloten tellen** (wet 6): alle vloten op het grid en in de basis, op het moment van het onderhoud.
 - **Uitgeputte sector** (wet 11): er zijn 2 exemplaren, één voor laag 2 en één voor laag 3 (`U2-01` en `U3-01` in `data/hemellichamen.csv`); de Dokring krijgt er geen. Treedt de wet in werking, schud dan elke kaart in haar laagdeck. Trek je zo'n kaart, dan komt er geen hemellichaam en eindigt de ontdekking zonder claimmogelijkheid; schud haar terug in het deck. Zij telt als non-kaart. De kaarten blijven in het deck tot het einde van het spel.

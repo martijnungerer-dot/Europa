@@ -78,7 +78,7 @@ export function bewaakt(s: Staat): void {
   const volgende = s.stappen.find((x) => x.doe === "lijn-aanvullen" || x.doe === "verval");
   assert.ok(s.lijn.length === 9 || (volgende?.doe === "lijn-aanvullen" && s.lijn.length === 8), "de lijn is vol");
   const kaarten = [...s.lijn, ...s.ontwikkelstapel, ...s.aflegstapel, ...s.uitSpel];
-  for (const stap of s.stappen) if (stap.doe === "opvang" || stap.doe === "lading" || stap.doe === "leg-personage") kaarten.push(stap.kaart);
+  for (const stap of s.stappen) if (stap.doe === "opvang" || stap.doe === "lading" || stap.doe === "leg-personage" || (stap.doe === "bezoek" && !stap.onderweg)) kaarten.push(stap.kaart);
   kaarten.push(...s.opBord.map((p) => p.kaart));
   const opTegel = s.opBord.filter((p) => p.plek.startsWith("IN-")).map((p) => p.plek);
   assert.equal(new Set(opTegel).size, opTegel.length, "op een tegel ligt hooguit één personage");
@@ -88,10 +88,18 @@ export function bewaakt(s: Staat): void {
     kaarten.push(...f.kaarten, ...f.reserveringen, ...f.bezoek.map((b) => b.kaart));
   }
   assert.deepEqual(kaarten.sort(), [...inhoud.ontwikkelingskaarten.keys()].sort(), "elke kaart ligt op precies één plek");
+  const invloed = [...s.invloedstapel, ...s.invloedsafleg, ...Object.values(s.families).flatMap((f) => f.invloedskaarten)];
+  for (const stap of s.stappen) if (stap.doe === "startkaarten") invloed.push(...stap.terug, ...Object.values(stap.kaarten).flat());
+  assert.deepEqual(invloed.sort(), [...inhoud.invloedskaarten.keys()].flatMap((id) => [id, id]).sort(), "elke invloedskaart ligt op precies één plek");
   bewaakGrid(s);
   assert.deepEqual([...s.beurtvolgorde].sort(), Object.keys(s.families).sort());
   // Er is altijd precies één ding aan de hand: een beurt, een vraag of het einde.
-  assert.ok(s.vraag ? s.vraag.opties.length > 1 : s.beurt !== null || s.fase === "einde");
+  assert.ok(s.vraag ? s.vraag.opties.length > 1 || s.vraag.incentive : s.beurt !== null || s.fase === "einde");
+  for (const id of s.beurtvolgorde) {
+    const eigen = s.incentives.filter((x) => x.eigenaar === id);
+    assert.ok(eigen.filter((x) => x.beloning === "stap").length <= 1 && eigen.filter((x) => x.beloning !== "stap").length <= 3, "voorraad Incentives");
+  }
+  assert.ok(s.incentives.every((x) => x.deelnemers.length >= 2 && !x.deelnemers.includes(x.eigenaar)));
 }
 
 const TAPKAARTEN = ["de-zwarte-kaper", "kolonel-reyk", "veteraan-kade", "bergingskapitein", "protocolchef", "dubbelagent", "gezant-mira", "smokkelaarsloods", "admiraal-thessaly"].map((k) => `OK-${k}`);

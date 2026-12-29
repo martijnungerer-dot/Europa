@@ -1,12 +1,20 @@
 import { noem } from "./grid.ts";
-import type { Incentivedoel } from "./staat.ts";
+import type { Incentivedoel, Zet } from "./staat.ts";
 import type { Tafel } from "./tafel.ts";
 
-/** TESTAANNAME: §14 geeft de vier drempels nog geen I-stand; gelijk verdeeld over het spoor tot 10 (README, vraag 3). */
-export const INCENTIVEDREMPELS = [1, 4, 7, 10];
+export type Incentivezet = Extract<Zet, { soort: "incentive" }>;
 
-/** Hoeveel drempels deze familie heeft bereikt: het maximum per generatie en tegelijk open. */
-const recht = (tafel: Tafel, speler: string) => INCENTIVEDREMPELS.filter((I) => tafel.familie(speler).sporen.I >= I).length;
+/** De drempels op het I-spoor (§14). Bij drempel n is de beloning van een gewone Incentive n + 1 geld. */
+const INCENTIVEDREMPELS = [1, 4, 7, 10];
+/** Hoeveel gewone Incentives je per drempel tegelijk open kunt hebben. */
+const VOORRAAD = [0, 1, 1, 2, 3];
+const ULTIEM_VANAF = 2;
+const MIN_DEELNEMERS = 2;
+export const INCENTIVEPRIJS = { gewoon: 2, ultiem: 8 };
+
+const drempel = (I: number) => INCENTIVEDREMPELS.filter((eis) => I >= eis).length;
+/** Wat de uitvoerder van een gewone Incentive krijgt bij deze I-stand van de plaatser. */
+export const incentivebeloning = (I: number) => drempel(I) + 1;
 
 const zelfde = (a: Incentivedoel, b: Incentivedoel) =>
   a.soort === b.soort && Object.entries(a).every(([sleutel, waarde]) => (b as Record<string, unknown>)[sleutel] === waarde);
@@ -52,37 +60,56 @@ export function doelen(tafel: Tafel): Incentivedoel[] {
   return alles.filter((doel) => opBord(tafel, doel));
 }
 
-export function weigerIncentive(tafel: Tafel, speler: string, doel: Incentivedoel, deelnemers: string[], inzet: number): string | null {
-  const s = tafel.staat;
-  const maximum = recht(tafel, speler);
-  if (maximum === 0) return `Je I-spoor staat nog niet op ${INCENTIVEDREMPELS[0]}`;
-  const meervoud = `${maximum} Incentive${maximum > 1 ? "s" : ""}`;
-  if (tafel.familie(speler).incentives >= maximum) return `Je mag ${meervoud} per generatie plaatsen`;
-  if (s.incentives.filter((x) => x.eigenaar === speler).length >= maximum) return `Je mag ${meervoud} tegelijk open hebben`;
-  if (!Number.isInteger(inzet) || inzet < 1) return "De inzet is minstens 1 geld";
-  if (inzet > tafel.familie(speler).geld) return `Dit kost ${inzet} geld; je hebt er ${tafel.familie(speler).geld}`;
-  if (!Array.isArray(deelnemers) || deelnemers.length === 0 || new Set(deelnemers).size !== deelnemers.length) return "Wijs minstens één andere familie aan";
-  if (!deelnemers.every((id) => id !== speler && s.beurtvolgorde.includes(id))) return "Wijs alleen andere families in dit spel aan";
+/** Elk doel, gewoon en ultiem, voor alle andere families; minder families toelaten mag ook. */
+export function incentivezetten(tafel: Tafel, speler: string): Incentivezet[] {
+  const deelnemers = tafel.staat.beurtvolgorde.filter((id) => id !== speler);
+  return doelen(tafel).flatMap((doel) => [false, true].map((ultiem) => ({ soort: "incentive" as const, speler, doel, deelnemers, ultiem })));
+}
+
+/** Waarom deze familie nu geen Incentive van deze soort kan plaatsen, los van het doel. */
+function weigerSoort(tafel: Tafel, speler: string, ultiem: boolean): string | null {
+  const { sporen, geld, ultiem: geplaatst } = tafel.familie(speler);
+  const hoogte = drempel(sporen.I);
+  if (hoogte === 0) return `Je I-spoor staat nog niet op ${INCENTIVEDREMPELS[0]}`;
+  const open = tafel.staat.incentives.filter((x) => x.eigenaar === speler && (x.beloning === "stap") === ultiem).length;
+  if (ultiem) {
+    if (hoogte < ULTIEM_VANAF) return `Een ultieme Incentive kan vanaf I ≥ ${INCENTIVEDREMPELS[ULTIEM_VANAF - 1]}`;
+    if (open > 0) return "Je ultieme Incentive ligt nog open";
+    if (geplaatst) return "Je mag één ultieme Incentive per generatie plaatsen";
+  } else if (open >= VOORRAAD[hoogte]!) return `Al je gewone Incentives liggen al op het bord (${open})`;
+  const prijs = INCENTIVEPRIJS[ultiem ? "ultiem" : "gewoon"];
+  return geld < prijs ? `Dit kost ${prijs} geld; je hebt er ${geld}` : null;
+}
+
+export const kanPlaatsen = (tafel: Tafel, speler: string) => [false, true].some((ultiem) => weigerSoort(tafel, speler, ultiem) === null);
+
+export function weigerIncentive(tafel: Tafel, { speler, doel, deelnemers, ultiem }: Incentivezet): string | null {
+  const nee = weigerSoort(tafel, speler, ultiem);
+  if (nee) return nee;
+  if (!Array.isArray(deelnemers) || new Set(deelnemers).size !== deelnemers.length || deelnemers.length < MIN_DEELNEMERS) return `Laat minstens ${MIN_DEELNEMERS} andere families toe`;
+  if (!deelnemers.every((id) => id !== speler && tafel.staat.beurtvolgorde.includes(id))) return "Laat alleen andere families in dit spel toe";
   return opBord(tafel, doel) ? null : "Dit doel ligt niet op het gezamenlijke bord";
 }
 
-export function plaatsIncentive(tafel: Tafel, speler: string, doel: Incentivedoel, deelnemers: string[], inzet: number): void {
+export function plaatsIncentive(tafel: Tafel, { speler, doel, deelnemers, ultiem }: Incentivezet): void {
   const familie = tafel.familie(speler);
-  familie.geld -= inzet;
-  familie.incentives += 1;
-  const bonus = recht(tafel, speler) + 1;
-  tafel.staat.incentives.push({ id: `I${tafel.staat.teller++}`, eigenaar: speler, doel, deelnemers, inzet, bonus });
-  tafel.meld("incentive", `${tafel.huis(speler)} zet ${inzet} geld in (+${bonus}) voor ${deelnemers.map((id) => tafel.huis(id)).join(", ")}: ${beschrijfDoel(tafel, doel)}`, speler);
+  const prijs = INCENTIVEPRIJS[ultiem ? "ultiem" : "gewoon"];
+  const beloning = ultiem ? "stap" : incentivebeloning(familie.sporen.I);
+  familie.geld -= prijs;
+  if (ultiem) familie.ultiem = true;
+  tafel.staat.incentives.push({ id: `I${tafel.staat.teller++}`, eigenaar: speler, doel, deelnemers, beloning });
+  tafel.meld("incentive", `${tafel.huis(speler)} plaatst voor ${prijs} geld een ${ultiem ? "ultieme" : "gewone"} Incentive (${ultiem ? "een spoorstap naar keuze" : `${beloning} geld`}) voor ${deelnemers.map((id) => tafel.huis(id)).join(", ")}: ${beschrijfDoel(tafel, doel)}`, speler);
 }
 
-/** Betaalt elke Incentive uit die deze actie van deze familie vervult (§14). */
+/** Beloont elke Incentive die deze actie van deze familie vervult, ook van dezelfde plaatser (§14). */
 export function vervul(tafel: Tafel, speler: string, doel: Incentivedoel): void {
   const s = tafel.staat;
   const vervuld = s.incentives.filter((x) => x.deelnemers.includes(speler) && zelfde(x.doel, doel));
   s.incentives = s.incentives.filter((x) => !vervuld.includes(x));
-  for (const { eigenaar, inzet, bonus } of vervuld) {
-    tafel.familie(speler).geld += inzet + bonus;
-    tafel.meld("incentive", `${tafel.huis(speler)} vervult de Incentive van ${tafel.huis(eigenaar)} en krijgt ${inzet + bonus} geld`, speler);
+  for (const { eigenaar, beloning } of vervuld) {
+    tafel.meld("incentive", `${tafel.huis(speler)} vervult de Incentive van ${tafel.huis(eigenaar)} en krijgt ${beloning === "stap" ? "een spoorstap naar keuze" : `${beloning} geld`}`, speler);
+    if (beloning === "stap") tafel.geef(speler, [{ soort: "keuzetoken", uit: ["G", "T", "D", "I"], aantal: 1 }], "Incentive");
+    else tafel.familie(speler).geld += beloning;
   }
 }
 
