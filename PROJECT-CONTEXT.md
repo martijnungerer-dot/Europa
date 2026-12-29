@@ -1,17 +1,17 @@
 # Europa: projectcontext
 
-Gebruik dit als projectinstructie of eerste bericht in een nieuw Claude-project. De repo is altijd leidend; dit document is een samenvatting per 15-12-2026.
+Gebruik dit als projectinstructie of eerste bericht in een nieuw Claude-project. De repo is altijd leidend; dit document is een samenvatting per 29-12-2026.
 
 ## Wat is Europa
 Een Nederlandstalig bordspel dat Martijn (eigenaar en beslisser) ontwerpt met AI-auteurs en -reviewers (Claude, ChatGPT/Codex, Gemini). Spelopzet: 4 spelers, 5 generaties, ongeveer 4 uur. Per generatie 5 biedrondes met per beurt een hoofdactie en een gridactie, gevolgd door een statusfase met 9 stappen. Familiebord met sporen G, T, D en I, een gemeenschapspot, vijf facties, Deep Space met vloten en drie lagen (Dokring, laag 2, laag 3), missiekaarten, Incentives, wetten en het Noodprotocol. Doel: eerst een speelbare digitale versie in de browser (besluit 9-11-2026), daarna een fysiek prototype.
 
 ## Waar staat wat
-- GitHub `martijnungerer-dot/Europa` (privé), standaardbranch `main`.
+- GitHub `martijnungerer-dot/Europa` (openbaar: zet er geen sleutels, privégegevens of niet-goedgekeurde art in), standaardbranch `main`.
 - `regels/`: leidend voor de spelregels (hoofdstukken 01 t/m 19 plus bijlagen A–D).
 - `data/`: leidend voor de kaartinhoud (CSV's met vaste ID's).
 - `ontwerp/`: voorstellen, audits en rekenmodellen. Een voorstel is geen besluit.
 - `BESLUITEN.md`: logboek van besluiten, nieuwste bovenaan. Daar staan ook de "Openstaande voorstellen".
-- `digitaal/ROADMAP.md`: plan voor de digitale versie in fasen 0–7.
+- `digitaal/`: de regelmotor (`motor/`), het speelbare bord (`bord/`) en het logboek voor Airtable (`logboek/`). `digitaal/ROADMAP.md` is het plan in fasen 0–7.
 - `WERKAFSPRAKEN.md`: de werkwijze; lees dit als eerste. `CLAUDE.md`, `AGENTS.md` en `GEMINI.md` zijn korte instructies per AI.
 - `export/` is een Word-archief en nooit leidend.
 - Airtable-base "Europa — Testpartij" (`app5Sgf7yOaYxfD6p`): tabellen Taken, Open procedures, Mijlpalen, Goede ideeën en Componenten. GitHub is leidend voor de inhoud, Airtable voor taken en voortgang.
@@ -29,16 +29,30 @@ Een Nederlandstalig bordspel dat Martijn (eigenaar en beslisser) ontwerpt met AI
 - Vraag Martijn gerichte keuzes met een aanbeveling, zodat "ok" volstaat. Geen open ontwerpvragen.
 - Voorstellen zijn pas besluiten na akkoord van Martijn. TESTBASELINE betekent: werkende waarde die in de playtest of simulatie wordt bijgesteld.
 
-## Stand van zaken (15-12-2026)
-Verwerkt in `regels/`/`data/` (als TESTBASELINE of besluit): beurtvolgorde en Incentives (ze vervallen niet), ketenvolgorde, terugtocht, populatie-timing, puntentelling en eindtelling (VP-bronnen), hemellichamen-decks, Noodprotocol (9 keuzes volgens advies), Safe Haven-verval en -afkoop, factietags, kaartdata-restpunten (gedeeld missiechassis `MC-standaard`, activeringsprijs P-tegels; PR 36), opruiming van achterhaalde open punten en tests in `regels/18` de Incentivebonus uit de bank (PR 35) en de afbakening van factiegebonden verval (PR 37). Werkbaar skelet uit PR 33 (TESTBASELINE): eventdeck dat meegroeit van ±14 naar ±23 geld per generatie (drie fasedecks plus 4 Corporatiekaarten, `data/eventkaarten.csv`), vijf familieborden met startbonus en één eenmalig effect (`data/familieborden.csv`), zes missiekaarten zonder herhaling, gewonnen factie-Acties als open hoofdactie in de volgende biedfase, digitaal dicht bieden met gelijktijdig onthullen en een bedenktijd, en openbaar betalen, geheim bieden (bedrag openbaar, factie geheim; ook fysiek).
+## Stand van zaken (29-12-2026)
+Op `main`:
+
+- **Regels en data:** alles wat Martijn tot en met 29-12-2026 koos, behalve de open pull requests hieronder. Elk besluit staat met datum in `BESLUITEN.md`. Nieuw op 29-12: de 24 invloedskaarten (PR 96) en elf regelvragen van het speelbare bord (PR 81).
+- **Regelmotor** (`digitaal/motor/`): speelt een volledige partij. Wat nog ontbreekt en welke regelvragen een voorlopige keuze van Claude hebben, staat in de README daar.
+- **Speelbaar bord** (`digitaal/bord/`, PR 81): 3 tot 5 families aan één scherm. De indeling blijft die van het goedgekeurde bord tot Martijn een nieuwe kiest. De donkere kaartstijl is een voorstel. De art in `ontwerp/digitaal-bord/kaartstijl/` mag openbaar (akkoord Martijn, 28-12-2026).
+- **Logboek** (`digitaal/logboek/`, PR 98): alle acties van een partij als CSV. Automatisch versturen naar Airtable is niet met het echte Airtable getest.
+
+PR 96 en 98 en het laatste deel van PR 81 zijn samengevoegd zonder Codex-review. Die volgt in de gezamenlijke ronde (Martijn, 28-12-2026).
+
+Open pull requests:
+
+- **PR 101, wetten op de tijdlijn:** wacht op de wetkaarten en twee korte vragen. `main`, de motor en het bord werken nog met de wetagenda en de stemming in de statusfase.
+- **PR 100, sporen via infrastructuur:** voorstel; Martijn loopt de vernieuwde kaarten en tegels na.
+- **PR 99, tien scenario's voor het bord:** concept; wacht op zijn antwoorden.
+- **PR 97, online spelen met Supabase:** concept; wacht op review.
 
 Open:
 
-- Restpunten uit PR 33: bordlay-out van de familieborden (fysieke voorraden, gebruiksmarkeringen, capaciteit); eventdeck, hemellichamen en familieborden meten in playtest en simulatie (vooral de dekking van het eventdeck bij tafels die veel investeren).
-- Eventkaarten: veertien grote gebeurtenissen staan in §14 en `data/eventkaarten.csv` (28-12-2026). Nog open: de namen van de rustige kaarten.
-- Personen en ketencomponenten (Bijlage D).
-- Airtable bijwerken voor de laatste fase.
-- Een volgende fase richting regelmotor en browserversie.
+- Nog te verwerken in regels, motor en bord: 6 open ontwikkelingskaarten in plaats van 9, met korting op de laatste 3 (besluit Martijn, 29-12-2026).
+- Indeling van het digitale bord.
+- Vanaf welk moment het voordeel van de Corporatie geldt (voorlopige keuze van Claude, zie de motor-README).
+- Eventdeck, hemellichamen en familieborden meten in playtest en simulatie.
+- Namen van de rustige eventkaarten; personen en ketencomponenten (Bijlage D).
 
 Geparkeerd: familieschepen, telgen, de verborgen factie-actie als hoofdactie.
 
