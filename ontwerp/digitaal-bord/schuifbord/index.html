@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Europa, schuifbord</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:#071019;color:#dbe7ee;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column}
+header{background:#0f1e2a;border-bottom:1px solid #27414f;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+h1{font-size:16px;margin:0 6px 0 0;color:#f0c674;letter-spacing:.02em}
+.groep{display:flex;gap:4px;align-items:center}.groep>span{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#8fa9b8;margin-right:2px}
+button{font:inherit;color:#e6f0f5;background:#1b3342;border:1px solid #37596b;border-radius:7px;padding:6px 10px;cursor:pointer;min-height:34px}
+button:hover:not(:disabled){background:#254759}button:disabled{opacity:.4;cursor:default}
+button:focus-visible,.stuk:focus-visible,textarea:focus-visible{outline:2px solid #f0c674;outline-offset:2px}
+button.let{background:#5a2a22;border-color:#8c4a3c}
+#status{margin-left:auto;font-size:12px;color:#9fb8c5}
+#uitleg{padding:6px 12px;font-size:13px;color:#a9c0cc;background:#0b1721;border-bottom:1px solid #1c3240}
+#uitleg b{color:#e6f0f5}
+#weg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 12px;background:#0b1721;border-bottom:1px solid #1c3240;font-size:13px}
+#weg[hidden]{display:none}#weg button{min-height:28px;padding:3px 9px}
+#kijk{flex:1;overflow:auto;position:relative;touch-action:pan-x pan-y}
+#maat{position:relative}
+#vloer{position:absolute;left:0;top:0;transform-origin:0 0;width:3200px;height:2000px;
+background:#0a1722 radial-gradient(circle,#1b3140 1.2px,transparent 1.4px) 0 0/40px 40px}
+#scherm{position:absolute;left:0;top:0;width:1440px;height:900px;border:3px dashed #5f8296;pointer-events:none;border-radius:4px}
+#scherm span{position:absolute;right:8px;bottom:-30px;font-size:20px;color:#7fa0b3}
+.stuk{position:absolute;left:0;top:0;transform-origin:50% 50%;cursor:grab;user-select:none;touch-action:none;border-radius:6px;box-shadow:0 4px 14px #0008}
+.stuk img{display:block;width:100%;height:100%;border-radius:6px;pointer-events:none;-webkit-user-drag:none}
+.stuk.leeg{background:#243845;border:2px dashed #7fa0b3;display:flex;align-items:center;justify-content:center;text-align:center;color:#dbe7ee;font-weight:600;font-size:15px;padding:6px}
+.stuk.art{background-size:cover;background-position:center;border:1.5px solid #b08a4a;overflow:hidden;color:#fff}
+.stuk .voet{position:absolute;left:0;right:0;bottom:0;padding:5px 8px;display:flex;flex-direction:column;gap:1px;pointer-events:none}
+.stuk .voet b{font-size:13px;line-height:1.15}.stuk .voet small{font-size:10.5px;color:#f0d9a0}
+.stuk.vol .voet{top:0;justify-content:flex-start}.stuk.vol p{margin:2px 0;font-size:7.5px;line-height:1.25}.stuk.vol p b{font-size:inherit}
+.stuk.mat{box-shadow:none;border:1.5px solid #3d5a6b;background-color:#0c1c28}
+.stuk.mat.art .voet{top:0;bottom:auto}.stuk.mat.art .voet b{font-size:18px}
+.matkop{display:block;height:34px;padding:8px 10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#9cc3d6}
+.vakken{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 8px 8px;height:calc(100% - 34px)}
+.vakken span{border:1.5px dashed #37596b;border-radius:6px}
+.stuk.label{display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;color:#fff;border:1.5px solid #ffffff66;border-radius:12px;letter-spacing:.03em}
+.stuk.vast{cursor:grabbing}
+#kader{position:absolute;left:0;top:0;border:calc(2px/var(--z)) solid #f0c674;pointer-events:none;transform-origin:50% 50%;z-index:9999}
+#kader[hidden]{display:none}
+#kader i{position:absolute;left:0;top:calc(-30px/var(--z));font:600 calc(13px/var(--z))/1.3 system-ui,sans-serif;font-style:normal;background:#f0c674;color:#1a1408;padding:calc(2px/var(--z)) calc(7px/var(--z));border-radius:calc(4px/var(--z));white-space:nowrap}
+.greep{position:absolute;width:calc(26px/var(--z));height:calc(26px/var(--z));background:#f0c674;border:calc(2px/var(--z)) solid #1a1408;border-radius:50%;pointer-events:auto;touch-action:none}
+#groot{right:calc(-13px/var(--z));bottom:calc(-13px/var(--z));cursor:nwse-resize;border-radius:20%}
+#draai{left:50%;margin-left:calc(-13px/var(--z));top:calc(-48px/var(--z));cursor:grab}
+#draai::after{content:"";position:absolute;left:50%;top:100%;width:calc(2px/var(--z));height:calc(20px/var(--z));background:#f0c674}
+footer{padding:8px 12px;background:#0f1e2a;border-top:1px solid #27414f;display:flex;gap:10px;align-items:flex-start}
+footer label{font-size:13px;color:#a9c0cc;padding-top:6px;white-space:nowrap}
+textarea{flex:1;font:inherit;background:#0a1722;color:#e6f0f5;border:1px solid #37596b;border-radius:7px;padding:6px 8px;resize:vertical}
+</style></head><body>
+<header>
+<h1>Schuifbord</h1>
+<div class="groep"><span>Gekozen stuk</span>
+<button id="b-klein" title="Kleiner (toets -)">Kleiner</button><button id="b-groot" title="Groter (toets +)">Groter</button>
+<button id="b-links" title="Draai 15 graden naar links">Draai links</button><button id="b-rechts" title="Draai 15 graden naar rechts">Draai rechts</button><button id="b-recht" title="Zet het stuk weer recht">Recht</button>
+<button id="b-voor">Naar voren</button><button id="b-achter">Naar achteren</button><button id="b-weg" title="Haal het stuk van het bord (toets Delete)">Weghalen</button></div>
+<div class="groep"><span>Beeld</span><button id="z-min" aria-label="Uitzoomen">−</button><button id="z-pas">Passend</button><button id="z-plus" aria-label="Inzoomen">+</button></div>
+<div class="groep"><button id="b-terug">Ongedaan maken</button><button id="b-begin" class="let">Terug naar het begin</button></div>
+<span id="status" role="status"></span>
+</header>
+<div id="uitleg"><b>Sleep</b> een stuk om het te verplaatsen. Klik erop en gebruik het <b>ronde bolletje</b> erboven om te draaien en het <b>vierkantje</b> rechtsonder om het kleiner of groter te maken. Alle kaarten staan op dezelfde schaal, in de verhouding van de echte kaarten. De stippellijn is één scherm. Alles wordt vanzelf bewaard.</div>
+<div id="weg" hidden></div>
+<div id="kijk"><div id="maat"><div id="vloer"><div id="scherm"><span>Eén scherm (1440 × 900)</span></div><div id="kader" hidden><i id="naam"></i><div class="greep" id="draai"></div><div class="greep" id="groot"></div></div></div></div></div>
+<footer><label for="opm">Opmerking bij je indeling</label><textarea id="opm" rows="2" placeholder="Bijvoorbeeld: de markt mag kleiner tijdens het bieden."></textarea></footer>
+<script>{
+/* Eén schaal voor alle kaarten: K pixels per millimeter. Formaten in mm (breed, hoog); hier om te zetten. */
+const K=2.4,FORMAAT={magicStaand:[63,88],magicLiggend:[88,63],miniStaand:[44,68],miniLiggend:[68,44],a5:[210,148]};
+const SOORT={ontwikkeling:'magicStaand',event:'magicLiggend',wet:'magicLiggend',missie:'magicLiggend',factie:'magicLiggend',infra:'miniLiggend',hemel:'miniLiggend',invloed:'miniStaand',engine:'miniStaand',familiebord:'a5'};
+const mm=soort=>FORMAAT[SOORT[soort]].map(v=>Math.round(v*K));
+const STUKKEN=[];
+const kaart=(id,naam,soort,x,y,o={})=>{const[w,h]=o.formaat?FORMAAT[o.formaat].map(v=>Math.round(v*K)):mm(soort);STUKKEN.push({id,naam,x,y,w,h,soort,...o})};
+const uit=(id,naam,x,y,w,h,s=1)=>STUKKEN.push({id,naam,x,y,w,h,src:id,s});
+const X0=170,GX=2260;
+/* ondergronden eerst, dan liggen de kaarten erbovenop */
+kaart('familiebord','Familiebord Huis Halden (A5)','familiebord',X0,1280,{art:'huis-halden',mat:1,sub:'A5 liggend, 210 × 148 mm'});
+const[hw,hh]=mm('hemel'),G=8;
+[['laag3','Deep Space laag 3 · Wilde Grens',3,40],['laag2','Deep Space laag 2 · Strategische Zone',2,40+34+3*(hh+G)+20],['dokring','Deep Space laag 1 · Dokring',1,40+2*(34+20)+5*(hh+G)]].forEach(([id,naam,rijen,y])=>STUKKEN.push({id:'mat-'+id,naam,x:GX,y,w:3*(hw+G)+G,h:34+rijen*(hh+G),vakken:rijen*3,mat:1}));
+uit('tegenstanders','Tegenstanders',8,40,144,276);uit('aangenomen','Geldende wetten',8,330,144,122);
+kaart('missie-kaart','Missie: Het Buitenringkonvooi','missie',X0,40,{img:1});
+/* tijdlijn: 5 kaarten open; een gekozen wet neemt de plek van één gebeurtenis in */
+[1,2,3,4,5].forEach(i=>kaart('ev-'+i,'Tijdlijn: gebeurtenis '+i,'event',X0+i*219,40,{img:1,weg:i===5}));
+kaart('wet-1','Tijdlijn: wet (in plaats van de vijfde gebeurtenis)','wet',X0+5*219,40,{img:1});kaart('wet-2','Tweede wetkaart','wet',X0+6*219,40,{img:1,weg:1});
+/* open kaarten in de beginstand; de rest ligt apart. Besluit Martijn 30-12: 6. */
+const MARKT=6;
+uit('publiekewerken','Publieke Werken',X0,206,103,40,1.3);uit('pot','Pot',X0+150,206,73,40,1.3);
+[['pioniersfamilie','Pioniersfamilie'],['verstekelingen','Verstekelingen'],['bergingskapitein','Bergingskapitein'],['kapitein-voss','Kapitein Voss'],['cryo-transport-aurora',"Cryo-transport 'Aurora'"],['commodore-rhea','Commodore Rhea'],['contractarbeiders','Contractarbeiders'],['verkenner-solveig','Verkenner Solveig'],['raadsdelegatie','Raadsdelegatie']].forEach(([f,n],i)=>kaart('ok-'+f,(i<MARKT?'Markt: ':'Voorraad ontwikkelingskaart: ')+n,'ontwikkeling',i<MARKT?X0+i*159:1790+(i-MARKT)*159,270,{img:1}));
+[['corporatie','Corporatie','Geld'],['denktank','Denktank','Technologie'],['kolonistenraad','Kolonistenraad','Populatie'],['prospecteerders','Prospecteerders','Deep Space'],['technisch-gilde','Technisch Gilde','Invloed']].forEach(([f,n,sub],i)=>kaart('fa-'+f,'Factie: '+n,'factie',X0+i*219,496,{art:'fa-'+f,kop:n,sub}));
+const INFRA=[["engineering-bay-l1","Engineering Bay",1,"2G 1M"],["interjovian-motion-systems-l1","InterJovian Motion Systems",1,"2G 1M"],["sensorpost-l1","Sensorpost",1,"2G 1M"],["constructiewerf-l1","Constructiewerf",1,"2G 1M"],["extractieplatform-l1","Extractieplatform",1,"2G 1M"],["datacentrum-l1","Datacentrum",1,"2G 1M"],["diplomatiek-kantoor-l1","Diplomatiek Kantoor",1,"2G 1M"],["mediastation-l1","Mediastation",1,"2G 1M"],["pompstation-l1","Pompstation",1,"P-tegel"],["diepteboorstation-l1","Diepteboorstation",1,"P-tegel"],["scheepswerf-l1","Scheepswerf",1,"2G 1M"],["wapendepot-l2","Wapendepot",2,"4G 2M"],["interjovian-motion-systems-l2","InterJovian Motion Systems",2,"4G 2M"],["schildfaciliteit-l2","Schildfaciliteit",2,"4G 2M"],["raffinaderij-l2","Raffinaderij",2,"4G 2M"],["inlichtingendienst-l2","Inlichtingendienst",2,"4G 2M"],["onderhoudscorps-l2","Onderhoudscorps",2,"P-tegel"],["rekruteringscentrum-l2","Rekruteringscentrum",2,"P-tegel"],["interjovian-motion-systems-l3","InterJovian Motion Systems",3,"6G 3M"],["wapenarsenaal-l3","Wapenarsenaal",3,"6G 3M"],["hooggerechtshof-l3","Hooggerechtshof",3,"6G 3M"],["commandocentrum-l4","Commandocentrum",4,"8G 4M"],["het-conglomeraat-l4","Het Conglomeraat",4,"8G 4M"]];
+/* §9 bij vier spelers: level 1 heeft 8 plekken (2 rijen van 4), level 2, 3 en 4 hebben er 5, 3 en 2. De rest ligt in de voorraad. */
+const PLEK={1:8,2:5,3:3,4:2},RIJ={1:662,2:890,3:1004,4:1118},VX=X0+900,tel={};let voorraad=0;
+STUKKEN.push({id:'mat-voorraad',naam:'Voorraad: tegels die nu niet op het bord liggen',x:VX-8,y:700-34,w:6*171+8,h:34+114,vakken:0,mat:1});
+INFRA.forEach(([f,n,l,prijs])=>{const i=tel[l]=(tel[l]||0)+1,op=i<=PLEK[l],k=l===1?(i-1)%4:i-1,x=op?X0+k*171:VX+voorraad++*171,y=op?RIJ[l]+(l===1&&i>4?114:0):700;kaart('in-'+f,`Infrastructuur L${l}: ${n}`,'infra',x,y,{art:'in-'+f,kop:n,sub:`L${l} · ${prijs}`})});
+kaart('in-koloniebank','Koloniebank (nieuwe tegel)','infra',VX+5*171,700,{leeg:1});
+/* vergelijking: dezelfde tegel met alle tekst, in beide formaten */
+const CC='<b>8 geld + 4 mat.</b> · T ≥ 9, D ≥ 3 · geeft 1 Tech + 1 Deep Space<br><b>Upgrade (28 geld):</b> Gevechtscoördinatie AI II. Nog eens +1 aanval voor elke vloot met 3 schepen.<br><b>Technologiefiche (16 geld):</b> EMP Burst. Eenmalig: de tech van 1 vijandelijk schip werkt dit gevecht niet.<br><b>Enginekaart (16 geld):</b> Strategisch Commando. Wint een vloot van jou als aanvaller, dan mag die direct nog een keer bewegen; één keer per beurt.';
+kaart('vgl-mini','Vergelijk: Commandocentrum als mini-European (68 × 44 mm)','infra',VX,1004,{art:'in-commandocentrum-l4',kop:'Commandocentrum',tekst:CC,sub:'mini-European 68 × 44 mm'});
+kaart('vgl-magic','Vergelijk: Commandocentrum in Magic-formaat (88 × 63 mm)','infra',VX+180,1004,{formaat:'magicLiggend',art:'in-commandocentrum-l4',kop:'Commandocentrum',tekst:CC,sub:'Magic 88 × 63 mm'});
+uit('grondstoffen','Familiebord: geld en middelen',X0+20,1390,232,142);uit('sporen','Familiebord: sporen',X0+20,1495,300,142,.75);
+['Tijdlijn verschuiven','Noodherstel','Nieuwe Grens'].forEach((n,i)=>kaart('iv-'+(i+1),'Invloedskaart: '+n,'invloed',X0+530+i*114,1280,{kleur:'#7a2f63',kop:n,sub:'Invloedskaart'}));
+['Efficiënte Aandrijving','Industriële Extractie','Predictive Analysis'].forEach((n,i)=>kaart('en-'+(i+1),'Enginekaart: '+n,'engine',X0+530+i*114,1460,{kleur:'#1f5a6b',kop:n,sub:'Enginekaart'}));
+uit('knoppen','Beurt beëindigen',X0+900,1280,130,142);
+const HEMEL=[['Diepkern Sponde','1 ontwikkelingstoken + bonus · 3 VP','laag3',0],['IJsreus Kore','2 materialen + bonus · 3 VP','laag3',2],['Vergeten Station Eurydome','1 T-token + bonus · 3 VP','laag3',4],['Poolwrak Cyllene','3 geld + bonus · 3 VP','laag3',7],['Ruwe Kern Ananke','1 materiaal + 1 geld · 1 VP','laag2',0],['Zoutmeer Pasiphae','3 geld · 1 VP','laag2',1],['Sluimerwrak Elara','1 T-token · 1 VP','laag2',3],['Signaalbaken Lysithea','1 D-token · 1 VP','laag2',4],['Vrachtdok Amalthea','2 materialen','dokring',0],['Bergingsveld Adrastea','3 geld','dokring',1],['Ankerplaats Sinope','Safe Haven','dokring',2]];
+HEMEL.forEach(([n,sub,laag,v],i)=>{const m=STUKKEN.find(s=>s.id==='mat-'+laag);kaart('hl-'+(i+1),'Hemellichaam: '+n,'hemel',m.x+G+(v%3)*(hw+G),m.y+34+Math.floor(v/3)*(hh+G),{kleur:laag==='dokring'?'#17463f':laag==='laag2'?'#1b2a4a':'#0d1226',kop:n,sub})});
+kaart('deck-2','Deck laag 2 (16 kaarten)','hemel',GX+3*(hw+G)+30,440,{kleur:'#101a30',kop:'Deck laag 2',sub:'16 kaarten'});
+kaart('deck-3','Deck laag 3 (8 kaarten)','hemel',GX+3*(hw+G)+30,120,{kleur:'#080b18',kop:'Deck laag 3',sub:'8 kaarten'});
+/* nieuw op 29-12: lege vakken en losse aanduidingen; achteraan, zodat ze in een bewaarde indeling vanzelf verschijnen */
+kaart('vak-afgehandeld','Leeg vak: afgehandelde gebeurtenissen','event',1500,40,{leeg:1});
+kaart('vak-vervallen','Leeg vak: vervallen ontwikkelingskaarten','ontwikkeling',1610,270,{leeg:1});
+/* aanduidingen op de lijn: [plek, tekst]; los van de kaarten, hier te wijzigen */
+/* besluit Martijn 30-12: 6 open kaarten, 1 geld korting op de laatste 3 */
+[[4,'1 geld korting'],[5,'1 geld korting'],[6,'1 geld korting']].forEach(([plek,t],i)=>STUKKEN.push({id:'korting-'+(i+1),naam:`Aanduiding: ${t}`,x:X0+(plek-1)*159,y:244,w:151,h:24,label:t,kleur:t[0]==='1'?'#8a6a1c':'#3b4a59'}));
+STUKKEN.push({id:'feedback',naam:'Feedbackmodule (nog te maken)',x:GX,y:1000,w:260,h:170,leeg:1});
+const $=s=>document.querySelector(s),vloer=$('#vloer'),kader=$('#kader'),SLEUTEL='europa-schuifbord-kaartformaat';
+const begin=()=>Object.fromEntries(STUKKEN.map((p,i)=>[p.id,{x:p.x,y:p.y,s:p.s||1,r:0,z:i+1,h:!!p.weg}]));
+const def=Object.fromEntries(STUKKEN.map(p=>[p.id,p]));
+let st={stukken:begin(),opmerking:'',tijd:''},kies=null,zoom=1,db=null,gelezen=false,vuil=false,bezig=false;
+const el={},terug=[];
+const meld=t=>$('#status').textContent=t;
+const geldig=d=>d&&typeof d==='object'&&d.stukken&&typeof d.stukken==='object';
+const neem=d=>{const b=begin();for(const id in b){const v=d.stukken[id];if(v&&[v.x,v.y,v.s,v.r,v.z].every(Number.isFinite))b[id]={x:v.x,y:v.y,s:Math.min(4,Math.max(.2,v.s)),r:v.r,z:v.z,h:!!v.h}}
+st={stukken:b,opmerking:typeof d.opmerking==='string'?d.opmerking:'',tijd:typeof d.tijd==='string'?d.tijd:''}};
+
+const maak=(t,k,tekst)=>{const e=document.createElement(t);if(k)e.className=k;if(tekst)e.textContent=tekst;return e};
+for(const p of STUKKEN){const d=maak('div','stuk'+(p.leeg?' leeg':'')+(p.mat?' mat':'')+(!p.label&&(p.art||p.kleur)?' art':''));d.dataset.id=p.id;d.tabIndex=0;d.setAttribute('role','button');d.setAttribute('aria-label',p.naam);d.style.width=p.w+'px';d.style.height=p.h+'px';
+if(p.leeg)d.textContent=p.naam;
+else if(p.label){d.classList.add('label');d.textContent=p.label;d.style.background=p.kleur}
+else if(p.img||p.src){const m=maak('img');m.src='beeld/'+p.id+'.jpg';m.alt='';m.draggable=false;d.append(m)}
+else if('vakken' in p){d.append(maak('b','matkop',p.naam));const r=maak('div','vakken');for(let i=0;i<p.vakken;i++)r.append(maak('span'));d.append(r)}
+else{if(p.art)d.style.backgroundImage=`linear-gradient(${p.tekst?'#061018d9,#061018e6':p.mat?'#06101888,#061018cc':'#06101833 30%,#061018e0'}),url(beeld/${p.art}.jpg)`;else d.style.background=`linear-gradient(160deg,${p.kleur},#070d16)`;
+const v=maak('div','voet');v.append(maak('b','',p.kop||p.naam));if(p.tekst){const t=maak('p');t.innerHTML=p.tekst;v.append(t)}if(p.sub)v.append(maak('small','',p.sub));d.append(v);if(p.tekst)d.classList.add('vol')}
+vloer.insertBefore(d,kader);el[p.id]=d}
+
+const teken=()=>{for(const id in el){const p=st.stukken[id],d=el[id];d.hidden=p.h;d.style.zIndex=p.z;d.style.transform=`translate(${p.x}px,${p.y}px) rotate(${p.r}deg) scale(${p.s})`}
+const w=$('#weg'),uit=STUKKEN.filter(s=>st.stukken[s.id].h);w.hidden=!uit.length;w.replaceChildren('Weggehaald, klik om terug te leggen:',...uit.map(s=>{const b=document.createElement('button');b.textContent=s.naam;b.onclick=()=>{stap();st.stukken[s.id].h=false;kies=s.id;teken();bewaar()};return b}));
+if(kies&&st.stukken[kies].h)kies=null;
+if(kies){const p=st.stukken[kies],f=def[kies],W=f.w*p.s,H=f.h*p.s;kader.hidden=false;kader.style.width=W+'px';kader.style.height=H+'px';kader.style.transform=`translate(${p.x+f.w/2-W/2}px,${p.y+f.h/2-H/2}px) rotate(${p.r}deg)`;
+$('#naam').textContent=`${f.naam} · ${Math.round(p.s*100)}%${p.r?` · ${Math.round(p.r)}°`:''}`}else kader.hidden=true;
+for(const b of document.querySelectorAll('header .groep:first-of-type button'))b.disabled=!kies;$('#b-terug').disabled=!terug.length};
+const zet=z=>{zoom=Math.min(2,Math.max(.25,z));vloer.style.transform=`scale(${zoom})`;vloer.style.setProperty('--z',zoom);$('#maat').style.width=3200*zoom+'px';$('#maat').style.height=2000*zoom+'px'};
+const pas=()=>zet(($('#kijk').clientWidth-4)/3200);
+
+/* bewaren: eerst in deze browser, daarna in de database van de pagina */
+let klok;
+const stuur=async()=>{if(!db||!gelezen||bezig||!vuil)return;bezig=true;
+while(vuil){vuil=false;try{await db.doc('indeling/kaartformaat').set(JSON.parse(JSON.stringify(st)));meld('Bewaard.')}catch{vuil=true;meld('Bewaren in de cloud lukt nu niet. Je indeling staat wel in deze browser.');await new Promise(r=>setTimeout(r,5000))}}bezig=false};
+const bewaar=()=>{st.tijd=new Date().toISOString();try{localStorage.setItem(SLEUTEL,JSON.stringify(st))}catch{}vuil=true;meld(db?'Bewaren…':'Bewaard in deze browser.');clearTimeout(klok);klok=setTimeout(stuur,800)};
+const stap=()=>{terug.push(JSON.stringify(st.stukken));if(terug.length>60)terug.shift()};
+addEventListener('pagehide',()=>{clearTimeout(klok);stuur()});
+
+/* slepen, draaien, vergroten */
+const punt=e=>{const r=vloer.getBoundingClientRect();return{x:(e.clientX-r.left)/zoom,y:(e.clientY-r.top)/zoom}};
+const midden=id=>{const p=st.stukken[id],f=def[id];return{x:p.x+f.w/2,y:p.y+f.h/2}};
+let greep=null;
+const start=(e,soort,id)=>{e.preventDefault();e.stopPropagation();kies=id;const p=st.stukken[id],a=punt(e),m=midden(id);
+greep={soort,id,a,x:p.x,y:p.y,s:p.s,r:p.r,d:Math.hypot(a.x-m.x,a.y-m.y)||1,h:Math.atan2(a.y-m.y,a.x-m.x),bewogen:false,doel:e.currentTarget};
+e.currentTarget.setPointerCapture(e.pointerId);if(soort==='sleep'){p.z=Math.max(...Object.values(st.stukken).map(v=>v.z))+1;el[id].classList.add('vast');el[id].focus({preventScroll:true})}teken()};
+const beweeg=e=>{if(!greep)return;const g=greep,p=st.stukken[g.id],a=punt(e),m=midden(g.id);
+if(!g.bewogen){if(Math.hypot(a.x-g.a.x,a.y-g.a.y)<2)return;g.bewogen=true;terug.push(JSON.stringify({...st.stukken,[g.id]:{...p,x:g.x,y:g.y,s:g.s,r:g.r}}))}
+if(g.soort==='sleep'){p.x=Math.round(g.x+a.x-g.a.x);p.y=Math.round(g.y+a.y-g.a.y)}
+else if(g.soort==='groot')p.s=Math.min(4,Math.max(.2,+(g.s*Math.hypot(a.x-m.x,a.y-m.y)/g.d).toFixed(3)))
+else{let r=g.r+(Math.atan2(a.y-m.y,a.x-m.x)-g.h)*180/Math.PI;r=((r+180)%360+360)%360-180;if(!e.shiftKey)r=Math.round(r/5)*5;p.r=r===-180?180:r}
+teken()};
+const stop=()=>{if(!greep)return;el[greep.id].classList.remove('vast');const b=greep.bewogen;greep=null;teken();if(b)bewaar()};
+for(const d of Object.values(el))d.addEventListener('pointerdown',e=>start(e,'sleep',d.dataset.id));
+$('#groot').addEventListener('pointerdown',e=>kies&&start(e,'groot',kies));
+$('#draai').addEventListener('pointerdown',e=>kies&&start(e,'draai',kies));
+addEventListener('pointermove',beweeg);addEventListener('pointerup',stop);addEventListener('pointercancel',stop);
+$('#kijk').addEventListener('pointerdown',e=>{if(!e.target.closest('.stuk,.greep')){kies=null;teken()}});
+
+const doe=f=>{if(!kies)return;stap();f(st.stukken[kies]);teken();bewaar()};
+const schaal=k=>doe(p=>p.s=Math.min(4,Math.max(.2,+(p.s*k).toFixed(3)))),rond=g=>doe(p=>{let r=((p.r+g+180)%360+360)%360-180;p.r=r===-180?180:r});
+$('#b-klein').onclick=()=>schaal(1/1.1);$('#b-groot').onclick=()=>schaal(1.1);$('#b-links').onclick=()=>rond(-15);$('#b-rechts').onclick=()=>rond(15);$('#b-recht').onclick=()=>doe(p=>p.r=0);
+$('#b-voor').onclick=()=>doe(p=>p.z=Math.max(...Object.values(st.stukken).map(v=>v.z))+1);
+$('#b-achter').onclick=()=>doe(p=>p.z=Math.min(...Object.values(st.stukken).map(v=>v.z))-1);
+$('#b-weg').onclick=()=>doe(p=>p.h=true);
+$('#b-terug').onclick=()=>{const s=terug.pop();if(!s)return;st.stukken=JSON.parse(s);teken();bewaar()};
+let zeker;
+$('#b-begin').onclick=e=>{const b=e.currentTarget;if(b.dataset.zeker){clearTimeout(zeker);delete b.dataset.zeker;b.textContent='Terug naar het begin';stap();st.stukken=begin();kies=null;teken();bewaar()}
+else{b.dataset.zeker=1;b.textContent='Zeker weten? Klik nog eens';zeker=setTimeout(()=>{delete b.dataset.zeker;b.textContent='Terug naar het begin'},4000)}};
+$('#z-min').onclick=()=>{zet(zoom/1.2);teken()};$('#z-plus').onclick=()=>{zet(zoom*1.2);teken()};$('#z-pas').onclick=()=>{pas();teken()};
+$('#opm').oninput=e=>{st.opmerking=e.target.value;bewaar()};
+vloer.addEventListener('focusin',e=>{const d=e.target.closest('.stuk');if(d&&kies!==d.dataset.id){kies=d.dataset.id;teken()}});
+addEventListener('keydown',e=>{if(!kies||e.target.tagName==='TEXTAREA')return;const n=e.shiftKey?10:1,k={ArrowLeft:[-n,0],ArrowRight:[n,0],ArrowUp:[0,-n],ArrowDown:[0,n]}[e.key];
+if(k){e.preventDefault();doe(p=>{p.x+=k[0];p.y+=k[1]})}else if(e.key==='+'||e.key==='=')schaal(1.1);else if(e.key==='-')schaal(1/1.1);else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();doe(p=>p.h=true)}else if(e.key==='Escape'){kies=null;teken()}});
+
+try{const l=JSON.parse(localStorage.getItem(SLEUTEL)||'null');if(geldig(l))neem(l)}catch{}
+$('#opm').value=st.opmerking;pas();teken();
+(async()=>{const x=await window.claude?.use?.('db');if(!x)return;const s=await x.doc('indeling/kaartformaat').get();
+if(s.exists){const d=s.data();if(geldig(d)&&(!st.tijd||(typeof d.tijd==='string'&&d.tijd>st.tijd))&&!greep){neem(d);vuil=false;if(document.activeElement!==$('#opm'))$('#opm').value=st.opmerking;teken()}else if(st.tijd)vuil=true}else if(st.tijd)vuil=true;
+db=x;gelezen=true;meld(vuil?'Bewaren…':'');stuur()})().catch(()=>meld('Je indeling staat nu alleen in deze browser.'));
+}</script></body></html>
