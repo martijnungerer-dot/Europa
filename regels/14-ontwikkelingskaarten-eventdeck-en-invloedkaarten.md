@@ -131,25 +131,26 @@ TOEGEVOEGD (27-12-2026) — TESTBASELINE. Vijf personages bezoeken geen familie,
 
 Deck-baseline: 56 kaarten. GEWIJZIGD (27-12-2026): Bijlage C bevat nu 56 ontwerpen: Kolonisten 7, Ingenieurs 8, Kapiteins & Piraten 7, Diplomaten 7, Politici 7, Magnaten 8, Wetenschappers 6 en Commandanten 6. De nieuwe P- en combatpersonen uit Bijlage D zijn voorstellen buiten deze telling.
 
-GEWIJZIGD (22-12-2026) — Alle acht categorieën hebben kaartontwerpen, en de open kaartteksten zijn ingevuld (TESTBASELINE, Bijlage C). De Politici zijn aangepast aan §19: geen enkele kaart start nog een eigen stemronde. Afstemming op sporen, combat en P blijft een testpunt. Zie §18.
+GEWIJZIGD (22-12-2026) — Alle acht categorieën hebben kaartontwerpen, en de open kaartteksten zijn ingevuld (TESTBASELINE, Bijlage C). De Politici zijn aangepast aan §19: alleen Magistraat Corwin start een herstemming, en Senator Malbrec haalt een wet weg (§19.2, GEWIJZIGD 29-12-2026). Afstemming op sporen, combat en P blijft een testpunt. Zie §18.
 
 **Eventdeck**
 
-5 kaarten per generatie op de tijdlijn (GEWIJZIGD 2-11-2026, was 7); per ronde schuift de lijn op en vloeit de waarde van de actieve kaart in de pot. GEWIJZIGD (15-12-2026) — Het doel groeit mee: ±14 geld in generatie 1 (gemiddeld ±3 per kaart) tot ±23 in generatie 5. Het deck is de economische ruggengraat van de kolonie en escaleert over drie generatiefasen.
+5 kaarten per generatie op de tijdlijn (GEWIJZIGD 2-11-2026, was 7), of 4 eventkaarten en 1 wet (GEWIJZIGD 29-12-2026); per ronde schuift de lijn op en vloeit de waarde van de actieve kaart in de pot. GEWIJZIGD (15-12-2026) — Het doel groeit mee: ±14 geld in generatie 1 (gemiddeld ±3 per kaart) tot ±23 in generatie 5. Het deck is de economische ruggengraat van de kolonie en escaleert over drie generatiefasen.
 
 TESTBASELINE (15-12-2026) — Het eventdeck groeit mee met de kolonie. De kaarten staan in `data/eventkaarten.csv`. Aanleiding: het potmodel van het Noodprotocol (`ontwerp/noodprotocol/voorstel.md`) laat zien dat een vast deck van ±14 geld vanaf generatie 3 ver achterblijft bij het onderhoud. Dit is een werkbaar skelet; de bedragen worden in playtest en simulatie bijgesteld.
 
 - **Drie fasedecks**, elk apart geschud: Fase I (12 kaarten, waarde 1–4, gemiddeld 2,8), Fase II (12 kaarten, waarde 2–5, gemiddeld 3,8) en Fase III (10 kaarten, waarde 3–6, gemiddeld 4,8). Daarnaast 4 Corporatiekaarten (zie hieronder).
-- **Samenstelling van de tijdlijn.** Bij de voorbereiding van elke generatie (opzet en statusfase stap 9) trek je 5 kaarten volgens deze tabel, schudt ze samen en legt ze open op de tijdlijn:
+- **Samenstelling van de tijdlijn.** Bij de voorbereiding van elke generatie (opzet en statusfase stap 9) trek je kaarten volgens deze tabel, schudt ze samen en legt ze open op de tijdlijn. Koos de winnaar van de Kolonistenraad een wet (§19), gebruik dan de kolommen "met wet" en schud de wet mee. Won niemand de Kolonistenraad, gebruik dan de kolommen "zonder wet". GEWIJZIGD (29-12-2026, Martijn via keuzepagina):
 
-| **Generatie** | **Fase I** | **Fase II** | **Fase III** | **Verwacht naar de pot** |
-|---------------|------------|-------------|--------------|--------------------------|
-| 1             | 5          | —           | —            | ±14                      |
-| 2             | 3          | 2           | —            | ±16                      |
-| 3             | 1          | 3           | 1            | ±19                      |
-| 4             | —          | 3           | 2            | ±21                      |
-| 5             | —          | 1           | 4            | ±23                      |
+| **Generatie** | **Zonder wet: fase I / II / III** | **Naar de pot** | **Met wet: fase I / II / III** | **Naar de pot, met de wet erbij** |
+|---|---|---|---|---|
+| 1 | 5 / — / — | ±14 | — | — |
+| 2 | 3 / 2 / — | ±16 | 2 / 2 / — | ±17 |
+| 3 | 1 / 3 / 1 | ±19 | — / 3 / 1 | ±20 |
+| 4 | — / 3 / 2 | ±21 | — / 2 / 2 | ±21 |
+| 5 | — / 1 / 4 | ±23 | — / — / 4 | ±23 |
 
+- **Een wet is geen eventkaart.** Zij schuift wel mee op de tijdlijn, maar effecten op eventkaarten raken haar niet. Schuift zij door een extra eventkaart voorbij ronde 5, dan stemt de tafel in statusfase stap 5, op haar plek in de volgorde (§19). TESTBASELINE (29-12-2026).
 - **Gebruikte eventkaarten** gaan uit het spel; er is geen herhaling binnen een partij.
 - **Extra eventkaart** (bijvoorbeeld Noodsignaal N3-01, §11): trek de bovenste kaart van het hoogste fasedeck dat deze generatie op de tijdlijn ligt. Is dat deck leeg, neem dan het eerstvolgende lagere deck.
 - **Leeg fasedeck bij de voorbereiding:** trek de ontbrekende kaarten uit het eerstvolgende hogere deck, of als dat er niet is, uit het eerstvolgende lagere deck.

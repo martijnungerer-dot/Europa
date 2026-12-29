@@ -1,6 +1,6 @@
 # Plan: wetten op de tijdlijn
 
-PLAN (29-12-2026), nog geen besluit over de uitwerking. Regels, data, kaarten en regelmotor zijn niet veranderd. Aanleiding: Martijn wil de wetten uit de statusfase halen en op de tijdlijn leggen (via chat, 29-12-2026). De keuzes staan op de keuzepagina, onderwerp "Wetten op de tijdlijn".
+GEKOZEN door Martijn (29-12-2026, keuzepagina): alle tien keuzes volgens het advies, en vier zwaardere wetten. De regels en data zijn aangepast; `regels/19-permanente-wetten.md` is leidend. Dit document bewaart de onderbouwing. Nog te doen: Corwin en Malbrec (bij de spooropbouw), de twee invloedskaarten (na PR 96), het digitale bord en de regelmotor.
 
 ## In het kort
 
@@ -61,7 +61,7 @@ Zonder vervanging mist de pot 3 tot 4 geld per generatie. Voorstel: elke variant
 | Wet | Links | Midden | Rechts |
 |---|---|---|---|
 | 1. Koloniale welvaart | Progressieve herverdeling 4 | Koloniale reservebijdrage 2 | Burgerdividend 6 |
-| 2. Infrastructuur | Publieke exploitatie 3 | Gebruikersbijdrage 3 | Deregulering van de bouw 5 |
+| 2. Infrastructuur | Publieke exploitatie 3 | Gebruikersbijdrage 3 | Deregulering van de bouw 6 (was 5 vóór de zwaardere tekst) |
 | 3. Buitenaardse claims | Gemeenschappelijk erfgoed 3 | Exploratievergunningen 3 | Eerste claimdoctrine 5 |
 | 4. Kennisstatuut | Open protocollen 4 | Publieke certificering 4 | Patentrechten 4 |
 | 5. Arbeidsstatuut | Universele burgerdienst 2 | Vrijwillige arbeidsreserve 4 | Vrije arbeidsmarkt 4 |
@@ -79,7 +79,8 @@ Gemiddelde kans per generatie dat de pot tekortkomt (`ontwerp/rekenmodellen/wett
 | Nu | 13% | 31% |
 | Wet op de tijdlijn, zonder geld | 24% | 45% |
 | Vast 4 geld per stemming | 12% | 30% |
-| Bedrag per variant, zoals hierboven | 13% | 30% |
+| Bedrag per variant, met lichte wetten | 13% | 30% |
+| **Zoals gekozen: bedrag per variant, met de vier zwaardere wetten** | **14%** | **30%** |
 
 Het model gaat uit van 4 families, 2 geld per missievakje en per afkoop, een winnaar van de Kolonistenraad in elke generatie en willekeurig aangenomen varianten. Rampen, ruil, bezettingsgeld en verlaging van het onderhoud tellen niet mee. Het is dus een vergelijking, geen voorspelling.
 
@@ -105,6 +106,19 @@ Het model gaat uit van 4 families, 2 geld per missievakje en per afkoop, een win
 Onder vier ogen en Ongeluk in de luchtsluis staan nu elk op twee kaartontwerpen. Ze verdwijnen dus niet, maar komen half zo vaak voor.
 
 **Wet 11 rechts** (Volledige robotisering) stopt kaarten in de decks van laag 2 en 3. Vervalt die wet, zoek dan de twee kaarten Uitgeputte sector op, haal ze eruit en schud de decks.
+
+## De vier zwaardere wetten
+
+Gekozen door Martijn op de keuzepagina. De andere varianten blijven licht.
+
+| Variant | Was | Is | Gevolg voor de pot |
+|---|---|---|---|
+| Progressieve herverdeling | 2 geld van de hoogste naar de laagste G | 4 geld | Geen |
+| Deregulering van de bouw | Bouwen 1 goedkoper, onderhoud 2 hoger | Bouwen 2 goedkoper, onderhoud 4 hoger | 4 per generatie; geeft bij de stemming 6 in plaats van 5 |
+| Coalitiebestuur | De winnaar geeft 1 invloed aan de 2e plaats | De winnaar geeft een van zijn beloningen weg | Geen |
+| Volledige robotisering | 1 geld extra per claim, 1 Uitgeputte sector per laag | 3 geld extra per claim, 2 per laag | Geen |
+
+Open: houden Deregulering (+2) en Robotisering (+1) hun stembonus? Vraag `wt-bonus` op de keuzepagina.
 
 ## Welke besluiten vervallen
 
