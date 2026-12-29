@@ -78,7 +78,9 @@ In het advies eindigt het geldspoor gemiddeld op 5,1 (nu 5,8). De actie van de K
 - **Zonder opbrengst: 2 geld**, helemaal naar de pot. Alleen kaarten met rood verval: je betaalt voor bescherming.
 - **Klein effect: 3 of 4 geld**, waarvan 2 naar de pot. Het effect is ongeveer 3 of 4 geld waard.
 - **Spoorstap: meestal 5 geld.** De Zwarte Kaper (8), Petra (3) en de vier personages die met rood verval op het bord blijven (8 of 9) houden prijs en spoor, volgens eerdere besluiten.
-- De pot krijgt per afkoop evenveel als nu. Kopen en verval veranderen niet. Elf personages geven nog steeds spoorstappen als je ze koopt.
+- De pot krijgt per afkoop evenveel als nu. Kopen verandert niet, het verval alleen bij de kaarten hieronder. Elf personages geven nog steeds spoorstappen als je ze koopt.
+
+De tabel hieronder is het voorstel. Wat Martijn op 29-12 op de keuzepagina anders koos (Kolonisten, Ingenieurs, Kapiteins & Piraten), is er nog niet in verwerkt.
 
 | **Personage** | **Categorie** | **Nu** | **Voorstel** | **Soort** |
 |---|---|---|---|---|
@@ -108,7 +110,7 @@ In het advies eindigt het geldspoor gemiddeld op 5,1 (nu 5,8). De actie van de K
 | Dubbelagent | Diplomaten | 5 → 1 T-token | 2 → niets | zonder opbrengst |
 | Ceremoniemeester | Diplomaten | 5 → 1 G-token | 2 → niets | zonder opbrengst |
 | Ambassadeur van Ganymedes | Diplomaten | 5 → 1 D-token | 3 → 1 invloedskaart | klein effect |
-| Handelsmagnaat Kesh | Magnaten | 5 → 1 T-token | 3 → je volgende aankoop op een tegel kost 3 geld minder | klein effect |
+| Handelsmagnaat Kesh | Magnaten | 5 → 1 T-token | 3 → je volgende aankoop op een tegel kost 4 geld minder | klein effect |
 | Marktspeculant | Magnaten | 5 → 1 G-token | 2 → niets | zonder opbrengst |
 | Investeerder Solari | Magnaten | 5 → 1 G-token | 5 → 1 G-token | spoorstap |
 | Monopolist Vance | Magnaten | 5 → 1 G-token | 2 → niets | zonder opbrengst |
@@ -123,7 +125,7 @@ In het advies eindigt het geldspoor gemiddeld op 5,1 (nu 5,8). De actie van de K
 | Laboratoriumhoofd Dietz | Wetenschappers | 5 → 1 T-token | 2 → niets | zonder opbrengst |
 | Kapitein-Generaal Osei | Commandanten | 5 → 1 D-token | 4 → 2 materialen | klein effect |
 | Squadron Leader Vray | Commandanten | 5 → 1 D-token | 2 → niets | zonder opbrengst |
-| Wapeningenieur Baas | Commandanten | 5 → 1 T-token | 3 → je volgende aankoop op een tegel kost 3 geld minder | klein effect |
+| Wapeningenieur Baas | Commandanten | 5 → 1 T-token | 3 → je volgende aankoop op een tegel kost 4 geld minder | klein effect |
 | Admiraal Thessaly | Commandanten | 5 → 1 D-token | 3 → één van je vloten heeft deze generatie +1 snelheid | klein effect |
 | Kolonel Reyk | Commandanten | 5 → 1 G-token | 2 → niets | zonder opbrengst |
 | Veteraan Kade | Commandanten | 5 → 1 I-token | 3 → één van je vloten heeft deze generatie +1 snelheid | klein effect |
@@ -138,6 +140,28 @@ In het advies eindigt het geldspoor gemiddeld op 5,1 (nu 5,8). De actie van de K
 | Noor Haddad | Diplomaten | 9 → 1 T-token | 9 → 1 T-token | spoorstap |
 | Livia Castellane | Magnaten | 8 → 1 D-token | 8 → 1 D-token | spoorstap |
 | Amara Diallo | Politici | 8 → 1 I-token | 8 → 1 I-token | spoorstap |
+
+### Standaard: niets doen kost twee keer zoveel als afkopen
+
+Martijn merkte op (29-12-2026) dat afkopen zonder opbrengst vaak evenveel kost als het verval zelf. Voorstel van Claude: afkopen zonder opbrengst blijft 2 geld, het verval van die kaarten wordt ongeveer 4 geld waard (1 materiaal telt als 2 geld, 1 losse invloed als 2 tot 3). Met de keuzes van Martijn tot nu toe blijven 16 van de 56 kaarten (29%) zonder opbrengst. In de simulatie van de ontwikkelingslijn (8.000 partijen, 51 personages) kost dit een familie gemiddeld ongeveer 3 geld extra over een hele partij. De Raadsdelegatie blijft gelijk: die kost al elke ronde 1 geld of een hoofdactie.
+
+| **Personage** | **Verval nu** | **Voorstel** |
+|---|---|---|
+| Contractarbeiders | Je volgende infrastructuuractivatie kost 2 geld extra. | Je volgende infrastructuuractivatie kost 4 geld extra. |
+| Bergingskapitein | Verlies 1 materiaal. | Verlies 2 materialen. |
+| Senator Voran | De volgende keer dat een vloot van jou vanuit een lagere laag in laag 2 of 3 komt, betaal je 2 geld aan de pot. | De volgende keer dat een vloot van jou vanuit een lagere laag in laag 2 of 3 komt, betaal je 4 geld aan de pot. |
+| Protocolchef | Verlies 2 geld aan een vormfout. | Verlies 4 geld aan een vormfout. |
+| Dubbelagent | Je volgende factiebod leg je open neer. | Je volgende factiebod leg je open neer. Verlies ook 2 geld. |
+| Ceremoniemeester | Het feest is bij jou. Verlies 2 geld. | Het feest is bij jou. Verlies 4 geld. |
+| Marktspeculant | Verlies 3 geld. | Verlies 4 geld. |
+| Monopolist Vance | Kies: betaal 3 geld of verlies 1 losse invloed. | Kies: betaal 4 geld of verlies 2 losse invloed. |
+| Handelsraad-lid | Een lading die niemand wil. Kies: houd hem en betaal 4 geld, of leg 2 geld op de kaart en geef hem door naar links. Wie hem houdt, krijgt het geld dat erop ligt. | Een lading die niemand wil. Kies: houd hem en betaal 6 geld, of leg 4 geld op de kaart en geef hem door naar links. Wie hem houdt, krijgt het geld dat erop ligt. |
+| Onderzoeksdirecteur Holm | Verlies 1 losse invloed. | Verlies 2 losse invloed. |
+| Laboratoriumhoofd Dietz | Betaal 2 geld aan de pot. | Betaal 4 geld aan de pot. |
+| Squadron Leader Vray | Eén schip naar jouw keuze krijgt 1 schade. Zou het sneuvelen of heb je geen schip, betaal dan 2 geld. | Twee schepen naar jouw keuze krijgen elk 1 schade. Kan dat niet zonder dat er een sneuvelt, betaal dan 4 geld. |
+| Kolonel Reyk | Kies: betaal 3 geld soldij of verlies 1 schip naar jouw keuze. | Kies: betaal 4 geld soldij of verlies 1 schip naar jouw keuze. |
+| Propagandist Ilva | Verlies 1 losse invloed. | Verlies 2 losse invloed. |
+| Senator Malbrec | Je volgende ontdekking kost 1 materiaal. Heb je dat niet, dan mag je niet ontdekken. | Je volgende ontdekking kost 2 materialen. Heb je die niet, dan mag je niet ontdekken. |
 
 ## Wat meeverandert bij akkoord
 
