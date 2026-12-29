@@ -1,0 +1,74 @@
+# Speelbaar bord
+
+Eerste speelbare versie van Europa: het goedgekeurde bord met twee schermen (`ontwerp/digitaal-bord/tweeschermen/`), aangesloten op de regelmotor in [`../motor/`](../motor/README.md). Je speelt met 3 tot 5 families aan één scherm.
+
+## Gebruiken
+
+```
+npm ci
+npm run dev        # lokaal spelen, ververst bij elke wijziging
+npm run build      # maakt dist/index.html: één bestand, werkt ook zonder internet
+npm run controle   # typecheck, tests en build
+```
+
+Een partij wordt in de browser bewaard. Op het startscherm kun je verder spelen.
+
+## Terugnemen
+
+Besluit van Martijn (28-12-2026): je mag alle acties terugnemen tot je op Volgende drukt, behalve als je nieuwe informatie hebt gekregen. Wat telt als nieuwe informatie, is een uitwerking van Claude:
+
+- een getrokken of omgedraaide kaart, ook de nieuwe kaart die op de ontwikkelingslijn komt als je koopt of afkoopt;
+- een ontdekking op het grid;
+- iets wat door loting wordt bepaald;
+- een onthuld bod, of een gesloten bod dat je met Signaalonderschepping bekijkt;
+- een keuze die een andere familie door jouw actie maakt.
+
+Vanaf dat moment kun je niet verder terug. Wat je daarna doet, kun je wel weer terugnemen. Moet je buiten je eigen beurt kiezen, dan staat je keuze pas vast na Volgende.
+
+## Indeling
+
+De indeling is die van het goedgekeurde bord: plekken en maten komen uit `ontwerp/digitaal-bord/tweeschermen/bron/bord.bron.html`. Verander ze niet zonder Martijn (28-12-2026). Op zijn verzoek is de kolonie hoger dan het scherm: alles staat op dezelfde plek, maar de vakken en letters zijn groter en je schuift het bord omlaag. De bovenbalk, je huisbalk en de strook naar Deep Space blijven staan. Wat er voor het spelen bij kwam:
+
+- linksboven staan de wetten (akkoord 28-12-2026) en daaronder Publieke Werken (wens 28-12-2026), daarna de tegenstanders;
+- op Deep Space staan de knoppen Beurt beëindigen en Ongedaan maken ook rechtsonder, want daar is geen onderbalk;
+- klik je op je vloot, dan kies je in de groene balk welke schepen meevliegen en met `Tussenstop` waar je onderweg schepen achterlaat of oppikt; een `2` in een vakje is de marker van Havenrechten;
+- een schildje in een vakje is een verdedigingswerk; klik het vakje aan om er een te plaatsen. Fiches en werken die je bewaart, liggen in de stapel Engine, en van een ander zie je alleen het aantal;
+- een cijfer bij een vloot is het aantal schepen; vloten in de basis liggen naast de Dokring;
+- ligt je vloot met die van een ander op een Safe Haven, klik dan het vakje aan om een ruil voor te stellen; de ander beslist daarna zelf;
+- een gouden rand laat zien wat je nu kunt doen.
+
+De wetagenda en de aangenomen wetten komen uit de motor. In de smalle kolom staan ze ingekort (`KORT` in `src/Wetten.tsx`); klik een wet aan voor de volledige tekst.
+
+Je invloedskaarten liggen in je huisbalk, met het middel en de twee effecten. Klik er een aan om hem te gebruiken. Sommige effecten leg je klaar voor je volgende actie; op de kaart staat dan `Ligt klaar`, en met dezelfde knop neem je hem terug. Effecten die buiten je beurt horen, vraagt het bord je zodra ze kunnen. Een gouden rand om een kaart betekent dat een van de effecten nu kan; als middel kan elke kaart altijd.
+
+Wat je bij de facties won, staat bovenaan bij `alles bekijken`. De acties zelf vind je op het onderdeel waar ze over gaan: een tegel, een kaart op de lijn of de pot. De Koeriersdienst en de Vashti Fabriek staan rechts in de kop van de infrastructuur, de Tinkerwerkplaats op de tegel ernaast.
+
+## Logboek bewaren
+
+In het logboek staat `Download alle acties`: een CSV met één rij per actie, voor het logboek in Airtable ([`../logboek/`](../logboek/README.md)). Speel je met een afgedekt scherm, dan verschijnt de knop pas na afloop, want de geheime biedingen staan erin.
+
+## Wat nog niet werkt
+
+- Alles wat de motor nog niet kan (zie zijn README), zoals Magistraat Corwin. Het bord doet nooit alsof: een effect dat ontbreekt, staat in het logboek.
+- Art voor de personages die Martijn nog niet heeft gekozen, vier tegels en de hemellichamen. Daar staat een kleurverloop. De beelden die er zijn, staan in `ontwerp/digitaal-bord/kaartstijl/`.
+- Op afstand spelen, computertegenstanders en een indeling voor telefoons. Het bord is bedoeld voor een scherm van minstens 1080 punten breed.
+
+De speler ziet deze lijst op het startscherm en in de Speelhulp (`NOG_NIET` in `src/Begin.tsx`).
+
+De donkere stijl volgt het voorstel in kaartstijl. Die vervangt het gewone bord nog niet (Martijn, 28-12-2026).
+
+## Opbouw
+
+| Bestand | Wat het doet |
+|---|---|
+| `src/verloop.ts` | Beurten, terugnemen, Volgende, scherm afdekken en bewaren. Zonder scherm te testen. |
+| `src/teksten.ts` | Elke zet en elk antwoord in gewone taal |
+| `src/spel.ts` | Leest `data/` in en legt iconen en kleuren vast |
+| `src/App.tsx` | Het geheel: bovenbalk, twee schermen, nieuws, logboek en uitslag |
+| `src/Kolonie.tsx`, `src/Ruimte.tsx` | De twee schermen |
+| `src/reis.ts` | De route die je op het grid samenstelt; de motor keurt elke zet |
+| `src/Wetten.tsx`, `src/Huisbalk.tsx` | De linkerkolom met wetten en Publieke Werken, en de onderbalk van je eigen huis |
+| `src/beelden.ts` | De art en de achtergronden |
+| `src/Venster.tsx`, `src/Vraag.tsx` | Wat je met een onderdeel kunt doen, en de vragen van de motor |
+
+Het bord kent zelf geen spelregels. Wat mag, wat iets kost en waarom iets niet kan, komt uit de motor.

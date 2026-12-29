@@ -1,7 +1,9 @@
+import { tegelplekken } from "./aanschaf.ts";
 import { DOKRING, leegVak, VAKKEN } from "./grid.ts";
 import type { Hemellichaam, Inhoud } from "./inhoud.ts";
 import type { Familie, Staat, Stap } from "./staat.ts";
 import { Regelfout, Tafel } from "./tafel.ts";
+import { legAgenda } from "./wetten.ts";
 import { Toeval } from "./toeval.ts";
 
 export interface Spelopties {
@@ -19,6 +21,8 @@ const TIJDLIJN = [
   [0, 3, 2],
   [0, 1, 4],
 ];
+/** Hieruit kiest elke familie er 2 (§14). */
+const STARTKAARTEN = 4;
 const FASEN = ["Fase I", "Fase II", "Fase III"];
 
 export function nieuweFamilie(id: string): Familie {
@@ -29,7 +33,7 @@ export function nieuweFamilie(id: string): Familie {
     materialen: 2,
     invloed: 0,
     legitimiteit: 0,
-    invloedskaarten: 2,
+    invloedskaarten: [],
     vasteP: 2,
     P: 2,
     vp: 0,
@@ -50,12 +54,24 @@ export function nieuweFamilie(id: string): Familie {
     bonussen: [],
     straks: [],
     extraAanschaf: 0,
+    versnellers: 0,
+    claims: 0,
+    publiekeWerken: false,
+    arbeid: false,
+    stembonus: 0,
     techniek: [],
     subacties: 0,
     reserveringen: [],
+    reservekorting: {},
     mandaat: null,
     bodbonus: null,
-    incentives: 0,
+    afgeluisterd: null,
+    ingezien: [],
+    onderonsje: false,
+    gelijkstand: null,
+    hemelvondst: false,
+    speculatie: 0,
+    ultiem: false,
   };
 }
 
@@ -122,6 +138,12 @@ export function zetOp(inhoud: Inhoud, opties: Spelopties): Tafel {
     families: Object.fromEntries(families.map((id) => [id, nieuweFamilie(id)])),
     pot: 0,
     onderhoudsverlaging: 0,
+    populatieGratis: false,
+    snelheid: 0,
+    havenrechten: [],
+    wetten: { agenda: [], aangenomen: [] },
+    kolonisten: 0,
+    zonnevlam: null,
     noodtoestand: false,
     tijdlijn: [],
     eventdecks: {},
@@ -129,6 +151,8 @@ export function zetOp(inhoud: Inhoud, opties: Spelopties): Tafel {
     ontwikkelstapel: [],
     aflegstapel: [],
     uitSpel: [],
+    invloedstapel: [],
+    invloedsafleg: [],
     missie: { id: "", links: [], barometer: 0 },
     missiestapel: [],
     tegels: ANKERS.map((id) => ({ id, actief: true })),
@@ -136,6 +160,9 @@ export function zetOp(inhoud: Inhoud, opties: Spelopties): Tafel {
     beschermd: [],
     bezet: {},
     opBord: [],
+    werkplaatsen: [],
+    brownout: [],
+    markt: null,
     verkocht: {},
     incentives: [],
     biedingenOpen: false,
@@ -161,18 +188,23 @@ export function zetOp(inhoud: Inhoud, opties: Spelopties): Tafel {
   onthulMissie(tafel);
 
   const deck = (laag: Hemellichaam["laag"]) =>
-    tafel.schud([...inhoud.hemellichamen.values()].filter((h) => h.laag === laag).map((h) => h.id));
+    tafel.schud([...inhoud.hemellichamen.values()].filter((h) => h.laag === laag && !h.wet).map((h) => h.id));
   const dokring = deck(1);
   for (const vak of DOKRING) staat.grid[vak] = leegVak(dokring.shift()!);
-  staat.hemelWeg = dokring;
+  // De kaarten Uitgeputte sector liggen apart tot een wet ze in de decks schudt (§19).
+  staat.hemelWeg = [...dokring, ...[...inhoud.hemellichamen.values()].filter((h) => h.wet).map((h) => h.id)];
   staat.laagdecks = { "2": deck(2), "3": deck(3) };
 
   const n = families.length;
-  [n + 4 - ANKERS.length, n + 1, n - 1, n - 2].forEach((plekken, i) => {
+  tegelplekken(n).forEach((aantal, i) => {
+    const plekken = i === 0 ? aantal - ANKERS.length : aantal;
     const ids = [...inhoud.tegels.values()].filter((t) => t.level === i + 1 && !ANKERS.includes(t.id)).map((t) => t.id);
     staat.aanbod.push(...tafel.schud(ids).slice(0, plekken));
   });
 
+  // Een eigen worp, zodat de rest van de opzet niet van het aantal invloedskaarten afhangt.
+  staat.invloedstapel = new Toeval(Toeval.begin(`${zaad}-invloed`)).schud([...inhoud.invloedskaarten.values()].flatMap(({ id, aantal }) => Array<string>(aantal).fill(id)));
+  const startkaarten = Object.fromEntries(families.map((id) => [id, staat.invloedstapel.splice(0, STARTKAARTEN)]));
   for (const id of families) {
     const bord = inhoud.families.find((f) => f.id === id)!;
     if (bord.startbonus) tafel.geef(id, bord.startbonus, "startbonus");
@@ -180,6 +212,7 @@ export function zetOp(inhoud: Inhoud, opties: Spelopties): Tafel {
   }
   // In generatie 1 is de vorige volgorde, die gelijke standen beslist, blind getrokken (§5).
   staat.beurtvolgorde = tafel.schud(families);
-  staat.stappen.push({ doe: "vuist", wachtend: staat.beurtvolgorde, inzet: {} });
+  legAgenda(tafel);
+  staat.stappen.push({ doe: "startkaarten", wachtend: staat.beurtvolgorde, kaarten: startkaarten, terug: [] }, { doe: "vuist", wachtend: staat.beurtvolgorde, inzet: {}, metGeld: {} });
   return tafel;
 }

@@ -6,13 +6,15 @@ Factiebieden gebruikt geld: één munt van 1, 3 of 5 per hoofdactie; meerdere bi
 
 **Beloningen tegelijk (GEWIJZIGD 28-12-2026, Martijn via de keuzepagina).** Stel eerst bij alle vijf de facties de rangorde vast. Daarna kiest en neemt iedereen tegelijk zijn beloningen. Een beloning verandert dus nooit meer een rangorde van deze generatie.
 
-**Een factie manipuleren (besloten 27-12-2026, Martijn via chat).** Je mag de rangorde van een factie alleen met een kaart of effect veranderen als je zelf op die factie staat, dus als 1e, 2e of 3e. Gezant Mira maakt van een 2e plaats een 1e en van een 3e een 2e, maar geeft geen plaats aan wie er geen heeft. De regel geldt niet voor Consul Baret en de Dubbelagent (besloten 28-12-2026, Martijn): Baret verandert de rangorde niet, en de Dubbelagent verplaatst alleen een eigen munt vóór de factieresolutie. Zij werken dus ook bij een factie waar je niet op staat.
+**Een factie manipuleren (besloten 27-12-2026, Martijn via chat).** Je mag de rangorde van een factie alleen met een kaart of effect veranderen als je zelf op die factie staat, dus als 1e, 2e of 3e. Gezant Mira maakt van een 2e plaats een 1e en van een 3e een 2e, maar geeft geen plaats aan wie er geen heeft. Mira gaat vóór de invloedskaarten die op de rangorde werken (besloten 29-12-2026, Martijn via de keuzepagina). De regel geldt niet voor Consul Baret en de Dubbelagent (besloten 28-12-2026, Martijn): Baret verandert de rangorde niet, en de Dubbelagent verplaatst alleen een eigen munt vóór de factieresolutie. Zij werken dus ook bij een factie waar je niet op staat.
 
 **VP-haken — TESTBASELINE (20-12-2026).** Twee Acties van de 1e plaats geven 1 VP bovenop hun gewone effect: de Corporatiekaart (Corporatie) en een claim met een kaart uit de Verkenningsmissie (Prospecteerders). In generatie 5 volgt geen biedfase meer; wie daar zo'n Actie wint, krijgt de 1 VP direct bij de factieresolutie. Het Technisch Gilde krijgt geen VP-haak: zijn kracht is macht over infrastructuur (keuze B3 uit `ontwerp/voorstel-factiebalans.md`).
 
 **De Corporatie — As: Geld (primair) + Invloed (secundair)**
 
 **Basis ability:** geld kan gebruikt worden als vervanging voor invloed: **3 geld = 1 invloed**. Deze conversie geldt voor kaarten, voorwaarden en andere systemen waar invloed vereist is — niet voor het bieden op facties, aangezien bieden altijd met geld gebeurt.
+
+GEWIJZIGD (29-12-2026, Martijn via de keuzepagina) — **Jij kiest zelf.** Moet je invloed betalen, dan mag je elk deel daarvan met geld betalen, ook als je nog genoeg invloed hebt. Dat geldt in de biedfase én in de statusfase: ook bij het stemmen over wetten (§19) en bij de inzet voor de beurtvolgorde (§5). Je legt het geld dan gesloten in, net als de invloed: 9 geld telt als 3 invloed. Ingelegd geld ben je altijd kwijt. Je kunt zo geen invloed inleveren bij de pot. Uitwerking van Claude: de ability werkt vanaf het moment dat je haar wint tot de beloningen van de volgende factieresolutie.
 
 - **1e plaats — Direct:** +4 geld, +2 invloed.
 
@@ -32,7 +34,7 @@ Factiebieden gebruikt geld: één munt van 1, 3 of 5 per hoofdactie; meerdere bi
 
 - **1e plaats — Indirect:** +1 invloed (resource), 1 invloedskaart.
 
-- 1e plaats — Actie (kies één): Technological Prowess — gebruik een ontwikkelingskaart van plek 4 t/m 9 van de ontwikkelingslijn (GEWIJZIGD 24-12-2026) met technologievoorwaarden zonder extra resourcekosten; je moet nog steeds aan alle technologievoorwaarden voldoen. Óf Deep Space Integratie — tot de volgende statusfase mag je één vloot extra hebben, maar nooit meer dan vijf (tijdelijk, geen permanente verhoging van het D-spoor). Vervalt de extra vloot, dan gaan de schepen die niet meer in een toegestane vloot passen naar de Scheepswerf (§11). GEWIJZIGD 10-11-2026.
+- 1e plaats — Actie (kies één): Technological Prowess — gebruik een ontwikkelingskaart van plek 4 t/m 9 van de ontwikkelingslijn (GEWIJZIGD 24-12-2026) met technologievoorwaarden zonder extra resourcekosten; je moet nog steeds aan alle technologievoorwaarden voldoen. GEWIJZIGD (29-12-2026, Martijn via de keuzepagina): de kaart gaat naar je huis en telt als een aankoop voor 0 geld. Alles wat op kopen reageert, geldt dus ook, zoals een Incentive op die kaart. Óf Deep Space Integratie — tot de volgende statusfase mag je één vloot extra hebben, maar nooit meer dan vijf (tijdelijk, geen permanente verhoging van het D-spoor). Vervalt de extra vloot, dan gaan de schepen die niet meer in een toegestane vloot passen naar de Scheepswerf (§11). GEWIJZIGD 10-11-2026.
 
 - **2e plaats:** kies één — Direct, Indirect, één van de acties, of behoud van de basis ability.
 
@@ -74,7 +76,11 @@ GEWIJZIGD (20-12-2026) — De 1e plaats krijgt alleen de basis ability en de Act
 
 **Basis ability — Noodreparatie:** activeer één keer per biedfase één inactieve infrastructuur en voer een actie uit.
 
-De vier Gilde-acties: **Reparatie** — herstel 1 inactieve infrastructuur tijdens de biedfase en voer direct één actie uit op deze infrastructuur. **Versnelde Bouw** — bouw 1 infrastructuur tijdens de biedfase (volgens alle normale regels) en voer direct één actie uit op deze infrastructuur. **Gerichte Brownout** — kies 1 infrastructuur; deze kan gedurende de huidige biedfase niet gebruikt worden. **Herstructurering** — verplaats tijdens de biedfase een infrastructuur naar een ander niveau; de functionaliteit blijft hetzelfde, de activeringskosten veranderen mee, andere regels blijven intact.
+De vier Gilde-acties: **Reparatie** — herstel 1 inactieve infrastructuur tijdens de biedfase en voer direct één actie uit op deze infrastructuur. **Versnelde Bouw** — bouw 1 infrastructuur tijdens de biedfase (volgens alle normale regels) en voer direct één actie uit op deze infrastructuur. **Gerichte Brownout** — kies 1 infrastructuur; deze kan gedurende de huidige biedfase niet gebruikt worden. **Herstructurering** — verplaats tijdens de biedfase een tegel 1 level omhoog of omlaag, als daar een plek vrij is. Alles wat je er met geld koopt of activeert, wordt 2 geld goedkoper per level omlaag en 2 geld duurder per level omhoog. De voorwaarden blijven gelijk. De Scheepswerf kun je niet verplaatsen. GEWIJZIGD (29-12-2026, Martijn via de keuzepagina).
+
+Een verplaatste tegel blijft op zijn nieuwe level liggen en betaalt daar onderhoud voor (§12). Voorbeeld: gaat het Hooggerechtshof van level 3 naar level 2, dan kost Juridisch Vetorecht 18 geld in plaats van 20 en betaalt de pot 2 onderhoud in plaats van 3.
+
+Reparatie en Noodreparatie zijn elk samen **één hoofdactie**: het herstel is gratis, wat je daarna op de tegel activeert of koopt, betaal je gewoon (bevestigd 29-12-2026, Martijn via de keuzepagina).
 
 - **1e plaats:** Direct: +1 technologieontwikkelingstoken, +1 invloedkaart (§14). Én: kies 3 van de vier Gilde-acties (GEWIJZIGD 20-12-2026, was 2). Én: de basis ability. Én: kies in statusfase stap 7b welke tegels de gemeenschapspot bouwt, en ontvang de ontwikkelingstokens daarvan (§9; GEWIJZIGD 28-12-2026).
 

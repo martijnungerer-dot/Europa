@@ -52,8 +52,11 @@ export function meebieder(tafel: Tafel, factie: string): string | null {
   return livia && teltBijFacties(livia, tafel) ? livia.kaart : null;
 }
 
-/** Waarom niemand deze tegel kan gebruiken, of null. */
+/** Waarom niemand deze tegel kan gebruiken, of null. De Tinkerwerkplaats ernaast werkt altijd (Bijlage C). */
 export function weigerTegel(tafel: Tafel, tegel: string): string | null {
+  if (tafel.werkplaats?.soort === "tinkerwerkplaats") return null;
+  if (!tafel.staat.tegels.some((t) => t.id === tegel && t.actief)) return "Deze tegel is ondergelopen";
+  if (tafel.staat.brownout.includes(tegel)) return "Door een Gerichte Brownout gebruikt niemand deze tegel in deze biedfase";
   const amara = zoek(tafel, "dicht", tegel);
   return amara ? `${tafel.kaart(amara.kaart).naam} ligt op deze tegel; niemand kan hem gebruiken` : null;
 }
@@ -61,16 +64,19 @@ export function weigerTegel(tafel: Tafel, tegel: string): string | null {
 /** Het extra geld per activatie of aankoop op deze tegel. */
 export const tol = (tafel: Tafel, tegel: string): number => (zoek(tafel, "duurder", `level ${tafel.tegel(tegel).level}`) ? KAANTOL : 0);
 
+/** De Tinkerwerkplaats heeft een eigen gebruik per biedfase, los van de tegel ernaast (Bijlage C). */
+const plekje = (tafel: Tafel, id: string) => (tafel.werkplaats ? `${id}@${tafel.werkplaats.soort}` : id);
+
 /** Is deze P-tegel, upgrade of enginekaart deze biedfase al gebruikt, en sluit de tegel daardoor? */
 export const isDicht = (tafel: Tafel, id: string, tegel: string): boolean =>
-  tafel.staat.bezet[id] !== undefined && tafel.vrijeTegel !== tegel && !zoek(tafel, "open", tegel);
+  tafel.staat.bezet[plekje(tafel, id)] !== undefined && tafel.vrijeTegel !== tegel && !zoek(tafel, "open", tegel);
 
 /** De gekochte kaart waarmee deze familie toch mag gebruiken wat een ander al gebruikte. */
 export const heropener = (tafel: Tafel, speler: string, id: string): string | undefined =>
-  tafel.staat.bezet[id]?.some((wie) => wie !== speler) ? tapbaar(tafel, speler, "dichte-tegel")[0] : undefined;
+  tafel.staat.bezet[plekje(tafel, id)]?.some((wie) => wie !== speler) ? tapbaar(tafel, speler, "dichte-tegel")[0] : undefined;
 
 export function bezet(tafel: Tafel, speler: string, id: string): void {
-  (tafel.staat.bezet[id] ??= []).push(speler);
+  (tafel.staat.bezet[plekje(tafel, id)] ??= []).push(speler);
 }
 
 export function weigerBlokje(tafel: Tafel, speler: string, kaart: string): string | null {

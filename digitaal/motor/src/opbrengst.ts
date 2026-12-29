@@ -20,7 +20,7 @@ export type Verval =
   | { soort: "loge" };
 
 export interface Boete {
-  baat: Extract<Baat, { soort: Middel }>;
+  baat: { soort: Exclude<Middel, "invloedskaarten">; aantal: number };
   naarPot: boolean;
 }
 
@@ -74,8 +74,8 @@ export function leesOpbrengst(tekst: string): Baat[] | null {
 function leesBoete(tekst: string): Boete | null {
   const delen = /^(?:betaal|verlies|lever) (.+?)( aan de pot| in)?$/.exec(tekst);
   const baat = delen && leesBaat(delen[1]!);
-  if (!baat || baat.soort === "token" || baat.soort === "keuzetoken" || baat.soort === "schip") return null;
-  return { baat, naarPot: delen[2] === " aan de pot" };
+  if (!baat || baat.soort === "token" || baat.soort === "keuzetoken" || baat.soort === "schip" || baat.soort === "invloedskaarten") return null;
+  return { baat: { ...baat, soort: baat.soort }, naarPot: delen[2] === " aan de pot" };
 }
 
 export function leesVerval(tekst: string): Verval | null {

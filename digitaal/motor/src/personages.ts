@@ -1,12 +1,13 @@
 import { tol, type Bordregel } from "./bordpersonages.ts";
 import { hemelplekken, trekTwee } from "./hemel.ts";
 import { vlotenVan } from "./grid.ts";
+import { gebruikKlaar, techniekkorting } from "./invloedskaarten.ts";
 import { naarLinks, neemBezoek, voerNonKaart } from "./lijn.ts";
 import type { Hemellichaam } from "./inhoud.ts";
 import type { Baat } from "./opbrengst.ts";
-import type { Bezoek, Meekomer } from "./staat.ts";
+import type { Bezoek, Meekomer, Werkplaats } from "./staat.ts";
 import { RONDES, type Tafel } from "./tafel.ts";
-import { eigenSchepen, NOODSCHILD, RICHTLASER, som, type Doorlopend } from "./techniek.ts";
+import { eigenSchepen, NOODSCHILD, RICHTLASER, som, type Doorlopend, type Techniek } from "./techniek.ts";
 
 /** Iets wat een gevallen personage pas later doet; zolang ligt de kaart met `wacht` bij de familie (§14). */
 export type Wacht =
@@ -14,7 +15,7 @@ export type Wacht =
   | "laag-tol" | "ontdek-tol" | "bod-open" | "geen-bescherming";
 
 /** Effecten waarvoor je de gekochte kaart omdraait (§14, Tapsymbool). */
-export type Tap = "aanval" | "evacuatie" | "berging" | "twee-munten" | "munt-verplaatsen" | "marker-hoger" | "bod-hoger" | "dichte-tegel" | "blokkade" | "aanval-bij-drie";
+export type Tap = "aanval" | "evacuatie" | "berging" | "twee-munten" | "munt-verplaatsen" | "marker-hoger" | "bod-hoger" | "dichte-tegel" | "blokkade" | "aanval-bij-drie" | "basis-ability";
 
 interface Verval {
   wacht?: Wacht;
@@ -42,6 +43,7 @@ const SOLVEIG: Meekomer = { waarden: "2-2", fiche: "IN-engineering-bay-l1:fiche"
 const PRIJS_VERSTEKELINGEN = 5;
 const MAX_VASTE_P = 3;
 const TARIEF = 2;
+const WERKPLAATSKORTING = 1;
 
 const geefFiches = (level: number, aantal: number): Koop => ({
   voer: (tafel, speler) => tafel.eerst({ doe: "gratis-fiche", speler, level, aantal }),
@@ -64,6 +66,19 @@ const vastePopulatie: Koop = {
     tafel.meld("populatie", `De vaste P-voorraad van ${tafel.huis(speler)} is ${familie.vasteP}`, speler);
   },
 };
+
+const SPECULATIE = 3;
+// TESTAANNAME: komt de kaart later nog eens langs, dan is hij niet te koop zolang zijn werkplaats er ligt (README, vraag 65).
+const ligtAl = (tafel: Tafel, soort: Werkplaats["soort"]) => (tafel.staat.werkplaatsen.some((w) => w.soort === soort) ? "Deze werkplaats ligt al op het bord" : null);
+export const tinkerplekken = (tafel: Tafel): string[] => tafel.staat.tegels.map((t) => t.id).filter((id) => tafel.tegel(id).level <= 2);
+export const WERKPLAATSNAAM: Record<Werkplaats["soort"], string> = { koeriersdienst: "de Koeriersdienst", "vashti-fabriek": "de Vashti Fabriek", tinkerwerkplaats: "de Tinkerwerkplaats" };
+const legWerkplaats = (soort: "koeriersdienst" | "vashti-fabriek"): Koop => ({
+  weiger: (tafel) => ligtAl(tafel, soort),
+  voer(tafel, speler) {
+    tafel.staat.werkplaatsen.push({ soort, eigenaar: speler });
+    tafel.meld("werkplaats", `${tafel.huis(speler)} legt ${WERKPLAATSNAAM[soort]} neer`, speler);
+  },
+});
 
 const isHemellichaam = (tafel: Tafel) => (kaart: string) => tafel.inhoud.hemellichamen.get(kaart)!.soort === "hemellichaam";
 
@@ -89,7 +104,7 @@ const KOOP: Record<string, Koop> = {
   "Ontvang direct 1 L1-enginekaart naar keuze, zonder bijbetaling — buiten voorraad en blokkering om": geefTechniek("engine", 1),
   "Deze generatie kosten jouw infrastructuuractivaties 2 geld minder (minimum 0).": { geeft: { activeringskorting: 2 } },
   "Jouw Reach geldt deze generatie als +1 (maximum 3)": { geeft: { reach: 1 } },
-  "Trek laag-2-kaarten tot je een hemellichaam hebt; schud de andere getrokken kaarten terug. Leg het in laag 2 over een hemellichaam of op een leeg vakje, waar geen vloot staat. Een leeg vakje mag alleen als het maximum van laag 2 (§11) nog niet is bereikt. Verwijder een bedekt hemellichaam uit het spel. Schip: 3-4. Voss plaatst die 3-4 als vloot op het nieuwe hemellichaam, ook als je al aan je vlootlimiet zit (daarna §11, schepen boven de limiet)": {
+  "Trek laag-2-kaarten tot je een hemellichaam hebt; schud de andere getrokken kaarten terug. Leg het in laag 2 over een hemellichaam of op een leeg vakje, waar geen vloot staat. Een leeg vakje mag alleen als het maximum van laag 2 (§11) nog niet is bereikt. Verwijder een bedekt hemellichaam uit het spel. Schip: 3-4. Dit schip start in de Dokring en vliegt meteen gratis naar het nieuwe hemellichaam (§11, Meekomend schip), ook als je al aan je vlootlimiet zit (daarna §11, schepen boven de limiet)": {
     weiger(tafel) {
       if (hemelplekken(tafel, 2, "leeg-of-over").length === 0) return "Er is geen vakje in laag 2 waar een hemellichaam bij kan";
       return tafel.staat.laagdecks[2].some(isHemellichaam(tafel)) ? null : "In het deck van laag 2 ligt geen hemellichaam meer";
@@ -104,7 +119,7 @@ const KOOP: Record<string, Koop> = {
       tafel.eerst({ doe: "plaats-hemel", speler, laag: 2, kaart, wijze: "leeg-of-over", schip: VOSS });
     },
   },
-  "Trek 2 laag-3-kaarten, kies er 1 en plaats hem op een leeg vakje naar keuze in laag 3. Schip: 2-2 met RCS Stuwers. Solveig plaatst dit schip als vloot op het nieuwe hemellichaam, ook als je al aan je vlootlimiet zit (daarna §11, schepen boven de limiet).": {
+  "Trek 2 laag-3-kaarten, kies er 1 en plaats hem op een leeg vakje naar keuze in laag 3. Schip: 2-2 met RCS Stuwers. Dit schip start in de Dokring en vliegt meteen gratis naar het nieuwe hemellichaam (§11, Meekomend schip), ook als je al aan je vlootlimiet zit (daarna §11, schepen boven de limiet).": {
     weiger(tafel) {
       if (hemelplekken(tafel, 3, "leeg-desnoods-over").length === 0) return "Er is in laag 3 geen vakje waar een kaart bij kan";
       return tafel.staat.laagdecks[3].some((k) => tafel.inhoud.hemellichamen.get(k)!.soort !== "non-kaart") ? null : "In het deck van laag 3 ligt geen hemellichaam meer";
@@ -141,6 +156,22 @@ const KOOP: Record<string, Koop> = {
   "Deze generatie, 1× per ronde: +2 aanval voor één vloot met 3 schepen, in één gevechtsronde.": { tap: "aanval-bij-drie", perRonde: true },
   "Deze generatie: als verdediger negeert je vloot 1 schade per gevechtsronde": { geeft: { negeerAlsVerdediger: 1 } },
   "Deze generatie slaat rood verval jouw familie over; het zoekt de volgende familie op dat spoor (§14)": { geeft: { zonderRood: 1 } },
+  "Deze generatie mag jij als eerste kiezen bij het Noodprotocol, ongeacht bijdragescore.": { geeft: { eerstInNood: 1 } },
+  "Deze generatie zijn jouw ruilacties margevrij en onbeperkt in volume: materialen kopen voor 2 (i.p.v. 3), invloed inleveren voor 3 (i.p.v. 2), geen conversielimiet. De actielimiet (1 ruilactie per biedfase) blijft gelden": {
+    geeft: { margevrij: 1 },
+  },
+  "Verkoop deze generatie tot 3 materialen aan de pot voor 3 geld elk (i.p.v. 2); deze verkopen kosten geen ruilactie": {
+    voer: (tafel, speler) => void (tafel.familie(speler).speculatie += SPECULATIE),
+  },
+  "Bij de komende resolutie: ontvang de basis ability van één factie naar keuze waarin je níét in de top 3 eindigde (actief in de volgende biedfase)": { tap: "basis-ability" },
+  "Legt de infrastructuur Koeriersdienst neer (Level 1, buiten de plekkenformule, permanent, factietoken). 1× per biedfase, first-come, door elke speler te gebruiken: betaal 2 geld aan de eigenaar → trek 1 invloedskaart (§14). De eigenaar betaalt niets. De handlimiet van 5 geldt pas in statusfase stap 9.":
+    legWerkplaats("koeriersdienst"),
+  "Legt de Vashti Fabriek neer, een tweede Scheepswerf met het icoontje van de eigenaar (gemeenschappelijk, buiten de plekkenformule). Iedereen mag er als gridactie tot 3 schepen voor één vloot kopen, met 1 geld korting per aankoop; koopt een andere speler er, dan krijgt de eigenaar 1 geld (permanent, factietoken).":
+    legWerkplaats("vashti-fabriek"),
+  "Kies 1 bestaande L1/L2-tegel; leg de Tinkerwerkplaats ernaast (buiten de plekkenformule): zelfde actie, activering 1 goedkoper, voor iedereen — maar elke activering door een ander levert jou 1 geld op (permanent; markeer met factietoken).": {
+    weiger: (tafel) => ligtAl(tafel, "tinkerwerkplaats") ?? (tinkerplekken(tafel).length > 0 ? null : "Er ligt geen tegel van level 1 of 2"),
+    voer: (tafel, speler) => tafel.eerst({ doe: "tinkerplek", speler }),
+  },
 };
 
 /** Vervaleffecten, ook op de letterlijke tekst. Eenvoudige teksten ("Verlies 2 geld") leest `opbrengst.ts`. */
@@ -288,14 +319,19 @@ export function laatGridactieVervallen(tafel: Tafel, speler: string): void {
 }
 
 /**
- * Wat een infrastructuuractivatie kost. TESTAANNAME: een P-tegel gebruiken en iets kopen op een tegel
- * tellen allebei als activatie; de Scheepswerf niet (README, vraag 26).
- * TESTAANNAME: korting gaat ook af van het geld van Kaan (README, vraag 38).
+ * Wat een infrastructuuractivatie kost: een tegel gebruiken of er iets kopen, ook op de Scheepswerf (§9).
+ * Korting gaat van het hele bedrag af, ook van het geld van Kaan (§14).
  */
-export function activeringsprijs(tafel: Tafel, speler: string, tegel: string, prijs: number, techniek: boolean): number {
+export function activeringsprijs(tafel: Tafel, speler: string, tegel: string, prijs: number, techniek: Techniek["soort"] | null): number {
+  return prijsMetKaarten(tafel, speler, tegel, prijs, techniek).prijs;
+}
+
+/** De prijs, en welke invloedskaarten die lager maken; hun korting komt als laatste (§14). */
+function prijsMetKaarten(tafel: Tafel, speler: string, tegel: string, prijs: number, techniek: Techniek["soort"] | null): { prijs: number; effecten: string[] } {
   const aantal = (wacht: Wacht) => wachtend(tafel, speler, wacht).length;
   const extra = aantal("activering-duurder") - aantal("activering-goedkoper") + (techniek ? aantal("techniek-duurder") : 0);
-  return Math.max(0, prijs + tol(tafel, tegel) + TARIEF * extra - som(tafel, speler, "activeringskorting"));
+  const kost = Math.max(0, prijs + tol(tafel, tegel) + TARIEF * extra - som(tafel, speler, "activeringskorting") - (tafel.werkplaats ? WERKPLAATSKORTING : 0));
+  return techniek ? techniekkorting(tafel, speler, techniek, kost) : { prijs: kost, effecten: [] };
 }
 
 /** Betaalt een activatie of aankoop; het geld van Kaan gaat naar de pot, de rest naar de bank. */
@@ -304,8 +340,9 @@ export function betaalOpTegel(tafel: Tafel, speler: string, tegel: string, kost:
   tafel.staat.pot += Math.min(kost, tol(tafel, tegel));
 }
 
-export function betaalActivering(tafel: Tafel, speler: string, tegel: string, prijs: number, techniek: boolean): number {
-  const kost = activeringsprijs(tafel, speler, tegel, prijs, techniek);
+export function betaalActivering(tafel: Tafel, speler: string, tegel: string, prijs: number, techniek: Techniek["soort"] | null): number {
+  const { prijs: kost, effecten } = prijsMetKaarten(tafel, speler, tegel, prijs, techniek);
+  for (const effect of effecten) gebruikKlaar(tafel, speler, effect);
   betaalOpTegel(tafel, speler, tegel, kost);
   verbruik(tafel, speler, "activering-duurder");
   verbruik(tafel, speler, "activering-goedkoper");

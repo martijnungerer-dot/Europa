@@ -33,7 +33,9 @@ export interface Tegel {
   aanschafGeld: number;
   aanschafMaterialen: number;
   voorwaarde: Voorwaarde;
-  /** De voorwaarde om de actie voor P te gebruiken; null als de tegel die niet heeft. */
+  /** Wat de eigen actie van deze tegel kost; null als de tegel die niet heeft. */
+  activering: { P: number; geld: number; invloed: number } | null;
+  /** De voorwaarde om die actie te gebruiken. */
   gebruik: Voorwaarde | null;
   tokens: Baat[];
 }
@@ -47,11 +49,15 @@ export interface Event {
   plaatser: Baat[] | null;
 }
 
+export type Versnellerstap = "bouwploeg" | "havenrechten" | "loodsen" | "agendazetter" | "achterkamer" | "reserveer" | "talentscout";
+
 export interface Versneller {
   naam: string;
   prijs: number;
   effecttekst: string;
   opbrengst: Baat[] | null;
+  /** Een versneller die een vraag stelt in plaats van iets te geven. */
+  stap: Versnellerstap | null;
 }
 
 export interface Missie {
@@ -62,15 +68,21 @@ export interface Missie {
   prijsPerVp: number;
   legitimiteit: number;
   versnellers: Versneller[];
+  /** Wat er van elk gevuld linkervakje en elke versneller naar de pot gaat; de rest gaat naar de bank (§8). */
+  naarPot: number;
+  /** Wat er bij een volle barometer gebeurt (Bijlage B); de tekst is leeg als de kaart geen resultaat heeft. */
+  resultaattekst: string;
+  resultaat: "missie-tegel" | "missie-haven" | null;
 }
 
+export type Bordeffect = "ruil" | "aanschafkorting" | "snelheid" | "gelijke-stand" | "stemkracht";
 export interface Familiebord {
   id: string;
   naam: string;
   starttekst: string;
   startbonus: Baat[] | null;
-  /** Eén keer per spel +1 snelheid bij een gridactie. */
-  snelheid: boolean;
+  /** Wat het bord één keer per spel doet. */
+  eenmalig: Bordeffect | null;
 }
 
 export type Richting = "N" | "NO" | "O" | "ZO" | "Z" | "ZW" | "W" | "NW";
@@ -101,11 +113,34 @@ export interface Hemellichaam {
   /** Actieve hyperlanes als de kaart rechtop ligt. */
   lanes: Richting[];
   effecttekst: string;
+  /** Wat je op een Safe Haven met een ander mag ruilen; leeg bij de andere kaarten. */
+  ruil: string;
+  /** Zit alleen in het deck als wet 11 rechts geldt (§19). */
+  wet: boolean;
 }
 
 export interface Factie {
   id: string;
   naam: string;
+}
+
+/** Een invloedskaart: je gebruikt het middel, het bordeffect of het grideffect (§14). */
+export interface Invloedskaart {
+  id: string;
+  aantal: number;
+  middel: { soort: "geld" | "materialen" | "invloed"; aantal: number };
+  bord: string;
+  grid: string;
+}
+
+export interface Invloedseffect {
+  id: string;
+  naam: string;
+  plek: "bord" | "grid";
+  topeffect: boolean;
+  spelmoment: string;
+  voorwaarde: string;
+  tekst: string;
 }
 
 export interface Inhoud {
@@ -118,6 +153,8 @@ export interface Inhoud {
   facties: Factie[];
   families: Familiebord[];
   hemellichamen: Map<string, Hemellichaam>;
+  invloedskaarten: Map<string, Invloedskaart>;
+  invloedseffecten: Map<string, Invloedseffect>;
 }
 
 export const BESTANDEN = [
@@ -129,6 +166,8 @@ export const BESTANDEN = [
   "facties.csv",
   "familieborden.csv",
   "hemellichamen.csv",
+  "invloedskaarten.csv",
+  "invloedseffecten.csv",
 ] as const;
 
 export function leesVoorwaarde(tekst: string): Voorwaarde {
@@ -186,6 +225,8 @@ function leesTegel(rij: Rij): Tegel {
   // P-tegels hebben in data/ geen aanschafprijs of koopvoorwaarde; daar geldt de tabel in §9.
   const prijs = lees(/^(\d+) geld \+ (\d+) mat\.$/, rij.aanschaf || `${level * 2} geld + ${level} mat.`, id);
   const drempel = [1, 3, 6, 9][level - 1]!;
+  const activering = rij.activeringsprijs ? lees(/^(\d+) (P|geld|invloed)$/, rij.activeringsprijs, id) : null;
+  const voorwaarde = leesVoorwaarde(rij.koopvoorwaarde || `T ≥ ${drempel}`);
   const tokens = rij.ontw_token
     ? rij.ontw_token.split(" + ").map((deel): Baat => {
         const [, aantal, naam] = lees(/^(\d+) (Tech|Deep Space|Invloed|Geld)$/, deel, id);
@@ -199,8 +240,10 @@ function leesTegel(rij: Rij): Tegel {
     level,
     aanschafGeld: Number(prijs[1]),
     aanschafMaterialen: Number(prijs[2]),
-    voorwaarde: leesVoorwaarde(rij.koopvoorwaarde || `T ≥ ${drempel}`),
-    gebruik: rij.voorwaarde ? leesVoorwaarde(rij.voorwaarde) : null,
+    voorwaarde,
+    activering: activering && { P: 0, geld: 0, invloed: 0, [activering[2]!]: Number(activering[1]) },
+    // TESTAANNAME: voor een actie voor geld geldt dezelfde voorwaarde als bij het kopen (README, vraag 44).
+    gebruik: rij.voorwaarde ? leesVoorwaarde(rij.voorwaarde) : activering && voorwaarde,
     tokens,
   };
 }
@@ -219,6 +262,30 @@ function leesEvent(rij: Rij): Event {
   };
 }
 
+/** De eenmalige effecten van de familieborden (§4), letterlijk uit `data/`. */
+const BORDEFFECT: Record<string, Bordeffect> = {
+  "Eén keer per spel: doe een ruil met de pot zonder dat het je ruilactie van die biedfase kost.": "ruil",
+  "Eén keer per spel: 2 geld korting op een persoonlijke infrastructuuraanschaf in statusfase stap 7a.": "aanschafkorting",
+  "Eén keer per spel: één gridactie geeft je vloot +1 snelheid.": "snelheid",
+  "Eén keer per spel: win één gelijke stand bij de factieresolutie (na kaarteffecten, vóór de invloedsvergelijking).": "gelijke-stand",
+  "Eén keer per spel: +1 stemkracht bij één wetstemming.": "stemkracht",
+};
+
+/** Versnellers en resultaten die niet als opbrengst te lezen zijn, letterlijk uit `data/`. */
+const VERSNELLERSTAP: Record<string, Versnellerstap> = {
+  "koop direct een infrastructuurtegel volgens de gewone regels": "bouwploeg",
+  "leg een marker op een Safe Haven; komt daar deze generatie een vloot van een ander aan, dan krijg jij 2 geld van de bank": "havenrechten",
+  "één van je vloten heeft deze generatie +1 snelheid": "loodsen",
+  "+1 invloedontwikkelingstoken en +1 stemkracht bij de eerstvolgende wetstemming in deze generatie": "agendazetter",
+  "win deze generatie alle gelijke standen bij de factieresolutie": "achterkamer",
+  "reserveer 1 kaart van plek 4 t/m 9 van de ontwikkelingslijn; alleen jij mag deze kopen tot einde generatie, met 2 geld korting": "reserveer",
+  "bekijk de bovenste 3 kaarten van de ontwikkelingsstapel en leg ze terug in zelfgekozen volgorde": "talentscout",
+};
+const MISSIERESULTAAT: Record<string, "missie-tegel" | "missie-haven"> = {
+  "De eerste bijdrager legt een P-tegel naar keuze op het bord, van hooguit level 3 en niet hoger dan de generatie. Geen tokens.": "missie-tegel",
+  "De eerste bijdrager legt een Safe Haven naar keuze uit het laag 2-deck op een leeg vakje in laag 2.": "missie-haven",
+};
+
 function leesMissie(rij: Rij, chassis: Map<string, Rij>): Missie {
   const id = rij.id!;
   const basis = chassis.get(rij.chassis!);
@@ -232,15 +299,19 @@ function leesMissie(rij: Rij, chassis: Map<string, Rij>): Missie {
     legitimiteit: Number(basis.legitimiteit_per_bijdrage),
     versnellers: [rij.versneller_1!, rij.versneller_2!].map((tekst) => {
       const [, naam, prijs, effect] = lees(/^(.+?) — (\d+) geld: (.+)$/, tekst, id);
-      return { naam: naam!, prijs: Number(prijs), effecttekst: effect!, opbrengst: leesOpbrengst(effect!) };
+      return { naam: naam!, prijs: Number(prijs), effecttekst: effect!, opbrengst: leesOpbrengst(effect!), stap: VERSNELLERSTAP[effect!] ?? null };
     }),
+    naarPot: Number(lees(/^links (\d+) geld per gevuld vakje naar de gemeenschapspot/, basis.geldbestemming!, basis.id!)[1]),
+    resultaattekst: rij.barometer_resultaat!,
+    resultaat: MISSIERESULTAAT[rij.barometer_resultaat!] ?? null,
   };
 }
 
 function leesHemellichaam(rij: Rij): Hemellichaam {
   const id = rij.id!;
   const laag = ({ Dokring: 1, "Laag 2": 2, "Laag 3": 3 } as const)[rij.deck as "Dokring"];
-  const soort = rij.soort as Hemellichaam["soort"];
+  const wet = rij.soort === "wetkaart-extra";
+  const soort = wet ? "non-kaart" : (rij.soort as Hemellichaam["soort"]);
   if (!laag || !["hemellichaam", "safe haven", "non-kaart"].includes(soort)) throw new Error(`Onbekend deck of soort bij ${id}`);
   const [links, bonustekst] = rij.links!.split("; bonus: ");
   const bonus = bonustekst ? LAAGBONUS[bonustekst] : null;
@@ -257,12 +328,30 @@ function leesHemellichaam(rij: Rij): Hemellichaam {
     links: delen.flatMap(({ baat }) => baat ?? []),
     open: delen.filter(({ baat }) => !baat).map(({ tekst }) => tekst),
     bonus,
+    ruil: rij.ruil ?? "",
     vp: Number(rij.vp),
     potwaarde: rij.rechts === "—" ? 0 : Number(lees(/^(\d+) geld$/, rij.rechts!, id)[1]),
     lanes: lanes as Richting[],
     effecttekst: rij.effect!,
+    wet,
   };
 }
+
+function leesInvloedskaart(rij: Rij): Invloedskaart {
+  const middel = leesBaat(rij.middel!);
+  if (!middel || !["geld", "materialen", "invloed"].includes(middel.soort)) throw new Error(`Onleesbaar middel bij ${rij.id}: "${rij.middel}"`);
+  return { id: rij.id!, aantal: Number(rij.aantal), middel: middel as Invloedskaart["middel"], bord: rij.bord!, grid: rij.grid! };
+}
+
+const leesInvloedseffect = (rij: Rij): Invloedseffect => ({
+  id: rij.id!,
+  naam: rij.naam!,
+  plek: rij.plek as "bord" | "grid",
+  topeffect: rij.soort === "topeffect",
+  spelmoment: rij.spelmoment!,
+  voorwaarde: rij.voorwaarde === "—" ? "" : rij.voorwaarde!,
+  tekst: rij.effect!,
+});
 
 function opId<T extends { id: string }>(lijst: T[]): Map<string, T> {
   const uit = new Map(lijst.map((x) => [x.id, x]));
@@ -298,9 +387,10 @@ export function laadInhoud(bestanden: Record<string, string>): Inhoud {
       naam: r.naam!,
       starttekst: r.startbonus!,
       startbonus: leesOpbrengst(r.startbonus!.replace(/ \(start [^)]*\)$/, "")),
-      snelheid: /één gridactie geeft je vloot \+1 snelheid/.test(r.eenmalig_effect!),
+      eenmalig: BORDEFFECT[r.eenmalig_effect!] ?? null,
     })),
-    // Kaarten die alleen bij een wet in het deck komen, doen mee zodra de motor wetten kent (§19).
-    hemellichamen: opId(rijen("hemellichamen.csv").filter((r) => r.soort !== "wetkaart-extra").map(leesHemellichaam)),
+    hemellichamen: opId(rijen("hemellichamen.csv").map(leesHemellichaam)),
+    invloedskaarten: opId(rijen("invloedskaarten.csv").map(leesInvloedskaart)),
+    invloedseffecten: opId(rijen("invloedseffecten.csv").map(leesInvloedseffect)),
   };
 }
