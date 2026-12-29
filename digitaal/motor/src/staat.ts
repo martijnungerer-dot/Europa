@@ -21,6 +21,8 @@ export type Keuze =
   | { materialen: number }
   /** Een variant van de wet in stemming, van links naar rechts, en de legitimiteit bij je stem (§19). */
   | { variant: Variant }
+  /** Zoveel invloed betaal je met de Corporatie, voor 3 geld per stuk (§7). */
+  | { metGeld: number }
   /** De invloedskaarten die je bij de opzet houdt. */
   | { kaarten: string[] }
   | { legitimiteit: number }
@@ -68,6 +70,8 @@ export type Variant = 0 | 1 | 2;
 export interface Stem {
   variant: Variant;
   invloed: number;
+  /** Invloed die je met de Corporatie voor geld erbij legt. */
+  metGeld: number;
   legitimiteit: number;
   bord: boolean;
 }
@@ -110,7 +114,9 @@ export type Zet =
   | { soort: "gilde-herstel"; speler: string; tegel: string; bron: "reparatie" | "FA-technisch-gilde" }
   | { soort: "versnelde-bouw"; speler: string; tegel: string }
   | { soort: "brownout"; speler: string; tegel: string }
-  /** Technological Prowess: het effect van een kaart met een T-eis, zonder te betalen. */
+  /** Herstructurering: een tegel 1 level omhoog of omlaag. */
+  | { soort: "herstructurering"; speler: string; tegel: string; naar: number }
+  /** Technological Prowess: koop een kaart met een T-eis voor 0 geld. */
   | { soort: "prowess"; speler: string; kaart: string }
   | { soort: "loge-wegsturen"; speler: string; kaart: string }
   /** Een blokje op een personage dat op het bord ligt. */
@@ -134,7 +140,7 @@ export type Zet =
   | { soort: "speculeer"; speler: string; aantal: number }
   /** Handelskonvooi of Handelsdag: 1 materiaal van de pot voor 2 geld. */
   | { soort: "markt"; speler: string }
-  /** Een ruil met een familie op dezelfde Safe Haven (§11). De ander beslist; bij een invloedskaart kiest die ook wat je terugkrijgt. */
+  /** Een ruil met een familie op dezelfde Safe Haven (§11). De ander beslist. Bij een invloedskaart en een fiche van het familiebord biedt die iets terug, en beslis jij daarna. */
   | { soort: "handel"; speler: string; vak: number; met: string; geef: Handelswaar; krijg: Handelswaar }
   | { soort: "snelheid"; speler: string; bron: "FA-prospecteerders" | "familiebord" }
   /** Een fiche van het familiebord op een schip zonder fiche leggen. */
@@ -164,7 +170,8 @@ export interface Handelswaar {
   geld?: number;
   materialen?: number;
   invloed?: number;
-  techniek?: string;
+  /** Een technologiefiche: het ID van het schip waar het op ligt, of het ID van een fiche op het familiebord. */
+  fiche?: string;
   schip?: string;
   kaart?: string;
   invloedskaart?: string;
@@ -392,12 +399,16 @@ export type Stap =
   /** Om en om, tot iedereen in `rij` na elkaar past. */
   | { doe: "kaartmoment"; moment: Moment; rij: string[]; beurt: number; passen: number }
   /** Rood verval komt bij deze familie, die het personage nog kan kopen. */
-  | { doe: "bezoek"; speler: string; kaart: string }
+  /** `onderweg`: een ander gaf het personage door; zonder Asiel gaat de volgende stap gewoon verder. */
+  | { doe: "bezoek"; speler: string; kaart: string; onderweg?: true }
   | { doe: "vuur" | "vuurschade"; kant: "aanvaller" | "verdediger" }
   | { doe: "trek-terug"; kant: "aanvaller" | "verdediger"; doel: number; over: number }
   | { doe: "bouwvergunning" | "noodherstel" | "luchtsluis" | "inzien" | "grenslaag" | "oogst" | "platform"; speler: string }
   /** Losse invloed voor de beurtvolgorde: iedereen kiest gesloten, daarna gaat alles tegelijk open. */
-  | { doe: "vuist"; wachtend: string[]; inzet: Record<string, number> }
+  | { doe: "vuist"; wachtend: string[]; inzet: Record<string, number>; metGeld: Record<string, number> }
+  /** Zoveel invloed is net betaald; met de Corporatie mag dat ook (deels) met geld. */
+  | { doe: "corporatie"; speler: string; betaald: number }
+  | { doe: "tegelactie"; speler: string; tegel: string }
   | { doe: "beurtvolgorde"; wachtend: string[]; plekken: (string | null)[] }
   | { doe: "beurt"; nummer: number; speler: string }
   | { doe: "ronde" | "tijdlijn" | "loges" | "verval" | "lijn-aanvullen" | "statusfase" }
@@ -527,8 +538,8 @@ export interface Staat {
     klaar: Klaar[];
     /** De tegel van je laatste hoofdactie, zolang je daarna niets anders deed. */
     laatsteTegel: string | null;
-    /** De ruil op een Safe Haven: hooguit één per beurt; geweigerde voorstellen herhaal je niet. */
-    handel?: { klaar?: true; geweigerd: string[] };
+    /** Er is al een bod gedaan op een Safe Haven: hooguit één per beurt, ook als het is geweigerd (§11). */
+    handel?: true;
   } | null;
   vraag: Vraag | null;
   /** Wat de motor hierna doet; de eerste stap is aan de beurt. */
@@ -562,7 +573,8 @@ export interface Staat {
   missie: { id: string; links: string[]; barometer: number };
   missiestapel: string[];
   /** `koper`: wie de tegel met eigen geld kocht (§9). `nieuw`: gekocht met Bouwploeg, kost deze generatie nog geen onderhoud (Bijlage B). */
-  tegels: { id: string; actief: boolean; nieuw?: true; koper?: string }[];
+  /** `verschoven`: zoveel levels hoger of lager dan op de tegel staat, door Herstructurering. */
+  tegels: { id: string; actief: boolean; nieuw?: true; koper?: string; verschoven?: number }[];
   aanbod: string[];
   /** Tegels die deze generatie niet kunnen onderlopen. */
   beschermd: string[];

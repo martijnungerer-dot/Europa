@@ -370,6 +370,23 @@ test("§5 beurtvolgorde: losse invloed gesloten, plus het I-spoor; bij gelijke s
   assert.deepEqual(kiezers, [LINDQVIST, HALDEN, ORSINI, SARRA]);
 });
 
+test("§5, §7 beurtvolgorde: met de Corporatie leg je ook geld in, 3 per invloed, gesloten", () => {
+  let s = tot(naarStatusfase(laatsteBeurt((x) => {
+    for (const y of Object.values(x.families)) Object.assign(y, { invloed: 0 });
+    for (const y of Object.values(x.families)) y.sporen.I = 0;
+    Object.assign(x.families[HALDEN]!, { geld: 30 });
+    x.families[HALDEN]!.biedingen.push({ factie: "FA-corporatie", munt: 5 });
+  })), "vuist");
+  const { geld, invloed } = s.families[HALDEN]!;
+  while (s.vraag?.soort === "vuist") {
+    const keuze: Keuze = s.vraag.speler === HALDEN && "metGeld" in (s.vraag.opties[0] as object) ? { metGeld: 3 } : { invloed: 0 };
+    if ("metGeld" in (s.vraag.opties[0] as object)) assert.equal(s.vraag.speler, HALDEN);
+    s = antwoord(s, keuze);
+  }
+  assert.deepEqual([geld - s.families[HALDEN]!.geld, s.families[HALDEN]!.invloed], [9, invloed]);
+  assert.deepEqual((s.stappen[0] as { wachtend: string[] }).wachtend.at(-1), HALDEN);
+});
+
 /** Statusfase met een missie waarvan Sarra het eerste linkervakje vulde. */
 const metMissie = (id: string, barometer: number, pas: (s: Staat) => void = () => {}, soort = "missie-tegel") =>
   tot(naarStatusfase(laatsteBeurt((x) => {

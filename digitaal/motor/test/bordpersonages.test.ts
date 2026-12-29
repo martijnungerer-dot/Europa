@@ -300,7 +300,7 @@ test("Noor: wie meer 1e plaatsen heeft, kiest er één; bij de andere krijgt zij
   const keuzes: [string, number][] = [];
   assert.ok(!(s.vraag!.opties[0] as string).includes(" + "), "één actie, zoals op de 2e plaats");
   for (let x: Staat = s; x.vraag?.soort === "factiekeuze"; x = antwoord(x, x.vraag.opties[0]!)) keuzes.push([x.vraag.speler, x.vraag.opties.length]);
-  assert.deepEqual(keuzes, [[ORSINI, 3], [HALDEN, 3], [SARRA, 2]]);
+  assert.deepEqual(keuzes, [[ORSINI, 4], [HALDEN, 4], [SARRA, 2]]);
   assert.deepEqual(antwoord(voor, GILDE).rangorde[CORPORATIE], [null, null, null]);
   assert.ok(!naFacties(start(false)).rangorde[GILDE]!.includes(null), "zonder Noor verandert er niets");
 });

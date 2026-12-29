@@ -127,7 +127,7 @@ GEWIJZIGD (27-12-2026) — TESTBASELINE. De kaart zegt alleen wat je plaatst; de
 
 | **Onderdeel** | **Van** | **Tekst** |
 |---|---|---|
-| **Tinkerwerkplaats** | De Tinkerer | Zelfde actie als de tegel ernaast, 1 geld goedkoper. Gebruikt een ander hem, dan krijgt de eigenaar 1 geld. |
+| **Tinkerwerkplaats** | De Tinkerer | Zelfde actie als de tegel ernaast, 1 geld goedkoper. Gebruikt een ander hem, dan krijgt de eigenaar 1 geld. Hij werkt altijd, ook als de tegel ernaast onder water staat of plat ligt (GEWIJZIGD 29-12-2026, Martijn via de keuzepagina). |
 | **Vashti Fabriek** | Tycoon Vashti | Koop tot 3 schepen voor 1 vloot, met 1 geld korting per aankoop. Koopt een ander er, dan krijgt de eigenaar 1 geld. |
 | **Koeriersdienst** | Koerier Renn | 1× per biedfase: betaal 2 geld aan de eigenaar en trek 1 invloedskaart. De eigenaar betaalt niets. |
 | **Noodschild** (technologiefiche) | Veteraan Kade, verval | Eenmalig: negeer 1 schade. |

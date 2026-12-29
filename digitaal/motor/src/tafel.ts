@@ -1,4 +1,4 @@
-import type { Bordeffect, Inhoud, Voorwaarde } from "./inhoud.ts";
+import type { Bordeffect, Inhoud, Tegel, Voorwaarde } from "./inhoud.ts";
 import { SPOREN, type Baat, type Spoor } from "./opbrengst.ts";
 import type { Familie, Gebeurtenis, Staat, Stap, Vraag, Werkplaats } from "./staat.ts";
 import { Toeval } from "./toeval.ts";
@@ -7,6 +7,8 @@ export const RONDES = 5;
 export const GENERATIES = 5;
 export const LIJN = 9;
 export const HANDLIMIET = 5;
+/** Kopen en activeren met geld wordt zoveel duurder per level omhoog en goedkoper per level omlaag (§7, Herstructurering). */
+const SCHUIF_PER_LEVEL = 2;
 export const TOP: Record<Spoor, number> = { G: 9, T: 9, D: 10, I: 10 };
 
 export class Regelfout extends Error {}
@@ -42,9 +44,21 @@ export class Tafel {
     return this.inhoud.ontwikkelingskaarten.get(id)!;
   }
 
-  tegel(id: string) {
-    return this.inhoud.tegels.get(id)!;
+  /** De tegel zoals hij nu ligt: na Herstructurering met zijn nieuwe level, en gebruiken met geld kost dan ook meer of minder (§7). */
+  tegel(id: string): Tegel {
+    const tegel = this.inhoud.tegels.get(id)!;
+    const verschoven = this.#verschoven(id);
+    if (verschoven === 0) return tegel;
+    const { activering } = tegel;
+    return {
+      ...tegel,
+      level: tegel.level + verschoven,
+      activering: activering && { ...activering, geld: activering.geld > 0 ? Math.max(0, activering.geld + this.prijsschuif(id)) : 0 },
+    };
   }
+  #verschoven = (id: string): number => this.staat.tegels.find((t) => t.id === id)?.verschoven ?? 0;
+  /** Zoveel geld kost iets op deze tegel meer (of minder) doordat hij van level is veranderd (§7). */
+  prijsschuif = (id: string): number => SCHUIF_PER_LEVEL * this.#verschoven(id);
 
   huis(id: string): string {
     return this.inhoud.families.find((f) => f.id === id)!.naam;
