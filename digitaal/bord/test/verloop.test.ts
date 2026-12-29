@@ -132,3 +132,7 @@ test("de kosten staan bij een zet, maar nieuwe informatie blijft geheim tot je h
   const afkoop = mag(v, "koop-af") as Extract<Zet, { soort: "koop-af" }>;
   assert.match(v.gevolg(afkoop)!, new RegExp(`−${motor.inhoud.ontwikkelingskaarten.get(afkoop.kaart)!.afkoopprijs} geld`));
 });
+
+test("met een afgedekt scherm is het volledige logboek pas na afloop te downloaden", () => {
+  assert.deepEqual([begin(true).allesOpen, begin(false).allesOpen], [false, true]);
+});

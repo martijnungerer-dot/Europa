@@ -2,6 +2,7 @@ import {
   bereik, deelIn, DOKRING, isBewaakt, isSafeHaven, kaartOp, laagVan, leegVak, magLos, maakSchip, maakVloot, maximum, MAX_SCHEPEN, noem, omgedraaid, pastOp, reach,
   sluitAan, tegenstanderOp, terugwegen, verwijderVloot, vlotenVan, vlootlimiet, vlootVan, voegSamen, weigerStop, type Plek, type Reishulp,
 } from "./grid.ts";
+import { vrijeRoute } from "./hemel.ts";
 import type { Hemellichaam, Laagbonus } from "./inhoud.ts";
 import { vervul } from "./incentives.ts";
 import { kaartmoment, noodsprongen, speelNoodsprong } from "./invloedskaarten.ts";
@@ -584,10 +585,12 @@ export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
     },
   },
   "leg-kaart": {
-    voer(tafel, { speler, kaart }) {
+    voer(tafel, { speler, vak, kaart, vliegt }) {
       const { lanes, naam } = tafel.inhoud.hemellichamen.get(kaart)!;
       const symmetrisch = lanes.every((r) => lanes.includes(omgedraaid(r)));
-      return { speler, tekst: `Hoe leg je ${naam}?`, opties: symmetrisch ? ["rechtop"] : ["rechtop", "gedraaid"] };
+      const standen = symmetrisch ? ["rechtop"] : ["rechtop", "gedraaid"];
+      const vrij = vliegt ? standen.filter((stand) => vrijeRoute(tafel, speler, vak, { kaart, gedraaid: stand === "gedraaid" })) : [];
+      return { speler, tekst: `Hoe leg je ${naam}?`, opties: vrij.length > 0 ? vrij : standen };
     },
     antwoord(tafel, { vak, vloot, kaart, verkend }, keuze) {
       tafel.staat.grid[vak] = { ...leegVak(kaart), gedraaid: keuze === "gedraaid", verkend };

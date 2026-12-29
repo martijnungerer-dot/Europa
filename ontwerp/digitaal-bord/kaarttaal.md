@@ -46,7 +46,7 @@ Symbolen staan hier als woord; [tap] is het tapsymbool. Een schuine streep schei
 | **Hoofd Onderhoud** | +1 T-token / Deze generatie: Je infrastructuur-activaties kosten 2 geld minder. | Haal alle schade van 1 vloot. |
 | **Prototype-Navigator** | Deze generatie: +1 Reach (max. 3). | Leg de bovenste kaart van laag 2 of 3 op een leeg vakje in die laag. |
 | **De Tinkerer** | Blijvend: Plaats de Tinkerwerkplaats naast een L1- of L2-tegel. | Je volgende upgrade, technologiefiche of enginekaart kost 2 geld extra. |
-| **Kapitein Voss** | +1 schip 3 aanval 4 verdediging Plaats het eerste hemellichaam uit de laag 2-stapel op een vak zonder schip in laag 2. Zet dit schip erop. | Sla je volgende gridactie over. |
+| **Kapitein Voss** | +1 schip 3 aanval 4 verdediging Plaats het eerste hemellichaam uit de laag 2-stapel op een vak zonder schip in laag 2. Dit schip vliegt er vanuit de Dokring heen. | Sla je volgende gridactie over. |
 | **Commodore Rhea** | +1 schip 4 aanval 3 verdediging in een vloot naar keuze in de Dokring | −2 geld → pot |
 | **Smokkelaarsloods** | Deze generatie: [tap] Eén vloot passeert één blokkade. | Je volgende gridactie: vloot +1 snelheid. |
 | **Bergingskapitein** | Deze generatie: +1 materiaal [tap] Na combat: per gesneuveld schip. | −1 materiaal |
@@ -83,7 +83,7 @@ Symbolen staan hier als woord; [tap] is het tapsymbool. Een schuine streep schei
 | **Rechter Sebe** | Deze generatie: Rood verval slaat jouw familie over. | −2 geld → pot of −1 invloed |
 | **Senator Malbrec** | +2 legitimiteit | Je volgende ontdekking kost 1 materiaal. |
 | **Crisismanager Dahl** | Deze generatie: Kies als eerste bij het Noodprotocol. | Statusfase: bescherm geen tegels tegen onderlopen. |
-| **Verkenner Solveig** | +1 schip 2 aanval 2 verdediging Trek 2 laag 3-kaarten. Leg er 1 op een leeg vakje in laag 3. Zet dit schip (RCS Stuwers) erop. | Leg de bovenste laag 3-kaart op een leeg vakje in laag 3. |
+| **Verkenner Solveig** | +1 schip 2 aanval 2 verdediging Trek 2 laag 3-kaarten. Leg er 1 op een leeg vakje in laag 3. Dit schip (RCS Stuwers) vliegt er vanuit de Dokring heen. | Leg de bovenste laag 3-kaart op een leeg vakje in laag 3. |
 | **Ploegbaas Mei Tanaka** | Herstel gratis 1 ondergelopen tegel. Of krijg 2 materiaal. | Leg Mei op een tegel. Die sluit niet na gebruik. |
 | **Sluismeester Kaan** | +1 T-token +1 materiaal | Kies level 1 of 2: gebruik kost daar 1 geld extra → pot. 1 blokje: +1 materiaal. |
 | **Noor Haddad** | +1 legitimiteit +1 invloedskaart | Win hooguit 1 factie. Bij de rest: beloning van de 2e plaats. 3 blokjes: +1 legitimiteit. |

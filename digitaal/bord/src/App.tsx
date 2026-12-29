@@ -9,6 +9,8 @@ import { BladAanbieder, kleur, type Tafelblad } from "./Deel.tsx";
 import { Beurtknoppen, Huisbalk } from "./Huisbalk.tsx";
 import { Kolonie, Tegenstanders } from "./Kolonie.tsx";
 import { Ruimte } from "./Ruimte.tsx";
+import { naarCsv } from "../../logboek/src/csv.ts";
+import { logregels } from "../../logboek/src/logregels.ts";
 import { HUIS, inhoud, motor } from "./spel.ts";
 import { huis } from "./teksten.ts";
 import { Venster } from "./Venster.tsx";
@@ -33,6 +35,15 @@ function bewaar(spel: Verloop): void {
   } catch {
     // Zie lees().
   }
+}
+
+/** Alle acties van de partij als CSV, voor het logboek in Airtable. */
+function download(spel: Verloop): void {
+  const { partij } = spel.opslaan();
+  const naam = partij.opties.zaad.slice(0, 8);
+  const url = URL.createObjectURL(new Blob([naarCsv(logregels(motor, partij, naam, new Date()).acties)], { type: "text/csv" }));
+  Object.assign(document.createElement("a"), { href: url, download: `europa-${naam}.csv` }).click();
+  URL.revokeObjectURL(url);
 }
 
 export function App() {
@@ -203,6 +214,7 @@ export function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
         {paneel && (
           <aside className="paneel">
             <header><b>{paneel === "logboek" ? "Logboek" : "Speelhulp"}</b><button onClick={() => zetPaneel(null)} aria-label="Sluiten">✕</button></header>
+            {paneel === "logboek" && spel.allesOpen && <p className="knoppen"><button className="klein" onClick={() => download(spel)}>Download alle acties</button></p>}
             {paneel === "logboek" ? <ol>{spel.logboek.toReversed().slice(0, 200).map((g, i) => <li key={i}>{g.tekst}</li>)}</ol> : <Hulp alles={() => (zetPaneel(null), open("alles"))} stop={stop} />}
           </aside>
         )}

@@ -666,7 +666,7 @@ export const SCENARIOS: Scenario[] = [
       {
         kop: "Gezant Mira schuift Sarra omhoog",
         tekst: "Sarra staat 3e bij de Denktank en gebruikt Gezant Mira om 2e te worden. Lindqvist zakt naar de 3e plaats. Bij de Corporatie bezet Livia Castellane met haar bod van 6 de 2e plaats: die beloning krijgt niemand. Orsini wint daar met 8.",
-        regels: ["Bijlage C Gezant Mira", "§14 Livia Castellane"],
+        regels: ["Bijlage C Gezant Mira", "§7 Een factie manipuleren", "§14 Livia Castellane"],
         bord: "Livia staat als portret tussen de biedingen, met haar 6. Haar plaats is zichtbaar bezet.",
         kaarten: ["OK-gezant-mira", "OK-livia-castellane"],
         scherm: 0,
@@ -676,7 +676,6 @@ export const SCENARIOS: Scenario[] = [
         kop: "Invloedskaart: Achterkamertje",
         tekst: "De rangorde staat vast. Orsini is 2e bij het Technisch Gilde, achter Lindqvist. Hij speelt Achterkamertje en betaalt 2 invloed: de twee wisselen van plaats. Orsini wint nu het Gilde en bepaalt straks ook wat de pot bouwt.",
         regels: ["§14 Invloedskaarten", "§7 Het Technisch Gilde"],
-        let: "Dat Gezant Mira voor de invloedskaarten gaat, is een keuze van Claude (regelvraag 61).",
         bord: "De twee markers wisselen zichtbaar. De kaart blijft even open liggen, zodat iedereen kan lezen wat er gebeurde.",
         kaarten: ["IK-10"],
         scherm: 0,

@@ -104,7 +104,7 @@ const KOOP: Record<string, Koop> = {
   "Ontvang direct 1 L1-enginekaart naar keuze, zonder bijbetaling — buiten voorraad en blokkering om": geefTechniek("engine", 1),
   "Deze generatie kosten jouw infrastructuuractivaties 2 geld minder (minimum 0).": { geeft: { activeringskorting: 2 } },
   "Jouw Reach geldt deze generatie als +1 (maximum 3)": { geeft: { reach: 1 } },
-  "Trek laag-2-kaarten tot je een hemellichaam hebt; schud de andere getrokken kaarten terug. Leg het in laag 2 over een hemellichaam of op een leeg vakje, waar geen vloot staat. Een leeg vakje mag alleen als het maximum van laag 2 (§11) nog niet is bereikt. Verwijder een bedekt hemellichaam uit het spel. Schip: 3-4. Voss plaatst die 3-4 als vloot op het nieuwe hemellichaam, ook als je al aan je vlootlimiet zit (daarna §11, schepen boven de limiet)": {
+  "Trek laag-2-kaarten tot je een hemellichaam hebt; schud de andere getrokken kaarten terug. Leg het in laag 2 over een hemellichaam of op een leeg vakje, waar geen vloot staat. Een leeg vakje mag alleen als het maximum van laag 2 (§11) nog niet is bereikt. Verwijder een bedekt hemellichaam uit het spel. Schip: 3-4. Dit schip start in de Dokring en vliegt meteen gratis naar het nieuwe hemellichaam (§11, Meekomend schip), ook als je al aan je vlootlimiet zit (daarna §11, schepen boven de limiet)": {
     weiger(tafel) {
       if (hemelplekken(tafel, 2, "leeg-of-over").length === 0) return "Er is geen vakje in laag 2 waar een hemellichaam bij kan";
       return tafel.staat.laagdecks[2].some(isHemellichaam(tafel)) ? null : "In het deck van laag 2 ligt geen hemellichaam meer";
@@ -119,7 +119,7 @@ const KOOP: Record<string, Koop> = {
       tafel.eerst({ doe: "plaats-hemel", speler, laag: 2, kaart, wijze: "leeg-of-over", schip: VOSS });
     },
   },
-  "Trek 2 laag-3-kaarten, kies er 1 en plaats hem op een leeg vakje naar keuze in laag 3. Schip: 2-2 met RCS Stuwers. Solveig plaatst dit schip als vloot op het nieuwe hemellichaam, ook als je al aan je vlootlimiet zit (daarna §11, schepen boven de limiet).": {
+  "Trek 2 laag-3-kaarten, kies er 1 en plaats hem op een leeg vakje naar keuze in laag 3. Schip: 2-2 met RCS Stuwers. Dit schip start in de Dokring en vliegt meteen gratis naar het nieuwe hemellichaam (§11, Meekomend schip), ook als je al aan je vlootlimiet zit (daarna §11, schepen boven de limiet).": {
     weiger(tafel) {
       if (hemelplekken(tafel, 3, "leeg-desnoods-over").length === 0) return "Er is in laag 3 geen vakje waar een kaart bij kan";
       return tafel.staat.laagdecks[3].some((k) => tafel.inhoud.hemellichamen.get(k)!.soort !== "non-kaart") ? null : "In het deck van laag 3 ligt geen hemellichaam meer";

@@ -43,6 +43,10 @@ Je invloedskaarten liggen in je huisbalk, met het middel en de twee effecten. Kl
 
 Wat je bij de facties won, staat bovenaan bij `alles bekijken`. De acties zelf vind je op het onderdeel waar ze over gaan: een tegel, een kaart op de lijn of de pot. De Koeriersdienst en de Vashti Fabriek staan rechts in de kop van de infrastructuur, de Tinkerwerkplaats op de tegel ernaast.
 
+## Logboek bewaren
+
+In het logboek staat `Download alle acties`: een CSV met één rij per actie, voor het logboek in Airtable ([`../logboek/`](../logboek/README.md)). Speel je met een afgedekt scherm, dan verschijnt de knop pas na afloop, want de geheime biedingen staan erin.
+
 ## Wat nog niet werkt
 
 - Alles wat de motor nog niet kan (zie zijn README), zoals Magistraat Corwin. Het bord doet nooit alsof: een effect dat ontbreekt, staat in het logboek.

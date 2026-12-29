@@ -265,6 +265,7 @@ details { margin-top: 8px; } details .zet { margin-top: 5px; } summary { cursor:
 .nieuws { position: absolute; z-index: 6; right: 74px; top: 10px; width: 264px; max-height: 44%; overflow: auto; border-radius: 12px; font-size: 11.5px; border: 1px solid var(--koper-rand); background: rgba(10, 20, 29, .95); box-shadow: 0 8px 26px rgba(0, 0, 0, .6); }
 .nieuws ol, .paneel ol { margin: 0; padding: 0 14px 10px 14px; list-style: none; } .nieuws li, .paneel li { padding: 3px 0; border-top: 1px solid rgba(255, 255, 255, .08); }
 .paneel { position: absolute; z-index: 15; inset: 0 0 0 auto; width: 330px; overflow: auto; background: #0b151e; border-left: 1px solid var(--koper-rand); box-shadow: -10px 0 30px rgba(0, 0, 0, .6); } .hulp .knoppen { display: flex; gap: 8px; } .hulp { padding: 0 14px 14px; } .hulp h4 { margin: 10px 0 2px; color: var(--koper-licht); } .hulp p { margin: 0; } .hulp ul { padding-left: 18px; margin: 4px 0; }
+.paneel > .knoppen { margin: 0 14px 8px; }
 .melding { position: fixed; z-index: 60; left: 50%; top: 46px; transform: translateX(-50%); padding: 9px 20px; border-radius: 22px; border: 1px solid var(--koper-licht); background: #0a121a; font-weight: 600; box-shadow: 0 8px 26px rgba(0, 0, 0, .7); }
 
 .begin { flex: 1; overflow: auto; display: grid; place-items: center; padding: 20px; background: radial-gradient(130% 78% at 50% -12%, #a9d6e2 0%, #3f8298 20%, #1b4c5f 44%, #0e303f 70%, #09222d 100%); }
