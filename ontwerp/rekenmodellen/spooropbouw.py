@@ -24,7 +24,7 @@ PRIJS = {1: 4, 2: 8, 3: 12, 4: 16}
 T_EIS = {1: 1, 2: 3, 3: 6, 4: 9}
 PLEKKEN = {1: 5, 2: 5, 3: 3, 4: 2}                      # 4 spelers, zonder de drie ankertegels
 
-# Voorstel: stappen per tegel (evenveel als het level), en de 11 personages met een spoorstap bij afkoop.
+# Voorstel: stappen per tegel (evenveel als het level; met de keuzes van Martijn van 29-12-2026), en de 11 personages met een spoorstap bij afkoop.
 NIEUW = {'engineering-bay-l1': 'T',
  'interjovian-motion-systems-l1': 'D',
  'sensorpost-l1': 'T',
@@ -35,7 +35,7 @@ NIEUW = {'engineering-bay-l1': 'T',
  'mediastation-l1': 'I',
  'scheepswerf-l1': 'D',
  'pompstation-l1': 'T',
- 'diepteboorstation-l1': 'D',
+ 'diepteboorstation-l1': 'G',
  'wapendepot-l2': 'TD',
  'interjovian-motion-systems-l2': 'DD',
  'schildfaciliteit-l2': 'TT',
@@ -46,12 +46,15 @@ NIEUW = {'engineering-bay-l1': 'T',
  'interjovian-motion-systems-l3': 'DDT',
  'wapenarsenaal-l3': 'TTD',
  'hooggerechtshof-l3': 'IIG',
- 'academie-l3': 'TTI',
- 'kelpkoepel-l3': 'GGI',
- 'commandocentrum-l4': 'DDII',
+ 'academie-l3': 'TTT',
+ 'kelpkoepel-l3': 'GGG',
+ 'commandocentrum-l4': 'DDDI',
  'het-conglomeraat-l4': 'GGII',
  'getijdencentrale-l4': 'GGDI',
- 'de-grote-sluis-l4': 'DDGT'}
+ 'de-grote-sluis-l4': 'DDGG'}
+# Extremer voorstel (Martijn: "extremen en onbalans" mogen); "?" is een stap naar keuze, dan één stap minder dan het level.
+EXTREEM = {'rekruteringscentrum-l2': '?', 'interjovian-motion-systems-l3': 'DDD', 'hooggerechtshof-l3': 'III',
+ 'het-conglomeraat-l4': 'GGGI', 'getijdencentrale-l4': '???'}
 KAARTEN_NIEUW = dict(enumerate([(5, 'T'), (8, 'G'), (5, 'D'), (8, 'I'), (5, 'I'), (8, 'I'), (9, 'T'), (5, 'G'), (8, 'D'), (3, 'T'), (5, 'D')]))
 
 
@@ -83,7 +86,7 @@ def tegels_nu():
     return uit
 
 
-def speel(rng, nieuw, bank, p_kaart=.38, p_afkoop=.30, kiezen=False, facties="nu"):
+def speel(rng, nieuw, bank, p_kaart=.38, p_afkoop=.30, kiezen=False, facties="nu", verloop=None, extreem=False):
     sp = [dict(G=0, T=1, D=1, I=0) for _ in range(4)]
     bron, verspild = Counter(), 0
     drempel = [[None] * 3 for _ in range(4)]            # generatie waarin T3, T6 en T9 is gehaald
@@ -103,7 +106,7 @@ def speel(rng, nieuw, bank, p_kaart=.38, p_afkoop=.30, kiezen=False, facties="nu
             if spoor == "T" and sp[i]["T"] == n: drempel[i][k] = tijd[0] + 1
 
     alle = [t for t in tegels_nu() if t[0] not in ("engineering-bay-l1", "pompstation-l1", "scheepswerf-l1")]
-    if nieuw: alle = [(n, l, t, d, NIEUW[n]) for n, l, t, d, _ in alle]
+    if nieuw: alle = [(n, l, t, d, (NIEUW | EXTREEM if extreem else NIEUW)[n]) for n, l, t, d, _ in alle]
     if bank: alle.append(("koloniebank-l1", 1, 1, 0, "G"))
     per = {l: rng.sample([t for t in alle if t[1] == l], PLEKKEN[l]) for l in PLEKKEN}
     markt = [t for l in per for t in per[l]]
@@ -162,9 +165,10 @@ def speel(rng, nieuw, bank, p_kaart=.38, p_afkoop=.30, kiezen=False, facties="nu
             for i in orde:
                 kan = [t for t in markt if sp[i]["T"] >= t[2] and sp[i]["D"] >= t[3] and PRIJS[t[1]] <= geld[i]]
                 if not kan or rng.random() < .2: continue
-                t = max(kan, key=lambda t: (sum(4 - VOORKEUR[i].index(s) for s in t[4]) / 2 + t[1] + rng.random() * 3))
+                t = max(kan, key=lambda t: (sum(4 if s == "?" else 4 - VOORKEUR[i].index(s) for s in t[4]) / 2 + t[1] + rng.random() * 3))
                 markt.remove(t); geld[i] -= PRIJS[t[1]]
                 for s in t[4]: stap(i, s, "infrastructuur")
+        if verloop is not None: verloop.append([dict(x) for x in sp])
     return bron, sp, verspild, drempel, 15 - len(markt)
 
 
@@ -196,5 +200,6 @@ if __name__ == "__main__":
     meet("VOORSTEL met Koloniebank", n, nieuw=True, bank=True, kiezen=True)
     for v in list(FACTIES)[1:]:
         meet(f"VOORSTEL met bank, facties: {v}", n, nieuw=True, bank=True, kiezen=True, facties=v)
+    meet("VOORSTEL met bank, facties lager, extremere tegels", n, nieuw=True, bank=True, kiezen=True, facties="denktank en corporatie", extreem=True)
     meet("NU, veel afkopen (de helft van 0,5 per beurt)", n, nieuw=False, bank=False, p_kaart=.5, p_afkoop=.5)
     meet("VOORSTEL met facties lager, veel afkopen", n, nieuw=True, bank=True, kiezen=True, facties="denktank en 2e plaats", p_kaart=.5, p_afkoop=.5)

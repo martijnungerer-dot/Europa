@@ -22,41 +22,142 @@ De spoor-VP aan het einde blijven ook gelijk (8,3 nu, 8,1 straks). Kopen familie
 
 ## Tegels
 
-**Regel:** wie een tegel koopt, krijgt evenveel stappen als het level, met hooguit 2 op hetzelfde spoor. Elke stap kost zo 4 geldwaarde. Prijzen, voorwaarden en het maximum van 2 tegels per generatie blijven gelijk. De ankertegels (Engineering Bay, Pompstation, Scheepswerf) liggen er vanaf de opzet en geven dus normaal niemand iets.
+**Regel:** wie een tegel koopt, krijgt evenveel stappen als het level (keuze van Martijn, 29-12-2026). Meer dan 2 op hetzelfde spoor mag, en extremen en onbalans mogen ook. Elke stap kost zo 4 geldwaarde. Prijzen, voorwaarden en het maximum van 2 tegels per generatie blijven gelijk. De ankertegels (Engineering Bay, Pompstation, Scheepswerf) liggen er vanaf de opzet en geven dus normaal niemand iets.
 
-| **Tegel** | **Level** | **Nu voor de koper** | **Voorstel** |
-|---|---|---|---|
-| Engineering Bay | 1 | 1 Tech | 1 Tech |
-| InterJovian Motion Systems | 1 | 1 Deep Space | 1 Deep Space |
-| Sensorpost | 1 | 1 Tech | 1 Tech |
-| Constructiewerf | 1 | 1 Deep Space | 1 Deep Space |
-| Extractieplatform | 1 | 1 Deep Space | 1 Geld |
-| Datacentrum | 1 | 1 Tech | 1 Tech |
-| Diplomatiek Kantoor | 1 | 1 Invloed | 1 Invloed |
-| Mediastation | 1 | 1 Invloed | 1 Invloed |
-| Pompstation | 1 | — | 1 Tech |
-| Diepteboorstation | 1 | — | 1 Deep Space |
-| Scheepswerf | 1 | 1 Deep Space | 1 Deep Space |
-| Wapendepot | 2 | 1 Tech | 1 Tech + 1 Deep Space |
-| InterJovian Motion Systems | 2 | 1 Deep Space | 2 Deep Space |
-| Schildfaciliteit | 2 | 1 Tech | 2 Tech |
-| Raffinaderij | 2 | 1 Deep Space | 1 Geld + 1 Deep Space |
-| Inlichtingendienst | 2 | 1 Invloed | 1 Invloed + 1 Tech |
-| Onderhoudscorps | 2 | — | 1 Tech + 1 Geld |
-| Rekruteringscentrum | 2 | — | 2 Invloed |
-| InterJovian Motion Systems | 3 | 1 Deep Space | 2 Deep Space + 1 Tech |
-| Wapenarsenaal | 3 | 1 Tech | 2 Tech + 1 Deep Space |
-| Hooggerechtshof | 3 | 1 Invloed | 2 Invloed + 1 Geld |
-| Academie | 3 | 1 Geld | 2 Tech + 1 Invloed |
-| Kelpkoepel | 3 | 1 Geld | 2 Geld + 1 Invloed |
-| Commandocentrum | 4 | 2 Invloed | 2 Deep Space + 2 Invloed |
-| Het Conglomeraat | 4 | 2 Geld | 2 Geld + 2 Invloed |
-| Getijdencentrale | 4 | 1 Geld + 1 Invloed | 2 Geld + 1 Deep Space + 1 Invloed |
-| De Grote Sluis | 4 | 1 Deep Space + 1 Geld | 2 Deep Space + 1 Geld + 1 Tech |
+| **Tegel** | **Level** | **Nu voor de koper** | **Voorstel en keuze Martijn** | **Extremer voorstel** |
+|---|---|---|---|---|
+| Engineering Bay | 1 | 1 Tech | 1 Tech |  |
+| InterJovian Motion Systems | 1 | 1 Deep Space | 1 Deep Space |  |
+| Sensorpost | 1 | 1 Tech | 1 Tech |  |
+| Constructiewerf | 1 | 1 Deep Space | 1 Deep Space |  |
+| Extractieplatform | 1 | 1 Deep Space | 1 Geld |  |
+| Datacentrum | 1 | 1 Tech | 1 Tech |  |
+| Diplomatiek Kantoor | 1 | 1 Invloed | 1 Invloed |  |
+| Mediastation | 1 | 1 Invloed | 1 Invloed |  |
+| Pompstation | 1 | — | 1 Tech |  |
+| Diepteboorstation | 1 | — | 1 Geld |  |
+| Scheepswerf | 1 | 1 Deep Space | 1 Deep Space |  |
+| Wapendepot | 2 | 1 Tech | 1 Tech + 1 Deep Space |  |
+| InterJovian Motion Systems | 2 | 1 Deep Space | 2 Deep Space |  |
+| Schildfaciliteit | 2 | 1 Tech | 2 Tech |  |
+| Raffinaderij | 2 | 1 Deep Space | 1 Geld + 1 Deep Space |  |
+| Inlichtingendienst | 2 | 1 Invloed | 1 Invloed + 1 Tech |  |
+| Onderhoudscorps | 2 | — | 1 Tech + 1 Geld |  |
+| Rekruteringscentrum | 2 | — | 2 Invloed | 1 naar keuze |
+| InterJovian Motion Systems | 3 | 1 Deep Space | 2 Deep Space + 1 Tech | 3 Deep Space |
+| Wapenarsenaal | 3 | 1 Tech | 2 Tech + 1 Deep Space |  |
+| Hooggerechtshof | 3 | 1 Invloed | 2 Invloed + 1 Geld | 3 Invloed |
+| Academie | 3 | 1 Geld | 3 Tech |  |
+| Kelpkoepel | 3 | 1 Geld | 3 Geld |  |
+| Commandocentrum | 4 | 2 Invloed | 3 Deep Space + 1 Invloed |  |
+| Het Conglomeraat | 4 | 2 Geld | 2 Geld + 2 Invloed | 3 Geld + 1 Invloed |
+| Getijdencentrale | 4 | 1 Geld + 1 Invloed | 2 Geld + 1 Deep Space + 1 Invloed | 3 naar keuze |
+| De Grote Sluis | 4 | 1 Deep Space + 1 Geld | 2 Deep Space + 2 Geld |  |
 
 - **Diepteboorstation, Onderhoudscorps, Rekruteringscentrum en Pompstation** hebben in `data/` nog geen aanschafprijs. Voorstel: de gewone prijs van hun level, net als de Kelpkoepel en De Grote Sluis.
-- **Bouwen met de pot (§9):** de winnaar van het Technisch Gilde krijgt per tegel 1 stap, op een van de sporen van die tegel. Anders krijgt hij tot 4 gratis stappen per tegel.
+- **Bouwen met de pot (§9):** de winnaar van het Technisch Gilde krijgt geen stappen (keuze van Martijn, 29-12-2026: het Gilde hoort bij de kolonie, niet bij een familie).
 - **Koloniebank (nieuw, level 1):** 2 geld + 1 materiaal, T ≥ 1, 1 Geld voor de koper. Actie: betaal 5 geld en een hoofdactie, zet 1 stap op het geldspoor. Naar het voorbeeld van Martijn; de getallen zijn van Claude. Met de bank ligt er in 83% van de partijen een geldtegel van level 1, zonder in 63%.
+
+### Alle combinaties
+
+Er zijn 69 combinaties met vaste stappen en 3 met stappen naar keuze; naar keuze geeft één stap minder dan het level. Berekend met `ontwerp/rekenmodellen/spoorcombinaties.py`. Waarde = extra inkomen plus 9 geld per spoor-VP, voor de familie waar de tegel het best past. Wat een spoor je onderweg laat doen, telt niet mee; daarvoor staat erbij hoeveel drempels je minstens een generatie eerder haalt. Het is een schatting.
+
+- **Geld** is het meest waard, vooral vroeg: op level 1 bijna drie keer zoveel als een ander spoor.
+- **Technologie** vervalt op level 4 helemaal, want kopen kan pas bij T9 (De Grote Sluis: T7). Op level 3 vervalt van 3 technologie gemiddeld 1,8 stap, maar de koper kan er wel eerder level 4 mee bereiken.
+- **Naar keuze** is met één stap minder nog steeds beter dan elke combinatie zonder geld.
+- Het extremere voorstel voor vijf tegels verandert het totaal niet: 22,2 stappen per familie, tegen 22,4 zonder.
+
+**Level 1: 4 combinaties**
+
+| **Stappen** | **Waarde** | **Geld** | **VP** | **Vervallen stappen** | **Drempels eerder** |
+|---|---|---|---|---|---|
+| 1 Geld | 12 | 7,4 | 0,5 | 0,1 | 0,0 |
+| 1 Tech | 4 | 0,0 | 0,5 | 0,3 | 1,3 |
+| 1 Invloed | 4 | 0,0 | 0,4 | 0,1 | 1,0 |
+| 1 Deep Space | 4 | 0,0 | 0,4 | 0,1 | 1,4 |
+
+**Level 2: 11 combinaties**
+
+| **Stappen** | **Waarde** | **Geld** | **VP** | **Vervallen stappen** | **Drempels eerder** |
+|---|---|---|---|---|---|
+| 2 Geld | 20 | 11,0 | 1,0 | 0,2 | 0,0 |
+| 1 Geld + 1 Tech | 14 | 5,1 | 1,0 | 0,4 | 0,8 |
+| 1 Geld + 1 Invloed | 13 | 5,1 | 0,9 | 0,3 | 0,8 |
+| 1 Geld + 1 Deep Space | 13 | 5,1 | 0,9 | 0,2 | 0,9 |
+| 1 naar keuze | 11 | 3,1 | 0,9 | 0,0 | 0,4 |
+| 1 Tech + 1 Invloed | 8 | 0,0 | 0,9 | 0,4 | 1,6 |
+| 2 Deep Space | 8 | 0,0 | 0,9 | 0,3 | 1,5 |
+| 2 Tech | 8 | 0,0 | 0,9 | 0,7 | 1,2 |
+| 1 Tech + 1 Deep Space | 8 | 0,0 | 0,9 | 0,3 | 1,6 |
+| 2 Invloed | 8 | 0,0 | 0,8 | 0,3 | 1,4 |
+| 1 Deep Space + 1 Invloed | 7 | 0,0 | 0,8 | 0,1 | 1,5 |
+
+**Level 3: 21 combinaties**
+
+| **Stappen** | **Waarde** | **Geld** | **VP** | **Vervallen stappen** | **Drempels eerder** |
+|---|---|---|---|---|---|
+| 3 Geld | 23 | 9,5 | 1,5 | 0,4 | 0,0 |
+| 2 Geld + 1 Deep Space | 19 | 6,3 | 1,4 | 0,2 | 0,7 |
+| 2 Geld + 1 Invloed | 19 | 6,3 | 1,4 | 0,5 | 0,6 |
+| 2 naar keuze | 18 | 4,5 | 1,5 | 0,0 | 0,6 |
+| 2 Geld + 1 Tech | 18 | 6,3 | 1,3 | 0,8 | 0,3 |
+| 1 Geld + 2 Deep Space | 15 | 3,0 | 1,4 | 0,1 | 1,2 |
+| 1 Geld + 1 Deep Space + 1 Invloed | 14 | 3,0 | 1,3 | 0,3 | 1,3 |
+| 1 Geld + 2 Invloed | 14 | 2,6 | 1,3 | 0,6 | 1,0 |
+| 1 Geld + 1 Tech + 1 Invloed | 14 | 2,6 | 1,3 | 0,8 | 0,9 |
+| 1 Geld + 2 Tech | 14 | 2,6 | 1,3 | 1,2 | 0,6 |
+| 1 Geld + 1 Tech + 1 Deep Space | 14 | 2,6 | 1,3 | 0,6 | 0,9 |
+| 3 Deep Space | 12 | 0,0 | 1,4 | 0,1 | 1,6 |
+| 3 Invloed | 12 | 0,0 | 1,4 | 0,1 | 1,4 |
+| 2 Deep Space + 1 Invloed | 12 | 0,0 | 1,3 | 0,2 | 1,7 |
+| 1 Deep Space + 2 Invloed | 12 | 0,0 | 1,3 | 0,1 | 1,7 |
+| 1 Tech + 2 Deep Space | 12 | 0,0 | 1,3 | 0,5 | 1,4 |
+| 2 Tech + 1 Invloed | 11 | 0,0 | 1,2 | 1,2 | 1,2 |
+| 1 Tech + 1 Deep Space + 1 Invloed | 11 | 0,0 | 1,2 | 0,6 | 1,5 |
+| 1 Tech + 2 Invloed | 11 | 0,0 | 1,2 | 0,9 | 1,3 |
+| 2 Tech + 1 Deep Space | 11 | 0,0 | 1,2 | 1,0 | 1,2 |
+| 3 Tech | 9 | 0,0 | 1,0 | 1,8 | 0,9 |
+
+**Level 4: 36 combinaties**
+
+| **Stappen** | **Waarde** | **Geld** | **VP** | **Vervallen stappen** | **Drempels eerder** |
+|---|---|---|---|---|---|
+| 4 Geld | 24 | 6,8 | 1,9 | 0,7 | 0,0 |
+| 3 Geld + 1 Deep Space | 22 | 4,7 | 1,9 | 0,6 | 0,5 |
+| 3 naar keuze | 22 | 3,9 | 2,0 | 0,1 | 0,6 |
+| 3 Geld + 1 Invloed | 22 | 5,0 | 1,9 | 0,6 | 0,5 |
+| 2 Geld + 2 Deep Space | 21 | 3,3 | 1,9 | 0,3 | 0,9 |
+| 2 Geld + 1 Deep Space + 1 Invloed | 20 | 3,3 | 1,8 | 0,6 | 0,9 |
+| 2 Geld + 2 Invloed | 19 | 3,2 | 1,8 | 0,6 | 1,0 |
+| 1 Geld + 3 Deep Space | 19 | 1,7 | 1,9 | 0,2 | 1,3 |
+| 3 Geld + 1 Tech | 18 | 5,0 | 1,5 | 1,4 | 0,0 |
+| 1 Geld + 2 Deep Space + 1 Invloed | 18 | 1,7 | 1,8 | 0,5 | 1,4 |
+| 1 Geld + 3 Invloed | 17 | 1,1 | 1,8 | 0,6 | 1,2 |
+| 4 Invloed | 17 | 0,0 | 1,9 | 0,3 | 1,6 |
+| 4 Deep Space | 16 | 0,0 | 1,8 | 0,3 | 1,6 |
+| 1 Deep Space + 3 Invloed | 16 | 0,0 | 1,8 | 0,3 | 1,7 |
+| 1 Geld + 1 Deep Space + 2 Invloed | 16 | 1,1 | 1,7 | 0,7 | 1,3 |
+| 2 Geld + 1 Tech + 1 Deep Space | 16 | 3,3 | 1,4 | 1,3 | 0,5 |
+| 3 Deep Space + 1 Invloed | 16 | 0,0 | 1,8 | 0,5 | 1,7 |
+| 2 Deep Space + 2 Invloed | 16 | 0,0 | 1,7 | 0,5 | 1,7 |
+| 2 Geld + 1 Tech + 1 Invloed | 16 | 3,3 | 1,4 | 1,6 | 0,4 |
+| 1 Geld + 1 Tech + 2 Deep Space | 14 | 1,7 | 1,4 | 1,1 | 0,9 |
+| 1 Geld + 1 Tech + 1 Deep Space + 1 Invloed | 13 | 1,7 | 1,3 | 1,4 | 0,9 |
+| 1 Geld + 1 Tech + 2 Invloed | 13 | 1,5 | 1,3 | 1,5 | 1,0 |
+| 1 Tech + 3 Invloed | 13 | 0,0 | 1,4 | 1,1 | 1,2 |
+| 1 Tech + 3 Deep Space | 13 | 0,0 | 1,4 | 1,1 | 1,3 |
+| 2 Geld + 2 Tech | 12 | 3,3 | 1,0 | 2,3 | 0,0 |
+| 1 Tech + 1 Deep Space + 2 Invloed | 12 | 0,0 | 1,3 | 1,2 | 1,3 |
+| 1 Tech + 2 Deep Space + 1 Invloed | 12 | 0,0 | 1,3 | 1,4 | 1,3 |
+| 1 Geld + 2 Tech + 1 Deep Space | 10 | 1,7 | 0,9 | 2,1 | 0,5 |
+| 1 Geld + 2 Tech + 1 Invloed | 9 | 1,7 | 0,9 | 2,4 | 0,4 |
+| 2 Tech + 2 Deep Space | 8 | 0,0 | 0,9 | 2,1 | 0,8 |
+| 2 Tech + 2 Invloed | 8 | 0,0 | 0,9 | 2,0 | 0,9 |
+| 2 Tech + 1 Deep Space + 1 Invloed | 8 | 0,0 | 0,9 | 2,2 | 0,9 |
+| 1 Geld + 3 Tech | 6 | 1,7 | 0,5 | 3,1 | 0,0 |
+| 3 Tech + 1 Invloed | 4 | 0,0 | 0,5 | 3,0 | 0,5 |
+| 3 Tech + 1 Deep Space | 4 | 0,0 | 0,4 | 3,0 | 0,5 |
+| 4 Tech | 0 | 0,0 | 0,0 | 4,0 | 0,0 |
 
 ## Facties
 
