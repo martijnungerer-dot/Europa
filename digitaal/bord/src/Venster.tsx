@@ -1,10 +1,11 @@
 import { useState, type ReactNode } from "react";
-import { PUBLIEKE_WERKEN as W, RESERVEERKORTING, weigerBeurtzet } from "../../motor/src/biedfase.ts";
+import { PUBLIEKE_WERKEN as W, RESERVEERKORTING, ruilkoersen, ruilViaBord, weigerBeurtzet } from "../../motor/src/biedfase.ts";
 import { BELONINGEN } from "../../motor/src/facties.ts";
 import { reach, vlootlimiet } from "../../motor/src/grid.ts";
 import { isBeurteffect } from "../../motor/src/invloedskaarten.ts";
+import { som as voordeel } from "../../motor/src/techniek.ts";
 import { incentivebeloning } from "../../motor/src/incentives.ts";
-import type { MogelijkeZet, Vloot, Zet } from "../../motor/src/index.ts";
+import type { Conversie, MogelijkeZet, Vloot, Werkplaats, Zet } from "../../motor/src/index.ts";
 import { Tafel } from "../../motor/src/tafel.ts";
 import { wetkaart } from "../../motor/src/wetkaarten.ts";
 import { tegelprijs } from "../../motor/src/wetten.ts";
@@ -13,7 +14,7 @@ import { kleur, useBlad } from "./Deel.tsx";
 import { beeld } from "./beelden.ts";
 import { Middelen, Sporen } from "./Huisbalk.tsx";
 import { voorwaarde } from "./Kolonie.tsx";
-import { doelplek, factienaam, fichenaam, huis, kaartactie, levering, middeltekst, openIncentive, plaatsnaam, plekken, schipkort, tegelnaam, vlootnaam, zettekst } from "./teksten.ts";
+import { actienaam, CONVERSIE, doelplek, factienaam, fichenaam, huis, kaartactie, levering, middeltekst, openIncentive, plaatsnaam, plekken, schipkort, tegelnaam, vlootnaam, WERKPLAATS, zettekst } from "./teksten.ts";
 
 type Kaartzet = Extract<Zet, { soort: "invloedskaart" }>;
 type Werfzet = Extract<Zet, { soort: "scheepswerf" }>;
@@ -29,7 +30,7 @@ function Zetknop({ mogelijk: { zet, reden }, tekst }: { mogelijk: MogelijkeZet; 
 }
 
 /** Bij de Scheepswerf kies je eerst de vloot en dan de schepen; anders wordt de lijst veel te lang. */
-function Scheepswerf({ zetten }: { zetten: MogelijkeZet[] }) {
+function Scheepswerf({ zetten, waar }: { zetten: MogelijkeZet[]; waar: string }) {
   const { zicht, spel } = useBlad();
   const [gekozen, kies] = useState<string | null>(null);
   const [werken, kiesWerken] = useState(0);
@@ -38,7 +39,7 @@ function Scheepswerf({ zetten }: { zetten: MogelijkeZet[] }) {
   // De motor noemt verdedigingswerken alleen los; samen met schepen stelt het bord de zet samen (motor-README).
   const los = zetten.filter((z) => (z.zet as Werfzet).vloot === "geen");
   const metWerk = los.some((z) => !z.reden);
-  if (mag.length === 0) return <p className="zacht">Schepen kopen kan nu niet: {zetten[0]?.reden}</p>;
+  if (mag.length === 0) return <p className="zacht">Schepen kopen{waar} kan nu niet: {zetten[0]?.reden}</p>;
   const doelen = new Map(mag.map((z) => [plek(z.zet as Werfzet), z.zet as Werfzet]));
   const nu = gekozen && doelen.has(gekozen) ? gekozen : [...doelen.keys()][0]!;
   const alleenWerken = doelen.get(nu)!.vloot === "geen";
@@ -49,7 +50,7 @@ function Scheepswerf({ zetten }: { zetten: MogelijkeZet[] }) {
     .filter((z) => weigerBeurtzet(tafel, z.zet as Werfzet) === null);
   return (
     <>
-      <h4>Schepen kopen voor</h4>
+      <h4>Schepen kopen{waar} voor</h4>
       <div className="keuzes">
         {[...doelen].map(([sleutel, { vloot, vak }]) => (
           <button key={sleutel} className={`klein ${sleutel === nu ? "gekozen" : ""}`} onClick={() => kies(sleutel)}>
@@ -69,6 +70,40 @@ function Scheepswerf({ zetten }: { zetten: MogelijkeZet[] }) {
       })}
       {lijst.length === 0 && <p className="zacht">Zoveel verdedigingswerken kun je hier niet bij betalen.</p>}
       {!metWerk && los[0] && <p className="zacht">Verdedigingswerken: {los[0].reden}.</p>}
+    </>
+  );
+}
+
+/** Wat er bijzonder is aan jouw ruil met de pot: je familiebord, Monopolist Vance of een ruil die op is (§4, §12). */
+function Ruilhulp() {
+  const { zicht, spel, zetten, doe } = useBlad();
+  const [aantal, zet] = useState<Partial<Record<Conversie, number>>>({});
+  const beurt = zicht.beurt;
+  if (!beurt || beurt.speler !== spel.kijker) return null;
+  const tafel = new Tafel(spel.staat, inhoud);
+  const { speler } = beurt;
+  const viaBord = ruilViaBord(tafel, speler);
+  const vrij = voordeel(tafel, speler, "margevrij") > 0 && zetten.some((z) => z.zet.soort === "ruil" && !z.reden);
+  const koersen = ruilkoersen(tafel, speler);
+  const conversies = (Object.keys(koersen) as Conversie[]).flatMap((c) => Array<Conversie>(aantal[c] ?? 0).fill(c));
+  const ruil: Zet = { soort: "ruil", speler, conversies };
+  return (
+    <>
+      {viaBord && <p>Je ruilactie is op. Ruil je nog een keer, dan gebruik je daarvoor je familiebord. Dat kan één keer per spel.</p>}
+      {vrij && (
+        <div className="acties">
+          <p>Met Monopolist Vance rekent de pot geen marge en mag je zoveel ruilen als je wilt. Stel hier een grote ruil samen.</p>
+          {(Object.keys(koersen) as Conversie[]).map((c) => (
+            <div key={c} className="keuzes">
+              {hoofdletter(CONVERSIE[c])}:
+              <button className="klein" aria-label={`Minder ${CONVERSIE[c]}`} disabled={!aantal[c]} onClick={() => zet({ ...aantal, [c]: aantal[c]! - 1 })}>−</button>
+              <b>{aantal[c] ?? 0}</b>
+              <button className="klein" aria-label={`Meer ${CONVERSIE[c]}`} onClick={() => zet({ ...aantal, [c]: (aantal[c] ?? 0) + 1 })}>+</button>
+            </div>
+          ))}
+          {conversies.length > 0 && <button className="zet" disabled={weigerBeurtzet(tafel, ruil) !== null} onClick={() => doe(ruil)}><span>{zettekst(inhoud, zicht, ruil)}</span><small>{weigerBeurtzet(tafel, ruil) ?? spel.gevolg(ruil)}</small></button>}
+        </div>
+      )}
     </>
   );
 }
@@ -143,7 +178,7 @@ export function Acties({ zetten }: { zetten: MogelijkeZet[] }) {
     <div className="acties">
       {mag.map((z, i) => <Zetknop key={`m${i}`} mogelijk={z} />)}
       {nee.map((z, i) => <Zetknop key={`n${i}`} mogelijk={z} />)}
-      {werf.length > 0 && <Scheepswerf zetten={werf} />}
+      {[...Map.groupBy(werf, (z) => (z.zet as Werfzet).werkplaats ?? "")].map(([waar, lijst]) => <Scheepswerf key={waar} zetten={lijst} waar={waar && ` in de ${WERKPLAATS[waar].naam}`} />)}
       {incentives.length > 0 && (
         <details>
           <summary>Incentive plaatsen</summary>
@@ -190,6 +225,7 @@ function Bezit() {
   const { zicht, spel, open } = useBlad();
   const f = zicht.families[spel.kijker]!;
   const groepen: [string, [id: string | null, tekst: string][]][] = [
+    ["Gewonnen bij de facties", [...f.acties.map((a): [string, string] => [factieVan(a), hoofdletter(actienaam(a))]), ...f.abilities.map((id): [string, string] => [id, `Basis ability van ${factienaam(inhoud, id)}`])]],
     ["Personen", [...f.kaarten, ...f.bezoek.map((b) => b.kaart)].map((k) => [k, `${inhoud.ontwikkelingskaarten.get(k)!.naam}${f.getapt.includes(k) ? " (gebruikt)" : ""}`])],
     ["Engine", f.techniek.map((t) => [inhoud.techniek.get(t)!.tegel, `${tegelnaam(inhoud, inhoud.techniek.get(t)!.tegel)}: ${inhoud.techniek.get(t)!.tekst}`])],
     ["Gesloten op je familiebord", f.fiches.map((x) => [null, x ? fichenaam(inhoud, x) : "Fiche"])],
@@ -208,6 +244,9 @@ function Bezit() {
   ));
 }
 
+const factieVan = (actie: string) => inhoud.facties.find(({ id }) => BELONINGEN[id]!.some((b) => [...b.vast, ...Object.values(b.keuze?.uit ?? {})].some((o) => o.actie === actie)))!.id;
+const hoofdletter = (tekst: string) => tekst[0]!.toUpperCase() + tekst.slice(1);
+
 function Bereik({ id }: { id: string }) {
   const { zicht, spel } = useBlad();
   const tafel = new Tafel(spel.staat, inhoud);
@@ -216,7 +255,7 @@ function Bereik({ id }: { id: string }) {
 
 const GROEPEN: Record<string, string> = {
   bied: "Bieden", "bied-dubbel": "Bieden", "koop-kaart": "Kaarten kopen", "koop-af": "Kaarten afkopen", "missie-links": "Missie", "missie-rechts": "Missie",
-  "koop-techniek": "Techniek", afluisteren: "Signaalonderschepping", "publieke-werken": "Publieke Werken", scheepswerf: "Scheepswerf", invloedskaart: "Invloedskaarten", beweeg: "Vloten bewegen", ruil: "Ruilen met de pot",
+  "koop-techniek": "Techniek", prowess: "Factieacties", brownout: "Factieacties", "gilde-herstel": "Factieacties", "versnelde-bouw": "Factieacties", corporatiekaart: "Factieacties", speculeer: "Ruilen met de pot", markt: "Ruilen met de pot", afluisteren: "Signaalonderschepping", "publieke-werken": "Publieke Werken", scheepswerf: "Scheepswerf", invloedskaart: "Invloedskaarten", beweeg: "Vloten bewegen", ruil: "Ruilen met de pot",
 };
 
 /** Voor wie iets niet op het bord kan vinden: alles wat nu mag, per soort. */
@@ -269,6 +308,7 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
     const rij = rijen.tegels[sleutel]!;
     const staat = zicht.tegels.find((t) => t.id === sleutel);
     const tegel = inhoud.tegels.get(sleutel)!;
+    const tinker = zicht.werkplaatsen.find((w) => w.soort === "tinkerwerkplaats" && w.tegel === sleutel);
     return {
       titel: tegelnaam(inhoud, sleutel),
       tint: "#1e7a58",
@@ -276,6 +316,8 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
         <>
           <p className="zacht">{staat ? (staat.actief ? "Gebouwd en actief" : "Ondergelopen: herstellen kan") : "Nog niet gebouwd. Kopen doe je in de statusfase."}</p>
           {((sleutel === "IN-kelpkoepel-l3" && zicht.populatieGratis) || (sleutel === "IN-de-grote-sluis-l4" && zicht.snelheid > 0)) && <p>Gebruikt: het effect voor de hele kolonie geldt tot het einde van deze generatie.</p>}
+          {zicht.brownout.includes(sleutel) && <p>Dicht door een Gerichte Brownout: niemand gebruikt deze tegel in deze biedfase.</p>}
+          {tinker && <Regel kop={`Tinkerwerkplaats van ${huis(inhoud, tinker.eigenaar)}:`}>hier kun je hetzelfde doen, voor 1 geld minder. Is de werkplaats van een ander, dan krijgt die familie 1 geld van de bank.</Regel>}
           {staat?.koper && <Regel kop="Gekocht door">{huis(inhoud, staat.koper)}</Regel>}
           {!staat && <Regel kop="Prijs">{tegelprijs(tafel, sleutel)} geld en {tegel.aanschafMaterialen} materialen, {voorwaarde(tegel.voorwaarde)}</Regel>}
           {(["upgrade", "technologiefiche", "enginekaart", "actie", "voorwaarde", "systeembreed_effect", "persoonlijke_winst", "activeringsprijs"] as const).map((veld) => {
@@ -329,7 +371,22 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
     case "tijdlijn":
       return { titel: "Tijdlijn", tint: "#8a651a", inhoud: null };
     case "pot":
-      return { titel: `De pot: ${zicht.pot} geld`, tint: "#a87a22", inhoud: <p className="zacht">Hieruit betaalt de kolonie het onderhoud. Je kunt ermee ruilen.</p> };
+      return { titel: `De pot: ${zicht.pot} geld`, tint: "#a87a22", inhoud: <><p className="zacht">Hieruit betaalt de kolonie het onderhoud. Je kunt ermee ruilen.</p><Ruilhulp /></> };
+    case "werkplaats": {
+      const { naam, kaart: van } = WERKPLAATS[id as Werkplaats["soort"]];
+      const ligt = zicht.werkplaatsen.find((w) => w.soort === id);
+      return {
+        titel: naam,
+        tint: "#1e7a58",
+        inhoud: (
+          <>
+            {ligt && <Regel kop="Van">{huis(inhoud, ligt.eigenaar)}</Regel>}
+            <p>{inhoud.ontwikkelingskaarten.get(van)!.effecttekst}</p>
+            {(zicht.bezet[id!] ?? []).length > 0 && <Regel kop="Deze biedfase gebruikt door">{zicht.bezet[id!]!.map((wie) => huis(inhoud, wie)).join(", ")}</Regel>}
+          </>
+        ),
+      };
+    }
     case "publieke-werken":
       return {
         titel: "Publieke Werken",

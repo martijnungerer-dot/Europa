@@ -121,9 +121,11 @@ const MARGEVRIJ: typeof KOERSEN = {
   "invloed-voor-geld": { geld: 3, materialen: 0, invloed: -1 },
 };
 export const ruilkoersen = (tafel: Tafel, speler: string) => (voordeel(tafel, speler, "margevrij") > 0 ? MARGEVRIJ : KOERSEN);
+/** De gewone ruilactie is op, maar het bord van Huis Orsini geeft er nog één (§4). */
+export const ruilViaBord = (tafel: Tafel, speler: string) => tafel.familie(speler).ruilacties >= 1 + voordeel(tafel, speler, "ruilacties") && tafel.bordOver(speler, "ruil");
 /** Marktspeculant: wat de pot per materiaal betaalt. */
-const SPECULATIEPRIJS = 3;
-const MARKTPRIJS = 2;
+export const SPECULATIEPRIJS = 3;
+export const MARKTPRIJS = 2;
 const KOERIERSLOON = 2;
 const KOERIER = "koeriersdienst";
 const PROWESS = "technological-prowess";
@@ -521,7 +523,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     weiger(tafel, { speler, conversies }) {
       const familie = tafel.familie(speler);
       const maximum = 1 + voordeel(tafel, speler, "ruilacties");
-      if (familie.ruilacties >= maximum && !tafel.bordOver(speler, "ruil")) return `Ruilen met de pot mag ${maximum === 1 ? "één" : maximum} keer per biedfase`;
+      if (familie.ruilacties >= maximum && !ruilViaBord(tafel, speler)) return `Ruilen met de pot mag ${maximum === 1 ? "één" : maximum} keer per biedfase`;
       if (!Array.isArray(conversies) || conversies.length < 1 || (conversies.length > 3 && voordeel(tafel, speler, "margevrij") === 0)) return "Een ruilactie heeft 1 tot en met 3 conversies";
       if (!conversies.every((c) => CONVERSIES.includes(c))) return "Onbekende ruil";
       const koersen = conversies.map((c) => ruilkoersen(tafel, speler)[c]);

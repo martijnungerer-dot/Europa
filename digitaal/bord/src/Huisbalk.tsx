@@ -98,8 +98,6 @@ export function Huisbalk() {
   const gebruikt = f.gebruikt.includes("familiebord");
   const eenmaligKan = zetten.some((z) => !z.reden && z.zet.soort === "snelheid" && z.zet.bron === "familiebord");
   const extra = kan.has("huis");
-  // De motor kent van de eenmalige acties alleen die van Huis Marek.
-  const werkt = inhoud.families.find((x) => x.id === id)!.snelheid;
   // Als middel kan elke kaart altijd; de gouden rand is voor een effect dat nu kan.
   const speelbaar = new Set(zetten.flatMap(({ zet, reden }) => (zet.soort === "invloedskaart" && zet.gebruik !== "middel" && !reden ? [zet.kaart] : [])));
   const klaar = zicht.beurt?.speler === id ? zicht.beurt.klaar.map((k) => k.kaart) : [];
@@ -121,7 +119,7 @@ export function Huisbalk() {
         <Middelen id={id} />
         <button className={`eenmalig ${extra ? "kan" : ""} ${gebruikt && !extra ? "op" : ""}`} title={rijen.families[id]!.eenmalig_effect} onClick={() => open(extra ? "huis" : `familie:${id}`)}>
           <span>{extra && !eenmaligKan ? "Extra's van je huis" : `Eenmalig: ${EENMALIG[id]}`}</span>
-          <i className={extra || werkt ? "" : "volgt"}>{extra ? "Kan nu" : gebruikt ? "Gebruikt" : werkt ? "Actief" : "Volgt"}</i>
+          <i>{extra ? "Kan nu" : gebruikt ? "Gebruikt" : "Actief"}</i>
         </button>
       </div>
       <div className="vak vak-sporen"><Sporen id={id} /></div>

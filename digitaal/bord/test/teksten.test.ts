@@ -1,19 +1,25 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { Partij, type Staat } from "../../motor/src/index.ts";
-import { keuzetekst, plekken, voorbijeEvents, zettekst } from "../src/teksten.ts";
+import { Partij, type Staat, type Zet } from "../../motor/src/index.ts";
+import { actienaam, keuzetekst, plekken, voorbijeEvents, zettekst } from "../src/teksten.ts";
 import { dobbel, motor } from "./hulp.ts";
 
 const { inhoud } = motor;
 /** Een ID uit data/ of uit de motor, dat een speler nooit mag zien. */
 const ID = /\b(OK|WK|IN|FA|FB|EV\d|MI|H[D23]|S[23]|KO)-|\b[SVI]\d+\b|undefined|null|\[object|\b(technological-prowess|deep-space-integratie|versnelde-bouw|gerichte-brownout|direct-en-indirect|verkenningsmissie-\d)\b/i;
 
-/** Alle tegels gebouwd en families die alles kunnen gebruiken. */
+const ACTIES = ["reparatie", "versnelde-bouw", "gerichte-brownout", "technological-prowess"];
+
+/** Bijna alle tegels gebouwd en families die alles kunnen gebruiken. */
 function rijk(s: Staat): void {
-  s.tegels = [...inhoud.tegels.keys()].map((id) => ({ id, actief: true }));
-  s.aanbod = [];
+  // Drie tegels zijn nog te koop en een deel is ondergelopen, zodat herstellen en bouwen ook kan.
+  const alle = [...inhoud.tegels.keys()];
+  s.aanbod = alle.slice(0, 3);
+  s.tegels = alle.slice(3).map((id, i) => ({ id, actief: i % 4 !== 1 || id === "IN-de-grote-sluis-l4" }));
+  const [a, b, c] = s.beurtvolgorde as [string, string, string];
+  s.werkplaatsen = [{ soort: "koeriersdienst", eigenaar: a }, { soort: "vashti-fabriek", eigenaar: b }, { soort: "tinkerwerkplaats", eigenaar: c, tegel: "IN-extractieplatform-l1" }];
   for (const f of Object.values(s.families)) {
-    Object.assign(f, { geld: 400, materialen: 60, P: 5 });
+    Object.assign(f, { geld: 400, materialen: 60, P: 5, speculatie: 3, acties: [...ACTIES], abilities: inhoud.facties.map((x) => x.id) });
     Object.assign(f.sporen, { T: 9, D: 7, I: 8 });
   }
 }
@@ -41,13 +47,16 @@ test("elke zet en elke keuze heeft een eigen, leesbare tekst en een plek op het 
         soorten.add(zet.soort);
       }
       const kan = zetten.filter((z) => !z.reden);
-      partij.doe(kan[kies(kan.length)]!.zet);
+      // Zeldzame zetten eerst, anders hangt het van het toeval af of hun vraag voorkomt.
+      const zeldzaam = kan.find(({ zet }) => (zet.soort === "invloedskaart" && zet.kaart === "IK-23" && zet.gebruik === "bord") || (zet.soort === "koop-kaart" && ["OK-de-tinkerer", "OK-consul-baret"].includes(zet.kaart)));
+      partij.doe((zeldzaam ?? kan[kies(kan.length)]!).zet);
     }
   }
   assert.deepEqual([...fouten].slice(0, 25), []);
-  for (const soort of ["vuist", "pot-bouwt", "spoor-terug", "sluisvloot", "sluisdoel", "andere-tegels", "tegelgebruik", "wet-bovenaan", "stem", "vetorecht", "stemuitslag", "werk-plaatsen", "werk-door-wet", "startkaarten", "kaartmoment", "bezoek", "bouwvergunning", "luchtsluis", "inzien"]) assert.ok(vragen.has(soort), `${soort} komt voor`);
+  for (const soort of ["vuist", "pot-bouwt", "spoor-terug", "sluisvloot", "sluisdoel", "andere-tegels", "tegelgebruik", "wet-bovenaan", "stem", "vetorecht", "stemuitslag", "werk-plaatsen", "werk-door-wet", "startkaarten", "kaartmoment", "bezoek", "bouwvergunning", "luchtsluis", "inzien", "bordkorting", "gelijke-stand", "talentscout", "basis-ability", "tinkerplek"]) assert.ok(vragen.has(soort), `${soort} komt voor`);
   for (const soort of ["laad-fiche", "plaats-werk", "invloedskaart"]) assert.ok(soorten.has(soort), `${soort} komt voor`);
   assert.ok(soorten.has("afluisteren"), "Signaalonderschepping komt voor");
+  for (const soort of ["koeriersdienst", "speculeer", "gilde-herstel", "versnelde-bouw", "brownout", "prowess"]) assert.ok(soorten.has(soort), soort);
   assert.ok(soorten.size > 18, [...soorten].join());
 });
 
@@ -82,4 +91,28 @@ test("een invloedskaart die je klaarlegt, neem je met dezelfde zet terug; de kno
   assert.equal(zettekst(inhoud, partij.staat, { ...zet, gebruik: "middel" }), "Lever de kaart Vriendenprijs / Tweede oogst in voor 2 materialen");
   // Bij de handlimiet kies je een hele kaart.
   assert.equal(keuzetekst(inhoud, partij.staat, "IK-07"), "Vriendenprijs / Tweede oogst");
+});
+
+test("de werkplaatsen, de factieacties en de markt hebben een eigen tekst en een plek op het bord", () => {
+  const { staat } = Partij.nieuw(motor, { zaad: "nieuw", families: ["FB-01", "FB-02", "FB-03"] });
+  const speler = "FB-01";
+  const tegel = "IN-scheepswerf-l1";
+  const werf: Extract<Zet, { soort: "scheepswerf" }> = { soort: "scheepswerf", speler, vloot: "nieuw", vak: null, koop: ["2-1"], terug: [] };
+  const verwacht: [Zet, string, string[]][] = [
+    [{ soort: "koeriersdienst", speler }, "Koeriersdienst: trek 1 invloedskaart", ["werkplaats:koeriersdienst"]],
+    [{ soort: "speculeer", speler, aantal: 1 }, "Marktspeculant: verkoop 1 materiaal aan de pot voor 3 geld", ["pot"]],
+    [{ soort: "speculeer", speler, aantal: 2 }, "Marktspeculant: verkoop 2 materialen aan de pot voor 6 geld", ["pot"]],
+    [{ soort: "markt", speler }, "Koop 1 materiaal van de pot voor 2 geld, omdat het marktdag is", ["pot"]],
+    [{ soort: "gilde-herstel", speler, tegel, bron: "reparatie" }, "Reparatie: herstel Scheepswerf L1 en gebruik hem meteen", [tegel]],
+    [{ soort: "gilde-herstel", speler, tegel, bron: "FA-technisch-gilde" }, "Noodreparatie: herstel Scheepswerf L1 en gebruik hem meteen", [tegel]],
+    [{ soort: "versnelde-bouw", speler, tegel }, "Versnelde Bouw: koop Scheepswerf L1 en gebruik hem meteen", [tegel]],
+    [{ soort: "brownout", speler, tegel }, "Gerichte Brownout: niemand gebruikt Scheepswerf L1 in deze biedfase", [tegel]],
+    [{ soort: "prowess", speler, kaart: "OK-de-tinkerer" }, "Technological Prowess: neem De Tinkerer zonder te betalen", ["OK-de-tinkerer"]],
+    [{ ...werf, werkplaats: "vashti-fabriek" }, "Vashti Fabriek: 1× 2-1 nieuw, naar nieuwe vloot bij de basis", ["werkplaats:vashti-fabriek"]],
+    [{ ...werf, werkplaats: "tinkerwerkplaats" }, "Scheepswerf, in de Tinkerwerkplaats: 1× 2-1 nieuw, naar nieuwe vloot bij de basis", [tegel]],
+    [{ soort: "p-tegel", speler, tegel, werkplaats: "tinkerwerkplaats" }, "Gebruik Scheepswerf L1 in de Tinkerwerkplaats", [tegel]],
+  ];
+  for (const [zet, tekst, plek] of verwacht) assert.deepEqual([zettekst(inhoud, staat, zet), plekken(inhoud, zet)], [tekst, plek]);
+  assert.equal(keuzetekst(inhoud, staat, "familiebord"), "Ja, gebruik je familiebord");
+  assert.deepEqual(["reparatie", "corporatiekaart", "verkenningsmissie-2"].map(actienaam), ["Reparatie", "een Corporatiekaart plaatsen", "Verkenningsmissie (2)"]);
 });

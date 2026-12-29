@@ -29,7 +29,7 @@ i, em { font-style: normal; }
 .leeg { color: var(--stil); font-size: 12px; }
 .label, .kop { font-size: 12px; line-height: 17px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--koper-licht); }
 .kop { display: flex; justify-content: space-between; margin-bottom: 4px; }
-.kop-rechts { letter-spacing: 0; text-transform: none; font-weight: 500; color: var(--stil); }
+.kop-rechts { letter-spacing: 0; text-transform: none; font-weight: 500; color: var(--stil); } .kop-rechts button { font: inherit; color: var(--zacht); text-decoration: underline dotted; } .kop-rechts button.kan { outline: 0; color: #fde68a; }
 .kader { border: 1px solid color-mix(in srgb, var(--k, var(--koper)) 62%, #f6dca8); box-shadow: 0 0 0 1px #171008, var(--binnen), 0 4px 12px rgba(0, 0, 0, .55), 0 0 12px color-mix(in srgb, var(--k, transparent) 45%, transparent); }
 .kan { outline: 1px solid var(--koper-licht); outline-offset: 0; }
 .goud { background: var(--goud); color: #2b1d04; font-weight: 700; font-size: 16px; text-align: center; border: 1px solid #7d5a12; border-radius: 10px; padding: 9px 18px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 3px 10px rgba(0, 0, 0, .5); }
@@ -216,7 +216,7 @@ i, em { font-style: normal; }
 .goudfiche { background: radial-gradient(circle at 32% 26%, #fff0b8 0%, #e0b54a 55%, #8a6614 100%); color: #3a2903; text-shadow: none; }
 .grijs { background: radial-gradient(circle at 32% 26%, #dfe7ee, #7f8e9c 55%, #3a4654); } .fiche.groen { background: radial-gradient(circle at 32% 26%, #a5ecbd, #2c8a56 55%, #12452a); }
 .roze { background: radial-gradient(circle at 32% 26%, #ffb7d8, #a83b76 55%, #521a38); } .blauw { background: radial-gradient(circle at 32% 26%, #b5e6fb, #1c86ae 55%, #0c4660); }
-.eenmalig { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(95, 212, 255, .45); background: rgba(95, 212, 255, .11); color: #8fdcf7; font: 600 12.5px/16px Barlow, sans-serif; } .eenmalig span { min-width: 0; } .eenmalig i { flex: none; padding: 0 6px; border-radius: 4px; background: #059669; color: #fff; font-size: 10px; font-weight: 700; } .eenmalig .volgt { background: rgba(255, 255, 255, .12); color: var(--zacht); } .eenmalig.op { color: var(--stil); } .op span { text-decoration: line-through; } .op i { background: none; }
+.eenmalig { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(95, 212, 255, .45); background: rgba(95, 212, 255, .11); color: #8fdcf7; font: 600 12.5px/16px Barlow, sans-serif; } .eenmalig span { min-width: 0; } .eenmalig i { flex: none; padding: 0 6px; border-radius: 4px; background: #059669; color: #fff; font-size: 10px; font-weight: 700; } .eenmalig.op { color: var(--stil); } .op span { text-decoration: line-through; } .op i { background: none; }
 .sporen { display: flex; flex-direction: column; gap: 8px; }
 .spoor { display: flex; align-items: center; gap: 4px; } .spoor b { width: 18px; font-size: 14px; font-weight: 800; color: color-mix(in srgb, var(--k) 45%, #fff); }
 .spoor i { flex: 1; max-width: 26px; height: 28px; display: grid; place-items: center; clip-path: polygon(50% 0, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%); background: rgba(255, 255, 255, .09); color: var(--stil); font: 800 12px "Barlow Semi Condensed"; }

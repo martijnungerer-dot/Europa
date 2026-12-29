@@ -5,9 +5,7 @@ import { Icoon, kleur } from "./Deel.tsx";
 export const NOG_NIET = [
   "Magistraat Corwin",
   "Ruilen op een Safe Haven",
-  "Het koopeffect van zeven personages en een deel van de factie-acties; die staan in het logboek als \"voert de motor nog niet uit\"",
-  "Het effect van 12 van de 38 eventkaarten; de kaart komt wel langs en legt geld in de pot",
-  "De eenmalige actie van je huis, behalve die van Huis Marek",
+  "Herstructurering, een van de vier acties van Het Technisch Gilde",
   "Art voor de overige personages, vier tegels en de hemellichamen",
 ];
 

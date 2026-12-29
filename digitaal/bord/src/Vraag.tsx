@@ -55,7 +55,10 @@ export function Vraag() {
     const tegel = inhoud.tegels.get(keuze);
     if (vraag.soort === "pot-bouwt") return tegel ? `${potprijs(tafel, tegel.level)} geld uit de pot` : null;
     if (vraag.soort !== "aanschaf" && vraag.soort !== "bouwploeg") return null;
-    return tegel ? `${tegelprijs(tafel, keuze)} geld en ${tegel.aanschafMaterialen} mat.` : null;
+    if (!tegel) return null;
+    // Huis Halden: kun je de tegel anders niet betalen, dan gaat het familiebord vanzelf mee (§4).
+    const viaBord = zicht.families[vraag.speler]!.geld < tegelprijs(tafel, keuze);
+    return `${tegelprijs(tafel, keuze)} geld en ${tegel.aanschafMaterialen} mat.${viaBord ? " Gebruikt je familiebord: 2 geld korting" : ""}`;
   };
   return (
     <div className={opGrid ? "vraag opgrid" : "vraag"} role="dialog" aria-label="Keuze">
