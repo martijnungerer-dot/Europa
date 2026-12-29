@@ -46,7 +46,7 @@ create table public.partijen (
 create table public.stoelen (
   partij uuid not null references public.partijen (id) on delete cascade,
   plaats smallint not null check (plaats between 0 and 4),
-  familie text not null check (familie ~ '^FB-[0-9]{2}$'),
+  familie text not null check (familie in ('FB-01', 'FB-02', 'FB-03', 'FB-04', 'FB-05')), -- de id's uit data/familieborden.csv
   soort text not null default 'mens' check (soort in ('mens', 'ai')),
   speler uuid references public.spelers (id) on delete set null,
   ai_naam text,
@@ -258,6 +258,9 @@ language plpgsql security definer set search_path = '' as $$
 begin
   perform 1 from public.partijen where id = p_partij and status = 'open' for update;
   if not found then raise exception 'De partij is al begonnen'; end if;
+  if exists (select 1 from public.partijen where id = p_partij and maker = auth.uid()) then
+    raise exception 'Jij hebt deze partij gemaakt: stop de partij als je niet meedoet';
+  end if;
   delete from public.stoelen where partij = p_partij and speler = auth.uid();
 end $$;
 

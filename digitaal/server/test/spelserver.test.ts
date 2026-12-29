@@ -3,6 +3,7 @@ import { after, before, test } from "node:test";
 import { type MogelijkeZet, Motor, Partij, type Staat } from "../../motor/src/index.ts";
 import { laadVanSchijf } from "../../motor/src/schijf.ts";
 import { Toeval } from "../../motor/src/toeval.ts";
+import { aanZet, zichten } from "../src/spelserver.ts";
 import { begin, type Omgeving } from "./omgeving.ts";
 
 const motor = new Motor(laadVanSchijf());
@@ -26,7 +27,7 @@ async function tafel(naam: string): Promise<{ partij: string; spelers: Record<st
 const kijk = async (partij: string, wie: Account): Promise<Zicht> =>
   (await o.als<Zicht & Record<string, unknown>>(wie.id, "select stand, zicht, zetten, kan_terug from public.zichten where partij = $1", [partij]))[0]!;
 const volleStaat = async (partij: string): Promise<Staat> =>
-  (await o.beheer.query("select staat from geheim.standen where partij = $1", [partij])).rows[0].staat;
+  JSON.parse((await o.beheer.query("select staat from geheim.standen where partij = $1", [partij])).rows[0].staat.json);
 const wieIsAanZet = async (partij: string, wie: Account): Promise<string> =>
   (await o.als<{ aan_zet: string }>(wie.id, "select aan_zet from public.partijen where id = $1", [partij]))[0]!.aan_zet;
 
@@ -103,9 +104,30 @@ test("een hele partij: geheimen blijven geheim, terugnemen werkt en de opslag kl
 
   const opslag = (await o.beheer.query("select public.server_opslag($1) as uit", [partij])).rows[0].uit;
   const nagespeeld = Partij.laad(motor, opslag);
-  assert.deepEqual(JSON.parse(JSON.stringify(nagespeeld.staat)), await volleStaat(partij));
+  assert.equal(JSON.stringify(await volleStaat(partij)), JSON.stringify(nagespeeld.staat), "de database laat de volgorde in de staat met rust");
   const regels = await o.als<{ tekst: string }>(spelers["FB-04"]!.id, "select tekst from public.gebeurtenissen where partij = $1 order by nr", [partij]);
   assert.deepEqual(regels.map((r) => r.tekst), nagespeeld.logboek.map((g) => g.tekst), "na afloop is het hele logboek open");
+});
+
+test("terugnemen kan alleen wie zelf aan de beurt is, ook als een ander een vraag krijgt", () => {
+  const toeval = new Toeval(Toeval.begin("vraag"));
+  let gezien = 0;
+  for (let nr = 0; gezien < 5; nr++) {
+    assert.ok(nr < 40, "er moet een vraag aan een andere familie voorkomen");
+    let { staat } = motor.nieuwSpel({ zaad: `vraag-${nr}`, families: FAMILIES });
+    for (let nu = aanZet(staat); nu; nu = aanZet(staat)) {
+      if (staat.beurt && staat.beurt.speler !== nu) {
+        gezien++;
+        const uit = zichten(motor, staat, [staat]) as Record<string, { kan_terug: boolean }>;
+        assert.deepEqual(FAMILIES.map((f) => uit[f]!.kan_terug), [false, false, false]);
+      }
+      const mag = motor.zetten(staat).filter((z) => z.reden === null);
+      const soorten = [...new Set(mag.map((z) => z.zet.soort))];
+      const soort = soorten[toeval.getal(soorten.length)];
+      const keuze = mag.filter((z) => z.zet.soort === soort);
+      staat = motor.doe(staat, keuze[toeval.getal(keuze.length)]!.zet).staat;
+    }
+  }
 });
 
 test("een partij van een oudere versie van de regels wordt geweigerd", async () => {

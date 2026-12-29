@@ -100,7 +100,7 @@ Op het echte Supabase gecontroleerd op 29-12-2026, met vier proefaccounts: inlog
 |---|---|---|
 | 1 | Supabase-account koppelen aan Claude (gedaan) | Martijn |
 | 2 | Project in Frankfurt (gedaan), `schema.sql` erin (gedaan), zelf aanmelden uit, openbare seintjes uit | Martijn, in het dashboard |
-| 3 | Spelserver op Supabase (gedaan, met de motor van `main`); opnieuw zetten na het samenvoegen van PR 81 | Claude |
+| 3 | Spelserver op Supabase (gedaan, met de oude motor); opnieuw zetten nu PR 81 op `main` staat, samen met `wijzigingen/` | Claude |
 | 4 | Inlogscherm en wachtkamer op het bord | Claude, samen met het werk aan het bord |
 | 5 | Accounts voor de medespelers | Martijn |
 

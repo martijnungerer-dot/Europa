@@ -49,9 +49,11 @@ set role authenticated;
 select proef.als('anna');
 select (public.maak_partij('Eerste test', 3, 'FB-01')).id as partij \gset
 select code from public.partijen where id = :'partij' \gset
+select proef.weigert('wie de partij maakte, kan er niet uit stappen', format($$select public.verlaat_partij(%L)$$, :'partij'), 'stop de partij');
 select proef.als('bram');
 select proef.klopt('een vreemde ziet de partij niet', (select count(*) = 0 from public.partijen));
 select proef.klopt('met de code zie je welke familie bezet is', (select bezet = '{FB-01}' from public.bekijk_code(:'code')));
+select proef.weigert('een familie die niet bestaat', format($$select public.neem_plaats(%L, 'FB-99')$$, :'code'), 'familie_check');
 select proef.weigert('een familie die al gekozen is', format($$select public.neem_plaats(%L, 'FB-01')$$, :'code'), 'al gekozen');
 select public.neem_plaats(lower(:'code'), 'FB-02');
 select proef.weigert('twee stoelen voor één speler', format($$select public.neem_plaats(%L, 'FB-03')$$, :'code'), 'al in deze partij');
