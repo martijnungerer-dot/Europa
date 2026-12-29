@@ -22,7 +22,7 @@ Een partij is een zaad en een lijst zetten. `logregels` speelt die na in de rege
 
 ## Ruimte in Airtable
 
-Een partij met vier families is ongeveer 300 rijen en 30 verzoeken (gemeten met willekeurige zetten; echte spelers kunnen afwijken). Volgens [Airtable](https://support.airtable.com/articles/2277136852-airtable-plans-overview) (28-12-2026) kan een gratis base 1.000 rijen bevatten, dus ongeveer drie partijen, en een gratis werkruimte 1.000 API-aanroepen per maand. Met het Team-abonnement zijn dat 50.000 rijen en 100.000 aanroepen. Daarom heeft het logboek een eigen base: zo loopt de base met de taken nooit vol.
+Een partij met vier families is ongeveer 430 rijen en 45 verzoeken (gemeten met willekeurige zetten; echte spelers kunnen afwijken). Volgens [Airtable](https://support.airtable.com/articles/2277136852-airtable-plans-overview) (28-12-2026) kan een gratis base 1.000 rijen bevatten, dus ongeveer twee partijen, en een gratis werkruimte 1.000 API-aanroepen per maand. Met het Team-abonnement zijn dat 50.000 rijen en 100.000 aanroepen. Daarom heeft het logboek een eigen base: zo loopt de base met de taken nooit vol.
 
 ## Nog te doen
 

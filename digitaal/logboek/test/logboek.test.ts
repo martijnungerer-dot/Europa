@@ -15,6 +15,12 @@ function speel(zaad: string, families = ["FB-01", "FB-02", "FB-04", "FB-05"], ze
   for (let i = 0; i < zetten && partij.staat.fase !== "einde"; i++) partij.doe(kies(partij.staat));
   return partij;
 }
+/** Tot de eerste beurt: iedereen koos zijn invloedskaarten en zijn plek. */
+function totBeurt(zaad: string): Partij {
+  let partij = speel(zaad, undefined, 0);
+  for (let n = 1; !partij.staat.beurt; n++) partij = speel(zaad, undefined, n);
+  return partij;
+}
 const boek = (partij: Partij, naam = "proef") => logregels(motor, partij.opslaan(), naam, DATUM);
 
 test("elke zet staat in het logboek, behalve een beurt die alleen maar eindigt", () => {
@@ -45,18 +51,19 @@ test("de uitslag klopt met de eindstand, en een gestopte partij heeft geen winna
 });
 
 test("een beurt zonder actie heet passen, en een teruggenomen actie staat er niet in", () => {
-  const partij = speel("a", undefined, 5);
+  const partij = totBeurt("a");
   const speler = partij.staat.beurt!.speler;
   const zet = motor.zetten(partij.staat).find((z) => !z.reden && z.zet.soort === "publieke-werken")!.zet;
+  const vooraf = partij.opslaan().zetten.length;
   partij.doe(zet);
   partij.maakOngedaan();
   partij.doe({ soort: "beeindig-beurt", speler });
   const { acties } = boek(partij);
-  assert.deepEqual(acties.slice(5).map((a) => a.Soort), ["Passen"]);
+  assert.deepEqual(acties.slice(vooraf).map((a) => a.Soort), ["Passen"]);
 });
 
 test("een actie noemt het onderdeel uit data/ en wat het de familie kostte", () => {
-  const partij = speel("a", undefined, 5);
+  const partij = totBeurt("a");
   const familie = partij.staat.beurt!.speler;
   const factie = motor.inhoud.facties[0]!;
   const geld = partij.staat.families[familie]!.geld;

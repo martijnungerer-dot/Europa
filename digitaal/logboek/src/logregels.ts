@@ -28,6 +28,15 @@ export const SOORTNAAM: Record<Zet["soort"], string> = {
   verkenningsmissie: "Verkenningsmissie",
   incentive: "Incentive",
   arbeid: "Wet gebruiken",
+  invloedskaart: "Invloedskaart",
+  koeriersdienst: "Werkplaats",
+  handel: "Ruilen op een Safe Haven",
+  speculeer: "Ruilen met de pot",
+  markt: "Ruilen met de pot",
+  "gilde-herstel": "Tegel herstellen",
+  "versnelde-bouw": "Tegel kopen",
+  brownout: "Factieactie",
+  prowess: "Factieactie",
   "beeindig-beurt": "Beurt klaar",
   antwoord: "Keuze",
 };
@@ -146,7 +155,7 @@ function rij(motor: Motor, naam: string, nr: number, zet: Zet, voor: Staat, na: 
 function onderdelen({ inhoud }: Motor, zet: Zet, voor: Staat): string[] {
   const gevonden = new Set<string>();
   const bekend = (id: string) =>
-    inhoud.ontwikkelingskaarten.has(id) || inhoud.tegels.has(id) || inhoud.techniek.has(id) || inhoud.hemellichamen.has(id) || inhoud.events.has(id) || inhoud.facties.some((f) => f.id === id);
+    inhoud.ontwikkelingskaarten.has(id) || inhoud.tegels.has(id) || inhoud.techniek.has(id) || inhoud.hemellichamen.has(id) || inhoud.events.has(id) || inhoud.invloedskaarten.has(id) || inhoud.invloedseffecten.has(id) || inhoud.facties.some((f) => f.id === id);
   const zoek = (waarde: unknown, veld = ""): void => {
     if (typeof waarde === "string" && bekend(waarde)) gevonden.add(waarde);
     else if ((veld === "vak" || (veld === "doel" && zet.soort !== "incentive")) && typeof waarde === "number") {
