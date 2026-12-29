@@ -48,7 +48,7 @@ Open pull requests:
 
 Open:
 
-- Aantal kaarten op de ontwikkelingslijn (nu 9) en welke plekken korting geven.
+- Nog te verwerken in regels, motor en bord: 6 open ontwikkelingskaarten in plaats van 9, met korting op de laatste 3 (besluit Martijn, 29-12-2026).
 - Indeling van het digitale bord.
 - Vanaf welk moment het voordeel van de Corporatie geldt (voorlopige keuze van Claude, zie de motor-README).
 - Eventdeck, hemellichamen en familieborden meten in playtest en simulatie.
