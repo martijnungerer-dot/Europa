@@ -2,7 +2,7 @@ import { HANDLIMIET, TOP } from "../../motor/src/tafel.ts";
 import { achter, huisbeeld } from "./beelden.ts";
 import { CATEGORIE, HUIS, inhoud, rijen, SPOORKLEUR } from "./spel.ts";
 import { Icoon, kanHier, kleur, useBlad } from "./Deel.tsx";
-import { fichenaam, huis, SPOORNAAM } from "./teksten.ts";
+import { fichenaam, huis, invloedskaartnaam, middeltekst, SPOORNAAM } from "./teksten.ts";
 
 const SPOREN = ["G", "T", "D", "I"] as const;
 /** De eenmalige actie van elk huis in een paar woorden; de hele tekst staat in data/familieborden.csv. */
@@ -98,8 +98,14 @@ export function Huisbalk() {
   const gebruikt = f.gebruikt.includes("familiebord");
   const eenmaligKan = zetten.some((z) => !z.reden && z.zet.soort === "snelheid" && z.zet.bron === "familiebord");
   const extra = kan.has("huis");
-  // De motor kent van de eenmalige acties alleen die van Huis Marek.
-  const werkt = inhoud.families.find((x) => x.id === id)!.snelheid;
+  // Als middel kan elke kaart altijd; de gouden rand is voor een effect dat nu kan.
+  const speelbaar = new Set(zetten.flatMap(({ zet, reden }) => (zet.soort === "invloedskaart" && zet.gebruik !== "middel" && !reden ? [zet.kaart] : [])));
+  const klaar = zicht.beurt?.speler === id ? zicht.beurt.klaar.map((k) => k.kaart) : [];
+  const hand = f.invloedskaarten.filter((x) => x !== null).map((kaart) => {
+    const plek = klaar.indexOf(kaart);
+    if (plek >= 0) klaar.splice(plek, 1);
+    return { id: kaart, ligtKlaar: plek >= 0 };
+  });
   return (
     <footer className="balk" style={kleur(k)}>
       <button className="balkhuis" onClick={() => open(`familie:${id}`)} title="Open je familiebord">
@@ -113,18 +119,21 @@ export function Huisbalk() {
         <Middelen id={id} />
         <button className={`eenmalig ${extra ? "kan" : ""} ${gebruikt && !extra ? "op" : ""}`} title={rijen.families[id]!.eenmalig_effect} onClick={() => open(extra ? "huis" : `familie:${id}`)}>
           <span>{extra && !eenmaligKan ? "Extra's van je huis" : `Eenmalig: ${EENMALIG[id]}`}</span>
-          <i className={extra || werkt ? "" : "volgt"}>{extra ? "Kan nu" : gebruikt ? "Gebruikt" : werkt ? "Actief" : "Volgt"}</i>
+          <i>{extra ? "Kan nu" : gebruikt ? "Gebruikt" : "Actief"}</i>
         </button>
       </div>
       <div className="vak vak-sporen"><Sporen id={id} /></div>
       <div className="vak vak-hand">
-        <span className="vakkop"><span className="kolomkop">Hand · invloedskaarten</span><small>{f.invloedskaarten} van {HANDLIMIET}</small></span>
+        <span className="vakkop"><span className="kolomkop">Hand · invloedskaarten</span><small>{hand.length} van {HANDLIMIET}</small></span>
         <div className="hand">
-          {Array.from({ length: f.invloedskaarten }, (_, i) => (
-            <button key={i} style={{ left: `min(${i * 122}px, calc((100% - 116px) * ${i / Math.max(1, f.invloedskaarten - 1)}))`, zIndex: i }} onClick={() => open("invloedskaart")}>
-              <b><Icoon naam="invloed" maat={11} /> Invloedskaart</b><span /><small>Werkt nog niet in het speelbare bord</small>
-            </button>
-          ))}
+          {hand.map(({ id: kaart, ligtKlaar }, i) => {
+            const { bord, grid } = inhoud.invloedskaarten.get(kaart)!;
+            return (
+              <button key={i} className={speelbaar.has(kaart) ? "kan" : ""} style={{ left: `min(${i * 122}px, calc((100% - 116px) * ${i / Math.max(1, hand.length - 1)}))`, zIndex: i }} onClick={() => open(kaart)} title={`Invloedskaart: ${invloedskaartnaam(inhoud, kaart)}`}>
+                <b><Icoon naam="invloed" maat={11} /> {ligtKlaar ? "Ligt klaar" : middeltekst(inhoud, kaart)}</b><span /><small>{inhoud.invloedseffecten.get(bord)!.naam}</small><small>{inhoud.invloedseffecten.get(grid)!.naam}</small>
+              </button>
+            );
+          })}
         </div>
       </div>
       <div className="vak vak-eigen">

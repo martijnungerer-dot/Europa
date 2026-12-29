@@ -1,13 +1,13 @@
 import { laagVan } from "./grid.ts";
+import { kaartmoment } from "./invloedskaarten.ts";
 import type { Afhandeling, StapVan, Stem, Variant } from "./staat.ts";
-import { GENERATIES, type Tafel } from "./tafel.ts";
+import { BORD, GENERATIES, type Tafel } from "./tafel.ts";
 import { som } from "./techniek.ts";
 import { WETTEN, wetkaart, type Variantnaam } from "./wetkaarten.ts";
 
 const RAAD = "FA-kolonistenraad";
 const AANTAL = 5;
 const NIET = "niet";
-const BORD = "familiebord";
 const LEGITIMITEIT = 3;
 const VP = { voor: 2, grootste: 1, raad: 2 };
 const VARIANTEN = [0, 1, 2] as const;
@@ -203,7 +203,7 @@ export const WETSTAPPEN: { [D in Wetstap]: Afhandeling<StapVan<D>> } = {
       const speler = wachtend[0];
       if (!speler) return tafel.eerst({ doe: "stemmen-open", stemmen });
       const wet = wetkaart(tafel.staat.wetten.agenda[0]!);
-      const { invloed, legitimiteit, gebruikt } = tafel.familie(speler);
+      const { invloed, legitimiteit } = tafel.familie(speler);
       const verder = (deel: Partial<Stem>) => tafel.eerst({ doe: "stem", wachtend, stemmen, nu: { ...nu, ...deel } });
       const geheim = true;
       if (nu.variant === undefined) return { speler, tekst: `${wet.naam}: op welke variant stem je?`, opties: VARIANTEN.map((variant) => ({ variant })), geheim };
@@ -216,7 +216,7 @@ export const WETSTAPPEN: { [D in Wetstap]: Afhandeling<StapVan<D>> } = {
         return { speler, tekst: "Hoeveel legitimiteit leg je erbij? Elk token telt als 3, en je bent ze kwijt", opties: reeks(legitimiteit).map((n) => ({ legitimiteit: n })), geheim };
       }
       if (nu.bord === undefined) {
-        const kan = tafel.inhoud.families.find((f) => f.id === speler)!.stemkracht && !gebruikt.includes(BORD);
+        const kan = tafel.bordOver(speler, "stemkracht");
         if (!kan) return verder({ bord: false });
         return { speler, tekst: "Gebruik je het effect van je familiebord voor 1 extra stemkracht? Dat kan één keer per spel", opties: [NIET, BORD], geheim };
       }
@@ -239,7 +239,7 @@ export const WETSTAPPEN: { [D in Wetstap]: Afhandeling<StapVan<D>> } = {
         if (stem.bord) familie.gebruikt.push(BORD);
         tafel.meld("stem", `${tafel.huis(speler)} stemt met ${kracht(tafel, speler, stem)} stemkracht op ${wet.varianten[stem.variant].naam}`, speler);
       }
-      tafel.eerst({ doe: "vetorecht", wachtend: beurtvolgorde, stemmen, minder: [0, 0, 0] });
+      tafel.eerst(kaartmoment("stemmen", beurtvolgorde), { doe: "vetorecht", wachtend: beurtvolgorde, stemmen, minder: [0, 0, 0] });
     },
   },
   /** Juridisch Vetorecht van het Hooggerechtshof werkt na het onthullen (Bijlage A). */

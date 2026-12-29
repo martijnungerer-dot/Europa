@@ -1,10 +1,11 @@
+import { Fragment } from "react";
 import { barometerdrempel, koopprijs } from "../../motor/src/biedfase.ts";
 import { Tafel } from "../../motor/src/tafel.ts";
 import { tegelprijs } from "../../motor/src/wetten.ts";
 import { achter, beeld, huisbeeld } from "./beelden.ts";
 import { CATEGORIE, FACTIE, HUIS, inhoud, SPOORKLEUR } from "./spel.ts";
 import { Icoon, kanHier, Merk, kleur, Kop, useBlad } from "./Deel.tsx";
-import { factienaam, huis, voorbijeEvents } from "./teksten.ts";
+import { factienaam, huis, voorbijeEvents, WERKPLAATS } from "./teksten.ts";
 
 const kort = (wie: string) => huis(inhoud, wie).replace("Huis ", "");
 
@@ -132,7 +133,7 @@ export function Kolonie() {
         </section>
 
         <section className="infra">
-          <Kop tint="groen" rechts={losOpBord(zicht)}>Infrastructuur · 4 lagen (L1–L4)</Kop>
+          <Kop tint="groen" rechts={<LosOpBord />}>Infrastructuur · 4 lagen (L1–L4)</Kop>
           <div className="lagen">
             {[1, 2, 3, 4].map((level) => (
               <div key={level} className={`laag diep-${level}`}>
@@ -151,6 +152,8 @@ export function Kolonie() {
                             <b>{tegel.naam}</b>
                             <Merk plek={id} />
                             {personage && <i className="ligt">{inhoud.ontwikkelingskaarten.get(personage.kaart)!.naam}</i>}
+                            {zicht.werkplaatsen.some((w) => w.soort === "tinkerwerkplaats" && w.tegel === id) && <i className="ligt">Tinkerwerkplaats</i>}
+                            {zicht.brownout.includes(id) && <i className="ligt">Brownout</i>}
                             {(zicht.bezet[id] ?? []).map((wie, i) => <i key={i} className="stip" style={{ background: HUIS[wie]!.kleur }} title={`Gebruikt door ${huis(inhoud, wie)}`} />)}
                           </span>
                           <span className="prijs">{gebouwd ? (actief ? "✓" : "ondergelopen") : `${tegelprijs(tafel, id)}G ${tegel.aanschafMaterialen}M`}</span>
@@ -167,9 +170,16 @@ export function Kolonie() {
   );
 }
 
-function losOpBord(zicht: ReturnType<typeof useBlad>["zicht"]): string {
-  const los = zicht.opBord.filter((p) => !inhoud.tegels.has(p.plek));
-  return los.map((p) => `Op het bord: ${inhoud.ontwikkelingskaarten.get(p.kaart)!.naam}`).join(" · ");
+/** Personages en werkplaatsen die op het bord liggen, maar niet op een tegel. */
+function LosOpBord() {
+  const { zicht, zetten, open } = useBlad();
+  const kan = kanHier(zetten);
+  const los = [
+    ...zicht.opBord.filter((p) => !inhoud.tegels.has(p.plek)).map((p) => [p.kaart, inhoud.ontwikkelingskaarten.get(p.kaart)!.naam] as const),
+    ...zicht.werkplaatsen.filter((w) => w.soort !== "tinkerwerkplaats").map((w) => [`werkplaats:${w.soort}`, WERKPLAATS[w.soort].naam] as const),
+  ];
+  if (los.length === 0) return null;
+  return <>Op het bord: {los.map(([sleutel, naam], i) => <Fragment key={sleutel}>{i > 0 && " · "}<button className={kan.has(sleutel) ? "kan" : ""} onClick={() => open(sleutel)}>{naam}</button></Fragment>)}</>;
 }
 
 export function voorwaarde(eis: Partial<Record<string, number>>): string {

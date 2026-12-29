@@ -34,9 +34,14 @@ De indeling is die van het goedgekeurde bord: plekken en maten komen uit `ontwer
 - klik je op je vloot, dan kies je in de groene balk welke schepen meevliegen en met `Tussenstop` waar je onderweg schepen achterlaat of oppikt; een `2` in een vakje is de marker van Havenrechten;
 - een schildje in een vakje is een verdedigingswerk; klik het vakje aan om er een te plaatsen. Fiches en werken die je bewaart, liggen in de stapel Engine, en van een ander zie je alleen het aantal;
 - een cijfer bij een vloot is het aantal schepen; vloten in de basis liggen naast de Dokring;
+- ligt je vloot met die van een ander op een Safe Haven, klik dan het vakje aan om een ruil voor te stellen; de ander beslist daarna zelf;
 - een gouden rand laat zien wat je nu kunt doen.
 
-De wetagenda en de aangenomen wetten komen uit de motor. In de smalle kolom staan ze ingekort (`KORT` in `src/Wetten.tsx`); klik een wet aan voor de volledige tekst. Van invloedskaarten zie je alleen het aantal.
+De wetagenda en de aangenomen wetten komen uit de motor. In de smalle kolom staan ze ingekort (`KORT` in `src/Wetten.tsx`); klik een wet aan voor de volledige tekst.
+
+Je invloedskaarten liggen in je huisbalk, met het middel en de twee effecten. Klik er een aan om hem te gebruiken. Sommige effecten leg je klaar voor je volgende actie; op de kaart staat dan `Ligt klaar`, en met dezelfde knop neem je hem terug. Effecten die buiten je beurt horen, vraagt het bord je zodra ze kunnen. Een gouden rand om een kaart betekent dat een van de effecten nu kan; als middel kan elke kaart altijd.
+
+Wat je bij de facties won, staat bovenaan bij `alles bekijken`. De acties zelf vind je op het onderdeel waar ze over gaan: een tegel, een kaart op de lijn of de pot. De Koeriersdienst en de Vashti Fabriek staan rechts in de kop van de infrastructuur, de Tinkerwerkplaats op de tegel ernaast.
 
 ## Logboek bewaren
 
@@ -44,9 +49,8 @@ In het logboek staat `Download alle acties`: een CSV met één rij per actie, vo
 
 ## Wat nog niet werkt
 
-- Alles wat de motor nog niet kan (zie zijn README), zoals invloedskaarten en ruilen op een Safe Haven. Het bord doet nooit alsof: een effect dat ontbreekt, staat in het logboek.
+- Alles wat de motor nog niet kan (zie zijn README), zoals Magistraat Corwin en Herstructurering. Het bord doet nooit alsof: een effect dat ontbreekt, staat in het logboek.
 - Art voor de personages die Martijn nog niet heeft gekozen, vier tegels en de hemellichamen. Daar staat een kleurverloop. De beelden die er zijn, staan in `ontwerp/digitaal-bord/kaartstijl/`.
-- De eenmalige acties van de huizen, behalve die van Huis Marek.
 - Op afstand spelen, computertegenstanders en een indeling voor telefoons. Het bord is bedoeld voor een scherm van minstens 1080 punten breed.
 
 De speler ziet deze lijst op het startscherm en in de Speelhulp (`NOG_NIET` in `src/Begin.tsx`).

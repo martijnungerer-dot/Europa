@@ -1,6 +1,6 @@
-import type { Inhoud, Voorwaarde } from "./inhoud.ts";
+import type { Bordeffect, Inhoud, Voorwaarde } from "./inhoud.ts";
 import { SPOREN, type Baat, type Spoor } from "./opbrengst.ts";
-import type { Familie, Gebeurtenis, Staat, Stap, Vraag } from "./staat.ts";
+import type { Familie, Gebeurtenis, Staat, Stap, Vraag, Werkplaats } from "./staat.ts";
 import { Toeval } from "./toeval.ts";
 
 export const RONDES = 5;
@@ -10,6 +10,9 @@ export const HANDLIMIET = 5;
 export const TOP: Record<Spoor, number> = { G: 9, T: 9, D: 10, I: 10 };
 
 export class Regelfout extends Error {}
+
+/** Zo staat het familiebord bij `gebruikt`, en zo heet het in een keuze. */
+export const BORD = "familiebord";
 
 /** De werktafel tijdens één zet: de nieuwe staat plus wat er gebeurde. */
 export class Tafel {
@@ -21,6 +24,8 @@ export class Tafel {
   vrijeTegel: string | null = null;
   /** Een tegel gebruiken kost nu geen P. */
   zonderP = false;
+  /** De activatie gebeurt in deze werkplaats, met haar eigen gebruik per biedfase en 1 geld korting. */
+  werkplaats: Werkplaats | null = null;
 
   constructor(staat: Staat, inhoud: Inhoud) {
     this.staat = staat;
@@ -92,6 +97,7 @@ export class Tafel {
         const { uit, aantal, verschillend } = baat;
         keuzes.push({ doe: "kies-token", speler, uit, aantal, ...(verschillend && { verschillend }) });
       } else if (baat.soort === "schip") keuzes.push({ doe: "schip", speler });
+      else if (baat.soort === "invloedskaarten") this.trekInvloedskaarten(speler, baat.aantal);
       else familie[baat.soort] += baat.aantal;
     }
     this.eerst(...keuzes);
@@ -102,7 +108,7 @@ export class Tafel {
   neem(speler: string, baten: readonly Baat[], naarPot: boolean, waarvoor: string): void {
     const familie = this.familie(speler);
     for (const baat of baten) {
-      if (baat.soort === "token" || baat.soort === "keuzetoken" || baat.soort === "schip") throw new Error("Dit verlies bestaat niet");
+      if (baat.soort === "token" || baat.soort === "keuzetoken" || baat.soort === "schip" || baat.soort === "invloedskaarten") throw new Error("Dit verlies bestaat niet");
       const echt = Math.min(familie[baat.soort], baat.aantal);
       familie[baat.soort] -= echt;
       if (naarPot && baat.soort === "geld") this.staat.pot += echt;
@@ -132,9 +138,41 @@ export class Tafel {
     return kaart;
   }
 
+  /** Is de trekstapel leeg, dan wordt de geschudde aflegstapel de nieuwe (§14). */
+  trekInvloedskaarten(speler: string, aantal: number): void {
+    const s = this.staat;
+    for (let i = 0; i < aantal; i++) {
+      if (s.invloedstapel.length === 0) {
+        s.invloedstapel = this.schud(s.invloedsafleg);
+        s.invloedsafleg = [];
+      }
+      const kaart = s.invloedstapel.shift();
+      if (!kaart) return this.meld("invloedskaart", "De invloedskaarten zijn op");
+      this.familie(speler).invloedskaarten.push(kaart);
+      this.onthuld = true;
+      this.fluister("invloedskaart", `Je trekt ${this.invloedskaart(kaart)}`, speler);
+    }
+  }
+
+  /** Een invloedskaart heeft geen eigen naam; de twee effecten samen zeggen welke het is. */
+  invloedskaart(id: string): string {
+    const { bord, grid } = this.inhoud.invloedskaarten.get(id)!;
+    return `${this.inhoud.invloedseffecten.get(bord)!.naam} / ${this.inhoud.invloedseffecten.get(grid)!.naam}`;
+  }
+
   /** Nieuwe kaarten komen op plek 1; alles schuift op (§14). */
   vulLijnAan(): void {
     while (this.staat.lijn.length < LIJN) this.staat.lijn.unshift(this.trekKaart());
+  }
+
+  /** Heeft deze familie dit eenmalige effect van haar bord nog (§4)? */
+  bordOver(speler: string, effect: Bordeffect): boolean {
+    return this.inhoud.families.find((f) => f.id === speler)!.eenmalig === effect && !this.familie(speler).gebruikt.includes(BORD);
+  }
+
+  gebruikBord(speler: string): void {
+    this.familie(speler).gebruikt.push(BORD);
+    this.meld("familiebord", `${this.huis(speler)} gebruikt het eenmalige effect van het familiebord`, speler);
   }
 
   actieveLevels(): number {

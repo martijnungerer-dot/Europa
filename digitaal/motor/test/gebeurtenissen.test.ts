@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Keuze, Staat } from "../src/staat.ts";
 import { eventeffect } from "../src/gebeurtenissen.ts";
-import { antwoord, begin, HALDEN, inhoud, LINDQVIST, motor, naarStatusfase, ORSINI, pas, SARRA } from "./hulp.ts";
+import { antwoord, begin, doe, HALDEN, inhoud, LINDQVIST, motor, naarStatusfase, ORSINI, pas, reden, SARRA, volgendeBeurt } from "./hulp.ts";
 
 const RIJ = [ORSINI, HALDEN, LINDQVIST, SARRA];
 
@@ -27,9 +27,9 @@ const schip = (id: string, waarden = [2, 2]) => ({ id, aanval: waarden[0]!, verd
 const legVloot = (s: Staat, id: string, eigenaar: string | null, vak: number | null, ...schepen: ReturnType<typeof schip>[]) =>
   s.vloten.push({ id, eigenaar, vak, aankomst: 0, tot: null, extra: false, schepen });
 
-test("§14: alleen Handelskonvooi, Handelsdag en Rijke ader kent de motor nog niet", () => {
+test("§14: de motor kent alle eventteksten", () => {
   const open = [...inhoud.events.values()].filter((e) => e.effecttekst && !e.plaatser && !eventeffect(e.effecttekst)).map((e) => e.naam);
-  assert.deepEqual(open, ["Handelskonvooi", "Handelsdag", "Rijke ader"]);
+  assert.deepEqual(open, []);
 });
 
 test("§14 De IJzeren Meteoriet, De Diepzeekoorts en De Aarde Eist Haar Deel: elke familie, geld naar de bank", () => {
@@ -217,4 +217,22 @@ test("§14 restkaart: Wervingsgolf laat de ontwikkelingslijn dan liggen", () => 
   s = naarStatusfase(s);
   while (s.vraag && s.vraag.soort !== "aanschaf") s = antwoord(s, s.vraag.opties[0]!);
   assert.ok(s.lijn.includes(plek8!), "de kaart op plek 8 schuift alleen door");
+});
+
+const markt = (speler: string) => ({ soort: "markt", speler }) as const;
+test("§14 Handelskonvooi en Handelsdag: iedere familie koopt in de volgende ronde één keer 1 materiaal voor 2 geld, zonder hoofdactie", () => {
+  let s = valt("EV1-08");
+  assert.equal(s.ronde, 2);
+  const [pot, wie] = [s.pot, s.beurt!.speler];
+  s = doe(s, markt(wie));
+  assert.deepEqual([s.families[wie]!.geld, s.families[wie]!.materialen, s.pot, s.beurt!.hoofdacties, s.families[wie]!.ruilacties], [18, 4, pot + 2, 1, 0]);
+  assert.match(reden(s, markt(wie))!, /één keer/);
+  s = volgendeBeurt(s);
+  assert.equal(reden(s, markt(s.beurt!.speler)), null);
+  while (s.ronde === 2) s = volgendeBeurt(s);
+  assert.match(reden(s, markt(s.beurt!.speler))!, /geen/);
+});
+
+test("§14 Rijke ader: 1 materiaal voor wie deze generatie een hemellichaam in laag 2 of 3 innam of ontdekte", () => {
+  assert.deepEqual(van(valt("EV3-07", (x) => (x.families[SARRA]!.hemelvondst = true)), "materialen"), [3, 3, 3, 4]);
 });

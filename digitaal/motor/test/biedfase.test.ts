@@ -20,7 +20,7 @@ test("§5 opzet: startmiddelen, startbonus van het familiebord, lijn van 9 en 5 
   assert.equal(s.families[ORSINI]!.geld, 22);
   assert.equal(s.families[HALDEN]!.materialen, 4);
   assert.equal(s.families[LINDQVIST]!.legitimiteit, 1);
-  assert.deepEqual([s.families[SARRA]!.invloed, s.families[SARRA]!.invloedskaarten], [1, 3]);
+  assert.deepEqual([s.families[SARRA]!.invloed, motor.nieuwSpel({ zaad: "sarra", families: [ORSINI, HALDEN, SARRA] }).staat.families[SARRA]!.invloedskaarten.length], [1, 1]);
   assert.deepEqual(s.families[HALDEN]!.sporen, { G: 0, T: 1, D: 1, I: 0 });
   assert.deepEqual([s.families[HALDEN]!.P, s.families[HALDEN]!.vasteP, s.pot], [2, 2, 0]);
   assert.equal(s.lijn.length, 9);
@@ -120,9 +120,9 @@ test("§14: een voorwaarde blokkeert kopen, maar niet afkopen", () => {
 
 test("een kaart waarvan de motor het effect niet kent, is niet te koop maar wel af te kopen", () => {
   const s = begin();
-  legLijn(s, 6, "OK-consul-baret");
-  assert.match(redenVan(s, { soort: "koop-kaart", kaart: "OK-consul-baret" })!, /effect/);
-  assert.equal(redenVan(s, { soort: "koop-af", kaart: "OK-consul-baret" }), null);
+  legLijn(s, 6, "OK-magistraat-corwin");
+  assert.match(redenVan(s, { soort: "koop-kaart", kaart: "OK-magistraat-corwin" })!, /effect/);
+  assert.equal(redenVan(s, { soort: "koop-af", kaart: "OK-magistraat-corwin" }), null);
 });
 
 test("§4: tokens naar keuze worden één voor één gevraagd, tot het maximum van een spoor", () => {
@@ -167,7 +167,7 @@ test("§9 Publieke Werken: 1 P voor 1 VP, 3 materialen en 3 minder onderhoud", (
 test("§12 ruilen: koersen, hooguit 3 conversies en 1 ruilactie per biedfase", () => {
   let s = begin();
   s.pot = 10;
-  s.families[ORSINI]!.invloed = 1;
+  Object.assign(s.families[ORSINI]!, { invloed: 1, gebruikt: ["familiebord"] });
   s = doe(s, { soort: "ruil", speler: ORSINI, conversies: ["materiaal-verkopen", "materiaal-kopen", "invloed-voor-geld"] });
   const f = s.families[ORSINI]!;
   assert.deepEqual([f.geld, f.materialen, f.invloed, s.pot], [22 + 2 - 3 + 2, 2, 0, 10 - 2 + 3 - 2]);

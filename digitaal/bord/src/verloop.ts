@@ -12,7 +12,6 @@ const MIDDELEN = [
   ["materialen", "mat."],
   ["invloed", "invloed"],
   ["legitimiteit", "legitimiteit"],
-  ["invloedskaarten", "invloedskaart"],
   ["P", "P"],
   ["vp", "VP"],
 ] as const;
@@ -162,6 +161,7 @@ export class Verloop {
     const [oud, nieuw] = [this.staat.families[zet.speler]!, staat.families[zet.speler]!];
     const verschillen = [
       ...MIDDELEN.map(([veld, naam]) => [nieuw[veld] - oud[veld], naam] as const),
+      [nieuw.invloedskaarten.length - oud.invloedskaarten.length, "invloedskaart"] as const,
       ...(["G", "T", "D", "I"] as const).map((spoor) => [nieuw.sporen[spoor] - oud.sporen[spoor], `${spoor}-spoor`] as const),
     ];
     return verschillen.flatMap(([n, naam]) => (n === 0 ? [] : [`${n > 0 ? "+" : "−"}${Math.abs(n)} ${naam}`])).join(" · ") || null;

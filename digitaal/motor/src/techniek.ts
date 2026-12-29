@@ -30,6 +30,10 @@ export interface Doorlopend {
   voorwaardekorting?: number;
   activeringskorting?: number;
   zonderRood?: number;
+  /** Crisismanager Dahl: als eerste aan de beurt in het Noodprotocol. */
+  eerstInNood?: number;
+  /** Monopolist Vance: ruilen zonder marge en zonder limiet op het aantal conversies. */
+  margevrij?: number;
   /** Signaalonderschepping: 1× per generatie gesloten biedingen bekijken. */
   afluisteren?: number;
   /** Juridisch Vetorecht: zoveel stemkracht minder voor één variant. */

@@ -49,7 +49,7 @@ export interface Event {
   plaatser: Baat[] | null;
 }
 
-export type Versnellerstap = "bouwploeg" | "havenrechten" | "loodsen" | "agendazetter";
+export type Versnellerstap = "bouwploeg" | "havenrechten" | "loodsen" | "agendazetter" | "achterkamer" | "reserveer" | "talentscout";
 
 export interface Versneller {
   naam: string;
@@ -75,15 +75,14 @@ export interface Missie {
   resultaat: "missie-tegel" | "missie-haven" | null;
 }
 
+export type Bordeffect = "ruil" | "aanschafkorting" | "snelheid" | "gelijke-stand" | "stemkracht";
 export interface Familiebord {
   id: string;
   naam: string;
   starttekst: string;
   startbonus: Baat[] | null;
-  /** Eén keer per spel +1 snelheid bij een gridactie. */
-  snelheid: boolean;
-  /** Eén keer per spel +1 stemkracht bij een wetstemming. */
-  stemkracht: boolean;
+  /** Wat het bord één keer per spel doet. */
+  eenmalig: Bordeffect | null;
 }
 
 export type Richting = "N" | "NO" | "O" | "ZO" | "Z" | "ZW" | "W" | "NW";
@@ -114,6 +113,8 @@ export interface Hemellichaam {
   /** Actieve hyperlanes als de kaart rechtop ligt. */
   lanes: Richting[];
   effecttekst: string;
+  /** Wat je op een Safe Haven met een ander mag ruilen; leeg bij de andere kaarten. */
+  ruil: string;
   /** Zit alleen in het deck als wet 11 rechts geldt (§19). */
   wet: boolean;
 }
@@ -121,6 +122,25 @@ export interface Hemellichaam {
 export interface Factie {
   id: string;
   naam: string;
+}
+
+/** Een invloedskaart: je gebruikt het middel, het bordeffect of het grideffect (§14). */
+export interface Invloedskaart {
+  id: string;
+  aantal: number;
+  middel: { soort: "geld" | "materialen" | "invloed"; aantal: number };
+  bord: string;
+  grid: string;
+}
+
+export interface Invloedseffect {
+  id: string;
+  naam: string;
+  plek: "bord" | "grid";
+  topeffect: boolean;
+  spelmoment: string;
+  voorwaarde: string;
+  tekst: string;
 }
 
 export interface Inhoud {
@@ -133,6 +153,8 @@ export interface Inhoud {
   facties: Factie[];
   families: Familiebord[];
   hemellichamen: Map<string, Hemellichaam>;
+  invloedskaarten: Map<string, Invloedskaart>;
+  invloedseffecten: Map<string, Invloedseffect>;
 }
 
 export const BESTANDEN = [
@@ -144,6 +166,8 @@ export const BESTANDEN = [
   "facties.csv",
   "familieborden.csv",
   "hemellichamen.csv",
+  "invloedskaarten.csv",
+  "invloedseffecten.csv",
 ] as const;
 
 export function leesVoorwaarde(tekst: string): Voorwaarde {
@@ -238,12 +262,24 @@ function leesEvent(rij: Rij): Event {
   };
 }
 
+/** De eenmalige effecten van de familieborden (§4), letterlijk uit `data/`. */
+const BORDEFFECT: Record<string, Bordeffect> = {
+  "Eén keer per spel: doe een ruil met de pot zonder dat het je ruilactie van die biedfase kost.": "ruil",
+  "Eén keer per spel: 2 geld korting op een persoonlijke infrastructuuraanschaf in statusfase stap 7a.": "aanschafkorting",
+  "Eén keer per spel: één gridactie geeft je vloot +1 snelheid.": "snelheid",
+  "Eén keer per spel: win één gelijke stand bij de factieresolutie (na kaarteffecten, vóór de invloedsvergelijking).": "gelijke-stand",
+  "Eén keer per spel: +1 stemkracht bij één wetstemming.": "stemkracht",
+};
+
 /** Versnellers en resultaten die niet als opbrengst te lezen zijn, letterlijk uit `data/`. */
 const VERSNELLERSTAP: Record<string, Versnellerstap> = {
   "koop direct een infrastructuurtegel volgens de gewone regels": "bouwploeg",
   "leg een marker op een Safe Haven; komt daar deze generatie een vloot van een ander aan, dan krijg jij 2 geld van de bank": "havenrechten",
   "één van je vloten heeft deze generatie +1 snelheid": "loodsen",
   "+1 invloedontwikkelingstoken en +1 stemkracht bij de eerstvolgende wetstemming in deze generatie": "agendazetter",
+  "win deze generatie alle gelijke standen bij de factieresolutie": "achterkamer",
+  "reserveer 1 kaart van plek 4 t/m 9 van de ontwikkelingslijn; alleen jij mag deze kopen tot einde generatie, met 2 geld korting": "reserveer",
+  "bekijk de bovenste 3 kaarten van de ontwikkelingsstapel en leg ze terug in zelfgekozen volgorde": "talentscout",
 };
 const MISSIERESULTAAT: Record<string, "missie-tegel" | "missie-haven"> = {
   "De eerste bijdrager legt een P-tegel naar keuze op het bord, van hooguit level 3 en niet hoger dan de generatie. Geen tokens.": "missie-tegel",
@@ -292,6 +328,7 @@ function leesHemellichaam(rij: Rij): Hemellichaam {
     links: delen.flatMap(({ baat }) => baat ?? []),
     open: delen.filter(({ baat }) => !baat).map(({ tekst }) => tekst),
     bonus,
+    ruil: rij.ruil ?? "",
     vp: Number(rij.vp),
     potwaarde: rij.rechts === "—" ? 0 : Number(lees(/^(\d+) geld$/, rij.rechts!, id)[1]),
     lanes: lanes as Richting[],
@@ -299,6 +336,22 @@ function leesHemellichaam(rij: Rij): Hemellichaam {
     wet,
   };
 }
+
+function leesInvloedskaart(rij: Rij): Invloedskaart {
+  const middel = leesBaat(rij.middel!);
+  if (!middel || !["geld", "materialen", "invloed"].includes(middel.soort)) throw new Error(`Onleesbaar middel bij ${rij.id}: "${rij.middel}"`);
+  return { id: rij.id!, aantal: Number(rij.aantal), middel: middel as Invloedskaart["middel"], bord: rij.bord!, grid: rij.grid! };
+}
+
+const leesInvloedseffect = (rij: Rij): Invloedseffect => ({
+  id: rij.id!,
+  naam: rij.naam!,
+  plek: rij.plek as "bord" | "grid",
+  topeffect: rij.soort === "topeffect",
+  spelmoment: rij.spelmoment!,
+  voorwaarde: rij.voorwaarde === "—" ? "" : rij.voorwaarde!,
+  tekst: rij.effect!,
+});
 
 function opId<T extends { id: string }>(lijst: T[]): Map<string, T> {
   const uit = new Map(lijst.map((x) => [x.id, x]));
@@ -334,9 +387,10 @@ export function laadInhoud(bestanden: Record<string, string>): Inhoud {
       naam: r.naam!,
       starttekst: r.startbonus!,
       startbonus: leesOpbrengst(r.startbonus!.replace(/ \(start [^)]*\)$/, "")),
-      snelheid: /één gridactie geeft je vloot \+1 snelheid/.test(r.eenmalig_effect!),
-      stemkracht: /\+1 stemkracht bij één wetstemming/.test(r.eenmalig_effect!),
+      eenmalig: BORDEFFECT[r.eenmalig_effect!] ?? null,
     })),
     hemellichamen: opId(rijen("hemellichamen.csv").map(leesHemellichaam)),
+    invloedskaarten: opId(rijen("invloedskaarten.csv").map(leesInvloedskaart)),
+    invloedseffecten: opId(rijen("invloedseffecten.csv").map(leesInvloedseffect)),
   };
 }

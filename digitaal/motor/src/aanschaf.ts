@@ -1,3 +1,4 @@
+import { vervul } from "./incentives.ts";
 import type { Tafel } from "./tafel.ts";
 import { tegelprijs } from "./wetten.ts";
 
@@ -10,13 +11,16 @@ export const tegelplekken = (n: number): number[] => [n + 4, n + 1, n - 1, n - 2
 export const plekVrij = (tafel: Tafel, level: number): boolean =>
   tafel.staat.tegels.filter((t) => tafel.tegel(t.id).level === level).length < tegelplekken(Object.keys(tafel.staat.families).length)[level - 1]!;
 
-/** De tegels die deze familie nu kan kopen; `kwijt` is geld dat zij eerst nog uitgeeft. */
-export function koopbareTegels(tafel: Tafel, speler: string, kwijt = 0): string[] {
+/** Het bord van Huis Halden: één keer per spel 2 geld korting in stap 7a (§4). */
+export const BORDKORTING = 2;
+
+/** De tegels die deze familie nu kan kopen; `kwijt` is geld dat zij eerst nog uitgeeft, `korting` gaat van de prijs af. */
+export function koopbareTegels(tafel: Tafel, speler: string, kwijt = 0, korting = 0): string[] {
   const familie = tafel.familie(speler);
   return tafel.staat.aanbod.filter((id) => {
     const tegel = tafel.tegel(id);
     return (
-      familie.geld - kwijt >= tegelprijs(tafel, id) &&
+      familie.geld - kwijt >= tegelprijs(tafel, id) - korting &&
       familie.materialen >= tegel.aanschafMaterialen &&
       plekVrij(tafel, tegel.level) &&
       tafel.tekort(speler, tegel.voorwaarde) === null
@@ -30,11 +34,20 @@ export function bouw(tafel: Tafel, id: string, { nieuw = false, koper }: { nieuw
 }
 
 /** Betaalt een tegel en legt hem neer; de tokens geeft de aanroeper, na zijn eigen vervolgstappen. */
-export function koopTegel(tafel: Tafel, speler: string, id: string, nieuw = false): void {
+export function koopTegel(tafel: Tafel, speler: string, id: string, nieuw = false, korting = 0): void {
   const { naam, level, aanschafMaterialen } = tafel.tegel(id);
   const familie = tafel.familie(speler);
-  familie.geld -= tegelprijs(tafel, id);
+  familie.geld -= Math.max(0, tegelprijs(tafel, id) - korting);
   familie.materialen -= aanschafMaterialen;
   bouw(tafel, id, { nieuw, koper: speler });
   tafel.meld("aanschaf", `${tafel.huis(speler)} koopt ${naam} (level ${level})`, speler);
+}
+
+/** Een tegel buiten de bouwstap van de statusfase; hij telt mee voor het maximum per generatie (§14, Bijlage B). */
+export function koopTussendoor(tafel: Tafel, speler: string, id: string, nieuw: boolean): void {
+  const { naam, tokens } = tafel.tegel(id);
+  koopTegel(tafel, speler, id, nieuw);
+  tafel.familie(speler).extraAanschaf -= 1;
+  if (tokens.length > 0) tafel.geef(speler, tokens, naam);
+  vervul(tafel, speler, { soort: "tegel", actie: "kopen", tegel: id });
 }

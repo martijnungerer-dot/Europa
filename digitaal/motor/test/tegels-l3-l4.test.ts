@@ -129,7 +129,7 @@ test("De Grote Sluis: iedereen +1 snelheid, en je verplaatst een vloot los van s
   assert.deepEqual([van(s, eigen)!.vak, s.beurt!.gridacties, s.vraag], [vak(6, 1), 1, null]);
   // Halden komt met snelheid 2 vanuit de basis in laag 2.
   sporen(s, HALDEN, 3, 2);
-  s.beurt = { speler: HALDEN, hoofdacties: 1, gridacties: 1, snelheid: 0, commando: false };
+  s.beurt = { speler: HALDEN, hoofdacties: 1, gridacties: 1, snelheid: 0, commando: false, klaar: [], laatsteTegel: null };
   assert.equal(van(ga(s, halden, vak(2, 1)), halden)!.vak, vak(2, 1));
 });
 
@@ -221,19 +221,19 @@ test("§9 acties voor invloed: Diplomatiek Kantoor 2 en Inlichtingendienst 3 kaa
   for (const [tegel, aantal] of [["IN-diplomatiek-kantoor-l1", 2], ["IN-inlichtingendienst-l2", 3]] as const) {
     const s = begin();
     s.tegels = [{ id: "IN-pompstation-l1", actief: true }, { id: tegel, actief: true }];
-    Object.assign(s.families[ORSINI]!, { invloed: aantal - 1, invloedskaarten: 1 });
+    Object.assign(s.families[ORSINI]!, { invloed: aantal - 1, invloedskaarten: [s.invloedstapel.shift()!] });
     Object.assign(s.families[ORSINI]!.sporen, { T: 9 });
     const zet = { soort: "p-tegel", speler: ORSINI, tegel } as const;
     assert.match(reden(s, zet)!, new RegExp(`${aantal} invloed`));
     s.families[ORSINI]!.invloed = aantal;
     const na = doe(s, zet);
-    assert.deepEqual([na.families[ORSINI]!.invloed, na.families[ORSINI]!.invloedskaarten, na.beurt!.hoofdacties], [0, 1 + aantal, 0]);
+    assert.deepEqual([na.families[ORSINI]!.invloed, na.families[ORSINI]!.invloedskaarten.length, na.beurt!.hoofdacties], [0, 1 + aantal, 0]);
     const later = structuredClone(na);
     later.beurt!.hoofdacties = 1;
     later.families[ORSINI]!.invloed = 9;
     assert.match(reden(later, zet)!, /al gebruikt/);
     let pomp = antwoord(doe({ ...s, families: { ...s.families, [ORSINI]: { ...s.families[ORSINI]!, P: 1 } } }, gebruik(POMP)), tegel);
     if (pomp.vraag?.opties.includes("gebruiken")) pomp = antwoord(pomp, "gebruiken");
-    assert.deepEqual([pomp.families[ORSINI]!.invloed, pomp.families[ORSINI]!.invloedskaarten], [0, 1 + aantal]);
+    assert.deepEqual([pomp.families[ORSINI]!.invloed, pomp.families[ORSINI]!.invloedskaarten.length], [0, 1 + aantal]);
   }
 });

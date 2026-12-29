@@ -1,6 +1,7 @@
 import { bezet, heropener, isDicht, weigerTegel } from "./bordpersonages.ts";
 import { hemellagen } from "./hemel.ts";
 import { vervul } from "./incentives.ts";
+import { betaalInvloed, weigerInvloed } from "./invloedskaarten.ts";
 import { activeringsprijs, betaalActivering, draaiOm } from "./personages.ts";
 import { kaartOp, laagVan, MAX_VLOTEN, reach, vlotenVan } from "./grid.ts";
 import { Tafel } from "./tafel.ts";
@@ -91,7 +92,8 @@ function kosten(tafel: Tafel, tegel: string, gratis: boolean): Prijs {
 function naBetaling(tafel: Tafel, speler: string, tegel: string, prijs: Prijs): Tafel {
   // Een wet kan ook geld naar een andere familie brengen, dus alle families gaan mee in de kopie.
   const kopie = new Tafel({ ...tafel.staat, families: structuredClone(tafel.staat.families) }, tafel.inhoud);
-  betaalActivering(kopie, speler, tegel, prijs.geld, false);
+  kopie.werkplaats = tafel.werkplaats;
+  betaalActivering(kopie, speler, tegel, prijs.geld, null);
   if (prijs.P > 0 || prijs.geld > 0 || prijs.invloed > 0) wetNaActivering(kopie, speler, tegel);
   return kopie;
 }
@@ -106,13 +108,13 @@ export function weigerPTegel(tafel: Tafel, speler: string, tegel: string, gratis
   if (amara) return amara;
   if (isDicht(tafel, tegel, tegel) && (gratis || !heropener(tafel, speler, tegel))) return "Deze tegel is deze biedfase al gebruikt";
   const prijs = kosten(tafel, tegel, gratis);
-  const geld = activeringsprijs(tafel, speler, tegel, prijs.geld, false);
+  const geld = activeringsprijs(tafel, speler, tegel, prijs.geld, null);
   const familie = tafel.familie(speler);
   return (
     tafel.tekort(speler, tafel.tegel(tegel).gebruik!) ??
     (familie.P < prijs.P ? `Dit kost ${prijs.P} P; je hebt er ${familie.P}` : null) ??
     (familie.geld < geld ? `Dit kost nu ${prijs.P > 0 ? "ook " : ""}${geld} geld; je hebt er ${familie.geld}` : null) ??
-    (familie.invloed < prijs.invloed ? `Dit kost ${prijs.invloed} invloed; je hebt er ${familie.invloed}` : null) ??
+    weigerInvloed(tafel, speler, prijs.invloed, geld) ??
     ACTIES[tegel]!.weiger?.(naBetaling(tafel, speler, tegel, prijs), speler) ??
     null
   );
@@ -122,8 +124,8 @@ export function gebruikPTegel(tafel: Tafel, speler: string, tegel: string, grati
   if (isDicht(tafel, tegel, tegel)) draaiOm(tafel, speler, heropener(tafel, speler, tegel)!);
   const prijs = kosten(tafel, tegel, gratis);
   tafel.familie(speler).P -= prijs.P;
-  tafel.familie(speler).invloed -= prijs.invloed;
-  const geld = betaalActivering(tafel, speler, tegel, prijs.geld, false);
+  betaalInvloed(tafel, speler, prijs.invloed);
+  const geld = betaalActivering(tafel, speler, tegel, prijs.geld, null);
   bezet(tafel, speler, tegel);
   const betaald = [...(prijs.P > 0 ? [`${prijs.P} P`] : []), ...(geld > 0 ? [`${geld} geld`] : []), ...(prijs.invloed > 0 ? [`${prijs.invloed} invloed`] : [])].join(" en ");
   tafel.meld("p-tegel", `${tafel.huis(speler)} gebruikt ${tafel.tegel(tegel).naam}${betaald ? ` voor ${betaald}` : ""}`, speler);

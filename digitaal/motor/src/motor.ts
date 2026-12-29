@@ -1,8 +1,9 @@
 import { beurtzetten, statusIncentives, voerBeurtzetUit } from "./biedfase.ts";
+import { weigerDoorreis } from "./deepspace.ts";
 import { plaatsIncentive, weigerIncentive } from "./incentives.ts";
 import type { Inhoud } from "./inhoud.ts";
 import { zetOp, type Spelopties } from "./opzet.ts";
-import type { MogelijkeZet, Staat, Uitkomst, Zet, Zicht } from "./staat.ts";
+import type { Keuze, MogelijkeZet, Staat, Uitkomst, Zet, Zicht } from "./staat.ts";
 import { beantwoordVraag, gaVerder } from "./stappen.ts";
 import { Regelfout, Tafel } from "./tafel.ts";
 import { Toeval } from "./toeval.ts";
@@ -50,7 +51,7 @@ export class Motor {
         tafel.staat.vraag = null;
         return this.#rondAf(tafel);
       }
-      const keuze = vraag.opties.find((o) => zelfde(o, zet.keuze));
+      const keuze = vraag.opties.find((o) => zelfde(o, zet.keuze)) ?? this.#doorreis(tafel, zet.keuze);
       if (keuze === undefined) throw new Regelfout("Die keuze kan niet");
       beantwoordVraag(tafel, keuze);
       // De keuze van een tegenstander in jouw beurt is nieuwe informatie; terugdraaien mag dan niet meer.
@@ -64,12 +65,15 @@ export class Motor {
 
   /** De staat zoals deze speler hem mag zien. */
   zicht(staat: Staat, kijker: string): Zicht {
-    const { zaad: _z, toeval: _t, stappen: _s, ontwikkelstapel, eventdecks, missiestapel, laagdecks, families, vraag, ...open } = structuredClone(staat);
+    const { zaad: _z, toeval: _t, stappen: _s, ontwikkelstapel, eventdecks, missiestapel, laagdecks, invloedstapel, families, vraag, beurt, ...open } = structuredClone(staat);
     return {
       ...open,
+      // Een kaart die klaarligt of die een ander niet wilde ruilen, blijft geheim.
+      beurt: beurt && beurt.speler !== kijker ? { ...beurt, klaar: [], handel: { geweigerd: [] } } : beurt,
       ontwikkelstapel: ontwikkelstapel.length,
       eventdecks: Object.fromEntries(Object.entries(eventdecks).map(([deck, kaarten]) => [deck, kaarten.length])),
       missiestapel: missiestapel.length,
+      invloedstapel: invloedstapel.length,
       laagdecks: { "2": laagdecks["2"].length, "3": laagdecks["3"].length },
       vraag: vraag?.geheim && vraag.speler !== kijker ? { ...vraag, opties: [] } : vraag,
       families: Object.fromEntries(
@@ -77,10 +81,20 @@ export class Motor {
           const geheim = id !== kijker && !staat.biedingenOpen;
           const verkenning = familie.verkenning.map((k) => (id === kijker ? k : { ...k, kaart: null }));
           const fiches = familie.fiches.map((x) => (id === kijker ? x : null));
-          return [id, { ...familie, verkenning, fiches, afgeluisterd: id === kijker ? familie.afgeluisterd : null, mandaat: geheim ? null : familie.mandaat, biedingen: familie.biedingen.map((b) => (geheim && !b.open ? { factie: null, munt: b.munt } : b)) }];
+          const invloedskaarten = familie.invloedskaarten.map((x) => (id === kijker ? x : null));
+          return [id, { ...familie, verkenning, fiches, invloedskaarten, afgeluisterd: id === kijker ? familie.afgeluisterd : null, ingezien: id === kijker ? familie.ingezien : [], mandaat: geheim ? null : familie.mandaat, biedingen: familie.biedingen.map((b) => (geheim && !b.open ? { factie: null, munt: b.munt } : b)) }];
         }),
       ),
     };
+  }
+
+  /** Een doorreis met tussenstops staat niet bij de opties, maar mag wel als de vraag over een reis gaat. */
+  #doorreis(tafel: Tafel, keuze: Keuze): Keuze | undefined {
+    const { reis } = tafel.staat.vraag!;
+    if (!reis || typeof keuze !== "object" || !("route" in keuze)) return undefined;
+    const nee = weigerDoorreis(tafel, reis, keuze);
+    if (nee) throw new Regelfout(`${nee} (§11)`);
+    return keuze;
   }
 
   #rondAf(tafel: Tafel): Uitkomst {

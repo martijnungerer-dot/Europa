@@ -1,16 +1,17 @@
-import { PUBLIEKE_WERKEN as W } from "../../motor/src/biedfase.ts";
+import { MARKTPRIJS, PUBLIEKE_WERKEN as W, SPECULATIEPRIJS } from "../../motor/src/biedfase.ts";
 import { BELONINGEN } from "../../motor/src/facties.ts";
 import { laagVan } from "../../motor/src/grid.ts";
-import type { Conversie, Familie, Gebeurtenis, Incentive, Incentivedoel, Keuze, Schip, Staat, Vloot, Zet } from "../../motor/src/index.ts";
+import { isKlaarlegger } from "../../motor/src/invloedskaarten.ts";
+import type { Conversie, Familie, Gebeurtenis, Handelswaar, Incentive, Incentivedoel, Keuze, Schip, Staat, Tegelgebruik, Tussenstop, Vloot, Werkplaats, Zet } from "../../motor/src/index.ts";
 import type { Inhoud } from "../../motor/src/inhoud.ts";
 import { WETTEN, wetkaart } from "../../motor/src/wetkaarten.ts";
 
 /** Wat het scherm nodig heeft van de staat om namen te maken; ook het zicht van één speler past. */
-export type Stand = Pick<Staat, "vloten" | "grid" | "incentives" | "missie" | "wetten"> & { families: Record<string, Pick<Familie, "werf">> };
+export type Stand = Pick<Staat, "vloten" | "grid" | "incentives" | "missie" | "wetten" | "beurt" | "vraag"> & { families: Record<string, Pick<Familie, "werf">> };
 
 export const SPOORNAAM = { G: "Geld", T: "Technologie", D: "Deep Space", I: "Invloed" } as const;
 const SPOORZIN = { G: "Geldspoor", T: "Technologiespoor", D: "Deep Space-spoor", I: "Invloedspoor" } as const;
-const CONVERSIE: Record<Conversie, string> = {
+export const CONVERSIE: Record<Conversie, string> = {
   "materiaal-verkopen": "materiaal verkopen",
   "materiaal-kopen": "materiaal kopen",
   "invloed-voor-geld": "invloed voor geld",
@@ -22,8 +23,9 @@ const VASTE_KEUZES: Record<string, string> = {
   niet: "Niet doen",
   pas: "Passen",
   klaar: "Klaar",
+  akkoord: "Akkoord",
   werk: "Ja, voor 1 P",
-  familiebord: "Ja, 1 extra stemkracht",
+  familiebord: "Ja, gebruik je familiebord",
   houden: "Houden",
   rechtop: "Rechtop leggen",
   gedraaid: "Een halve slag gedraaid leggen",
@@ -37,6 +39,35 @@ export const huis = (inhoud: Inhoud, id: string | null) => (id ? (inhoud.familie
 export const factienaam = (inhoud: Inhoud, id: string) => inhoud.facties.find((f) => f.id === id)!.naam;
 /** Met het level erbij: sommige tegels bestaan op meer levels. */
 export const tegelnaam = (inhoud: Inhoud, id: string) => `${inhoud.tegels.get(id)!.naam} L${inhoud.tegels.get(id)!.level}`;
+/** Een invloedskaart heeft geen eigen naam; de twee effecten samen zeggen welke het is. */
+export function invloedskaartnaam(inhoud: Inhoud, id: string): string {
+  const { bord, grid } = inhoud.invloedskaarten.get(id)!;
+  return `${inhoud.invloedseffecten.get(bord)!.naam} / ${inhoud.invloedseffecten.get(grid)!.naam}`;
+}
+export const middeltekst = (inhoud: Inhoud, id: string) => {
+  const { soort, aantal } = inhoud.invloedskaarten.get(id)!.middel;
+  return `${aantal} ${soort}`;
+};
+/** Het effect, met het andere effect op de kaart erbij: hetzelfde effect staat soms op meer kaarten. */
+function effectnaam(inhoud: Inhoud, id: string, effect: string): string {
+  const { bord, grid } = inhoud.invloedskaarten.get(id)!;
+  return `${inhoud.invloedseffecten.get(effect)!.naam} (de kaart met ${inhoud.invloedseffecten.get(effect === bord ? grid : bord)!.naam})`;
+}
+/** Waar je een effect op richt, als er iets te kiezen valt. */
+function effectdoel(inhoud: Inhoud, doel: string | undefined): string {
+  if (doel === undefined) return "";
+  const vast: Record<string, string> = { blokkade: "door een blokkade", verbinding: "langs een verbinding die er niet is" };
+  return `, ${vast[doel] ?? inhoud.facties.find((f) => f.id === doel)?.naam ?? (inhoud.tegels.has(doel) ? tegelnaam(inhoud, doel) : doel)}`;
+}
+/** Wat je met een invloedskaart in je eigen beurt doet, zonder erbij te zeggen welke kaart het is. */
+export function kaartactie(inhoud: Inhoud, stand: Stand, { kaart, gebruik, keuze }: Extract<Zet, { soort: "invloedskaart" }>, naam?: string): string {
+  if (gebruik === "middel") return `Lever ${naam ? `de kaart ${naam}` : "deze kaart"} in voor ${middeltekst(inhoud, kaart)}`;
+  const effect = inhoud.invloedskaarten.get(kaart)![gebruik];
+  const wat = naam ?? inhoud.invloedseffecten.get(effect)!.naam;
+  if (!isKlaarlegger(effect)) return `Speel ${wat}${effectdoel(inhoud, keuze)}`;
+  const ligt = stand.beurt?.klaar.some((k) => k.kaart === kaart && k.gebruik === gebruik && k.keuze === keuze);
+  return `${ligt ? "Neem" : "Leg"} ${wat}${effectdoel(inhoud, keuze)} ${ligt ? "terug in je hand" : "klaar voor je volgende actie"}`;
+}
 export const vaknaam = (vak: number) => `rij ${(vak < 3 ? 0 : vak < 9 ? Math.floor(vak / 3) - 1 : Math.floor(vak / 3) - 3) + 1}, vakje ${(vak % 3) + 1}`;
 
 /** Een vakje heet naar zijn hemellichaam, of naar zijn plaats als er nog niets ligt. */
@@ -119,8 +150,36 @@ export function techniektekst(inhoud: Inhoud, id: string): string {
 export const fichenaam = (inhoud: Inhoud, id: string) => inhoud.techniek.get(id)!.tekst;
 const fichedoel = (stand: Stand, isFiche: boolean, schip: string | null) => (!isFiche ? "" : schip ? `, op ${schipnaam(stand, schip)}` : ", gesloten op je familiebord");
 
+/** Eén kant van een ruil op een Safe Haven. */
+export function waartekst(inhoud: Inhoud, stand: Stand, { techniek, schip, kaart, invloedskaart, geld = 0, materialen = 0, invloed = 0 }: Handelswaar): string {
+  return opsomming([
+    ...(techniek ? [techniektekst(inhoud, techniek)] : []),
+    ...(schip ? [schipnaam(stand, schip)] : []),
+    ...(kaart ? [inhoud.ontwikkelingskaarten.get(kaart)!.naam] : []),
+    ...(invloedskaart ? [invloedskaartnaam(inhoud, invloedskaart)] : []),
+    ...(geld ? [`${geld} geld`] : []),
+    ...(materialen ? [`${materialen} ${materialen === 1 ? "materiaal" : "materialen"}`] : []),
+    ...(invloed ? [`${invloed} losse invloed`] : []),
+  ]);
+}
+
+/** De werkplaatsen van de personages, met hun eigen kaart (Bijlage C). */
+export const WERKPLAATS: Record<Werkplaats["soort"], { naam: string; kaart: string }> = {
+  koeriersdienst: { naam: "Koeriersdienst", kaart: "OK-koerier-renn" },
+  "vashti-fabriek": { naam: "Vashti Fabriek", kaart: "OK-tycoon-vashti" },
+  tinkerwerkplaats: { naam: "Tinkerwerkplaats", kaart: "OK-de-tinkerer" },
+};
+const inWerkplaats = (zet: Tegelgebruik, ervoor = " ") => (zet.werkplaats === "tinkerwerkplaats" ? `${ervoor}in de Tinkerwerkplaats` : "");
+
 /** De versnellers van een missie op het bord. */
 const versneller = (inhoud: Inhoud, stand: Stand, nummer: number) => inhoud.missies.find((m) => m.id === stand.missie.id)!.versnellers[nummer]!;
+
+/** Waar een vloot heen gaat, en met welke schepen na elke tussenstop. */
+function reistekst(inhoud: Inhoud, stand: Stand, vloot: string, { doel, route = [], bij }: { doel: number | "basis"; route?: Tussenstop[]; bij?: string }): string {
+  const vertrek = stand.vloten.find((v) => v.id === vloot)?.vak;
+  const stops = route.map(({ vak, mee }) => `, ${vak === vertrek ? "alleen" : `vanaf ${plaatsnaam(inhoud, stand, vak)}`} met ${opsomming(mee.map((id) => schipnaam(stand, id)))}`).join("");
+  return `${doel === "basis" ? "terug naar de basis" : `naar ${plaatsnaam(inhoud, stand, doel)}`}${stops}${bij ? `, samen met ${vlootnaam(inhoud, stand, bij)}` : ""}`;
+}
 
 export function zettekst(inhoud: Inhoud, stand: Stand, zet: Zet): string {
   const kaart = (id: string) => inhoud.ontwikkelingskaarten.get(id)!.naam;
@@ -162,17 +221,30 @@ export function zettekst(inhoud: Inhoud, stand: Stand, zet: Zet): string {
         const gevonden = schipVan(stand, id)!;
         return `${inhoud.techniek.get(gevonden.schip.fiche!)!.tekst.split(" Eenmalig")[0]!.split(" Beweeg")[0]} van schip ${gevonden.nummer}`;
       });
-      const vertrek = stand.vloten.find((v) => v.id === zet.vloot)?.vak;
-      const route = (zet.route ?? []).map(({ vak, mee }) => `, ${vak === vertrek ? "alleen" : `vanaf ${plaatsnaam(inhoud, stand, vak)}`} met ${opsomming(mee.map((id) => schipnaam(stand, id)))}`).join("");
-      const naar = zet.doel === "basis" ? "terug naar de basis" : `naar ${plaatsnaam(inhoud, stand, zet.doel)}`;
-      return `Beweeg ${vlootnaam(inhoud, stand, zet.vloot)} ${naar}${route}${zet.bij ? `, samen met ${vlootnaam(inhoud, stand, zet.bij)}` : ""}${fiches.length > 0 ? `; gebruik ${opsomming(fiches)}` : ""}`;
+      return `Beweeg ${vlootnaam(inhoud, stand, zet.vloot)} ${reistekst(inhoud, stand, zet.vloot, zet)}${fiches.length > 0 ? `; gebruik ${opsomming(fiches)}` : ""}`;
     }
     case "dronehangar":
       return `Dronehangar: een extra 1-1 bij ${schipnaam(stand, zet.schip)}`;
     case "koop-techniek":
-      return `${techniektekst(inhoud, zet.techniek)}${fichedoel(stand, inhoud.techniek.get(zet.techniek)!.soort === "fiche", zet.schip)}${zet.subactie ? " (als extra actie)" : ""}`;
+      return `${techniektekst(inhoud, zet.techniek)}${fichedoel(stand, inhoud.techniek.get(zet.techniek)!.soort === "fiche", zet.schip)}${zet.subactie ? " (als extra actie)" : ""}${inWerkplaats(zet, ", ")}`;
     case "p-tegel":
-      return `Gebruik ${tegelnaam(inhoud, zet.tegel)}`;
+      return `Gebruik ${tegelnaam(inhoud, zet.tegel)}${inWerkplaats(zet)}`;
+    case "koeriersdienst":
+      return "Koeriersdienst: trek 1 invloedskaart";
+    case "speculeer":
+      return `Marktspeculant: verkoop ${zet.aantal} ${zet.aantal === 1 ? "materiaal" : "materialen"} aan de pot voor ${zet.aantal * SPECULATIEPRIJS} geld`;
+    case "handel":
+      return `Stel ${huis(inhoud, zet.met)} een ruil voor: ${waartekst(inhoud, stand, zet.geef)} voor ${waartekst(inhoud, stand, zet.krijg) || "een invloedskaart die de ander kiest"}`;
+    case "markt":
+      return `Koop 1 materiaal van de pot voor ${MARKTPRIJS} geld, omdat het marktdag is`;
+    case "gilde-herstel":
+      return `${zet.bron === "reparatie" ? "Reparatie" : "Noodreparatie"}: herstel ${tegelnaam(inhoud, zet.tegel)} en gebruik hem meteen`;
+    case "versnelde-bouw":
+      return `Versnelde Bouw: koop ${tegelnaam(inhoud, zet.tegel)} en gebruik hem meteen`;
+    case "brownout":
+      return `Gerichte Brownout: niemand gebruikt ${tegelnaam(inhoud, zet.tegel)} in deze biedfase`;
+    case "prowess":
+      return `Technological Prowess: neem ${kaart(zet.kaart)} zonder te betalen`;
     case "snelheid":
       return `Deze beurt +1 snelheid, van ${zet.bron === "familiebord" ? "je familiebord" : factienaam(inhoud, zet.bron)}`;
     case "laad-fiche":
@@ -182,17 +254,28 @@ export function zettekst(inhoud: Inhoud, stand: Stand, zet: Zet): string {
       return `Zet het verdedigingswerk van ${schipnaam(stand, zet.schip)} op ${plaatsnaam(inhoud, stand, vloot!.vak)}`;
     }
     case "scheepswerf":
-      return `Scheepswerf: ${levering(stand, zet.koop, zet.terug, zet.werken)}${zet.vloot === "geen" ? ", op je familiebord" : `, naar ${werfdoel(inhoud, stand, zet.vloot, zet.vak)}`}`;
+      return `${zet.werkplaats === "vashti-fabriek" ? "Vashti Fabriek" : `Scheepswerf${inWerkplaats(zet, ", ")}`}: ${levering(stand, zet.koop, zet.terug, zet.werken)}${zet.vloot === "geen" ? ", op je familiebord" : `, naar ${werfdoel(inhoud, stand, zet.vloot, zet.vak)}`}`;
     case "verkenningsmissie":
       return `Verkenningsmissie: bekijk ${zet.missie.endsWith("2") ? "2 kaarten" : "1 kaart"} van laag ${zet.laag}`;
     case "incentive":
       return `${zet.ultiem ? "Ultieme" : "Gewone"} Incentive voor ${zet.deelnemers.map((id) => huis(inhoud, id)).join(", ")}: ${incentivetekst(inhoud, stand, zet.doel)}`;
+    case "invloedskaart": {
+      const effect = zet.gebruik === "middel" ? null : inhoud.invloedskaarten.get(zet.kaart)![zet.gebruik];
+      return kaartactie(inhoud, stand, zet, effect ? effectnaam(inhoud, zet.kaart, effect) : invloedskaartnaam(inhoud, zet.kaart));
+    }
     case "beeindig-beurt":
       return "Volgende";
     case "antwoord":
       return keuzetekst(inhoud, stand, zet.keuze);
   }
 }
+
+/** De naam van een actie die je bij een factie won. */
+export const actienaam = (id: string): string =>
+  Object.values(BELONINGEN)
+    .flat()
+    .flatMap((b) => [...b.vast, ...Object.values(b.keuze?.uit ?? {})])
+    .find((o) => o.actie === id)!.tekst;
 
 /** De tekst van een factiebeloning die je kunt kiezen. */
 const beloning = (sleutel: string) =>
@@ -208,6 +291,8 @@ export function keuzetekst(inhoud: Inhoud, stand: Stand, keuze: Keuze): string {
 function keuzezin(inhoud: Inhoud, stand: Stand, keuze: Keuze): string {
   if (typeof keuze === "string") return woordkeuze(inhoud, stand, keuze);
   if ("soort" in keuze) return zettekst(inhoud, stand, keuze);
+  if ("kaarten" in keuze) return opsomming(keuze.kaarten.map((id) => invloedskaartnaam(inhoud, id)));
+  if ("speelt" in keuze) return `speel ${effectnaam(inhoud, keuze.speelt, keuze.effect)}${effectdoel(inhoud, keuze.doel)}${keuze.vak === undefined ? "" : `, naar ${plaatsnaam(inhoud, stand, keuze.vak)}`}`;
   if ("plek" in keuze) return `plek ${keuze.plek}${keuze.richting ? `, de rest schuift ${keuze.richting}` : ""}`;
   if ("invloed" in keuze) return keuze.invloed === 0 ? "geen losse invloed" : `${keuze.invloed} losse invloed`;
   if ("legitimiteit" in keuze) return keuze.legitimiteit === 0 ? "geen legitimiteit" : `${keuze.legitimiteit} legitimiteit`;
@@ -228,6 +313,7 @@ function keuzezin(inhoud: Inhoud, stand: Stand, keuze: Keuze): string {
   if ("schade" in keuze) return opsomming(Object.entries(keuze.schade).map(([id, n]) => `${n} schade op ${schipnaam(stand, id)}`)) || "je vloot vangt alles op en negeert het";
   if ("munt" in keuze) return `munt van ${keuze.munt} van ${factienaam(inhoud, keuze.van)} naar ${factienaam(inhoud, keuze.naar)}`;
   if ("schip" in keuze) return `${schipkeuze(stand, keuze.schip)} naar ${werfdoel(inhoud, stand, keuze.vloot, keuze.vak)}`;
+  if ("route" in keuze) return reistekst(inhoud, stand, stand.vraag!.reis!.vloot, keuze);
   if ("doel" in keuze) return `${keuze.doel === "basis" ? "terug naar de basis" : `naar ${plaatsnaam(inhoud, stand, keuze.doel)}`}, alleen met ${opsomming(keuze.mee.map((id) => schipnaam(stand, id)))}`;
   return plaatsnaam(inhoud, stand, keuze.vak);
 }
@@ -247,6 +333,7 @@ function woordkeuze(inhoud: Inhoud, stand: Stand, keuze: string): string {
     inhoud.families.find((f) => f.id === keuze)?.naam ??
     WETTEN.find((w) => w.id === keuze)?.naam;
   if (naam) return naam;
+  if (inhoud.invloedskaarten.has(keuze)) return invloedskaartnaam(inhoud, keuze);
   if (inhoud.techniek.has(keuze)) return techniektekst(inhoud, keuze);
   if (stand.vloten.some((v) => v.id === keuze)) return vlootnaam(inhoud, stand, keuze);
   if (schipVan(stand, keuze)) return schipnaam(stand, keuze);
@@ -271,6 +358,8 @@ export function plekken(inhoud: Inhoud, zet: Zet): string[] {
     case "loge-wegsturen":
     case "blokje":
       return [zet.kaart];
+    case "invloedskaart":
+      return [zet.kaart];
     case "missie-links":
     case "missie-rechts":
       return ["missie"];
@@ -281,11 +370,22 @@ export function plekken(inhoud: Inhoud, zet: Zet): string[] {
     case "afluisteren":
       return [zet.factie, "huis"];
     case "ruil":
+    case "speculeer":
+    case "markt":
       return ["pot"];
+    case "handel":
+      return [`vak:${zet.vak}`];
+    case "koeriersdienst":
+      return ["werkplaats:koeriersdienst"];
+    case "prowess":
+      return [zet.kaart];
     case "corporatiekaart":
       return ["tijdlijn"];
     case "herstel":
     case "p-tegel":
+    case "gilde-herstel":
+    case "versnelde-bouw":
+    case "brownout":
       return [zet.tegel];
     case "koop-techniek":
       return [inhoud.techniek.get(zet.techniek)!.tegel];
@@ -294,7 +394,7 @@ export function plekken(inhoud: Inhoud, zet: Zet): string[] {
     case "plaats-werk":
       return [`werk:${zet.schip}`];
     case "scheepswerf":
-      return ["IN-scheepswerf-l1"];
+      return [zet.werkplaats === "vashti-fabriek" ? "werkplaats:vashti-fabriek" : "IN-scheepswerf-l1"];
     case "beweeg":
       return [`vloot:${zet.vloot}`];
     case "verkenningsmissie":

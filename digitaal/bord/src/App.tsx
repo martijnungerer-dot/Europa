@@ -69,7 +69,7 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
   const { staat } = spel;
 
   // Een vraag over het grid lees je op het grid; daarna ga je terug naar waar je was.
-  const ruimtevraag = staat.gevecht !== null || staat.vraag?.opties.some((o) => typeof o === "object" && Object.keys(o).join() === "vak") === true;
+  const ruimtevraag = staat.gevecht !== null || staat.vraag?.opties.some((o) => typeof o === "object" && Object.keys(o).join() === "vak") === true || staat.vraag?.reis !== undefined;
   const vanaf = useRef<0 | 1 | null>(null);
   useEffect(() => {
     if (ruimtevraag) {
