@@ -37,6 +37,7 @@ export const SOORTNAAM: Record<Zet["soort"], string> = {
   "versnelde-bouw": "Tegel kopen",
   brownout: "Factieactie",
   prowess: "Factieactie",
+  herstructurering: "Factieactie",
   "beeindig-beurt": "Beurt klaar",
   antwoord: "Keuze",
 };
