@@ -16,11 +16,20 @@ declare global {
 
 const MAP = "antwoorden";
 const LOKAAL = "europa-scenarios-antwoorden";
-const lees = (): Record<string, Antwoord> => {
+/** Wat nog niet online staat; na herladen gaat dat alsnog mee. */
+const ONVERSTUURD = `${LOKAAL}-onverstuurd`;
+const lees = (sleutel: string): Record<string, Antwoord> => {
   try {
-    return JSON.parse(localStorage.getItem(LOKAAL) ?? "{}");
+    return JSON.parse(localStorage.getItem(sleutel) ?? "{}");
   } catch {
     return {};
+  }
+};
+const schrijf = (sleutel: string, wat: Record<string, Antwoord>): void => {
+  try {
+    localStorage.setItem(sleutel, JSON.stringify(wat));
+  } catch {
+    // De browser kan opslag weigeren.
   }
 };
 
@@ -28,11 +37,11 @@ export type Stand = "laden" | "online" | "lokaal" | "bewaren" | "mislukt";
 
 /** De antwoorden per stap: online als dat kan, en altijd ook in deze browser. */
 export function useAntwoorden() {
-  const [antwoorden, zet] = useState(lees);
+  const [antwoorden, zet] = useState(() => lees(LOKAAL));
   const [stand, zetStand] = useState<Stand>("laden");
   const db = useRef<Database | null>(null);
   /** Wat nog verstuurd moet worden; een oudere stand van de server mag dat niet overschrijven. */
-  const open = useRef<Record<string, Antwoord>>({});
+  const open = useRef(useState(() => lees(ONVERSTUURD))[0]);
   const bezig = useRef(false);
   const klok = useRef(0);
 
@@ -44,6 +53,7 @@ export function useAntwoorden() {
         const data = open.current[id]!;
         await db.current.doc(`${MAP}/${id}`).set({ ...data, bijgewerkt: new Date().toISOString() });
         if (open.current[id] === data) delete open.current[id];
+        schrijf(ONVERSTUURD, open.current);
       }
       zetStand("online");
     } catch {
@@ -84,11 +94,8 @@ export function useAntwoorden() {
     const alles = { ...antwoorden, [id]: schoon };
     zet(alles);
     open.current[id] = schoon;
-    try {
-      localStorage.setItem(LOKAAL, JSON.stringify(alles));
-    } catch {
-      // De browser kan opslag weigeren.
-    }
+    schrijf(LOKAAL, alles);
+    schrijf(ONVERSTUURD, open.current);
     if (!db.current) return;
     zetStand("bewaren");
     window.clearTimeout(klok.current);
