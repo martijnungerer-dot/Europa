@@ -1,5 +1,6 @@
 import { koopbareTegels, koopTussendoor, MAX_AANSCHAF, plekVrij } from "./aanschaf.ts";
 import { bezet, bordregel, heropener, isDicht, legBlokje, weigerBlokje, weigerTegel } from "./bordpersonages.ts";
+import { handelsvoorstellen, weigerHandel } from "./havenhandel.ts";
 import { bestemmingen, beweeg, magEindigen, plaatsWerk, reishulp, safeHavens, verbruikFiche, vertrekgroepen, viaVan, vlootsnelheid, weigerIndeling, weigerWerk } from "./deepspace.ts";
 import {
   bereik, DOKRING, laagVan, magLos, maakSchip, maakVloot, MAX_SCHEPEN, reach, VAKKEN, vlotenVan, vlootlimiet, vlootVan, type Reishulp,
@@ -595,6 +596,15 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       tafel.staat.pot += MARKTPRIJS;
       tafel.meld("ruil", `${tafel.huis(speler)} koopt 1 materiaal van de pot voor ${MARKTPRIJS} geld`, speler);
     },
+  },
+
+  /** Vrijplaats voor handel: geen hoofdactie en geen gridactie. */
+  handel: {
+    paragraaf: "§11",
+    kost: () => null,
+    kandidaten: handelsvoorstellen,
+    weiger: weigerHandel,
+    voer: (tafel, zet) => tafel.eerst({ doe: "handel", zet }),
   },
 
   koeriersdienst: {

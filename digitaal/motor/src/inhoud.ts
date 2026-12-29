@@ -113,6 +113,8 @@ export interface Hemellichaam {
   /** Actieve hyperlanes als de kaart rechtop ligt. */
   lanes: Richting[];
   effecttekst: string;
+  /** Wat je op een Safe Haven met een ander mag ruilen; leeg bij de andere kaarten. */
+  ruil: string;
   /** Zit alleen in het deck als wet 11 rechts geldt (§19). */
   wet: boolean;
 }
@@ -326,6 +328,7 @@ function leesHemellichaam(rij: Rij): Hemellichaam {
     links: delen.flatMap(({ baat }) => baat ?? []),
     open: delen.filter(({ baat }) => !baat).map(({ tekst }) => tekst),
     bonus,
+    ruil: rij.ruil ?? "",
     vp: Number(rij.vp),
     potwaarde: rij.rechts === "—" ? 0 : Number(lees(/^(\d+) geld$/, rij.rechts!, id)[1]),
     lanes: lanes as Richting[],

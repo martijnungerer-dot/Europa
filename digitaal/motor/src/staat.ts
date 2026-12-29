@@ -126,6 +126,8 @@ export type Zet =
   | { soort: "speculeer"; speler: string; aantal: number }
   /** Handelskonvooi of Handelsdag: 1 materiaal van de pot voor 2 geld. */
   | { soort: "markt"; speler: string }
+  /** Een ruil met een familie op dezelfde Safe Haven (§11). De ander beslist; bij een invloedskaart kiest die ook wat je terugkrijgt. */
+  | { soort: "handel"; speler: string; vak: number; met: string; geef: Handelswaar; krijg: Handelswaar }
   | { soort: "snelheid"; speler: string; bron: "FA-prospecteerders" | "familiebord" }
   /** Een fiche van het familiebord op een schip zonder fiche leggen. */
   | { soort: "laad-fiche"; speler: string; fiche: string; schip: string }
@@ -147,6 +149,18 @@ export type Zet =
   | { soort: "invloedskaart"; speler: string; kaart: string; gebruik: "middel" | "bord" | "grid"; keuze?: string }
   | { soort: "beeindig-beurt"; speler: string }
   | { soort: "antwoord"; speler: string; keuze: Keuze };
+
+export type Handelszet = Extract<Zet, { soort: "handel" }>;
+/** Wat één kant bij een ruil op een Safe Haven geeft. */
+export interface Handelswaar {
+  geld?: number;
+  materialen?: number;
+  invloed?: number;
+  techniek?: string;
+  schip?: string;
+  kaart?: string;
+  invloedskaart?: string;
+}
 
 /** Wat je op een tegel kunt doen. */
 export type Tegelgebruik = Extract<Zet, { soort: "p-tegel" | "koop-techniek" | "scheepswerf" }>;
@@ -442,6 +456,7 @@ export type Stap =
   | { doe: "incentive-weg"; speler: string }
   | { doe: "spoor-terug" | "sluisvloot"; speler: string }
   | { doe: "sluisdoel"; speler: string; vloot: string }
+  | { doe: "handel"; zet: Handelszet }
   | { doe: "sabotage" | "soldij"; speler: string; kaart: string }
   | { doe: "boete"; speler: string; kaart: string; opties: Boete[] }
   | { doe: "gevechtsronde" | "treffen" | "ronde-einde" | "deep-space" }
@@ -502,6 +517,8 @@ export interface Staat {
     klaar: Klaar[];
     /** De tegel van je laatste hoofdactie, zolang je daarna niets anders deed. */
     laatsteTegel: string | null;
+    /** De ruil op een Safe Haven: hooguit één per beurt; geweigerde voorstellen herhaal je niet. */
+    handel?: { klaar?: true; geweigerd: string[] };
   } | null;
   vraag: Vraag | null;
   /** Wat de motor hierna doet; de eerste stap is aan de beurt. */

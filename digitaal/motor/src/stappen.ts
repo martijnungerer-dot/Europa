@@ -7,6 +7,7 @@ import { herstelSchepen, zet, resetVloten, RUIMTESTAPPEN, sluisdoelen, vlootsnel
 import { neemSchip, vlotenVan, vlootVan } from "./grid.ts";
 import { eventeffect, EVENTSTAPPEN } from "./gebeurtenissen.ts";
 import { HEMELSTAPPEN } from "./hemel.ts";
+import { HANDELSTAP } from "./havenhandel.ts";
 import { INVLOEDSTAPPEN, kaartmoment } from "./invloedskaarten.ts";
 import { kanPlaatsen, vervul } from "./incentives.ts";
 import {
@@ -742,6 +743,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
   },
   ...RUIMTESTAPPEN,
   ...INVLOEDSTAPPEN,
+  handel: HANDELSTAP,
   ...HEMELSTAPPEN,
   ...WETSTAPPEN,
   ...EVENTSTAPPEN,
