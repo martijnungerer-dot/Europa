@@ -1,4 +1,5 @@
 import type { Hemellichaam, Ontwikkelingskaart } from "./inhoud.ts";
+import { kanAsiel } from "./invloedskaarten.ts";
 import { trekExtraEvent } from "./opzet.ts";
 import type { Spoor } from "./opbrengst.ts";
 import { vervaleffect } from "./personages.ts";
@@ -95,6 +96,14 @@ export function laatVallen(tafel: Tafel): void {
     s.aflegstapel.push(id);
     return tafel.meldOpen(`${kaart.naam} valt`, kaart.vervaltekst);
   }
+  if (kanAsiel(tafel, speler, id).length > 0) return tafel.eerst({ doe: "bezoek", speler, kaart: id });
+  bezoek(tafel, speler, id);
+}
+
+/** Het gevallen personage bezoekt deze familie en doet zijn verval (§14). */
+export function bezoek(tafel: Tafel, speler: string, id: string): void {
+  const kaart = tafel.kaart(id);
+  const effect = vervaleffect(tafel, id);
   const { verval } = kaart;
   if (!effect?.zwerft) neemBezoek(tafel, speler, id);
   tafel.meld("verval", `${kaart.naam} valt en bezoekt ${tafel.huis(speler)}`, speler);

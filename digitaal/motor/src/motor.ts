@@ -64,12 +64,15 @@ export class Motor {
 
   /** De staat zoals deze speler hem mag zien. */
   zicht(staat: Staat, kijker: string): Zicht {
-    const { zaad: _z, toeval: _t, stappen: _s, ontwikkelstapel, eventdecks, missiestapel, laagdecks, families, vraag, ...open } = structuredClone(staat);
+    const { zaad: _z, toeval: _t, stappen: _s, ontwikkelstapel, eventdecks, missiestapel, laagdecks, invloedstapel, families, vraag, beurt, ...open } = structuredClone(staat);
     return {
       ...open,
+      // Een kaart die klaarligt, is nog niet gespeeld.
+      beurt: beurt && beurt.speler !== kijker ? { ...beurt, klaar: [] } : beurt,
       ontwikkelstapel: ontwikkelstapel.length,
       eventdecks: Object.fromEntries(Object.entries(eventdecks).map(([deck, kaarten]) => [deck, kaarten.length])),
       missiestapel: missiestapel.length,
+      invloedstapel: invloedstapel.length,
       laagdecks: { "2": laagdecks["2"].length, "3": laagdecks["3"].length },
       vraag: vraag?.geheim && vraag.speler !== kijker ? { ...vraag, opties: [] } : vraag,
       families: Object.fromEntries(
@@ -77,7 +80,8 @@ export class Motor {
           const geheim = id !== kijker && !staat.biedingenOpen;
           const verkenning = familie.verkenning.map((k) => (id === kijker ? k : { ...k, kaart: null }));
           const fiches = familie.fiches.map((x) => (id === kijker ? x : null));
-          return [id, { ...familie, verkenning, fiches, afgeluisterd: id === kijker ? familie.afgeluisterd : null, mandaat: geheim ? null : familie.mandaat, biedingen: familie.biedingen.map((b) => (geheim && !b.open ? { factie: null, munt: b.munt } : b)) }];
+          const invloedskaarten = familie.invloedskaarten.map((x) => (id === kijker ? x : null));
+          return [id, { ...familie, verkenning, fiches, invloedskaarten, afgeluisterd: id === kijker ? familie.afgeluisterd : null, ingezien: id === kijker ? familie.ingezien : [], mandaat: geheim ? null : familie.mandaat, biedingen: familie.biedingen.map((b) => (geheim && !b.open ? { factie: null, munt: b.munt } : b)) }];
         }),
       ),
     };

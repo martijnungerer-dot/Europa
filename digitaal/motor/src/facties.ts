@@ -107,19 +107,19 @@ const VP_ACTIES = ["corporatiekaart", "verkenningsmissie-2"];
 
 const BODBONUS = 2;
 
-/** Alle bieders op een factie, van hoog naar laag: totaalbod, invloed, beurtvolgorde (§6). Ook Livia, als haar kaart hier ligt. */
+/** Alle bieders op een factie, van hoog naar laag: totaalbod, Onderonsje, invloed, beurtvolgorde (§6). Ook Livia, als haar kaart hier ligt. */
 export function bieders(tafel: Tafel, factie: string): { speler: string; bod: number }[] {
   const s = tafel.staat;
   const livia = meebieder(tafel, factie);
   const families = s.beurtvolgorde.map((speler) => {
     const f = tafel.familie(speler);
     const bod = f.biedingen.filter((b) => b.factie === factie).reduce((som, b) => som + b.munt, f.bodbonus === factie ? BODBONUS : 0);
-    return { speler, bod, invloed: f.sporen.I + f.invloed + som(tafel, speler, "gelijkspel") + (f.mandaat === factie ? som(tafel, speler, "mandaat") : 0) };
+    return { speler, bod, onderonsje: f.onderonsje ? 1 : 0, invloed: f.sporen.I + f.invloed + som(tafel, speler, "gelijkspel") + (f.mandaat === factie ? som(tafel, speler, "mandaat") : 0) };
   });
   // Bij een gelijk bod gaat elke familie voor Livia (§14).
-  return [...families, ...(livia ? [{ speler: livia, bod: LIVIABOD, invloed: -1 }] : [])]
+  return [...families, ...(livia ? [{ speler: livia, bod: LIVIABOD, onderonsje: 0, invloed: -1 }] : [])]
     .filter((f) => f.bod > 0)
-    .sort((a, b) => b.bod - a.bod || b.invloed - a.invloed)
+    .sort((a, b) => b.bod - a.bod || b.onderonsje - a.onderonsje || b.invloed - a.invloed)
     .map(({ speler, bod }) => ({ speler, bod }));
 }
 

@@ -1,12 +1,13 @@
 import { tol, type Bordregel } from "./bordpersonages.ts";
 import { hemelplekken, trekTwee } from "./hemel.ts";
 import { vlotenVan } from "./grid.ts";
+import { gebruikKlaar, techniekkorting } from "./invloedskaarten.ts";
 import { naarLinks, neemBezoek, voerNonKaart } from "./lijn.ts";
 import type { Hemellichaam } from "./inhoud.ts";
 import type { Baat } from "./opbrengst.ts";
 import type { Bezoek, Meekomer } from "./staat.ts";
 import { RONDES, type Tafel } from "./tafel.ts";
-import { eigenSchepen, NOODSCHILD, RICHTLASER, som, type Doorlopend } from "./techniek.ts";
+import { eigenSchepen, NOODSCHILD, RICHTLASER, som, type Doorlopend, type Techniek } from "./techniek.ts";
 
 /** Iets wat een gevallen personage pas later doet; zolang ligt de kaart met `wacht` bij de familie (§14). */
 export type Wacht =
@@ -291,10 +292,16 @@ export function laatGridactieVervallen(tafel: Tafel, speler: string): void {
  * Wat een infrastructuuractivatie kost: een tegel gebruiken of er iets kopen, ook op de Scheepswerf (§9).
  * Korting gaat van het hele bedrag af, ook van het geld van Kaan (§14).
  */
-export function activeringsprijs(tafel: Tafel, speler: string, tegel: string, prijs: number, techniek: boolean): number {
+export function activeringsprijs(tafel: Tafel, speler: string, tegel: string, prijs: number, techniek: Techniek["soort"] | null): number {
+  return prijsMetKaarten(tafel, speler, tegel, prijs, techniek).prijs;
+}
+
+/** De prijs, en welke invloedskaarten die lager maken; hun korting komt als laatste (§14). */
+function prijsMetKaarten(tafel: Tafel, speler: string, tegel: string, prijs: number, techniek: Techniek["soort"] | null): { prijs: number; effecten: string[] } {
   const aantal = (wacht: Wacht) => wachtend(tafel, speler, wacht).length;
   const extra = aantal("activering-duurder") - aantal("activering-goedkoper") + (techniek ? aantal("techniek-duurder") : 0);
-  return Math.max(0, prijs + tol(tafel, tegel) + TARIEF * extra - som(tafel, speler, "activeringskorting"));
+  const kost = Math.max(0, prijs + tol(tafel, tegel) + TARIEF * extra - som(tafel, speler, "activeringskorting"));
+  return techniek ? techniekkorting(tafel, speler, techniek, kost) : { prijs: kost, effecten: [] };
 }
 
 /** Betaalt een activatie of aankoop; het geld van Kaan gaat naar de pot, de rest naar de bank. */
@@ -303,8 +310,9 @@ export function betaalOpTegel(tafel: Tafel, speler: string, tegel: string, kost:
   tafel.staat.pot += Math.min(kost, tol(tafel, tegel));
 }
 
-export function betaalActivering(tafel: Tafel, speler: string, tegel: string, prijs: number, techniek: boolean): number {
-  const kost = activeringsprijs(tafel, speler, tegel, prijs, techniek);
+export function betaalActivering(tafel: Tafel, speler: string, tegel: string, prijs: number, techniek: Techniek["soort"] | null): number {
+  const { prijs: kost, effecten } = prijsMetKaarten(tafel, speler, tegel, prijs, techniek);
+  for (const effect of effecten) gebruikKlaar(tafel, speler, effect);
   betaalOpTegel(tafel, speler, tegel, kost);
   verbruik(tafel, speler, "activering-duurder");
   verbruik(tafel, speler, "activering-goedkoper");

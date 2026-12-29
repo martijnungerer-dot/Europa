@@ -4,9 +4,10 @@ import {
 } from "./grid.ts";
 import type { Hemellichaam, Laagbonus } from "./inhoud.ts";
 import { vervul } from "./incentives.ts";
+import { kaartmoment, noodsprongen, speelNoodsprong } from "./invloedskaarten.ts";
 import { voerNonKaart } from "./lijn.ts";
 import { draaiOm, tapbaar, verbruik, wachtend } from "./personages.ts";
-import type { Afhandeling, Gevecht, Keuze, Reis, Schip, Stap, StapVan, Tussenstop, Vloot } from "./staat.ts";
+import type { Afhandeling, Gevecht, Keuze, Reis, Schip, Speelkeuze, Stap, StapVan, Tussenstop, Vloot } from "./staat.ts";
 import { ficheVan, som, VERDEDIGINGSWERK } from "./techniek.ts";
 import { HANDLIMIET, type Tafel } from "./tafel.ts";
 import { aanvalDoorWet, betaalWet, geldt, wetNaClaim } from "./wetten.ts";
@@ -208,6 +209,8 @@ function begintGevecht(tafel: Tafel, aanvaller: Vloot, vandaan: number | null, t
     emp: [],
     gesneuveld: 0,
     geraakt: false,
+    gespeeld: [],
+    afgesneden: [],
   };
   const tegen = [verdediger && wie(tafel, verdediger).replace(/^Het/, "het"), werk && `het verdedigingswerk van ${tafel.huis(bezetter!)}`].filter(Boolean).join(" en ");
   tafel.meld("gevecht", `${wie(tafel, aanvaller)} valt ${tegen} aan op ${noem(vak)}`);
@@ -239,12 +242,17 @@ export function verdelingen(gevecht: Gevecht | null, alle: Schip[], schade: numb
   });
 }
 
-type Kant = "aanvaller" | "verdediger";
+export type Kant = "aanvaller" | "verdediger";
 
 /** De vloot van deze kant; de verdediger heeft er geen als alleen zijn verdedigingswerk vecht. */
-const vlootAan = (tafel: Tafel, gevecht: Gevecht, kant: Kant): Vloot | undefined => vlootVan(tafel, gevecht[kant] ?? "");
+export const vlootAan = (tafel: Tafel, gevecht: Gevecht, kant: Kant): Vloot | undefined => vlootVan(tafel, gevecht[kant] ?? "");
 /** Het verdedigingswerk staat altijd aan de kant van de verdediger: wie er eindigt, valt aan. */
-const werkAan = (tafel: Tafel, gevecht: Gevecht, kant: Kant): Schip | null => (kant === "verdediger" ? tafel.staat.grid[gevecht.vak]!.werk : null);
+export const werkAan = (tafel: Tafel, gevecht: Gevecht, kant: Kant): Schip | null => (kant === "verdediger" ? tafel.staat.grid[gevecht.vak]!.werk : null);
+/** De familie die aan deze kant vecht, ook als alleen haar verdedigingswerk er staat; null is een piratenschip. */
+export function wieVecht(tafel: Tafel, kant: Kant): string | null {
+  const gevecht = tafel.staat.gevecht!;
+  return vlootAan(tafel, gevecht, kant)?.eigenaar ?? (werkAan(tafel, gevecht, kant) ? tafel.staat.grid[gevecht.vak]!.bezetter : null);
+}
 
 /**
  * Alle manieren om de schade over de vloot en het verdedigingswerk te verdelen (§11).
@@ -294,7 +302,7 @@ function zonderDecoy(schip: Schip): void {
 }
 
 /** Ruimt het gevecht op en geeft terug wie daarna nog iets mag met de gesneuvelde schepen (Bergingskapitein). */
-function eindGevecht(tafel: Tafel): Stap[] {
+export function eindGevecht(tafel: Tafel): Stap[] {
   const { aanvaller, verdediger, gesneuveld } = tafel.staat.gevecht!;
   for (const id of [aanvaller, verdediger]) for (const schip of vlootVan(tafel, id ?? "")?.schepen ?? []) zonderDecoy(schip);
   tafel.staat.gevecht = null;
@@ -401,7 +409,9 @@ function safeHavenActie(tafel: Tafel, vloot: Vloot): void {
 function geefBonus(tafel: Tafel, speler: string, bonus: Laagbonus): void {
   const familie = tafel.familie(speler);
   if (bonus === "aanschaf") familie.extraAanschaf += 1;
-  else if (bonus === "invloedskaart") familie.invloedskaarten = Math.min(HANDLIMIET, familie.invloedskaarten + 1);
+  else if (bonus === "invloedskaart") {
+    if (familie.invloedskaarten.length < HANDLIMIET) tafel.trekInvloedskaarten(speler, 1);
+  }
   else familie.straks.push(bonus);
 }
 
@@ -551,9 +561,10 @@ export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
 
   gevechtsronde: {
     voer(tafel) {
-      Object.assign(tafel.staat.gevecht!, { geraakt: false, extra: { aanvaller: 0, verdediger: 0 }, dekking: { aanvaller: 0, verdediger: 0 }, schild: [] });
+      Object.assign(tafel.staat.gevecht!, { geraakt: false, extra: { aanvaller: 0, verdediger: 0 }, dekking: { aanvaller: 0, verdediger: 0 }, schild: [], gespeeld: [], afgesneden: [] });
+      const vechters = (["aanvaller", "verdediger"] as const).flatMap((kant) => wieVecht(tafel, kant) ?? []);
       // TESTAANNAME: eerst zet de aanvaller fiches in, dan de verdediger (README, vraag 18).
-      tafel.eerst({ doe: "gevechtsinzet", kant: "aanvaller" }, { doe: "gevechtsinzet", kant: "verdediger" }, { doe: "treffen" });
+      tafel.eerst(kaartmoment("gevecht", vechters), { doe: "gevechtsinzet", kant: "aanvaller" }, { doe: "gevechtsinzet", kant: "verdediger" }, { doe: "treffen" });
     },
   },
   gevechtsinzet: {
@@ -673,24 +684,23 @@ export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
     voer(tafel, { kant, verplicht }) {
       const gevecht = tafel.staat.gevecht!;
       const vloot = vlootAan(tafel, gevecht, kant);
-      const wegen = vloot?.eigenaar ? [...terugwegen(tafel, vloot, gevecht.terug[kant]).keys()].map((vak) => ({ vak })) : [];
-      if (wegen.length === 0) return vechtDoor(tafel, kant);
-      return { speler: vloot!.eigenaar!, tekst: "Waarheen trek je terug?", opties: verplicht ? wegen : [DOOR, ...wegen] };
+      if (!vloot?.eigenaar || gevecht.afgesneden.includes(kant)) return vechtDoor(tafel, kant);
+      const wegen = [...terugwegen(tafel, vloot, gevecht.terug[kant]).keys()];
+      const sprongen = noodsprongen(tafel, kant, wegen);
+      if (wegen.length + sprongen.length === 0) return vechtDoor(tafel, kant);
+      const opties = [...wegen.map((vak) => ({ vak })), ...sprongen];
+      // Een Noodsprong hoeft nooit: zonder gewone weg terug mag je ook doorvechten.
+      return { speler: vloot.eigenaar, tekst: "Waarheen trek je terug?", opties: verplicht && wegen.length > 0 ? opties : [DOOR, ...opties], ...(sprongen.length > 0 && { geheim: true }) };
     },
-    antwoord(tafel, { kant }, keuze) {
+    antwoord(tafel, { kant }, keuze, speler) {
       if (keuze === DOOR) return vechtDoor(tafel, kant);
       const gevecht = tafel.staat.gevecht!;
       const vloot = vlootAan(tafel, gevecht, kant)!;
       const doel = vakVan(keuze);
-      const over = gevecht.terug[kant] - terugwegen(tafel, vloot, gevecht.terug[kant]).get(doel)!;
-      const vandaan = vloot.vak;
-      // Blijft het verdedigingswerk over, dan komt een gevecht op het nieuwe vakje eerst.
-      const naloop = werkAan(tafel, gevecht, kant) ? laatWerkAchter(tafel) : eindGevecht(tafel);
-      verplaats(tafel, vloot, doel);
-      tafel.meld("terugtocht", `${wie(tafel, vloot)} trekt terug naar ${noem(doel)}`, vloot.eigenaar!);
-      sluitAan(tafel, vloot);
-      if (isBewaakt(tafel, doel, vloot.eigenaar)) begintGevecht(tafel, vloot, vandaan, over);
-      tafel.eerst(...naloop);
+      const sprong = "speelt" in (keuze as object);
+      if (sprong) speelNoodsprong(tafel, speler, (keuze as Speelkeuze).speelt);
+      const over = sprong ? 0 : gevecht.terug[kant] - terugwegen(tafel, vloot, gevecht.terug[kant]).get(doel)!;
+      tafel.eerst({ doe: "vuur", kant }, { doe: "trek-terug", kant, doel, over });
     },
   },
   hervat: {
@@ -730,11 +740,8 @@ export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
   },
 
   schip: {
-    voer(tafel, { speler, waarden }) {
-      const plekken = vlotenVan(tafel, speler)
-        .filter((v) => v.vak !== null && laagVan(v.vak) === 1 && v.schepen.length < MAX_SCHEPEN)
-        .map((v) => ({ vloot: v.id, vak: v.vak! }));
-      if (vlotenVan(tafel, speler).length < vlootlimiet(tafel, speler)) plekken.push(...DOKRING.map((vak) => ({ vloot: "nieuw", vak })));
+    voer(tafel, { speler, waarden, overal }) {
+      const plekken = schipplekken(tafel, speler, overal);
       const doelen = plekken.length > 0 ? plekken : [{ vloot: "scheepswerf", vak: null }];
       return { speler, tekst: "Kies je gratis schip en waar het komt", opties: (waarden ? [waarden] : BASISSCHEPEN).flatMap((schip) => doelen.map((d) => ({ schip, ...d }))) };
     },
@@ -744,7 +751,7 @@ export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
       if (vloot === "scheepswerf") return naarWerf(tafel, speler, [schip]);
       if (vloot === "nieuw") maakVloot(tafel, speler, vak!, [schip]);
       else vlootVan(tafel, vloot)!.schepen.push(schip);
-      tafel.meld("schip", `${tafel.huis(speler)} krijgt een schip ${waarden} in ${noem(vak!)}`, speler);
+      tafel.meld("schip", `${tafel.huis(speler)} krijgt een schip ${waarden} in ${noem(vak ?? "basis")}`, speler);
     },
   },
   "werk-plaatsen": {
@@ -817,8 +824,22 @@ export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
   },
 };
 
+/** De vloot verlaat het gevecht; op het nieuwe vakje kan een ander gevecht beginnen (§11). */
+export function trekTerug(tafel: Tafel, kant: Kant, doel: number, over: number): void {
+  const gevecht = tafel.staat.gevecht!;
+  const vloot = vlootAan(tafel, gevecht, kant)!;
+  const vandaan = vloot.vak;
+  // Blijft het verdedigingswerk over, dan komt een gevecht op het nieuwe vakje eerst.
+  const naloop = werkAan(tafel, gevecht, kant) ? laatWerkAchter(tafel) : eindGevecht(tafel);
+  verplaats(tafel, vloot, doel);
+  tafel.meld("terugtocht", `${wie(tafel, vloot)} trekt terug naar ${noem(doel)}`, vloot.eigenaar!);
+  sluitAan(tafel, vloot);
+  if (isBewaakt(tafel, doel, vloot.eigenaar)) begintGevecht(tafel, vloot, vandaan, over);
+  tafel.eerst(...naloop);
+}
+
 /** Na de keuze van de aanvaller mag de verdediger; blijven beide, dan volgt een nieuwe ronde (§11). */
-function vechtDoor(tafel: Tafel, kant: Kant): void {
+export function vechtDoor(tafel: Tafel, kant: Kant): void {
   tafel.eerst(kant === "aanvaller" ? { doe: "terugtocht", kant: "verdediger", verplicht: false } : { doe: "gevechtsronde" });
 }
 
@@ -837,6 +858,16 @@ function patstelling(tafel: Tafel): void {
   const naloop = eindGevecht(tafel);
   naarBegin(tafel, vloot, vandaan, "Niemand krijgt schade");
   tafel.eerst(...naloop);
+}
+
+/** Waar een gratis schip kan komen: een eigen vloot met plaats, of een nieuwe vloot in de Dokring. `overal`: ook in de basis en op een Safe Haven. */
+export function schipplekken(tafel: Tafel, speler: string, overal = false): { vloot: string; vak: number | null }[] {
+  const vloten = vlotenVan(tafel, speler);
+  const mag = (vak: number | null) => (vak === null ? overal : laagVan(vak) === 1 || (overal && isSafeHaven(tafel, vak)));
+  return [
+    ...vloten.filter((v) => mag(v.vak) && v.schepen.length < MAX_SCHEPEN).map((v) => ({ vloot: v.id, vak: v.vak })),
+    ...(vloten.length < vlootlimiet(tafel, speler) ? DOKRING.map((vak) => ({ vloot: "nieuw", vak })) : []),
+  ];
 }
 
 /** Aan het begin van je beurt herstelt elke vloot in de basis één schip; op de Scheepswerf herstelt alles (§11). */

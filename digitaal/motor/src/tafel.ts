@@ -92,6 +92,7 @@ export class Tafel {
         const { uit, aantal, verschillend } = baat;
         keuzes.push({ doe: "kies-token", speler, uit, aantal, ...(verschillend && { verschillend }) });
       } else if (baat.soort === "schip") keuzes.push({ doe: "schip", speler });
+      else if (baat.soort === "invloedskaarten") this.trekInvloedskaarten(speler, baat.aantal);
       else familie[baat.soort] += baat.aantal;
     }
     this.eerst(...keuzes);
@@ -102,7 +103,7 @@ export class Tafel {
   neem(speler: string, baten: readonly Baat[], naarPot: boolean, waarvoor: string): void {
     const familie = this.familie(speler);
     for (const baat of baten) {
-      if (baat.soort === "token" || baat.soort === "keuzetoken" || baat.soort === "schip") throw new Error("Dit verlies bestaat niet");
+      if (baat.soort === "token" || baat.soort === "keuzetoken" || baat.soort === "schip" || baat.soort === "invloedskaarten") throw new Error("Dit verlies bestaat niet");
       const echt = Math.min(familie[baat.soort], baat.aantal);
       familie[baat.soort] -= echt;
       if (naarPot && baat.soort === "geld") this.staat.pot += echt;
@@ -130,6 +131,28 @@ export class Tafel {
     if (!kaart) throw new Error("De ontwikkelingskaarten zijn op");
     this.onthuld = true;
     return kaart;
+  }
+
+  /** Is de trekstapel leeg, dan wordt de geschudde aflegstapel de nieuwe (§14). */
+  trekInvloedskaarten(speler: string, aantal: number): void {
+    const s = this.staat;
+    for (let i = 0; i < aantal; i++) {
+      if (s.invloedstapel.length === 0) {
+        s.invloedstapel = this.schud(s.invloedsafleg);
+        s.invloedsafleg = [];
+      }
+      const kaart = s.invloedstapel.shift();
+      if (!kaart) return this.meld("invloedskaart", "De invloedskaarten zijn op");
+      this.familie(speler).invloedskaarten.push(kaart);
+      this.onthuld = true;
+      this.fluister("invloedskaart", `Je trekt ${this.invloedskaart(kaart)}`, speler);
+    }
+  }
+
+  /** Een invloedskaart heeft geen eigen naam; de twee effecten samen zeggen welke het is. */
+  invloedskaart(id: string): string {
+    const { bord, grid } = this.inhoud.invloedskaarten.get(id)!;
+    return `${this.inhoud.invloedseffecten.get(bord)!.naam} / ${this.inhoud.invloedseffecten.get(grid)!.naam}`;
   }
 
   /** Nieuwe kaarten komen op plek 1; alles schuift op (§14). */

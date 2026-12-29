@@ -1,3 +1,4 @@
+import { vervul } from "./incentives.ts";
 import type { Tafel } from "./tafel.ts";
 import { tegelprijs } from "./wetten.ts";
 
@@ -37,4 +38,13 @@ export function koopTegel(tafel: Tafel, speler: string, id: string, nieuw = fals
   familie.materialen -= aanschafMaterialen;
   bouw(tafel, id, { nieuw, koper: speler });
   tafel.meld("aanschaf", `${tafel.huis(speler)} koopt ${naam} (level ${level})`, speler);
+}
+
+/** Een tegel buiten de bouwstap van de statusfase; hij telt mee voor het maximum per generatie (§14, Bijlage B). */
+export function koopTussendoor(tafel: Tafel, speler: string, id: string, nieuw: boolean): void {
+  const { naam, tokens } = tafel.tegel(id);
+  koopTegel(tafel, speler, id, nieuw);
+  tafel.familie(speler).extraAanschaf -= 1;
+  if (tokens.length > 0) tafel.geef(speler, tokens, naam);
+  vervul(tafel, speler, { soort: "tegel", actie: "kopen", tegel: id });
 }

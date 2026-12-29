@@ -986,7 +986,7 @@ function vrijhaven(): Staat {
 const versneller = (nummer: number): Zet => ({ soort: "missie-rechts", speler: ORSINI, versneller: nummer });
 /** De beurt gaat naar Halden, zonder de rest van de ronde te spelen. */
 const aanHalden = (s: Staat): Staat => {
-  s.beurt = { speler: HALDEN, hoofdacties: 1, gridacties: 1, snelheid: 0, commando: false };
+  s.beurt = { speler: HALDEN, hoofdacties: 1, gridacties: 1, snelheid: 0, commando: false, klaar: [], laatsteTegel: null };
   return s;
 };
 

@@ -20,7 +20,7 @@ test("§5 opzet: startmiddelen, startbonus van het familiebord, lijn van 9 en 5 
   assert.equal(s.families[ORSINI]!.geld, 22);
   assert.equal(s.families[HALDEN]!.materialen, 4);
   assert.equal(s.families[LINDQVIST]!.legitimiteit, 1);
-  assert.deepEqual([s.families[SARRA]!.invloed, s.families[SARRA]!.invloedskaarten], [1, 3]);
+  assert.deepEqual([s.families[SARRA]!.invloed, motor.nieuwSpel({ zaad: "sarra", families: [ORSINI, HALDEN, SARRA] }).staat.families[SARRA]!.invloedskaarten.length], [1, 1]);
   assert.deepEqual(s.families[HALDEN]!.sporen, { G: 0, T: 1, D: 1, I: 0 });
   assert.deepEqual([s.families[HALDEN]!.P, s.families[HALDEN]!.vasteP, s.pot], [2, 2, 0]);
   assert.equal(s.lijn.length, 9);

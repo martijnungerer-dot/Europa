@@ -53,7 +53,7 @@ function laneOpen(tafel: Tafel, vak: number, richting: Richting): boolean {
   return kaart.lanes.includes(tafel.staat.grid[vak]!.gedraaid ? omgedraaid(richting) : richting);
 }
 
-const verbonden = (tafel: Tafel, van: number, naar: number, richting: Richting) =>
+export const verbonden = (tafel: Tafel, van: number, naar: number, richting: Richting) =>
   laneOpen(tafel, van, richting) && laneOpen(tafel, naar, omgedraaid(richting));
 
 export function vlootVan(tafel: Tafel, id: string): Vloot | undefined {

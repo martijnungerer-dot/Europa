@@ -1,4 +1,5 @@
 import { laagVan } from "./grid.ts";
+import { kaartmoment } from "./invloedskaarten.ts";
 import type { Afhandeling, StapVan, Stem, Variant } from "./staat.ts";
 import { GENERATIES, type Tafel } from "./tafel.ts";
 import { som } from "./techniek.ts";
@@ -239,7 +240,7 @@ export const WETSTAPPEN: { [D in Wetstap]: Afhandeling<StapVan<D>> } = {
         if (stem.bord) familie.gebruikt.push(BORD);
         tafel.meld("stem", `${tafel.huis(speler)} stemt met ${kracht(tafel, speler, stem)} stemkracht op ${wet.varianten[stem.variant].naam}`, speler);
       }
-      tafel.eerst({ doe: "vetorecht", wachtend: beurtvolgorde, stemmen, minder: [0, 0, 0] });
+      tafel.eerst(kaartmoment("stemmen", beurtvolgorde), { doe: "vetorecht", wachtend: beurtvolgorde, stemmen, minder: [0, 0, 0] });
     },
   },
   /** Juridisch Vetorecht van het Hooggerechtshof werkt na het onthullen (Bijlage A). */

@@ -123,6 +123,25 @@ export interface Factie {
   naam: string;
 }
 
+/** Een invloedskaart: je gebruikt het middel, het bordeffect of het grideffect (§14). */
+export interface Invloedskaart {
+  id: string;
+  aantal: number;
+  middel: { soort: "geld" | "materialen" | "invloed"; aantal: number };
+  bord: string;
+  grid: string;
+}
+
+export interface Invloedseffect {
+  id: string;
+  naam: string;
+  plek: "bord" | "grid";
+  topeffect: boolean;
+  spelmoment: string;
+  voorwaarde: string;
+  tekst: string;
+}
+
 export interface Inhoud {
   ontwikkelingskaarten: Map<string, Ontwikkelingskaart>;
   tegels: Map<string, Tegel>;
@@ -133,6 +152,8 @@ export interface Inhoud {
   facties: Factie[];
   families: Familiebord[];
   hemellichamen: Map<string, Hemellichaam>;
+  invloedskaarten: Map<string, Invloedskaart>;
+  invloedseffecten: Map<string, Invloedseffect>;
 }
 
 export const BESTANDEN = [
@@ -144,6 +165,8 @@ export const BESTANDEN = [
   "facties.csv",
   "familieborden.csv",
   "hemellichamen.csv",
+  "invloedskaarten.csv",
+  "invloedseffecten.csv",
 ] as const;
 
 export function leesVoorwaarde(tekst: string): Voorwaarde {
@@ -300,6 +323,22 @@ function leesHemellichaam(rij: Rij): Hemellichaam {
   };
 }
 
+function leesInvloedskaart(rij: Rij): Invloedskaart {
+  const middel = leesBaat(rij.middel!);
+  if (!middel || !["geld", "materialen", "invloed"].includes(middel.soort)) throw new Error(`Onleesbaar middel bij ${rij.id}: "${rij.middel}"`);
+  return { id: rij.id!, aantal: Number(rij.aantal), middel: middel as Invloedskaart["middel"], bord: rij.bord!, grid: rij.grid! };
+}
+
+const leesInvloedseffect = (rij: Rij): Invloedseffect => ({
+  id: rij.id!,
+  naam: rij.naam!,
+  plek: rij.plek as "bord" | "grid",
+  topeffect: rij.soort === "topeffect",
+  spelmoment: rij.spelmoment!,
+  voorwaarde: rij.voorwaarde === "—" ? "" : rij.voorwaarde!,
+  tekst: rij.effect!,
+});
+
 function opId<T extends { id: string }>(lijst: T[]): Map<string, T> {
   const uit = new Map(lijst.map((x) => [x.id, x]));
   if (uit.size !== lijst.length) throw new Error("Dubbel ID in data/");
@@ -338,5 +377,7 @@ export function laadInhoud(bestanden: Record<string, string>): Inhoud {
       stemkracht: /\+1 stemkracht bij één wetstemming/.test(r.eenmalig_effect!),
     })),
     hemellichamen: opId(rijen("hemellichamen.csv").map(leesHemellichaam)),
+    invloedskaarten: opId(rijen("invloedskaarten.csv").map(leesInvloedskaart)),
+    invloedseffecten: opId(rijen("invloedseffecten.csv").map(leesInvloedseffect)),
   };
 }
