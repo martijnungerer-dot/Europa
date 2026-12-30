@@ -20,7 +20,7 @@
 | **Het Ganymedes-Akkoord**  | Geld — Econoom                                                        | Exportcontract — 4 geld: ontvang direct 3 materialen                                                                 | Investeringsfonds — 8 geld: +2 geldontwikkelingstokens                                                                |
 | **Het Congres van Europa** | Invloed — Institutionalist / Diplomaat                                | Lobbyist — 4 geld: +1 invloed én +1 invloedontwikkelingstoken                                                        | Achterkamerpolitiek — 5 geld: win deze generatie alle gelijke standen bij de factieresolutie                          |
 | **De Grote Rekrutering**   | Ontwikkelingskaarten — archetype vervalt (Opportunist geschrapt, §17) | Headhunter — 4 geld: reserveer 1 kaart van plek 4 t/m 9 van de ontwikkelingslijn; alleen jij mag deze kopen tot einde generatie, met 2 geld korting | Talentscout — 3 geld: bekijk de bovenste 3 kaarten van de ontwikkelingsstapel en leg ze terug in zelfgekozen volgorde |
-| **Het Buitenringkonvooi** | Deep Space — Expansionist | Konvooischeepsbouw — 3 geld: ontvang direct 1 schip 2-1 of 1-2 in de Dokring (in een vloot volgens de normale vlootregels, anders naar de Scheepswerf) | Navigatieopleiding — 3 geld: +1 Deep Space-ontwikkelingstoken |
+| **Het Buitenringkonvooi** | Deep Space — Expansionist | Konvooischeepsbouw — 3 geld: plaats 1 basisschip naar keuze in de Dokring | Navigatieopleiding — 3 geld: +1 Deep Space-ontwikkelingstoken |
 | **De Warmtewisseloperatie** | Infrastructuur en technologie — Ingenieur | Restwarmtecontract — 4 geld: ontvang direct 3 materialen | Onderzoeksconsortium — 5 geld: +1 technologieontwikkelingstoken en 2 materialen |
 | **De Volksraadpleging** | Politiek — Diplomaat | Campagnekas — 4 geld: +2 invloed (resource) | Agendazetter — 5 geld: +1 invloedontwikkelingstoken en +1 stemkracht bij de eerstvolgende wetstemming |
 | **De Open Bouwplaats** | Infrastructuur — Ingenieur | Bouwploeg — 3 geld: koop direct een infrastructuurtegel volgens de gewone regels | Leerwerkplaats — 4 geld: +1 technologieontwikkelingstoken |
@@ -35,6 +35,7 @@ TOEGEVOEGD (28-12-2026, Martijn via keuzepagina) — TESTBASELINE. Alleen deze t
 
 **Bij de versnellers**
 
+- **Konvooischeepsbouw.** Een basisschip is een schip 2-1 of 1-2; je kiest zelf welk. Het komt in de Dokring in een vloot volgens de gewone vlootregels (§11). Past het daar niet, dan gaat het naar de Scheepswerf. GEWIJZIGD (30-12-2026, Martijn: korte kaarttekst "Plaats 1 basisschip naar keuze in de Dokring"; het effect is niet veranderd).
 - **Bouwploeg.** De gewone prijs, voorwaarden, plekken en tokens gelden (§9), en de tegel telt mee voor de 2 tegels per generatie (§5). Hij werkt meteen, maar kost pas vanaf de volgende generatie onderhoud.
 - **Havenrechten.** De marker werkt bij elke aankomst, zoals bij de extra hoofdactie (§11), ook in de Dokring. In stap 9 gaat hij weg.
 - **Agendazetter.** De stemkracht blijft liggen tot de volgende stemming, ook als die in een latere generatie komt. Een herstemming (§19.2) telt ook. Daarna is de bonus op. GEWIJZIGD (30-12-2026, Martijn via keuzepagina; was: alleen in deze generatie).

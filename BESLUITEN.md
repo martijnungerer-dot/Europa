@@ -2,6 +2,10 @@
 
 Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovenaan. Voorstellen die nog niet zijn bevestigd staan onder "Openstaande voorstellen".
 
+## 2026-12-30
+
+- **Konvooischeepsbouw: korte kaarttekst.** Op de missiekaart Het Buitenringkonvooi staat voortaan "Plaats 1 basisschip naar keuze in de Dokring"; de spelregels leggen de rest uit. Besluit van Martijn (opmerking bij het bord, 30-12). Het effect verandert niet: een basisschip is een 2-1 of 1-2, en past het niet in een vloot, dan gaat het naar de Scheepswerf. Verwerkt in Bijlage B en `data/missiekaarten.csv`.
+
 ## 2026-12-29
 
 - **Wetten op de tijdlijn (TESTBASELINE).** De winnaar van de Kolonistenraad trekt drie wetten van een gesloten stapel, kiest er één en schudt de andere terug. De gekozen wet ligt in de volgende generatie open tussen vier eventkaarten. De tafel stemt aan het einde van de ronde waarin zij actief is, de pot krijgt eenmalig 2 tot 6 geld en de wet geldt direct. Wint niemand de Kolonistenraad, dan komt er geen wet. Het idee is van Martijn via chat; plek, ingang en potgeld zijn voorstellen van Claude, gekozen door Martijn op de keuzepagina. Vervangt van 27 en 28-12-2026: vijf wetten op een open rij, elke generatie een stemming, en stemmen in statusfase stap 7c. Verwerkt in §2, §4, §5, §6, §7, §12, §14, §18, §19 en `data/`.

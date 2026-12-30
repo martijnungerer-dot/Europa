@@ -47,8 +47,8 @@ export function Missiekaart() {
         {missie.versnellers.map((v, nr) => (
           <span key={v.naam} className="kaartvak">
             <b>{v.naam}</b>
-            <span>{v.effecttekst}</span>
-            <em><i className="munt">{v.prijs}</i> versneller{kopers[nr]!.map((wie, i) => <Fiche key={i} wie={wie} />)}</em>
+            <span>{v.effecttekst[0]!.toUpperCase() + v.effecttekst.slice(1)}</span>
+            <em><i className="munt">{v.prijs}</i>{kopers[nr]!.map((wie, i) => <Fiche key={i} wie={wie} />)}</em>
           </span>
         ))}
       </span>
