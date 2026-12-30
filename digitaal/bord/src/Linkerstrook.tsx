@@ -292,6 +292,23 @@ export function Linksoverzicht({ sluit }: { sluit(): void }) {
   const { zicht, spel } = useBlad();
   const rest = anderen(zicht.beurtvolgorde, spel.kijker);
   const ref = usePassend(`${rest.length}-${zicht.wetten.aangenomen.length}`);
+  const families = useRef<HTMLElement>(null);
+  // De kolonie is hoog en wordt daardoor klein; de families krijgen de ruimte die naast de kolonie overblijft.
+  useLayoutEffect(() => {
+    const pas = () => {
+      const el = families.current;
+      const heel = ref.current;
+      const om = heel?.parentElement;
+      if (!el || !heel || !om) return;
+      el.style.zoom = "1";
+      const z = Number(heel.style.zoom) || 1;
+      const breedte = om.clientWidth / z - (heel.scrollWidth - el.offsetWidth);
+      el.style.zoom = String(Math.max(1, Math.floor(Math.min(breedte / el.offsetWidth, om.clientHeight / z / el.offsetHeight, 1.2 / z) * 100) / 100));
+    };
+    pas();
+    window.addEventListener("resize", pas);
+    return () => window.removeEventListener("resize", pas);
+  }, [rest.length, zicht.wetten.aangenomen.length]);
   return (
     <div className="achter" onClick={sluit}>
       <div className="linksoverzicht groot" role="dialog" aria-label="De linkerkant van het bord" onClick={(e) => e.stopPropagation()}>
@@ -303,7 +320,7 @@ export function Linksoverzicht({ sluit }: { sluit(): void }) {
             <Wetstapel />
             <PubliekeWerken />
           </section>
-          <section className="deel deel-families">
+          <section ref={families} className="deel deel-families">
             <h3>De andere families</h3>
             {rest.map((id) => <Familiebalk key={id} id={id} />)}
           </section>

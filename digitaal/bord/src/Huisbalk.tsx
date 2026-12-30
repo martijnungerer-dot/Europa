@@ -157,10 +157,11 @@ export function Huisbalk() {
         <small>Eigen homestead</small>
         <b>{huis(inhoud, id)}</b>
         <span className="rol"><Icoon naam={symbool} maat={12} /> {rijen.families[id]!.richting}</span>
+        <Pionnen wie={id} P={f.P} vast={f.vasteP} groot />
         <em>VP {f.vp}</em>
       </button>
       <div className="vak vak-middelen">
-        <Middelen id={id} />
+        <Middelen id={id} zonderP />
         <Eenmalig id={id} kan={extra} tekst={extra && !eenmaligKan ? "Extra's van je huis" : undefined} onClick={() => open(extra ? "huis" : `familie:${id}`)} />
       </div>
       <div className="vak vak-sporen"><Sporen id={id} /></div>

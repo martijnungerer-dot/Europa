@@ -261,9 +261,10 @@ export function Familiebalk({ id }: { id: string }) {
         <small>Plaats {zicht.beurtvolgorde.indexOf(id) + 1}</small>
         <b>{huis(inhoud, id)}</b>
         <span className="rol"><Icoon naam={HUIS[id]!.symbool} maat={12} /> {rij.richting}</span>
+        <Pionnen wie={id} P={f.P} vast={f.vasteP} groot />
         <em>VP {f.vp}</em>
       </button>
-      <div className="vak vak-middelen"><Middelen id={id} /><Eenmalig id={id} /></div>
+      <div className="vak vak-middelen"><Middelen id={id} zonderP /><Eenmalig id={id} /></div>
       <div className="vak vak-sporen"><Sporen id={id} /></div>
       <div className="vak vak-weten">
         <Bereik id={id} />
