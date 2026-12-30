@@ -175,11 +175,14 @@ export function Linkerstrook() {
       </button>
       <Barometer />
 
-      <button className={`tab tab-wetten kader ${kanWet ? "kan" : ""}`} title="" {...toon("wetten")} onClick={() => { wijs("wetten"); zetVast(true); }}>
-        {aangenomen.length > 0 && <span className="tabkaart" style={achter(aangenomen.at(-1)!.wet)} />}
-        <span className="etiket">Wetten</span>
-        <b>{aangenomen.length} aangenomen</b>
-        {stemming && <span className="stemming"><em>In stemming</em>{wetkaart(stemming.wet).naam}</span>}
+      <button className={`tab tab-wetten kader ${aangenomen.length === 0 ? "leeg" : ""} ${kanWet ? "kan" : ""}`} title="" aria-label={aangenomen.length === 0 ? "Wetten: nog geen wet aangenomen" : "Geldende wetten"} {...toon("wetten")} onClick={() => { wijs("wetten"); zetVast(true); }}>
+        {aangenomen.map(({ wet, variant }) => (
+          <span key={wet} className="tabwet">
+            <span className="tabkaart" style={achter(wet)} />
+            <b>{wetkaart(wet).varianten[variant]!.naam}</b>
+          </span>
+        ))}
+        {stemming && aangenomen.length > 0 && <span className="stemming"><em>In stemming</em>{wetkaart(stemming.wet).naam}</span>}
       </button>
 
       {anderen(zicht.beurtvolgorde, spel.kijker).map((id) => {
