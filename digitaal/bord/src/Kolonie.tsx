@@ -3,7 +3,7 @@ import { koopprijs } from "../../motor/src/biedfase.ts";
 import { Tafel } from "../../motor/src/tafel.ts";
 import { isWet } from "../../motor/src/wetkaarten.ts";
 import { tegelprijs } from "../../motor/src/wetten.ts";
-import { achter, beeld, huisbeeld } from "./beelden.ts";
+import { achter, beeld, huisbeeld, kaartbeeld } from "./beelden.ts";
 import { CATEGORIE, FACTIE, HUIS, inhoud, SPOORKLEUR } from "./spel.ts";
 import { Icoon, kanHier, Merk, kleur, Kop, useBlad, Pionnen, Teken } from "./Deel.tsx";
 import { factienaam, huis, tijdlijnnaam, voorbijeEvents, WERKPLAATS } from "./teksten.ts";
@@ -42,10 +42,9 @@ export function Kolonie() {
   return (
     <div className="kolonie">
 
-      <div className="tijdlijn">
-        {kan.has("tijdlijn") ? <button className="label roest kan" onClick={() => open("tijdlijn")} title="Plaats een Corporatiekaart">Tijdlijn +</button> : <span className="label roest">Tijdlijn</span>}
+      <div className="tijdlijn lijnkader">
+        {kan.has("tijdlijn") && <button className="label roest kan" onClick={() => open("tijdlijn")} title="Plaats een Corporatiekaart">+</button>}
         <div className="events">
-          {voorbij.map((kaart, i) => <button key={`v${i}`} className="oud" onClick={() => open(tijdlijnplek(kaart))}><span>{tijdlijnnaam(inhoud, kaart)}</span><b>✓</b></button>)}
           {zicht.tijdlijn.map(({ kaart, plaatser }, i) => {
             const naam = tijdlijnnaam(inhoud, kaart);
             const wet = isWet(kaart);
@@ -58,24 +57,40 @@ export function Kolonie() {
             );
           })}
         </div>
+        <button className={`afleg ${voorbij.length === 0 ? "leeg" : ""}`} disabled={voorbij.length === 0} onClick={() => open(tijdlijnplek(voorbij.at(-1)!))} title={voorbij.length === 0 ? "Hier komen de gebeurtenissen die voorbij zijn" : `Voorbij deze generatie: ${voorbij.map((k) => tijdlijnnaam(inhoud, k)).join(", ")}`}>
+          <small>Voorbij{voorbij.length > 0 && ` · ${voorbij.length}`}</small>
+          {voorbij.length > 0 && <span>{tijdlijnnaam(inhoud, voorbij.at(-1)!)}</span>}
+        </button>
         <button className={`pot ${kan.has("pot") ? "kan" : ""}`} onClick={() => open("pot")}><small>Pot</small> <b>{zicht.pot}</b></button>
       </div>
 
       <section className="markt">
         <Kop tint="ijs" rechts={`Nog ${zicht.ontwikkelstapel} in de stapel`}>De markt op het ijs — ontwikkelingskaarten</Kop>
-        <div className="lijn">
+        <div className="lijn lijnkader">
           {zicht.lijn.map((id) => {
             const kaart = inhoud.ontwikkelingskaarten.get(id)!;
             const { tint, icoon } = CATEGORIE[kaart.categorie]!;
             const { prijs } = koopprijs(tafel, spel.kijker, id);
+            const heel = kaartbeeld(id);
             const portret = beeld(id);
+            const titel = `${kaart.naam}${prijs === kaart.prijs ? "" : `, nu ${prijs} geld`}`;
+            if (heel) return (
+              <div key={id} className="plek">
+                <button className={`kaart echt ${kan.has(id) ? "kan" : ""}`} style={kleur(SPOORKLEUR[tint])} onClick={() => open(id)} aria-label={titel}>
+                  <img src={heel} alt="" />
+                  <Merk plek={id} />
+                  {prijs !== kaart.prijs && <span className="nuprijs" title={`Nu ${prijs} geld in plaats van ${kaart.prijs}`}><i className="munt">{prijs}</i></span>}
+                </button>
+                <img className="grootkaart" src={heel} alt="" />
+              </div>
+            );
             return (
+              <div key={id} className="plek">
               <button
-                key={id}
                 className={`kaart kader kleurkader glans ${kan.has(id) ? "kan" : ""} sfeer-${tint}`}
                 style={{ ...kleur(SPOORKLEUR[tint]), ...(portret && { background: `url(${portret}) center 22% / cover` }) }}
                 onClick={() => open(id)}
-                title={`${kaart.naam}${prijs === kaart.prijs ? "" : `, nu ${prijs} geld`}`}
+                title={titel}
               >
                 <Merk plek={id} />
                 <span className="kaartkop">
@@ -86,8 +101,13 @@ export function Kolonie() {
                 </span>
                 <span className="kaartvoet">{voorwaarde(kaart.voorwaarde)}</span>
               </button>
+              </div>
             );
           })}
+          <div className={`vervalvak ${zicht.aflegstapel.length === 0 ? "leeg" : ""}`} title={zicht.aflegstapel.length === 0 ? "Hier komen de kaarten die van de lijn vallen" : `Vervallen: ${zicht.aflegstapel.map((k) => inhoud.ontwikkelingskaarten.get(k)!.naam).join(", ")}`}>
+            <small>Vervallen{zicht.aflegstapel.length > 0 && ` · ${zicht.aflegstapel.length}`}</small>
+            {zicht.aflegstapel.length > 0 && (kaartbeeld(zicht.aflegstapel.at(-1)!) ? <img src={kaartbeeld(zicht.aflegstapel.at(-1)!)} alt={inhoud.ontwikkelingskaarten.get(zicht.aflegstapel.at(-1)!)!.naam} /> : <span>{inhoud.ontwikkelingskaarten.get(zicht.aflegstapel.at(-1)!)!.naam}</span>)}
+          </div>
         </div>
       </section>
 

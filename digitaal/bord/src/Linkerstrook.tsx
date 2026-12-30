@@ -193,6 +193,13 @@ export function Linkerstrook() {
         ))}
       </button>
 
+      {breed ? <PubliekeWerken /> : (
+        <button className={`tab tab-werken kader ${kan.has("publieke-werken") ? "kan" : ""}`} title="" aria-label="Publieke Werken" {...toon("publieke-werken")} onClick={() => { weg(); open("publieke-werken"); }}>
+          <span className="art" style={achter("publieke-werken")} />
+          {!achter("publieke-werken") && <Icoon naam="infrastructuur" maat={24} />}
+        </button>
+      )}
+
       {anderen(zicht.beurtvolgorde, spel.kijker).map((id) => (
         <button key={id} className={`tab familie kader ${id === spel.actief ? "aan-zet" : ""}`} style={kleur(HUIS[id]!.kleur)} title="" aria-label={huis(inhoud, id)} {...toon(`familie:${id}`)} onClick={() => { weg(); open(`familie:${id}`); }}>
           <Huistab id={id} breed={breed} />
@@ -209,12 +216,6 @@ export function Linkerstrook() {
         </button>
       )}
 
-      {breed ? <PubliekeWerken /> : (
-        <button className={`tab tab-werken kader ${kan.has("publieke-werken") ? "kan" : ""}`} title="" aria-label="Publieke Werken" {...toon("publieke-werken")} onClick={() => { weg(); open("publieke-werken"); }}>
-          <span className="art" style={achter("publieke-werken")} />
-          {!achter("publieke-werken") && <Icoon naam="infrastructuur" maat={24} />}
-        </button>
-      )}
       {breed ? (
         <span className="strookknoppen">
           <button className="strookalles" title="Terug naar de smalle tabjes" aria-label="Terug naar de smalle tabjes" onClick={() => { weg(); zetBreed(false); }}>‹</button>

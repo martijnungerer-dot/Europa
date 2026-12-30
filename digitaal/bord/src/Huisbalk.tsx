@@ -88,21 +88,28 @@ interface Stapelkaart {
 /** Van elke kaart blijft de kopregel zichtbaar. Wat je nu kunt gebruiken, ligt vooraan. */
 function Stapel({ titel, kaarten }: { titel: string; kaarten: Stapelkaart[] }) {
   const { open } = useBlad();
-  const rij = [...kaarten].sort((a, b) => Number(a.kan) - Number(b.kan)).slice(-4);
+  const rij = [...kaarten].sort((a, b) => Number(a.kan) - Number(b.kan));
+  // Tabbladen: onder elkaar tot de kolom vol is, dan een kolom ernaast.
+  const kolommen = Array.from({ length: Math.ceil(rij.length / PER_KOLOM) }, (_, i) => rij.slice(i * PER_KOLOM, (i + 1) * PER_KOLOM));
   return (
-    <div className="stapel">
+    <div className="stapel" style={{ flexGrow: Math.max(1, kolommen.length) }}>
       <span className="stapelkop"><span>{titel}</span><span>{kaarten.length}</span></span>
-      <div>
-        {rij.map((k, i) => (
-          <button key={`${k.id}${i}`} className={`${k.kan ? "kan" : ""} ${k.weg ? "getapt" : ""}`} style={{ ...kleur(k.tint), top: i * 15 }} onClick={() => open(k.id)}>
-            <b>{k.naam}</b><small>{k.regel}</small>
-          </button>
+      <div className="tabkolommen">
+        {kolommen.map((kolom, n) => (
+          <div key={n} className="tabkolom">
+            {kolom.map((k, i) => (
+              <button key={`${k.id}${i}`} className={`${k.kan ? "kan" : ""} ${k.weg ? "getapt" : ""}`} style={{ ...kleur(k.tint), top: i * 21 }} onClick={() => open(k.id)}>
+                <b>{k.naam}</b><small>{k.regel}</small>
+              </button>
+            ))}
+          </div>
         ))}
         {rij.length === 0 && <span className="leegvak" />}
       </div>
     </div>
   );
 }
+const PER_KOLOM = 4;
 
 /**
  * Staat de balk van je eigen familie vast onderaan (false), of klapt hij in tot een smalle regel en open je hem
@@ -163,6 +170,10 @@ export function Huisbalk() {
       </div>
       <div className="vak vak-middelen"><Middelen id={id} zonderP /></div>
       <div className="vak vak-sporen"><Sporen id={id} /></div>
+      <div className="vak vak-eigen">
+        <span className="vakkop"><span className="kolomkop">Eigen kaarten</span><button onClick={() => open("bezit")}>alles bekijken ›</button></span>
+        <div className="stapels"><Stapel titel="Engine" kaarten={engine} /><Stapel titel="Personen" kaarten={personen} /></div>
+      </div>
       <div className="vak vak-hand">
         <span className="vakkop"><span className="kolomkop">Hand · invloedskaarten</span><small>{hand.length} van {HANDLIMIET}</small></span>
         <div className="hand">
@@ -175,10 +186,6 @@ export function Huisbalk() {
             );
           })}
         </div>
-      </div>
-      <div className="vak vak-eigen">
-        <span className="vakkop"><span className="kolomkop">Eigen kaarten</span><button onClick={() => open("bezit")}>alles bekijken ›</button></span>
-        <div className="stapels"><Stapel titel="Engine" kaarten={engine} /><Stapel titel="Personen" kaarten={personen} /></div>
       </div>
       <Beurtknoppen />
     </footer>

@@ -1,6 +1,10 @@
 /** De art uit ontwerp/digitaal-bord/kaartstijl/; wat er nog niet is, krijgt een kleurverloop. */
 const beelden = import.meta.glob<string>("../../../ontwerp/digitaal-bord/kaartstijl/{infra,facties,huizen,achtergronden,kaarten,wetten,missies}/*.jpg", { query: "?inline", import: "default", eager: true });
 const portretten = import.meta.glob<string>("../../../ontwerp/digitaal-bord/kaarten/portretten/*.jpg", { query: "?inline", import: "default", eager: true });
+const heel = import.meta.glob<string>("../../../ontwerp/digitaal-bord/kaartstijl/heel/*.jpg", { query: "?inline", import: "default", eager: true });
+const heleKaart = Object.fromEntries(Object.entries(heel).map(([pad, url]) => [pad.split("/").at(-1)!.replace(".jpg", ""), url]));
+/** De hele ontwikkelingskaart zoals hij gedrukt wordt (kaartstijl/heel/), als die er is. */
+export const kaartbeeld = (id: string): string | undefined => heleKaart[id];
 const opNaam = Object.fromEntries(Object.entries({ ...portretten, ...beelden }).map(([pad, url]) => [pad.split("/").at(-1)!.replace(".jpg", ""), url]));
 
 export const beeld = (naam: string): string | undefined => opNaam[naam];
