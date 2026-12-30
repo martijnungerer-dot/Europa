@@ -77,7 +77,7 @@ export function bewaakt(s: Staat): void {
   assert.ok(s.pot >= 0);
   // Kiest iemand bij een verval, dan wordt de lijn pas daarna aangevuld (§5).
   const volgende = s.stappen.find((x) => x.doe === "lijn-aanvullen" || x.doe === "verval");
-  assert.ok(s.lijn.length === 9 || (volgende?.doe === "lijn-aanvullen" && s.lijn.length === 8), "de lijn is vol");
+  assert.ok(s.lijn.length === 6 || (volgende?.doe === "lijn-aanvullen" && s.lijn.length === 5), "de lijn is vol");
   const kaarten = [...s.lijn, ...s.ontwikkelstapel, ...s.aflegstapel, ...s.uitSpel];
   for (const stap of s.stappen) if (stap.doe === "opvang" || stap.doe === "lading" || stap.doe === "leg-personage" || (stap.doe === "bezoek" && !stap.onderweg)) kaarten.push(stap.kaart);
   kaarten.push(...s.opBord.map((p) => p.kaart));
@@ -98,8 +98,8 @@ export function bewaakt(s: Staat): void {
   assert.equal(new Set(wetten).size, wetten.length, "elke wet ligt op hooguit één plek");
   bewaakGrid(s);
   assert.deepEqual([...s.beurtvolgorde].sort(), Object.keys(s.families).sort());
-  // Er is altijd precies één ding aan de hand: een beurt, een vraag of het einde.
-  assert.ok(s.vraag ? s.vraag.opties.length > 1 || s.vraag.incentive : s.beurt !== null || s.fase === "einde");
+  // Er is altijd precies één ding aan de hand: een beurt, een vraag of het einde. Eén optie mag alleen als er ook iets mag dat er niet bij staat.
+  assert.ok(s.vraag ? s.vraag.opties.length > 1 || s.vraag.incentive || s.vraag.reis : s.beurt !== null || s.fase === "einde");
   for (const id of s.beurtvolgorde) {
     const eigen = s.incentives.filter((x) => x.eigenaar === id);
     assert.ok(eigen.filter((x) => x.beloning === "stap").length <= 1 && eigen.filter((x) => x.beloning !== "stap").length <= 3, "voorraad Incentives");
@@ -138,7 +138,7 @@ export function vloten(van: number, tot: number): void {
         // En de personages die op het bord blijven, vallen in de eerste ronden.
         const liggers = s.ontwikkelstapel.filter((k) => LIGGERS.includes(k));
         s.ontwikkelstapel = s.ontwikkelstapel.filter((k) => !liggers.includes(k));
-        liggers.forEach((k, j) => s.ontwikkelstapel.push(s.lijn.splice(8 - j, 1, k)[0]!));
+        liggers.forEach((k, j) => s.ontwikkelstapel.push(s.lijn.splice(5 - j, 1, k)[0]!));
       });
       for (const g of logboek) gezien.add(g.soort);
     }

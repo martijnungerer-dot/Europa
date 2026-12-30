@@ -141,7 +141,7 @@ const KOOP: Record<string, Koop> = {
   "1×, na de onthulling en vóór de factieresolutie: +2 op je totaalbod bij één factie waar je 1e, 2e of 3e staat (§7).": { tap: "bod-hoger" },
   "1×: gebruik een tegel die deze biedfase al door een ander is gebruikt. Dat is je gewone hoofdactie; kosten, voorwaarden en voorraad blijven gelden.": { tap: "dichte-tegel" },
   "Kies: herstel gratis 1 ondergelopen tegel, of krijg 2 materialen.": { voer: (tafel, speler) => tafel.eerst({ doe: "herstel-of-materialen", speler }) },
-  "Reserveer 1 kaart van plek 4 t/m 9 van de ontwikkelingslijn; alleen jij mag hem later deze generatie kopen, met 2 geld korting": {
+  "Reserveer 1 kaart van de ontwikkelingslijn; alleen jij mag hem later deze generatie kopen, met 2 geld korting": {
     voer: (tafel, speler) => tafel.eerst({ doe: "reserveer", speler }),
   },
   "Deze generatie tel je +3 invloed bij elke gelijke stand die met invloed wordt beslist": { geeft: { gelijkspel: 3 } },

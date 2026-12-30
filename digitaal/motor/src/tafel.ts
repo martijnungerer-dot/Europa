@@ -5,7 +5,9 @@ import { Toeval } from "./toeval.ts";
 
 export const RONDES = 5;
 export const GENERATIES = 5;
-export const LIJN = 9;
+export const LIJN = 6;
+/** Op de laatste plekken van de lijn, die het eerst vallen, is kopen 1 geld goedkoper (§14). */
+export const KORTING_VANAF = 4;
 export const HANDLIMIET = 5;
 /** Kopen en activeren met geld wordt zoveel duurder per level omhoog en goedkoper per level omlaag (§7, Herstructurering). */
 const SCHUIF_PER_LEVEL = 2;
