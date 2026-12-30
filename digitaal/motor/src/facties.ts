@@ -18,7 +18,12 @@ interface Onderdeel {
 interface Beloning {
   vast: Onderdeel[];
   keuze?: { aantal: number; uit: Record<string, Onderdeel> };
+  /** Wat de winnaar uit `vast` mag weggeven met Coalitiebestuur; een Actie uit `keuze` mag ook (§19.4). */
+  geeft?: Record<string, Onderdeel>;
 }
+
+const EUROPA_VERENIGD = "europa-verenigd";
+const RAAD_VP = 2;
 
 const token = (spoor: "G" | "T" | "D" | "I", aantal: number): Baat => ({ soort: "token", spoor, aantal });
 const middel = (soort: "geld" | "materialen" | "invloed" | "invloedskaarten", aantal: number): Baat => ({ soort, aantal });
@@ -38,6 +43,12 @@ const DENKTANKACTIES = {
   "technological-prowess": actie("technological-prowess", "Technological Prowess"),
   "deep-space-integratie": actie("deep-space-integratie", "Deep Space Integratie"),
 };
+const PROSPECTEERDERS = {
+  direct: { tekst: "2 geld en 2 materialen", baten: [middel("geld", 2), middel("materialen", 2)] },
+  indirect: { tekst: "1 Deep Space- en 1 technologieontwikkeling", baten: [token("D", 1), token("T", 1)] },
+  actie: actie("verkenningsmissie-2", "Verkenningsmissie (2)"),
+};
+const GILDE = { direct: { tekst: "1 technologieontwikkeling en 1 invloedskaart", baten: [token("T", 1), middel("invloedskaarten", 1)] } };
 const VAKBOND: Onderdeel = { tekst: "Vrienden in de Vakbond: 3 invloed voor 1 tijdelijke P", invloed: 3, latereP: 1 };
 const GILDEACTIES = {
   reparatie: actie("reparatie", "Reparatie"),
@@ -48,18 +59,18 @@ const GILDEACTIES = {
 
 export const BELONINGEN: Record<string, [Beloning, Beloning, Beloning]> = {
   "FA-corporatie": [
-    { vast: [...Object.values(CORPORATIE), ABILITY] },
+    { vast: [...Object.values(CORPORATIE), ABILITY], geeft: CORPORATIE },
     { vast: [], keuze: { aantal: 1, uit: { ...CORPORATIE, ability: ABILITY } } },
     { vast: [ABILITY] },
   ],
   "FA-denktank": [
-    { vast: [...Object.values(DENKTANK), ABILITY], keuze: { aantal: 1, uit: DENKTANKACTIES } },
+    { vast: [...Object.values(DENKTANK), ABILITY], keuze: { aantal: 1, uit: DENKTANKACTIES }, geeft: DENKTANK },
     { vast: [], keuze: { aantal: 1, uit: { ...DENKTANK, ...DENKTANKACTIES, ability: ABILITY } } },
     { vast: [ABILITY] },
   ],
   "FA-kolonistenraad": [
     // De ability van deze factie is 1 tijdelijke P na de reset.
-    { vast: [{ ...ABILITY, latereP: 1 }, actie("europa-verenigd", "Europa Verenigd")] },
+    { vast: [{ ...ABILITY, latereP: 1 }, actie(EUROPA_VERENIGD, "Europa Verenigd")] },
     {
       vast: [],
       keuze: {
@@ -75,11 +86,8 @@ export const BELONINGEN: Record<string, [Beloning, Beloning, Beloning]> = {
   "FA-prospecteerders": [
     {
       vast: [
-        ABILITY,
-        { tekst: "2 geld en 2 materialen", baten: [middel("geld", 2), middel("materialen", 2)] },
-        { tekst: "1 Deep Space- en 1 technologieontwikkeling", baten: [token("D", 1), token("T", 1)] },
-        actie("verkenningsmissie-2", "Verkenningsmissie (2)"),
-      ],
+        ABILITY, ...Object.values(PROSPECTEERDERS)],
+      geeft: PROSPECTEERDERS,
     },
     {
       vast: [ABILITY],
@@ -95,8 +103,9 @@ export const BELONINGEN: Record<string, [Beloning, Beloning, Beloning]> = {
   ],
   "FA-technisch-gilde": [
     {
-      vast: [ABILITY, { tekst: "1 technologieontwikkeling en 1 invloedskaart", baten: [token("T", 1), middel("invloedskaarten", 1)] }],
+      vast: [ABILITY, GILDE.direct],
       keuze: { aantal: 3, uit: GILDEACTIES },
+      geeft: GILDE,
     },
     { vast: [ABILITY], keuze: { aantal: 1, uit: GILDEACTIES } },
     { vast: [], keuze: { aantal: 1, uit: { invloed: { tekst: "1 invloed", baten: [middel("invloed", 1)] }, ability: ABILITY } } },
@@ -182,6 +191,12 @@ function keerUit(tafel: Tafel, speler: string, factie: string, onderdeel: Onderd
   if (onderdeel.baten) tafel.geef(speler, onderdeel.baten, tafel.factie(factie));
   else tafel.meld("factiebeloning", `${tafel.huis(speler)} krijgt van ${tafel.factie(factie)}: ${onderdeel.tekst}`, speler);
   if (!onderdeel.actie) return;
+  // Europa Verenigd geeft altijd meteen 2 VP; de wet kiest de winnaar bij het klaarleggen van de volgende tijdlijn (§7, §19.1).
+  if (onderdeel.actie === EUROPA_VERENIGD) {
+    familie.vp += RAAD_VP;
+    familie.vpPolitiek += RAAD_VP;
+    return tafel.meld("vp", `${tafel.huis(speler)} krijgt ${RAAD_VP} VP als winnaar van de Kolonistenraad`, speler);
+  }
   if (tafel.staat.generatie < GENERATIES) familie.acties.push(onderdeel.actie);
   else if (VP_ACTIES.includes(onderdeel.actie)) {
     familie.vp += 1;
@@ -198,9 +213,21 @@ function combinaties(lijst: string[], aantal: number): string[][] {
   return lijst.flatMap((eerste, i) => combinaties(lijst.slice(i + 1), aantal - 1).map((rest) => [eerste, ...rest]));
 }
 
-export function beloon(tafel: Tafel, speler: string, factie: string, plaats: number): void {
-  const { vast, keuze } = BELONINGEN[factie]![plaats - 1]!;
-  if (keuze) {
+/** Wat de winnaar van deze factie met Coalitiebestuur kan weggeven: Direct, Indirect of een Actie, nooit de basis ability (§19.4). */
+export function weggeefbaar(factie: string): Record<string, Onderdeel> {
+  const { geeft, keuze } = BELONINGEN[factie]![0];
+  return geeft ? { ...geeft, ...keuze?.uit } : {};
+}
+export const geefGeschenk = (tafel: Tafel, speler: string, factie: string, deel: string): void => keerUit(tafel, speler, factie, weggeefbaar(factie)[deel]!);
+
+/** `zonder`: wat de winnaar met Coalitiebestuur weggaf. */
+export function beloon(tafel: Tafel, speler: string, factie: string, plaats: number, zonder?: string): void {
+  const { vast: alles, keuze: vrij, geeft } = BELONINGEN[factie]![plaats - 1]!;
+  const vast = zonder === undefined ? alles : alles.filter((x) => x !== geeft![zonder]);
+  // Een weggegeven Actie telt mee voor het aantal dat de winnaar mag kiezen.
+  const { [zonder ?? ""]: weg, ...uit } = vrij?.uit ?? {};
+  const keuze = vrij && { aantal: vrij.aantal - (weg ? 1 : 0), uit };
+  if (keuze && keuze.aantal > 0) {
     const haalbaar = Object.keys(keuze.uit).filter((id) => weigerInvloed(tafel, speler, keuze.uit[id]!.invloed ?? 0, 0) === null);
     const opties = combinaties(haalbaar, keuze.aantal).map((c) => c.join(" + "));
     tafel.eerst({ doe: "factiekeuze", speler, factie, plaats, opties });

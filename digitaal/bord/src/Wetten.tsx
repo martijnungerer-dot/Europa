@@ -1,32 +1,20 @@
 import { PUBLIEKE_WERKEN as W } from "../../motor/src/biedfase.ts";
-import { wetkaart } from "../../motor/src/wetkaarten.ts";
 import { kanHier, useBlad } from "./Deel.tsx";
 import { Wetkaart } from "./Linkerstrook.tsx";
 
-/** De wetagenda en de aangenomen wetten. Staat in het uitschuifblad van het tabje Wetten in de linkerstrook. */
+/** Linksboven, boven de tegenstanders: de geldende wetten en Publieke Werken. De wet waar de tafel nog over stemt, ligt op de tijdlijn. */
 export function Wetten() {
-  const { zicht, open } = useBlad();
-  const { agenda, aangenomen } = zicht.wetten;
-  const [nu, ...straks] = agenda.map(wetkaart);
+  const { zicht } = useBlad();
+  const { aangenomen, herstemmingen } = zicht.wetten;
   return (
     <div className="wetten">
-      <span className="kolomkop">Aangenomen</span>
-      {aangenomen.length === 0 && <p className="zacht">Nog geen wet aangenomen.</p>}
-      {aangenomen.map(({ wet, variant, vanaf }) => <Wetkaart key={wet} wet={wet} variant={variant} label={vanaf > zicht.generatie ? `Geldt vanaf generatie ${vanaf}` : undefined} />)}
-      {nu && (
-        <>
-          <span className="kolomkop">Wetagenda</span>
-          <Wetkaart wet={nu.id} label="Nu in stemming" />
-          <div className="agenda">
-            {straks.map(({ id, naam }) => <button key={id} className="wet" onClick={() => open(`wet:${id}`)}>{naam}</button>)}
-          </div>
-        </>
-      )}
+      <span className="kolomkop">Geldende wetten</span>
+      {aangenomen.length === 0 && <p className="zacht">Nog geen wet aangenomen. De wet waar de tafel over stemt, ligt op de tijdlijn.</p>}
+      {aangenomen.map(({ wet, variant }) => <Wetkaart key={wet} wet={wet} variant={variant} label={herstemmingen.some((h) => h.wet === wet) ? "Opnieuw in stemming" : undefined} />)}
     </div>
   );
 }
 
-/** Publieke Werken: een actie van de hele kolonie, onderaan de linkerstrook. */
 export function PubliekeWerken() {
   const { zetten, open } = useBlad();
   const kan = kanHier(zetten);
@@ -40,5 +28,6 @@ export function PubliekeWerken() {
       <b>{W.P} P · {W.vp} VP · {W.materialen} mat.</b>
       <small className="gewoon">onderhoud −{W.onderhoud}</small>
     </button>
+
   );
 }

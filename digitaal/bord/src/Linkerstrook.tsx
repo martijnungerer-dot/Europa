@@ -100,8 +100,7 @@ export function Linkerstrook() {
   const kan = kanHier(zetten);
   const missie = inhoud.missies.find((m) => m.id === zicht.missie.id)!;
   const vakjes = zicht.beurtvolgorde.length - 1; // §8
-  const { agenda, aangenomen } = zicht.wetten;
-  const nu = agenda[0] && wetkaart(agenda[0]);
+  const { aangenomen, stemming } = zicht.wetten;
   const kanWet = [...kan].some((k) => k.startsWith("wet:"));
 
   // Het blad ligt boven alles op het bord en blijft binnen beeld, ook bij het onderste tabje.
@@ -155,10 +154,10 @@ export function Linkerstrook() {
       </button>
 
       <button className={`tab tab-wetten kader ${kanWet ? "kan" : ""}`} title="" {...toon("wetten")} onClick={() => { wijs("wetten"); zetVast(true); }}>
-        {(aangenomen.at(-1)?.wet ?? agenda[0]) && <span className="tabkaart" style={achter(aangenomen.at(-1)?.wet ?? agenda[0]!)} />}
+        {aangenomen.length > 0 && <span className="tabkaart" style={achter(aangenomen.at(-1)!.wet)} />}
         <span className="etiket">Wetten</span>
         <b>{aangenomen.length} aangenomen</b>
-        {nu && <span className="stemming"><em>In stemming</em>{nu.naam}</span>}
+        {stemming && <span className="stemming"><em>In stemming</em>{wetkaart(stemming.wet).naam}</span>}
       </button>
 
       {anderen(zicht.beurtvolgorde, spel.kijker).map((id) => {
