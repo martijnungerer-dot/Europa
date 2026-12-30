@@ -251,29 +251,20 @@ function Huistab({ id, breed }: { id: string; breed: boolean }) {
   );
 }
 
-/** Getallen uit een wettekst, met plus of min waar de tekst dat zegt: "2 geld goedkoper" wordt "−2 geld". */
-export function wetcijfers(tekst: string): string[] {
-  const uit: string[] = [];
-  for (const m of tekst.matchAll(/([+−-])?(\d+) (geld|invloed|aanval|tijdelijke P|P|kaarten)(?: (goedkoper|korting|lager|minder|duurder|extra|hoger|meer))?/g)) {
-    const teken = m[1] ? (m[1] === "+" ? "+" : "−") : m[4] ? (["goedkoper", "korting", "lager", "minder"].includes(m[4]) ? "−" : "+") : "";
-    const stuk = `${teken}${m[2]} ${m[3]!.replace("tijdelijke P", "P")}`;
-    if (!uit.includes(stuk)) uit.push(stuk);
-  }
-  return uit.slice(0, 2);
-}
-
-/** De geldende wetten als korte lijst: links de getallen, daarnaast de naam. Een klik toont alle wetkaarten naast elkaar. */
-function Wetlijst() {
-  const { zicht, open } = useBlad();
-  const { aangenomen } = zicht.wetten;
+/**
+ * De geldende wetten als stapel: de laatst aangenomen wet ligt bovenop en zie je helemaal, van de oudere
+ * zie je alleen de onderste balk met de drie varianten, dus de effecten zonder de art.
+ */
+function Wetstapel() {
+  const { aangenomen, herstemmingen } = useBlad().zicht.wetten;
+  if (aangenomen.length === 0) return null;
+  const [laatste, ...ouder] = aangenomen.toReversed();
+  const label = (wet: string) => (herstemmingen.some((h) => h.wet === wet) ? "Opnieuw in stemming" : undefined);
   return (
-    <button className="inzicht wetlijst" style={kleur("#6a4a9a")} disabled={aangenomen.length === 0} onClick={() => open("wetten")}>
-      <span className="inzichtkop"><b>Wetten</b>{aangenomen.length > 0 && <span>alle kaarten ›</span>}</span>
-      {aangenomen.map(({ wet, variant }) => {
-        const v = wetkaart(wet).varianten[variant]!;
-        return <span key={wet} className="wetregel"><em>{wetcijfers(v.tekst).map((c) => <i key={c}>{c}</i>)}</em><b>{v.naam}</b></span>;
-      })}
-    </button>
+    <div className="wetstapel">
+      <Wetkaart wet={laatste!.wet} variant={laatste!.variant} label={label(laatste!.wet)} />
+      {ouder.map(({ wet, variant }) => <div key={wet} className="wetstrook" title={wetkaart(wet).naam}><Wetkaart wet={wet} variant={variant} label={label(wet)} /></div>)}
+    </div>
   );
 }
 
@@ -296,24 +287,6 @@ function usePassend(sleutel: unknown) {
   return ref;
 }
 
-/** Alle geldende wetkaarten naast elkaar, volledig leesbaar. */
-export function Wettenvenster({ sluit }: { sluit(): void }) {
-  const { zicht } = useBlad();
-  const { aangenomen, herstemmingen } = zicht.wetten;
-  const ref = usePassend(aangenomen.length);
-  return (
-    <div className="achter" onClick={sluit}>
-      <div className="linksoverzicht" role="dialog" aria-label="Geldende wetten" onClick={(e) => e.stopPropagation()}>
-        <header><b>Geldende wetten</b><button onClick={sluit} aria-label="Sluiten">✕</button></header>
-        <div className="pasvlak"><div ref={ref} className="wetrij" style={{ gridTemplateColumns: `repeat(${Math.min(Math.max(aangenomen.length, 1), aangenomen.length > 4 ? 3 : 2)}, 560px)` }}>
-          {aangenomen.length === 0 && <p className="zacht">Nog geen wet aangenomen.</p>}
-          {aangenomen.map(({ wet, variant }) => <Wetkaart key={wet} wet={wet} variant={variant} label={herstemmingen.some((h) => h.wet === wet) ? "Opnieuw in stemming" : undefined} />)}
-        </div></div>
-      </div>
-    </div>
-  );
-}
-
 /** Alles van de linkerkant tegelijk, uitvergroot naar het midden en passend op het scherm. */
 export function Linksoverzicht({ sluit }: { sluit(): void }) {
   const { zicht, spel } = useBlad();
@@ -327,7 +300,7 @@ export function Linksoverzicht({ sluit }: { sluit(): void }) {
           <section className="deel deel-kolonie">
             <h3>De kolonie</h3>
             <Missieblad />
-            <Wetlijst />
+            <Wetstapel />
             <PubliekeWerken />
           </section>
           <section className="deel deel-families">
