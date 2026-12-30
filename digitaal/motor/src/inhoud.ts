@@ -75,7 +75,7 @@ export interface Missie {
   resultaat: "missie-tegel" | "missie-haven" | null;
 }
 
-export type Bordeffect = "ruil" | "aanschafkorting" | "snelheid" | "gelijke-stand" | "stemkracht";
+export type Bordeffect = "ruil" | "aanschafkorting" | "snelheid" | "gelijke-stand" | "herstemming";
 export interface Familiebord {
   id: string;
   naam: string;
@@ -268,7 +268,7 @@ const BORDEFFECT: Record<string, Bordeffect> = {
   "Eén keer per spel: 2 geld korting op een persoonlijke infrastructuuraanschaf in statusfase stap 7a.": "aanschafkorting",
   "Eén keer per spel: één gridactie geeft je vloot +1 snelheid.": "snelheid",
   "Eén keer per spel: win één gelijke stand bij de factieresolutie (na kaarteffecten, vóór de invloedsvergelijking).": "gelijke-stand",
-  "Eén keer per spel: +1 stemkracht bij één wetstemming.": "stemkracht",
+  "Eén keer per spel, vanaf generatie 3, in je eigen beurt: laat de tafel aan het einde van de ronde opnieuw stemmen over één geldende wet.": "herstemming",
 };
 
 /** Versnellers en resultaten die niet als opbrengst te lezen zijn, letterlijk uit `data/`. */
@@ -276,7 +276,7 @@ const VERSNELLERSTAP: Record<string, Versnellerstap> = {
   "koop direct een infrastructuurtegel volgens de gewone regels": "bouwploeg",
   "leg een marker op een Safe Haven; komt daar deze generatie een vloot van een ander aan, dan krijg jij 2 geld van de bank": "havenrechten",
   "één van je vloten heeft deze generatie +1 snelheid": "loodsen",
-  "+1 invloedontwikkelingstoken en +1 stemkracht bij de eerstvolgende wetstemming in deze generatie": "agendazetter",
+  "+1 invloedontwikkelingstoken en +1 stemkracht bij de eerstvolgende wetstemming": "agendazetter",
   "win deze generatie alle gelijke standen bij de factieresolutie": "achterkamer",
   "reserveer 1 kaart van plek 4 t/m 9 van de ontwikkelingslijn; alleen jij mag deze kopen tot einde generatie, met 2 geld korting": "reserveer",
   "bekijk de bovenste 3 kaarten van de ontwikkelingsstapel en leg ze terug in zelfgekozen volgorde": "talentscout",

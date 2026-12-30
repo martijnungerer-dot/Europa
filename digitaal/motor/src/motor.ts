@@ -65,7 +65,7 @@ export class Motor {
 
   /** De staat zoals deze speler hem mag zien. */
   zicht(staat: Staat, kijker: string): Zicht {
-    const { zaad: _z, toeval: _t, stappen: _s, ontwikkelstapel, eventdecks, missiestapel, laagdecks, invloedstapel, families, vraag, beurt, ...open } = structuredClone(staat);
+    const { zaad: _z, toeval: _t, stappen: _s, ontwikkelstapel, eventdecks, missiestapel, laagdecks, invloedstapel, families, vraag, beurt, wetten, ...open } = structuredClone(staat);
     return {
       ...open,
       // Een kaart die klaarligt, blijft geheim.
@@ -74,6 +74,7 @@ export class Motor {
       eventdecks: Object.fromEntries(Object.entries(eventdecks).map(([deck, kaarten]) => [deck, kaarten.length])),
       missiestapel: missiestapel.length,
       invloedstapel: invloedstapel.length,
+      wetten: { ...wetten, stapel: wetten.stapel.length },
       laagdecks: { "2": laagdecks["2"].length, "3": laagdecks["3"].length },
       vraag: vraag?.geheim && vraag.speler !== kijker ? { ...vraag, opties: [] } : vraag,
       families: Object.fromEntries(
