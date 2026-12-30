@@ -175,6 +175,8 @@ export function verberg(echt: Staat, wie: string, toeval: Toeval): Staat {
   s.toeval = toeval.getal(4294967295);
   s.ontwikkelstapel = toeval.schud(s.ontwikkelstapel);
   s.missiestapel = toeval.schud(s.missiestapel);
+  // Wie drie wetten trok en er één kiest, ziet die bovenste kaarten wel.
+  if (s.stappen[0]?.doe !== "wet-kiezen") s.wetten.stapel = toeval.schud(s.wetten.stapel);
   for (const deck of Object.keys(s.eventdecks)) s.eventdecks[deck] = toeval.schud(s.eventdecks[deck]!);
   for (const laag of ["2", "3"] as const) s.laagdecks[laag] = toeval.schud(s.laagdecks[laag]);
   const anderen = Object.values(s.families).filter((f) => f.id !== wie);

@@ -7,7 +7,7 @@ import { Tafel, TOP } from "../../motor/src/tafel.ts";
 import { subactierecht } from "../../motor/src/techniek.ts";
 
 const INKOMEN = [0, 1, 2, 4, 6, 9, 12, 14, 16, 18];
-const STAPPEN = ["facties", "deep-space", "inkomen", "onderhoud", "aanschaf", "pot-bouwt", "wetten", "missie", "reset"] as const;
+const STAPPEN = ["facties", "deep-space", "inkomen", "onderhoud", "aanschaf", "pot-bouwt", "wet-kiezen", "missie", "reset"] as const;
 const ACTIES = ["corporatiekaart", "technological-prowess", "deep-space-integratie", "europa-verenigd", "verkenningsmissie-1", "verkenningsmissie-2", "reparatie", "versnelde-bouw", "gerichte-brownout", "herstructurering"];
 
 export const spoorVp = (f: Familie): number =>
@@ -110,7 +110,8 @@ export class Kenmerken {
     z("ronde", status ? 1 : s.ronde / 5);
     z("status", status ? 1 : 0);
     z("voor", s.fase === "voorbereiding" ? 1 : 0);
-    for (const stap of STAPPEN) z(`nog:${stap}`, nog(stap) ? 1 : 0);
+    // De naam van het kenmerk blijft "wetten", zodat bewaarde gewichten passen.
+    for (const stap of STAPPEN) z(`nog:${stap === "wet-kiezen" ? "wetten" : stap}`, nog(stap) ? 1 : 0);
     // Hoeveel beurten heeft deze familie nog in deze biedfase?
     const mijnBeurten = s.stappen.filter((x) => x.doe === "beurt" && x.speler === wie).length;
     z("beurten", status ? 0 : (Math.max(0, 5 - Math.max(1, s.ronde)) + mijnBeurten) / 5);
@@ -122,7 +123,7 @@ export class Kenmerken {
     const levels = tafel.actieveLevels();
     const vasteP = Object.values(s.families).reduce((som, x) => som + x.vasteP, 0);
     const schuld = Math.max(0, 5 + (s.populatieGratis ? 0 : vasteP) + levels - s.onderhoudsverlaging);
-    const komt = s.tijdlijn.reduce((som, x) => som + this.#inhoud.events.get(x.kaart)!.waarde, 0);
+    const komt = s.tijdlijn.reduce((som, x) => som + (this.#inhoud.events.get(x.kaart)?.waarde ?? 0), 0); // een wet heeft geen waarde
     const tekort = nog("onderhoud") ? schuld - s.pot - komt : 0;
     z("pot", s.pot / 20);
     z("tekort", Math.max(0, tekort) / 10);
