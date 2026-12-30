@@ -1,6 +1,6 @@
 import { createContext, useContext, type ReactNode } from "react";
 import type { Keuze, MogelijkeZet, Zet, Zicht } from "../../motor/src/index.ts";
-import { ICONEN, inhoud } from "./spel.ts";
+import { HUIS, ICONEN, inhoud } from "./spel.ts";
 import { doelplek, plekken } from "./teksten.ts";
 import type { Verloop } from "./verloop.ts";
 
@@ -50,5 +50,25 @@ export function Kop({ children, rechts, tint = "" }: { children: ReactNode; rech
       <span>{children}</span>
       {rechts && <span className="kop-rechts">{rechts}</span>}
     </div>
+  );
+}
+
+/**
+ * De populatie van een familie als pionnetjes op rondjes. Een pion staat op elk rondje met beschikbare
+ * populatie; een gebruikt pionnetje is weg en laat een leeg rondje achter. Gestippelde rondjes zijn
+ * plekken die de familie nog kan krijgen (de vaste voorraad gaat tot 3).
+ */
+export function Pionnen({ wie, P, vast, groot }: { wie: string; P: number; vast: number; groot?: boolean }) {
+  const plekken = Math.max(3, vast, P);
+  const gebruikt = Math.max(0, vast - P);
+  const tekst = `Populatie: ${P} beschikbaar${gebruikt ? `, ${gebruikt} gebruikt` : ""}, vaste voorraad ${vast} van hoogstens 3`;
+  return (
+    <span className={`pionnen ${groot ? "groot" : ""}`} style={kleur(HUIS[wie]!.kleur)} role="img" aria-label={tekst} title={tekst}>
+      {Array.from({ length: plekken }, (_, i) => (
+        <i key={i} className={i < P ? (i < vast ? "staat" : "staat extra") : i < vast ? "leeg" : "kan"}>
+          {i < P && <svg viewBox="0 0 12 16" aria-hidden="true"><circle cx="6" cy="3.6" r="3.1" /><path d="M6 6.2c-1.5 0-2.2.9-2.5 2.3L2.2 14.4h7.6L8.5 8.5C8.2 7.1 7.5 6.2 6 6.2z" /></svg>}
+        </i>
+      ))}
+    </span>
   );
 }

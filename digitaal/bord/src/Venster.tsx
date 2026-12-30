@@ -11,7 +11,7 @@ import { Tafel } from "../../motor/src/tafel.ts";
 import { wetkaart } from "../../motor/src/wetkaarten.ts";
 import { tegelprijs } from "../../motor/src/wetten.ts";
 import { CATEGORIE, FACTIE, HUIS, inhoud, rijen, SPOORKLEUR } from "./spel.ts";
-import { kleur, useBlad } from "./Deel.tsx";
+import { kleur, Pionnen, useBlad } from "./Deel.tsx";
 import { beeld } from "./beelden.ts";
 import { Middelen, Sporen } from "./Huisbalk.tsx";
 import { voorwaarde } from "./Kolonie.tsx";
@@ -247,6 +247,11 @@ function Regel({ kop, children }: { kop: string; children: ReactNode }) {
 }
 
 /** Wat het venster van een onderdeel vertelt, zonder de acties: voor de uitschuifbladen van de linkerstrook. Met een kaart erin komt die in plaats van de tekst. */
+function Populatie({ id }: { id: string }) {
+  const f = useBlad().zicht.families[id]!;
+  return <div className="populatierij"><span>Populatie</span><Pionnen wie={id} P={f.P} vast={f.vasteP} groot /></div>;
+}
+
 export function Inzicht({ sleutel, children }: { sleutel: string; children?: ReactNode }) {
   const { zicht, spel, open } = useBlad();
   const { titel, tint, inhoud: tekst } = beschrijf(sleutel, zicht, new Tafel(spel.staat, inhoud));
@@ -257,6 +262,7 @@ export function Inzicht({ sleutel, children }: { sleutel: string; children?: Rea
       {plaatje && <div className="vensterbeeld" style={{ backgroundImage: `url(${plaatje})` }} />}
       {children ?? (
       <div className="vensterlijf">
+        {sleutel.startsWith("familie:") && <Populatie id={sleutel.slice(8)} />}
         {sleutel.startsWith("familie:") && <Bereik id={sleutel.slice(8)} />}
         {tekst}
       </div>

@@ -10,7 +10,6 @@ import { huis, versnellerkopers } from "./teksten.ts";
 import { Inzicht } from "./Venster.tsx";
 import { PubliekeWerken, Wetten } from "./Wetten.tsx";
 
-const kort = (wie: string) => huis(inhoud, wie).replace("Huis ", "");
 
 /** De andere families, in de beurtvolgorde vanaf jou. */
 const anderen = (volgorde: string[], ik: string) => {
@@ -22,14 +21,14 @@ const anderen = (volgorde: string[], ik: string) => {
 const bijnaVol = (stand: number, max: number) => stand >= Math.ceil(max * 0.75);
 
 /** De missiebarometer als meter die volloopt. Met cijfers op de kaart, zonder cijfers als losse meter in de strook. */
-export function Barometer({ cijfers = false }: { cijfers?: boolean }) {
+export function Barometer({ cijfers = false, kaal = false }: { cijfers?: boolean; kaal?: boolean }) {
   const { zicht, spel } = useBlad();
   const max = barometerdrempel(new Tafel(spel.staat, inhoud));
   const stand = Math.min(zicht.missie.barometer, max);
   const toon = stand >= max ? "vol" : bijnaVol(stand, max) ? "bijna" : "";
   return (
     <span className={`barometer-meter ${cijfers ? "met-cijfers" : ""} ${toon}`} role="meter" aria-valuemin={0} aria-valuemax={max} aria-valuenow={stand} aria-label="Missiebarometer" title={`Missiebarometer: ${stand} van ${max}${toon === "bijna" ? ", bijna vol" : toon === "vol" ? ", vol" : ""}`}>
-      {!cijfers && <span className="meterkop"><small>Barometer</small><b>{stand}<i> / {max}</i></b></span>}
+      {!cijfers && !kaal && <span className="meterkop"><small>Barometer</small><b>{stand}<i> / {max}</i></b></span>}
       <span className="meterbaan" style={{ gridTemplateColumns: `repeat(${max}, 1fr)` }}>
         {Array.from({ length: max }, (_, i) => <i key={i} className={i < stand ? "aan" : ""}>{cijfers && i + 1}{i + 1 === stand && <u />}</i>)}
       </span>
@@ -122,8 +121,7 @@ export function Linkerstrook() {
   const blad = useRef<HTMLDivElement>(null);
   const kan = kanHier(zetten);
   const missie = inhoud.missies.find((m) => m.id === zicht.missie.id)!;
-  const vakjes = zicht.beurtvolgorde.length - 1; // §8
-  const { aangenomen, stemming } = zicht.wetten;
+  const { aangenomen } = zicht.wetten;
   const kanWet = [...kan].some((k) => k.startsWith("wet:"));
 
   // Het blad ligt boven alles op het bord en blijft binnen beeld, ook bij het onderste tabje.
@@ -164,41 +162,31 @@ export function Linkerstrook() {
     >
       <button className={`tab tab-missie kader glans ${kan.has("missie") ? "kan" : ""}`} title="" aria-label={`Missie: ${missie.naam}`} {...toon("missie")} onClick={() => { weg(); open("missie"); }}>
         <span className="tabkaart" style={achter(missie.id)} />
-        <span className="etiket">Missie</span>
-        <span className="vakjes">
-          {Array.from({ length: vakjes }, (_, i) => {
-            const wie = zicht.missie.links[i];
-            return <i key={i} className={wie ? "vol" : ""} title={wie ? `Bijgedragen door ${huis(inhoud, wie)}` : "Vrij bijdragevakje"}>{wie ? "✓" : (missie.vpPerPositie[i] ?? missie.vpPerPositie.at(-1))}</i>;
-          })}
-        </span>
         <Merk plek="missie" />
       </button>
-      <Barometer />
+      <Barometer kaal />
 
       <button className={`tab tab-wetten kader ${aangenomen.length === 0 ? "leeg" : ""} ${kanWet ? "kan" : ""}`} title="" aria-label={aangenomen.length === 0 ? "Wetten: nog geen wet aangenomen" : "Geldende wetten"} {...toon("wetten")} onClick={() => { wijs("wetten"); zetVast(true); }}>
         {aangenomen.map(({ wet, variant }) => (
           <span key={wet} className="tabwet">
-            <span className="tabkaart" style={achter(wet)} />
-            <b>{wetkaart(wet).varianten[variant]!.naam}</b>
+            <span className="tabkaart" style={achter(wet)} title={wetkaart(wet).varianten[variant]!.naam} />
           </span>
         ))}
-        {stemming && aangenomen.length > 0 && <span className="stemming"><em>In stemming</em>{wetkaart(stemming.wet).naam}</span>}
       </button>
 
       {anderen(zicht.beurtvolgorde, spel.kijker).map((id) => {
-        const f = zicht.families[id]!;
         return (
-          <button key={id} className={`tab familie kader ${id === spel.actief ? "aan-zet" : ""}`} style={kleur(HUIS[id]!.kleur)} title="" {...toon(`familie:${id}`)} onClick={() => { weg(); open(`familie:${id}`); }}>
+          <button key={id} className={`tab familie kader ${id === spel.actief ? "aan-zet" : ""}`} style={kleur(HUIS[id]!.kleur)} title="" aria-label={huis(inhoud, id)} {...toon(`familie:${id}`)} onClick={() => { weg(); open(`familie:${id}`); }}>
             <span className="art" style={achter(huisbeeld(huis(inhoud, id)))} /><span className="sluier" />
-            <span className="familiekop"><i className="zegel"><Icoon naam={HUIS[id]!.symbool} maat={11} /></i><b>{kort(id)}</b></span>
-            <span className="familievoet"><em>{f.vp} VP</em><span>{f.P}/{f.vasteP}P</span></span>
-            <span className="familievoet"><span>{f.geld}G · {f.materialen}M</span></span>
+            <i className="zegel"><Icoon naam={HUIS[id]!.symbool} maat={22} /></i>
           </button>
         );
       })}
 
-      <PubliekeWerken />
-      <button className="strookalles" onClick={() => { weg(); open("links"); }}>Alles tonen</button>
+      <button className={`tab tab-werken kader ${kan.has("publieke-werken") ? "kan" : ""}`} title="" aria-label="Publieke Werken" {...toon("publieke-werken")} onClick={() => { weg(); open("publieke-werken"); }}>
+        <Icoon naam="infrastructuur" maat={24} />
+      </button>
+      <button className="strookalles" aria-label="Alles van deze kant tonen" title="Alles van deze kant tonen" onClick={() => { weg(); open("links"); }}>···</button>
 
       {tab && createPortal(<div ref={blad} className="uitschuif" key={tab}><Blad tab={tab} /></div>, strook.current!.closest("main")!)}
     </aside>
