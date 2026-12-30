@@ -29,7 +29,7 @@ Vanaf dat moment kun je niet verder terug. Wat je daarna doet, kun je wel weer t
 
 De indeling is die van het goedgekeurde bord: plekken en maten komen uit `ontwerp/digitaal-bord/tweeschermen/bron/bord.bron.html`. Verander ze niet zonder Martijn (28-12-2026). Op zijn verzoek is de kolonie hoger dan het scherm: alles staat op dezelfde plek, maar de vakken en letters zijn groter en je schuift het bord omlaag. De bovenbalk, je huisbalk en de strook naar Deep Space blijven staan. Wat er voor het spelen bij kwam:
 
-- linksboven staan de wetten (akkoord 28-12-2026) en daaronder Publieke Werken (wens 28-12-2026), daarna de tegenstanders;
+- linksboven staan de geldende wetten (akkoord 28-12-2026) en daaronder Publieke Werken (wens 28-12-2026), daarna de tegenstanders;
 - op Deep Space staan de knoppen Beurt beëindigen en Ongedaan maken ook rechtsonder, want daar is geen onderbalk;
 - klik je op je vloot, dan kies je in de groene balk welke schepen meevliegen en met `Tussenstop` waar je onderweg schepen achterlaat of oppikt; een `2` in een vakje is de marker van Havenrechten;
 - een schildje in een vakje is een verdedigingswerk; klik het vakje aan om er een te plaatsen. Fiches en werken die je bewaart, liggen in de stapel Engine, en van een ander zie je alleen het aantal;
@@ -37,7 +37,7 @@ De indeling is die van het goedgekeurde bord: plekken en maten komen uit `ontwer
 - ligt je vloot met die van een ander op een Safe Haven, klik dan het vakje aan om een ruil voor te stellen; de ander beslist daarna zelf;
 - een gouden rand laat zien wat je nu kunt doen.
 
-De wetagenda en de aangenomen wetten komen uit de motor. In de smalle kolom staan ze ingekort (`KORT` in `src/Wetten.tsx`); klik een wet aan voor de volledige tekst.
+De geldende wetten staan in de linkerkolom; de wet waarover nog gestemd wordt, ligt paars op de tijdlijn. Klik een wet aan voor de volledige tekst, die uit `data/wetvarianten.csv` komt. De stapel is gesloten en staat niet op het bord.
 
 Je invloedskaarten liggen in je huisbalk, met het middel en de twee effecten. Klik er een aan om hem te gebruiken. Sommige effecten leg je klaar voor je volgende actie; op de kaart staat dan `Ligt klaar`, en met dezelfde knop neem je hem terug. Effecten die buiten je beurt horen, vraagt het bord je zodra ze kunnen. Een gouden rand om een kaart betekent dat een van de effecten nu kan; als middel kan elke kaart altijd.
 

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { potprijs } from "../../motor/src/stappen.ts";
 import type { Keuze } from "../../motor/src/index.ts";
 import { Tafel } from "../../motor/src/tafel.ts";
-import { wetkaart } from "../../motor/src/wetkaarten.ts";
+import { isWet, wetkaart } from "../../motor/src/wetkaarten.ts";
 import { tegelprijs } from "../../motor/src/wetten.ts";
 import { inhoud } from "./spel.ts";
 import { useBlad } from "./Deel.tsx";
@@ -59,8 +59,13 @@ export function Vraag() {
   const bod = stap?.doe === "handel" ? [stap.zet.geef.invloedskaart, stap.zet.krijg.invloedskaart].filter((x) => x !== undefined) : [];
   const prijs = (keuze: Keuze) => {
     if (vraag.soort === "stem" && typeof keuze !== "string" && "variant" in keuze) {
-      const { stembonus } = wetkaart(zicht.wetten.agenda[0]!).varianten[keuze.variant];
-      return `bonus op de kaart: ${stembonus > 0 ? "+" : ""}${stembonus}`;
+      const { wet, herstemming } = zicht.wetten.stemming!;
+      const { stembonus, pot } = wetkaart(wet).varianten[keuze.variant];
+      return `bonus op de kaart: ${stembonus > 0 ? "+" : ""}${stembonus}${herstemming ? "" : `; de pot krijgt ${pot} geld`}`;
+    }
+    if (typeof keuze === "string" && isWet(keuze)) {
+      const geldend = zicht.wetten.aangenomen.find((w) => w.wet === keuze);
+      return geldend ? `nu geldt ${wetkaart(keuze).varianten[geldend.variant].naam}` : wetkaart(keuze).varianten.map((v) => v.naam).join(", ");
     }
     if (typeof keuze !== "string") return "speelt" in keuze ? inhoud.invloedseffecten.get(keuze.effect)!.tekst : null;
     if (vraag.soort === "handel" && inhoud.invloedskaarten.has(keuze)) return kaarttekst(keuze);

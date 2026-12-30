@@ -457,18 +457,20 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
     case "wet": {
       const wet = wetkaart(id!);
       const besluit = zicht.wetten.aangenomen.find((w) => w.wet === id);
+      const opnieuw = zicht.wetten.herstemmingen.some((h) => h.wet === id);
+      const opTijdlijn = zicht.tijdlijn.find((k) => k.kaart === id);
       return {
         titel: wet.naam,
         tint: "#6a4a9a",
         inhoud: (
           <>
             <p className="zacht">{wet.vraag}</p>
-            {wet.varianten.map(({ naam, tekst, stembonus }, i) => (
-              <Regel key={naam} kop={`${naam}${besluit?.variant === i ? " (aangenomen)" : ""}:`}>{tekst}{!besluit && ` Bonus bij de stemming: ${stembonus > 0 ? "+" : ""}${stembonus}.`}</Regel>
+            {wet.varianten.map(({ naam, tekst, stembonus, pot }, i) => (
+              <Regel key={naam} kop={`${naam}${besluit?.variant === i ? " (geldt nu)" : ""}:`}>{tekst} Bonus bij de stemming: {stembonus > 0 ? "+" : ""}{stembonus}.{!besluit && ` De pot krijgt eenmalig ${pot} geld.`}</Regel>
             ))}
             <p className="zacht">{besluit
-              ? (besluit.vanaf > zicht.generatie ? `Deze wet geldt vanaf generatie ${besluit.vanaf}.` : `Deze wet geldt sinds generatie ${besluit.vanaf}.`)
-              : "Aan het einde van elke generatie stemt iedereen gesloten over de bovenste wet. De winnaar van de Kolonistenraad kiest eerst welke wet bovenaan ligt."}</p>
+              ? `Deze wet geldt sinds generatie ${besluit.vanaf}.${opnieuw ? " Aan het einde van deze ronde stemt de tafel er opnieuw over." : ""}`
+              : `${opTijdlijn?.plaatser ? `${huis(inhoud, opTijdlijn.plaatser)} legde deze wet op de tijdlijn. ` : ""}Iedereen stemt gesloten aan het einde van de ronde waarin zij vooraan ligt. De aangenomen variant geldt direct.`}</p>
           </>
         ),
       };

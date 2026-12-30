@@ -9,6 +9,7 @@ export const SOORTNAAM: Record<Zet["soort"], string> = {
   "koop-af": "Kaart afkopen",
   "missie-links": "Missie",
   "missie-rechts": "Missie",
+  herstemming: "Wet gebruiken",
   "publieke-werken": "Publieke Werken",
   afluisteren: "Afluisteren",
   ruil: "Ruilen met de pot",
@@ -165,9 +166,10 @@ function onderdelen({ inhoud }: Motor, zet: Zet, voor: Staat): string[] {
     } else if (typeof waarde === "object" && waarde) for (const [k, w] of Object.entries(waarde)) zoek(w, k);
   };
   zoek(zet);
+  if (zet.soort === "herstemming") gevonden.add(zet.wet);
   const missie = zet.soort === "missie-links" || zet.soort === "missie-rechts" || (zet.soort === "incentive" && zet.doel.soort === "missie");
   if (missie) gevonden.add(voor.missie.id);
   if (zet.soort === "arbeid") gevonden.add("WK-05");
-  if (zet.soort === "antwoord" && typeof zet.keuze === "object" && "variant" in zet.keuze) gevonden.add(voor.wetten.agenda[0]!);
+  if (zet.soort === "antwoord" && typeof zet.keuze === "object" && "variant" in zet.keuze) gevonden.add(voor.wetten.stemming!.wet);
   return [...gevonden];
 }

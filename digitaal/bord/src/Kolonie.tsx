@@ -1,12 +1,14 @@
 import { Fragment } from "react";
 import { barometerdrempel, koopprijs } from "../../motor/src/biedfase.ts";
 import { Tafel } from "../../motor/src/tafel.ts";
+import { isWet } from "../../motor/src/wetkaarten.ts";
 import { tegelprijs } from "../../motor/src/wetten.ts";
 import { achter, beeld, huisbeeld } from "./beelden.ts";
 import { CATEGORIE, FACTIE, HUIS, inhoud, SPOORKLEUR } from "./spel.ts";
 import { Icoon, kanHier, Merk, kleur, Kop, useBlad } from "./Deel.tsx";
-import { factienaam, huis, voorbijeEvents, WERKPLAATS } from "./teksten.ts";
+import { factienaam, huis, tijdlijnnaam, voorbijeEvents, WERKPLAATS } from "./teksten.ts";
 
+const tijdlijnplek = (kaart: string) => `${isWet(kaart) ? "wet" : "event"}:${kaart}`;
 const kort = (wie: string) => huis(inhoud, wie).replace("Huis ", "");
 
 /** Alle andere families, in de beurtvolgorde vanaf jou. */
@@ -58,14 +60,15 @@ export function Kolonie() {
       <div className="tijdlijn" data-onderdeel="tijdlijn">
         {kan.has("tijdlijn") ? <button className="label roest kan" onClick={() => open("tijdlijn")} title="Plaats een Corporatiekaart">Tijdlijn +</button> : <span className="label roest">Tijdlijn</span>}
         <div className="events">
-          {voorbij.map((kaart, i) => <button key={`v${i}`} data-onderdeel={`event:${kaart}`} className="oud" onClick={() => open(`event:${kaart}`)}><span>{inhoud.events.get(kaart)!.naam}</span><b>✓</b></button>)}
+          {voorbij.map((kaart, i) => <button key={`v${i}`} data-onderdeel={tijdlijnplek(kaart)} className="oud" onClick={() => open(tijdlijnplek(kaart))}><span>{tijdlijnnaam(inhoud, kaart)}</span><b>✓</b></button>)}
           {zicht.tijdlijn.map(({ kaart, plaatser }, i) => {
-            const event = inhoud.events.get(kaart)!;
+            const naam = tijdlijnnaam(inhoud, kaart);
+            const wet = isWet(kaart);
             return (
-              <button key={kaart} data-onderdeel={`event:${kaart}`} className={i === 0 ? "nu" : ""} onClick={() => open(`event:${kaart}`)} title={i === 0 ? `${event.naam}: aan het einde van deze ronde` : event.naam}>
-                <span>{event.naam}</span>
+              <button key={kaart} data-onderdeel={tijdlijnplek(kaart)} className={`${i === 0 ? "nu" : ""} ${wet ? "wet" : ""}`} onClick={() => open(tijdlijnplek(kaart))} title={i === 0 ? `${naam}: ${wet ? "de tafel stemt" : ""} aan het einde van deze ronde` : naam}>
+                <span>{naam}</span>
                 {plaatser && <i className="stip" style={{ background: HUIS[plaatser]!.kleur }} title={`Geplaatst door ${huis(inhoud, plaatser)}`} />}
-                <b>{event.waarde}</b>
+                <b>{wet ? <Icoon naam="zuil" maat={12} /> : inhoud.events.get(kaart)!.waarde}</b>
               </button>
             );
           })}

@@ -16,7 +16,7 @@ const speelzet = (kaart: string, gebruik: Gebruik, speler: string = ORSINI): Zet
 
 test("data: 24 invloedskaarten, elk 2 keer, met effecten die bestaan", () => {
   assert.equal(inhoud.invloedskaarten.size, 24);
-  assert.equal(inhoud.invloedseffecten.size, 33);
+  assert.equal(inhoud.invloedseffecten.size, 35);
   assert.deepEqual(inhoud.invloedskaarten.get("IK-01")!.middel, { soort: "invloed", aantal: 1 });
   for (const { aantal, bord, grid } of inhoud.invloedskaarten.values()) {
     assert.equal(aantal, 2);

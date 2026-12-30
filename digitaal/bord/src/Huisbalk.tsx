@@ -11,7 +11,7 @@ const EENMALIG: Record<string, string> = {
   "FB-02": "−2 geld op infra",
   "FB-03": "+1 snelheid",
   "FB-04": "win een gelijke stand",
-  "FB-05": "+1 stemkracht",
+  "FB-05": "laat opnieuw stemmen",
 };
 
 export function Middelen({ id }: { id: string }) {
@@ -96,7 +96,7 @@ export function Huisbalk() {
     return { id: tegel, naam: inhoud.tegels.get(tegel)!.naam, regel: tekst, tint: "#0f7f8c", kan: false };
   }).concat(f.fiches.map((fiche): Stapelkaart => ({ id: "bezit", naam: "Fiche, gesloten", regel: fiche ? fichenaam(inhoud, fiche) : "", tint: "#5b6f8c", kan: kan.has("bezit") })));
   const gebruikt = f.gebruikt.includes("familiebord");
-  const eenmaligKan = zetten.some((z) => !z.reden && z.zet.soort === "snelheid" && z.zet.bron === "familiebord");
+  const eenmaligKan = zetten.some((z) => !z.reden && (z.zet.soort === "herstemming" || (z.zet.soort === "snelheid" && z.zet.bron === "familiebord")));
   const extra = kan.has("huis");
   // Als middel kan elke kaart altijd; de gouden rand is voor een effect dat nu kan.
   const speelbaar = new Set(zetten.flatMap(({ zet, reden }) => (zet.soort === "invloedskaart" && zet.gebruik !== "middel" && !reden ? [zet.kaart] : [])));
