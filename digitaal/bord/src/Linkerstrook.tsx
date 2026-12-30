@@ -71,7 +71,7 @@ export function Wetkaart({ wet, variant, label }: { wet: string; variant?: numbe
 }
 
 /** Het fiche van een familie: haar kleur en haar symbool. Zo zie je wie een vakje bezet of iets gekocht heeft. */
-export const Fiche = ({ wie }: { wie: string }) => <i className="zegel fiche" style={kleur(HUIS[wie]!.kleur)} title={huis(inhoud, wie)}><Icoon naam={HUIS[wie]!.symbool} maat={13} /></i>;
+export const Fiche = ({ wie }: { wie: string }) => <i className="zegel huisfiche" style={kleur(HUIS[wie]!.kleur)} title={huis(inhoud, wie)}><Icoon naam={HUIS[wie]!.symbool} maat={13} /></i>;
 
 function Wetblad({ werken = false }: { werken?: boolean }) {
   return (
