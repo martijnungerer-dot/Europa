@@ -6,6 +6,7 @@ Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovena
 
 - **De ontwikkelingslijn heeft 6 kaarten in plaats van 9 (TESTBASELINE).** Ze zijn alle 6 te koop; plekken om alleen te bekijken zijn er niet meer. De 3 kaarten die het eerst vallen (plek 4, 5 en 6) kosten 1 geld minder. Er valt nog steeds elke ronde één kaart. Besluit van Martijn via chat. Vervangt de plekken uit het besluit van 24-12-2026. Verwerkt in §5, §6, §7, §9, §11, §14, Bijlage A, B en C en `data/`.
 - **Kaarten aangepast aan de kortere lijn.** Wervingsgolf en Stoelendans gaan over plek 5 en 6. Rekruteringscentrum, Headhunter, Onyx, Onder vier ogen, Ongeluk in de luchtsluis en Technological Prowess mogen elke kaart van de lijn kiezen. Volgt uit het besluit hierboven.
+- **Afgesneden vluchtroute houdt een gevecht zonder schade niet gaande (TESTBASELINE).** Krijgt niemand schade, dan gaat de aanvaller terug, ook als de kaart is gespeeld. Voorstel van Claude, bevestigd door Martijn via chat. Verwerkt in §14; de motor deed dit al.
 
 ## 2026-12-29
 

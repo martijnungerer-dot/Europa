@@ -267,6 +267,7 @@ Uitwerking per kaart (van Claude, TESTBASELINE):
 - **Rijke ader** (eventkaart): telt voor wie deze generatie zelf een kaart in laag 2 of 3 ontdekte, of daar een hemellichaam innam (bevestigd 29-12-2026, Martijn via de keuzepagina).
 - **Het laatste woord:** je wisselt van plaats met de familie naast je. Wie al vooraan of achteraan staat, kan maar één kant op.
 - **Reserveschip** en **Verdedigingsplatform:** nieuwe schepen en verdedigingswerken komen van Europa, de Dokring of een Safe Haven, nooit zomaar op een hemellichaam (Martijn, 28-12-2026). Voor Verdedigingsplatform heb je Railgun-sloten niet nodig (§11).
+- **Afgesneden vluchtroute:** krijgt in die gevechtsronde niemand schade, dan gaat de aanvaller toch terug (§11, Niemand raakt iemand). De kaart houdt hem alleen vast als hij zelf wil terugtrekken, of moet omdat hij geen schip doodde (TOEGEVOEGD 30-12-2026, Martijn via chat).
 - **Nieuwe Grens:** het maximum van de laag geldt. Een non-kaart die je zo trekt, heeft geen effect. De vloot van niemand claimt de nieuwe kaart.
 
 ## Bestaande effecten om te herontwerpen

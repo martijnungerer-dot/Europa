@@ -463,6 +463,15 @@ test("Afgesneden vluchtroute: de verliezende aanvaller kan niet weg en vecht doo
   assert.deepEqual([s.gevecht?.ronde, s.vloten.filter((v) => v.vak === vak(3, 2)).length], [2, 2]);
 });
 
+test("Afgesneden vluchtroute: krijgt niemand schade, dan gaat de aanvaller toch terug (§11, §14)", () => {
+  const s = slag(["1-2"], ["1-2"], (x) => {
+    for (const id of [ORSINI, HALDEN]) f(x, id).techniek = ["IN-schildfaciliteit-l2:upgrade"]; // Reactive Armor
+    geef(x, "afgesneden-vluchtroute", HALDEN);
+  });
+  const na = antwoord(s, keuzes(s, "afgesneden-vluchtroute")[0]!);
+  assert.deepEqual([na.gevecht, van(na, na.vloten.find((v) => v.eigenaar === ORSINI)!.id)!.vak], [null, vak(2, 2)]);
+});
+
 test("Noodsprong: opzij of omhoog, ook zonder hyperlane, maar niet naar een vakje met een vloot van een ander", () => {
   const s = slag(["1-9"], ["1-9"], (x) => {
     geef(x, "noodsprong");
