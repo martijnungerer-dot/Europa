@@ -51,8 +51,8 @@ export function Wetten() {
         <>
           <span className="kolomkop">Wetagenda</span>
           <div className="agenda">
-            {straks.toReversed().map(({ id, naam }) => <button key={id} className="wet" onClick={() => open(`wet:${id}`)}>{naam}</button>)}
-            <button className="wet voor" onClick={() => open(`wet:${nu.id}`)}>
+            {straks.toReversed().map(({ id, naam }) => <button key={id} data-onderdeel={`wet:${id}`} className="wet" onClick={() => open(`wet:${id}`)}>{naam}</button>)}
+            <button data-onderdeel={`wet:${nu.id}`} className="wet voor" onClick={() => open(`wet:${nu.id}`)}>
               <span className="wetkop"><em>Nu in stemming</em>{nu.naam}</span>
               {nu.varianten.map(({ naam }) => <span key={naam} className="variant"><b>{naam}</b><small>{KORT[naam]}</small></span>)}
             </button>
@@ -63,13 +63,14 @@ export function Wetten() {
       {aangenomen.map(({ wet, variant, vanaf }) => {
         const { naam } = wetkaart(wet).varianten[variant];
         return (
-          <button key={wet} className={`aangenomen ${kan.has(`wet:${wet}`) ? "kan" : ""}`} title={`${KORT[naam]}${vanaf > zicht.generatie ? ` Geldt vanaf generatie ${vanaf}.` : ""}`} onClick={() => open(`wet:${wet}`)}>
+          <button key={wet} data-onderdeel={`wet:${wet}`} className={`aangenomen ${kan.has(`wet:${wet}`) ? "kan" : ""}`} title={`${KORT[naam]}${vanaf > zicht.generatie ? ` Geldt vanaf generatie ${vanaf}.` : ""}`} onClick={() => open(`wet:${wet}`)}>
             <b>{naam}</b>
             <span>{[0, 1, 2].map((k) => <i key={k} className={k === variant ? "marker" : ""} />)}</span>
           </button>
         );
       })}
       <button
+        data-onderdeel="publieke-werken"
         className={`werken ${kan.has("publieke-werken") ? "kan" : ""}`}
         onClick={() => open("publieke-werken")}
         title={`Publieke Werken: betaal ${W.P} P en je hoofdactie. Je krijgt ${W.vp} VP en ${W.materialen} materialen, en het onderhoud daalt ${W.onderhoud} geld.`}

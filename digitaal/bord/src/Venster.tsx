@@ -254,7 +254,7 @@ export function Venster({ sleutel, sluit }: { sleutel: string; sluit(): void }) 
   const plaatje = beeld(sleutel);
   return (
     <div className="achter" onClick={sluit}>
-      <div className="venster" role="dialog" aria-label={titel} style={kleur(tint)} onClick={(e) => e.stopPropagation()}>
+      <div className="venster" data-onderdeel={sleutel} role="dialog" aria-label={titel} style={kleur(tint)} onClick={(e) => e.stopPropagation()}>
         <header><b>{titel}</b><button onClick={sluit} aria-label="Sluiten">✕</button></header>
         {plaatje && <div className={`vensterbeeld ${sleutel.startsWith("OK-") ? "portret" : ""}`} style={{ backgroundImage: `url(${plaatje})` }} />}
         <div className="vensterlijf">

@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { Aanwijzen } from "./Aanwijzen.tsx";
+import { Feedbacklijst, Meldingvenster, Vragenronde } from "./Feedbackvensters.tsx";
+import { bewaarMelding, bewaarWaardering, isOpen, nieuweFeedback, rondeVoorbij, teWaarderen, uitvoer, wisMelding, type Feedback, type Melding } from "./feedback.ts";
 import { NOG_NIET, Begin } from "./Begin.tsx";
 import { barometerdrempel } from "../../motor/src/biedfase.ts";
 import { laagVan } from "../../motor/src/grid.ts";
@@ -37,13 +40,24 @@ function bewaar(spel: Verloop): void {
   }
 }
 
+function leesFeedback(zaad: string): Feedback {
+  try {
+    return { ...nieuweFeedback(zaad), ...JSON.parse(localStorage.getItem(`europa-feedback:${zaad}`) ?? "{}") };
+  } catch {
+    return nieuweFeedback(zaad);
+  }
+}
+
+function geefBestand(inhoud: string, type: string, naam: string): void {
+  const url = URL.createObjectURL(new Blob([inhoud], { type }));
+  Object.assign(document.createElement("a"), { href: url, download: naam }).click();
+  URL.revokeObjectURL(url);
+}
 /** Alle acties van de partij als CSV, voor het logboek in Airtable. */
 function download(spel: Verloop): void {
   const { partij } = spel.opslaan();
   const naam = partij.opties.zaad.slice(0, 8);
-  const url = URL.createObjectURL(new Blob([naarCsv(logregels(motor, partij, naam, new Date()).acties)], { type: "text/csv" }));
-  Object.assign(document.createElement("a"), { href: url, download: `europa-${naam}.csv` }).click();
-  URL.revokeObjectURL(url);
+  geefBestand(naarCsv(logregels(motor, partij, naam, new Date()).acties), "text/csv", `europa-${naam}.csv`);
 }
 
 export function App() {
@@ -60,10 +74,13 @@ export function App() {
 function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
   const [, teken] = useState(0);
   const [venster, open] = useState<string | null>(null);
-  const [paneel, zetPaneel] = useState<"logboek" | "hulp" | null>(null);
+  const [paneel, zetPaneel] = useState<"logboek" | "hulp" | "feedback" | null>(null);
+  const [feedback, zetFeedback] = useState(() => leesFeedback(spel.opslaan().partij.opties.zaad));
+  const [wijst, zetWijst] = useState(false);
+  const [melding, zetMelding] = useState<Melding | null>(null);
   const [scherm, schuif] = useState<0 | 1>(0);
   const [vloot, kiesVloot] = useState<string | null>(null);
-  const [melding, meld] = useState<string | null>(null);
+  const [bericht, meld] = useState<string | null>(null);
   const [nieuwsWeg, sluitNieuws] = useState(false);
   const klok = useRef(0);
   const { staat } = spel;
@@ -83,6 +100,7 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
   }, [ruimtevraag]);
   useEffect(() => {
     const toets = (e: KeyboardEvent) => {
+      if (e.target instanceof Element && e.target.closest("input, textarea")) return;
       const op = e.target instanceof HTMLElement && e.target.getAttribute("role") === "button" ? e.target : null;
       if (op && (e.key === "Enter" || e.key === " ")) {
         e.preventDefault();
@@ -106,10 +124,14 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
   };
   const voer = (actie: () => void) => {
     const speler = spel.actief;
+    const { generatie, ronde, fase } = staat;
     meld(null);
     try {
       actie();
       bewaar(spel);
+      if (feedback.vragenrondes && rondeVoorbij({ generatie, ronde, fase }, spel.staat)) {
+        bewaarFeedback({ ...feedback, nogVragen: [...spel.staat.beurtvolgorde], over: { generatie, ronde } });
+      }
       open(null);
       kiesVloot(null);
       if (spel.nieuweInformatie && speler === spel.actief) toonMelding("Er is nieuwe informatie: wat je hiervoor deed, staat nu vast.");
@@ -119,6 +141,52 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
     }
     teken((n) => n + 1);
   };
+
+  const bewaarFeedback = (nieuw: Feedback) => {
+    zetFeedback(nieuw);
+    try {
+      localStorage.setItem(`europa-feedback:${nieuw.partij}`, JSON.stringify(nieuw));
+    } catch {
+      toonMelding("Je browser bewaart de feedback niet. Download hem voordat je dit venster sluit.");
+    }
+  };
+  const nieuweMelding = (deel: Partial<Melding>): Melding => ({
+    id: crypto.randomUUID(),
+    tijd: new Date().toISOString(),
+    familie: spel.kijker,
+    hoe: "moment",
+    onderdelen: [],
+    vlak: null,
+    moment: {
+      generatie: staat.generatie,
+      ronde: staat.ronde,
+      fase: staat.fase,
+      zetten: spel.opslaan().partij.zetten.length,
+      scherm: scherm === 0 ? "kolonie" : "ruimte",
+      venster: { b: innerWidth, h: innerHeight },
+      laatste: spel.logboek.slice(-3).map((g) => g.tekst),
+    },
+    soort: null,
+    tekst: "",
+    erg: null,
+    ...deel,
+  });
+  const [vraagt, ...daarna] = feedback.nogVragen;
+  const vragenronde = vraagt && !melding && !wijst && (
+    <Vragenronde
+      key={vraagt}
+      familie={vraagt}
+      nog={daarna.length}
+      ronde={`Ronde ${feedback.over.ronde} van generatie ${feedback.over.generatie}`}
+      open={feedback.meldingen.filter((m) => m.familie === vraagt && isOpen(m))}
+      onderdelen={teWaarderen(inhoud, feedback, spel.opslaan().partij.zetten, vraagt)}
+      klaar={(meldingen, cijfers) => {
+        let nieuw = meldingen.reduce((f, m) => bewaarMelding(f, m.id ? m : { ...nieuweMelding({ ...m, familie: vraagt, soort: "opmerking" }), moment: { ...nieuweMelding({}).moment, ...feedback.over, fase: "biedfase" } }), feedback);
+        nieuw = cijfers.reduce((f, c) => bewaarWaardering(f, { ...c, familie: vraagt, tijd: new Date().toISOString(), ...feedback.over }), nieuw);
+        bewaarFeedback({ ...nieuw, nogVragen: daarna, gevraagdTot: daarna.length > 0 ? nieuw.gevraagdTot : spel.opslaan().partij.zetten.length });
+      }}
+    />
+  );
 
   const blad: Tafelblad = {
     spel,
@@ -136,6 +204,7 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
   if (spel.bedekt) {
     return (
       <main className="begin afdekscherm" style={kleur(HUIS[spel.actief!]!.kleur)}>
+        {vragenronde}
         <div className="beginkader">
           <h1>{wie}</h1>
           <p>Geef het scherm door. Kijkt er niemand mee?</p>
@@ -155,7 +224,7 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
   const eigen = blad.zicht.families[spel.kijker]!;
   return (
     <BladAanbieder value={blad}>
-      <header className="top">
+      <header className="top" data-onderdeel="SCHERM-bovenbalk">
         <span className="stand">
           <i className="lampje" />
           <b>Generatie {staat.generatie} · Ronde {staat.ronde}</b>
@@ -163,6 +232,17 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
           <span className="fase">{fasenaam}{wie && ` — ${wie}: ${opdracht(staat)}`}</span>
         </span>
         <span className="knoppen">
+          <button className="feedbackknop" onClick={() => zetWijst(true)} title="Tik op iets op het bord, of sleep eroverheen, en zeg wat je ervan vindt">✎ Feedback geven</button>
+          <button
+            onClick={() => {
+              bewaarFeedback(bewaarMelding(feedback, nieuweMelding({})));
+              toonMelding(feedback.vragenrondes ? "Moment bewaard. Na deze ronde vraag ik wat er was." : "Moment bewaard. Je vindt het bij Mijn feedback.");
+            }}
+            title="Eén tik en je speelt door; uitleggen doe je later"
+          >
+            Bewaar dit moment
+          </button>
+          <button onClick={() => zetPaneel(paneel === "feedback" ? null : "feedback")}>Mijn feedback{feedback.meldingen.length > 0 && ` (${feedback.meldingen.length})`}</button>
           <button onClick={() => zetPaneel(paneel === "logboek" ? null : "logboek")}>Logboek</button>
           <button onClick={() => zetPaneel(paneel === "hulp" ? null : "hulp")}>Speelhulp</button>
         </span>
@@ -204,7 +284,7 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
           </section>
         </div>
         {!nieuwsWeg && spel.nieuws.length > 0 && !venster && (
-          <aside className="nieuws">
+          <aside className="nieuws" data-onderdeel="SCHERM-nieuws">
             <header><b>Sinds je laatste actie</b><button onClick={() => sluitNieuws(true)} aria-label="Sluiten">✕</button></header>
             <ol>{spel.nieuws.slice(-14).map((g, i) => <li key={i}>{g.tekst}</li>)}</ol>
           </aside>
@@ -212,15 +292,30 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
         <Vraag />
         {venster && <Venster key={venster} sleutel={venster} sluit={() => open(null)} />}
         {paneel && (
-          <aside className="paneel">
-            <header><b>{paneel === "logboek" ? "Logboek" : "Speelhulp"}</b><button onClick={() => zetPaneel(null)} aria-label="Sluiten">✕</button></header>
+          <aside className="paneel" data-onderdeel={`SCHERM-${paneel}`}>
+            <header><b>{{ logboek: "Logboek", hulp: "Speelhulp", feedback: "Mijn feedback" }[paneel]}</b><button onClick={() => zetPaneel(null)} aria-label="Sluiten">✕</button></header>
             {paneel === "logboek" && spel.allesOpen && <p className="knoppen"><button className="klein" onClick={() => download(spel)}>Download alle acties</button></p>}
-            {paneel === "logboek" ? <ol>{spel.logboek.toReversed().slice(0, 200).map((g, i) => <li key={i}>{g.tekst}</li>)}</ol> : <Hulp alles={() => (zetPaneel(null), open("alles"))} stop={stop} />}
+            {paneel === "logboek" ? <ol>{spel.logboek.toReversed().slice(0, 200).map((g, i) => <li key={i}>{g.tekst}</li>)}</ol> : paneel === "feedback" ? (
+              <>
+                <label className="aanuit"><input type="checkbox" checked={feedback.vragenrondes} onChange={(e) => bewaarFeedback({ ...feedback, vragenrondes: e.target.checked })} /> Vragenronde na elke ronde</label>
+                <Feedbacklijst
+                  feedback={feedback}
+                  mag={(familie) => spel.allesOpen || familie === spel.kijker}
+                  bewerk={zetMelding}
+                  wis={(id) => bewaarFeedback(wisMelding(feedback, id))}
+                  download={() => geefBestand(JSON.stringify(uitvoer(feedback, spel.opslaan().partij)), "application/json", `europa-feedback-${feedback.partij.slice(0, 8)}.json`)}
+                />
+                {!spel.allesOpen && <p className="hulp zacht">In de download staan ook de geheime biedingen.</p>}
+              </>
+            ) : <Hulp alles={() => (zetPaneel(null), open("alles"))} stop={stop} />}
           </aside>
         )}
         {staat.uitslag && <Uitslag spel={spel} stop={stop} />}
       </main>
-      {melding && <div className="melding" role="status">{melding}</div>}
+      {bericht && <div className="melding" role="status">{bericht}</div>}
+      {wijst && <Aanwijzen zicht={blad.zicht} stop={() => zetWijst(false)} klaar={(a) => (zetWijst(false), zetMelding(nieuweMelding(a)))} />}
+      {melding && <Meldingvenster key={melding.id} melding={melding} families={spel.afdekken ? [spel.kijker] : staat.beurtvolgorde} sluit={() => zetMelding(null)} bewaar={(m) => (bewaarFeedback(bewaarMelding(feedback, m)), zetMelding(null), toonMelding("Bewaard. Dank je!"))} />}
+      {vragenronde}
     </BladAanbieder>
   );
 }
@@ -245,6 +340,8 @@ function Hulp({ alles, stop }: { alles(): void; stop(): void }) {
       <p>Klik rechts op de strook Deep Space, of druk op de pijltjestoets. Klik daar op je vloot en daarna op een oplichtend vakje. Het cijfer bij een vloot is het aantal schepen. Nieuwe schepen koop je bij de Scheepswerf in de kolonie.</p>
       <h4>Incentives</h4>
       <p>Vanaf I 1 kun je geld bieden voor een actie van een ander. Plaatsen kost 2 geld, een ultieme 8. Klik op het onderdeel van het bord en kies Incentive plaatsen. Waar er een ligt, staat een roze label met de beloning.</p>
+      <h4>Feedback</h4>
+      <p>Met Feedback geven tik je op een onderdeel, of sleep je over een stuk van het scherm. Geen tijd? Bewaar dit moment, en vertel het na de ronde. Na elke ronde is er een korte vragenronde voor iedereen.</p>
       <h4>Terugnemen</h4>
       <p>Alles wat je doet kun je terugnemen, tot je je beurt beëindigt. Dat kan niet meer als je nieuwe informatie hebt gekregen: een kaart van een stapel (ook de nieuwe kaart op de lijn als je koopt of afkoopt), een ontdekking op het grid, of een keuze van een andere familie. Wat je daarna doet, kun je wel weer terugnemen.</p>
       <h4>Wat nog niet werkt</h4>

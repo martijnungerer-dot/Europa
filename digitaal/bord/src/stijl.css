@@ -281,3 +281,19 @@ details { margin-top: 8px; } details .zet { margin-top: 5px; } summary { cursor:
   body { overflow: auto; }
   #root { min-width: 1240px; min-height: 700px; }
 }
+
+/* Feedback: aanwijzen in het geel van het feedbackpotlood, en de vensters erbij */
+.top .feedbackknop { background: #ffe066; border-color: #d4a800; color: #2e2420; } .top .feedbackknop:hover { background: #ffeb99; }
+.wijslaag { position: fixed; inset: 0; z-index: 80; cursor: crosshair; touch-action: none; background: rgba(0, 0, 0, .12); }
+.wijsbalk { position: absolute; left: 50%; top: 44px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 8px 10px 8px 18px; border-radius: 22px; background: #ffe066; color: #2e2420; font-weight: 600; font-size: 14px; box-shadow: 0 8px 26px rgba(0, 0, 0, .6); } .wijsbalk .klein { border-color: #2e2420; }
+.wijsvlak { position: absolute; border: 2px solid #d4a800; border-radius: 4px; background: rgba(255, 214, 0, .35); }
+.feedbacklaag { position: fixed; z-index: 70; } .feedbacklaag .venster { width: min(600px, 94%); }
+.feedbacklaag textarea, .feedbacklaag input { width: 100%; margin: 8px 0; padding: 8px 11px; border-radius: 9px; border: 1px solid var(--koper-rand); background: rgba(255, 255, 255, .08); color: var(--tekst); font: inherit; resize: vertical; }
+.feedbacklaag .keuzes { margin-bottom: 6px; } .feedbacklaag .knoppen { margin: 12px 0 0; } .feedbacklaag h4 { margin: 14px 0 4px; font-size: 16px; color: var(--koper-licht); }
+.erg { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; border: 0; } .erg legend { padding: 0 0 4px; font-weight: 600; }
+.erg button { display: flex; align-items: center; gap: 10px; padding: 4px 10px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .04); } .erg button:hover { background: rgba(255, 255, 255, .13); }
+.erg .gekozen { border-color: var(--koper-licht); background: rgba(226, 184, 103, .3); } .erg b { width: 14px; text-align: center; color: var(--koper-licht); }
+.vraagblok { padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, .14); }
+.cijferrij { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; padding: 4px 0; } .cijferrij input { grid-column: 1 / -1; margin: 4px 0 6px; }
+.cijfersterren { white-space: nowrap; } .cijfersterren button { padding: 0 4px; font-size: 26px; line-height: 32px; color: rgba(255, 255, 255, .28); } .cijfersterren .vol { color: #f3cb62; }
+.gemeld { padding: 7px 0; border-top: 1px solid rgba(255, 255, 255, .1); } .gemeld small { color: var(--zacht); } .aanuit { display: block; padding: 0 14px 10px; }

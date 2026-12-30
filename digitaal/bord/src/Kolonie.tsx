@@ -21,7 +21,7 @@ export function Tegenstanders() {
         const f = zicht.families[id]!;
         const { kleur: k, symbool } = HUIS[id]!;
         return (
-          <button key={id} className={`familie kader ${id === spel.actief ? "aan-zet" : ""}`} style={kleur(k)} onClick={() => open(`familie:${id}`)} title={`${huis(inhoud, id)}, plaats ${zicht.beurtvolgorde.indexOf(id) + 1} in de beurtvolgorde`}>
+          <button key={id} data-onderdeel={`familie:${id}`} className={`familie kader ${id === spel.actief ? "aan-zet" : ""}`} style={kleur(k)} onClick={() => open(`familie:${id}`)} title={`${huis(inhoud, id)}, plaats ${zicht.beurtvolgorde.indexOf(id) + 1} in de beurtvolgorde`}>
             <span className="art" style={achter(huisbeeld(huis(inhoud, id)))} /><span className="sluier" />
             <span className="familiekop"><i className="zegel"><Icoon naam={symbool} maat={11} /></i><b>{kort(id)}</b><em>{f.vp} VP</em></span>
             <span className="familievoet"><span>{f.geld}G · {f.materialen}M</span><span>{f.P}/{f.vasteP}P</span></span>
@@ -41,7 +41,7 @@ export function Kolonie() {
   const voorbij = voorbijeEvents(inhoud, spel.logboek);
   return (
     <div className="kolonie">
-      <button className={`missie kader glans ${kan.has("missie") ? "kan" : ""}`} onClick={() => open("missie")}>
+      <button data-onderdeel="missie" className={`missie kader glans ${kan.has("missie") ? "kan" : ""}`} onClick={() => open("missie")}>
         <span className="etiket">Missie</span>
         <b>{missie.naam}</b>
         <span className="barometer">Barometer {zicht.missie.barometer} / {barometerdrempel(tafel)}</span>
@@ -55,14 +55,14 @@ export function Kolonie() {
         </span>
       </button>
 
-      <div className="tijdlijn">
+      <div className="tijdlijn" data-onderdeel="tijdlijn">
         {kan.has("tijdlijn") ? <button className="label roest kan" onClick={() => open("tijdlijn")} title="Plaats een Corporatiekaart">Tijdlijn +</button> : <span className="label roest">Tijdlijn</span>}
         <div className="events">
-          {voorbij.map((kaart, i) => <button key={`v${i}`} className="oud" onClick={() => open(`event:${kaart}`)}><span>{inhoud.events.get(kaart)!.naam}</span><b>✓</b></button>)}
+          {voorbij.map((kaart, i) => <button key={`v${i}`} data-onderdeel={`event:${kaart}`} className="oud" onClick={() => open(`event:${kaart}`)}><span>{inhoud.events.get(kaart)!.naam}</span><b>✓</b></button>)}
           {zicht.tijdlijn.map(({ kaart, plaatser }, i) => {
             const event = inhoud.events.get(kaart)!;
             return (
-              <button key={kaart} className={i === 0 ? "nu" : ""} onClick={() => open(`event:${kaart}`)} title={i === 0 ? `${event.naam}: aan het einde van deze ronde` : event.naam}>
+              <button key={kaart} data-onderdeel={`event:${kaart}`} className={i === 0 ? "nu" : ""} onClick={() => open(`event:${kaart}`)} title={i === 0 ? `${event.naam}: aan het einde van deze ronde` : event.naam}>
                 <span>{event.naam}</span>
                 {plaatser && <i className="stip" style={{ background: HUIS[plaatser]!.kleur }} title={`Geplaatst door ${huis(inhoud, plaatser)}`} />}
                 <b>{event.waarde}</b>
@@ -70,10 +70,10 @@ export function Kolonie() {
             );
           })}
         </div>
-        <button className={`pot ${kan.has("pot") ? "kan" : ""}`} onClick={() => open("pot")}><small>Pot</small> <b>{zicht.pot}</b></button>
+        <button data-onderdeel="pot" className={`pot ${kan.has("pot") ? "kan" : ""}`} onClick={() => open("pot")}><small>Pot</small> <b>{zicht.pot}</b></button>
       </div>
 
-      <section className="markt">
+      <section className="markt" data-onderdeel="SCHERM-ontwikkelingslijn">
         <Kop tint="ijs" rechts={`Nog ${zicht.ontwikkelstapel} in de stapel`}>De markt op het ijs — ontwikkelingskaarten</Kop>
         <div className="lijn">
           {zicht.lijn.map((id, i) => {
@@ -84,6 +84,7 @@ export function Kolonie() {
             return (
               <button
                 key={id}
+                data-onderdeel={id}
                 className={`kaart kader kleurkader ${i < 3 ? "kijk" : "glans"} ${kan.has(id) ? "kan" : ""} sfeer-${tint}`}
                 style={{ ...kleur(SPOORKLEUR[tint]), ...(portret && { background: `url(${portret}) center 22% / cover` }) }}
                 onClick={() => open(id)}
@@ -109,14 +110,14 @@ export function Kolonie() {
           <path d="M 500 6 L 500 88 M 270 22 L 300 88 M 730 22 L 700 88" stroke="#c7a9f2" strokeWidth=".9" strokeOpacity=".3" strokeDasharray="4 4" />
           <line x1="20" y1="88" x2="980" y2="88" stroke="#c7a9f2" strokeWidth="1.2" strokeOpacity=".5" />
         </svg>
-        <section className="facties">
+        <section className="facties" data-onderdeel="SCHERM-facties">
           <Kop tint="violet">Facties · onder de grote koepel</Kop>
           <div className="rij">
             {inhoud.facties.map(({ id }) => {
               const { kleur: k, spoor } = FACTIE[id]!;
               const biedingen = Object.values(zicht.families).flatMap((f) => f.biedingen.filter((b) => b.factie === id).map((b) => ({ wie: f.id, munt: b.munt })));
               return (
-                <button key={id} className={`factie kader kleurkader glans ${kan.has(id) ? "kan" : ""}`} style={kleur(k)} onClick={() => open(id)}>
+                <button key={id} data-onderdeel={id} className={`factie kader kleurkader glans ${kan.has(id) ? "kan" : ""}`} style={kleur(k)} onClick={() => open(id)}>
                   <span className="art" style={achter(id)} /><span className="sluier" />
                   <span className="factiekop">{factienaam(inhoud, id).replace(/^(De|Het) /, "")}</span>
                   <span className="factievoet">
@@ -132,7 +133,7 @@ export function Kolonie() {
           </div>
         </section>
 
-        <section className="infra">
+        <section className="infra" data-onderdeel="SCHERM-infrastructuur">
           <Kop tint="groen" rechts={<LosOpBord />}>Infrastructuur · 4 lagen (L1–L4)</Kop>
           <div className="lagen">
             {[1, 2, 3, 4].map((level) => (
@@ -145,7 +146,7 @@ export function Kolonie() {
                       const tegel = inhoud.tegels.get(id)!;
                       const personage = zicht.opBord.find((p) => p.plek === id);
                       return (
-                        <button key={id} className={`tegel ${gebouwd ? (actief ? "aan" : "water") : "uit"} ${kan.has(id) ? "kan" : ""}`} onClick={() => open(id)}>
+                        <button key={id} data-onderdeel={id} className={`tegel ${gebouwd ? (actief ? "aan" : "water") : "uit"} ${kan.has(id) ? "kan" : ""}`} onClick={() => open(id)}>
                           <span className="art" style={achter(id)} /><span className="sluier" />
                           <span className="tegelnaam">
                             <i className="bouwer" />
@@ -180,7 +181,7 @@ function LosOpBord() {
     ...zicht.werkplaatsen.filter((w) => w.soort !== "tinkerwerkplaats").map((w) => [`werkplaats:${w.soort}`, WERKPLAATS[w.soort].naam] as const),
   ];
   if (los.length === 0) return null;
-  return <>Op het bord: {los.map(([sleutel, naam], i) => <Fragment key={sleutel}>{i > 0 && " · "}<button className={kan.has(sleutel) ? "kan" : ""} onClick={() => open(sleutel)}>{naam}</button></Fragment>)}</>;
+  return <>Op het bord: {los.map(([sleutel, naam], i) => <Fragment key={sleutel}>{i > 0 && " · "}<button data-onderdeel={sleutel} className={kan.has(sleutel) ? "kan" : ""} onClick={() => open(sleutel)}>{naam}</button></Fragment>)}</>;
 }
 
 export function voorwaarde(eis: Partial<Record<string, number>>): string {
