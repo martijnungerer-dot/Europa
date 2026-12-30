@@ -340,7 +340,7 @@ details { margin-top: 8px; } details .zet { margin-top: 5px; } summary { cursor:
 .kolom.links { width: 64px; gap: 8px; padding: 10px 6px 12px; }
 .links .tab { padding: 0; align-items: stretch; border-radius: 9px; }
 .links .tabkaart { margin: 0; border-bottom: 0; }
-.links .tab-missie .tabkaart { aspect-ratio: 1 / 1; background-position: 42% 50%; }
+.links .tab-missie .tabkaart { aspect-ratio: 1 / 1; background-size: 300%; background-position: 40% 36%; }
 .kolom.links > .barometer-meter { margin: -3px 0 2px; } .kolom.links > .barometer-meter .meterbaan { gap: 0; } .kolom.links > .barometer-meter .meterbaan > i { height: 7px; border-radius: 0; }
 .links .tab-wetten.leeg { height: 22px; } .links .tabwet .tabkaart { aspect-ratio: 5 / 3; }
 .links .tab.familie { height: 52px; padding: 0; display: grid; place-items: center; } .links .tab.familie .sluier { background: rgba(6, 12, 18, .35); }
