@@ -42,12 +42,29 @@ export function zonder(speler: Speler, wat: string, mag: (z: Zet, s: Staat) => b
   };
 }
 
+/** Een speler die een onderdeel elke generatie één keer gebruikt zodra het kan; zo zien we of de geleerde speler het ten onrechte laat liggen. */
+export function altijd(speler: Speler, wat: string, dit: (z: Zet) => boolean): Speler {
+  let gedaan = 0;
+  return {
+    naam: `altijd ${wat}`,
+    kies(s, zetten) {
+      const kan = gedaan === s.generatie ? [] : zetten.filter(dit);
+      const zet = speler.kies(s, kan.length > 0 ? kan : zetten);
+      if (dit(zet)) gedaan = s.generatie;
+      return zet;
+    },
+  };
+}
+
 export function maakSpeler(soort: string, o: Opstelling, toeval: Toeval): Speler {
   const slim = () => new Denker("geleerd", o.motor, o.oordeel, toeval, { temperatuur: TEMPERATUUR, dwaal: 0 });
   switch (soort) {
     case "geleerd": return slim();
     case "vuistregel": return new Denker("vuistregel", o.motor, vuistregel(o.motor), toeval, { temperatuur: 0.02, dwaal: 0 });
     case "willekeurig": return willekeurig(toeval);
+    case "altijd missie links": return altijd(slim(), "missie links", (z) => z.soort === "missie-links");
+    case "altijd personage": return altijd(slim(), "personage", (z) => z.soort === "koop-kaart");
+    case "altijd techniek": return altijd(slim(), "techniek", (z) => z.soort === "koop-techniek");
     case "zonder personages": return zonder(slim(), "personages", (z) => !["koop-kaart", "prowess"].includes(z.soort));
     case "zonder afkopen": return zonder(slim(), "afkopen", (z) => z.soort !== "koop-af");
     case "zonder missie links": return zonder(slim(), "missie links", (z) => z.soort !== "missie-links");

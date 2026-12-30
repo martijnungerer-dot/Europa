@@ -8,6 +8,7 @@ Laat de regelmotor (`digitaal/motor/`) partijen tegen zichzelf spelen. Zo zoeken
 - **vuistregel**: rekent alles om naar VP met vaste getallen.
 - **geleerd**: schat met een klein neuraal netwerk hoe goed een stand is. Dat netwerk leerde alleen van partijen tegen zichzelf.
 - **zonder …**: de geleerde speler die één onderdeel nooit gebruikt, zoals `zonder personages`. Het verschil laat zien hoeveel dat onderdeel waard is.
+- **altijd …**: de geleerde speler die één onderdeel elke generatie gebruikt zodra het kan, zoals `altijd techniek`.
 
 De vuistregel en de geleerde speler proberen elke mogelijke zet, spelen hun eigen vervolgkeuzes en gevechten uit en kiezen de beste stand. Ze kijken één zet vooruit. Ze zien geen verborgen kaarten of geheime biedingen, ze spreken niets af, en van lange lijsten (Incentives, ruilvoorstellen) bekijken ze een steekproef.
 
