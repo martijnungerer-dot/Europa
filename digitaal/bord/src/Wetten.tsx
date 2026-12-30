@@ -1,4 +1,5 @@
 import { PUBLIEKE_WERKEN as W } from "../../motor/src/biedfase.ts";
+import { achter } from "./beelden.ts";
 import { kanHier, useBlad } from "./Deel.tsx";
 import { Wetkaart } from "./Linkerstrook.tsx";
 
@@ -24,6 +25,7 @@ export function PubliekeWerken() {
       onClick={() => open("publieke-werken")}
       title={`Publieke Werken: betaal ${W.P} P en je hoofdactie. Je krijgt ${W.vp} VP en ${W.materialen} materialen, en het onderhoud daalt ${W.onderhoud} geld.`}
     >
+      <span className="art" style={achter("publieke-werken")} /><span className="sluier" />
       <small>Publieke Werken</small>
       <b>{W.P} P · {W.vp} VP · {W.materialen} mat.</b>
       <small className="gewoon">onderhoud −{W.onderhoud}</small>

@@ -368,3 +368,5 @@ details { margin-top: 8px; } details .zet { margin-top: 5px; } summary { cursor:
 .links.breed .werken { margin-top: 0; padding: 4px; } .links.breed .werken .gewoon { display: none; }
 .linksoverzicht.groot, .linksoverzicht:has(.wetrij) { height: 98%; max-height: 98%; } .linksoverzicht.groot > header, .linksoverzicht:has(.wetrij) > header { padding: 5px 14px; font-size: 16px; }
 .pasvlak { margin: 6px; } .bovenrij > .naastmissie { flex: 1; } .bovenrij { justify-content: stretch; }
+.werken { position: relative; overflow: hidden; } .werken > small, .werken > b { position: relative; text-shadow: 0 1px 3px #000; } .werken .sluier { background: linear-gradient(180deg, rgba(6, 12, 18, .78), rgba(6, 12, 18, .45)); }
+.links .tab-werken .art { opacity: 1; background-position: 68% 40%; } .naastmissie .werken { min-height: 120px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; padding: 10px 14px; } .naastmissie .werken .sluier { background: linear-gradient(90deg, rgba(6, 12, 18, .85) 0%, rgba(6, 12, 18, .3) 45%, transparent 75%); }

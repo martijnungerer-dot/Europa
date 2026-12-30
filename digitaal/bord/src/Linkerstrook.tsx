@@ -206,7 +206,7 @@ export function Linkerstrook() {
       {breed ? <PubliekeWerken /> : (
         <button className={`tab tab-werken kader ${kan.has("publieke-werken") ? "kan" : ""}`} title="" aria-label="Publieke Werken" {...toon("publieke-werken")} onClick={() => { weg(); open("publieke-werken"); }}>
           <span className="art" style={achter("publieke-werken")} />
-          <Icoon naam="infrastructuur" maat={24} />
+          {!achter("publieke-werken") && <Icoon naam="infrastructuur" maat={24} />}
         </button>
       )}
       {breed ? (
