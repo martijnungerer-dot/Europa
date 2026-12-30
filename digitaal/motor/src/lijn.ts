@@ -6,6 +6,7 @@ import { vervaleffect } from "./personages.ts";
 import type { StapVan } from "./staat.ts";
 import type { Tafel } from "./tafel.ts";
 import { som } from "./techniek.ts";
+import { geldt } from "./wetten.ts";
 
 /** De familie met de hoogste waarde; bij gelijke stand de eerste in de beurtvolgorde (§14). */
 function eerste(volgorde: string[], waarde: (id: string) => number): string {
@@ -48,12 +49,14 @@ export function neemBezoek(tafel: Tafel, speler: string, kaart: string): void {
 /** Een getrokken non-kaart gaat uit het spel en doet wat erop staat (§11). */
 export function voerNonKaart(tafel: Tafel, speler: string, { id, laag, naam, effecttekst, wet }: Hemellichaam): void {
   const s = tafel.staat;
-  if (wet) {
+  // Is de wet intussen weg, dan gaat een kaart die nog in een hand zat ook uit het deck (§19.4).
+  if (wet && geldt(tafel, "Volledige robotisering")) {
     const deck = String(laag) as "2" | "3";
     s.laagdecks[deck] = tafel.schud([...s.laagdecks[deck], id]);
     return tafel.meld("ontdekking", `${naam}: hier is niets te halen; de kaart gaat terug in het deck`, speler);
   }
   s.hemelWeg.push(id);
+  if (wet) return tafel.meld("ontdekking", `${naam}: hier is niets te halen; de kaart gaat uit het spel`, speler);
   if (/ontwikkelingskaart/.test(effecttekst)) {
     s.lijn.unshift(tafel.trekKaart());
     tafel.eerst({ doe: "lijn-aanvullen" });
