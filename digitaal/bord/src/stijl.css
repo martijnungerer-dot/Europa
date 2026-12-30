@@ -337,13 +337,26 @@ details { margin-top: 8px; } details .zet { margin-top: 5px; } summary { cursor:
 .populatierij { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid rgba(201, 154, 85, .25); } .populatierij > span:first-child { color: var(--stil); font: 700 11px/14px "Barlow Semi Condensed", sans-serif; letter-spacing: .1em; text-transform: uppercase; }
 
 /* De strook als echte tabjes: alleen beeld en symbool, lezen doe je op het blad dat uitschuift. */
-.kolom.links { width: 64px; gap: 8px; padding: 10px 6px 12px; }
-.links .tab { padding: 0; align-items: stretch; border-radius: 9px; }
-.links .tabkaart { margin: 0; border-bottom: 0; }
-.links .tab-missie .tabkaart { aspect-ratio: 1 / 1; background-size: 300%; background-position: 40% 36%; }
-.kolom.links > .barometer-meter { margin: -3px 0 2px; } .kolom.links > .barometer-meter .meterbaan { gap: 0; } .kolom.links > .barometer-meter .meterbaan > i { height: 7px; border-radius: 0; }
-.links .tab-wetten.leeg { height: 22px; } .links .tabwet .tabkaart { aspect-ratio: 5 / 3; }
-.links .tab.familie { height: 52px; padding: 0; display: grid; place-items: center; } .links .tab.familie .sluier { background: rgba(6, 12, 18, .35); }
-.links .tab.familie .zegel { position: relative; width: 36px; height: 36px; border: 1.5px solid color-mix(in srgb, var(--k) 55%, #fff); box-shadow: 0 2px 6px rgba(0, 0, 0, .7); }
-.links .tab-werken { height: 46px; display: grid; place-items: center; color: #f6dc9a; background: linear-gradient(170deg, #5a431a, #2a2110); --kaderkleur: #c99a55; }
-.links .strookalles { font-size: 16px; line-height: 12px; letter-spacing: .1em; padding: 3px 0 7px; }
+.kolom.links:not(.breed) { width: 64px; gap: 8px; padding: 10px 6px 12px; }
+.links:not(.breed) .tab { padding: 0; align-items: stretch; border-radius: 9px; }
+.links:not(.breed) .tabkaart { margin: 0; border-bottom: 0; }
+.links:not(.breed) .tab-missie .tabkaart { aspect-ratio: 1 / 1; background-size: 300%; background-position: 40% 36%; }
+.kolom.links:not(.breed) > .barometer-meter { margin: -3px 0 2px; } .kolom.links:not(.breed) > .barometer-meter .meterbaan { gap: 0; } .kolom.links:not(.breed) > .barometer-meter .meterbaan > i { height: 7px; border-radius: 0; }
+.links:not(.breed) .tab-wetten.leeg { height: 22px; } .links:not(.breed) .tabwet .tabkaart { aspect-ratio: 5 / 3; }
+.links:not(.breed) .tab.familie { height: 52px; padding: 0; display: grid; place-items: center; } .links:not(.breed) .tab.familie .sluier { background: rgba(6, 12, 18, .35); }
+.links:not(.breed) .tab.familie .zegel { position: relative; width: 36px; height: 36px; border: 1.5px solid color-mix(in srgb, var(--k) 55%, #fff); box-shadow: 0 2px 6px rgba(0, 0, 0, .7); }
+.links:not(.breed) .tab-werken { height: 46px; display: grid; place-items: center; color: #f6dc9a; background: linear-gradient(170deg, #5a431a, #2a2110); --kaderkleur: #c99a55; }
+.links:not(.breed) .strookalles { font-size: 16px; line-height: 12px; letter-spacing: .1em; padding: 3px 0 7px; }
+
+.links .tab-werken .art { opacity: .55; } .links.breed .familievoet em { white-space: nowrap; } .links.breed .tab-missie .vakjes .huisfiche { width: 21px; height: 21px; }
+.strookknoppen { display: flex; gap: 6px; } .strookknoppen .strookalles:last-child { flex: 1; } .strookknoppen .strookalles:first-child { width: 26px; font-size: 16px; line-height: 14px; }
+/* Stand 3: alles uitvergroot, passend gemaakt op het scherm (zie usePassend). */
+.linksoverzicht.groot, .linksoverzicht:has(.wetrij) { width: 97%; height: 95%; max-height: 95%; }
+.pasvlak { flex: 1; min-height: 0; margin: 10px; display: grid; place-items: center; overflow: hidden; }
+.pasvlak > .bladen { display: flex; flex-direction: column; gap: 12px; padding: 0; overflow: visible; width: max-content; }
+.bovenrij { display: flex; gap: 12px; justify-content: center; align-items: stretch; } .bovenrij > .inzicht { width: 560px; } .naastmissie { width: 400px; display: flex; flex-direction: column; gap: 12px; }
+.huizenrij { display: flex; gap: 12px; justify-content: center; align-items: flex-start; } .huizenrij > .inzicht { width: 400px; }
+.wetlijst { text-align: left; align-items: stretch; flex: 1; } .wetlijst:not(:disabled):hover .inzichtkop span { color: #fff; text-decoration: underline; }
+.wetregel { display: grid; grid-template-columns: 118px 1fr; gap: 10px; align-items: center; padding: 7px 14px; border-top: 1px solid rgba(255, 255, 255, .07); font: 700 16px/20px "Barlow Semi Condensed", sans-serif; }
+.wetregel em { display: flex; flex-direction: column; gap: 2px; align-items: flex-end; font-style: normal; } .wetregel em i { font-style: normal; padding: 0 6px; border-radius: 4px; background: rgba(205, 184, 242, .16); color: #e4d6ff; font-size: 13.5px; line-height: 18px; white-space: nowrap; }
+.wetrij { display: grid; gap: 14px; width: max-content; } .wetrij .speelkaart { width: 560px; }

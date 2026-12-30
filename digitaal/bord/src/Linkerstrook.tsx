@@ -4,7 +4,7 @@ import { barometerdrempel } from "../../motor/src/biedfase.ts";
 import { Tafel } from "../../motor/src/tafel.ts";
 import { wetkaart } from "../../motor/src/wetkaarten.ts";
 import { achter, huisbeeld } from "./beelden.ts";
-import { Icoon, kanHier, kleur, Merk, useBlad } from "./Deel.tsx";
+import { Icoon, kanHier, kleur, Merk, Pionnen, useBlad } from "./Deel.tsx";
 import { HUIS, inhoud } from "./spel.ts";
 import { huis, versnellerkopers } from "./teksten.ts";
 import { Inzicht } from "./Venster.tsx";
@@ -117,6 +117,7 @@ export function Linkerstrook() {
   const [tab, wijs] = useState<string | null>(null);
   const [vast, zetVast] = useState(false);
   const [plek, zetPlek] = useState(0);
+  const [breed, zetBreed] = useState(false);
   const strook = useRef<HTMLElement>(null);
   const blad = useRef<HTMLDivElement>(null);
   const kan = kanHier(zetten);
@@ -132,7 +133,7 @@ export function Linkerstrook() {
     const om = kader.getBoundingClientRect();
     el.style.left = `${strook.current.getBoundingClientRect().right - om.left}px`;
     el.style.top = `${Math.max(8, Math.min(plek - om.top, kader.clientHeight - el.offsetHeight - 8))}px`;
-  }, [tab, plek]);
+  }, [tab, plek, breed]);
 
   // Een vastgezet blad (aangetikt op een tablet) sluit als je ernaast tikt.
   useEffect(() => {
@@ -152,59 +153,153 @@ export function Linkerstrook() {
   });
   const weg = () => { wijs(null); zetVast(false); };
 
+  const stap = () => { weg(); if (breed) open("links"); else zetBreed(true); };
+
   return (
     <aside
       ref={strook}
-      className="kolom links"
-      title="Klik op de strook voor alles van deze kant"
+      className={`kolom links ${breed ? "breed" : ""}`}
+      title={breed ? "Klik nog een keer voor alles uitvergroot" : "Klik om de balk breder te maken"}
       onMouseLeave={() => !vast && wijs(null)}
-      onClick={(e) => { if (e.target === e.currentTarget) { weg(); open("links"); } }}
+      onClick={(e) => { if (e.target === e.currentTarget) stap(); }}
     >
       <button className={`tab tab-missie kader glans ${kan.has("missie") ? "kan" : ""}`} title="" aria-label={`Missie: ${missie.naam}`} {...toon("missie")} onClick={() => { weg(); open("missie"); }}>
         <span className="tabkaart" style={achter(missie.id)} />
+        {breed && <span className="etiket">Missie</span>}
+        {breed && (
+          <span className="vakjes">
+            {Array.from({ length: zicht.beurtvolgorde.length - 1 }, (_, i) => {
+              const wie = zicht.missie.links[i];
+              return wie ? <Fiche key={i} wie={wie} /> : <i key={i} title="Vrij bijdragevakje">{missie.vpPerPositie[i] ?? missie.vpPerPositie.at(-1)}</i>;
+            })}
+          </span>
+        )}
         <Merk plek="missie" />
       </button>
-      <Barometer kaal />
+      <Barometer kaal={!breed} />
 
       <button className={`tab tab-wetten kader ${aangenomen.length === 0 ? "leeg" : ""} ${kanWet ? "kan" : ""}`} title="" aria-label={aangenomen.length === 0 ? "Wetten: nog geen wet aangenomen" : "Geldende wetten"} {...toon("wetten")} onClick={() => { wijs("wetten"); zetVast(true); }}>
         {aangenomen.map(({ wet, variant }) => (
           <span key={wet} className="tabwet">
             <span className="tabkaart" style={achter(wet)} title={wetkaart(wet).varianten[variant]!.naam} />
+            {breed && <b>{wetkaart(wet).varianten[variant]!.naam}</b>}
           </span>
         ))}
       </button>
 
       {anderen(zicht.beurtvolgorde, spel.kijker).map((id) => {
+        const f = zicht.families[id]!;
         return (
           <button key={id} className={`tab familie kader ${id === spel.actief ? "aan-zet" : ""}`} style={kleur(HUIS[id]!.kleur)} title="" aria-label={huis(inhoud, id)} {...toon(`familie:${id}`)} onClick={() => { weg(); open(`familie:${id}`); }}>
             <span className="art" style={achter(huisbeeld(huis(inhoud, id)))} /><span className="sluier" />
-            <i className="zegel"><Icoon naam={HUIS[id]!.symbool} maat={22} /></i>
+            {breed ? (
+              <>
+                <span className="familiekop"><i className="zegel"><Icoon naam={HUIS[id]!.symbool} maat={11} /></i><b>{huis(inhoud, id).replace("Huis ", "")}</b></span>
+                <span className="familievoet"><em>{f.vp} VP</em><Pionnen wie={id} P={f.P} vast={f.vasteP} /></span>
+                <span className="familievoet"><span>{f.geld}G · {f.materialen}M</span></span>
+              </>
+            ) : <i className="zegel"><Icoon naam={HUIS[id]!.symbool} maat={22} /></i>}
           </button>
         );
       })}
 
-      <button className={`tab tab-werken kader ${kan.has("publieke-werken") ? "kan" : ""}`} title="" aria-label="Publieke Werken" {...toon("publieke-werken")} onClick={() => { weg(); open("publieke-werken"); }}>
-        <Icoon naam="infrastructuur" maat={24} />
-      </button>
-      <button className="strookalles" aria-label="Alles van deze kant tonen" title="Alles van deze kant tonen" onClick={() => { weg(); open("links"); }}>···</button>
+      {breed ? <PubliekeWerken /> : (
+        <button className={`tab tab-werken kader ${kan.has("publieke-werken") ? "kan" : ""}`} title="" aria-label="Publieke Werken" {...toon("publieke-werken")} onClick={() => { weg(); open("publieke-werken"); }}>
+          <span className="art" style={achter("publieke-werken")} />
+          <Icoon naam="infrastructuur" maat={24} />
+        </button>
+      )}
+      {breed ? (
+        <span className="strookknoppen">
+          <button className="strookalles" title="Terug naar de smalle tabjes" aria-label="Terug naar de smalle tabjes" onClick={() => { weg(); zetBreed(false); }}>‹</button>
+          <button className="strookalles" onClick={stap}>Alles groot</button>
+        </span>
+      ) : <button className="strookalles" aria-label="Balk breder maken" title="Balk breder maken" onClick={stap}>···</button>}
 
       {tab && createPortal(<div ref={blad} className="uitschuif" key={tab}><Blad tab={tab} /></div>, strook.current!.closest("main")!)}
     </aside>
   );
 }
 
-/** Alles van de linkerkant tegelijk: de missie, de wetten en elke andere familie. */
-export function Linksoverzicht({ sluit }: { sluit(): void }) {
-  const { zicht, spel } = useBlad();
+/** Getallen uit een wettekst, met plus of min waar de tekst dat zegt: "2 geld goedkoper" wordt "−2 geld". */
+export function wetcijfers(tekst: string): string[] {
+  const uit: string[] = [];
+  for (const m of tekst.matchAll(/([+−-])?(\d+) (geld|invloed|aanval|tijdelijke P|P|kaarten)(?: (goedkoper|korting|lager|minder|duurder|extra|hoger))?/g)) {
+    const teken = m[1] ? (m[1] === "+" ? "+" : "−") : m[4] ? (["goedkoper", "korting", "lager", "minder"].includes(m[4]) ? "−" : "+") : "";
+    const stuk = `${teken}${m[2]} ${m[3]!.replace("tijdelijke P", "P")}`;
+    if (!uit.includes(stuk)) uit.push(stuk);
+  }
+  return uit.slice(0, 2);
+}
+
+/** De geldende wetten als korte lijst: links de getallen, daarnaast de naam. Een klik toont alle wetkaarten naast elkaar. */
+function Wetlijst() {
+  const { zicht, open } = useBlad();
+  const { aangenomen } = zicht.wetten;
+  return (
+    <button className="inzicht wetlijst" style={kleur("#6a4a9a")} disabled={aangenomen.length === 0} onClick={() => open("wetten")}>
+      <span className="inzichtkop"><b>Wetten</b>{aangenomen.length > 0 && <span>alle kaarten ›</span>}</span>
+      {aangenomen.map(({ wet, variant }) => {
+        const v = wetkaart(wet).varianten[variant]!;
+        return <span key={wet} className="wetregel"><em>{wetcijfers(v.tekst).map((c) => <i key={c}>{c}</i>)}</em><b>{v.naam}</b></span>;
+      })}
+    </button>
+  );
+}
+
+/** Past de inhoud in het vlak: zo groot als kan, zonder dat je hoeft te scrollen. */
+function usePassend(sleutel: unknown) {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const pas = () => {
+      const el = ref.current;
+      const om = el?.parentElement;
+      if (!el || !om) return;
+      el.style.zoom = "1";
+      const maat = Math.min(om.clientWidth / el.scrollWidth, om.clientHeight / el.scrollHeight, 1.35);
+      el.style.zoom = String(Math.floor(maat * 100) / 100);
+    };
+    pas();
+    window.addEventListener("resize", pas);
+    return () => window.removeEventListener("resize", pas);
+  }, [sleutel]);
+  return ref;
+}
+
+/** Alle geldende wetkaarten naast elkaar, volledig leesbaar. */
+export function Wettenvenster({ sluit }: { sluit(): void }) {
+  const { zicht } = useBlad();
+  const { aangenomen, herstemmingen } = zicht.wetten;
+  const ref = usePassend(aangenomen.length);
   return (
     <div className="achter" onClick={sluit}>
-      <div className="linksoverzicht" role="dialog" aria-label="De linkerkant van het bord" onClick={(e) => e.stopPropagation()}>
+      <div className="linksoverzicht" role="dialog" aria-label="Geldende wetten" onClick={(e) => e.stopPropagation()}>
+        <header><b>Geldende wetten</b><button onClick={sluit} aria-label="Sluiten">✕</button></header>
+        <div className="pasvlak"><div ref={ref} className="wetrij" style={{ gridTemplateColumns: `repeat(${Math.min(Math.max(aangenomen.length, 1), aangenomen.length > 4 ? 3 : 2)}, 560px)` }}>
+          {aangenomen.length === 0 && <p className="zacht">Nog geen wet aangenomen.</p>}
+          {aangenomen.map(({ wet, variant }) => <Wetkaart key={wet} wet={wet} variant={variant} label={herstemmingen.some((h) => h.wet === wet) ? "Opnieuw in stemming" : undefined} />)}
+        </div></div>
+      </div>
+    </div>
+  );
+}
+
+/** Alles van de linkerkant tegelijk, uitvergroot naar het midden en passend op het scherm. */
+export function Linksoverzicht({ sluit }: { sluit(): void }) {
+  const { zicht, spel } = useBlad();
+  const rest = anderen(zicht.beurtvolgorde, spel.kijker);
+  const ref = usePassend(`${rest.length}-${zicht.wetten.aangenomen.length}`);
+  return (
+    <div className="achter" onClick={sluit}>
+      <div className="linksoverzicht groot" role="dialog" aria-label="De linkerkant van het bord" onClick={(e) => e.stopPropagation()}>
         <header><b>De linkerkant van het bord</b><button onClick={sluit} aria-label="Sluiten">✕</button></header>
-        <div className="bladen">
-          <Missieblad />
-          <Wetblad werken />
-          {anderen(zicht.beurtvolgorde, spel.kijker).map((id) => <Inzicht key={id} sleutel={`familie:${id}`} />)}
-        </div>
+        <div className="pasvlak"><div ref={ref} className="bladen">
+          <div className="bovenrij">
+            <Missieblad />
+            <div className="naastmissie"><Wetlijst /><PubliekeWerken /></div>
+          </div>
+          <div className="huizenrij">{rest.map((id) => <Inzicht key={id} sleutel={`familie:${id}`} />)}</div>
+        </div></div>
       </div>
     </div>
   );

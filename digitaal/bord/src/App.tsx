@@ -16,7 +16,7 @@ import { huis } from "./teksten.ts";
 import { Venster } from "./Venster.tsx";
 import { Verloop } from "./verloop.ts";
 import { Vraag } from "./Vraag.tsx";
-import { Linkerstrook, Linksoverzicht } from "./Linkerstrook.tsx";
+import { Linkerstrook, Linksoverzicht, Wettenvenster } from "./Linkerstrook.tsx";
 
 const OPSLAG = "europa-partij";
 
@@ -210,7 +210,7 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
           </aside>
         )}
         <Vraag />
-        {venster === "links" ? <Linksoverzicht sluit={() => open(null)} /> : venster && <Venster key={venster} sleutel={venster} sluit={() => open(null)} />}
+        {venster === "links" ? <Linksoverzicht sluit={() => open(null)} /> : venster === "wetten" ? <Wettenvenster sluit={() => open(null)} /> : venster && <Venster key={venster} sleutel={venster} sluit={() => open(null)} />}
         {paneel && (
           <aside className="paneel">
             <header><b>{paneel === "logboek" ? "Logboek" : "Speelhulp"}</b><button onClick={() => zetPaneel(null)} aria-label="Sluiten">✕</button></header>
