@@ -7,7 +7,7 @@ import { f, koop, legKaart, schipVan, tafel, valt, verder, VIER } from "./person
 const pTegel = (tegel: string): Zet => ({ soort: "p-tegel", speler: ORSINI, tegel });
 const railgun: Zet = { soort: "koop-techniek", speler: ORSINI, techniek: "IN-engineering-bay-l1:upgrade", schip: null, subactie: false };
 
-test("welke personages de motor nog niet uitvoert", () => {
+test("alleen Magistraat Corwin voert de motor nog niet uit", () => {
   const s = tafel();
   const niet = [...inhoud.ontwikkelingskaarten.keys()].filter((id) => {
     const x = structuredClone(s);
@@ -18,8 +18,7 @@ test("welke personages de motor nog niet uitvoert", () => {
     return /De motor kan/.test(reden(x, { soort: "koop-kaart", speler: ORSINI, kaart: id, betaal: "geld" }) ?? "");
   });
   assert.deepEqual(niet.sort(), [
-    "OK-consul-baret", "OK-crisismanager-dahl", "OK-de-tinkerer", "OK-koerier-renn",
-    "OK-magistraat-corwin", "OK-marktspeculant", "OK-monopolist-vance", "OK-tycoon-vashti",
+    "OK-magistraat-corwin",
   ]);
 });
 
@@ -291,6 +290,39 @@ test("Verkenner Solveig: zonder leeg vakje over een hemellichaam zonder vloot, a
   assert.throws(() => koop("OK-verkenner-solveig", vol(false)), /geen vakje/);
 });
 
+test("Voss vliegt vanuit de Dokring: alleen vakjes met een vrije route; is die er niet, dan blijft het schip in de Dokring (§11)", () => {
+  const muur = (...kolommen: number[]) => (x: Staat) => {
+    x.grid.fill({ kaart: null, gedraaid: false, bezetter: null, ingenomen: [], verkend: null, werk: null }, 3);
+    for (const kolom of kolommen) vloot(x, HALDEN, vak(2, kolom), "1-1");
+  };
+  const opties = (s: Staat) => s.vraag!.opties.map((o) => (o as { vak: number }).vak).sort((a, b) => a - b);
+  // Kolom 3 is open: daarlangs is rij 3 te bereiken.
+  assert.ok(opties(koop("OK-kapitein-voss", muur(1, 2))).includes(vak(2, 3)));
+  let s = koop("OK-kapitein-voss", (x) => {
+    muur(1, 2, 3)(x);
+    x.laagdecks["2"] = ["H2-02", ...x.laagdecks["2"].filter((k) => k !== "H2-02")];
+  });
+  assert.deepEqual(opties(s), [vak(3, 1), vak(3, 2), vak(3, 3)], "zonder route mag elk vakje zonder vloot");
+  s = antwoord(s, { vak: vak(3, 1) });
+  if (s.vraag!.soort === "leg-kaart") s = antwoord(s, s.vraag!.opties[0]!);
+  assert.deepEqual(opties(s), [0, 1, 2]);
+  s = antwoord(s, { vak: 1 });
+  assert.deepEqual([s.grid[vak(3, 1)]!.kaart, s.vloten.find((v) => v.eigenaar === ORSINI)!.vak], ["H2-02", 1]);
+});
+
+test("Voss: je legt de kaart in een stand waarbij de route open is (§11)", () => {
+  // H2-08 heeft N, Z, ZW, W en NW. Alleen vakje (3, 1) is vrij, en dat is alleen via (2, 2) te bereiken: daarvoor moet ZO open zijn.
+  const s = koop("OK-kapitein-voss", (x) => {
+    x.grid.fill({ kaart: null, gedraaid: false, bezetter: null, ingenomen: [], verkend: null, werk: null }, 3);
+    for (const plek of [vak(2, 1), vak(2, 3), vak(3, 2), vak(3, 3)]) vloot(x, HALDEN, plek, "1-1");
+    leg(x, vak(2, 2), "H2-02");
+    vloot(x, ORSINI, vak(2, 2), "2-1");
+    x.laagdecks["2"] = ["H2-08", ...x.laagdecks["2"].filter((k) => k !== "H2-08")];
+  });
+  const na = beantwoord(s);
+  assert.deepEqual([na.grid[vak(3, 1)]!.gedraaid, na.vloten.at(-1)!.vak], [true, vak(3, 1)]);
+});
+
 test("Verkenner Solveig: zijn de RCS Stuwers op, dan komt het schip zonder fiche", () => {
   let s = koop("OK-verkenner-solveig", (x) => {
     for (const id of VIER) for (let i = 0; i < 2; i++) {
@@ -419,7 +451,8 @@ test("Onyx reserveert, Dietz geeft hooguit 2 op hetzelfde spoor, Handelsraad-lid
   s = antwoord(antwoord(s, "G"), "G");
   assert.deepEqual(s.vraag!.opties, ["T", "D", "I"]);
   s = koop("OK-handelsraad-lid");
-  f(s).ruilacties = 1;
+  // Het bord van Huis Orsini geeft zelf ook een extra ruil; die is hier al op.
+  Object.assign(f(s), { ruilacties: 1, gebruikt: ["familiebord"] });
   s.beurt!.hoofdacties = 1;
   const ruil: Zet = { soort: "ruil", speler: ORSINI, conversies: ["materiaal-kopen"] };
   assert.equal(reden(s, ruil), null);
@@ -508,7 +541,7 @@ test("elk effect telt alleen voor zijn eigen moment", () => {
   // Een open bod van 3 vervult geen Incentive die om 5 vraagt.
   s = valt("OK-dubbelagent");
   s.beurt!.speler = ORSINI;
-  s.incentives = [{ id: "I1", eigenaar: HALDEN, doel: { soort: "factie", factie: "FA-denktank" }, deelnemers: [ORSINI], inzet: 1, bonus: 2 }];
+  s.incentives = [{ id: "I1", eigenaar: HALDEN, doel: { soort: "factie", factie: "FA-denktank" }, deelnemers: [ORSINI], beloning: 2 }];
   s = doe(s, { soort: "bied", speler: ORSINI, factie: "FA-denktank", munt: 3, open: true });
   assert.equal(s.incentives.length, 1);
   // Met RCS Stuwers beweeg je ook in een gridactie.

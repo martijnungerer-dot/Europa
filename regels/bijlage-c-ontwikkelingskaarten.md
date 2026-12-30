@@ -33,7 +33,7 @@ V21 — Structurele P betekent vaste voorraad, maximaal 3; tijdelijke P mag daar
 
 | **Kaart**            | **Prijs** | **Voorwaarde** | **Gekocht**                                                                                                                                                                                                                                                                       | **Piratenschip** | **Afkoop → bonus** |
 |----------------------|-----------|----------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------|--------------------|
-| **Kapitein Voss** | 12 | D ≥ 2 | Trek laag-2-kaarten tot je een hemellichaam hebt; schud de andere getrokken kaarten terug. Leg het in laag 2 over een hemellichaam of op een leeg vakje, waar geen vloot staat. Een leeg vakje mag alleen als het maximum van laag 2 (§11) nog niet is bereikt. Verwijder een bedekt hemellichaam uit het spel. Schip: 3-4. Voss plaatst die 3-4 als vloot op het nieuwe hemellichaam, ook als je al aan je vlootlimiet zit (daarna §11, schepen boven de limiet) | — | 5 → 1 D-token |
+| **Kapitein Voss** | 12 | D ≥ 2 | Trek laag-2-kaarten tot je een hemellichaam hebt; schud de andere getrokken kaarten terug. Leg het in laag 2 over een hemellichaam of op een leeg vakje, waar geen vloot staat. Een leeg vakje mag alleen als het maximum van laag 2 (§11) nog niet is bereikt. Verwijder een bedekt hemellichaam uit het spel. Schip: 3-4. Dit schip start in de Dokring en vliegt meteen gratis naar het nieuwe hemellichaam (§11, Meekomend schip), ook als je al aan je vlootlimiet zit (daarna §11, schepen boven de limiet) | — | 5 → 1 D-token |
 | **Commodore Rhea** | 11 | — | Schip: 4-3. Rhea brengt een 4-3 mee, in een vloot naar keuze in de Dokring | — | 5 → 1 I-token |
 | **Smokkelaarsloods** | 7 | D ≥ 1 | Deze generatie, 1× per ronde: één van je vloten passeert één blokkade zonder te vechten. | — | 5 → 1 G-token |
 | **Bergingskapitein** | 6 | — | Deze generatie, 1× per ronde, na een gevecht: krijg 1 materiaal per schip dat daarin is gesneuveld (van elke speler). | — | 5 → 1 G-token |
@@ -107,7 +107,7 @@ Politici — Senator Voran; nog vijf ontwerpen staan verderop. GEWIJZIGD (22-12-
 
 | **Kaart**             | **Prijs** | **Vw.** | **Gekocht**                                                                                                                                                                                                                                                                                                | **Afkoop → bonus** |
 |-----------------------|-----------|---------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------|
-| **Verkenner Solveig** | 10 | D ≥ 4 | Trek 2 laag-3-kaarten, kies er 1 en plaats hem op een leeg vakje naar keuze in laag 3. Schip: 2-2 met RCS Stuwers. Solveig plaatst dit schip als vloot op het nieuwe hemellichaam, ook als je al aan je vlootlimiet zit (daarna §11, schepen boven de limiet). | 5 → 1 D-token |
+| **Verkenner Solveig** | 10 | D ≥ 4 | Trek 2 laag-3-kaarten, kies er 1 en plaats hem op een leeg vakje naar keuze in laag 3. Schip: 2-2 met RCS Stuwers. Dit schip start in de Dokring en vliegt meteen gratis naar het nieuwe hemellichaam (§11, Meekomend schip), ook als je al aan je vlootlimiet zit (daarna §11, schepen boven de limiet). | 5 → 1 D-token |
 
 **Personages die op het bord blijven liggen (27-12-2026)**
 
@@ -127,7 +127,7 @@ GEWIJZIGD (27-12-2026) — TESTBASELINE. De kaart zegt alleen wat je plaatst; de
 
 | **Onderdeel** | **Van** | **Tekst** |
 |---|---|---|
-| **Tinkerwerkplaats** | De Tinkerer | Zelfde actie als de tegel ernaast, 1 geld goedkoper. Gebruikt een ander hem, dan krijgt de eigenaar 1 geld. |
+| **Tinkerwerkplaats** | De Tinkerer | Zelfde actie als de tegel ernaast, 1 geld goedkoper. Gebruikt een ander hem, dan krijgt de eigenaar 1 geld. Hij werkt altijd, ook als de tegel ernaast onder water staat of plat ligt (GEWIJZIGD 29-12-2026, Martijn via de keuzepagina). |
 | **Vashti Fabriek** | Tycoon Vashti | Koop tot 3 schepen voor 1 vloot, met 1 geld korting per aankoop. Koopt een ander er, dan krijgt de eigenaar 1 geld. |
 | **Koeriersdienst** | Koerier Renn | 1× per biedfase: betaal 2 geld aan de eigenaar en trek 1 invloedskaart. De eigenaar betaalt niets. |
 | **Noodschild** (technologiefiche) | Veteraan Kade, verval | Eenmalig: negeer 1 schade. |
@@ -135,7 +135,7 @@ GEWIJZIGD (27-12-2026) — TESTBASELINE. De kaart zegt alleen wat je plaatst; de
 
 Noodschild en Richtlaser zijn niet te koop. Ze volgen de regels voor technologiefiches (§10): hooguit één per schip en weg na gebruik. Heb je geen schip zonder tech, dan leg je het fiche gesloten op je familiebord (GEWIJZIGD 28-12-2026, was: dan mis je het).
 
-Veteraan Kade (besloten 27-12-2026): je haalt het schip weg vóór stap 4 van de gevechtsronde (§11), dus vóór het verdelen van de schade. Schade die al op het schip lag, blijft liggen. De Zwarte Kaper en Kolonel Reyk hebben hetzelfde effect; hun prijs verschilt (8 en 5).
+Veteraan Kade (besloten 27-12-2026): je haalt het schip weg vóór stap 4 van de gevechtsronde (§11), dus vóór het verdelen van de schade. Het moet een schip uit dit gevecht zijn, en zijn aanval telt deze ronde nog mee (besloten 28-12-2026). Schade die al op het schip lag, blijft liggen. De Zwarte Kaper en Kolonel Reyk hebben hetzelfde effect; hun prijs verschilt (8 en 5).
 
 **De cast: wat gebeurt er als niemand hen koopt**
 

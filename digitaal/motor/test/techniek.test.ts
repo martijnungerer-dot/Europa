@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { Keuze, Staat, Zet } from "../src/staat.ts";
+import type { Staat, Zet } from "../src/staat.ts";
 import { antwoord, beantwoord, begin, doe, ga, HALDEN, inhoud, leg, motor, ORSINI, pas, reden, SARRA, sporen, vak, van, vloot } from "./hulp.ts";
 
 const BAY = "IN-engineering-bay-l1";
@@ -49,7 +49,7 @@ test("data/: elke upgrade, elk fiche en elke enginekaart is gelezen, met een pri
   const alle = [...inhoud.techniek.values()].filter((t) => t.tegel);
   assert.deepEqual(["upgrade", "fiche", "engine"].map((soort) => alle.filter((t) => t.soort === soort).length), [11, 10, 10]);
   assert.ok(alle.every((t) => t.prijs > 0));
-  assert.deepEqual(alle.filter((t) => !t.werking).map((t) => t.id), ["IN-inlichtingendienst-l2:engine", "IN-hooggerechtshof-l3:engine"]);
+  assert.ok(alle.every((t) => t.werking));
 });
 
 test("§10 upgrade kopen: prijs, hoofdactie, één verkoop per biedfase, niet twee keer dezelfde, voorraad N − level", () => {
@@ -316,7 +316,7 @@ test("kortingen: Scheepswerf, afkopen, en plek 3 kopen met Predictive Analysis",
   assert.equal(f(na).geld, 100 - 3);
   const [derde, vijfde] = [s.lijn[2]!, s.lijn[4]!];
   na = doe(s, { soort: "koop-af", speler: ORSINI, kaart: vijfde });
-  assert.equal(na.pot, inhoud.ontwikkelingskaarten.get(vijfde)!.afkoopprijs - 1);
+  assert.equal(na.pot, 2);
   assert.match(reden(s, { soort: "koop-af", speler: ORSINI, kaart: derde })!, /alleen bekijken/);
   s.lijn[2] = "OK-dr-yuen";
   f(s).sporen.T = 3;
@@ -367,11 +367,59 @@ test("§9 Pompstation: de gekozen tegel kan niet onderlopen en zijn actie is gra
   assert.deepEqual([f(s).P, s.onderhoudsverlaging, Object.keys(s.bezet)], [3, 4, ["IN-pompstation-l1", "IN-onderhoudscorps-l2"]]);
 });
 
-test("§9 Pompstation op de Scheepswerf: 3 schepen zonder geld, materialen of gridactie", () => {
-  let s = antwoord(doe(tafel(), gebruik("IN-pompstation-l1")), WERF);
-  const keuze = s.vraag!.opties.find((o) => typeof o === "object" && "koop" in o && o.koop.join() === "2-2,2-2,2-2" && o.vak === 1) as Keuze;
-  s = antwoord(s, keuze);
-  assert.deepEqual([f(s).geld, f(s).materialen, s.beurt!.gridacties, s.vloten[0]!.schepen.length], [100, 20, 1, 3]);
+test("§9 Pompstation: de Scheepswerf kun je niet kiezen, de andere tegels wel", () => {
+  const s = doe(tafel(), gebruik("IN-pompstation-l1"));
+  assert.deepEqual([...s.vraag!.opties].sort(), [BAY, "IN-pompstation-l1"].sort());
+});
+
+const SIGNAAL = "IN-inlichtingendienst-l2:engine";
+const DENKTANK = "FA-denktank";
+const luister = (familie: string, factie: string, speler: string = ORSINI): Zet => ({ soort: "afluisteren", speler, familie, factie });
+
+/** Halden heeft twee munten gesloten op de Denktank en één open op de Corporatie. */
+function afluisteraar(): Staat {
+  const s = tafel("IN-inlichtingendienst-l2");
+  f(s).techniek = [SIGNAAL];
+  f(s, HALDEN).biedingen = [{ factie: DENKTANK, munt: 3 }, { factie: DENKTANK, munt: 1 }, { factie: "FA-corporatie", munt: 5, open: true }];
+  return s;
+}
+
+test("§10 Signaalonderschepping is te koop voor 16 geld", () => {
+  const s = tafel("IN-inlichtingendienst-l2");
+  sporen(s, ORSINI, 9, 9);
+  assert.match(reden(s, luister(HALDEN, DENKTANK))!, /geen Signaalonderschepping/);
+  const na = doe(s, koop(SIGNAAL));
+  assert.deepEqual([f(na).geld, f(na).techniek], [84, [SIGNAAL]]);
+});
+
+test("§10 Signaalonderschepping: alleen jij ziet de gesloten munten op die factie, zonder dat het een actie kost", () => {
+  const s = afluisteraar();
+  const { staat: na, gebeurtenissen, onthuld } = motor.doe(s, luister(HALDEN, DENKTANK));
+  assert.equal(onthuld, true, "nieuwe informatie: niet meer terug te nemen");
+  assert.deepEqual(f(na).afgeluisterd, { familie: HALDEN, factie: DENKTANK, munten: [3, 1] });
+  assert.deepEqual([na.beurt!.hoofdacties, na.beurt!.gridacties, f(na).geld], [1, 1, 100]);
+  const inhoudelijk = gebeurtenissen.filter((g) => /3 \+ 1/.test(g.tekst));
+  assert.deepEqual(inhoudelijk.map((g) => g.alleenVoor), [ORSINI]);
+  assert.deepEqual(motor.zicht(na, ORSINI).families[ORSINI]!.afgeluisterd!.munten, [3, 1]);
+  assert.equal(motor.zicht(na, HALDEN).families[ORSINI]!.afgeluisterd, null);
+});
+
+test("§10 Signaalonderschepping: een open bod telt niet mee en een lege factie is ook een antwoord", () => {
+  assert.deepEqual(f(doe(afluisteraar(), luister(HALDEN, "FA-corporatie"))).afgeluisterd!.munten, []);
+});
+
+test("§10 Signaalonderschepping: één keer per generatie, alleen bij een tegenstander met een gesloten bod", () => {
+  const s = afluisteraar();
+  assert.match(reden(s, luister(ORSINI, DENKTANK))!, /tegenstander/);
+  assert.match(reden(s, luister(SARRA, DENKTANK))!, /geen gesloten bod/);
+  f(s, SARRA).biedingen = [{ factie: DENKTANK, munt: 3, open: true }];
+  assert.match(reden(s, luister(SARRA, DENKTANK))!, /geen gesloten bod/, "alleen open geboden");
+  let na = doe(s, luister(HALDEN, DENKTANK));
+  assert.match(reden(na, luister(HALDEN, DENKTANK))!, /één keer per generatie/);
+  na = volgendeBeurt(na);
+  assert.match(reden(na, luister(HALDEN, DENKTANK))!, /één keer per generatie/, "ook in een volgende ronde");
+  na = statusfase(na);
+  assert.equal(f(na).afgeluisterd, null, "in de nieuwe generatie weer beschikbaar");
 });
 
 test("§13: een beschermde tegel kan niet worden aangewezen en blijft droog in een Catastrofe", () => {

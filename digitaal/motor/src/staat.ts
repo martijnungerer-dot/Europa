@@ -14,19 +14,73 @@ export type Keuze =
   | { vak: number }
   /** Doorreizen: deze schepen gaan mee, de rest blijft als eigen vloot achter. */
   | { doel: number | "basis"; mee: string[] }
+  | Doorreis
   /** Losse invloed in de vuist voor de beurtvolgorde. */
   | { invloed: number }
+  /** Materialen om een tegel te redden (De Bodem Scheurt en Het IJs Breekt). */
+  | { materialen: number }
+  /** Een variant van de wet in stemming, van links naar rechts, en de legitimiteit bij je stem (§19). */
+  | { variant: Variant }
+  /** Zoveel invloed betaal je met de Corporatie, voor 3 geld per stuk (§7). */
+  | { metGeld: number }
+  /** De invloedskaarten die je bij de opzet houdt. */
+  | { kaarten: string[] }
+  | { legitimiteit: number }
+  | Speelkeuze
   | { laag: 2 | 3 }
   /** Een schip met een technologiefiche (of een kaart) die in deze gevechtsronde meedoet. */
   | { inzet: string; doel?: string }
   /** `schip` null: het fiche gaat gesloten naar het familiebord. */
   | { schip: string | null; fiche: string }
-  | { vloot: string; vak: number | null; koop: Scheepstype[] }
   | { schade: Record<string, number> }
   | { schip: string; vloot: string; vak: number | null }
   /** Een geplaatste munt die naar een andere factie gaat. */
   | { munt: Munt; van: string; naar: string }
   | Tegelgebruik;
+
+/** Doorreizen met schepen achterlaten of oppikken onderweg. Staat niet bij de opties; het mag als `Vraag.reis` er staat. */
+export interface Doorreis {
+  doel: number | "basis";
+  route: Tussenstop[];
+  bij?: string;
+}
+
+/** Een invloedskaart op een gevraagd moment: welke kaart, welk effect erop, en waar het op gericht is. `vak` alleen bij Noodsprong. */
+export interface Speelkeuze {
+  speelt: string;
+  effect: string;
+  doel?: string;
+  vak?: number;
+}
+
+/** Waar de motor vraagt of iemand een invloedskaart speelt (§14). */
+export type Moment = "beurtvolgorde" | "verval" | "onthuld" | "rangorde" | "aangewezen" | "stemmen" | "gevecht";
+
+/** Een invloedskaart die in je beurt klaarligt voor de actie waar hij bij hoort. Hij is nog niet gespeeld. */
+export interface Klaar {
+  kaart: string;
+  gebruik: "bord" | "grid";
+  effect: string;
+  keuze?: string;
+}
+
+export type Variant = 0 | 1 | 2;
+
+/** Een gesloten stem met de inzet erbij. */
+export interface Stem {
+  variant: Variant;
+  invloed: number;
+  /** Invloed die je met de Corporatie voor geld erbij legt. */
+  metGeld: number;
+  legitimiteit: number;
+}
+
+/** Een stemming over een wet. `door`: wie haar op de tijdlijn legde of de herstemming begon; die beslist bij gelijkspel (§19). */
+export interface Stemming {
+  wet: string;
+  door: string;
+  herstemming: boolean;
+}
 
 /** De ene actie op het gezamenlijke bord waar een Incentive om vraagt (§14). */
 export type Incentivedoel =
@@ -44,9 +98,8 @@ export interface Incentive {
   doel: Incentivedoel;
   /** Alleen deze families kunnen het contract innen. */
   deelnemers: string[];
-  inzet: number;
-  /** Ligt vast bij het plaatsen. */
-  bonus: number;
+  /** Geld uit de bank, of een spoorstap naar keuze bij een ultieme Incentive. Ligt vast bij het plaatsen. */
+  beloning: number | "stap";
 }
 
 /** Alles wat een speler kan doen, als gegevens. Een partij is een lijst zetten. */
@@ -59,8 +112,20 @@ export type Zet =
   | { soort: "missie-links"; speler: string }
   | { soort: "missie-rechts"; speler: string; versneller: number }
   | { soort: "publieke-werken"; speler: string }
+  /** Het familiebord van Huis Sarra: de tafel stemt aan het einde van de ronde opnieuw over deze wet (§4, §19.2). */
+  | { soort: "herstemming"; speler: string; wet: string }
+  /** Signaalonderschepping: de gesloten biedingen van één tegenstander op één factie (§10). */
+  | { soort: "afluisteren"; speler: string; familie: string; factie: string }
   | { soort: "ruil"; speler: string; conversies: Conversie[] }
   | { soort: "corporatiekaart"; speler: string }
+  /** Reparatie of de basis ability Noodreparatie van het Technisch Gilde: herstel een tegel en gebruik hem meteen. */
+  | { soort: "gilde-herstel"; speler: string; tegel: string; bron: "reparatie" | "FA-technisch-gilde" }
+  | { soort: "versnelde-bouw"; speler: string; tegel: string }
+  | { soort: "brownout"; speler: string; tegel: string }
+  /** Herstructurering: een tegel 1 level omhoog of omlaag. */
+  | { soort: "herstructurering"; speler: string; tegel: string; naar: number }
+  /** Technological Prowess: koop een kaart met een T-eis voor 0 geld. */
+  | { soort: "prowess"; speler: string; kaart: string }
   | { soort: "loge-wegsturen"; speler: string; kaart: string }
   /** Een blokje op een personage dat op het bord ligt. */
   | { soort: "blokje"; speler: string; kaart: string }
@@ -74,8 +139,17 @@ export type Zet =
   | { soort: "beweeg"; speler: string; vloot: string; doel: number | "basis"; fiches?: string[]; route?: Tussenstop[]; bij?: string }
   | { soort: "dronehangar"; speler: string; schip: string }
   /** `schip` alleen bij een technologiefiche: het schip dat het fiche krijgt, of null voor het familiebord. */
-  | { soort: "koop-techniek"; speler: string; techniek: string; schip: string | null; subactie: boolean }
-  | { soort: "p-tegel"; speler: string; tegel: string }
+  | { soort: "koop-techniek"; speler: string; techniek: string; schip: string | null; subactie: boolean; werkplaats?: Tweelingplaats }
+  /** De eigen actie van een tegel, voor P of (level 3 en 4) voor geld. */
+  | { soort: "p-tegel"; speler: string; tegel: string; werkplaats?: Tweelingplaats }
+  /** Eén invloedskaart in de Koeriersdienst, voor 2 geld aan de eigenaar. */
+  | { soort: "koeriersdienst"; speler: string }
+  /** Marktspeculant: materialen aan de pot voor 3 geld, zonder ruilactie. */
+  | { soort: "speculeer"; speler: string; aantal: number }
+  /** Handelskonvooi of Handelsdag: 1 materiaal van de pot voor 2 geld. */
+  | { soort: "markt"; speler: string }
+  /** Een ruil met een familie op dezelfde Safe Haven (§11). De ander beslist. Bij een invloedskaart en een fiche van het familiebord biedt die iets terug, en beslis jij daarna. */
+  | { soort: "handel"; speler: string; vak: number; met: string; geef: Handelswaar; krijg: Handelswaar }
   | { soort: "snelheid"; speler: string; bron: "FA-prospecteerders" | "familiebord" }
   /** Een fiche van het familiebord op een schip zonder fiche leggen. */
   | { soort: "laad-fiche"; speler: string; fiche: string; schip: string }
@@ -85,12 +159,31 @@ export type Zet =
    * Koop schepen en haal schepen terug, samen hooguit 3, voor één vloot in de Dokring.
    * `werken`: het aantal verdedigingswerken, die naar het familiebord gaan. Komt er geen schip bij, dan is `vloot` "geen".
    */
-  | { soort: "scheepswerf"; speler: string; vloot: string; vak: number | null; koop: Scheepstype[]; terug: string[]; werken?: number }
+  | { soort: "scheepswerf"; speler: string; vloot: string; vak: number | null; koop: Scheepstype[]; terug: string[]; werken?: number; werkplaats?: Tweelingplaats }
   | { soort: "verkenningsmissie"; speler: string; missie: Verkenningsmissie; laag: 2 | 3 }
-  | { soort: "incentive"; speler: string; doel: Incentivedoel; deelnemers: string[]; inzet: number }
-  | { soort: "incentive-weg"; speler: string; incentive: string }
+  | { soort: "incentive"; speler: string; doel: Incentivedoel; deelnemers: string[]; ultiem: boolean }
+  /** Tijdelijke P door het koloniale arbeidsstatuut (wet 5). */
+  | { soort: "arbeid"; speler: string }
+  /**
+   * Een invloedskaart in je eigen beurt (§14). Hoort het effect bij een andere actie, dan ligt de kaart klaar tot je die doet;
+   * dezelfde zet nog een keer neemt hem terug. `keuze`: de factie bij Geleende pas, blokkade of verbinding bij Smokkelroute.
+   */
+  | { soort: "invloedskaart"; speler: string; kaart: string; gebruik: "middel" | "bord" | "grid"; keuze?: string }
   | { soort: "beeindig-beurt"; speler: string }
   | { soort: "antwoord"; speler: string; keuze: Keuze };
+
+export type Handelszet = Extract<Zet, { soort: "handel" }>;
+/** Wat één kant bij een ruil op een Safe Haven geeft. */
+export interface Handelswaar {
+  geld?: number;
+  materialen?: number;
+  invloed?: number;
+  /** Een technologiefiche: het ID van het schip waar het op ligt, of het ID van een fiche op het familiebord. */
+  fiche?: string;
+  schip?: string;
+  kaart?: string;
+  invloedskaart?: string;
+}
 
 /** Wat je op een tegel kunt doen. */
 export type Tegelgebruik = Extract<Zet, { soort: "p-tegel" | "koop-techniek" | "scheepswerf" }>;
@@ -117,6 +210,12 @@ export interface Bezoek {
   /** Het effect van deze kaart komt nog, op een later moment. */
   wacht: boolean;
 }
+
+export type Werkplaats =
+  | { soort: "koeriersdienst" | "vashti-fabriek"; eigenaar: string }
+  | { soort: "tinkerwerkplaats"; eigenaar: string; tegel: string };
+/** De werkplaatsen waar je hetzelfde doet als op een tegel. */
+export type Tweelingplaats = "vashti-fabriek" | "tinkerwerkplaats";
 
 /** Een gevallen personage dat op het bord blijft liggen (§14). */
 export interface Bordpersonage {
@@ -158,6 +257,8 @@ export interface Vloot {
   tot: number | null;
   /** Door een kaart of tegel geplaatst; mag boven de vlootlimiet blijven staan. */
   extra: boolean;
+  /** Loodsen: zoveel extra snelheid deze generatie. */
+  loodsen?: number;
   schepen: Schip[];
 }
 
@@ -198,10 +299,14 @@ export interface Gevecht {
   gesneuveld: number;
   /** Kreeg een schip deze ronde schade? */
   geraakt: boolean;
+  /** De invloedskaarten van deze ronde: elk effect werkt per speler één keer (§14). */
+  gespeeld: { speler: string; effect: string }[];
+  /** Kanten die zich aan het einde van deze ronde niet kunnen terugtrekken. */
+  afgesneden: ("aanvaller" | "verdediger")[];
 }
 
 /** Waar een kaart buiten een beweging om mag komen. */
-export type Plaatswijze = "leeg" | "zonder-schip" | "leeg-of-over" | "leeg-anders-over" | "leeg-desnoods-over";
+export type Plaatswijze = "leeg" | "zonder-schip" | "leeg-of-over" | "leeg-anders-over" | "leeg-desnoods-over" | "haven";
 /** Het schip dat meekomt: uit de basis naar keuze, een piratenschip, of een nieuw schip. */
 export type Meekomer = "basis" | "piraat" | { waarden: string; fiche: string | null };
 
@@ -218,8 +323,8 @@ export interface Familie {
   materialen: number;
   invloed: number;
   legitimiteit: number;
-  /** Alleen het aantal: de kaarten zelf zijn nog niet ontworpen (§14). */
-  invloedskaarten: number;
+  /** De invloedskaarten in de hand; elke kaart bestaat twee keer (§14). */
+  invloedskaarten: string[];
   vasteP: number;
   P: number;
   vp: number;
@@ -251,18 +356,43 @@ export interface Familie {
   bonussen: Laagbonus[];
   straks: Laagbonus[];
   extraAanschaf: number;
+  /** Hoe vaak deze familie deze generatie een versneller kocht. */
+  versnellers: number;
+  /** Claims in deze generatie: in de Dokring en door een inname (§11). */
+  claims: number;
+  publiekeWerken: boolean;
+  /** De tijdelijke P van wet 5 is deze generatie al gebruikt. */
+  arbeid: boolean;
+  /** Juridisch Vetorecht is deze generatie al gebruikt. */
+  veto: boolean;
+  /** Extra stemkracht bij de eerstvolgende stemming; blijft liggen, ook na de statusfase (Bijlage B). */
+  stembonus: number;
   /** Upgrades en enginekaarten. */
   techniek: string[];
   /** Gebruikte technische subacties in deze generatie. */
   subacties: number;
   /** Ontwikkelingskaarten die alleen deze familie deze generatie mag kopen, met 2 geld korting. */
   reserveringen: string[];
+  /** De korting op een gereserveerde kaart, als die anders is dan 2 geld. */
+  reservekorting: Record<string, number>;
   /** De factie waar het Onderhandelingsmandaat geldt. */
   mandaat: string | null;
   /** De factie waar het totaalbod deze generatie 2 hoger telt. */
   bodbonus: string | null;
-  /** Geplaatste Incentives in deze generatie. */
-  incentives: number;
+  /** Wat Signaalonderschepping deze generatie liet zien; alleen deze familie weet het. */
+  afgeluisterd: { familie: string; factie: string; munten: Munt[] } | null;
+  /** Wat Afluisteren deze generatie liet zien; alleen deze familie weet het. */
+  ingezien: { factie: string; biedingen: { familie: string; munten: Munt[] }[] }[];
+  /** Wint deze generatie elke gelijke stand bij de facties. */
+  onderonsje: boolean;
+  /** De factie waar het familiebord van Huis Lindqvist de gelijke stand beslist. */
+  gelijkstand: string | null;
+  /** Nam of ontdekte deze generatie een hemellichaam in laag 2 of 3. */
+  hemelvondst: boolean;
+  /** Marktspeculant: zoveel materialen mag deze familie nog voor 3 geld aan de pot verkopen. */
+  speculatie: number;
+  /** De ultieme Incentive is deze generatie al geplaatst. */
+  ultiem: boolean;
 }
 
 /** Een lopende beweging: `vandaan` is het vakje waar ze begon (null is de basis), `snelheid` geldt voor een terugtocht. */
@@ -273,29 +403,73 @@ export interface Reis {
 }
 
 export type Stap =
+  /** Kies 2 van de 4 invloedskaarten; `terug` gaat aan het einde weer in de stapel. */
+  | { doe: "startkaarten"; wachtend: string[]; kaarten: Record<string, string[]>; terug: string[] }
+  | { doe: "handlimiet"; speler: string }
+  /** Om en om, tot iedereen in `rij` na elkaar past. */
+  | { doe: "kaartmoment"; moment: Moment; rij: string[]; beurt: number; passen: number }
+  /** Rood verval komt bij deze familie, die het personage nog kan kopen. */
+  /** `onderweg`: een ander gaf het personage door; zonder Asiel gaat de volgende stap gewoon verder. */
+  | { doe: "bezoek"; speler: string; kaart: string; onderweg?: true }
+  | { doe: "vuur" | "vuurschade"; kant: "aanvaller" | "verdediger" }
+  | { doe: "trek-terug"; kant: "aanvaller" | "verdediger"; doel: number; over: number }
+  | { doe: "bouwvergunning" | "noodherstel" | "luchtsluis" | "inzien" | "grenslaag" | "oogst" | "platform"; speler: string }
   /** Losse invloed voor de beurtvolgorde: iedereen kiest gesloten, daarna gaat alles tegelijk open. */
-  | { doe: "vuist"; wachtend: string[]; inzet: Record<string, number> }
+  | { doe: "vuist"; wachtend: string[]; inzet: Record<string, number>; metGeld: Record<string, number> }
+  /** Zoveel invloed is net betaald; met de Corporatie mag dat ook (deels) met geld. */
+  | { doe: "corporatie"; speler: string; betaald: number }
+  | { doe: "tegelactie"; speler: string; tegel: string }
   | { doe: "beurtvolgorde"; wachtend: string[]; plekken: (string | null)[] }
   | { doe: "beurt"; nummer: number; speler: string }
-  | { doe: "ronde" | "tijdlijn" | "loges" | "verval" | "lijn-aanvullen" | "statusfase" }
-  | { doe: "onthulling" | "facties" | "kaarten-op" | "inkomen" | "onderhoud" | "wetten" | "missie" | "reset" | "eindtelling" }
-  | { doe: "beloon"; speler: string; factie: string; plaats: number }
+  | { doe: "ronde" | "tijdlijn" | "herstemmen" | "loges" | "verval" | "lijn-aanvullen" | "statusfase" }
+  | { doe: "onthulling" | "facties" | "kaarten-op" | "inkomen" | "onderhoud" | "dividend" | "wet-kiezen" | "missie" | "reset" | "eindtelling" }
+  /** `zonder`: deze beloning gaf de winnaar met Coalitiebestuur weg. */
+  | { doe: "beloon"; speler: string; factie: string; plaats: number; zonder?: string }
+  /** Coalitiebestuur: de winnaar kiest wat de 2e plaats van hem krijgt (§19.4). */
+  | { doe: "coalitie"; factie: string }
+  | { doe: "geschenk"; speler: string; factie: string; deel: string }
   | { doe: "factiekeuze"; speler: string; factie: string; plaats: number; opties: string[] }
   | { doe: "kies-token"; speler: string; uit: Spoor[]; aantal: number; verschillend?: true; hooguit?: number; gekozen?: Spoor[] }
   | { doe: "aanwijzen"; posities: string[]; beurt: number; rest: number; aangewezen: string[] }
   | { doe: "beschermen"; wachtend: string[]; aangewezen: string[] }
   | { doe: "pot-herstel"; posities: string[]; beurt: number }
   | { doe: "aanschaf"; beurt: number; passen: number; gekocht: Record<string, number> }
+  /** Huis Halden kiest of haar bord de prijs van deze tegel 2 geld lager maakt. */
+  | { doe: "bordkorting"; speler: string; tegel: string; beurt: number; gekocht: Record<string, number> }
+  | { doe: "gelijke-stand" | "tinkerplek"; speler: string }
+  /** Consul Baret; `geplaatst`: de facties waar deze familie op plaats 1 t/m 3 eindigde. */
+  | { doe: "basis-ability"; speler: string; geplaatst: string[] }
+  | { doe: "pot-bouwt" }
+  | ({ doe: "stemming" } & Stemming)
+  | { doe: "kies-herstemming" | "kies-weghalen"; speler: string }
+  /** `nu` is de stem waar de eerste van `wachtend` mee bezig is. */
+  | { doe: "stem"; wachtend: string[]; stemmen: Record<string, Stem>; nu: Partial<Stem> }
+  | { doe: "stemmen-open"; stemmen: Record<string, Stem> }
+  | { doe: "vetorecht"; wachtend: string[]; stemmen: Record<string, Stem>; minder: number[] }
+  | { doe: "stemuitslag"; stemmen: Record<string, Stem>; minder: number[] }
+  | { doe: "bestuurswet"; factie: string }
+  /** Een overgebleven event in statusfase stap 5. */
+  | { doe: "restkaart" }
+  | { doe: "konvooi" | "verduistering" | "ark" | "jupiter-vloot" | "laagste-spoor" | "komeet"; speler: string }
+  | { doe: "jupiter-doel"; speler: string; vloot: string }
+  | { doe: "meteoor"; vloot: string }
+  | { doe: "scheur"; aantal: number; gekozen: string[] }
+  | { doe: "redden"; tegel: string; nodig: number; wachtend: string[] }
+  | { doe: "gratis-herstel"; aantal: number }
+  | { doe: "bouwploeg" | "agendazetter" | "havenrechten" | "loodsen" | "missie-tegel" | "missie-haven" | "achterkamer"; speler: string }
+  /** `gelegd`: de kaarten die al op volgorde liggen, de bovenste eerst. */
+  | { doe: "talentscout"; speler: string; gelegd?: string[] }
   /** `samen`: er lag al een eigen vloot, dus een Safe Haven geeft geen extra hoofdactie. */
   | ({ doe: "aankomst"; samen?: boolean } & Reis)
   | ({ doe: "uitwijk" } & Reis)
   | ({ doe: "ontdek"; opties: string[] } & Reis)
-  | { doe: "leg-kaart"; speler: string; vak: number; vloot: string | null; kaart: string; verkend: string | null }
+  | { doe: "leg-kaart"; speler: string; vak: number; vloot: string | null; kaart: string; verkend: string | null; vliegt?: true }
   | { doe: "boorlaag"; speler: string; lagen: (2 | 3)[] }
   | { doe: "kies-hemel"; speler: string; laag: 2 | 3; kaarten: string[]; wijze: Plaatswijze; schip: Meekomer | null }
   | { doe: "plaats-hemel"; speler: string; laag: 2 | 3; kaart: string; wijze: Plaatswijze; schip: Meekomer | null }
   | { doe: "land"; speler: string; vak: number; schip: Meekomer }
-  | { doe: "pompstation" | "gratis-werf" | "reserveer" | "mandaat"; speler: string }
+  | { doe: "pompstation" | "mandaat"; speler: string }
+  | { doe: "reserveer"; speler: string; korting?: number }
   | { doe: "pompactie"; speler: string; tegel: string }
   | { doe: "wegleggen"; speler: string; gekozen: string[] }
   | { doe: "gratis-fiche"; speler: string; level: number; aantal: number; fiche?: string }
@@ -311,7 +485,13 @@ export type Stap =
   | { doe: "uitbetalen"; alsTweede: { speler: string; factie: string }[] }
   | { doe: "leg-personage"; speler: string; kaart: string }
   /** Gebruik deze tegel meteen, buiten je hoofdactie om. */
-  | { doe: "tegelgebruik"; speler: string; tegel: string }
+  | { doe: "tegelgebruik"; speler: string; tegel: string; zonderP?: true; moet?: true }
+  /** Getijdencentrale: `gebruikt` zijn de tegels die al gekozen zijn. */
+  | { doe: "andere-tegels"; speler: string; gebruikt: string[] }
+  | { doe: "incentive-weg"; speler: string }
+  | { doe: "spoor-terug" | "sluisvloot"; speler: string }
+  | { doe: "sluisdoel"; speler: string; vloot: string }
+  | { doe: "handel"; zet: Handelszet }
   | { doe: "sabotage" | "soldij"; speler: string; kaart: string }
   | { doe: "boete"; speler: string; kaart: string; opties: Boete[] }
   | { doe: "gevechtsronde" | "treffen" | "ronde-einde" | "deep-space" }
@@ -319,10 +499,11 @@ export type Stap =
   | { doe: "schade"; kant: "aanvaller" | "verdediger"; aantal: number[] }
   /** De vloot trok zich terug; het verdedigingswerk vecht alleen verder. */
   | { doe: "hervat"; gevecht: Gevecht }
-  | { doe: "werk-plaatsen"; speler: string; vak: number }
+  | { doe: "werk-plaatsen" | "werk-door-wet"; speler: string; vak: number }
   | { doe: "terugtocht"; kant: "aanvaller" | "verdediger"; verplicht: boolean }
   | ({ doe: "doorbraak"; vak: number; over: number } & Reis)
-  | { doe: "schip"; speler: string; waarden?: string }
+  /** `overal`: ook in een vloot in de basis of op een Safe Haven. */
+  | { doe: "schip"; speler: string; waarden?: string; overal?: true }
   | { doe: "vloot-weg" | "terugkeer"; speler: string }
   | { doe: "verkenning"; speler: string; laag: 2 | 3; kaarten: string[]; vp: boolean }
   | { doe: "evacuatie"; kant: "aanvaller" | "verdediger" }
@@ -344,8 +525,14 @@ export interface Vraag {
   speler: string;
   tekst: string;
   opties: Keuze[];
+  /** De factie waarvan je een beloning kiest; dezelfde sleutel betekent bij elke factie iets anders. */
+  factie?: string;
   /** Alleen de speler zelf mag de opties zien. */
   geheim?: boolean;
+  /** Deze vloot mag met zoveel stappen reizen, ook met een `Doorreis` langs tussenstops (§11). */
+  reis?: { vloot: string; stappen: number };
+  /** Dit is een eigen beurt in de statusfase: je mag eerst ook een Incentive plaatsen (§14). */
+  incentive?: true;
 }
 
 export interface Uitslag {
@@ -360,14 +547,49 @@ export interface Staat {
   ronde: number;
   fase: "voorbereiding" | "biedfase" | "statusfase" | "einde";
   beurtvolgorde: string[];
-  beurt: { speler: string; hoofdacties: number; gridacties: number; snelheid: number; commando: boolean } | null;
+  beurt: {
+    speler: string;
+    hoofdacties: number;
+    gridacties: number;
+    snelheid: number;
+    commando: boolean;
+    klaar: Klaar[];
+    /** De tegel van je laatste hoofdactie, zolang je daarna niets anders deed. */
+    laatsteTegel: string | null;
+    /** Er is al een bod gedaan op een Safe Haven: hooguit één per beurt, ook als het is geweigerd (§11). */
+    handel?: true;
+  } | null;
   vraag: Vraag | null;
   /** Wat de motor hierna doet; de eerste stap is aan de beurt. */
   stappen: Stap[];
   families: Record<string, Familie>;
   pot: number;
   onderhoudsverlaging: number;
+  /** Kelpkoepel: de vaste P kost deze generatie geen onderhoud. */
+  populatieGratis: boolean;
+  /** De Grote Sluis: extra snelheid voor alle vloten in deze generatie. */
+  snelheid: number;
+  /** Havenrechten: wie deze generatie geld krijgt als een ander op dit vakje aankomt. */
+  havenrechten: { vak: number; speler: string }[];
+  /** De wetten (§19). Een wet die op de tijdlijn ligt, staat in `tijdlijn`. */
+  wetten: {
+    /** Gesloten; de bovenste eerst. */
+    stapel: string[];
+    /** Waar de tafel nu over stemt. */
+    stemming: Stemming | null;
+    /** `vanaf`: de generatie waarin deze variant is aangenomen. */
+    aangenomen: { wet: string; variant: Variant; vanaf: number }[];
+    /** Waar de tafel aan het einde van deze ronde opnieuw over stemt. */
+    herstemmingen: { wet: string; door: string }[];
+    /** Over deze wetten is deze generatie al een herstemming begonnen. */
+    herstemd: string[];
+  };
+  /** Hoeveel Kolonisten de tafel deze generatie kocht. */
+  kolonisten: number;
+  /** De Grote Zonnevlam: `komt` tot de volgende ronde begint, dan `nu`. */
+  zonnevlam: "komt" | "nu" | null;
   noodtoestand: boolean;
+  /** Eventkaarten en hooguit één wet; `plaatser` is wie de kaart op de tijdlijn bracht. */
   tijdlijn: { kaart: string; plaatser: string | null }[];
   eventdecks: Record<string, string[]>;
   /** lijn[0] is plek 1, lijn[8] is plek 9. */
@@ -375,14 +597,25 @@ export interface Staat {
   ontwikkelstapel: string[];
   aflegstapel: string[];
   uitSpel: string[];
+  invloedstapel: string[];
+  /** Gespeelde en afgelegde invloedskaarten, open. */
+  invloedsafleg: string[];
   missie: { id: string; links: string[]; barometer: number };
   missiestapel: string[];
-  tegels: { id: string; actief: boolean }[];
+  /** `koper`: wie de tegel met eigen geld kocht (§9). `nieuw`: gekocht met Bouwploeg, kost deze generatie nog geen onderhoud (Bijlage B). */
+  /** `verschoven`: zoveel levels hoger of lager dan op de tegel staat, door Herstructurering. */
+  tegels: { id: string; actief: boolean; nieuw?: true; koper?: string; verschoven?: number }[];
   aanbod: string[];
   /** Tegels die deze generatie niet kunnen onderlopen. */
   beschermd: string[];
-  /** P-tegels die deze biedfase gebruikt zijn, en upgrades en enginekaarten die verkocht zijn, met door wie. */
+  /** Tegels waarvan de eigen actie deze biedfase gebruikt zijn, en upgrades en enginekaarten die verkocht zijn, met door wie. */
   bezet: Record<string, string[]>;
+  /** Wat Renn, Vashti en de Tinkerer blijvend neerlegden (Bijlage C). */
+  werkplaatsen: Werkplaats[];
+  /** Tegels die door Gerichte Brownout deze biedfase dicht zijn. */
+  brownout: string[];
+  /** Handelskonvooi of Handelsdag: in deze ronde mogen deze families nog 1 materiaal voor 2 geld kopen. */
+  markt: { ronde: number; open: string[] } | null;
   /** Personages die op het bord liggen. */
   opBord: Bordpersonage[];
   /** Hoeveel er van elke upgrade en enginekaart uit de voorraad weg zijn. */
@@ -423,15 +656,18 @@ export interface Uitkomst {
 /** Een factie van een tegenstander is null zolang de biedingen geheim zijn. */
 export type Zicht = Omit<
   Staat,
-  "zaad" | "toeval" | "stappen" | "ontwikkelstapel" | "eventdecks" | "missiestapel" | "families" | "laagdecks"
+  "zaad" | "toeval" | "stappen" | "ontwikkelstapel" | "eventdecks" | "missiestapel" | "families" | "laagdecks" | "invloedstapel" | "wetten"
 > & {
+  wetten: Omit<Staat["wetten"], "stapel"> & { stapel: number };
+  invloedstapel: number;
   ontwikkelstapel: number;
   eventdecks: Record<string, number>;
   missiestapel: number;
   laagdecks: { "2": number; "3": number };
-  families: Record<string, Omit<Familie, "biedingen" | "verkenning" | "fiches"> & {
+  families: Record<string, Omit<Familie, "biedingen" | "verkenning" | "fiches" | "invloedskaarten"> & {
     /** Van een ander zie je alleen hoeveel het er zijn. */
     fiches: (string | null)[];
+    invloedskaarten: (string | null)[];
     verkenning: (Omit<Verkend, "kaart"> & { kaart: string | null })[];
     biedingen: { factie: string | null; munt: Munt; open?: true }[] }>;
 };

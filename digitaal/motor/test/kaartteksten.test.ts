@@ -38,7 +38,7 @@ test("Gouverneur kost geld én materiaal; de Ambassadeur geeft drie dingen", () 
   const s = valt("OK-gouverneur-van-de-instroom");
   assert.deepEqual([f(s).geld, f(s).materialen, s.pot], [48, 8, 0]);
   const na = f(koop("OK-ambassadeur-van-ganymedes"));
-  assert.deepEqual([na.invloed, na.sporen.I, na.invloedskaarten], [5, 1, f(tafel()).invloedskaarten + 1]);
+  assert.deepEqual([na.invloed, na.sporen.I, na.invloedskaarten.length], [5, 1, 1]);
 });
 
 test("Rechter Sebe weert rood verval van een spoor achteraan, en laat groen verval van een spoor vooraan komen", () => {

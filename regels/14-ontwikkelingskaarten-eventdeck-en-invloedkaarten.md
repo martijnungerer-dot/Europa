@@ -110,8 +110,8 @@ TOEGEVOEGD (27-12-2026) — TESTBASELINE. Vijf personages bezoeken geen familie,
 - **Noor en Livia in ronde 5:** zij tellen pas mee bij de factieresolutie van de volgende generatie, zodat biedingen die al liggen niet veranderen.
 - **Noor:** eerst wordt de rangorde bepaald, met alle kaarteffecten zoals Gezant Mira. Heeft een familie meer dan één 1e plaats, dan kiest zij welke factie zij wint. Bij haar andere 1e plaatsen krijgt zij de beloning van de 2e plaats, en die factie heeft geen winnaar. Voor de andere families verandert er niets.
 - **Livia:** haar bod van 6 telt mee in de rangorde. Bij een gelijk bod gaat de familie voor. De beloning van haar plaats wordt niet uitgekeerd; wordt zij eerste, dan heeft de factie geen winnaar. Wie haar neerlegt, hoeft zelf niet op die factie te staan: dit is verval.
-- **Amara:** zij mag op elke actieve tegel liggen, ook op de Scheepswerf. De tegel blijft actief en kost onderhoud, maar niemand kan hem gebruiken: niet activeren, niets kopen en geen schepen terughalen, ook niet via een kaart of factie. Wie het laatste blokje legt, mag de tegel direct gebruiken, ook als hij deze biedfase al gebruikt is. De gewone kosten en voorwaarden blijven gelden.
-- **Kaan:** het extra geld geldt per activatie en per aankoop, ook bij een aankoop op de Scheepswerf. Schepen terughalen blijft gratis.
+- **Amara:** zij mag op elke actieve tegel liggen, ook op de Scheepswerf. De tegel blijft actief en kost onderhoud, maar niemand kan hem gebruiken: niet activeren, niets kopen en geen schepen terughalen, ook niet via een kaart of factie. Wie het laatste blokje legt, mag de tegel direct gebruiken, ook als hij deze biedfase al gebruikt is. De gewone kosten en voorwaarden blijven gelden. Bij de Scheepswerf kost dat je gridactie; heb je die al gebruikt, dan krijg je niets (GEWIJZIGD 28-12-2026, Martijn via de keuzepagina).
+- **Kaan:** het extra geld geldt per activatie en per aankoop, ook bij een aankoop op de Scheepswerf. Schepen terughalen blijft gratis. Een korting, zoals die van Hoofd Onderhoud, gaat van het hele bedrag af, dus ook van het extra geld; de pot krijgt wat daarvan overblijft (28-12-2026, Martijn via de keuzepagina).
 - **Mei:** de voorraad en het maximum per speler blijven gelden (§10).
 
 **Verwachting** (simulatie van 8.000 partijen met 4 families, aanname: 1 tot 2 aankopen of afkopen per ronde): elke familie krijgt gemiddeld 1,2 keer bezoek per generatie, en in ongeveer 10% van de generaties krijgt één familie drie of meer nadelen. Over een hele partij scheelt het verval een familie gemiddeld hooguit ongeveer 4 geld. Alleen de playtest kan dit bevestigen.
@@ -131,25 +131,26 @@ TOEGEVOEGD (27-12-2026) — TESTBASELINE. Vijf personages bezoeken geen familie,
 
 Deck-baseline: 56 kaarten. GEWIJZIGD (27-12-2026): Bijlage C bevat nu 56 ontwerpen: Kolonisten 7, Ingenieurs 8, Kapiteins & Piraten 7, Diplomaten 7, Politici 7, Magnaten 8, Wetenschappers 6 en Commandanten 6. De nieuwe P- en combatpersonen uit Bijlage D zijn voorstellen buiten deze telling.
 
-GEWIJZIGD (22-12-2026) — Alle acht categorieën hebben kaartontwerpen, en de open kaartteksten zijn ingevuld (TESTBASELINE, Bijlage C). De Politici zijn aangepast aan §19: geen enkele kaart start nog een eigen stemronde. Afstemming op sporen, combat en P blijft een testpunt. Zie §18.
+GEWIJZIGD (22-12-2026) — Alle acht categorieën hebben kaartontwerpen, en de open kaartteksten zijn ingevuld (TESTBASELINE, Bijlage C). De Politici zijn aangepast aan §19: alleen Magistraat Corwin start een herstemming, en Senator Malbrec haalt een wet weg (§19.2, GEWIJZIGD 29-12-2026). Afstemming op sporen, combat en P blijft een testpunt. Zie §18.
 
 **Eventdeck**
 
-5 kaarten per generatie op de tijdlijn (GEWIJZIGD 2-11-2026, was 7); per ronde schuift de lijn op en vloeit de waarde van de actieve kaart in de pot. GEWIJZIGD (15-12-2026) — Het doel groeit mee: ±14 geld in generatie 1 (gemiddeld ±3 per kaart) tot ±23 in generatie 5. Het deck is de economische ruggengraat van de kolonie en escaleert over drie generatiefasen.
+5 kaarten per generatie op de tijdlijn (GEWIJZIGD 2-11-2026, was 7), of 4 eventkaarten en 1 wet (GEWIJZIGD 29-12-2026); per ronde schuift de lijn op en vloeit de waarde van de actieve kaart in de pot. GEWIJZIGD (15-12-2026) — Het doel groeit mee: ±14 geld in generatie 1 (gemiddeld ±3 per kaart) tot ±23 in generatie 5. Het deck is de economische ruggengraat van de kolonie en escaleert over drie generatiefasen.
 
 TESTBASELINE (15-12-2026) — Het eventdeck groeit mee met de kolonie. De kaarten staan in `data/eventkaarten.csv`. Aanleiding: het potmodel van het Noodprotocol (`ontwerp/noodprotocol/voorstel.md`) laat zien dat een vast deck van ±14 geld vanaf generatie 3 ver achterblijft bij het onderhoud. Dit is een werkbaar skelet; de bedragen worden in playtest en simulatie bijgesteld.
 
 - **Drie fasedecks**, elk apart geschud: Fase I (12 kaarten, waarde 1–4, gemiddeld 2,8), Fase II (12 kaarten, waarde 2–5, gemiddeld 3,8) en Fase III (10 kaarten, waarde 3–6, gemiddeld 4,8). Daarnaast 4 Corporatiekaarten (zie hieronder).
-- **Samenstelling van de tijdlijn.** Bij de voorbereiding van elke generatie (opzet en statusfase stap 9) trek je 5 kaarten volgens deze tabel, schudt ze samen en legt ze open op de tijdlijn:
+- **Samenstelling van de tijdlijn.** Bij de voorbereiding van elke generatie (opzet en statusfase stap 9) trek je kaarten volgens deze tabel, schudt ze samen en legt ze open op de tijdlijn. Koos de winnaar van de Kolonistenraad een wet (§19), gebruik dan de kolommen "met wet" en schud de wet mee. Won niemand de Kolonistenraad, gebruik dan de kolommen "zonder wet". GEWIJZIGD (29-12-2026, Martijn via keuzepagina):
 
-| **Generatie** | **Fase I** | **Fase II** | **Fase III** | **Verwacht naar de pot** |
-|---------------|------------|-------------|--------------|--------------------------|
-| 1             | 5          | —           | —            | ±14                      |
-| 2             | 3          | 2           | —            | ±16                      |
-| 3             | 1          | 3           | 1            | ±19                      |
-| 4             | —          | 3           | 2            | ±21                      |
-| 5             | —          | 1           | 4            | ±23                      |
+| **Generatie** | **Zonder wet: fase I / II / III** | **Naar de pot** | **Met wet: fase I / II / III** | **Naar de pot, met de wet erbij** |
+|---|---|---|---|---|
+| 1 | 5 / — / — | ±14 | — | — |
+| 2 | 3 / 2 / — | ±16 | 2 / 2 / — | ±17 |
+| 3 | 1 / 3 / 1 | ±19 | — / 3 / 1 | ±20 |
+| 4 | — / 3 / 2 | ±21 | — / 2 / 2 | ±21 |
+| 5 | — / 1 / 4 | ±23 | — / — / 4 | ±23 |
 
+- **Een wet is geen eventkaart.** Zij schuift wel mee op de tijdlijn, maar effecten op eventkaarten raken haar niet. Schuift zij door een extra eventkaart voorbij ronde 5, dan stemt de tafel in statusfase stap 5, op haar plek in de volgorde (§19). TESTBASELINE (29-12-2026).
 - **Gebruikte eventkaarten** gaan uit het spel; er is geen herhaling binnen een partij.
 - **Extra eventkaart** (bijvoorbeeld Noodsignaal N3-01, §11): trek de bovenste kaart van het hoogste fasedeck dat deze generatie op de tijdlijn ligt. Is dat deck leeg, neem dan het eerstvolgende lagere deck.
 - **Leeg fasedeck bij de voorbereiding:** trek de ontbrekende kaarten uit het eerstvolgende hogere deck, of als dat er niet is, uit het eerstvolgende lagere deck.
@@ -233,7 +234,46 @@ GEWIJZIGD (28-12-2026), Martijn via de keuzepagina — TESTBASELINE. *Eerder gol
 - **Zoveel als je wilt.** Er is geen maximum per beurt, per gevechtsronde of per stap van de statusfase. Goed rijgen onderscheidt een goede speler. Je handelt elke kaart eerst helemaal af voordat je de volgende speelt (zoals bij ketens, §10; uitwerking van Claude).
 - **Aflegstapel.** Een gespeelde kaart gaat open op de aflegstapel. Is de trekstapel leeg, dan schud je de aflegstapel tot nieuwe trekstapel. Een kaart die op het bord blijft liggen, gaat naar de aflegstapel zodra hij daar verdwijnt.
 
-De kaarten zelf, met de voorwaarden bij de sterkste effecten, zijn nog in ontwerp (§18).
+- **Twee keer dezelfde kaart.** Een kaart met dezelfde naam werkt maar één keer op dezelfde aankoop of in dezelfde gevechtsronde. Verschillende kaarten mag je altijd rijgen. Bij twee kortingen op één aankoop kies je zelf de volgorde.
+- **Middelen** (3 geld, 1 invloed of 2 materialen) neem je in je eigen beurt.
+- **Meer families tegelijk.** Willen in de statusfase meer families op hetzelfde moment een kaart spelen, dan gaat het om en om in beurtvolgorde, tot iedereen past (uitwerking van Claude, naar het voorbeeld van het gevecht).
+
+**De kaarten**
+
+TOEGEVOEGD (28-12-2026), Martijn via de keuzepagina — TESTBASELINE. Er zijn 24 verschillende kaarten, elk twee keer: samen 48. Welke drie mogelijkheden op een kaart staan, staat in `data/invloedskaarten.csv`; de volledige tekst van elk effect in `data/invloedseffecten.csv`.
+
+Op negen kaarten staat een **topeffect**: sterk, met een voorwaarde waar je naartoe bouwt.
+
+| **Topeffect** | **Wanneer** | **Voorwaarde** | **Effect** |
+|---|---|---|---|
+| **Dubbele bijdrage** | als je links bijdraagt aan de missie | G ≥ 6, of een Magnaat in je huis | Vul meteen ook het volgende linkervakje. Betaal beide. |
+| **Nog een keer** | na je hoofdactie op een tegel | een Ingenieur in je huis | Gebruik je tegel van level 1, 2 of 3 meteen opnieuw. Betaal opnieuw. |
+| **Voldongen feit** | factieresolutie, na het bepalen van de rangorde | top 3 bij 3 facties, en een Diplomaat in je huis | Win één factie waar je 2e of 3e staat. |
+| **Extra zitting** | je eigen beurt | een Politicus van 6 geld of meer in je huis | Lever 2 legitimiteit in. Doe een extra hoofdactie. |
+| **Tweede oogst** | je eigen beurt | een eigen vloot in laag 3 | Krijg de VP van één hemellichaam dat je al sinds vorige generatie bezet houdt. |
+| **Doorbraak** | als je een upgrade of enginekaart koopt | T ≥ 6 | Betaal de helft van de prijs, naar boven afgerond. |
+| **Asiel onder het ijs** | als rood verval bij jou komt | geen extra | Koop dat personage voor 1 P en sla zijn verval over. De voorwaarde van het personage geldt. |
+| **Nietig verklaard** | je eigen beurt | I ≥ 6, en een Politicus in je huis | Lever 2 legitimiteit in. Haal een geldende wet weg (§19.2). |
+| **Slagorde** | begin van een gevechtsronde | geen extra | Tel de aanval mee van hooguit twee eigen vloten die via een hyperlane aan dit vak grenzen. |
+
+De andere 26 effecten zijn gewoon goed op het juiste moment.
+
+TOEGEVOEGD (29-12-2026), Martijn via de keuzepagina: **Herstemming** (gewoon, op `IK-14`) en **Nietig verklaard** (topeffect, op `IK-16`). Zij komen in de plaats van het tweede kaartontwerp met Onder vier ogen en met Ongeluk in de luchtsluis; die twee effecten staan nu elk op één kaart.
+
+**In je huis** betekent: een personage dat je deze generatie hebt gekocht. Het telt tot het in statusfase stap 9 weggaat. Bij een Politicus van 6 geld of meer telt de prijs op de kaart, zonder korting.
+
+Uitwerking per kaart (van Claude, TESTBASELINE):
+
+- **Dubbele bijdrage** is samen één hoofdactie. Elk vakje geeft zijn eigen VP en legitimiteit.
+- **Nog een keer** heft alleen het sluiten van de tegel op. Voorraad, voorwaarden en alle andere kosten gelden opnieuw.
+- **Voldongen feit** en **Achterkamertje** speel je voordat iemand een beloning kiest, na Gezant Mira. De families die je voorbijgaat, zakken één plaats.
+- **Achterkamertje:** je stijgt altijd precies 1 plaats. Is de plaats boven je leeg, dan schuif je erin. Staat Livia Castellane er, dan wissel je met haar. Je kunt zo dus 2e worden met een bod van minder dan 3 (GEWIJZIGD 29-12-2026, Martijn via de keuzepagina).
+- **Asiel onder het ijs:** elke familie waar het personage aankomt, mag de kaart spelen, ook als een ander het doorgeeft. Geld dat al op het personage ligt, gaat naar de bank (GEWIJZIGD 29-12-2026, Martijn via de keuzepagina).
+- **Rijke ader** (eventkaart): telt voor wie deze generatie zelf een kaart in laag 2 of 3 ontdekte, of daar een hemellichaam innam (bevestigd 29-12-2026, Martijn via de keuzepagina).
+- **Het laatste woord:** je wisselt van plaats met de familie naast je. Wie al vooraan of achteraan staat, kan maar één kant op.
+- **Herstemming:** betaal 2 invloed in je eigen beurt in de biedfase en wijs een geldende wet aan. De tafel stemt aan het einde van deze ronde opnieuw (§19.2). Je speelt hem niet als er over elke geldende wet deze generatie al een herstemming is begonnen.
+- **Reserveschip** en **Verdedigingsplatform:** nieuwe schepen en verdedigingswerken komen van Europa, de Dokring of een Safe Haven, nooit zomaar op een hemellichaam (Martijn, 28-12-2026). Voor Verdedigingsplatform heb je Railgun-sloten niet nodig (§11).
+- **Nieuwe Grens:** het maximum van de laag geldt. Een non-kaart die je zo trekt, heeft geen effect. De vloot van niemand claimt de nieuwe kaart.
 
 ## Bestaande effecten om te herontwerpen
 Tijdlijn verschuiven (schuif de actieve eventkaart 1 positie terug) — beloont met +1 geldontwikkelingstoken (Econoom). Spelmoment: bij het kopen of afkopen van een ontwikkelingskaart.

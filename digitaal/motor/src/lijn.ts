@@ -1,9 +1,12 @@
 import type { Hemellichaam, Ontwikkelingskaart } from "./inhoud.ts";
+import { kanAsiel } from "./invloedskaarten.ts";
 import { trekExtraEvent } from "./opzet.ts";
 import type { Spoor } from "./opbrengst.ts";
 import { vervaleffect } from "./personages.ts";
+import type { StapVan } from "./staat.ts";
 import type { Tafel } from "./tafel.ts";
 import { som } from "./techniek.ts";
+import { geldt } from "./wetten.ts";
 
 /** De familie met de hoogste waarde; bij gelijke stand de eerste in de beurtvolgorde (§14). */
 function eerste(volgorde: string[], waarde: (id: string) => number): string {
@@ -44,9 +47,16 @@ export function neemBezoek(tafel: Tafel, speler: string, kaart: string): void {
 }
 
 /** Een getrokken non-kaart gaat uit het spel en doet wat erop staat (§11). */
-export function voerNonKaart(tafel: Tafel, speler: string, { id, naam, effecttekst }: Hemellichaam): void {
+export function voerNonKaart(tafel: Tafel, speler: string, { id, laag, naam, effecttekst, wet }: Hemellichaam): void {
   const s = tafel.staat;
+  // Is de wet intussen weg, dan gaat een kaart die nog in een hand zat ook uit het deck (§19.4).
+  if (wet && geldt(tafel, "Volledige robotisering")) {
+    const deck = String(laag) as "2" | "3";
+    s.laagdecks[deck] = tafel.schud([...s.laagdecks[deck], id]);
+    return tafel.meld("ontdekking", `${naam}: hier is niets te halen; de kaart gaat terug in het deck`, speler);
+  }
   s.hemelWeg.push(id);
+  if (wet) return tafel.meld("ontdekking", `${naam}: hier is niets te halen; de kaart gaat uit het spel`, speler);
   if (/ontwikkelingskaart/.test(effecttekst)) {
     s.lijn.unshift(tafel.trekKaart());
     tafel.eerst({ doe: "lijn-aanvullen" });
@@ -90,6 +100,21 @@ export function laatVallen(tafel: Tafel): void {
     s.aflegstapel.push(id);
     return tafel.meldOpen(`${kaart.naam} valt`, kaart.vervaltekst);
   }
+  if (kanAsiel(tafel, speler, id).length > 0) return tafel.eerst({ doe: "bezoek", speler, kaart: id });
+  bezoek(tafel, speler, id);
+}
+
+/** Geeft een zwervend personage door. Ook de volgende familie mag er Asiel onder het ijs voor spelen (§14). */
+export function geefDoor(tafel: Tafel, stap: StapVan<"opvang" | "lading">): void {
+  const speler = stap.wachtend[0];
+  const vraag = speler !== undefined && kanAsiel(tafel, speler, stap.kaart).length > 0;
+  tafel.eerst(...(vraag ? [{ doe: "bezoek", speler, kaart: stap.kaart, onderweg: true } as const] : []), stap);
+}
+
+/** Het gevallen personage bezoekt deze familie en doet zijn verval (§14). */
+export function bezoek(tafel: Tafel, speler: string, id: string): void {
+  const kaart = tafel.kaart(id);
+  const effect = vervaleffect(tafel, id);
   const { verval } = kaart;
   if (!effect?.zwerft) neemBezoek(tafel, speler, id);
   tafel.meld("verval", `${kaart.naam} valt en bezoekt ${tafel.huis(speler)}`, speler);
