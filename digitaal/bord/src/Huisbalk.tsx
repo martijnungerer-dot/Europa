@@ -152,18 +152,16 @@ export function Huisbalk() {
   return (
     <footer className={`balk ${balk === "kijk" ? "zweeft" : ""}`} style={kleur(k)}>
       {INKLAPBAAR && balk === "vast" && <button className="balkdicht" title="Je familiebord inklappen" aria-label="Je familiebord inklappen" onClick={() => zetBalk("dicht")}>▾</button>}
-      <button className="balkhuis" onClick={() => open(`familie:${id}`)} title="Open je familiebord">
+      <div className="balkhuis" role="button" tabIndex={0} onClick={() => open(`familie:${id}`)} onKeyDown={(e) => e.key === "Enter" && open(`familie:${id}`)} title="Open je familiebord">
         <span className="art" style={achter(huisbeeld(huis(inhoud, id)))} /><span className="tint" />
         <small>Eigen homestead</small>
         <b>{huis(inhoud, id)}</b>
         <span className="rol"><Icoon naam={symbool} maat={12} /> {rijen.families[id]!.richting}</span>
         <Pionnen wie={id} P={f.P} vast={f.vasteP} groot />
+        <span className="fichevak" onClick={(e) => e.stopPropagation()}><Eenmalig id={id} kan={extra} tekst={extra && !eenmaligKan ? "Extra's van je huis" : undefined} onClick={() => open(extra ? "huis" : `familie:${id}`)} /></span>
         <em>VP {f.vp}</em>
-      </button>
-      <div className="vak vak-middelen">
-        <Middelen id={id} zonderP />
-        <Eenmalig id={id} kan={extra} tekst={extra && !eenmaligKan ? "Extra's van je huis" : undefined} onClick={() => open(extra ? "huis" : `familie:${id}`)} />
       </div>
+      <div className="vak vak-middelen"><Middelen id={id} zonderP /></div>
       <div className="vak vak-sporen"><Sporen id={id} /></div>
       <div className="vak vak-hand">
         <span className="vakkop"><span className="kolomkop">Hand · invloedskaarten</span><small>{hand.length} van {HANDLIMIET}</small></span>

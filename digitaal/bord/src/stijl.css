@@ -404,3 +404,8 @@ details { margin-top: 8px; } details .zet { margin-top: 5px; } summary { cursor:
 .wetstapel { display: flex; flex-direction: column; gap: 6px; } .wetstrook { position: relative; aspect-ratio: 888 / 262; overflow: hidden; border-radius: 0 0 12px 12px; } .wetstrook > .speelkaart { position: absolute; left: 0; right: 0; bottom: 0; }
 .balkhuis .pionnen.groot { margin-top: 8px; gap: 6px; height: 34px; align-self: flex-start; } .balkhuis .pionnen.groot i { width: 24px; height: 12px; background: color-mix(in srgb, var(--k) 45%, #05090d); } .balkhuis .pionnen.groot i.leeg { background: rgba(0, 0, 0, .6); } .balkhuis .pionnen.groot svg { width: 18px; height: 25px; fill: #fff3d6; }
 .balk .middelen { justify-content: space-around; }
+/* Familiebord: populatie en eenmalig fiche bij het huis, de tokens onder elkaar, de sporen iets groter. */
+.balkhuis { width: 184px; padding: 8px 12px; cursor: pointer; text-align: left; } .balkhuis .pionnen.groot { margin-top: 5px; height: 30px; }
+.balkhuis .fichevak { display: flex; margin-top: 6px; } .balkhuis .eenmalig { flex: 1; min-width: 0; padding: 4px 8px; font-size: 12px; line-height: 15px; text-shadow: none; }
+.balk .vak-middelen { width: 96px; justify-content: center; } .balk .middelen { flex-direction: column; justify-content: center; gap: 5px; } .balk .middelen span { flex-direction: row; align-items: center; gap: 6px; } .balk .middelen small { margin: 0; } .balk .middelen span b { height: 30px; min-width: 38px; } .balk .middelen .munt.groot { min-width: 30px; height: 30px; margin: 0 8px 0 0; }
+.balk .vak-sporen { width: 336px; } .balk .sporen { gap: 7px; } .balk .spoor { gap: 4px; } .balk .spoor i { max-width: 29px; height: 32px; font-size: 13.5px; } .balk .spoor .teken { margin-right: 4px; }
