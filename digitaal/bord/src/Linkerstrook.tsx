@@ -212,7 +212,7 @@ export function Linkerstrook() {
       {breed ? (
         <span className="strookknoppen">
           <button className="strookalles" title="Terug naar de smalle tabjes" aria-label="Terug naar de smalle tabjes" onClick={() => { weg(); zetBreed(false); }}>‹</button>
-          <button className="strookalles" onClick={stap}>Alles groot</button>
+          <button className="strookalles" title="Alles uitvergroot naar het midden" onClick={stap}>Groot</button>
         </span>
       ) : <button className="strookalles" aria-label="Balk breder maken" title="Balk breder maken" onClick={stap}>···</button>}
 
@@ -224,7 +224,7 @@ export function Linkerstrook() {
 /** Getallen uit een wettekst, met plus of min waar de tekst dat zegt: "2 geld goedkoper" wordt "−2 geld". */
 export function wetcijfers(tekst: string): string[] {
   const uit: string[] = [];
-  for (const m of tekst.matchAll(/([+−-])?(\d+) (geld|invloed|aanval|tijdelijke P|P|kaarten)(?: (goedkoper|korting|lager|minder|duurder|extra|hoger))?/g)) {
+  for (const m of tekst.matchAll(/([+−-])?(\d+) (geld|invloed|aanval|tijdelijke P|P|kaarten)(?: (goedkoper|korting|lager|minder|duurder|extra|hoger|meer))?/g)) {
     const teken = m[1] ? (m[1] === "+" ? "+" : "−") : m[4] ? (["goedkoper", "korting", "lager", "minder"].includes(m[4]) ? "−" : "+") : "";
     const stuk = `${teken}${m[2]} ${m[3]!.replace("tijdelijke P", "P")}`;
     if (!uit.includes(stuk)) uit.push(stuk);

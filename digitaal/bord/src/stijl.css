@@ -360,3 +360,11 @@ details { margin-top: 8px; } details .zet { margin-top: 5px; } summary { cursor:
 .wetregel { display: grid; grid-template-columns: 118px 1fr; gap: 10px; align-items: center; padding: 7px 14px; border-top: 1px solid rgba(255, 255, 255, .07); font: 700 16px/20px "Barlow Semi Condensed", sans-serif; }
 .wetregel em { display: flex; flex-direction: column; gap: 2px; align-items: flex-end; font-style: normal; } .wetregel em i { font-style: normal; padding: 0 6px; border-radius: 4px; background: rgba(205, 184, 242, .16); color: #e4d6ff; font-size: 13.5px; line-height: 18px; white-space: nowrap; }
 .wetrij { display: grid; gap: 14px; width: max-content; } .wetrij .speelkaart { width: 560px; }
+/* Brede balk: wetten als korte regels en alles compact, zodat de balk op het scherm past. */
+.kolom.links { overflow-y: auto; scrollbar-width: none; } .kolom.links.breed { gap: 8px; }
+.links.breed .tabwet { flex-direction: row; align-items: center; } .links.breed .tabwet .tabkaart { width: 30px; flex: none; align-self: stretch; aspect-ratio: auto; min-height: 22px; border-bottom: 0; border-right: 1px solid var(--koper); }
+.links.breed .tabwet b { min-width: 0; padding: 3px 6px; font-size: 12px; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.links.breed .pionnen { gap: 2px; } .links.breed .pionnen i { width: 10px; }
+.links.breed .werken { margin-top: 0; padding: 4px; } .links.breed .werken .gewoon { display: none; }
+.linksoverzicht.groot, .linksoverzicht:has(.wetrij) { height: 98%; max-height: 98%; } .linksoverzicht.groot > header, .linksoverzicht:has(.wetrij) > header { padding: 5px 14px; font-size: 16px; }
+.pasvlak { margin: 6px; } .bovenrij > .naastmissie { flex: 1; } .bovenrij { justify-content: stretch; }
