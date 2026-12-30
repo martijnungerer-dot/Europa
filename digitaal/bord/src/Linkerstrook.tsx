@@ -18,6 +18,25 @@ const anderen = (volgorde: string[], ik: string) => {
   return [...volgorde.slice(i + 1), ...volgorde.slice(0, i)];
 };
 
+/** Vanaf driekwart is de barometer bijna vol: dan verkleurt hij van ijsblauw naar roest. */
+const bijnaVol = (stand: number, max: number) => stand >= Math.ceil(max * 0.75);
+
+/** De missiebarometer als meter die volloopt. Met cijfers op de kaart, zonder cijfers als losse meter in de strook. */
+export function Barometer({ cijfers = false }: { cijfers?: boolean }) {
+  const { zicht, spel } = useBlad();
+  const max = barometerdrempel(new Tafel(spel.staat, inhoud));
+  const stand = Math.min(zicht.missie.barometer, max);
+  const toon = stand >= max ? "vol" : bijnaVol(stand, max) ? "bijna" : "";
+  return (
+    <span className={`barometer-meter ${cijfers ? "met-cijfers" : ""} ${toon}`} role="meter" aria-valuemin={0} aria-valuemax={max} aria-valuenow={stand} aria-label="Missiebarometer" title={`Missiebarometer: ${stand} van ${max}${toon === "bijna" ? ", bijna vol" : toon === "vol" ? ", vol" : ""}`}>
+      {!cijfers && <span className="meterkop"><small>Barometer</small><b>{stand}<i> / {max}</i></b></span>}
+      <span className="meterbaan" style={{ gridTemplateColumns: `repeat(${max}, 1fr)` }}>
+        {Array.from({ length: max }, (_, i) => <i key={i} className={i < stand ? "aan" : ""}>{cijfers && i + 1}{i + 1 === stand && <u />}</i>)}
+      </span>
+    </span>
+  );
+}
+
 /** De missiekaart met art, met de stand van het spel in het vak onderaan, in de stijl van de wetkaarten. */
 export function Missiekaart() {
   const { zicht, spel, open } = useBlad();
@@ -42,7 +61,6 @@ export function Missiekaart() {
               );
             })}
           </span>
-          <em>Barometer {zicht.missie.barometer} / {barometerdrempel(new Tafel(spel.staat, inhoud))}</em>
         </span>
         {missie.versnellers.map((v, nr) => (
           <span key={v.naam} className="kaartvak">
@@ -51,6 +69,7 @@ export function Missiekaart() {
             <em><i className="munt">{v.prijs}</i>{kopers[nr]!.map((wie, i) => <Fiche key={i} wie={wie} />)}</em>
           </span>
         ))}
+        <Barometer cijfers />
       </span>
     </button>
   );
@@ -147,7 +166,6 @@ export function Linkerstrook() {
         <span className="tabkaart" style={achter(missie.id)} />
         <span className="etiket">Missie</span>
         <b>{missie.naam}</b>
-        <span className="barometer">{zicht.missie.barometer} / {barometerdrempel(new Tafel(spel.staat, inhoud))}</span>
         <span className="vakjes">
           {Array.from({ length: vakjes }, (_, i) => {
             const wie = zicht.missie.links[i];
@@ -156,6 +174,7 @@ export function Linkerstrook() {
         </span>
         <Merk plek="missie" />
       </button>
+      <Barometer />
 
       <button className={`tab tab-wetten kader ${kanWet ? "kan" : ""}`} title="" {...toon("wetten")} onClick={() => { wijs("wetten"); zetVast(true); }}>
         {aangenomen.length > 0 && <span className="tabkaart" style={achter(aangenomen.at(-1)!.wet)} />}
