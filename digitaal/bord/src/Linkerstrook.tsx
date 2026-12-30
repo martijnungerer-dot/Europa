@@ -113,7 +113,7 @@ function Missieblad() {
  * over het bord; een klik op de strook zelf toont alles van deze kant tegelijk.
  */
 export function Linkerstrook() {
-  const { zicht, zetten, open, spel } = useBlad();
+  const { zicht, zetten, open, spel, balk, zetBalk } = useBlad();
   const [tab, wijs] = useState<string | null>(null);
   const [vast, zetVast] = useState(false);
   const [plek, zetPlek] = useState(0);
@@ -153,6 +153,12 @@ export function Linkerstrook() {
   });
   const weg = () => { wijs(null); zetVast(false); };
 
+  // Het informatiebalkje van je eigen huis: aanwijzen laat je familiebord zien, een klik zet het vast of klapt het weer in.
+  const eigenbalk = {
+    onMouseEnter: () => balk === "dicht" && zetBalk("kijk"),
+    onMouseLeave: () => balk === "kijk" && zetBalk("dicht"),
+    onClick: () => zetBalk(balk === "vast" ? "dicht" : "vast"),
+  };
   const stap = () => { weg(); if (breed) open("links"); else zetBreed(true); };
 
   return (
@@ -187,21 +193,21 @@ export function Linkerstrook() {
         ))}
       </button>
 
-      {anderen(zicht.beurtvolgorde, spel.kijker).map((id) => {
-        const f = zicht.families[id]!;
-        return (
-          <button key={id} className={`tab familie kader ${id === spel.actief ? "aan-zet" : ""}`} style={kleur(HUIS[id]!.kleur)} title="" aria-label={huis(inhoud, id)} {...toon(`familie:${id}`)} onClick={() => { weg(); open(`familie:${id}`); }}>
-            <span className="art" style={achter(huisbeeld(huis(inhoud, id)))} /><span className="sluier" />
-            {breed ? (
-              <>
-                <span className="familiekop"><i className="zegel"><Icoon naam={HUIS[id]!.symbool} maat={11} /></i><b>{huis(inhoud, id).replace("Huis ", "")}</b></span>
-                <span className="familievoet"><em>{f.vp} VP</em><Pionnen wie={id} P={f.P} vast={f.vasteP} /></span>
-                <span className="familievoet"><span>{f.geld}G · {f.materialen}M</span></span>
-              </>
-            ) : <i className="zegel"><Icoon naam={HUIS[id]!.symbool} maat={22} /></i>}
-          </button>
-        );
-      })}
+      {anderen(zicht.beurtvolgorde, spel.kijker).map((id) => (
+        <button key={id} className={`tab familie kader ${id === spel.actief ? "aan-zet" : ""}`} style={kleur(HUIS[id]!.kleur)} title="" aria-label={huis(inhoud, id)} {...toon(`familie:${id}`)} onClick={() => { weg(); open(`familie:${id}`); }}>
+          <Huistab id={id} breed={breed} />
+        </button>
+      ))}
+
+      {breed ? (
+        <button className={`tab familie eigen kader ${balk === "vast" ? "open" : ""}`} style={kleur(HUIS[spel.kijker]!.kleur)} title="Je eigen huis: aanwijzen toont je familiebord, klikken zet het vast" aria-label={`Je eigen huis, ${huis(inhoud, spel.kijker)}`} {...eigenbalk}>
+          <Huistab id={spel.kijker} breed />
+        </button>
+      ) : (
+        <button className={`tab familie eigen kader ${tab === "eigen" ? "open" : ""}`} style={kleur(HUIS[spel.kijker]!.kleur)} title="Je eigen huis" aria-label={`Je eigen huis, ${huis(inhoud, spel.kijker)}`} onClick={(e) => { zetPlek(e.currentTarget.getBoundingClientRect().top); wijs(tab === "eigen" ? null : "eigen"); zetVast(tab !== "eigen"); }}>
+          <Huistab id={spel.kijker} breed={false} />
+        </button>
+      )}
 
       {breed ? <PubliekeWerken /> : (
         <button className={`tab tab-werken kader ${kan.has("publieke-werken") ? "kan" : ""}`} title="" aria-label="Publieke Werken" {...toon("publieke-werken")} onClick={() => { weg(); open("publieke-werken"); }}>
@@ -216,8 +222,32 @@ export function Linkerstrook() {
         </span>
       ) : <button className="strookalles" aria-label="Balk breder maken" title="Balk breder maken" onClick={stap}>···</button>}
 
-      {tab && createPortal(<div ref={blad} className="uitschuif" key={tab}><Blad tab={tab} /></div>, strook.current!.closest("main")!)}
+      {tab && createPortal(
+        <div ref={blad} className={`uitschuif ${tab === "eigen" ? "smalblad" : ""}`} key={tab}>
+          {tab === "eigen" ? (
+            <button className={`tab familie eigen kader breedvorm ${balk === "vast" ? "open" : ""}`} style={kleur(HUIS[spel.kijker]!.kleur)} title="Aanwijzen toont je familiebord, klikken zet het vast" {...eigenbalk}>
+              <Huistab id={spel.kijker} breed />
+            </button>
+          ) : <Blad tab={tab} />}
+        </div>, strook.current!.closest("main")!)}
     </aside>
+  );
+}
+
+/** Wat er op het tabje van een huis staat: smal alleen het symbool, breed de naam, VP, pionnetjes, geld en materialen. */
+function Huistab({ id, breed }: { id: string; breed: boolean }) {
+  const f = useBlad().zicht.families[id]!;
+  return (
+    <>
+      <span className="art" style={achter(huisbeeld(huis(inhoud, id)))} /><span className="sluier" />
+      {breed ? (
+        <>
+          <span className="familiekop"><i className="zegel"><Icoon naam={HUIS[id]!.symbool} maat={11} /></i><b>{huis(inhoud, id).replace("Huis ", "")}</b></span>
+          <span className="familievoet"><em>{f.vp} VP</em><Pionnen wie={id} P={f.P} vast={f.vasteP} /></span>
+          <span className="familievoet"><span>{f.geld}G · {f.materialen}M</span></span>
+        </>
+      ) : <i className="zegel"><Icoon naam={HUIS[id]!.symbool} maat={22} /></i>}
+    </>
   );
 }
 

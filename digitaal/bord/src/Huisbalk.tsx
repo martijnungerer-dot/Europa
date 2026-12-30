@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { HANDLIMIET, TOP } from "../../motor/src/tafel.ts";
 import { achter, huisbeeld } from "./beelden.ts";
 import { CATEGORIE, HUIS, inhoud, rijen, SPOORKLEUR } from "./spel.ts";
@@ -6,7 +7,7 @@ import { fichenaam, huis, invloedskaartnaam, middeltekst, SPOORNAAM } from "./te
 
 const SPOREN = ["G", "T", "D", "I"] as const;
 /** De eenmalige actie van elk huis in een paar woorden; de hele tekst staat in data/familieborden.csv. */
-const EENMALIG: Record<string, string> = {
+export const EENMALIG: Record<string, string> = {
   "FB-01": "ruil zonder ruilactie",
   "FB-02": "−2 geld op infra",
   "FB-03": "+1 snelheid",
@@ -14,7 +15,28 @@ const EENMALIG: Record<string, string> = {
   "FB-05": "laat opnieuw stemmen",
 };
 
-export function Middelen({ id }: { id: string }) {
+/**
+ * Het eenmalige effect van een huis als kartonnen fiche: groen zolang het nog kan, grijs en vervaagd als het
+ * gebruikt is. Bij gebruik (en bij terugnemen) draait het fiche zichtbaar om.
+ */
+export function Eenmalig({ id, tekst, kan = false, onClick }: { id: string; tekst?: string; kan?: boolean; onClick?(): void }) {
+  const op = useBlad().zicht.families[id]!.gebruikt.includes("familiebord");
+  const vorige = useRef(op);
+  const [draait, zetDraait] = useState(false);
+  useEffect(() => {
+    if (vorige.current === op) return;
+    vorige.current = op;
+    zetDraait(true);
+    const klok = window.setTimeout(() => zetDraait(false), 620);
+    return () => window.clearTimeout(klok);
+  }, [op]);
+  const klasse = `eenmalig ${kan ? "kan" : ""} ${op && !kan ? "op" : ""} ${draait ? "draait" : ""}`;
+  const binnen = <><span>{tekst ?? `Eenmalig: ${EENMALIG[id]}`}</span>{kan && <i>Kan nu</i>}</>;
+  const titel = `${rijen.families[id]!.eenmalig_effect}${op ? " (gebruikt)" : ""}`;
+  return onClick ? <button className={klasse} title={titel} onClick={onClick}>{binnen}</button> : <span className={klasse} title={titel}>{binnen}</span>;
+}
+
+export function Middelen({ id, zonderP = false }: { id: string; zonderP?: boolean }) {
   const { zicht } = useBlad();
   const f = zicht.families[id]!;
   const rij: [string | number, string, string][] = [
@@ -24,7 +46,7 @@ export function Middelen({ id }: { id: string }) {
     [f.invloed, "Invl.", "roze"],
     [f.legitimiteit, "Leg.", "blauw"],
   ];
-  return <div className="middelen">{rij.map(([n, naam, tint]) => <span key={naam}><i className={`fiche ${tint}`}>{n}</i><small>{naam}</small></span>)}</div>;
+  return <div className="middelen">{rij.filter(([, naam]) => !(zonderP && naam === "Pop.")).map(([n, naam, tint]) => <span key={naam}><i className={`fiche ${tint}`}>{n}</i><small>{naam}</small></span>)}</div>;
 }
 
 export function Sporen({ id }: { id: string }) {
@@ -81,8 +103,29 @@ function Stapel({ titel, kaarten }: { titel: string; kaarten: Stapelkaart[] }) {
   );
 }
 
+/**
+ * Staat de balk van je eigen familie vast onderaan (false), of klapt hij in tot een smalle regel en open je hem
+ * via het tabje van je huis in de linkerbalk (true)? Lezing van de wens van 30-12-2026; hier terug te draaien.
+ */
+export const INKLAPBAAR = true;
+
+/** De smalle regel onderaan als je familiebord dicht is: wie je bent, en de knoppen die altijd in beeld moeten zijn. */
+export function Smallebalk() {
+  const { spel, zicht, zetBalk } = useBlad();
+  const id = spel.kijker;
+  const f = zicht.families[id]!;
+  return (
+    <footer className="balk smal" style={kleur(HUIS[id]!.kleur)}>
+      <button className="balkopen" onClick={() => zetBalk("vast")} title="Je familiebord openen">
+        <i className="zegel"><Icoon naam={HUIS[id]!.symbool} maat={13} /></i><b>{huis(inhoud, id)}</b><span>{f.invloedskaarten.filter((x) => x !== null).length} kaarten in de hand</span><em>familiebord openen ▴</em>
+      </button>
+      <Beurtknoppen />
+    </footer>
+  );
+}
+
 export function Huisbalk() {
-  const { spel, zicht, zetten, open } = useBlad();
+  const { spel, zicht, zetten, open, balk, zetBalk } = useBlad();
   const id = spel.kijker;
   const f = zicht.families[id]!;
   const kan = kanHier(zetten);
@@ -95,7 +138,6 @@ export function Huisbalk() {
     const { tegel, tekst } = inhoud.techniek.get(t)!;
     return { id: tegel, naam: inhoud.tegels.get(tegel)!.naam, regel: tekst, tint: "#0f7f8c", kan: false };
   }).concat(f.fiches.map((fiche): Stapelkaart => ({ id: "bezit", naam: "Fiche, gesloten", regel: fiche ? fichenaam(inhoud, fiche) : "", tint: "#5b6f8c", kan: kan.has("bezit") })));
-  const gebruikt = f.gebruikt.includes("familiebord");
   const eenmaligKan = zetten.some((z) => !z.reden && (z.zet.soort === "herstemming" || (z.zet.soort === "snelheid" && z.zet.bron === "familiebord")));
   const extra = kan.has("huis");
   // Als middel kan elke kaart altijd; de gouden rand is voor een effect dat nu kan.
@@ -107,7 +149,8 @@ export function Huisbalk() {
     return { id: kaart, ligtKlaar: plek >= 0 };
   });
   return (
-    <footer className="balk" style={kleur(k)}>
+    <footer className={`balk ${balk === "kijk" ? "zweeft" : ""}`} style={kleur(k)}>
+      {INKLAPBAAR && balk === "vast" && <button className="balkdicht" title="Je familiebord inklappen" aria-label="Je familiebord inklappen" onClick={() => zetBalk("dicht")}>▾</button>}
       <button className="balkhuis" onClick={() => open(`familie:${id}`)} title="Open je familiebord">
         <span className="art" style={achter(huisbeeld(huis(inhoud, id)))} /><span className="tint" />
         <small>Eigen homestead</small>
@@ -117,10 +160,7 @@ export function Huisbalk() {
       </button>
       <div className="vak vak-middelen">
         <Middelen id={id} />
-        <button className={`eenmalig ${extra ? "kan" : ""} ${gebruikt && !extra ? "op" : ""}`} title={rijen.families[id]!.eenmalig_effect} onClick={() => open(extra ? "huis" : `familie:${id}`)}>
-          <span>{extra && !eenmaligKan ? "Extra's van je huis" : `Eenmalig: ${EENMALIG[id]}`}</span>
-          <i>{extra ? "Kan nu" : gebruikt ? "Gebruikt" : "Actief"}</i>
-        </button>
+        <Eenmalig id={id} kan={extra} tekst={extra && !eenmaligKan ? "Extra's van je huis" : undefined} onClick={() => open(extra ? "huis" : `familie:${id}`)} />
       </div>
       <div className="vak vak-sporen"><Sporen id={id} /></div>
       <div className="vak vak-hand">

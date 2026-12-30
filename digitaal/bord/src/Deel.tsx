@@ -15,7 +15,11 @@ export interface Tafelblad {
   /** Beurt beëindigen of een gemaakte keuze vastleggen. */
   volgende(): void;
   terug(): void;
+  /** De informatiebalk van je eigen familie onderaan: dicht, even kijken (zweven) of vast open. */
+  balk: Balkstand;
+  zetBalk(stand: Balkstand): void;
 }
+export type Balkstand = "dicht" | "kijk" | "vast";
 const Blad = createContext<Tafelblad | null>(null);
 export const BladAanbieder = Blad.Provider;
 export const useBlad = () => useContext(Blad)!;

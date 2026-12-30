@@ -13,7 +13,7 @@ import { tegelprijs } from "../../motor/src/wetten.ts";
 import { CATEGORIE, FACTIE, HUIS, inhoud, rijen, SPOORKLEUR } from "./spel.ts";
 import { kleur, Pionnen, useBlad } from "./Deel.tsx";
 import { beeld } from "./beelden.ts";
-import { Middelen, Sporen } from "./Huisbalk.tsx";
+import { Eenmalig, Middelen, Sporen } from "./Huisbalk.tsx";
 import { voorwaarde } from "./Kolonie.tsx";
 import { actienaam, CONVERSIE, doelplek, factienaam, fichenaam, huis, kaartactie, levering, middeltekst, openIncentive, plaatsnaam, plekken, schipkort, tegelnaam, vlootnaam, waartekst, WERKPLAATS, zettekst } from "./teksten.ts";
 
@@ -552,8 +552,9 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
         tint: HUIS[id!]!.kleur,
         inhoud: (
           <>
-            <Middelen id={id!} />
+            <Middelen id={id!} zonderP />
             <Sporen id={id!} />
+            <Eenmalig id={id!} />
             <Regel kop="Startbonus">{rij.startbonus}</Regel>
             <Regel kop="Eenmalig">{rij.eenmalig_effect}</Regel>
             <Regel kop="Techniek">{f.techniek.map((t) => inhoud.techniek.get(t)!.tekst).join(" · ")}</Regel>
