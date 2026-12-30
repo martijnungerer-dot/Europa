@@ -1,0 +1,142 @@
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { barometerdrempel } from "../../motor/src/biedfase.ts";
+import { Tafel } from "../../motor/src/tafel.ts";
+import { wetkaart } from "../../motor/src/wetkaarten.ts";
+import { achter, huisbeeld } from "./beelden.ts";
+import { Icoon, kanHier, kleur, Merk, useBlad } from "./Deel.tsx";
+import { HUIS, inhoud } from "./spel.ts";
+import { huis } from "./teksten.ts";
+import { Inzicht } from "./Venster.tsx";
+import { PubliekeWerken, Wetten } from "./Wetten.tsx";
+
+const kort = (wie: string) => huis(inhoud, wie).replace("Huis ", "");
+
+/** De andere families, in de beurtvolgorde vanaf jou. */
+const anderen = (volgorde: string[], ik: string) => {
+  const i = volgorde.indexOf(ik);
+  return [...volgorde.slice(i + 1), ...volgorde.slice(0, i)];
+};
+
+function Wetblad({ werken = false }: { werken?: boolean }) {
+  return (
+    <section className="inzicht wetblad" style={kleur("#6a4a9a")}>
+      <div className="inzichtkop"><b>Wetten</b></div>
+      <div className="vensterlijf"><Wetten />{werken && <PubliekeWerken />}</div>
+    </section>
+  );
+}
+
+/** Het uitvergrote blad van één tabje. */
+const Blad = ({ tab }: { tab: string }) => (tab === "wetten" ? <Wetblad /> : <Inzicht sleutel={tab} />);
+
+/**
+ * De donkere strook links (wens 30-12-2026): van boven naar beneden de missie, de wetten en de
+ * familieborden van de tegenstanders, elk als los tabje. Aanwijzen schuift het tabje uitvergroot
+ * over het bord; een klik op de strook zelf toont alles van deze kant tegelijk.
+ */
+export function Linkerstrook() {
+  const { zicht, zetten, open, spel } = useBlad();
+  const [tab, wijs] = useState<string | null>(null);
+  const [vast, zetVast] = useState(false);
+  const [plek, zetPlek] = useState(0);
+  const strook = useRef<HTMLElement>(null);
+  const blad = useRef<HTMLDivElement>(null);
+  const kan = kanHier(zetten);
+  const missie = inhoud.missies.find((m) => m.id === zicht.missie.id)!;
+  const vakjes = zicht.beurtvolgorde.length - 1; // §8
+  const { agenda, aangenomen } = zicht.wetten;
+  const nu = agenda[0] && wetkaart(agenda[0]);
+  const kanWet = [...kan].some((k) => k.startsWith("wet:"));
+
+  // Het blad ligt boven alles op het bord en blijft binnen beeld, ook bij het onderste tabje.
+  useLayoutEffect(() => {
+    const el = blad.current;
+    const kader = el?.parentElement;
+    if (!el || !kader || !strook.current) return;
+    const om = kader.getBoundingClientRect();
+    el.style.left = `${strook.current.getBoundingClientRect().right - om.left}px`;
+    el.style.top = `${Math.max(8, Math.min(plek - om.top, kader.clientHeight - el.offsetHeight - 8))}px`;
+  }, [tab, plek]);
+
+  // Een vastgezet blad (aangetikt op een tablet) sluit als je ernaast tikt.
+  useEffect(() => {
+    if (!vast) return;
+    const sluit = (e: PointerEvent) => {
+      if (strook.current?.contains(e.target as Node) || blad.current?.contains(e.target as Node)) return;
+      zetVast(false);
+      wijs(null);
+    };
+    document.addEventListener("pointerdown", sluit);
+    return () => document.removeEventListener("pointerdown", sluit);
+  }, [vast]);
+
+  const toon = (naam: string) => ({
+    onMouseEnter: (e: React.MouseEvent<HTMLElement>) => { zetPlek(e.currentTarget.getBoundingClientRect().top); wijs(naam); zetVast(false); },
+    onFocus: (e: React.FocusEvent<HTMLElement>) => { zetPlek(e.currentTarget.getBoundingClientRect().top); wijs(naam); },
+  });
+  const weg = () => { wijs(null); zetVast(false); };
+
+  return (
+    <aside
+      ref={strook}
+      className="kolom links"
+      title="Klik op de strook voor alles van deze kant"
+      onMouseLeave={() => !vast && wijs(null)}
+      onClick={(e) => { if (e.target === e.currentTarget) { weg(); open("links"); } }}
+    >
+      <button className={`tab tab-missie kader glans ${kan.has("missie") ? "kan" : ""}`} title="" {...toon("missie")} onClick={() => { weg(); open("missie"); }}>
+        <span className="etiket">Missie</span>
+        <b>{missie.naam}</b>
+        <span className="barometer">{zicht.missie.barometer} / {barometerdrempel(new Tafel(spel.staat, inhoud))}</span>
+        <span className="vakjes">
+          {Array.from({ length: vakjes }, (_, i) => {
+            const wie = zicht.missie.links[i];
+            return <i key={i} className={wie ? "vol" : ""} title={wie ? `Bijgedragen door ${huis(inhoud, wie)}` : "Vrij bijdragevakje"}>{wie ? "✓" : (missie.vpPerPositie[i] ?? missie.vpPerPositie.at(-1))}</i>;
+          })}
+        </span>
+        <Merk plek="missie" />
+      </button>
+
+      <button className={`tab tab-wetten kader ${kanWet ? "kan" : ""}`} title="" {...toon("wetten")} onClick={() => { wijs("wetten"); zetVast(true); }}>
+        <span className="etiket">Wetten</span>
+        <b>{aangenomen.length} aangenomen</b>
+        {nu && <span className="stemming"><em>In stemming</em>{nu.naam}</span>}
+      </button>
+
+      {anderen(zicht.beurtvolgorde, spel.kijker).map((id) => {
+        const f = zicht.families[id]!;
+        return (
+          <button key={id} className={`tab familie kader ${id === spel.actief ? "aan-zet" : ""}`} style={kleur(HUIS[id]!.kleur)} title="" {...toon(`familie:${id}`)} onClick={() => { weg(); open(`familie:${id}`); }}>
+            <span className="art" style={achter(huisbeeld(huis(inhoud, id)))} /><span className="sluier" />
+            <span className="familiekop"><i className="zegel"><Icoon naam={HUIS[id]!.symbool} maat={11} /></i><b>{kort(id)}</b></span>
+            <span className="familievoet"><em>{f.vp} VP</em><span>{f.P}/{f.vasteP}P</span></span>
+            <span className="familievoet"><span>{f.geld}G · {f.materialen}M</span></span>
+          </button>
+        );
+      })}
+
+      <PubliekeWerken />
+      <button className="strookalles" onClick={() => { weg(); open("links"); }}>Alles tonen</button>
+
+      {tab && createPortal(<div ref={blad} className="uitschuif" key={tab}><Blad tab={tab} /></div>, strook.current!.closest("main")!)}
+    </aside>
+  );
+}
+
+/** Alles van de linkerkant tegelijk: de missie, de wetten en elke andere familie. */
+export function Linksoverzicht({ sluit }: { sluit(): void }) {
+  const { zicht, spel } = useBlad();
+  return (
+    <div className="achter" onClick={sluit}>
+      <div className="linksoverzicht" role="dialog" aria-label="De linkerkant van het bord" onClick={(e) => e.stopPropagation()}>
+        <header><b>De linkerkant van het bord</b><button onClick={sluit} aria-label="Sluiten">✕</button></header>
+        <div className="bladen">
+          <Inzicht sleutel="missie" />
+          <Wetblad werken />
+          {anderen(zicht.beurtvolgorde, spel.kijker).map((id) => <Inzicht key={id} sleutel={`familie:${id}`} />)}
+        </div>
+      </div>
+    </div>
+  );
+}

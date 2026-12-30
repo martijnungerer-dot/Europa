@@ -29,7 +29,7 @@ Vanaf dat moment kun je niet verder terug. Wat je daarna doet, kun je wel weer t
 
 De indeling is die van het goedgekeurde bord: plekken en maten komen uit `ontwerp/digitaal-bord/tweeschermen/bron/bord.bron.html`. Verander ze niet zonder Martijn (28-12-2026). Op zijn verzoek is de kolonie hoger dan het scherm: alles staat op dezelfde plek, maar de vakken en letters zijn groter en je schuift het bord omlaag. De bovenbalk, je huisbalk en de strook naar Deep Space blijven staan. Wat er voor het spelen bij kwam:
 
-- linksboven staan de wetten (akkoord 28-12-2026) en daaronder Publieke Werken (wens 28-12-2026), daarna de tegenstanders;
+- links staat een smalle donkere strook met losse tabjes (wens 30-12-2026): van boven naar beneden de missie, de wetten en de familieborden van de tegenstanders, en daaronder Publieke Werken. Wijs een tabje aan en het schuift uitvergroot over het bord; klik erop om er iets te doen. Een klik op de strook zelf, of op `Alles tonen`, laat alles van die kant tegelijk zien. Op een tablet tik je een tabje aan;
 - op Deep Space staan de knoppen Beurt beëindigen en Ongedaan maken ook rechtsonder, want daar is geen onderbalk;
 - klik je op je vloot, dan kies je in de groene balk welke schepen meevliegen en met `Tussenstop` waar je onderweg schepen achterlaat of oppikt; een `2` in een vakje is de marker van Havenrechten;
 - een schildje in een vakje is een verdedigingswerk; klik het vakje aan om er een te plaatsen. Fiches en werken die je bewaart, liggen in de stapel Engine, en van een ander zie je alleen het aantal;
@@ -37,7 +37,7 @@ De indeling is die van het goedgekeurde bord: plekken en maten komen uit `ontwer
 - ligt je vloot met die van een ander op een Safe Haven, klik dan het vakje aan om een ruil voor te stellen; de ander beslist daarna zelf;
 - een gouden rand laat zien wat je nu kunt doen.
 
-De wetagenda en de aangenomen wetten komen uit de motor. In de smalle kolom staan ze ingekort (`KORT` in `src/Wetten.tsx`); klik een wet aan voor de volledige tekst.
+De wetagenda en de aangenomen wetten komen uit de motor. Ze staan in het uitschuifblad van het tabje Wetten, ingekort (`KORT` in `src/Wetten.tsx`); klik een wet aan voor de volledige tekst.
 
 Je invloedskaarten liggen in je huisbalk, met het middel en de twee effecten. Klik er een aan om hem te gebruiken. Sommige effecten leg je klaar voor je volgende actie; op de kaart staat dan `Ligt klaar`, en met dezelfde knop neem je hem terug. Effecten die buiten je beurt horen, vraagt het bord je zodra ze kunnen. Een gouden rand om een kaart betekent dat een van de effecten nu kan; als middel kan elke kaart altijd.
 
@@ -67,7 +67,8 @@ De donkere stijl volgt het voorstel in kaartstijl. Die vervangt het gewone bord 
 | `src/App.tsx` | Het geheel: bovenbalk, twee schermen, nieuws, logboek en uitslag |
 | `src/Kolonie.tsx`, `src/Ruimte.tsx` | De twee schermen |
 | `src/reis.ts` | De route die je op het grid samenstelt; de motor keurt elke zet |
-| `src/Wetten.tsx`, `src/Huisbalk.tsx` | De linkerkolom met wetten en Publieke Werken, en de onderbalk van je eigen huis |
+| `src/Linkerstrook.tsx`, `src/Wetten.tsx` | De linkerstrook met tabjes, uitschuifbladen en het overzicht; de wetten en Publieke Werken |
+| `src/Huisbalk.tsx` | De onderbalk van je eigen huis |
 | `src/beelden.ts` | De art en de achtergronden |
 | `src/Venster.tsx`, `src/Vraag.tsx` | Wat je met een onderdeel kunt doen, en de vragen van de motor |
 

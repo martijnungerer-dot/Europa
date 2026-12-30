@@ -39,7 +39,7 @@ const KORT: Record<Variantnaam, string> = {
   "Volledige robotisering": "Elke claim 1 geld extra; Uitgeputte sectoren in de decks.",
 };
 
-/** Linksboven, boven de tegenstanders: de wetagenda, de aangenomen wetten en Publieke Werken. */
+/** De wetagenda en de aangenomen wetten. Staat in het uitschuifblad van het tabje Wetten in de linkerstrook. */
 export function Wetten() {
   const { zicht, zetten, open } = useBlad();
   const { agenda, aangenomen } = zicht.wetten;
@@ -59,7 +59,8 @@ export function Wetten() {
           </div>
         </>
       )}
-      {aangenomen.length > 0 && <span className="kolomkop">Aangenomen</span>}
+      <span className="kolomkop">Aangenomen</span>
+      {aangenomen.length === 0 && <p className="zacht">Nog geen wet aangenomen.</p>}
       {aangenomen.map(({ wet, variant, vanaf }) => {
         const { naam } = wetkaart(wet).varianten[variant];
         return (
@@ -69,15 +70,23 @@ export function Wetten() {
           </button>
         );
       })}
-      <button
-        className={`werken ${kan.has("publieke-werken") ? "kan" : ""}`}
-        onClick={() => open("publieke-werken")}
-        title={`Publieke Werken: betaal ${W.P} P en je hoofdactie. Je krijgt ${W.vp} VP en ${W.materialen} materialen, en het onderhoud daalt ${W.onderhoud} geld.`}
-      >
-        <small>Publieke Werken</small>
-        <b>{W.P} P · {W.vp} VP · {W.materialen} mat.</b>
-        <small className="gewoon">onderhoud −{W.onderhoud}</small>
-      </button>
     </div>
+  );
+}
+
+/** Publieke Werken: een actie van de hele kolonie, onderaan de linkerstrook. */
+export function PubliekeWerken() {
+  const { zetten, open } = useBlad();
+  const kan = kanHier(zetten);
+  return (
+    <button
+      className={`werken ${kan.has("publieke-werken") ? "kan" : ""}`}
+      onClick={() => open("publieke-werken")}
+      title={`Publieke Werken: betaal ${W.P} P en je hoofdactie. Je krijgt ${W.vp} VP en ${W.materialen} materialen, en het onderhoud daalt ${W.onderhoud} geld.`}
+    >
+      <small>Publieke Werken</small>
+      <b>{W.P} P · {W.vp} VP · {W.materialen} mat.</b>
+      <small className="gewoon">onderhoud −{W.onderhoud}</small>
+    </button>
   );
 }

@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { barometerdrempel, koopprijs } from "../../motor/src/biedfase.ts";
+import { koopprijs } from "../../motor/src/biedfase.ts";
 import { Tafel } from "../../motor/src/tafel.ts";
 import { tegelprijs } from "../../motor/src/wetten.ts";
 import { achter, beeld, huisbeeld } from "./beelden.ts";
@@ -35,25 +35,10 @@ export function Tegenstanders() {
 export function Kolonie() {
   const { spel, zicht, zetten, open } = useBlad();
   const kan = kanHier(zetten);
-  const missie = inhoud.missies.find((m) => m.id === zicht.missie.id)!;
   const tafel = new Tafel(spel.staat, inhoud);
-  const vakjes = zicht.beurtvolgorde.length - 1; // §8
   const voorbij = voorbijeEvents(inhoud, spel.logboek);
   return (
     <div className="kolonie">
-      <button className={`missie kader glans ${kan.has("missie") ? "kan" : ""}`} onClick={() => open("missie")}>
-        <span className="etiket">Missie</span>
-        <b>{missie.naam}</b>
-        <span className="barometer">Barometer {zicht.missie.barometer} / {barometerdrempel(tafel)}</span>
-        <Merk plek="missie" />
-        <span className="vakjes">
-          {Array.from({ length: vakjes }, (_, i) => {
-            const wie = zicht.missie.links[i];
-            return <i key={i} className={wie ? "vol" : ""} title={wie ? `Bijgedragen door ${huis(inhoud, wie)}` : "Vrij bijdragevakje"}>{wie ? "✓" : (missie.vpPerPositie[i] ?? missie.vpPerPositie.at(-1))}</i>;
-          })}
-          <span className="poort" />
-        </span>
-      </button>
 
       <div className="tijdlijn">
         {kan.has("tijdlijn") ? <button className="label roest kan" onClick={() => open("tijdlijn")} title="Plaats een Corporatiekaart">Tijdlijn +</button> : <span className="label roest">Tijdlijn</span>}

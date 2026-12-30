@@ -16,7 +16,7 @@ import { huis } from "./teksten.ts";
 import { Venster } from "./Venster.tsx";
 import { Verloop } from "./verloop.ts";
 import { Vraag } from "./Vraag.tsx";
-import { Wetten } from "./Wetten.tsx";
+import { Linkerstrook, Linksoverzicht } from "./Linkerstrook.tsx";
 
 const OPSLAG = "europa-partij";
 
@@ -173,7 +173,7 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
           <section className="scherm" inert={scherm !== 0} aria-label="De kolonie">
             <div className="bodem" style={achter("hoofdbord-koepelstad")}>
               <div className="boven">
-                <aside className="kolom"><Wetten /><Tegenstanders /></aside>
+                <Linkerstrook />
                 <Kolonie />
               </div>
               <Huisbalk />
@@ -210,7 +210,7 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
           </aside>
         )}
         <Vraag />
-        {venster && <Venster key={venster} sleutel={venster} sluit={() => open(null)} />}
+        {venster === "links" ? <Linksoverzicht sluit={() => open(null)} /> : venster && <Venster key={venster} sleutel={venster} sluit={() => open(null)} />}
         {paneel && (
           <aside className="paneel">
             <header><b>{paneel === "logboek" ? "Logboek" : "Speelhulp"}</b><button onClick={() => zetPaneel(null)} aria-label="Sluiten">✕</button></header>

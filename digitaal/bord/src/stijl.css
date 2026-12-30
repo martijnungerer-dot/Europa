@@ -71,10 +71,34 @@ i, em { font-style: normal; }
 .strookvakken .potvak { background: var(--goud); color: #4a3504; } .potvak small { color: #7d5a10; } .potvak b { font-size: 17px; }
 .strookvoet { font-size: 9px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #e2e8f0; }
 
-/* Linkerkolom: wetten, Publieke Werken en de tegenstanders */
+/* Linkerstrook: tabjes voor de missie, de wetten en de tegenstanders, en Publieke Werken */
 .kolom { flex: none; width: 176px; display: flex; flex-direction: column; gap: 14px; padding: 10px 10px 12px; border-right: 1px solid rgba(201, 154, 85, .38); background: rgba(0, 0, 0, .3); }
 .kolom.rechts { position: relative; justify-content: center; border: 0; border-left: 1px solid rgba(51, 65, 85, .6); background: linear-gradient(180deg, #03060f 0%, #0b2433 60%, #124a40 100%); }
 .rechts .beurt { position: absolute; left: 10px; right: 10px; bottom: 14px; width: auto; padding: 0; }
+.kolom.links { position: relative; z-index: 6; width: 112px; gap: 10px; padding: 10px 8px 12px; cursor: pointer; }
+.kolom.links:hover { background: rgba(0, 0, 0, .38); }
+.tab { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 8px 8px 9px; border-radius: 10px; text-align: left; font-family: "Barlow Semi Condensed", sans-serif; transition: transform .16s, filter .16s; }
+.tab:hover, .tab:focus-visible { transform: translateX(3px); filter: brightness(1.15); z-index: 2; }
+.tab > b { font-size: 14px; line-height: 16px; font-weight: 800; overflow-wrap: anywhere; hyphens: auto; }
+.tab-missie { background: linear-gradient(170deg, #3a2c16 0%, #1b2a33 40%, #1a2550 100%); }
+.tab-missie .barometer { font-size: 12.5px; } .tab-missie .vakjes { margin: 1px 0 0; gap: 3px; flex-wrap: wrap; } .tab-missie .vakjes i { width: 21px; height: 21px; border-radius: 5px; font-size: 11px; }
+.tab-wetten { background: linear-gradient(170deg, #4a3570, #1b1530); --kaderkleur: #8a6ac8; } .tab-wetten .etiket { background: rgba(205, 184, 242, .16); color: #cdb8f2; }
+.stemming { font-size: 12px; line-height: 14px; font-weight: 600; color: #ddd3ee; overflow-wrap: anywhere; } .stemming em { display: block; font-size: 10.5px; color: #f6dc9a; letter-spacing: .04em; text-transform: uppercase; }
+.links .familie { padding: 7px 8px 8px; gap: 3px; align-items: stretch; } .links .familie:hover { transform: translateX(3px); }
+.links .familiekop b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .links .familievoet em { padding: 0 5px; border-radius: 4px; background: rgba(0, 0, 0, .5); color: #fde68a; font: 800 12.5px/16px "Barlow Semi Condensed", sans-serif; }
+.links .werken { margin-top: 4px; padding: 6px 4px; } .links .werken b { font-size: 12.5px; } .links .werken small { font-size: 10px; letter-spacing: .03em; } .links .werken .gewoon { font-size: 11px; }
+.strookalles { padding: 5px 0; border-radius: 6px; border: 1px dashed rgba(201, 154, 85, .45); color: var(--stil); font: 700 11px/14px "Barlow Semi Condensed", sans-serif; letter-spacing: .08em; text-transform: uppercase; } .strookalles:hover { color: var(--tekst); border-color: var(--koper-licht); }
+.uitschuif { position: absolute; z-index: 12; left: 112px; top: 8px; width: 380px; padding-left: 8px; cursor: default; animation: schuif-uit .18s cubic-bezier(.22, 1, .36, 1); }
+@keyframes schuif-uit { from { opacity: 0; transform: translateX(-18px) scale(.94); transform-origin: left center; } }
+@media (prefers-reduced-motion: reduce) { .uitschuif { animation: none; } }
+.inzicht { display: flex; flex-direction: column; border-radius: 14px; border: 1px solid var(--koper); background: #0c1721; box-shadow: 0 18px 44px rgba(0, 0, 0, .75), var(--binnen); overflow: hidden; }
+.inzichtkop { flex: none; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 8px 14px; text-align: left; font: 700 18px/22px "Barlow Semi Condensed", sans-serif; background: linear-gradient(90deg, var(--k), color-mix(in srgb, var(--k) 35%, #0a121a)); }
+.inzichtkop span { font: 600 12px/16px Barlow, sans-serif; color: rgba(255, 255, 255, .75); white-space: nowrap; } button.inzichtkop:hover span { color: #fff; text-decoration: underline; }
+.inzicht .vensterbeeld { height: 110px; } .uitschuif .inzicht { max-height: calc(100vh - 80px); }
+.wetblad .wetten { gap: 6px; } .wetblad .kolomkop { text-align: left; }
+.linksoverzicht { width: min(1240px, 97%); max-height: 95%; display: flex; flex-direction: column; border-radius: 14px; border: 1px solid var(--koper); background: #081018; box-shadow: 0 24px 60px rgba(0, 0, 0, .7), var(--binnen); overflow: hidden; }
+.linksoverzicht > header { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; font: 700 19px/24px "Barlow Semi Condensed", sans-serif; background: linear-gradient(90deg, #3a2c16, #0a121a); }
+.bladen { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; grid-auto-rows: max-content; align-items: start; padding: 12px; overflow: auto; }
 .kolomkop { font: 700 12px/16px "Barlow Semi Condensed", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--stil); text-align: center; }
 .wetten { display: flex; flex-direction: column; gap: 5px; font-family: "Barlow Semi Condensed", sans-serif; } .wetten .kolomkop { color: #cdb8f2; } .wetten .kolomkop + .aangenomen { margin-top: 0; }
 .agenda { display: flex; flex-direction: column; margin-bottom: 4px; }
