@@ -62,7 +62,7 @@ export function zetStand(motor: Motor, zaad: string, { overig, ...vast }: Stand)
   }
   (stand.dokring ?? ["HD-01", "HD-03", "HD-02"]).forEach((kaart, i) => leg(s, i, kaart));
   overig?.(s);
-  const rest: Stap[] = [{ doe: "tijdlijn" }, { doe: "loges" }, kaartmoment("verval", volgorde), { doe: "verval" }, { doe: "lijn-aanvullen" }, { doe: s.ronde < 5 ? "ronde" : "statusfase" }];
+  const rest: Stap[] = [{ doe: "tijdlijn" }, { doe: "herstemmen" }, { doe: "loges" }, kaartmoment("verval", volgorde), { doe: "verval" }, { doe: "lijn-aanvullen" }, { doe: s.ronde < 5 ? "ronde" : "statusfase" }];
   const vanaf = stand.beurt ? volgorde.indexOf(stand.beurt) : 0;
   s.stappen = stand.stappen ?? [...volgorde.map((speler, nummer): Stap => ({ doe: "beurt", nummer, speler })).slice(vanaf), ...rest];
   const tafel = new Tafel(s, motor.inhoud);
@@ -73,6 +73,11 @@ export function zetStand(motor: Motor, zaad: string, { overig, ...vast }: Stand)
 export function leg(s: Staat, plek: number, kaart: string, meer: Partial<Staat["grid"][number]> = {}): void {
   for (const laag of ["2", "3"] as const) s.laagdecks[laag] = weg(s.laagdecks[laag], [kaart]);
   s.grid[plek] = { kaart, gedraaid: false, bezetter: null, ingenomen: [], verkend: null, werk: null, ...meer };
+}
+/** Deze wetten gelden al, en deze ligt nog op de tijdlijn; de rest blijft in de stapel. */
+export function wetten(s: Staat, aangenomen: Staat["wetten"]["aangenomen"], opTijdlijn?: { kaart: string; plaatser: string }): void {
+  s.wetten = { ...s.wetten, aangenomen, stapel: weg(s.wetten.stapel, [...aangenomen.map((w) => w.wet), ...(opTijdlijn ? [opTijdlijn.kaart] : [])]) };
+  if (opTijdlijn) s.tijdlijn.unshift(opTijdlijn);
 }
 /** Deze kaarten liggen bovenop het laagdeck. */
 export function bovenop(s: Staat, laag: "2" | "3", ...kaarten: string[]): void {

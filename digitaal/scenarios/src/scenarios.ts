@@ -1,5 +1,5 @@
 import { Motor, type Gebeurtenis, type Staat } from "../../motor/src/index.ts";
-import { bovenop, HALDEN, leg, LINDQVIST, Loper, MAREK, ORSINI, SARRA, vak, vloot, zetStand, type Stand } from "./basis.ts";
+import { bovenop, HALDEN, leg, LINDQVIST, Loper, MAREK, ORSINI, SARRA, vak, vloot, wetten, zetStand, type Stand } from "./basis.ts";
 
 export interface Stap {
   kop: string;
@@ -140,15 +140,14 @@ export const SCENARIOS: Scenario[] = [
         const kaan = "OK-sluismeester-kaan";
         s.ontwikkelstapel = s.ontwikkelstapel.filter((k) => k !== kaan);
         s.opBord = [{ kaart: kaan, plek: "level 1", blokjes: [], generatie: 2, ronde: 1 }];
-        s.wetten.agenda = s.wetten.agenda.filter((w) => w !== "WK-09");
-        s.wetten.aangenomen = [{ wet: "WK-09", variant: 1, vanaf: 2 }];
+        wetten(s, [{ wet: "WK-09", variant: 1, vanaf: 2 }]);
       },
     },
     stappen: [
       {
         kop: "Huis Orsini koopt de Contractarbeiders",
         tekst: "De kaart kost 8. Op plek 8 krijg je 1 korting, en door de wet Gereguleerde toelating is de eerste Kolonist van de generatie nog 2 goedkoper. Orsini betaalt dus 5, krijgt 1 tijdelijke P en een stap op het G-spoor.",
-        regels: ["§14 De ontwikkelingslijn", "§19 Wet 9"],
+        regels: ["§14 De ontwikkelingslijn", "§19.4 Wet 9"],
         bord: "De prijs op het bord is meteen 5, met de opbouw erbij: 8 − 1 (plek 8) − 2 (wet). De kaarten erachter schuiven op en plek 1 wordt gevuld.",
         kaarten: ["OK-contractarbeiders"],
         scherm: 0,
@@ -368,8 +367,7 @@ export const SCENARIOS: Scenario[] = [
       },
       tegels: [{ id: "IN-interjovian-motion-systems-l1", koper: MAREK }, { id: "IN-schildfaciliteit-l2", koper: LINDQVIST }, { id: "IN-wapendepot-l2", koper: HALDEN }],
       overig(s) {
-        s.wetten.agenda = s.wetten.agenda.filter((w) => w !== "WK-06");
-        s.wetten.aangenomen = [{ wet: "WK-06", variant: 1, vanaf: 2 }];
+        wetten(s, [{ wet: "WK-06", variant: 1, vanaf: 2 }]);
         leg(s, vak(2, 2), "H2-02", { bezetter: MAREK, ingenomen: [MAREK] });
         leg(s, vak(3, 2), "H2-06", { bezetter: LINDQVIST, ingenomen: [LINDQVIST] });
         leg(s, vak(2, 3), "H2-08");
@@ -383,7 +381,7 @@ export const SCENARIOS: Scenario[] = [
       {
         kop: "Huis Marek valt aan",
         tekst: "Marek vliegt naar Handelsboei Himalia, waar Lindqvist ligt. Er begint direct een gevecht. Door de wet Inzetregels betaalt Marek 2 geld aan de pot. Marek heeft 5 aanval, Lindqvist ook.",
-        regels: ["§11 Gevechten", "§19 Wet 6"],
+        regels: ["§11 Gevechten", "§19.4 Wet 6"],
         bord: "Voor je aanvalt zie je de vergelijking: jouw aanval, hun aanval, wat er kan sneuvelen en de 2 geld van de wet.",
         scherm: 1,
         doe: (l) => l.zet({ soort: "beweeg", vloot: vlootOp(l.staat, MAREK, vak(2, 2)).id, doel: vak(3, 2) }),
@@ -623,7 +621,7 @@ export const SCENARIOS: Scenario[] = [
     id: "8-facties",
     titel: "De facties worden verdeeld",
     doel: "Alle geheime biedingen gaan open. Volgt iedereen aan tafel wie wat wint en waarom?",
-    raakt: ["Onthulling", "Vijf facties", "Dubbelagent", "Livia op een factie", "Gezant Mira", "Invloedskaart", "Beloning kiezen", "Wet bovenaan"],
+    raakt: ["Onthulling", "Vijf facties", "Dubbelagent", "Livia op een factie", "Gezant Mira", "Invloedskaart", "Beloning kiezen", "Wet kiezen"],
     scherm: 0,
     begin: {
       generatie: 3, ronde: 5, beurt: HALDEN, pot: 25,
@@ -683,17 +681,27 @@ export const SCENARIOS: Scenario[] = [
       },
       {
         kop: "Beloningen kiezen",
-        tekst: "Per factie krijgt elke plaats haar beloning. Waar je kunt kiezen, vraagt het bord het. Orsini kiest als winnaar drie van de vier Gilde-acties.",
+        tekst: "Per factie krijgt elke plaats haar beloning. Waar je kunt kiezen, vraagt het bord het. Orsini kiest als winnaar drie van de vier Gilde-acties. Daarna krijgt iedereen inkomen en betaalt de pot 20 onderhoud.",
         regels: ["§7 Beloningen per plaats"],
         bord: "Eén overzicht: vijf facties, drie plaatsen, per vakje de beloning. Iedereen kiest tegelijk; op één scherm gaat dat na elkaar.",
         scherm: 0,
         doe: (l) => l.zolang("factiekeuze", (s) => s.vraag!.opties[0]!),
       },
       {
-        kop: "Huis Sarra kiest de wet",
-        tekst: "Sarra won de Kolonistenraad. Zij legt een wet naar keuze bovenaan de agenda. Daarover stemt iedereen later in deze statusfase, en Sarra heeft dan 1 stemkracht extra.",
-        regels: ["§19 Volgorde veranderen", "§7 Europa Verenigd"],
-        bord: "De agenda is een rij van hele wetkaarten met de drie varianten leesbaar. De gekozen kaart schuift naar voren.",
+        kop: "De rest van de statusfase",
+        tekst: "Bouwen, de missie en het opruimen volgen in vaste volgorde. In dit scenario bouwt niemand een tegel en droeg niemand bij aan de missie. Generatie 4 begint: er komt een nieuwe missie en iedereen trekt 2 invloedskaarten. Alleen de nieuwe tijdlijn ontbreekt nog, want daar hoort eerst een wet bij.",
+        regels: ["§5 Statusfase", "§14 Handprocedure"],
+        bord: "Stappen waar niemand iets kiest, lopen vanzelf door, maar rustig genoeg om te volgen. Een balk toont welke stap van de statusfase nu loopt.",
+        scherm: 0,
+        doe(l) {
+          while (l.staat.vraag && l.staat.vraag.soort !== "wet-kiezen") l.antwoord(l.staat.vraag.opties[0]!);
+        },
+      },
+      {
+        kop: "Huis Sarra kiest een wet",
+        tekst: "Sarra won de Kolonistenraad. Zij trekt geheim drie wetten, kiest er één en schudt de andere twee terug. De gekozen wet gaat met vier eventkaarten op de tijdlijn van de volgende generatie. Bij die stemming heeft Sarra 1 stemkracht extra.",
+        regels: ["§19.1 Een wet op de tijdlijn", "§7 Europa Verenigd"],
+        bord: "Drie hele wetkaarten naast elkaar, alleen voor Sarra, met de drie varianten leesbaar. Daarna ligt de gekozen wet open op de tijdlijn en ziet iedereen wanneer de tafel stemt.",
         scherm: 0,
         doe: (l) => l.antwoord((o) => o[2] ?? o.at(-1)),
       },
@@ -702,11 +710,11 @@ export const SCENARIOS: Scenario[] = [
   {
     id: "9-noodprotocol",
     titel: "De pot is te leeg",
-    doel: "Er dreigen tegels onder te lopen. Daarna bouwen, stemmen en een nieuwe generatie beginnen.",
-    raakt: ["Inkomen", "Onderhoud", "Noodprotocol", "Invloedskaart", "Beschermen", "Tegel kopen", "Wetstemming", "Missie-uitkering", "Nieuwe generatie"],
+    doel: "Eerst stemmen, dan dreigen er tegels onder te lopen. Daarna bouwen en een nieuwe generatie beginnen.",
+    raakt: ["Wetstemming", "Wet geeft de pot geld", "Onderhoud", "Noodprotocol", "Invloedskaart", "Beschermen", "Tegel kopen", "Missie-uitkering", "Nieuwe generatie"],
     scherm: 0,
     begin: {
-      generatie: 3, ronde: 5, pot: 14,
+      generatie: 3, ronde: 5, pot: 10,
       families: {
         [ORSINI]: { sporen: [5, 3, 2, 1], geld: 8, materialen: 3, vp: 9 },
         [LINDQVIST]: { sporen: [2, 3, 1, 4], geld: 4, materialen: 2, legitimiteit: 1, vp: 12, bijdrage: 12 },
@@ -717,7 +725,7 @@ export const SCENARIOS: Scenario[] = [
       missie: "MI-het-ganymedes-akkoord",
       tegels: [{ id: "IN-onderhoudscorps-l2" }, { id: "IN-wapendepot-l2", koper: HALDEN }, { id: "IN-kelpkoepel-l3", koper: ORSINI }],
       stappen: [
-        { doe: "inkomen" }, { doe: "onderhoud" }, { doe: "dividend" }, { doe: "aanschaf", beurt: 0, passen: 0, gekocht: {} }, { doe: "pot-bouwt" }, { doe: "wetten" }, { doe: "missie" },
+        { doe: "inkomen" }, { doe: "stemming", wet: "WK-05", door: SARRA, herstemming: false }, { doe: "onderhoud" }, { doe: "dividend" }, { doe: "aanschaf", beurt: 0, passen: 0, gekocht: {} }, { doe: "pot-bouwt" }, { doe: "missie" },
         ...[ORSINI, LINDQVIST, HALDEN, SARRA].flatMap((speler) => [{ doe: "terugkeer", speler } as const, { doe: "incentive-weg", speler } as const]),
         { doe: "kaarten-op" }, { doe: "reset" },
       ],
@@ -727,15 +735,28 @@ export const SCENARIOS: Scenario[] = [
         s.missie = { ...s.missie, links: [LINDQVIST, HALDEN], barometer: 20 };
         s.rangorde = { [GILDE]: [HALDEN, SARRA, null] };
         s.gildevolgorde = [HALDEN, SARRA];
-        s.wetten.agenda = ["WK-05", "WK-01", "WK-08"];
-        s.wetten.aangenomen = [];
+        s.wetten.stapel = s.wetten.stapel.filter((w) => w !== "WK-05");
       },
     },
     stappen: [
       {
+        kop: "Eerst nog een stemming",
+        tekst: "Sarra bracht Het koloniale arbeidsstatuut op de tijdlijn, maar de kaart schoof voorbij ronde 5. Daarom stemt de tafel nu, vóór het onderhoud. Iedereen kiest gesloten een variant, met eventueel invloed of legitimiteit erbij. Sarra legt haar 2 losse invloed bij de rechterkant en wint. De wet geldt direct en de pot krijgt 4 geld: dat scheelt straks tegels.",
+        regels: ["§19.1 Een wet op de tijdlijn", "§5 Statusfase stap 5"],
+        bord: "De wetkaart vult het scherm met drie varianten, en per variant het geld voor de pot. Pas na de laatste stem gaat alles tegelijk open, met de optelsom per variant.",
+        scherm: 0,
+        doe: (l) =>
+          l.zolang("stem", (s) => {
+            const { speler, opties } = s.vraag!;
+            const variant = { variant: ({ [SARRA]: 2, [HALDEN]: 2 }[speler] ?? 1) as 0 | 1 | 2 };
+            if (opties.some((o) => typeof o === "object" && "variant" in o)) return variant;
+            return speler === SARRA ? opties.at(-1)! : opties[0]!;
+          }),
+      },
+      {
         kop: "Tekort 6: wie wijst aan?",
-        tekst: "Verschuldigd: 5 voor de facties, 8 voor de bevolking en 10 voor de tegels, min 3 door Publieke Werken. Dat is 20 en er zit 14 in de pot. Er moet 6 level onderlopen. Lindqvist droeg het meest bij en wijst eerst aan, dan Halden (winnaar van het Gilde), dan Sarra (hoogste I).",
-        regels: ["§13 Dekking", "§13 Beslissingsvolgorde", "§5 Inkomen"],
+        tekst: "Verschuldigd: 5 voor de facties, 8 voor de bevolking en 10 voor de tegels, min 3 door Publieke Werken. Dat is 20 en er zit 14 in de pot, met het geld van de wet erbij. Er moet 6 level onderlopen. Lindqvist droeg het meest bij en wijst eerst aan, dan Halden (winnaar van het Gilde), dan Sarra (hoogste I).",
+        regels: ["§13 Dekking", "§13 Beslissingsvolgorde", "§5 Statusfase stap 5"],
         bord: "De som staat uitgeschreven op het scherm. Een teller loopt van 6 naar 0 terwijl tegels worden aangewezen.",
         scherm: 0,
         doe(l) {
@@ -762,7 +783,7 @@ export const SCENARIOS: Scenario[] = [
       },
       {
         kop: "Huis Halden bouwt een tegel",
-        tekst: "In beurtvolgorde mag iedereen tegels kopen, hooguit 2 per generatie. Halden koopt er een van level 1 voor 2 geld en 1 materiaal en krijgt de ontwikkelstap. De anderen passen. De pot is leeg, dus Halden kan als winnaar van het Gilde niets met de pot bouwen.",
+        tekst: "In beurtvolgorde mag iedereen tegels kopen, hooguit 2 per generatie. Halden koopt er een van level 1 voor 2 geld en 1 materiaal en krijgt de ontwikkelstap. Na hem is Sarra nog aan de beurt. De pot is leeg, dus Halden kan als winnaar van het Gilde niets met de pot bouwen.",
         regels: ["§5 Statusfase stap 7", "§9 Aanschaf"],
         bord: "Lege plekken lichten op en de tegels die je kunt betalen liggen ernaast, met voorwaarde en prijs.",
         let: "Huis Halden krijgt één keer per spel 2 geld korting op een tegel. Het bord vraagt of Halden die gebruikt; hier bewaart het huis hem.",
@@ -774,29 +795,23 @@ export const SCENARIOS: Scenario[] = [
             gekocht ||= tegel !== undefined;
             return tegel ?? s.vraag!.opties.find((o) => typeof o === "string" && !o.startsWith("IN-"))!;
           };
-          while (l.staat.vraag?.soort === "aanschaf" || l.staat.vraag?.soort === "bordkorting") l.zolang("aanschaf", kies).zolang("bordkorting", () => "niet");
+          while (!gekocht || l.staat.vraag?.soort === "bordkorting") l.antwoord(l.staat.vraag!.soort === "bordkorting" ? "niet" : kies(l.staat));
         },
       },
       {
-        kop: "Stemmen over de wet en missie uitbetalen",
-        tekst: "Iedereen kiest gesloten een variant van Het koloniale arbeidsstatuut, met eventueel invloed of legitimiteit erbij. Sarra zet haar 2 losse invloed in op de rechterkant. Daarna betaalt de missie uit: Lindqvist 3 VP en Halden 2 VP. De barometer staat op 20 van 24, dus geen bonus.",
-        regels: ["§19 Stemmen", "§8 Barometer"],
-        bord: "De wetkaart vult het scherm met drie varianten. Pas na de laatste stem gaat alles tegelijk open, met de optelsom per variant.",
+        kop: "De missie betaalt uit",
+        tekst: "Sarra bouwt niets. Lindqvist krijgt 3 VP en Halden 2 VP voor hun vakje links. De barometer staat op 20 van 24, dus er is geen bonus. Daarna ruimt de tafel op voor de volgende generatie. Niemand won de Kolonistenraad, dus er komt geen nieuwe wet op de tijdlijn.",
+        regels: ["§8 Barometer", "§5 Statusfase stap 9"],
+        bord: "Per gevuld vakje gaan de VP zichtbaar naar de familie. De barometer laat zien dat er 4 geld ontbrak voor de bonus.",
         scherm: 0,
         doe(l) {
-          l.zolang("stem", (s) => {
-            const { speler, opties } = s.vraag!;
-            const variant = { variant: ({ [SARRA]: 2, [HALDEN]: 2 }[speler] ?? 1) as 0 | 1 | 2 };
-            if (opties.some((o) => typeof o === "object" && "variant" in o)) return variant;
-            return speler === SARRA ? opties.at(-1)! : opties[0]!;
-          });
           while (l.staat.generatie === 3 && l.staat.vraag) l.antwoord(l.staat.vraag.opties[0]!);
         },
       },
       {
         kop: "Een nieuwe generatie",
-        tekst: "De P gaat terug naar de vaste voorraad, iedereen trekt 2 invloedskaarten (hooguit 5 in de hand), schade verdwijnt en er komen een nieuwe missie en tijdlijn. De aangenomen wet geldt vanaf nu. Niemand heeft nog losse invloed, dus het bord vraagt meteen om de plekken in de beurtvolgorde.",
-        regels: ["§5 Statusfase stap 9", "§19 Wetten blijven"],
+        tekst: "De P gaat terug naar de vaste voorraad, iedereen trekt 2 invloedskaarten (hooguit 5 in de hand), schade verdwijnt en er komen een nieuwe missie en tijdlijn. De wet van vorige generatie blijft gelden. Niemand heeft nog losse invloed, dus het bord vraagt meteen om de plekken in de beurtvolgorde.",
+        regels: ["§5 Statusfase stap 9", "§19.1 Een wet op de tijdlijn"],
         bord: "Een rustig tussenscherm: generatie 4, wat is er nieuw, welke wet werkt nu. Pas daarna de volgende keuze.",
         scherm: 0,
         doe(l) {
@@ -807,56 +822,39 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: "10-einde",
-    titel: "De laatste statusfase en de eindstand",
-    doel: "Generatie 5. De pot is rijk, er valt nog één wet en dan wordt er geteld. Voelt het einde als een ontknoping?",
-    raakt: ["Pot herstelt", "Pot bouwt", "Wetstemming", "Legitimiteit", "Vetorecht", "Invloedskaart", "Barometerbonus", "Eindtelling"],
+    titel: "De laatste wet en de eindstand",
+    doel: "Generatie 5. De tafel stemt nog één keer, de pot bouwt en dan wordt er geteld. Voelt het einde als een ontknoping?",
+    raakt: ["Wetstemming", "Legitimiteit", "Vetorecht", "Invloedskaart", "Pot herstelt", "Pot bouwt", "Barometerbonus", "Eindtelling"],
     scherm: 0,
     begin: {
-      generatie: 5, ronde: 5, pot: 52,
+      generatie: 5, ronde: 5, beurt: HALDEN, pot: 48,
       families: {
-        [LINDQVIST]: { sporen: [3, 4, 2, 8], geld: 5, materialen: 1, invloed: 1, legitimiteit: 2, vp: 25, vpPolitiek: 9, bijdrage: 12, invloedskaarten: ["IK-09"] },
+        [LINDQVIST]: { sporen: [3, 4, 2, 8], geld: 5, materialen: 1, invloed: 1, legitimiteit: 2, vp: 25, vpPolitiek: 9, bijdrage: 12, invloedskaarten: ["IK-09"], biedingen: [{ factie: RAAD, munt: 5 }] },
         [ORSINI]: { sporen: [9, 6, 3, 4], geld: 14, materialen: 3, vp: 23, vpPolitiek: 4, bijdrage: 8, techniek: ["IN-hooggerechtshof-l3:engine"] },
-        [MAREK]: { sporen: [3, 7, 8, 6], geld: 6, materialen: 2, vp: 27, vpPolitiek: 2 },
-        [HALDEN]: { sporen: [4, 9, 4, 5], geld: 7, materialen: 3, invloed: 2, vp: 22, vpPolitiek: 4, bijdrage: 4 },
+        [MAREK]: { sporen: [4, 7, 8, 6], geld: 6, materialen: 2, vp: 27, vpPolitiek: 2 },
+        [HALDEN]: { sporen: [4, 9, 4, 5], geld: 7, materialen: 3, invloed: 2, vp: 22, vpPolitiek: 4, bijdrage: 4, biedingen: [{ factie: GILDE, munt: 5 }] },
       },
       tijdlijn: [],
       missie: "MI-de-volksraadpleging",
       tegels: [{ id: "IN-wapendepot-l2", koper: HALDEN }, { id: "IN-raffinaderij-l2", koper: ORSINI, actief: false }, { id: "IN-hooggerechtshof-l3", koper: ORSINI }, { id: "IN-onderhoudscorps-l2" }],
-      stappen: [{ doe: "onderhoud" }, { doe: "dividend" }, { doe: "pot-bouwt" }, { doe: "wetten" }, { doe: "missie" }, { doe: "eindtelling" }],
       overig(s) {
-        s.biedingenOpen = true;
         s.missie = { ...s.missie, links: [LINDQVIST, ORSINI, HALDEN], barometer: 24 };
-        s.rangorde = { [GILDE]: [HALDEN, null, null], [RAAD]: [LINDQVIST, null, null] };
-        s.gildevolgorde = [HALDEN];
-        s.wetten = { agenda: ["WK-01"], aangenomen: [{ wet: "WK-09", variant: 1, vanaf: 2 }, { wet: "WK-06", variant: 1, vanaf: 3 }, { wet: "WK-05", variant: 2, vanaf: 4 }, { wet: "WK-08", variant: 0, vanaf: 5 }] };
+        wetten(
+          s,
+          [{ wet: "WK-09", variant: 1, vanaf: 2 }, { wet: "WK-06", variant: 1, vanaf: 3 }, { wet: "WK-05", variant: 2, vanaf: 4 }],
+          { kaart: "WK-01", plaatser: LINDQVIST },
+        );
       },
     },
     stappen: [
       {
-        kop: "De pot herstelt en bouwt",
-        tekst: "De pot kon het onderhoud betalen en herstelde meteen de Raffinaderij. Huis Halden won het Technisch Gilde en kiest wat de pot bouwt. Hij neemt één tegel, krijgt de ontwikkelstappen en stopt dan.",
-        regels: ["§13 Herstel", "§9 Bouwen met de pot"],
-        bord: "De pot telt zichtbaar af: onderhoud, herstel, bouwen. Je ziet wat er overblijft en wie van de bouw profiteert.",
-        scherm: 0,
-        doe(l) {
-          let gebouwd = false;
-          for (let i = 0; l.staat.vraag && l.staat.vraag.soort !== "stem" && i < 20; i++) {
-            const { opties, soort } = l.staat.vraag;
-            if (soort === "pot-bouwt") {
-              l.antwoord(gebouwd ? opties[0]! : opties.find((o) => typeof o === "string" && o.endsWith("-l3")) ?? opties[1]!);
-              gebouwd = true;
-            } else l.antwoord(opties[0]!);
-          }
-        },
-      },
-      {
         kop: "De laatste stemming",
-        tekst: "Iedereen stemt gesloten over de Verdeling van de koloniale welvaart. Lindqvist kiest links en legt er 2 legitimiteit bij, samen 6 stemkracht extra. Orsini en Marek kiezen rechts. Halden kiest links. De wet werkt niet meer, het gaat alleen om de VP.",
-        regels: ["§19 Stemmen en tellen", "§8 Verbranden van legitimiteit"],
+        tekst: "Huis Halden eindigt de laatste beurt van het spel. Op de tijdlijn is nu de wet aan de beurt, dus de tafel stemt. Iedereen kiest gesloten een variant van de Verdeling van de koloniale welvaart. Lindqvist kiest links en legt er 2 legitimiteit bij, samen 6 stemkracht extra. Dit huis bracht deze wet zelf op de tijdlijn en krijgt daar 1 voor. Orsini en Marek kiezen rechts. Halden kiest links. De wet geldt daarna direct, dus ook nog in de laatste statusfase.",
+        regels: ["§19.1 Een wet op de tijdlijn", "§8 Verbranden van legitimiteit"],
         bord: "Je ziet vooraf je eigen stemkracht: I-spoor, invloed, legitimiteit, bonus. Van een ander zie je alleen dát hij stemde.",
         scherm: 0,
         doe: (l) =>
-          l.zolang("stem", (s) => {
+          l.volgende().zolang("stem", (s) => {
             const { speler, opties } = s.vraag!;
             if (opties.some((o) => typeof o === "object" && "variant" in o)) return { variant: speler === ORSINI || speler === MAREK ? 2 : 0 };
             return speler === LINDQVIST && opties.some((o) => typeof o === "object" && "legitimiteit" in o) ? opties.at(-1)! : opties[0]!;
@@ -864,8 +862,8 @@ export const SCENARIOS: Scenario[] = [
       },
       {
         kop: "Vetorecht tegen Motie van orde",
-        tekst: "De stemmen zijn open. Lindqvist speelt Motie van orde: 2 stemkracht extra voor links. Orsini heeft het Juridisch Vetorecht van het Hooggerechtshof en haalt 3 van links af. Links wint toch: Lindqvist en Halden krijgen 2 VP, Lindqvist nog 1 voor de grootste steun en 2 als winnaar van de Kolonistenraad.",
-        regels: ["§19 Uitslag en punten", "§14 Invloedskaarten", "Bijlage A Hooggerechtshof"],
+        tekst: "De stemmen zijn open. Lindqvist speelt Motie van orde: 2 stemkracht extra voor links. Orsini heeft het Juridisch Vetorecht van het Hooggerechtshof en haalt 3 van links af. Links wint toch: Lindqvist en Halden krijgen 2 VP, Lindqvist nog 1 voor de grootste steun, en de pot krijgt 4 geld. Daarna valt de laatste kaart van de lijn: het Handelsraad-lid vraagt Orsini iets.",
+        regels: ["§19.1 Een wet op de tijdlijn", "§14 Invloedskaarten", "Bijlage A Hooggerechtshof"],
         bord: "Drie balken met de tussenstand, die verspringen bij elke kaart. Zo is het tot het laatst spannend.",
         let: "In welke volgorde de kaart en het vetorecht gaan, staat niet in de regels. De regelmotor doet nu eerst de kaart.",
         kaarten: ["IK-09"],
@@ -876,12 +874,32 @@ export const SCENARIOS: Scenario[] = [
         },
       },
       {
+        kop: "De pot herstelt en bouwt",
+        tekst: "De statusfase begint. Lindqvist wint de Kolonistenraad en krijgt 2 VP. Bij het inkomen werkt de nieuwe wet al: Orsini betaalt 4 geld aan Lindqvist. De pot kan het onderhoud betalen en herstelt meteen de Raffinaderij. Huis Halden wint het Technisch Gilde en kiest wat de pot bouwt: het Wapenarsenaal, voor 12 geld. De ontwikkelstap is voor Halden.",
+        regels: ["§19.4 Wet 1", "§13 Herstel", "§9 Bouwen met de pot"],
+        bord: "De pot telt zichtbaar af: onderhoud, herstel, bouwen. Je ziet wat er overblijft en wie van de bouw profiteert.",
+        scherm: 0,
+        doe(l) {
+          let gebouwd = false;
+          for (let i = 0; l.staat.vraag && !gebouwd && i < 40; i++) {
+            const { opties, soort } = l.staat.vraag;
+            if (soort === "pot-bouwt") {
+              l.antwoord(opties.find((o) => typeof o === "string" && o.endsWith("-l3")) ?? opties[1]!);
+              gebouwd = true;
+            } else l.antwoord(opties[0]!);
+          }
+        },
+      },
+      {
         kop: "Missie en eindstand",
-        tekst: "De barometer is vol, dus elk linkervakje geeft 1 VP extra: 4, 3 en 2. Daarna tellen de sporen mee en staat de uitslag vast. In deze telling komt de laatste generatie dus uit politiek, missie en sporen samen.",
+        tekst: "Halden laat de pot niets meer bouwen. De barometer is vol, dus elk linkervakje geeft 1 VP extra: 4, 3 en 2. Daarna tellen de sporen mee en staat de uitslag vast. In deze telling komt de laatste generatie dus uit politiek, missie en sporen samen.",
         regels: ["§8 Barometer", "§2 Eindtelling", "§2 Gelijkspel"],
         bord: "De eindstand bouwt zich per bron op: tot nu toe, politiek, missie, sporen. Je ziet waar iemand won.",
         let: "Missie en telling gaan nu in één keer; op dit scherm zie je meteen de uitslag.",
         scherm: 0,
+        doe(l) {
+          while (l.staat.vraag) l.antwoord(l.staat.vraag.opties[0]!);
+        },
       },
     ],
   },
