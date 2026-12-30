@@ -66,14 +66,20 @@ export interface Klaar {
 
 export type Variant = 0 | 1 | 2;
 
-/** Een gesloten stem met de inzet erbij; `bord` is het eenmalige effect van Huis Sarra. */
+/** Een gesloten stem met de inzet erbij. */
 export interface Stem {
   variant: Variant;
   invloed: number;
   /** Invloed die je met de Corporatie voor geld erbij legt. */
   metGeld: number;
   legitimiteit: number;
-  bord: boolean;
+}
+
+/** Een stemming over een wet. `door`: wie haar op de tijdlijn legde of de herstemming begon; die beslist bij gelijkspel (§19). */
+export interface Stemming {
+  wet: string;
+  door: string;
+  herstemming: boolean;
 }
 
 /** De ene actie op het gezamenlijke bord waar een Incentive om vraagt (§14). */
@@ -106,6 +112,8 @@ export type Zet =
   | { soort: "missie-links"; speler: string }
   | { soort: "missie-rechts"; speler: string; versneller: number }
   | { soort: "publieke-werken"; speler: string }
+  /** Het familiebord van Huis Sarra: de tafel stemt aan het einde van de ronde opnieuw over deze wet (§4, §19.2). */
+  | { soort: "herstemming"; speler: string; wet: string }
   /** Signaalonderschepping: de gesloten biedingen van één tegenstander op één factie (§10). */
   | { soort: "afluisteren"; speler: string; familie: string; factie: string }
   | { soort: "ruil"; speler: string; conversies: Conversie[] }
@@ -355,7 +363,9 @@ export interface Familie {
   publiekeWerken: boolean;
   /** De tijdelijke P van wet 5 is deze generatie al gebruikt. */
   arbeid: boolean;
-  /** Extra stemkracht bij de stemming van deze generatie. */
+  /** Juridisch Vetorecht is deze generatie al gebruikt. */
+  veto: boolean;
+  /** Extra stemkracht bij de eerstvolgende stemming; blijft liggen, ook na de statusfase (Bijlage B). */
   stembonus: number;
   /** Upgrades en enginekaarten. */
   techniek: string[];
@@ -411,9 +421,13 @@ export type Stap =
   | { doe: "tegelactie"; speler: string; tegel: string }
   | { doe: "beurtvolgorde"; wachtend: string[]; plekken: (string | null)[] }
   | { doe: "beurt"; nummer: number; speler: string }
-  | { doe: "ronde" | "tijdlijn" | "loges" | "verval" | "lijn-aanvullen" | "statusfase" }
-  | { doe: "onthulling" | "facties" | "kaarten-op" | "inkomen" | "onderhoud" | "dividend" | "wet-bovenaan" | "wetten" | "missie" | "reset" | "eindtelling" }
-  | { doe: "beloon"; speler: string; factie: string; plaats: number }
+  | { doe: "ronde" | "tijdlijn" | "herstemmen" | "loges" | "verval" | "lijn-aanvullen" | "statusfase" }
+  | { doe: "onthulling" | "facties" | "kaarten-op" | "inkomen" | "onderhoud" | "dividend" | "wet-kiezen" | "missie" | "reset" | "eindtelling" }
+  /** `zonder`: deze beloning gaf de winnaar met Coalitiebestuur weg. */
+  | { doe: "beloon"; speler: string; factie: string; plaats: number; zonder?: string }
+  /** Coalitiebestuur: de winnaar kiest wat de 2e plaats van hem krijgt (§19.4). */
+  | { doe: "coalitie"; factie: string }
+  | { doe: "geschenk"; speler: string; factie: string; deel: string }
   | { doe: "factiekeuze"; speler: string; factie: string; plaats: number; opties: string[] }
   | { doe: "kies-token"; speler: string; uit: Spoor[]; aantal: number; verschillend?: true; hooguit?: number; gekozen?: Spoor[] }
   | { doe: "aanwijzen"; posities: string[]; beurt: number; rest: number; aangewezen: string[] }
@@ -426,6 +440,8 @@ export type Stap =
   /** Consul Baret; `geplaatst`: de facties waar deze familie op plaats 1 t/m 3 eindigde. */
   | { doe: "basis-ability"; speler: string; geplaatst: string[] }
   | { doe: "pot-bouwt" }
+  | ({ doe: "stemming" } & Stemming)
+  | { doe: "kies-herstemming" | "kies-weghalen"; speler: string }
   /** `nu` is de stem waar de eerste van `wachtend` mee bezig is. */
   | { doe: "stem"; wachtend: string[]; stemmen: Record<string, Stem>; nu: Partial<Stem> }
   | { doe: "stemmen-open"; stemmen: Record<string, Stem> }
@@ -509,6 +525,8 @@ export interface Vraag {
   speler: string;
   tekst: string;
   opties: Keuze[];
+  /** De factie waarvan je een beloning kiest; dezelfde sleutel betekent bij elke factie iets anders. */
+  factie?: string;
   /** Alleen de speler zelf mag de opties zien. */
   geheim?: boolean;
   /** Deze vloot mag met zoveel stappen reizen, ook met een `Doorreis` langs tussenstops (§11). */
@@ -553,13 +571,25 @@ export interface Staat {
   snelheid: number;
   /** Havenrechten: wie deze generatie geld krijgt als een ander op dit vakje aankomt. */
   havenrechten: { vak: number; speler: string }[];
-  /** De wetagenda met de bovenste wet eerst, en wat is aangenomen (§19). */
-  wetten: { agenda: string[]; aangenomen: { wet: string; variant: Variant; vanaf: number }[] };
+  /** De wetten (§19). Een wet die op de tijdlijn ligt, staat in `tijdlijn`. */
+  wetten: {
+    /** Gesloten; de bovenste eerst. */
+    stapel: string[];
+    /** Waar de tafel nu over stemt. */
+    stemming: Stemming | null;
+    /** `vanaf`: de generatie waarin deze variant is aangenomen. */
+    aangenomen: { wet: string; variant: Variant; vanaf: number }[];
+    /** Waar de tafel aan het einde van deze ronde opnieuw over stemt. */
+    herstemmingen: { wet: string; door: string }[];
+    /** Over deze wetten is deze generatie al een herstemming begonnen. */
+    herstemd: string[];
+  };
   /** Hoeveel Kolonisten de tafel deze generatie kocht. */
   kolonisten: number;
   /** De Grote Zonnevlam: `komt` tot de volgende ronde begint, dan `nu`. */
   zonnevlam: "komt" | "nu" | null;
   noodtoestand: boolean;
+  /** Eventkaarten en hooguit één wet; `plaatser` is wie de kaart op de tijdlijn bracht. */
   tijdlijn: { kaart: string; plaatser: string | null }[];
   eventdecks: Record<string, string[]>;
   /** lijn[0] is plek 1, lijn[8] is plek 9. */
@@ -626,8 +656,9 @@ export interface Uitkomst {
 /** Een factie van een tegenstander is null zolang de biedingen geheim zijn. */
 export type Zicht = Omit<
   Staat,
-  "zaad" | "toeval" | "stappen" | "ontwikkelstapel" | "eventdecks" | "missiestapel" | "families" | "laagdecks" | "invloedstapel"
+  "zaad" | "toeval" | "stappen" | "ontwikkelstapel" | "eventdecks" | "missiestapel" | "families" | "laagdecks" | "invloedstapel" | "wetten"
 > & {
+  wetten: Omit<Staat["wetten"], "stapel"> & { stapel: number };
   invloedstapel: number;
   ontwikkelstapel: number;
   eventdecks: Record<string, number>;

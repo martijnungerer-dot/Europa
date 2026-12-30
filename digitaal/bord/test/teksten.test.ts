@@ -53,7 +53,7 @@ test("elke zet en elke keuze heeft een eigen, leesbare tekst en een plek op het 
     }
   }
   assert.deepEqual([...fouten].slice(0, 25), []);
-  for (const soort of ["vuist", "pot-bouwt", "spoor-terug", "sluisvloot", "sluisdoel", "andere-tegels", "tegelgebruik", "wet-bovenaan", "stem", "vetorecht", "stemuitslag", "werk-plaatsen", "werk-door-wet", "startkaarten", "kaartmoment", "bezoek", "bouwvergunning", "luchtsluis", "inzien", "bordkorting", "gelijke-stand", "talentscout", "basis-ability", "tinkerplek"]) assert.ok(vragen.has(soort), `${soort} komt voor`);
+  for (const soort of ["vuist", "pot-bouwt", "spoor-terug", "sluisvloot", "sluisdoel", "andere-tegels", "tegelgebruik", "wet-kiezen", "stem", "vetorecht", "stemuitslag", "werk-plaatsen", "werk-door-wet", "startkaarten", "kaartmoment", "bezoek", "bouwvergunning", "luchtsluis", "inzien", "bordkorting", "gelijke-stand", "talentscout", "basis-ability", "tinkerplek"]) assert.ok(vragen.has(soort), `${soort} komt voor`);
   for (const soort of ["laad-fiche", "plaats-werk", "invloedskaart"]) assert.ok(soorten.has(soort), `${soort} komt voor`);
   assert.ok(soorten.has("afluisteren"), "Signaalonderschepping komt voor");
   for (const soort of ["koeriersdienst", "speculeer", "gilde-herstel", "versnelde-bouw", "brownout", "prowess"]) assert.ok(soorten.has(soort), soort);
@@ -125,4 +125,21 @@ test("de werkplaatsen, de factieacties en de markt hebben een eigen tekst en een
   assert.equal(keuzetekst(inhoud, staat, "akkoord"), "Akkoord");
   assert.equal(keuzetekst(inhoud, staat, "familiebord"), "Ja, gebruik je familiebord");
   assert.deepEqual(["reparatie", "corporatiekaart", "verkenningsmissie-2"].map(actienaam), ["Reparatie", "een Corporatiekaart plaatsen", "Verkenningsmissie (2)"]);
+});
+
+test("een beloning heet naar de factie waarvan je haar kiest", () => {
+  const { staat } = Partij.nieuw(motor, { zaad: "beloning", families: ["FB-01", "FB-02", "FB-03"] });
+  const tekst = (factie: string, keuze: string) => keuzetekst(inhoud, { ...staat, vraag: { soort: "coalitie", speler: "FB-01", tekst: "", opties: [keuze], factie } }, keuze);
+  assert.deepEqual(["FA-corporatie", "FA-denktank", "FA-prospecteerders", "FA-technisch-gilde"].map((id) => tekst(id, "direct")), [
+    "4 geld en 2 invloed", "2 technologie- en 1 invloedontwikkeling", "2 geld en 2 materialen", "1 technologieontwikkeling en 1 invloedskaart",
+  ]);
+  assert.equal(tekst("FA-prospecteerders", "actie"), "Verkenningsmissie (2)");
+});
+
+test("de wet op de tijdlijn en haar stemming zijn leesbaar", () => {
+  const { staat } = Partij.nieuw(motor, { zaad: "wet", families: ["FB-01", "FB-02", "FB-03"] });
+  const stand = { ...staat, wetten: { ...staat.wetten, stemming: { wet: "WK-02", door: "FB-01", herstemming: false } } };
+  assert.match(keuzetekst(inhoud, stand, { variant: 2 }), /^Deregulering van de bouw: /);
+  assert.equal(zettekst(inhoud, staat, { soort: "herstemming", speler: "FB-05", wet: "WK-02" }), "Laat de tafel opnieuw stemmen over Handvest voor infrastructuur, met je familiebord");
+  assert.deepEqual(voorbijeEvents(inhoud, [{ soort: "wet", tekst: "De tafel stemt over Handvest voor infrastructuur" }, { soort: "wet", tekst: "De tafel stemt opnieuw over Het kennisstatuut" }]), ["WK-02"]);
 });

@@ -53,7 +53,7 @@ function tot(s: Staat, soort: string, moment?: string): Staat {
 }
 const bied = (s: Staat, speler: string, factie: string, munt: Munt) => void f(s, speler).biedingen.push({ factie: `FA-${factie}`, munt });
 
-test("de motor kent de tekst en de voorwaarde van alle 33 effecten", () => {
+test("de motor kent de tekst en de voorwaarde van alle 35 effecten", () => {
   const t = new Tafel(tafel(), inhoud);
   assert.deepEqual([...inhoud.invloedseffecten.keys()].filter((id) => !effectVan(t, id)), []);
 });
@@ -403,7 +403,7 @@ test("Noodpomp: een aangewezen tegel is gratis beschermd, en er komt geen andere
 
 test("Motie van orde: jouw variant krijgt 2 stemkracht extra", () => {
   const start = eindeBiedfase((x) => {
-    x.wetten.agenda = ["WK-06"];
+    x.tijdlijn = [{ kaart: "EV1-02", plaatser: null }, { kaart: "WK-06", plaatser: ORSINI }];
     geef(x, "motie-van-orde", SARRA);
   });
   let s = tot(start, "stem");
