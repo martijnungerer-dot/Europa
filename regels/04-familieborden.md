@@ -12,7 +12,7 @@ TESTBASELINE (15-12-2026) — De vijf familieborden staan in `data/familieborden
 | Huis Halden | Ingenieur | +2 materialen | 2 geld korting op een persoonlijke infrastructuuraanschaf (stap 7a) |
 | Huis Marek | Expansionist | 1 schip 2-1 of 1-2 in de Dokring | Eén gridactie +1 snelheid voor je vloot |
 | Huis Lindqvist | Institutionalist | 1 legitimiteitstoken | Win één gelijke stand bij de factieresolutie (na kaarteffecten, vóór invloed) |
-| Huis Sarra | Diplomaat | +1 invloed en 1 extra invloedskaart | +1 stemkracht bij één wetstemming |
+| Huis Sarra | Diplomaat | +1 invloed en 1 extra invloedskaart | Vanaf generatie 3, in je eigen beurt in de biedfase: laat de tafel opnieuw stemmen over één geldende wet (§19.2; GEWIJZIGD 29-12-2026, was: +1 stemkracht bij één wetstemming) |
 
 - **Verdelen:** bij de opzet krijgt iedere speler blind een familiebord. Een tafel mag ook kiezen, in omgekeerde volgorde van de blind getrokken beurtvolgorde van generatie 1. Bij 4 spelers blijft één bord ongebruikt.
 - **Eenmalig effect:** het bord heeft een markering die je omdraait zodra je het effect gebruikt. Het effect volgt alle normale regels behalve het genoemde voordeel en geeft geen extra hoofdactie.

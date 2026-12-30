@@ -22,7 +22,7 @@
 | **De Grote Rekrutering**   | Ontwikkelingskaarten — archetype vervalt (Opportunist geschrapt, §17) | Headhunter — 4 geld: reserveer 1 kaart van de ontwikkelingslijn; alleen jij mag deze kopen tot einde generatie, met 2 geld korting | Talentscout — 3 geld: bekijk de bovenste 3 kaarten van de ontwikkelingsstapel en leg ze terug in zelfgekozen volgorde |
 | **Het Buitenringkonvooi** | Deep Space — Expansionist | Konvooischeepsbouw — 3 geld: ontvang direct 1 schip 2-1 of 1-2 in de Dokring (in een vloot volgens de normale vlootregels, anders naar de Scheepswerf) | Navigatieopleiding — 3 geld: +1 Deep Space-ontwikkelingstoken |
 | **De Warmtewisseloperatie** | Infrastructuur en technologie — Ingenieur | Restwarmtecontract — 4 geld: ontvang direct 3 materialen | Onderzoeksconsortium — 5 geld: +1 technologieontwikkelingstoken en 2 materialen |
-| **De Volksraadpleging** | Politiek — Diplomaat | Campagnekas — 4 geld: +2 invloed (resource) | Agendazetter — 5 geld: +1 invloedontwikkelingstoken en +1 stemkracht bij de eerstvolgende wetstemming in deze generatie |
+| **De Volksraadpleging** | Politiek — Diplomaat | Campagnekas — 4 geld: +2 invloed (resource) | Agendazetter — 5 geld: +1 invloedontwikkelingstoken en +1 stemkracht bij de eerstvolgende wetstemming |
 | **De Open Bouwplaats** | Infrastructuur — Ingenieur | Bouwploeg — 3 geld: koop direct een infrastructuurtegel volgens de gewone regels | Leerwerkplaats — 4 geld: +1 technologieontwikkelingstoken |
 | **De Nieuwe Vrijhaven** | Deep Space — Expansionist | Havenrechten — 4 geld: leg een marker op een Safe Haven; komt daar deze generatie een vloot van een ander aan, dan krijg jij 2 geld van de bank | Loodsen — 3 geld: één van je vloten heeft deze generatie +1 snelheid |
 
@@ -37,6 +37,7 @@ TOEGEVOEGD (28-12-2026, Martijn via keuzepagina) — TESTBASELINE. Alleen deze t
 
 - **Bouwploeg.** De gewone prijs, voorwaarden, plekken en tokens gelden (§9), en de tegel telt mee voor de 2 tegels per generatie (§5). Hij werkt meteen, maar kost pas vanaf de volgende generatie onderhoud.
 - **Havenrechten.** De marker werkt bij elke aankomst, zoals bij de extra hoofdactie (§11), ook in de Dokring. In stap 9 gaat hij weg.
+- **Agendazetter.** De stemkracht blijft liggen tot de volgende stemming, ook als die in een latere generatie komt. Een herstemming (§19.2) telt ook. Daarna is de bonus op. GEWIJZIGD (30-12-2026, Martijn via keuzepagina; was: alleen in deze generatie).
 - **Loodsen.** De bonus stapelt met andere snelheidsbonussen (§11).
 - **Achterkamerpolitiek.** Hebben twee families dit in dezelfde generatie, dan winnen ze allebei van de anderen. Tussen hen geldt de gewone regel voor een gelijke stand (§6).
 

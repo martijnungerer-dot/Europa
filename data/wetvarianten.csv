@@ -1,0 +1,34 @@
+id,wet_id,kant,naam,kaarttekst,stembonus,naar_de_pot,status,bron
+WK-01-L,WK-01,links,Progressieve herverdeling,Inkomen: de hoogste G geeft 4 geld aan de laagste G.,-1,4,test,§19.4
+WK-01-M,WK-01,midden,Koloniale reservebijdrage,Inkomen: iedereen betaalt 1 geld aan de pot.,1,2,test,§19.4
+WK-01-R,WK-01,rechts,Burgerdividend,Na het onderhoud: iedereen krijgt 1 geld uit de pot.,2,6,test,§19.4
+WK-02-L,WK-02,links,Publieke exploitatie,"Tegel van level 2+ activeren: 1 geld extra, aan de pot.",0,3,test,§19.4
+WK-02-M,WK-02,midden,Gebruikersbijdrage,"Tegel van level 3+ activeren: 1 geld extra, aan de pot.",1,3,test,§19.4
+WK-02-R,WK-02,rechts,Deregulering van de bouw,Zelf bouwen: 2 geld goedkoper. Onderhoud: 4 geld hoger.,0,6,test,§19.4
+WK-03-L,WK-03,links,Gemeenschappelijk erfgoed,Claim in laag 2 of 3: betaal 1 geld aan de pot.,0,3,test,§19.4
+WK-03-M,WK-03,midden,Exploratievergunningen,Vanaf je 2e claim per generatie: betaal 1 geld aan de pot.,1,3,test,§19.4
+WK-03-R,WK-03,rechts,Eerste claimdoctrine,"Claim in laag 2 of 3: jij krijgt 1 geld, de pot 1 geld minder.",2,5,test,§19.4
+WK-04-L,WK-04,links,Open protocollen,"Techniek kopen: je T telt 1 hoger, maar je betaalt 1 geld extra.",1,4,test,§19.4
+WK-04-M,WK-04,midden,Publieke certificering,Techniek kopen: 1 geld korting als je T hoger is dan nodig.,0,4,test,§19.4
+WK-04-R,WK-04,rechts,Patentrechten,Techniek kopen: betaal 1 geld aan de hoogste T.,0,4,test,§19.4
+WK-05-L,WK-05,links,Universele burgerdienst,Geen Publieke Werken gedaan? Betaal 2 geld aan de pot bij het onderhoud.,-1,2,test,§19.4
+WK-05-M,WK-05,midden,Vrijwillige arbeidsreserve,1× per generatie: hoofdactie en 1 invloed voor +1 tijdelijke P.,1,4,test,§19.4
+WK-05-R,WK-05,rechts,Vrije arbeidsmarkt,1× per generatie: 4 geld en 1 invloed voor +1 tijdelijke P.,2,4,test,§19.4
+WK-06-L,WK-06,links,Demilitarisering,Aanvallende vloot: −1 aanval.,2,4,test,§19.4
+WK-06-M,WK-06,midden,Inzetregels,Gevecht beginnen: betaal 2 geld aan de pot.,1,3,test,§19.4
+WK-06-R,WK-06,rechts,Gemilitariseerde grens,"Elke vloot: +1 aanval, maar 1 geld onderhoud.",2,6,test,§19.4
+WK-07-L,WK-07,links,Collectieve plicht,Niets bijgedragen aan de missie? Betaal 2 geld aan de pot.,-1,3,test,§19.4
+WK-07-M,WK-07,midden,Gedeelde verantwoordelijkheid,Links bijdragen aan de missie: krijg 1 geld.,1,4,test,§19.4
+WK-07-R,WK-07,rechts,Vrijwillig initiatief,"Missie: rechts bijdragen geeft 2 geld, links kost 1 geld extra.",2,2,test,§19.4
+WK-08-L,WK-08,links,Coalitiebestuur,Factie winnen: geef de 2e plaats 1 van je beloningen.,0,4,test,§19.4
+WK-08-M,WK-08,midden,Consultatierecht,2e bij een factie: +1 invloed.,1,4,test,§19.4
+WK-08-R,WK-08,rechts,Mandaat van de winnaar,Factie winnen: +1 invloed.,1,4,test,§19.4
+WK-09-L,WK-09,links,Open vestigingsbeleid,Kolonist kopen: de pot betaalt 2 geld mee.,0,5,test,§19.4
+WK-09-M,WK-09,midden,Gereguleerde toelating,Eerste Kolonist per generatie: 2 geld korting. Elke volgende: 2 geld duurder.,2,4,test,§19.4
+WK-09-R,WK-09,rechts,Immigratiestop,Kolonisten: 2 geld duurder. Onderhoud: 1 geld lager.,1,3,test,§19.4
+WK-10-L,WK-10,links,Gemeenschappelijke productie,De pot bouwt elke tegel 2 geld goedkoper.,0,3,test,§19.4
+WK-10-M,WK-10,midden,Gereguleerde aanbesteding,Koop je een 2e tegel in de bouwstap? Betaal 2 geld aan de pot.,2,3,test,§19.4
+WK-10-R,WK-10,rechts,Beschermde concessies,Tegel van een ander activeren: betaal 1 geld aan de koper.,1,4,test,§19.4
+WK-11-L,WK-11,links,Menselijke arbeid voorop,Inname in laag 2 of 3: zet 1 P in voor een verdedigingswerk daar.,0,4,test,§19.4
+WK-11-M,WK-11,midden,Gereguleerde automatisering,Je 1e claim per generatie: 1 geld extra voor jou en voor de pot.,2,2,test,§19.4
+WK-11-R,WK-11,rechts,Volledige robotisering,Elke claim: 3 geld extra. Laag 2 en 3: elk 2 kaarten Uitgeputte sector erbij.,0,4,test,§19.4

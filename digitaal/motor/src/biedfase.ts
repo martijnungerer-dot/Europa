@@ -11,7 +11,7 @@ import { activeringsprijs, betaalActivering, draaiOm, koopeffect, tapbaar, verbr
 import { gebruikPTegel, isPTegel, weigerPTegel } from "./ptegels.ts";
 import type { Bod, Conversie, MogelijkeZet, Scheepstype, Schip, Tegelgebruik, Tussenstop, Tweelingplaats, Vloot, Werkplaats, Zet } from "./staat.ts";
 import { KORTING_VANAF, Regelfout, type Tafel } from "./tafel.ts";
-import { arbeid, kolonistprijs, missietoeslag, techniekprijs, tegelprijs, technischeT, wetNaActivering, wetNaBijdrage, wetNaTechniek } from "./wetten.ts";
+import { arbeid, beginHerstemming, herstembaar, kolonistprijs, missietoeslag, techniekprijs, tegelprijs, technischeT, wetNaActivering, wetNaBijdrage, wetNaTechniek } from "./wetten.ts";
 import { alleSchepen, eigenSchepen, ficheVan, legFiche, LEVELDREMPEL, som as voordeel, subactierecht, VERDEDIGINGSWERK, voorraad, type Techniek } from "./techniek.ts";
 
 type Beurtzet = Exclude<Zet, { soort: "antwoord" }>;
@@ -133,6 +133,8 @@ const KOERIER = "koeriersdienst";
 const PROWESS = "technological-prowess";
 const HERSTRUCTURERING = "herstructurering";
 const HOOGSTE_LEVEL = 4;
+/** Huis Sarra kan pas vanaf deze generatie opnieuw laten stemmen (§4). */
+const HERSTEMMING_VANAF = 3;
 const CONVERSIES = Object.keys(KOERSEN) as Conversie[];
 const RUILEN = [1, 2, 3].flatMap((aantal) => meervoud(CONVERSIES, aantal));
 
@@ -1117,6 +1119,24 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     kandidaten: incentivezetten,
     weiger: (tafel, zet) => weigerIncentive(tafel, zet),
     voer: (tafel, zet) => plaatsIncentive(tafel, zet),
+  },
+
+  /** Het eenmalige effect van Huis Sarra (§4, §19.2). */
+  herstemming: {
+    paragraaf: "§19",
+    kost: () => null,
+    kandidaten: (tafel, speler) => (tafel.bordOver(speler, "herstemming") ? tafel.staat.wetten.aangenomen.map(({ wet }) => ({ soort: "herstemming", speler, wet })) : []),
+    weiger(tafel, { speler, wet }) {
+      const { generatie, wetten } = tafel.staat;
+      if (!tafel.bordOver(speler, "herstemming")) return "Je familiebord geeft geen herstemming, of je hebt haar al gebruikt";
+      if (generatie < HERSTEMMING_VANAF) return `Dit kan vanaf generatie ${HERSTEMMING_VANAF}`;
+      if (!wetten.aangenomen.some((w) => w.wet === wet)) return "Deze wet geldt niet";
+      return herstembaar(tafel).includes(wet) ? null : "Over deze wet is er deze generatie al een herstemming";
+    },
+    voer(tafel, { speler, wet }) {
+      tafel.gebruikBord(speler);
+      beginHerstemming(tafel, speler, wet);
+    },
   },
 
   /** Het koloniale arbeidsstatuut, wet 5 midden en rechts. */

@@ -41,7 +41,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 | Personages die op het bord blijven liggen: Kaan, Mei, Amara, Noor en Livia, met de blokjes en de beloningen | §14 |
 | Koopeffecten van 55 van de 56 personages, met kaarten die je omdraait (eenmalig of 1× per ronde), en de drie werkplaatsen: Koeriersdienst, Vashti Fabriek en Tinkerwerkplaats | §14, Bijlage C |
 | Tegels gebruiken: alle P-tegels, de Academie en de Getijdencentrale (voor geld), het Diplomatiek Kantoor en de Inlichtingendienst (voor invloed), upgrades, technologiefiches, enginekaarten en de technische subacties; de ability van de Denktank | §7, §9, §10 |
-| Alle 24 invloedskaarten: 2 uit 4 kiezen, trekken, de handlimiet, inleveren als middel, en de 33 effecten, ook buiten je eigen beurt | §5, §14 |
+| Alle 24 invloedskaarten: 2 uit 4 kiezen, trekken, de handlimiet, inleveren als middel, en de 35 effecten, ook buiten je eigen beurt | §5, §14 |
 | Basis abilities van alle vijf facties, en al hun acties | §7 |
 | Eenmalige effecten van de vijf familieborden | §4 |
 | Gewone en ultieme Incentives plaatsen, vervullen en in stap 9 weghalen, met het open factiebod van 5 | §14 |
@@ -55,7 +55,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 | Gevechten: schade verdelen, terugtrekken, cascade, doorbraak, herstel | §11 |
 | Claims, inname, bezetting en de bonussen van laag 3; het familiefiche; Safe Havens met extra hoofdactie, die blijven liggen, en de ruil die op elke Safe Haven mag | §11, §12 |
 | Prospecteerders (ability en Verkenningsmissie), Deep Space Integratie, startschip en snelheid van Huis Marek | §4, §7, §11 |
-| Wetten: de agenda, de gesloten stemming met VP, en het effect van alle 33 varianten; Juridisch Vetorecht, Agendazetter en het familiebord van Huis Sarra | §19, Bijlage A en B |
+| Wetten: een van drie kiezen uit de gesloten stapel, de wet op de tijdlijn, de gesloten stemming aan het einde van de ronde met VP en geld voor de pot, en het effect van alle 33 varianten; opnieuw stemmen en een wet weghalen; Juridisch Vetorecht, Agendazetter en het familiebord van Huis Sarra | §14, §19, Bijlage A en B |
 | Eindtelling en gelijkspel | §2 |
 | Ongedaan maken binnen de beurt, opslaan en terugspelen | besluit K3b |
 

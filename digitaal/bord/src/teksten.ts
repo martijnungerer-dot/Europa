@@ -1,13 +1,13 @@
 import { MARKTPRIJS, PUBLIEKE_WERKEN as W, SPECULATIEPRIJS } from "../../motor/src/biedfase.ts";
-import { BELONINGEN } from "../../motor/src/facties.ts";
+import { BELONINGEN, weggeefbaar } from "../../motor/src/facties.ts";
 import { laagVan } from "../../motor/src/grid.ts";
 import { GELD_PER_INVLOED, isKlaarlegger } from "../../motor/src/invloedskaarten.ts";
 import type { Conversie, Familie, Gebeurtenis, Handelswaar, Incentive, Incentivedoel, Keuze, Schip, Staat, Tegelgebruik, Tussenstop, Vloot, Werkplaats, Zet } from "../../motor/src/index.ts";
 import type { Inhoud } from "../../motor/src/inhoud.ts";
-import { WETTEN, wetkaart } from "../../motor/src/wetkaarten.ts";
+import { isWet, WETTEN, wetkaart } from "../../motor/src/wetkaarten.ts";
 
 /** Wat het scherm nodig heeft van de staat om namen te maken; ook het zicht van één speler past. */
-export type Stand = Pick<Staat, "vloten" | "grid" | "incentives" | "missie" | "wetten" | "beurt" | "vraag"> & Partial<Pick<Staat, "tegels">> & { families: Record<string, Pick<Familie, "werf">> };
+export type Stand = Pick<Staat, "vloten" | "grid" | "incentives" | "missie" | "beurt" | "vraag"> & { wetten: Pick<Staat["wetten"], "stemming" | "aangenomen"> } & Partial<Pick<Staat, "tegels">> & { families: Record<string, Pick<Familie, "werf">> };
 
 export const SPOORNAAM = { G: "Geld", T: "Technologie", D: "Deep Space", I: "Invloed" } as const;
 const SPOORZIN = { G: "Geldspoor", T: "Technologiespoor", D: "Deep Space-spoor", I: "Invloedspoor" } as const;
@@ -205,6 +205,8 @@ export function zettekst(inhoud: Inhoud, stand: Stand, zet: Zet): string {
     }
     case "publieke-werken":
       return `Publieke Werken: ${W.P} P voor ${W.vp} VP, ${W.materialen} materialen en ${W.onderhoud} geld minder onderhoud`;
+    case "herstemming":
+      return `Laat de tafel opnieuw stemmen over ${wetkaart(zet.wet).naam}, met je familiebord`;
     case "arbeid":
       return "Koloniaal arbeidsstatuut: 1 tijdelijke populatie erbij";
     case "afluisteren":
@@ -284,12 +286,9 @@ export const actienaam = (id: string): string =>
     .flatMap((b) => [...b.vast, ...Object.values(b.keuze?.uit ?? {})])
     .find((o) => o.actie === id)!.tekst;
 
-/** De tekst van een factiebeloning die je kunt kiezen. */
-const beloning = (sleutel: string) =>
-  Object.values(BELONINGEN)
-    .flat()
-    .map((b) => b.keuze?.uit[sleutel]?.tekst)
-    .find((tekst) => tekst !== undefined);
+/** De tekst van een beloning van deze factie, die je kunt kiezen of weggeven. */
+const beloning = (factie: string | undefined, sleutel: string): string | undefined =>
+  factie && (weggeefbaar(factie)[sleutel] ?? BELONINGEN[factie]!.map((b) => b.keuze?.uit[sleutel]).find((x) => x !== undefined))?.tekst;
 
 export function keuzetekst(inhoud: Inhoud, stand: Stand, keuze: Keuze): string {
   return hoofdletter(keuzezin(inhoud, stand, keuze));
@@ -305,7 +304,7 @@ function keuzezin(inhoud: Inhoud, stand: Stand, keuze: Keuze): string {
   if ("metGeld" in keuze) return keuze.metGeld === 0 ? "niets met geld" : `${GELD_PER_INVLOED * keuze.metGeld} geld als ${keuze.metGeld} invloed`;
   if ("legitimiteit" in keuze) return keuze.legitimiteit === 0 ? "geen legitimiteit" : `${keuze.legitimiteit} legitimiteit`;
   if ("variant" in keuze) {
-    const { naam, tekst } = wetkaart(stand.wetten.agenda[0]!).varianten[keuze.variant];
+    const { naam, tekst } = wetkaart(stand.wetten.stemming!.wet).varianten[keuze.variant];
     return `${naam}: ${tekst}`;
   }
   if ("materialen" in keuze) return keuze.materialen === 0 ? "niets inleggen" : `${keuze.materialen} ${keuze.materialen === 1 ? "materiaal" : "materialen"} inleggen`;
@@ -348,7 +347,7 @@ function woordkeuze(inhoud: Inhoud, stand: Stand, keuze: string): string {
   const incentive = stand.incentives.find((i) => i.id === keuze);
   if (incentive) return openIncentive(inhoud, stand, incentive);
   // Bij het Technisch Gilde kies je een paar acties tegelijk.
-  return opsomming(keuze.split(" + ").map((deel) => beloning(deel) ?? deel));
+  return opsomming(keuze.split(" + ").map((deel) => beloning(stand.vraag?.factie, deel) ?? deel));
 }
 
 export const doelplek = (doel: Incentivedoel): string =>
@@ -373,6 +372,8 @@ export function plekken(inhoud: Inhoud, zet: Zet): string[] {
       return ["missie"];
     case "publieke-werken":
       return ["publieke-werken"];
+    case "herstemming":
+      return [`wet:${zet.wet}`, "huis"];
     case "arbeid":
       return ["wet:WK-05"];
     case "afluisteren":
@@ -420,9 +421,14 @@ export function plekken(inhoud: Inhoud, zet: Zet): string[] {
   }
 }
 
-/** De events van deze generatie die al van de tijdlijn af zijn, in volgorde. Die blijven afgevinkt op het bord staan. */
+/** De naam van een event of een wet op de tijdlijn. */
+export const tijdlijnnaam = (inhoud: Inhoud, kaart: string): string => (isWet(kaart) ? wetkaart(kaart).naam : inhoud.events.get(kaart)!.naam);
+
+/** De events en de wet van deze generatie die al van de tijdlijn af zijn, in volgorde. Die blijven afgevinkt op het bord staan. */
 export function voorbijeEvents(inhoud: Inhoud, logboek: readonly Gebeurtenis[]): string[] {
   return logboek.slice(logboek.findLastIndex((g) => g.soort === "generatie") + 1).flatMap((g) => {
+    const wet = g.soort === "wet" && WETTEN.find((w) => g.tekst === `De tafel stemt over ${w.naam}`);
+    if (wet) return [wet.id];
     const event = g.soort === "event" && [...inhoud.events.values()].find((e) => g.tekst.startsWith(`${e.naam}: `));
     return event ? [event.id] : [];
   });

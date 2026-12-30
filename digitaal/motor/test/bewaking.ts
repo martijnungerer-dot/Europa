@@ -3,6 +3,7 @@ import { test } from "node:test";
 import { Partij } from "../src/partij.ts";
 import type { Staat } from "../src/staat.ts";
 import { VERDEDIGINGSWERK } from "../src/techniek.ts";
+import { isWet } from "../src/wetkaarten.ts";
 import { HALDEN, inhoud, leg, LINDQVIST, MAREK, motor, ORSINI, SARRA, vak, willekeurig } from "./hulp.ts";
 
 export const ALLE = [ORSINI, HALDEN, MAREK, LINDQVIST, SARRA];
@@ -91,6 +92,10 @@ export function bewaakt(s: Staat): void {
   const invloed = [...s.invloedstapel, ...s.invloedsafleg, ...Object.values(s.families).flatMap((f) => f.invloedskaarten)];
   for (const stap of s.stappen) if (stap.doe === "startkaarten") invloed.push(...stap.terug, ...Object.values(stap.kaarten).flat());
   assert.deepEqual(invloed.sort(), [...inhoud.invloedskaarten.keys()].flatMap((id) => [id, id]).sort(), "elke invloedskaart ligt op precies één plek");
+  const { stapel, aangenomen, stemming } = s.wetten;
+  // Een herstemming gaat over een wet die al geldt; elke andere wet ligt op één plek, of is uit het spel.
+  const wetten = [...stapel, ...aangenomen.map((w) => w.wet), ...s.tijdlijn.map((k) => k.kaart).filter(isWet), ...(stemming && !stemming.herstemming ? [stemming.wet] : [])];
+  assert.equal(new Set(wetten).size, wetten.length, "elke wet ligt op hooguit één plek");
   bewaakGrid(s);
   assert.deepEqual([...s.beurtvolgorde].sort(), Object.keys(s.families).sort());
   // Er is altijd precies één ding aan de hand: een beurt, een vraag of het einde. Eén optie mag alleen als er ook iets mag dat er niet bij staat.
