@@ -18,6 +18,57 @@ const anderen = (volgorde: string[], ik: string) => {
   return [...volgorde.slice(i + 1), ...volgorde.slice(0, i)];
 };
 
+/** De missiekaart met art, met de stand van het spel in het vak onderaan, in de stijl van de wetkaarten. */
+export function Missiekaart() {
+  const { zicht, spel, open } = useBlad();
+  const missie = inhoud.missies.find((m) => m.id === zicht.missie.id)!;
+  const vakjes = zicht.beurtvolgorde.length - 1; // §8
+  const vp = (i: number) => missie.vpPerPositie[i] ?? missie.vpPerPositie.at(-1)!;
+  return (
+    <button className="speelkaart missiekaart" style={achter(missie.id)} onClick={() => open("missie")} title="Openen om bij te dragen of een versneller te kopen">
+      {!achter(missie.id) && <span className="kaartnaam">{missie.naam}</span>}
+      <span className="missievoet">
+        <span className="kaartvak">
+          <b>Bijdragen</b>
+          <span className="bijdragen">
+            {Array.from({ length: vakjes }, (_, i) => {
+              const wie = zicht.missie.links[i];
+              return (
+                <span key={i} className={wie ? "vol" : ""} style={wie ? kleur(HUIS[wie]!.kleur) : undefined} title={wie ? `Bijgedragen door ${huis(inhoud, wie)}` : "Vrij bijdragevakje"}>
+                  <strong>{vp(i)} VP</strong>
+                  <small>{wie ? kort(wie) : <><i className="munt">{vp(i) * missie.prijsPerVp}</i></>}</small>
+                </span>
+              );
+            })}
+          </span>
+          <em>Barometer {zicht.missie.barometer} / {barometerdrempel(new Tafel(spel.staat, inhoud))}</em>
+        </span>
+        {missie.versnellers.map((v) => (
+          <span key={v.naam} className="kaartvak">
+            <b>{v.naam}</b>
+            <span>{v.effecttekst}</span>
+            <em><i className="munt">{v.prijs}</i> versneller</em>
+          </span>
+        ))}
+      </span>
+    </button>
+  );
+}
+
+/** Een wetkaart met art. Is de wet aangenomen, dan licht de gekozen variant op. */
+export function Wetkaart({ wet, variant, label }: { wet: string; variant?: number; label?: string }) {
+  const { open, zetten } = useBlad();
+  const kaart = wetkaart(wet);
+  const plaat = achter(wet);
+  return (
+    <button className={`speelkaart wetkaart ${kanHier(zetten).has(`wet:${wet}`) ? "kan" : ""}`} style={plaat} onClick={() => open(`wet:${wet}`)} title={variant === undefined ? kaart.naam : `${kaart.naam}: ${kaart.varianten[variant]!.naam}`}>
+      {!plaat && <span className="kaartnaam">{kaart.naam}</span>}
+      {label && <span className="kaartlabel">{label}</span>}
+      {variant !== undefined && <span className={`wetkeuze plek-${variant}`} />}
+    </button>
+  );
+}
+
 function Wetblad({ werken = false }: { werken?: boolean }) {
   return (
     <section className="inzicht wetblad" style={kleur("#6a4a9a")}>
@@ -28,7 +79,11 @@ function Wetblad({ werken = false }: { werken?: boolean }) {
 }
 
 /** Het uitvergrote blad van één tabje. */
-const Blad = ({ tab }: { tab: string }) => (tab === "wetten" ? <Wetblad /> : <Inzicht sleutel={tab} />);
+const Blad = ({ tab }: { tab: string }) => (tab === "wetten" ? <Wetblad /> : tab === "missie" ? <Missieblad /> : <Inzicht sleutel={tab} />);
+
+function Missieblad() {
+  return <Inzicht sleutel="missie"><Missiekaart /></Inzicht>;
+}
 
 /**
  * De donkere strook links (wens 30-12-2026): van boven naar beneden de missie, de wetten en de
@@ -86,6 +141,7 @@ export function Linkerstrook() {
       onClick={(e) => { if (e.target === e.currentTarget) { weg(); open("links"); } }}
     >
       <button className={`tab tab-missie kader glans ${kan.has("missie") ? "kan" : ""}`} title="" {...toon("missie")} onClick={() => { weg(); open("missie"); }}>
+        <span className="tabkaart" style={achter(missie.id)} />
         <span className="etiket">Missie</span>
         <b>{missie.naam}</b>
         <span className="barometer">{zicht.missie.barometer} / {barometerdrempel(new Tafel(spel.staat, inhoud))}</span>
@@ -99,6 +155,7 @@ export function Linkerstrook() {
       </button>
 
       <button className={`tab tab-wetten kader ${kanWet ? "kan" : ""}`} title="" {...toon("wetten")} onClick={() => { wijs("wetten"); zetVast(true); }}>
+        {(aangenomen.at(-1)?.wet ?? agenda[0]) && <span className="tabkaart" style={achter(aangenomen.at(-1)?.wet ?? agenda[0]!)} />}
         <span className="etiket">Wetten</span>
         <b>{aangenomen.length} aangenomen</b>
         {nu && <span className="stemming"><em>In stemming</em>{nu.naam}</span>}
@@ -132,7 +189,7 @@ export function Linksoverzicht({ sluit }: { sluit(): void }) {
       <div className="linksoverzicht" role="dialog" aria-label="De linkerkant van het bord" onClick={(e) => e.stopPropagation()}>
         <header><b>De linkerkant van het bord</b><button onClick={sluit} aria-label="Sluiten">✕</button></header>
         <div className="bladen">
-          <Inzicht sleutel="missie" />
+          <Missieblad />
           <Wetblad werken />
           {anderen(zicht.beurtvolgorde, spel.kijker).map((id) => <Inzicht key={id} sleutel={`familie:${id}`} />)}
         </div>
