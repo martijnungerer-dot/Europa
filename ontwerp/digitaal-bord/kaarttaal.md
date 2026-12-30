@@ -51,7 +51,7 @@ Symbolen staan hier als woord; [tap] is het tapsymbool. Een schuine streep schei
 | **Smokkelaarsloods** | Deze generatie: [tap] Eén vloot passeert één blokkade. | Je volgende gridactie: vloot +1 snelheid. |
 | **Bergingskapitein** | Deze generatie: +1 materiaal [tap] Na combat: per gesneuveld schip. | −1 materiaal |
 | **De Zwarte Kaper** | [tap] +2 aanval schip | Leg de bovenste laag 2-kaart op een leeg vakje in laag 2, met schip 4 aanval 3 verdediging. |
-| **Premiejager Onyx** | Deze generatie: Reserveer 1 ontwikkelingskaart van plek 4 t/m 9. Je koopt hem 2 geld goedkoper. | Leg de laatste Politicus of Magnaat af. |
+| **Premiejager Onyx** | Deze generatie: Reserveer 1 ontwikkelingskaart van de lijn. Je koopt hem 2 geld goedkoper. | Leg de laatste Politicus of Magnaat af. |
 | **Senator Voran** | +2 legitimiteit | Je volgende vloot die naar laag 2 of 3 gaat: 2 geld aan de pot. |
 | **Gezant Mira** | Deze generatie: Factieresolutie: kies een factie en plaats je marker 1 omhoog. | +1 invloed |
 | **Protocolchef** | [tap]: plaats in één biedactie 2 munten, op 2 facties. Betaal beide. | −2 geld |

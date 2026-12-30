@@ -189,11 +189,11 @@ const EFFECTEN: Record<string, Effect> = {
     },
   },
   "IE-onder-vier-ogen": {
-    tekst: "Reserveer 1 personage van plek 4 t/m 9. Koop je het deze generatie, dan betaal je 1 geld minder.",
+    tekst: "Reserveer 1 personage van de lijn. Koop je het deze generatie, dan betaal je 1 geld minder.",
     voer: (tafel, speler) => tafel.eerst({ doe: "reserveer", speler, korting: VIER_OGEN_KORTING }),
   },
   "IE-ongeluk-in-de-luchtsluis": {
-    tekst: "Betaal 3 geld aan de pot. Leg 1 personage van plek 4 t/m 9 op de aflegstapel, zonder verval.",
+    tekst: "Betaal 3 geld aan de pot. Leg 1 personage van de lijn op de aflegstapel, zonder verval.",
     weiger: (tafel, speler) => geld(tafel, speler, LUCHTSLUISPRIJS),
     voer(tafel, speler) {
       naarPot(tafel, speler, LUCHTSLUISPRIJS);
@@ -280,11 +280,11 @@ const EFFECTEN: Record<string, Effect> = {
     },
   },
   "IE-stoelendans": {
-    tekst: "Wissel de personages op plek 8 en 9. Nu valt het andere.",
+    tekst: "Wissel de personages op plek 5 en 6. Nu valt het andere.",
     moment: "verval",
     doelen: () => [undefined],
     voer({ staat }) {
-      [staat.lijn[7], staat.lijn[8]] = [staat.lijn[8]!, staat.lijn[7]!];
+      [staat.lijn[4], staat.lijn[5]] = [staat.lijn[5]!, staat.lijn[4]!];
     },
   },
   "IE-onderonsje": {
@@ -411,9 +411,16 @@ function speel(tafel: Tafel, speler: string, kaart: string, effect: string): voi
   tafel.meld("invloedskaart", `${tafel.huis(speler)} speelt ${naam}: ${tekst}`, speler);
 }
 
-/** De kaarten in de hand waar dit effect op staat, elke kaart één keer. */
+/** De kaarten in de hand zonder wat in deze beurt klaarligt: die kun je niet ook nog ruilen of op een ander moment spelen. */
+export function losseKaarten(tafel: Tafel, speler: string): string[] {
+  const hand = [...tafel.familie(speler).invloedskaarten];
+  if (tafel.staat.beurt?.speler === speler) for (const { kaart } of tafel.staat.beurt.klaar) hand.splice(hand.indexOf(kaart), 1);
+  return hand;
+}
+
+/** De losse kaarten waar dit effect op staat, elke kaart één keer. */
 const metEffect = (tafel: Tafel, speler: string, effect: string) =>
-  effectVan(tafel, effect) === null ? [] : [...new Set(tafel.familie(speler).invloedskaarten)].filter((id) => {
+  effectVan(tafel, effect) === null ? [] : [...new Set(losseKaarten(tafel, speler))].filter((id) => {
     const { bord, grid } = tafel.inhoud.invloedskaarten.get(id)!;
     return bord === effect || grid === effect;
   });
@@ -565,7 +572,7 @@ function speelkeuzes(tafel: Tafel, moment: Moment, speler: string): Speelkeuze[]
 
 const MOMENTVRAAG: Record<Moment, string> = {
   beurtvolgorde: "Speel je een invloedskaart nu iedereen een plek heeft?",
-  verval: "Speel je een invloedskaart voordat het personage op plek 9 valt?",
+  verval: "Speel je een invloedskaart voordat het personage op plek 6 valt?",
   onthuld: "Speel je een invloedskaart nu de biedingen open liggen?",
   rangorde: "Speel je een invloedskaart voordat iemand een beloning kiest?",
   aangewezen: "Speel je een invloedskaart voordat de aangewezen tegels onderlopen?",
@@ -747,7 +754,7 @@ export const INVLOEDSTAPPEN: { [D in Invloedstap]: Afhandeling<StapVan<D>> } = {
     },
   },
   luchtsluis: {
-    voer: (tafel, { speler }) => ({ speler, tekst: "Welk personage gaat zonder verval naar de aflegstapel?", opties: tafel.staat.lijn.slice(3) }),
+    voer: (tafel, { speler }) => ({ speler, tekst: "Welk personage gaat zonder verval naar de aflegstapel?", opties: tafel.staat.lijn }),
     antwoord(tafel, { speler }, keuze) {
       const s = tafel.staat;
       s.lijn = s.lijn.filter((k) => k !== keuze);

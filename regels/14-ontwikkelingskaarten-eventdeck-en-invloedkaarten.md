@@ -2,26 +2,25 @@
 
 **Ontwikkelingskaarten**
 
-Ontwikkelingskaarten zijn personen die normaal één generatie impact hebben. Zij liggen op een schuivende lijn van 9 open kaarten; kopen of afkopen is een open actie. Expliciete blijvende effecten blijven bestaan zoals de kaart vermeldt. Personen mogen regels doorbreken, evenals expliciet ontworpen invloedskaarten. Personen en de Kolonistenraad zijn naast de vaste basis de P-bronnen.
+Ontwikkelingskaarten zijn personen die normaal één generatie impact hebben. Zij liggen op een schuivende lijn van 6 open kaarten; kopen of afkopen is een open actie. Expliciete blijvende effecten blijven bestaan zoals de kaart vermeldt. Personen mogen regels doorbreken, evenals expliciet ontworpen invloedskaarten. Personen en de Kolonistenraad zijn naast de vaste basis de P-bronnen.
 
 **De ontwikkelingslijn**
 
 GEWIJZIGD (24-12-2026), Martijn via chat — TESTBASELINE. *De losse rij van 9 kaarten, die elke generatie werd vervangen, is nu een schuivende lijn, net als de tijdlijn.* De tijdlijn vertelt de grote gebeurtenissen die de hele kolonie raken; de ontwikkelingslijn is de sterrencast: kleine, persoonlijke gebeurtenissen.
 
-Er liggen altijd 9 personages open op een rij. Nieuwe kaarten komen op plek 1 en schuiven naar plek 9.
+GEWIJZIGD (30-12-2026, Martijn via chat) — TESTBASELINE. *Was: 9 kaarten, waarvan je plek 1 t/m 3 alleen mocht bekijken, met korting op plek 8 en 9.* Er liggen altijd 6 personages open op een rij, en ze zijn alle 6 te koop. Nieuwe kaarten komen op plek 1 en schuiven naar plek 6.
 
 | **Plek** | **Wat kun je ermee?** |
 |---|---|
-| 1 t/m 3 | Alleen bekijken: niet kopen, afkopen of reserveren |
-| 4 t/m 7 | Kopen, afkopen of reserveren voor de normale prijs |
-| 8 en 9 | Kopen met 1 geld korting; afkopen en reserveren voor de normale prijs |
-| Na plek 9 | Het personage valt: zijn verval gebeurt |
+| 1 t/m 3 | Kopen, afkopen of reserveren voor de normale prijs |
+| 4 t/m 6 | Kopen met 1 geld korting; afkopen en reserveren voor de normale prijs |
+| Na plek 6 | Het personage valt: zijn verval gebeurt |
 
-- **Einde van elke ronde:** na de tijdlijn valt de kaart op plek 9 en doet zijn verval. Daarna schuift alles op en komt er een nieuwe kaart op plek 1. Er valt dus elke ronde precies één personage; wegkopen bepaalt alleen wie. De volledige volgorde staat in §5.
+- **Einde van elke ronde:** na de tijdlijn valt de kaart op plek 6 en doet zijn verval. Daarna schuift alles op en komt er een nieuwe kaart op plek 1. Er valt dus elke ronde precies één personage; wegkopen bepaalt alleen wie. De volledige volgorde staat in §5.
 - **Kopen, afkopen of reserveren:** de kaarten erachter (op de lagere plekken) schuiven direct door en op plek 1 komt een nieuwe kaart. De lijn is altijd vol.
-- **Extra kaart** (bijvoorbeeld een non-kaart, §11): die komt op plek 1. Alles schuift op en de kaart op plek 9 valt meteen, met verval.
+- **Extra kaart** (bijvoorbeeld een non-kaart, §11): die komt op plek 1. Alles schuift op en de kaart op plek 6 valt meteen, met verval.
 - **Tussen generaties** blijft de lijn liggen. Er wordt niets in één keer opgeruimd.
-- **De korting** op plek 8 en 9 geldt alleen voor een koopprijs in geld. Wie een kaart reserveert, haalt hem van de lijn en krijgt later alleen de korting van de reservering.
+- **De korting** op plek 4 t/m 6 geldt alleen voor een koopprijs in geld. Wie een kaart reserveert, haalt hem van de lijn en krijgt later alleen de korting van de reservering.
 
 **Kaartanatomie**
 
@@ -55,7 +54,7 @@ Er liggen altijd 9 personages open op een rij. Nieuwe kaarten komen op plek 1 en
 
 - **Gating werkt asymmetrisch:** een kaart met een spoorvoorwaarde die je niet haalt kun je niet kopen, maar wél afkopen — denial blijft altijd beschikbaar.
 
-- **Reserveren (generieke definitie):** de kaart (van plek 4 t/m 9) gaat opzij bij de speler met een marker en de lijn schuift direct door. Alleen de reserverende speler mag de kaart deze generatie nog kopen, tegen de vermelde korting. Een gereserveerde kaart ligt niet op de lijn en triggert dus géén vervaleffect — arresteren is daarmee de derde manier om een dreiging te neutraliseren. Niet-gekochte reserveringen verlopen aan het einde van de generatie zonder verval.
+- **Reserveren (generieke definitie):** een kaart van de lijn gaat opzij bij de speler met een marker en de lijn schuift direct door. Alleen de reserverende speler mag de kaart deze generatie nog kopen, tegen de vermelde korting. Een gereserveerde kaart ligt niet op de lijn en triggert dus géén vervaleffect — arresteren is daarmee de derde manier om een dreiging te neutraliseren. Niet-gekochte reserveringen verlopen aan het einde van de generatie zonder verval.
 
 - **Gezamenlijk afkopen** is bewust géén basisregel (Europa vermijdt expliciete onderhandelmechanieken); het kan later als Europa-wet worden geïntroduceerd via de Kolonistenraad of een Politicus-kaart.
 
@@ -86,7 +85,7 @@ Elke kaart op de lijn kent drie uitkomsten: **gekocht** (de koper krijgt het eff
 - **Bij een keuze** kiest de bezochte familie. Zij mag niets kiezen wat zij niet kan betalen; kan zij geen van beide betalen, dan geeft zij het geld dat zij heeft.
 - **Intrekken.** Trekt een personage bij je in, dan betaal je vanaf het einde van de volgende ronde elke ronde 1 geld. Dat gaat vanzelf en kost geen actie. Hij blijft tot je hem met een hoofdactie wegstuurt of tot zijn kaart wordt opgeruimd. Er kunnen er meer tegelijk bij je zijn; elk personage wegsturen kost een eigen hoofdactie. Dat staat ook op de kaart.
 - **Doorsturen** (Verstekelingen en Handelsraad-lid). Je geeft de kaart door naar links (GEWIJZIGD 27-12-2026; de Verstekelingen gingen in beurtvolgorde, het Handelsraad-lid naar een familie naar keuze). Bij de Verstekelingen geldt: elke familie krijgt ze hooguit één keer aangeboden en betaalt 1 geld minder dan de vorige: 5, 4, 3, 2 (bij vijf families daarna 1). Vallen ze in ronde 5, dan komt de tijdelijke P in statusfase stap 9, na de reset. Het Handelsraad-lid gaat hooguit één keer rond: heeft iedereen hem gehad, dan houdt de laatste familie hem.
-- **Premiejager Onyx** raakt de Politicus of Magnaat op de hoogste plek van de lijn. Die kaart gaat naar de aflegstapel zonder verval, daarna wordt de lijn aangevuld tot 9. Ligt er geen, dan mist Onyx.
+- **Premiejager Onyx** raakt de Politicus of Magnaat op de hoogste plek van de lijn. Die kaart gaat naar de aflegstapel zonder verval, daarna wordt de lijn aangevuld tot 6. Ligt er geen, dan mist Onyx.
 - **Rechter Sebe** gekocht: alle rood verval slaat jouw familie deze generatie over, ook bij doorsturen; het zoekt de volgende familie op dat spoor. Groen verval komt gewoon bij je langs. Personages die al bij je waren ingetrokken, blijven. GEWIJZIGD (27-12-2026): was "alle ratten". Consul Baret, Kesh en Baas komen dus nu wel langs, en de Pioniersfamilie, Rhea en de Ceremoniemeester niet meer. De Zwarte Kaper bezoekt geen familie en valt hier dus buiten.
 - **Laatste ronde van het spel:** een verval dat pas na het spel zou werken, mist.
 
@@ -273,6 +272,7 @@ Uitwerking per kaart (van Claude, TESTBASELINE):
 - **Het laatste woord:** je wisselt van plaats met de familie naast je. Wie al vooraan of achteraan staat, kan maar één kant op.
 - **Herstemming:** betaal 2 invloed in je eigen beurt in de biedfase en wijs een geldende wet aan. De tafel stemt aan het einde van deze ronde opnieuw (§19.2). Je speelt hem niet als er over elke geldende wet deze generatie al een herstemming is begonnen.
 - **Reserveschip** en **Verdedigingsplatform:** nieuwe schepen en verdedigingswerken komen van Europa, de Dokring of een Safe Haven, nooit zomaar op een hemellichaam (Martijn, 28-12-2026). Voor Verdedigingsplatform heb je Railgun-sloten niet nodig (§11).
+- **Afgesneden vluchtroute:** krijgt in die gevechtsronde niemand schade, dan gaat de aanvaller toch terug (§11, Niemand raakt iemand). De kaart houdt hem alleen vast als hij zelf wil terugtrekken, of moet omdat hij geen schip doodde (TOEGEVOEGD 30-12-2026, Martijn via chat).
 - **Nieuwe Grens:** het maximum van de laag geldt. Een non-kaart die je zo trekt, heeft geen effect. De vloot van niemand claimt de nieuwe kaart.
 
 ## Bestaande effecten om te herontwerpen

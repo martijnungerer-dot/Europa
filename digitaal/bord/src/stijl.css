@@ -116,21 +116,19 @@ i, em { font-style: normal; }
 .pot { flex: none; height: 100%; padding: 0 12px; border-radius: 8px; border: 2px solid #b3891d; background: var(--goud); color: #4a3504; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .65), 0 0 14px rgba(240, 200, 110, .35); font-family: "Barlow Semi Condensed"; } .pot small { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #7d6110; } .pot b { font-size: 18px; font-weight: 800; }
 .ijs { color: #a9def5; } .violet { color: #cdb8f2; } .groen.kop { color: #a7f3d0; background: none; }
 .markt { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-.lijn { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, .5fr)) repeat(6, minmax(0, 1fr)); gap: 8px; border-radius: 12px; background: radial-gradient(ellipse at 50% 55%, rgba(120, 205, 240, .34), rgba(120, 205, 240, .14) 80%); box-shadow: 0 0 26px 12px rgba(110, 195, 235, .2); }
+.lijn { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; border-radius: 12px; background: radial-gradient(ellipse at 50% 55%, rgba(120, 205, 240, .34), rgba(120, 205, 240, .14) 80%); box-shadow: 0 0 26px 12px rgba(110, 195, 235, .2); }
 .kleurkader { border-color: color-mix(in srgb, var(--k) 62%, #f6dca8); box-shadow: 0 0 0 1px #171008, inset 0 0 0 1px color-mix(in srgb, var(--k) 70%, transparent), 0 5px 14px rgba(0, 0, 0, .55), 0 0 16px color-mix(in srgb, var(--k) 55%, transparent); }
 .kaart { position: relative; min-height: 0; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; transition: transform .16s; }
-.kijk { margin: 26px 0; border-radius: 8px; filter: saturate(.75) brightness(.82); }
 .sfeer-G { background: radial-gradient(circle at 64% 26%, #f5d276 0%, #8a641b 40%, #1d3540 78%, #0c1a22 100%); }
 .sfeer-T { background: radial-gradient(circle at 68% 28%, #63d7ec 0%, #1d6a8c 42%, #0e3446 78%, #071922 100%); }
 .sfeer-D { background: radial-gradient(circle at 60% 24%, #8aa2ff 0%, #34408a 42%, #131c3d 80%, #090d1f 100%); }
 .sfeer-I { background: radial-gradient(circle at 62% 28%, #ee9ac1 0%, #86365e 42%, #2e1529 80%, #140a14 100%); }
 .sfeer-P { background: radial-gradient(circle at 55% 26%, #94e2a2 0%, #2d6a4f 44%, #10322b 82%, #071916 100%); }
 .kaartkop, .factiekop { position: relative; background: linear-gradient(90deg, color-mix(in srgb, var(--k) 88%, #000) 0%, color-mix(in srgb, var(--k) 42%, #0a121a) 48%, rgba(10, 18, 26, .92) 100%); color: #f6f9fb; border-bottom: 1px solid var(--koper-rand); text-shadow: 0 1px 2px rgba(0, 0, 0, .7); }
-.kaartkop { display: flex; align-items: center; gap: 5px; min-height: 42px; padding: 4px 8px; } .kijk .kaartkop { min-height: 0; padding: 4px 7px; } .kaartkop s { font-size: 12px; opacity: .7; }
+.kaartkop { display: flex; align-items: center; gap: 5px; min-height: 42px; padding: 4px 8px; } .kaartkop s { font-size: 12px; opacity: .7; }
 .kaartkop .naam { flex: 1; min-width: 0; font-size: 14px; line-height: 16px; font-weight: 700; overflow-wrap: anywhere; hyphens: auto; }
 .kaartkop .munt { flex: none; min-width: 23px; height: 23px; border-radius: 12px; font-size: 13px; text-shadow: none; }
 .kaartvoet { position: relative; padding: 6px 8px; background: color-mix(in srgb, var(--k) 46%, rgba(7, 13, 19, .92)); border-top: 1px solid color-mix(in srgb, var(--k) 62%, #f6dca8); font: 600 12.5px/16px Barlow, sans-serif; color: #dbe4ea; }
-.kijk .kaartvoet { padding: 4px 6px; white-space: normal; overflow-wrap: anywhere; hyphens: auto; } .kijk .kaartvoet b { display: block; font: 700 12px/14px "Barlow Semi Condensed"; color: var(--tekst); }
 .onder-de-koepel { position: relative; flex: 1.95; min-height: 0; display: flex; flex-direction: column; gap: 14px; padding-top: 4px; }
 .koepel { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .facties { position: relative; flex: none; height: 104px; display: flex; flex-direction: column; } .facties .kop, .infra .kop { margin-bottom: 5px; }

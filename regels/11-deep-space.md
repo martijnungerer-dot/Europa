@@ -227,7 +227,7 @@ TESTBASELINE (15-12-2026) — De kaarten staan in `data/hemellichamen.csv`; onde
 | **Laag 2** | 20 | 14 (11 met 1 VP) | 4 | 2 |
 | **Laag 3** | 12 | 6 (5 met 3 VP) | 2 | 4 |
 
-Non-kaarten voegen een ontwikkelingskaart toe aan de ontwikkelingslijn of een event aan de tijdlijn, of zijn blanco. Een ontwikkelingskaart van een non-kaart komt op plek 1; de kaart op plek 9 valt dan meteen, met verval (§14, GEWIJZIGD 24-12-2026). Een event van een non-kaart komt direct achter de actieve eventkaart. Na een non-kaart blijft het vakje leeg en wordt er niet opnieuw getrokken; de vloot gaat meteen door naar een vakje ernaast (zie Snelheid en bewegen, Non-kaart getrokken). Het aandeel Safe Havens volgt uit het streefdoel van driekwart keer per generatie: met ongeveer 19 ontdekkingen per partij geeft deze samenstelling 0,73 per generatie.
+Non-kaarten voegen een ontwikkelingskaart toe aan de ontwikkelingslijn of een event aan de tijdlijn, of zijn blanco. Een ontwikkelingskaart van een non-kaart komt op plek 1; de kaart op plek 6 valt dan meteen, met verval (§14, GEWIJZIGD 30-12-2026). Een event van een non-kaart komt direct achter de actieve eventkaart. Na een non-kaart blijft het vakje leeg en wordt er niet opnieuw getrokken; de vloot gaat meteen door naar een vakje ernaast (zie Snelheid en bewegen, Non-kaart getrokken). Het aandeel Safe Havens volgt uit het streefdoel van driekwart keer per generatie: met ongeveer 19 ontdekkingen per partij geeft deze samenstelling 0,73 per generatie.
 
 - **Lege stapel:** wie zou moeten ontdekken, trekt niets, dus een vloot kan in die laag niet meer op een leeg vakje eindigen. Er wordt niet geschud.
 - **"Trek 2, kies 1"** (zoals Verkenner Solveig en het Diepteboorstation): de niet-gekozen kaart gaat onder de stapel.

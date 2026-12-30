@@ -2,6 +2,13 @@
 
 Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovenaan. Voorstellen die nog niet zijn bevestigd staan onder "Openstaande voorstellen".
 
+## 2026-12-30
+
+- **De ontwikkelingslijn heeft 6 kaarten in plaats van 9 (TESTBASELINE).** Ze zijn alle 6 te koop; plekken om alleen te bekijken zijn er niet meer. De 3 kaarten die het eerst vallen (plek 4, 5 en 6) kosten 1 geld minder. Er valt nog steeds elke ronde één kaart. Besluit van Martijn via chat. Vervangt de plekken uit het besluit van 24-12-2026. Verwerkt in §5, §6, §7, §9, §11, §14, Bijlage A, B en C en `data/`.
+- **Kaarten aangepast aan de kortere lijn.** Wervingsgolf en Stoelendans gaan over plek 5 en 6. Rekruteringscentrum, Headhunter, Onyx, Onder vier ogen, Ongeluk in de luchtsluis en Technological Prowess mogen elke kaart van de lijn kiezen. Volgt uit het besluit hierboven.
+- **Afgesneden vluchtroute houdt een gevecht zonder schade niet gaande (TESTBASELINE).** Krijgt niemand schade, dan gaat de aanvaller terug, ook als de kaart is gespeeld. Voorstel van Claude, bevestigd door Martijn via chat. Verwerkt in §14; de motor deed dit al.
+- **Predictive Analysis (Datacentrum) geeft ook korting op plek 1 t/m 3 (TESTBASELINE).** "Personages op plek 1 t/m 3 van de ontwikkelingslijn kosten jou ook 1 geld minder." De oude tekst (plek 3 mogen kopen) deed niets meer nu alle 6 kaarten te koop zijn. Voorstel van Claude, gekozen door Martijn op de keuzepagina. Verwerkt in Bijlage A en `data/infrastructuur.csv`.
+
 ## 2026-12-29
 
 - **Wetten op de tijdlijn (TESTBASELINE).** De winnaar van de Kolonistenraad trekt drie wetten van een gesloten stapel, kiest er één en schudt de andere terug. De gekozen wet ligt in de volgende generatie open tussen vier eventkaarten. De tafel stemt aan het einde van de ronde waarin zij actief is, de pot krijgt eenmalig 2 tot 6 geld en de wet geldt direct. Wint niemand de Kolonistenraad, dan komt er geen wet. Het idee is van Martijn via chat; plek, ingang en potgeld zijn voorstellen van Claude, gekozen door Martijn op de keuzepagina. Vervangt van 27 en 28-12-2026: vijf wetten op een open rij, elke generatie een stemming, en stemmen in statusfase stap 7c. Verwerkt in §2, §4, §5, §6, §7, §12, §14, §18, §19 en `data/`.
@@ -204,7 +211,7 @@ Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovena
 
 ## Openstaande voorstellen
 
-- Geen.
+Geen.
 
 ## Eerdere besluiten
 
