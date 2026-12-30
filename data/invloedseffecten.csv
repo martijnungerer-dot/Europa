@@ -8,8 +8,10 @@ IE-doorgestreepte-rekening,Doorgestreepte rekening,bord,gewoon,Als je een person
 IE-dubbele-bijdrage,Dubbele bijdrage,bord,topeffect,Als je links bijdraagt aan de missie,G ≥ 6 of een Magnaat in je huis,Vul meteen ook het volgende linkervakje. Betaal beide.,test
 IE-extra-zitting,Extra zitting,bord,topeffect,Je eigen beurt,een Politicus van 6 geld of meer in je huis,Lever 2 legitimiteit in. Doe een extra hoofdactie.,test
 IE-geleende-pas,Geleende pas,bord,gewoon,Als je de ability wilt gebruiken,—,"Gebruik één keer de basis ability van een factie naar keuze, ook als je daar niet in de top 3 staat. Niet de Kolonistenraad.",test
+IE-herstemming,Herstemming,bord,gewoon,Je eigen beurt in de biedfase,—,Betaal 2 invloed. Wijs een geldende wet aan: de tafel stemt er aan het einde van deze ronde opnieuw over.,test
 IE-het-laatste-woord,Het laatste woord,bord,gewoon,"Beurtvolgorde, nadat iedereen een plek heeft gekozen",—,"Schuif je marker 1 plaats naar links of naar rechts, als dat kan. Je wisselt met wie daar staat.",test
 IE-motie-van-orde,Motie van orde,bord,gewoon,"Wetstemming, na het onthullen van de inzetten",—,"De variant waarop jij stemt, krijgt 2 stemkracht extra.",test
+IE-nietig-verklaard,Nietig verklaard,bord,topeffect,Je eigen beurt in de biedfase,I ≥ 6 en een Politicus in je huis,Lever 2 legitimiteit in. Haal een geldende wet weg.,test
 IE-nog-een-keer,Nog een keer,bord,topeffect,Na je hoofdactie op een tegel,een Ingenieur in je huis,"Gebruik je tegel van level 1, 2 of 3 meteen opnieuw. Betaal opnieuw.",test
 IE-noodherstel,Noodherstel,bord,gewoon,Je eigen beurt in de biedfase,—,"Betaal 2 geld aan de pot. Herstel 1 ondergelopen tegel, van elk level.",test
 IE-noodpomp,Noodpomp,bord,gewoon,"Noodprotocol, na het aanwijzen van de tegels",—,Bescherm 1 aangewezen tegel zonder te betalen. Er wordt geen andere tegel voor aangewezen.,test

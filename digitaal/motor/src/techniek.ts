@@ -19,7 +19,7 @@ export interface Doorlopend {
   laag3Bonus?: number;
   werfkorting?: number;
   afkoopkorting?: number;
-  /** TESTAANNAME: 1 geld korting op plek 1 t/m 3 van de ontwikkelingslijn (README, vraag 81). */
+  /** 1 geld korting op plek 1 t/m 3 van de ontwikkelingslijn (Bijlage A). */
   lijnkorting?: number;
   naWinst?: number;
   mandaat?: number;

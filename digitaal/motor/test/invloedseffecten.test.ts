@@ -53,7 +53,7 @@ function tot(s: Staat, soort: string, moment?: string): Staat {
 }
 const bied = (s: Staat, speler: string, factie: string, munt: Munt) => void f(s, speler).biedingen.push({ factie: `FA-${factie}`, munt });
 
-test("de motor kent de tekst en de voorwaarde van alle 33 effecten", () => {
+test("de motor kent de tekst en de voorwaarde van alle 35 effecten", () => {
   const t = new Tafel(tafel(), inhoud);
   assert.deepEqual([...inhoud.invloedseffecten.keys()].filter((id) => !effectVan(t, id)), []);
 });
@@ -403,7 +403,7 @@ test("Noodpomp: een aangewezen tegel is gratis beschermd, en er komt geen andere
 
 test("Motie van orde: jouw variant krijgt 2 stemkracht extra", () => {
   const start = eindeBiedfase((x) => {
-    x.wetten.agenda = ["WK-06"];
+    x.tijdlijn = [{ kaart: "EV1-02", plaatser: null }, { kaart: "WK-06", plaatser: ORSINI }];
     geef(x, "motie-van-orde", SARRA);
   });
   let s = tot(start, "stem");
@@ -461,6 +461,15 @@ test("Afgesneden vluchtroute: de verliezende aanvaller kan niet weg en vecht doo
   assert.ok(!antwoord(s, "pas").gevecht, "zonder kaart trekt de aanvaller terug");
   s = antwoord(s, keuzes(s, "afgesneden-vluchtroute")[0]!);
   assert.deepEqual([s.gevecht?.ronde, s.vloten.filter((v) => v.vak === vak(3, 2)).length], [2, 2]);
+});
+
+test("Afgesneden vluchtroute: krijgt niemand schade, dan gaat de aanvaller toch terug (§11, §14)", () => {
+  const s = slag(["1-2"], ["1-2"], (x) => {
+    for (const id of [ORSINI, HALDEN]) f(x, id).techniek = ["IN-schildfaciliteit-l2:upgrade"]; // Reactive Armor
+    geef(x, "afgesneden-vluchtroute", HALDEN);
+  });
+  const na = antwoord(s, keuzes(s, "afgesneden-vluchtroute")[0]!);
+  assert.deepEqual([na.gevecht, van(na, na.vloten.find((v) => v.eigenaar === ORSINI)!.id)!.vak], [null, vak(2, 2)]);
 });
 
 test("Noodsprong: opzij of omhoog, ook zonder hyperlane, maar niet naar een vakje met een vloot van een ander", () => {

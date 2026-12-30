@@ -46,7 +46,7 @@ Basis ability: na het terugzetten van beschikbare P naar de vaste voorraad ontva
 
 GEWIJZIGD (20-12-2026) — De 1e plaats krijgt alleen de basis ability en de Actie; Direct en Indirect gaan samen naar de 2e plaats (`ontwerp/voorstel-factiebalans.md`, keuze A1).
 
-- 1e plaats — Actie: Europa Verenigd — je mag direct één wetkaart uit de rij bovenaan leggen; daarover wordt deze generatie gestemd. Bij die stemming heb je +1 stemkracht, beslis je bij gelijkspel en krijg je 2 VP (§2, §19). GEWIJZIGD (28-12-2026) — was: kies één van drie open wetkaarten en start een stemronde; hooguit één wet tegelijk.
+- 1e plaats — Actie: Europa Verenigd — je krijgt direct 2 VP. Bij het klaarleggen van de volgende tijdlijn (stap 9) trek je geheim drie wetkaarten van de gesloten stapel en kies je er één; die komt op de tijdlijn. Bij de stemming over die wet heb je +1 stemkracht en beslis je bij gelijkspel (§2, §19). In generatie 5 krijg je alleen de 2 VP. GEWIJZIGD (29-12-2026, Martijn via keuzepagina) — was: een wet uit een open rij bovenaan leggen.
 
 - 2e plaats — TESTBASELINE (GEWIJZIGD 20-12-2026), later opnieuw te beoordelen: kies Direct én Indirect samen (+1 invloed (resource) en +1 invloedontwikkelingstoken) of Vrienden in de Vakbond — betaal 3 losse invloed voor +1 tijdelijke P. Vrienden in het Volk en tijdelijke wetten zijn verwijderd en GEPARKEERD.
 

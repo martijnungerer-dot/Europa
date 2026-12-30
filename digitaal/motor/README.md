@@ -41,7 +41,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 | Personages die op het bord blijven liggen: Kaan, Mei, Amara, Noor en Livia, met de blokjes en de beloningen | §14 |
 | Koopeffecten van 55 van de 56 personages, met kaarten die je omdraait (eenmalig of 1× per ronde), en de drie werkplaatsen: Koeriersdienst, Vashti Fabriek en Tinkerwerkplaats | §14, Bijlage C |
 | Tegels gebruiken: alle P-tegels, de Academie en de Getijdencentrale (voor geld), het Diplomatiek Kantoor en de Inlichtingendienst (voor invloed), upgrades, technologiefiches, enginekaarten en de technische subacties; de ability van de Denktank | §7, §9, §10 |
-| Alle 24 invloedskaarten: 2 uit 4 kiezen, trekken, de handlimiet, inleveren als middel, en de 33 effecten, ook buiten je eigen beurt | §5, §14 |
+| Alle 24 invloedskaarten: 2 uit 4 kiezen, trekken, de handlimiet, inleveren als middel, en de 35 effecten, ook buiten je eigen beurt | §5, §14 |
 | Basis abilities van alle vijf facties, en al hun acties | §7 |
 | Eenmalige effecten van de vijf familieborden | §4 |
 | Gewone en ultieme Incentives plaatsen, vervullen en in stap 9 weghalen, met het open factiebod van 5 | §14 |
@@ -55,7 +55,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 | Gevechten: schade verdelen, terugtrekken, cascade, doorbraak, herstel | §11 |
 | Claims, inname, bezetting en de bonussen van laag 3; het familiefiche; Safe Havens met extra hoofdactie, die blijven liggen, en de ruil die op elke Safe Haven mag | §11, §12 |
 | Prospecteerders (ability en Verkenningsmissie), Deep Space Integratie, startschip en snelheid van Huis Marek | §4, §7, §11 |
-| Wetten: de agenda, de gesloten stemming met VP, en het effect van alle 33 varianten; Juridisch Vetorecht, Agendazetter en het familiebord van Huis Sarra | §19, Bijlage A en B |
+| Wetten: een van drie kiezen uit de gesloten stapel, de wet op de tijdlijn, de gesloten stemming aan het einde van de ronde met VP en geld voor de pot, en het effect van alle 33 varianten; opnieuw stemmen en een wet weghalen; Juridisch Vetorecht, Agendazetter en het familiebord van Huis Sarra | §14, §19, Bijlage A en B |
 | Eindtelling en gelijkspel | §2 |
 | Ongedaan maken binnen de beurt, opslaan en terugspelen | besluit K3b |
 
@@ -69,7 +69,7 @@ De motor doet nooit alsof: een kaart of versneller waarvan hij het effect niet k
 
 ## Vragen voor Martijn
 
-Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze; dat is geen besluit. Vraag 1, 2, 3, 4, 5, 8, 11, 13, 15, 23, 25, 26, 27, 31, 33, 36, 38, 39, 54, 61, 63, 66 t/m 70, 73 en 75 t/m 77 zijn beantwoord en staan nu in §5, §7, §8, §9, §11, §14, §19 en Bijlage A en C.
+Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze; dat is geen besluit. Vraag 1, 2, 3, 4, 5, 8, 11, 13, 15, 23, 25, 26, 27, 31, 33, 36, 38, 39, 54, 61, 63, 66 t/m 70, 73, 75 t/m 77, 81 en 82 zijn beantwoord en staan nu in §5, §7, §8, §9, §11, §14, §19 en Bijlage A en C.
 
 | Nr. | Vraag | Voorlopig in de motor |
 |---|---|---|
@@ -123,5 +123,3 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 78 | De tegel naast de Tinkerwerkplaats is verplaatst met Herstructurering (§7, Bijlage C). Schuift de prijs in de werkplaats mee? | Ja, het is dezelfde actie |
 | 79 | Kun je met Herstructurering ook een ondergelopen tegel verplaatsen (§7)? | Ja; hij blijft ondergelopen |
 | 80 | Vanaf wanneer werkt de ability van de Corporatie in de statusfase (§7)? | Vanaf het moment dat je haar wint, tot de beloningen van de volgende factieresolutie |
-| 81 | Wat doet Predictive Analysis (Datacentrum) nu alle kaarten op de lijn te koop zijn (Bijlage A)? | Personages op plek 1 t/m 3 kosten jou ook 1 geld minder |
-| 82 | Afgesneden vluchtroute, en niemand krijgt schade (§11): blijft de aanvaller dan toch vechten? | Nee, het gevecht stopt en de aanvaller gaat terug, zoals §11 zegt |

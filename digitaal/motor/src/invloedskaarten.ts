@@ -10,6 +10,7 @@ import { koopeffect, wachtend } from "./personages.ts";
 import type { Afhandeling, Keuze, Klaar, Moment, Schip, Speelkeuze, StapVan, Zet } from "./staat.ts";
 import { HANDLIMIET, type Tafel } from "./tafel.ts";
 import { som, VERDEDIGINGSWERK, type Techniek } from "./techniek.ts";
+import { herstembaar } from "./wetten.ts";
 
 type Kaartzet = Extract<Zet, { soort: "invloedskaart" }>;
 const GEBRUIK = ["middel", "bord", "grid"] as const;
@@ -29,6 +30,9 @@ const ZITTING_LEGITIMITEIT = 2;
 const TOP3_FACTIES = 3;
 const HERHAAL_LEVEL = 3;
 const RAAD = "FA-kolonistenraad";
+const HERSTEMPRIJS = 2;
+const NIETIG_I = 6;
+const NIETIG_LEGITIMITEIT = 2;
 /** "Onder vier ogen" geeft minder korting dan een gewone reservering. */
 const VIER_OGEN_KORTING = 1;
 
@@ -105,7 +109,7 @@ const naarPot = (tafel: Tafel, speler: string, bedrag: number) => {
   tafel.familie(speler).geld -= bedrag;
   tafel.staat.pot += bedrag;
 };
-const nieuweStap = (tafel: Tafel, speler: string, doe: "bouwvergunning" | "noodherstel" | "luchtsluis" | "inzien" | "grenslaag" | "oogst" | "platform") => tafel.eerst({ doe, speler });
+const nieuweStap = (tafel: Tafel, speler: string, doe: "bouwvergunning" | "noodherstel" | "luchtsluis" | "inzien" | "grenslaag" | "oogst" | "platform" | "kies-herstemming" | "kies-weghalen") => tafel.eerst({ doe, speler });
 
 /**
  * Alle effecten op hun ID, met de tekst waar de motor ze aan herkent. Verandert een tekst in `data/`,
@@ -194,6 +198,32 @@ const EFFECTEN: Record<string, Effect> = {
     voer(tafel, speler) {
       naarPot(tafel, speler, LUCHTSLUISPRIJS);
       nieuweStap(tafel, speler, "luchtsluis");
+    },
+  },
+  "IE-herstemming": {
+    tekst: "Betaal 2 invloed. Wijs een geldende wet aan: de tafel stemt er aan het einde van deze ronde opnieuw over.",
+    weiger(tafel, speler) {
+      if (tafel.staat.wetten.aangenomen.length === 0) return "Er geldt nog geen wet";
+      if (herstembaar(tafel).length === 0) return "Over elke geldende wet is er deze generatie al een herstemming";
+      return weigerInvloed(tafel, speler, HERSTEMPRIJS, 0);
+    },
+    voer(tafel, speler) {
+      nieuweStap(tafel, speler, "kies-herstemming");
+      tafel.eerst(...betaalInvloed(tafel, speler, HERSTEMPRIJS));
+    },
+  },
+  "IE-nietig-verklaard": {
+    tekst: "Lever 2 legitimiteit in. Haal een geldende wet weg.",
+    voorwaarde: "I ≥ 6 en een Politicus in je huis",
+    weiger(tafel, speler) {
+      const { sporen, legitimiteit } = tafel.familie(speler);
+      if (sporen.I < NIETIG_I || !inHuis(tafel, speler, "Politici")) return `Je hebt I ≥ ${NIETIG_I} en een Politicus in je huis nodig`;
+      if (legitimiteit < NIETIG_LEGITIMITEIT) return `Dit kost ${NIETIG_LEGITIMITEIT} legitimiteit; je hebt er ${legitimiteit}`;
+      return tafel.staat.wetten.aangenomen.length === 0 ? "Er geldt nog geen wet" : null;
+    },
+    voer(tafel, speler) {
+      tafel.familie(speler).legitimiteit -= NIETIG_LEGITIMITEIT;
+      nieuweStap(tafel, speler, "kies-weghalen");
     },
   },
   "IE-extra-vlucht": {

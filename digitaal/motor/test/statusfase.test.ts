@@ -70,7 +70,7 @@ test("§7 Kolonistenraad: 1e geen losse invloed; Vrienden in de Vakbond kost 3 i
     x.families[HALDEN]!.invloed = 3;
     x.pot = 50;
   }));
-  assert.deepEqual([na.families[ORSINI]!.invloed, na.families[ORSINI]!.acties], [0, ["europa-verenigd"]]);
+  assert.deepEqual([na.families[ORSINI]!.invloed, na.families[ORSINI]!.vpPolitiek], [0, 2]);
   na = antwoord(na, "vakbond");
   assert.deepEqual([na.families[HALDEN]!.invloed, na.families[HALDEN]!.P], [0, 2]);
   na = tot(na, "beurtvolgorde");

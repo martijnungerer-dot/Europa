@@ -3,7 +3,7 @@ import { DOKRING, leegVak, VAKKEN } from "./grid.ts";
 import type { Hemellichaam, Inhoud } from "./inhoud.ts";
 import type { Familie, Staat, Stap } from "./staat.ts";
 import { Regelfout, Tafel } from "./tafel.ts";
-import { legAgenda } from "./wetten.ts";
+import { legWetten } from "./wetten.ts";
 import { Toeval } from "./toeval.ts";
 
 export interface Spelopties {
@@ -20,6 +20,14 @@ const TIJDLIJN = [
   [1, 3, 1],
   [0, 3, 2],
   [0, 1, 4],
+];
+/** Hetzelfde als er een wet op de tijdlijn ligt: die neemt de plaats van één eventkaart in (§14). Generatie 1 heeft geen wet. */
+const TIJDLIJN_MET_WET = [
+  TIJDLIJN[0]!,
+  [2, 2, 0],
+  [0, 3, 1],
+  [0, 2, 2],
+  [0, 0, 4],
 ];
 /** Hieruit kiest elke familie er 2 (§14). */
 const STARTKAARTEN = 4;
@@ -58,6 +66,7 @@ export function nieuweFamilie(id: string): Familie {
     claims: 0,
     publiekeWerken: false,
     arbeid: false,
+    veto: false,
     stembonus: 0,
     techniek: [],
     subacties: 0,
@@ -75,11 +84,11 @@ export function nieuweFamilie(id: string): Familie {
   };
 }
 
-/** Vult de tijdlijn; een leeg fasedeck wordt vervangen door het hogere, anders het lagere deck (§14). */
-export function maakTijdlijn(tafel: Tafel): void {
+/** Vult de tijdlijn; een leeg fasedeck wordt vervangen door het hogere, anders het lagere deck (§14). Een wet wordt met de eventkaarten geschud. */
+export function maakTijdlijn(tafel: Tafel, wet?: Staat["tijdlijn"][number]): void {
   const s = tafel.staat;
   const getrokken: string[] = [];
-  TIJDLIJN[s.generatie - 1]!.forEach((aantal, fase) => {
+  (wet ? TIJDLIJN_MET_WET : TIJDLIJN)[s.generatie - 1]!.forEach((aantal, fase) => {
     const volgorde = [fase, ...[...FASEN.keys()].filter((f) => f > fase), ...[...FASEN.keys()].filter((f) => f < fase).reverse()];
     for (let i = 0; i < aantal; i++) {
       const deck = volgorde.map((f) => s.eventdecks[FASEN[f]!]!).find((d) => d.length > 0);
@@ -87,7 +96,7 @@ export function maakTijdlijn(tafel: Tafel): void {
       getrokken.push(deck.shift()!);
     }
   });
-  s.tijdlijn = tafel.schud(getrokken).map((kaart) => ({ kaart, plaatser: null }));
+  s.tijdlijn = tafel.schud([...getrokken.map((kaart) => ({ kaart, plaatser: null })), ...(wet ? [wet] : [])]);
   tafel.onthuld = true;
 }
 
@@ -141,7 +150,7 @@ export function zetOp(inhoud: Inhoud, opties: Spelopties): Tafel {
     populatieGratis: false,
     snelheid: 0,
     havenrechten: [],
-    wetten: { agenda: [], aangenomen: [] },
+    wetten: { stapel: [], stemming: null, aangenomen: [], herstemmingen: [], herstemd: [] },
     kolonisten: 0,
     zonnevlam: null,
     noodtoestand: false,
@@ -212,7 +221,7 @@ export function zetOp(inhoud: Inhoud, opties: Spelopties): Tafel {
   }
   // In generatie 1 is de vorige volgorde, die gelijke standen beslist, blind getrokken (§5).
   staat.beurtvolgorde = tafel.schud(families);
-  legAgenda(tafel);
+  legWetten(tafel);
   staat.stappen.push({ doe: "startkaarten", wachtend: staat.beurtvolgorde, kaarten: startkaarten, terug: [] }, { doe: "vuist", wachtend: staat.beurtvolgorde, inzet: {}, metGeld: {} });
   return tafel;
 }

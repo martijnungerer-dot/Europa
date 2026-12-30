@@ -9,7 +9,7 @@ export const { inhoud } = motor;
 
 const opId = (naam: string): Record<string, Rij> => Object.fromEntries(leesCsv(bestand(naam)).map((rij) => [rij.id!, rij]));
 /** De volledige teksten uit data/, voor alles wat de motor niet nodig heeft. */
-export const rijen = { tegels: opId("infrastructuur.csv"), families: opId("familieborden.csv"), hemel: opId("hemellichamen.csv"), kaarten: opId("ontwikkelingskaarten.csv") };
+export const rijen = { tegels: opId("infrastructuur.csv"), families: opId("familieborden.csv"), hemel: opId("hemellichamen.csv"), kaarten: opId("ontwikkelingskaarten.csv"), wetten: Object.fromEntries(leesCsv(bestand("wetvarianten.csv")).map((rij) => [rij.naam!, rij])) };
 
 const svg = import.meta.glob<string>("../../../ontwerp/digitaal-bord/iconen/*.svg", { query: "?raw", import: "default", eager: true });
 export const ICONEN: Record<string, string> = {
