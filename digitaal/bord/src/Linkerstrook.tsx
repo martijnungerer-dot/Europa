@@ -162,10 +162,9 @@ export function Linkerstrook() {
       onMouseLeave={() => !vast && wijs(null)}
       onClick={(e) => { if (e.target === e.currentTarget) { weg(); open("links"); } }}
     >
-      <button className={`tab tab-missie kader glans ${kan.has("missie") ? "kan" : ""}`} title="" {...toon("missie")} onClick={() => { weg(); open("missie"); }}>
+      <button className={`tab tab-missie kader glans ${kan.has("missie") ? "kan" : ""}`} title="" aria-label={`Missie: ${missie.naam}`} {...toon("missie")} onClick={() => { weg(); open("missie"); }}>
         <span className="tabkaart" style={achter(missie.id)} />
         <span className="etiket">Missie</span>
-        <b>{missie.naam}</b>
         <span className="vakjes">
           {Array.from({ length: vakjes }, (_, i) => {
             const wie = zicht.missie.links[i];
