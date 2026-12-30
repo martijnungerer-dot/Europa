@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { HANDLIMIET, TOP } from "../../motor/src/tafel.ts";
 import { achter, huisbeeld } from "./beelden.ts";
-import { CATEGORIE, HUIS, inhoud, rijen, SPOORKLEUR } from "./spel.ts";
-import { Icoon, kanHier, kleur, useBlad } from "./Deel.tsx";
+import { CATEGORIE, HUIS, inhoud, rijen, SPOORKLEUR, TEKENS } from "./spel.ts";
+import { Icoon, kanHier, kleur, Teken, useBlad } from "./Deel.tsx";
 import { fichenaam, huis, invloedskaartnaam, middeltekst, SPOORNAAM } from "./teksten.ts";
 
 const SPOREN = ["G", "T", "D", "I"] as const;
@@ -39,14 +39,15 @@ export function Eenmalig({ id, tekst, kan = false, onClick }: { id: string; teks
 export function Middelen({ id, zonderP = false }: { id: string; zonderP?: boolean }) {
   const { zicht } = useBlad();
   const f = zicht.families[id]!;
-  const rij: [string | number, string, string][] = [
-    [f.geld, "Geld", "goudfiche"],
-    [f.materialen, "Mat.", "grijs"],
-    [`${f.P}/${f.vasteP}`, "Pop.", "groen"],
-    [f.invloed, "Invl.", "roze"],
-    [f.legitimiteit, "Leg.", "blauw"],
-  ];
-  return <div className="middelen">{rij.filter(([, naam]) => !(zonderP && naam === "Pop.")).map(([n, naam, tint]) => <span key={naam}><i className={`fiche ${tint}`}>{n}</i><small>{naam}</small></span>)}</div>;
+  return (
+    <div className="middelen">
+      <span title={`${f.geld} geld`}><i className="munt groot">{f.geld}</i><small>Geld</small></span>
+      <span title={`${f.materialen} materialen`}><b><Teken naam="materiaal" maat={22} />{f.materialen}</b><small>Mat.</small></span>
+      {!zonderP && <span title={`Populatie: ${f.P} beschikbaar, vaste voorraad ${f.vasteP}`}><b><Teken naam="populatie" maat={22} />{f.P}/{f.vasteP}</b><small>Pop.</small></span>}
+      <span title={`${f.invloed} invloed`}><b><Teken naam="invloed" maat={22} />{f.invloed}</b><small>Invl.</small></span>
+      <span title={`${f.legitimiteit} legitimiteit`}><b><Teken naam="legitimiteit" maat={22} />{f.legitimiteit}</b><small>Leg.</small></span>
+    </div>
+  );
 }
 
 export function Sporen({ id }: { id: string }) {
@@ -55,8 +56,8 @@ export function Sporen({ id }: { id: string }) {
   return (
     <div className="sporen">
       {SPOREN.map((spoor) => (
-        <div key={spoor} className="spoor" style={kleur(SPOORKLEUR[spoor])} title={`${SPOORNAAM[spoor]}: ${sporen[spoor]}. Goud: hier krijg je VP.`}>
-          <b>{spoor}</b>
+        <div key={spoor} className="spoor" style={kleur(TEKENS.zeshoek[spoor]!.kleur)} title={`${SPOORNAAM[spoor]}: ${sporen[spoor]}. Goud: hier krijg je VP.`}>
+          <Teken naam={spoor} maat={22} />
           {Array.from({ length: TOP[spoor] }, (_, i) => i + 1).map((n) => <i key={n} className={`${n <= sporen[spoor] ? "vol" : ""} ${[4, 6, 8, TOP[spoor]].includes(n) ? "vp" : ""}`}>{n}</i>)}
         </div>
       ))}

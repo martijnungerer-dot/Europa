@@ -1,6 +1,6 @@
 import { createContext, useContext, type ReactNode } from "react";
 import type { Keuze, MogelijkeZet, Zet, Zicht } from "../../motor/src/index.ts";
-import { HUIS, ICONEN, inhoud } from "./spel.ts";
+import { HUIS, ICONEN, inhoud, TEKENS } from "./spel.ts";
 import { doelplek, plekken } from "./teksten.ts";
 import type { Verloop } from "./verloop.ts";
 
@@ -75,4 +75,15 @@ export function Pionnen({ wie, P, vast, groot }: { wie: string; P: number; vast:
       ))}
     </span>
   );
+}
+
+/**
+ * Een teken precies zoals op de kaarten: een middel (geld, materiaal, populatie, invloed, legitimiteit) in een
+ * gekleurd rondje, een spoortoken (G, T, D, I) in een zeshoek. Kleuren en symbolen komen uit dezelfde bestanden.
+ */
+export function Teken({ naam, maat = 22, uitleg }: { naam: string; maat?: number; uitleg?: string }) {
+  const hex = TEKENS.zeshoek[naam];
+  if (hex) return <i className="teken hex" style={{ background: hex.kleur, color: hex.inkt ?? "#fff", width: maat * 1.12, height: maat }} title={uitleg}><Icoon naam={hex.icoon} maat={maat * 0.62} /></i>;
+  const rond = TEKENS.rond[naam]!;
+  return <i className="teken rond" style={{ color: rond.kleur, background: rond.vlak, borderColor: rond.kleur, width: maat, height: maat }} title={uitleg}><Icoon naam={naam} maat={maat * 0.68} /></i>;
 }

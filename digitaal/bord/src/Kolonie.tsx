@@ -5,7 +5,7 @@ import { isWet } from "../../motor/src/wetkaarten.ts";
 import { tegelprijs } from "../../motor/src/wetten.ts";
 import { achter, beeld, huisbeeld } from "./beelden.ts";
 import { CATEGORIE, FACTIE, HUIS, inhoud, SPOORKLEUR } from "./spel.ts";
-import { Icoon, kanHier, Merk, kleur, Kop, useBlad } from "./Deel.tsx";
+import { Icoon, kanHier, Merk, kleur, Kop, useBlad, Pionnen, Teken } from "./Deel.tsx";
 import { factienaam, huis, tijdlijnnaam, voorbijeEvents, WERKPLAATS } from "./teksten.ts";
 
 const tijdlijnplek = (kaart: string) => `${isWet(kaart) ? "wet" : "event"}:${kaart}`;
@@ -26,7 +26,7 @@ export function Tegenstanders() {
           <button key={id} className={`familie kader ${id === spel.actief ? "aan-zet" : ""}`} style={kleur(k)} onClick={() => open(`familie:${id}`)} title={`${huis(inhoud, id)}, plaats ${zicht.beurtvolgorde.indexOf(id) + 1} in de beurtvolgorde`}>
             <span className="art" style={achter(huisbeeld(huis(inhoud, id)))} /><span className="sluier" />
             <span className="familiekop"><i className="zegel"><Icoon naam={symbool} maat={11} /></i><b>{kort(id)}</b><em>{f.vp} VP</em></span>
-            <span className="familievoet"><span>{f.geld}G · {f.materialen}M</span><span>{f.P}/{f.vasteP}P</span></span>
+            <span className="familievoet"><span className="bezit"><i className="munt">{f.geld}</i><Teken naam="materiaal" maat={18} />{f.materialen}</span><Pionnen wie={id} P={f.P} vast={f.vasteP} /></span>
           </button>
         );
       })}
@@ -145,7 +145,7 @@ export function Kolonie() {
                             {zicht.brownout.includes(id) && <i className="ligt">Brownout</i>}
                             {(zicht.bezet[id] ?? []).map((wie, i) => <i key={i} className="stip" style={{ background: HUIS[wie]!.kleur }} title={`Gebruikt door ${huis(inhoud, wie)}`} />)}
                           </span>
-                          <span className="prijs">{gebouwd ? (actief ? "✓" : "ondergelopen") : `${tegelprijs(tafel, id)}G ${tegel.aanschafMaterialen}M`}</span>
+                          <span className="prijs">{gebouwd ? (actief ? "✓" : "ondergelopen") : <><i className="munt">{tegelprijs(tafel, id)}</i>{tegel.aanschafMaterialen > 0 && <><Teken naam="materiaal" maat={18} />{tegel.aanschafMaterialen}</>}</>}</span>
                         </button>
                       );
                     })}

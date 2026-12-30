@@ -384,3 +384,14 @@ details { margin-top: 8px; } details .zet { margin-top: 5px; } summary { cursor:
 .eenmalig.op { border-color: rgba(148, 163, 184, .4); background: linear-gradient(180deg, #4a5560, #38414a); color: #d5dbe1; opacity: .72; } .eenmalig.op span { text-decoration: none; }
 .eenmalig.kan i { background: #f6dc9a; color: #2a1c05; } .eenmalig.draait { animation: fiche-om .6s ease-in-out; } @keyframes fiche-om { 0% { transform: perspective(400px) rotateX(-180deg); } 100% { transform: perspective(400px) rotateX(0); } }
 .vensterlijf > .eenmalig { display: inline-flex; margin: 6px 0 2px; }
+
+/* Tekens zoals op de kaarten (ontwerp/digitaal-bord/kaarten/kaarten.css): middelen in een rondje, spoortokens in een zeshoek. */
+.teken { display: inline-grid; place-items: center; flex: none; vertical-align: middle; font-style: normal; }
+.teken.rond { border: 1.5px solid; border-radius: 50%; } .teken.hex { clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+.munt { background: radial-gradient(circle at 35% 28%, #ffeaa6, #f0bf45 48%, #cf911c); border-color: #96640a; color: #3d2a02; font-style: normal; }
+.munt.groot { min-width: 34px; height: 34px; border-radius: 17px; border-width: 2px; font-size: 17px; }
+.middelen span b { display: flex; align-items: center; gap: 4px; height: 34px; font: 800 18px/1 "Barlow Semi Condensed", sans-serif; }
+.spoor { gap: 3px; } .spoor .teken { margin-right: 3px; } .spoor .vol { background: var(--k); }
+.spoor[style*="e2ac2b"] .vol { color: #3d2a02; text-shadow: none; }
+.bezit { display: inline-flex; align-items: center; gap: 4px; } .tegel .prijs { display: inline-flex; align-items: center; gap: 3px; }
+.middelen { gap: 6px; } .middelen span b { gap: 3px; font-size: 16px; } .munt.groot { min-width: 32px; height: 32px; font-size: 16px; }
