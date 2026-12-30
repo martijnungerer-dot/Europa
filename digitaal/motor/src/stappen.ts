@@ -807,7 +807,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
     voer: (tafel, { speler, gekozen }) => ({
       speler,
       tekst: "Welke kaarten gaan zonder verval naar de aflegstapel?",
-      opties: [KLAAR, ...tafel.staat.lijn.slice(3).filter((k) => !gekozen.includes(k))],
+      opties: [KLAAR, ...tafel.staat.lijn.filter((k) => !gekozen.includes(k))],
     }),
     antwoord(tafel, { speler, gekozen }, keuze) {
       const nu = keuze === KLAAR ? gekozen : [...gekozen, keuze as string];
@@ -820,7 +820,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
     },
   },
   reserveer: {
-    voer: (tafel, { speler }) => ({ speler, tekst: "Welke kaart reserveer je?", opties: tafel.staat.lijn.slice(3) }),
+    voer: (tafel, { speler }) => ({ speler, tekst: "Welke kaart reserveer je?", opties: tafel.staat.lijn }),
     antwoord(tafel, { speler, korting }, keuze) {
       const kaart = keuze as string;
       const familie = tafel.familie(speler);

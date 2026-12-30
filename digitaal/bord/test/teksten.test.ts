@@ -18,6 +18,9 @@ function rijk(s: Staat): void {
   s.tegels = alle.slice(3).map((id, i) => ({ id, actief: i % 4 !== 1 || id === "IN-de-grote-sluis-l4" }));
   const [a, b, c] = s.beurtvolgorde as [string, string, string];
   s.werkplaatsen = [{ soort: "koeriersdienst", eigenaar: a }, { soort: "vashti-fabriek", eigenaar: b }, { soort: "tinkerwerkplaats", eigenaar: c, tegel: "IN-extractieplatform-l1" }];
+  // Menselijke arbeid voorop geldt al, zodat de vraag van die wet voorkomt.
+  s.wetten.stapel = s.wetten.stapel.filter((id) => id !== "WK-11");
+  s.wetten.aangenomen = [{ wet: "WK-11", variant: 0, vanaf: 1 }];
   for (const f of Object.values(s.families)) {
     Object.assign(f, { geld: 400, materialen: 60, P: 5, speculatie: 3, acties: [...ACTIES], abilities: inhoud.facties.map((x) => x.id) });
     Object.assign(f.sporen, { T: 9, D: 7, I: 8 });
@@ -48,7 +51,7 @@ test("elke zet en elke keuze heeft een eigen, leesbare tekst en een plek op het 
       }
       const kan = zetten.filter((z) => !z.reden);
       // Zeldzame zetten eerst, anders hangt het van het toeval af of hun vraag voorkomt.
-      const zeldzaam = kan.find(({ zet }) => (zet.soort === "invloedskaart" && zet.kaart === "IK-23" && zet.gebruik === "bord") || (zet.soort === "koop-kaart" && ["OK-de-tinkerer", "OK-consul-baret", "OK-magistraat-corwin", "OK-senator-malbrec"].includes(zet.kaart)));
+      const zeldzaam = kan.find(({ zet }) => (zet.soort === "invloedskaart" && zet.kaart === "IK-23" && zet.gebruik === "bord") || (zet.soort === "koop-kaart" && ["OK-de-tinkerer", "OK-consul-baret", "OK-magistraat-corwin"].includes(zet.kaart)));
       partij.doe((zeldzaam ?? kan[kies(kan.length)]!).zet);
     }
   }

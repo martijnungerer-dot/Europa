@@ -31,7 +31,7 @@ function laatste(pas: (s: Staat) => void = () => {}): Staat {
   let s = begin();
   while (s.ronde < 5 || s.beurt!.speler !== s.beurtvolgorde.at(-1)) s = volgendeBeurt(s);
   s.tijdlijn = [];
-  s.lijn[8] = "OK-smokkelaarsloods";
+  s.lijn[2] = "OK-smokkelaarsloods";
   s.pot = 60;
   for (const x of Object.values(s.families)) Object.assign(x, { geld: 10, materialen: 2, invloed: 0, legitimiteit: 0, bezoek: [], sporen: { G: 0, T: 1, D: 1, I: 0 } });
   pas(s);
@@ -235,7 +235,7 @@ function herstem(naam: Variantnaam = "Inzetregels", vooraf: (s: Staat) => void =
   const s = begin([SARRA, ORSINI, HALDEN, LINDQVIST]);
   s.generatie = 3;
   s.tijdlijn = [];
-  s.lijn[8] = "OK-smokkelaarsloods";
+  s.lijn[2] = "OK-smokkelaarsloods";
   for (const familie of Object.values(s.families)) Object.assign(familie, { invloed: 0, legitimiteit: 0 });
   vooraf(s);
   return wet(s, naam);
@@ -306,22 +306,22 @@ test("§14, §19.2 Nietig verklaard: de wet stopt meteen, haar herstemming verva
 });
 
 const koopkaart = (kaart: string): Zet => ({ soort: "koop-kaart", speler: ORSINI, kaart, betaal: "geld" });
-const opPlek6 = (s: Staat, kaart: string): Staat => {
+const opPlek3 = (s: Staat, kaart: string): Staat => {
   const plek = s.lijn.indexOf(kaart);
-  if (plek >= 0) s.lijn[plek] = s.lijn[5]!;
-  else s.ontwikkelstapel[s.ontwikkelstapel.indexOf(kaart)] = s.lijn[5]!;
-  s.lijn[5] = kaart;
+  if (plek >= 0) s.lijn[plek] = s.lijn[2]!;
+  else s.ontwikkelstapel[s.ontwikkelstapel.indexOf(kaart)] = s.lijn[2]!;
+  s.lijn[2] = kaart;
   return s;
 };
 
 test("Bijlage C Magistraat Corwin: een herstemming aan het einde van de ronde en +2 stemkracht deze generatie", () => {
   const tweeWetten = beurt("Demilitarisering");
   tweeWetten.wetten.aangenomen.push({ wet: "WK-04", variant: 0, vanaf: 1 });
-  let s = doe(opPlek6(tweeWetten, "OK-magistraat-corwin"), koopkaart("OK-magistraat-corwin"));
+  let s = doe(opPlek3(tweeWetten, "OK-magistraat-corwin"), koopkaart("OK-magistraat-corwin"));
   assert.deepEqual([s.vraag!.soort, s.vraag!.opties], ["kies-herstemming", ["WK-06", "WK-04"]]);
   s = antwoord(s, "WK-06");
   assert.deepEqual([s.wetten.herstemmingen, s.wetten.herstemd], [[{ wet: "WK-06", door: ORSINI }], ["WK-06"]]);
-  const zonder = doe(opPlek6(beurt(), "OK-magistraat-corwin"), koopkaart("OK-magistraat-corwin"));
+  const zonder = doe(opPlek3(beurt(), "OK-magistraat-corwin"), koopkaart("OK-magistraat-corwin"));
   assert.deepEqual([zonder.vraag, f(zonder, ORSINI).kaarten], [null, ["OK-magistraat-corwin"]]);
 
   // Orsini heeft 1 stemkracht, tegen 2 van Halden en Sarra (die de wet bracht); met Corwin zijn het er 3.
@@ -338,7 +338,7 @@ test("Bijlage C Magistraat Corwin: een herstemming aan het einde van de ronde en
 test("Bijlage C Senator Malbrec: 8 geld, I ≥ 4 en 2 legitimiteit; de wet gaat uit het spel", () => {
   const koop = koopkaart("OK-senator-malbrec");
   const klaar = (wetnaam: Variantnaam | undefined, I: number, legitimiteit: number) => {
-    const s = opPlek6(beurt(wetnaam), "OK-senator-malbrec");
+    const s = opPlek3(beurt(wetnaam), "OK-senator-malbrec");
     f(s, ORSINI).sporen.I = I;
     f(s, ORSINI).legitimiteit = legitimiteit;
     return s;
@@ -540,7 +540,7 @@ test("wet 9: Kolonisten met geld uit de pot, met een quotum voor de hele tafel, 
   const kaart = [...inhoud.ontwikkelingskaarten.values()].find((k) => k.categorie === "Kolonisten" && k.opbrengst && Object.keys(k.voorwaarde).length === 0)!;
   const koop = (naam: Variantnaam, pas: (s: Staat) => void = () => {}) => {
     const s = beurt(naam);
-    s.lijn[4] = kaart.id;
+    s.lijn[1] = kaart.id;
     s.pot = 5;
     pas(s);
     const na = doe(s, { soort: "koop-kaart", speler: ORSINI, kaart: kaart.id, betaal: "geld" });

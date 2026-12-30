@@ -11,7 +11,7 @@ function valt(kaart: string, pasAan: (s: Staat) => void = () => {}): Staat {
   const s = begin();
   s.stappen = s.stappen.filter((x) => x.doe !== "beurt");
   s.tijdlijn = [{ kaart, plaatser: null }];
-  s.lijn[8] = "OK-smokkelaarsloods";
+  s.lijn[5] = "OK-smokkelaarsloods";
   for (const f of Object.values(s.families)) Object.assign(f, { geld: 20, materialen: 3, invloed: 0, bonussen: [] });
   s.vloten = [];
   pasAan(s);
@@ -74,7 +74,7 @@ test("§14 De Grote Zonnevlam: de volgende ronde heeft niemand een gridactie, da
       assert.deepEqual([s.ronde, s.beurt!.gridacties], [ronde, ronde === 2 ? 0 : 1]);
       if (ronde === 2) assert.match(motor.zetten(s).find((z) => z.zet.soort === "scheepswerf")!.reden!, /Zonnevlam/);
       s.tijdlijn = [];
-      s.lijn[8] = "OK-smokkelaarsloods";
+      s.lijn[5] = "OK-smokkelaarsloods";
       s = pas(s).staat;
     }
   }
@@ -171,7 +171,7 @@ test("§14 kleine effecten: Hulpzending, Vrachtcontract, Wervingsgolf, Nieuwe si
     x.families[ORSINI]!.versnellers = 1;
     x.missie.links = [SARRA];
   }), "geld"), [21, 20, 20, 21]);
-  const weg = begin().lijn[7]!;
+  const weg = begin().lijn[4]!;
   assert.ok(valt("EV1-09").aflegstapel.includes(weg));
   let s = valt("EV2-09", (x) => (x.families[HALDEN]!.sporen.D = 5));
   assert.deepEqual([s.vraag!.speler, s.vraag!.geheim], [HALDEN, true]);
@@ -191,7 +191,7 @@ test("§14 restkaart: alle overgebleven events werken in stap 5, na elkaar en v�
     s.tijdlijn = [];
   }
   s.pot = 100;
-  s.lijn[8] = "OK-smokkelaarsloods";
+  s.lijn[5] = "OK-smokkelaarsloods";
   s.tegels = TEGELS.map((id) => ({ id, actief: true }));
   s.vloten = [];
   for (const f of Object.values(s.families)) Object.assign(f, { geld: 20, materialen: 0, biedingen: [], bezoek: [] });
@@ -211,12 +211,12 @@ test("§14 restkaart: Wervingsgolf laat de ontwikkelingslijn dan liggen", () => 
     while (s.vraag) s = antwoord(s, s.vraag.opties[0]!);
     s.tijdlijn = [];
   }
-  s.lijn[8] = "OK-smokkelaarsloods";
-  const plek8 = s.lijn[7];
+  s.lijn[5] = "OK-smokkelaarsloods";
+  const plek5 = s.lijn[4];
   s.tijdlijn = ["EV1-02", "EV1-09"].map((kaart) => ({ kaart, plaatser: null }));
   s = naarStatusfase(s);
   while (s.vraag && s.vraag.soort !== "aanschaf") s = antwoord(s, s.vraag.opties[0]!);
-  assert.ok(s.lijn.includes(plek8!), "de kaart op plek 8 schuift alleen door");
+  assert.ok(s.lijn.includes(plek5!), "de kaart op plek 5 schuift alleen door");
 });
 
 const markt = (speler: string) => ({ soort: "markt", speler }) as const;

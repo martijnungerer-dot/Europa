@@ -18,7 +18,7 @@ function ligt(kaart: string, plek: string, blokjes: string[] = [], vooraf: (s: S
     const i = stapel.indexOf(kaart);
     if (i >= 0) stapel.splice(i, 1);
   }
-  while (s.lijn.length < 9) s.lijn.unshift(s.ontwikkelstapel.shift()!);
+  while (s.lijn.length < 6) s.lijn.unshift(s.ontwikkelstapel.shift()!);
   s.opBord.push({ kaart, plek, blokjes, generatie: 1, ronde: 1 });
   for (const x of Object.values(s.families)) Object.assign(x, { P: 5, sporen: { G: 4, T: 4, D: 4, I: 0 } });
   vooraf(s);
@@ -40,7 +40,7 @@ function tot(s: Staat, klaar: (s: Staat) => boolean): Staat {
     assert.ok(i < 400 && s.fase !== "einde", "dit moment komt niet");
     s.tijdlijn = [];
     s.pot = 80;
-    if (s.beurt && !s.vraag) legKaart(s, 9, "OK-senator-malbrec");
+    if (s.beurt && !s.vraag) legKaart(s, 6, "OK-senator-malbrec");
     s = s.vraag ? antwoord(s, s.vraag.opties[0]!) : pas(s).staat;
   }
   return s;
@@ -67,7 +67,7 @@ test("wie bij Zoekt hoort, kiest de plek; het personage bezoekt niemand en ligt 
     let s = valt(kaart);
     assert.deepEqual([s.vraag!.speler, [...s.vraag!.opties].sort()], [ORSINI, opties], kaart);
     s = antwoord(s, opties[1]!);
-    assert.deepEqual([liggend(s), s.opBord[0]!.blokjes, s.lijn.length], [[[kaart, opties[1]]], [], 9]);
+    assert.deepEqual([liggend(s), s.opBord[0]!.blokjes, s.lijn.length], [[[kaart, opties[1]]], [], 6]);
     assert.ok(!s.aflegstapel.includes(kaart) && VIER.every((id) => f(s, id).bezoek.length === 0));
   }
 });

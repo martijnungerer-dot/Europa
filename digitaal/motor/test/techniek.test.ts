@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Staat, Zet } from "../src/staat.ts";
 import { antwoord, beantwoord, begin, doe, ga, HALDEN, inhoud, leg, motor, ORSINI, pas, reden, SARRA, sporen, vak, van, vloot } from "./hulp.ts";
+import { legKaart } from "./personagehulp.ts";
 
 const BAY = "IN-engineering-bay-l1";
 const WERF = "IN-scheepswerf-l1";
@@ -28,7 +29,7 @@ const schipVan = (s: Staat, id: string, i = 0) => van(s, id)!.schepen[i]!;
 function volgendeBeurt(s: Staat): Staat {
   do {
     s.tijdlijn = [];
-    s.lijn[8] = "OK-magistraat-corwin";
+    s.lijn[5] = "OK-magistraat-corwin";
     s = beantwoord(pas(s).staat);
   } while (s.beurt && s.beurt.speler !== ORSINI);
   return s;
@@ -309,21 +310,21 @@ test("claims: Mijnbouwlaser, Industriële Extractie, Raffinage, Monopolie-positi
   assert.deepEqual(winst(vak(4, 1), laag3, [raffinage, monopolie, fabricator]), [2, 0, 1]);
 });
 
-test("kortingen: Scheepswerf, afkopen, en plek 3 kopen met Predictive Analysis", () => {
+test("kortingen: Scheepswerf, afkopen, en plek 1 t/m 3 met Predictive Analysis", () => {
   const s = tafel();
   f(s).techniek = ["IN-constructiewerf-l1:engine", "IN-mediastation-l1:engine", "IN-datacentrum-l1:engine"];
   let na = doe(s, { soort: "scheepswerf", speler: ORSINI, vloot: "nieuw", vak: 0, koop: ["2-1", "2-1"], terug: [] });
   assert.equal(f(na).geld, 100 - 3);
-  const [derde, vijfde] = [s.lijn[2]!, s.lijn[4]!];
-  na = doe(s, { soort: "koop-af", speler: ORSINI, kaart: vijfde });
+  na = doe(s, { soort: "koop-af", speler: ORSINI, kaart: s.lijn[1]! });
   assert.equal(na.pot, 2);
-  assert.match(reden(s, { soort: "koop-af", speler: ORSINI, kaart: derde })!, /alleen bekijken/);
-  s.lijn[2] = "OK-dr-yuen";
-  f(s).sporen.T = 3;
-  const koopKaart: Zet = { soort: "koop-kaart", speler: ORSINI, kaart: "OK-dr-yuen", betaal: "geld" };
-  assert.equal(reden(s, koopKaart), null);
-  f(s).techniek = [];
-  assert.match(reden(s, koopKaart)!, /alleen bekijken/);
+  const betaald = (plek: number, techniek: string[]) => {
+    const x = structuredClone(s);
+    legKaart(x, plek, "OK-propagandist-ilva");
+    f(x).techniek = techniek;
+    return f(x).geld - f(doe(x, { soort: "koop-kaart", speler: ORSINI, kaart: "OK-propagandist-ilva", betaal: "geld" })).geld;
+  };
+  const analyse = ["IN-datacentrum-l1:engine"];
+  assert.deepEqual([betaald(1, []), betaald(1, analyse), betaald(3, analyse), betaald(4, []), betaald(4, analyse)], [5, 4, 4, 4, 4]);
 });
 
 test("Onderhandelingsmandaat: +1 invloed bij een gelijke stand op één factie", () => {
@@ -465,17 +466,17 @@ test("§9 Rekruteringscentrum: tot 3 kaarten weg zonder verval, dan 1 reserveren
   sporen(s, ORSINI, 2, 1);
   const lijn = [...s.lijn];
   s = doe(s, gebruik("IN-rekruteringscentrum-l2"));
-  assert.deepEqual(s.vraag!.opties, ["klaar", ...lijn.slice(3)]);
-  s = antwoord(antwoord(antwoord(s, lijn[8]!), lijn[3]!), "klaar");
-  assert.ok(s.aflegstapel.includes(lijn[8]!) && s.aflegstapel.includes(lijn[3]!));
-  assert.deepEqual(s.vraag!.opties, s.lijn.slice(3));
-  s.ontwikkelstapel.push(s.lijn[5]!);
+  assert.deepEqual(s.vraag!.opties, ["klaar", ...lijn]);
+  s = antwoord(antwoord(antwoord(s, lijn[5]!), lijn[2]!), "klaar");
+  assert.ok(s.aflegstapel.includes(lijn[5]!) && s.aflegstapel.includes(lijn[2]!));
+  assert.deepEqual(s.vraag!.opties, s.lijn);
+  s.ontwikkelstapel.push(s.lijn[4]!);
   s.ontwikkelstapel = s.ontwikkelstapel.filter((k) => k !== "OK-dr-yuen");
-  s.lijn = s.lijn.map((k, i) => (i === 5 ? "OK-dr-yuen" : k === "OK-dr-yuen" ? s.ontwikkelstapel.pop()! : k));
+  s.lijn = s.lijn.map((k, i) => (i === 4 ? "OK-dr-yuen" : k === "OK-dr-yuen" ? s.ontwikkelstapel.pop()! : k));
   s.stappen[0] = { doe: "reserveer", speler: ORSINI };
-  s.vraag!.opties = s.lijn.slice(3);
+  s.vraag!.opties = s.lijn;
   s = antwoord(s, "OK-dr-yuen");
-  assert.deepEqual([f(s).reserveringen, s.lijn.length, s.lijn.includes("OK-dr-yuen")], [["OK-dr-yuen"], 9, false]);
+  assert.deepEqual([f(s).reserveringen, s.lijn.length, s.lijn.includes("OK-dr-yuen")], [["OK-dr-yuen"], 6, false]);
   const koopZet: Zet = { soort: "koop-kaart", speler: ORSINI, kaart: "OK-dr-yuen", betaal: "geld" };
   s.beurt!.hoofdacties = 1;
   f(s).sporen.T = 3;

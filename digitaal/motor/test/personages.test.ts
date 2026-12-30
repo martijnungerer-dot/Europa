@@ -11,7 +11,7 @@ test("de motor voert elk koopeffect uit", () => {
   const s = tafel();
   const niet = [...inhoud.ontwikkelingskaarten.keys()].filter((id) => {
     const x = structuredClone(s);
-    legKaart(x, 6, id);
+    legKaart(x, 3, id);
     f(x).sporen = { G: 9, T: 9, D: 9, I: 0 };
     f(x).legitimiteit = 5;
     vloot(x, ORSINI, 0, "2-1", "2-1");
@@ -25,7 +25,7 @@ test("de motor voert elk verval uit", () => {
     const s = tafel();
     s.beurt!.speler = SARRA;
     s.stappen = s.stappen.filter((x) => x.doe !== "beurt");
-    legKaart(s, 9, id);
+    legKaart(s, 6, id);
     return pas(s).gebeurtenissen.some((g) => g.soort === "open-effect");
   });
   assert.deepEqual(open, []);
@@ -157,7 +157,7 @@ test("Crisismanager Dahl: in de komende statusfase mag deze familie geen tegels 
   while (s.beurt) {
     s.tijdlijn = [];
     s.pot = 0;
-    legKaart(s, 9, "OK-magistraat-corwin");
+    legKaart(s, 6, "OK-magistraat-corwin");
     s = pas(s).staat;
   }
   const beschermers = new Set<string>();
@@ -190,7 +190,7 @@ test("Verkenner Solveig valt: de bovenste laag-3-kaart komt op een leeg vakje na
   const s = valt("OK-verkenner-solveig", (x) => (x.laagdecks["3"] = ["H3-01", ...x.laagdecks["3"].filter((k) => k !== "H3-01")]));
   assert.deepEqual([s.vraag!.speler, s.vraag!.opties.length], [ORSINI, 9]);
   const na = beantwoord(antwoord(s, { vak: vak(5, 2) }));
-  assert.deepEqual([na.grid[vak(5, 2)]!.kaart, na.vloten.length, na.lijn.length], ["H3-01", 0, 9]);
+  assert.deepEqual([na.grid[vak(5, 2)]!.kaart, na.vloten.length, na.lijn.length], ["H3-01", 0, 6]);
 });
 
 test("een effect voor later vervalt als de kaart in stap 9 wordt opgeruimd, behalve uit ronde 5", () => {
@@ -263,7 +263,7 @@ test("Prototype-Navigator en Onderzoeksdirecteur Holm: Reach +1 en voorwaarden 1
   const schip = schipVan(s, vloot(s, ORSINI, 0, "2-1")).id;
   assert.equal(reden(s, { soort: "koop-techniek", speler: ORSINI, techniek: "IN-wapendepot-l2:fiche", schip, subactie: false }), null);
   assert.match(reden(s, { soort: "koop-techniek", speler: ORSINI, techniek: "IN-wapendepot-l2:upgrade", schip: null, subactie: false })!, /T ≥ 3/);
-  legKaart(s, 6, "OK-investeerder-solari");
+  legKaart(s, 3, "OK-investeerder-solari");
   assert.equal(reden(s, { soort: "koop-kaart", speler: ORSINI, kaart: "OK-investeerder-solari", betaal: "geld" }), null);
 });
 
@@ -453,7 +453,7 @@ test("Admiraal Thessaly: +2 aanval voor één vloot met 3 schepen in één gevec
 
 test("Onyx reserveert, Dietz geeft hooguit 2 op hetzelfde spoor, Handelsraad-lid geeft een tweede ruilactie", () => {
   let s = koop("OK-premiejager-onyx");
-  assert.deepEqual([s.vraag!.soort, s.vraag!.opties], ["reserveer", s.lijn.slice(3)]);
+  assert.deepEqual([s.vraag!.soort, s.vraag!.opties], ["reserveer", s.lijn]);
   s = koop("OK-laboratoriumhoofd-dietz");
   s = antwoord(antwoord(s, "G"), "G");
   assert.deepEqual(s.vraag!.opties, ["T", "D", "I"]);
@@ -481,7 +481,7 @@ test("Rechter Sebe: rood verval slaat je over; Ceremoniemeester: +3 invloed bij 
   f(na, HALDEN).invloed = 5;
   while (na.beurt) {
     na.tijdlijn = [];
-    legKaart(na, 9, "OK-magistraat-corwin");
+    legKaart(na, 6, "OK-magistraat-corwin");
     na = pas(na).staat;
   }
   assert.equal(na.rangorde["FA-denktank"]![0], ORSINI);

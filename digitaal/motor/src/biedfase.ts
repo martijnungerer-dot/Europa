@@ -10,7 +10,7 @@ import { afkoopkorting, betaalInvloed, gebruikAbility, gebruikKlaar, heeftAbilit
 import { activeringsprijs, betaalActivering, draaiOm, koopeffect, tapbaar, verbruik, wachtend, WERKPLAATSNAAM } from "./personages.ts";
 import { gebruikPTegel, isPTegel, weigerPTegel } from "./ptegels.ts";
 import type { Bod, Conversie, MogelijkeZet, Scheepstype, Schip, Tegelgebruik, Tussenstop, Tweelingplaats, Vloot, Werkplaats, Zet } from "./staat.ts";
-import { Regelfout, type Tafel } from "./tafel.ts";
+import { KORTING_VANAF, Regelfout, type Tafel } from "./tafel.ts";
 import { arbeid, beginHerstemming, herstembaar, kolonistprijs, missietoeslag, techniekprijs, tegelprijs, technischeT, wetNaActivering, wetNaBijdrage, wetNaTechniek } from "./wetten.ts";
 import { alleSchepen, eigenSchepen, ficheVan, legFiche, LEVELDREMPEL, som as voordeel, subactierecht, VERDEDIGINGSWERK, voorraad, type Techniek } from "./techniek.ts";
 
@@ -31,19 +31,20 @@ const genoeg = (heb: number, nodig: number, wat: string) => (heb < nodig ? `Dit 
 
 const plekVan = (tafel: Tafel, kaart: string) => tafel.staat.lijn.indexOf(kaart) + 1;
 
-function weigerPlek(tafel: Tafel, kaart: string, alleenBekijken = 3): string | null {
+const weigerPlek = (tafel: Tafel, kaart: string) => (plekVan(tafel, kaart) === 0 ? "Deze kaart ligt niet op de ontwikkelingslijn" : null);
+/** Het geld dat een kaart op de lijn goedkoper is; met Predictive Analysis ook op de eerste plekken (§14, Bijlage A). */
+const lijnkorting = (tafel: Tafel, speler: string, kaart: string) => {
   const plek = plekVan(tafel, kaart);
-  if (plek === 0) return "Deze kaart ligt niet op de ontwikkelingslijn";
-  return plek <= alleenBekijken ? "Kaarten op plek 1 t/m 3 mag je alleen bekijken" : null;
-}
+  return plek >= KORTING_VANAF || (plek > 0 && voordeel(tafel, speler, "lijnkorting") > 0) ? 1 : 0;
+};
 
-/** Een gereserveerde kaart heeft alleen de korting van de reservering, niet die van plek 8 en 9 (§14). */
+/** Een gereserveerde kaart heeft alleen de korting van de reservering, niet die van de plek op de lijn (§14). */
 export const RESERVEERKORTING = 2;
 const gereserveerd = (tafel: Tafel, speler: string, kaart: string) => tafel.familie(speler).reserveringen.includes(kaart);
 const isKolonist = (tafel: Tafel, kaart: string) => tafel.kaart(kaart).categorie === "Kolonisten";
 /** De prijs in geld, met wat de pot bij een Kolonist meebetaalt (§14, wet 9). */
 export function koopprijs(tafel: Tafel, speler: string, kaart: string): { prijs: number; uitPot: number } {
-  const prijs = tafel.kaart(kaart).prijs - (gereserveerd(tafel, speler, kaart) ? (tafel.familie(speler).reservekorting[kaart] ?? RESERVEERKORTING) : plekVan(tafel, kaart) >= 8 ? 1 : 0);
+  const prijs = tafel.kaart(kaart).prijs - (gereserveerd(tafel, speler, kaart) ? (tafel.familie(speler).reservekorting[kaart] ?? RESERVEERKORTING) : lijnkorting(tafel, speler, kaart));
   return isKolonist(tafel, kaart) ? kolonistprijs(tafel, prijs) : { prijs, uitPot: 0 };
 }
 const afkoopprijs = (tafel: Tafel, speler: string, kaart: string) =>
@@ -372,7 +373,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
         ...(tafel.kaart(kaart).prijsP ? [{ soort: "koop-kaart" as const, speler, kaart, betaal: "P" as const }] : []),
       ]),
     weiger(tafel, { speler, kaart, betaal }) {
-      const plek = gereserveerd(tafel, speler, kaart) ? null : weigerPlek(tafel, kaart, voordeel(tafel, speler, "plek3") > 0 ? 2 : 3);
+      const plek = gereserveerd(tafel, speler, kaart) ? null : weigerPlek(tafel, kaart);
       if (plek) return plek;
       const { voorwaarde, opbrengst, prijsP } = tafel.kaart(kaart);
       const effect = koopeffect(tafel, kaart);
@@ -739,7 +740,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
   prowess: {
     paragraaf: "§7",
     kost: () => "hoofdactie",
-    kandidaten: (tafel, speler) => (heeftActie(tafel, speler, PROWESS) ? tafel.staat.lijn.slice(3).map((kaart) => ({ soort: "prowess", speler, kaart })) : []),
+    kandidaten: (tafel, speler) => (heeftActie(tafel, speler, PROWESS) ? tafel.staat.lijn.map((kaart) => ({ soort: "prowess", speler, kaart })) : []),
     weiger(tafel, { speler, kaart }) {
       if (!heeftActie(tafel, speler, PROWESS)) return "Je hebt de Actie Technological Prowess niet gewonnen";
       const plek = weigerPlek(tafel, kaart);

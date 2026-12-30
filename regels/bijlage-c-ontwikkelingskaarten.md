@@ -38,7 +38,7 @@ V21 — Structurele P betekent vaste voorraad, maximaal 3; tijdelijke P mag daar
 | **Smokkelaarsloods** | 7 | D ≥ 1 | Deze generatie, 1× per ronde: één van je vloten passeert één blokkade zonder te vechten. | — | 5 → 1 G-token |
 | **Bergingskapitein** | 6 | — | Deze generatie, 1× per ronde, na een gevecht: krijg 1 materiaal per schip dat daarin is gesneuveld (van elke speler). | — | 5 → 1 G-token |
 | **De Zwarte Kaper** | 8 | — | 1×: +2 aanval voor één schip in één gevechtsronde. | 4-3 | 8 → 1 I-token |
-| **Premiejager Onyx** | 6 | — | Reserveer 1 kaart van plek 4 t/m 9 van de ontwikkelingslijn; alleen jij mag hem later deze generatie kopen, met 2 geld korting | — | 5 → 1 I-token |
+| **Premiejager Onyx** | 6 | — | Reserveer 1 kaart van de ontwikkelingslijn; alleen jij mag hem later deze generatie kopen, met 2 geld korting | — | 5 → 1 I-token |
 
 Piratenschip (baseline, GEWIJZIGD 10-11-2026): een 4-3, blokkeert zijn vak voor iedereen en verdedigt tegen elke aanvaller, behalve op een Safe Haven: daar doet het niets (§11, GEWIJZIGD 27-12-2026). Wie het verslaat, ligt op het hemellichaam eronder. Dat keert uit in statusfase stap 4, zoals elke inname (§11). GEWIJZIGD (27-12-2026, Martijn via chat): eerder claimde je het direct. TESTBASELINE (27-12-2026, Martijn via chat): zolang er een piratenschip op een hemellichaam ligt, keert het aan niemand uit; een familiefiche blijft liggen. GEWIJZIGD (27-12-2026): het piratenschip van de Kaper blijft liggen tot een vloot het verslaat (was: tot het einde van de generatie). Wegsturen met blokjes kan niet. Spelersschepen blijven na de generatie in bezit, zoals gekochte schepen (§11).
 
@@ -139,7 +139,7 @@ Veteraan Kade (besloten 27-12-2026): je haalt het schip weg vóór stap 4 van de
 
 **De cast: wat gebeurt er als niemand hen koopt**
 
-GEWIJZIGD (24-12-2026, Martijn via chat) — TESTBASELINE. Elk personage heeft nu een verval; dit vervangt de vervalteksten die eerder op 19 kaarten stonden (de oude teksten staan in `ontwerp/oude-vervaleffecten.md`). De tabellen hierboven beschrijven alleen wat je krijgt als je de kaart koopt. Een personage dat van plek 9 valt, zoekt één familie op volgens §14. GEWIJZIGD (27-12-2026): de woorden "rat" en "held" vervallen. Wat iets kost is **rood verval** (34 kaarten, met De Zwarte Kaper, Onyx en vier personages die op het bord blijven liggen), wat iets geeft is **groen verval** (22 kaarten). De kolom "Zoekt" zegt bij wie het gebeurt. De tabel is gelijk aan de kolommen `bijnaam`, `zoekt` en `verval` in `data/ontwikkelingskaarten.csv`; de kleur volgt uit `verval_soort`.
+GEWIJZIGD (24-12-2026, Martijn via chat) — TESTBASELINE. Elk personage heeft nu een verval; dit vervangt de vervalteksten die eerder op 19 kaarten stonden (de oude teksten staan in `ontwerp/oude-vervaleffecten.md`). De tabellen hierboven beschrijven alleen wat je krijgt als je de kaart koopt. Een personage dat van plek 6 valt, zoekt één familie op volgens §14. GEWIJZIGD (27-12-2026): de woorden "rat" en "held" vervallen. Wat iets kost is **rood verval** (34 kaarten, met De Zwarte Kaper, Onyx en vier personages die op het bord blijven liggen), wat iets geeft is **groen verval** (22 kaarten). De kolom "Zoekt" zegt bij wie het gebeurt. De tabel is gelijk aan de kolommen `bijnaam`, `zoekt` en `verval` in `data/ontwikkelingskaarten.csv`; de kleur volgt uit `verval_soort`.
 
 *Kolonisten*
 
