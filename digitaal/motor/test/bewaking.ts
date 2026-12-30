@@ -93,8 +93,8 @@ export function bewaakt(s: Staat): void {
   assert.deepEqual(invloed.sort(), [...inhoud.invloedskaarten.keys()].flatMap((id) => [id, id]).sort(), "elke invloedskaart ligt op precies één plek");
   bewaakGrid(s);
   assert.deepEqual([...s.beurtvolgorde].sort(), Object.keys(s.families).sort());
-  // Er is altijd precies één ding aan de hand: een beurt, een vraag of het einde.
-  assert.ok(s.vraag ? s.vraag.opties.length > 1 || s.vraag.incentive : s.beurt !== null || s.fase === "einde");
+  // Er is altijd precies één ding aan de hand: een beurt, een vraag of het einde. Eén optie mag alleen als er ook iets mag dat er niet bij staat.
+  assert.ok(s.vraag ? s.vraag.opties.length > 1 || s.vraag.incentive || s.vraag.reis : s.beurt !== null || s.fase === "einde");
   for (const id of s.beurtvolgorde) {
     const eigen = s.incentives.filter((x) => x.eigenaar === id);
     assert.ok(eigen.filter((x) => x.beloning === "stap").length <= 1 && eigen.filter((x) => x.beloning !== "stap").length <= 3, "voorraad Incentives");
