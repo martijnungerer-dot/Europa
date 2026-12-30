@@ -395,3 +395,4 @@ details { margin-top: 8px; } details .zet { margin-top: 5px; } summary { cursor:
 .spoor[style*="e2ac2b"] .vol { color: #3d2a02; text-shadow: none; }
 .bezit { display: inline-flex; align-items: center; gap: 4px; } .tegel .prijs { display: inline-flex; align-items: center; gap: 3px; }
 .middelen { gap: 6px; } .middelen span b { gap: 3px; font-size: 16px; } .munt.groot { min-width: 32px; height: 32px; font-size: 16px; }
+.middelen .pop .pionnen { height: 32px; gap: 3px; } .middelen .pop .pionnen i { width: 15px; height: 8px; } .middelen .pop .pionnen svg { width: 12px; height: 17px; }

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { HANDLIMIET, TOP } from "../../motor/src/tafel.ts";
 import { achter, huisbeeld } from "./beelden.ts";
 import { CATEGORIE, HUIS, inhoud, rijen, SPOORKLEUR, TEKENS } from "./spel.ts";
-import { Icoon, kanHier, kleur, Teken, useBlad } from "./Deel.tsx";
+import { Icoon, kanHier, kleur, Pionnen, Teken, useBlad } from "./Deel.tsx";
 import { fichenaam, huis, invloedskaartnaam, middeltekst, SPOORNAAM } from "./teksten.ts";
 
 const SPOREN = ["G", "T", "D", "I"] as const;
@@ -43,7 +43,7 @@ export function Middelen({ id, zonderP = false }: { id: string; zonderP?: boolea
     <div className="middelen">
       <span title={`${f.geld} geld`}><i className="munt groot">{f.geld}</i><small>Geld</small></span>
       <span title={`${f.materialen} materialen`}><b><Teken naam="materiaal" maat={22} />{f.materialen}</b><small>Mat.</small></span>
-      {!zonderP && <span title={`Populatie: ${f.P} beschikbaar, vaste voorraad ${f.vasteP}`}><b><Teken naam="populatie" maat={22} />{f.P}/{f.vasteP}</b><small>Pop.</small></span>}
+      {!zonderP && <span className="pop"><Pionnen wie={id} P={f.P} vast={f.vasteP} /><small>Pop.</small></span>}
       <span title={`${f.invloed} invloed`}><b><Teken naam="invloed" maat={22} />{f.invloed}</b><small>Invl.</small></span>
       <span title={`${f.legitimiteit} legitimiteit`}><b><Teken naam="legitimiteit" maat={22} />{f.legitimiteit}</b><small>Leg.</small></span>
     </div>
