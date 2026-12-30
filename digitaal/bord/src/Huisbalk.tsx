@@ -70,8 +70,8 @@ export function Beurtknoppen() {
   const { spel, volgende, terug } = useBlad();
   return (
     <div className="beurt">
-      <button className="goud" disabled={!spel.kanVolgende} onClick={volgende}>{spel.staat.vraag ? "Volgende" : "Beurt beëindigen"}</button>
-      <button className="stil" disabled={!spel.kanTerug} onClick={terug}>↶ Ongedaan maken</button>
+      <button className="goud" disabled={!spel.kanVolgende} onClick={volgende} title={spel.staat.vraag ? "Volgende" : "Beurt beëindigen"} aria-label={spel.staat.vraag ? "Volgende" : "Beurt beëindigen"}><i className="sym" aria-hidden>▶</i><span className="woord">{spel.staat.vraag ? "Volgende" : "Beurt beëindigen"}</span></button>
+      <button className="stil" disabled={!spel.kanTerug} onClick={terug} title="Ongedaan maken" aria-label="Ongedaan maken"><i className="sym" aria-hidden>↶</i><span className="woord"> Ongedaan maken</span></button>
     </div>
   );
 }
@@ -86,7 +86,7 @@ interface Stapelkaart {
 }
 
 /** Van elke kaart blijft de kopregel zichtbaar. Wat je nu kunt gebruiken, ligt vooraan. */
-function Stapel({ titel, kaarten }: { titel: string; kaarten: Stapelkaart[] }) {
+export function Stapel({ titel, kaarten }: { titel: string; kaarten: Stapelkaart[] }) {
   const { open } = useBlad();
   const rij = [...kaarten].sort((a, b) => Number(a.kan) - Number(b.kan));
   // Tabbladen: onder elkaar tot de kolom vol is, dan een kolom ernaast.
@@ -110,6 +110,14 @@ function Stapel({ titel, kaarten }: { titel: string; kaarten: Stapelkaart[] }) {
   );
 }
 const PER_KOLOM = 4;
+
+/** De enginekaarten van een familie: haar techniek, en haar gesloten fiches (van een ander zie je alleen dat ze er liggen). */
+export function enginekaarten(_id: string, f: { techniek: string[]; fiches: (string | null)[] }, kan: boolean, plek: string): Stapelkaart[] {
+  return f.techniek.map((t): Stapelkaart => {
+    const { tegel, tekst } = inhoud.techniek.get(t)!;
+    return { id: tegel, naam: inhoud.tegels.get(tegel)!.naam, regel: tekst, tint: "#0f7f8c", kan: false };
+  }).concat(f.fiches.map((fiche): Stapelkaart => ({ id: plek, naam: "Fiche, gesloten", regel: fiche ? fichenaam(inhoud, fiche) : "", tint: "#5b6f8c", kan })));
+}
 
 /**
  * Staat de balk van je eigen familie vast onderaan (false), of klapt hij in tot een smalle regel en open je hem
@@ -142,10 +150,7 @@ export function Huisbalk() {
     const { naam, categorie, effecttekst } = inhoud.ontwikkelingskaarten.get(kaart)!;
     return { id: kaart, naam, regel: effecttekst, tint: SPOORKLEUR[CATEGORIE[categorie]!.tint], kan: kan.has(kaart), weg: f.getapt.includes(kaart) };
   });
-  const engine = f.techniek.map((t): Stapelkaart => {
-    const { tegel, tekst } = inhoud.techniek.get(t)!;
-    return { id: tegel, naam: inhoud.tegels.get(tegel)!.naam, regel: tekst, tint: "#0f7f8c", kan: false };
-  }).concat(f.fiches.map((fiche): Stapelkaart => ({ id: "bezit", naam: "Fiche, gesloten", regel: fiche ? fichenaam(inhoud, fiche) : "", tint: "#5b6f8c", kan: kan.has("bezit") })));
+  const engine = enginekaarten(id, f, kan.has("bezit"), "bezit");
   const eenmaligKan = zetten.some((z) => !z.reden && (z.zet.soort === "herstemming" || (z.zet.soort === "snelheid" && z.zet.bron === "familiebord")));
   const extra = kan.has("huis");
   // Als middel kan elke kaart altijd; de gouden rand is voor een effect dat nu kan.

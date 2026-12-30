@@ -13,7 +13,7 @@ import { tegelprijs } from "../../motor/src/wetten.ts";
 import { CATEGORIE, FACTIE, HUIS, inhoud, rijen, SPOORKLEUR } from "./spel.ts";
 import { Icoon, kleur, Pionnen, useBlad } from "./Deel.tsx";
 import { achter, beeld, huisbeeld } from "./beelden.ts";
-import { Eenmalig, Middelen, Sporen } from "./Huisbalk.tsx";
+import { Eenmalig, enginekaarten, Middelen, Sporen, Stapel } from "./Huisbalk.tsx";
 import { voorwaarde } from "./Kolonie.tsx";
 import { actienaam, CONVERSIE, doelplek, factienaam, fichenaam, huis, kaartactie, levering, middeltekst, openIncentive, plaatsnaam, plekken, schipkort, tegelnaam, vlootnaam, waartekst, WERKPLAATS, zettekst } from "./teksten.ts";
 
@@ -267,14 +267,8 @@ export function Familiebalk({ id }: { id: string }) {
       </button>
       <div className="vak vak-middelen"><Middelen id={id} zonderP /></div>
       <div className="vak vak-sporen"><Sporen id={id} /></div>
-      <div className="vak vak-weten">
-        <Bereik id={id} />
-        <Regel kop="Startbonus">{rij.startbonus}</Regel>
-        <Regel kop="Eenmalig">{rij.eenmalig_effect}</Regel>
-        <Regel kop="Techniek">{f.techniek.map((t) => inhoud.techniek.get(t)!.tekst).join(" · ")}</Regel>
-        <Regel kop="Gesloten op het familiebord">{f.fiches.length > 0 && `${f.fiches.length} ${f.fiches.length === 1 ? "fiche" : "fiches"}`}</Regel>
-        <Regel kop="Kaarten">{[...f.kaarten, ...f.bezoek.map((b) => b.kaart)].map((k) => inhoud.ontwikkelingskaarten.get(k)!.naam).join(", ")}</Regel>
-        <Regel kop="Biedingen">{f.biedingen.map((b) => `${b.munt} op ${b.factie ? factienaam(inhoud, b.factie) : "een geheime factie"}`).join(", ")}</Regel>
+      <div className="vak vak-eigen vak-engine">
+        <div className="stapels"><Stapel titel="Engine" kaarten={enginekaarten(id, f, false, `familie:${id}`)} /></div>
       </div>
     </div>
   );

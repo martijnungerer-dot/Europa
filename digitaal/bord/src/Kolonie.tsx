@@ -50,9 +50,11 @@ export function Kolonie() {
             const wet = isWet(kaart);
             return (
               <button key={kaart} className={`${i === 0 ? "nu" : ""} ${wet ? "wet" : ""}`} onClick={() => open(tijdlijnplek(kaart))} title={i === 0 ? `${naam}: ${wet ? "de tafel stemt" : ""} aan het einde van deze ronde` : naam}>
-                <span>{naam}</span>
-                {plaatser && <i className="stip" style={{ background: HUIS[plaatser]!.kleur }} title={`Geplaatst door ${huis(inhoud, plaatser)}`} />}
-                <b>{wet ? <Icoon naam="zuil" maat={12} /> : inhoud.events.get(kaart)!.waarde}</b>
+                <span className="eventart" style={achter(kaart)} />
+                <span className="eventtekst">
+                  <span className="eventkop"><strong>{naam}</strong>{plaatser && <i className="stip" style={{ background: HUIS[plaatser]!.kleur }} title={`Geplaatst door ${huis(inhoud, plaatser)}`} />}<b title={wet ? "Wet: de tafel stemt" : "Geld naar de pot"}>{wet ? <Icoon naam="zuil" maat={12} /> : inhoud.events.get(kaart)!.waarde}</b></span>
+                  <span className="eventdoet">{wet ? "De tafel stemt over deze wet." : inhoud.events.get(kaart)!.effecttekst || "Geen extra effect."}</span>
+                </span>
               </button>
             );
           })}
