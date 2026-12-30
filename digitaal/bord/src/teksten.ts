@@ -433,3 +433,9 @@ export function voorbijeEvents(inhoud: Inhoud, logboek: readonly Gebeurtenis[]):
     return event ? [event.id] : [];
   });
 }
+
+/** Per versneller van de huidige missie: welke families hem kochten, in volgorde. Een versneller mag vaker, dus een familie kan er meer dan eens in staan. */
+export function versnellerkopers(logboek: readonly Gebeurtenis[], versnellers: readonly { naam: string }[]): string[][] {
+  const sinds = logboek.slice(logboek.findLastIndex((g) => g.soort === "missie" && g.tekst.startsWith("Nieuwe missie: ")) + 1);
+  return versnellers.map(({ naam }) => sinds.flatMap((g) => (g.soort === "missie" && g.speler && g.tekst.endsWith(` geld voor ${naam}`) ? [g.speler] : [])));
+}

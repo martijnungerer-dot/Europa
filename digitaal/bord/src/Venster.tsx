@@ -246,7 +246,7 @@ function Regel({ kop, children }: { kop: string; children: ReactNode }) {
   return children ? <p><strong>{kop}</strong> {children}</p> : null;
 }
 
-/** Wat het venster van een onderdeel vertelt, zonder de acties: voor de uitschuifbladen van de linkerstrook. */
+/** Wat het venster van een onderdeel vertelt, zonder de acties: voor de uitschuifbladen van de linkerstrook. Met een kaart erin komt die in plaats van de tekst. */
 export function Inzicht({ sleutel, children }: { sleutel: string; children?: ReactNode }) {
   const { zicht, spel, open } = useBlad();
   const { titel, tint, inhoud: tekst } = beschrijf(sleutel, zicht, new Tafel(spel.staat, inhoud));
@@ -255,11 +255,12 @@ export function Inzicht({ sleutel, children }: { sleutel: string; children?: Rea
     <section className="inzicht" style={kleur(tint)}>
       <button className="inzichtkop" onClick={() => open(sleutel)} title="Openen om hier iets te doen"><b>{titel}</b><span>openen ›</span></button>
       {plaatje && <div className="vensterbeeld" style={{ backgroundImage: `url(${plaatje})` }} />}
-      {children}
+      {children ?? (
       <div className="vensterlijf">
         {sleutel.startsWith("familie:") && <Bereik id={sleutel.slice(8)} />}
         {tekst}
       </div>
+      )}
     </section>
   );
 }

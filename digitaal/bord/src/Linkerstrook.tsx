@@ -6,7 +6,7 @@ import { wetkaart } from "../../motor/src/wetkaarten.ts";
 import { achter, huisbeeld } from "./beelden.ts";
 import { Icoon, kanHier, kleur, Merk, useBlad } from "./Deel.tsx";
 import { HUIS, inhoud } from "./spel.ts";
-import { huis } from "./teksten.ts";
+import { huis, versnellerkopers } from "./teksten.ts";
 import { Inzicht } from "./Venster.tsx";
 import { PubliekeWerken, Wetten } from "./Wetten.tsx";
 
@@ -23,6 +23,7 @@ export function Missiekaart() {
   const { zicht, spel, open } = useBlad();
   const missie = inhoud.missies.find((m) => m.id === zicht.missie.id)!;
   const vakjes = zicht.beurtvolgorde.length - 1; // §8
+  const kopers = versnellerkopers(spel.logboek, missie.versnellers);
   const vp = (i: number) => missie.vpPerPositie[i] ?? missie.vpPerPositie.at(-1)!;
   return (
     <button className="speelkaart missiekaart" style={achter(missie.id)} onClick={() => open("missie")} title="Openen om bij te dragen of een versneller te kopen">
@@ -34,20 +35,20 @@ export function Missiekaart() {
             {Array.from({ length: vakjes }, (_, i) => {
               const wie = zicht.missie.links[i];
               return (
-                <span key={i} className={wie ? "vol" : ""} style={wie ? kleur(HUIS[wie]!.kleur) : undefined} title={wie ? `Bijgedragen door ${huis(inhoud, wie)}` : "Vrij bijdragevakje"}>
+                <span key={i} className={wie ? "vol" : ""} title={wie ? `Bijgedragen door ${huis(inhoud, wie)}` : "Vrij bijdragevakje"}>
                   <strong>{vp(i)} VP</strong>
-                  <small>{wie ? kort(wie) : <><i className="munt">{vp(i) * missie.prijsPerVp}</i></>}</small>
+                  <small>{wie ? <Fiche wie={wie} /> : <i className="munt">{vp(i) * missie.prijsPerVp}</i>}</small>
                 </span>
               );
             })}
           </span>
           <em>Barometer {zicht.missie.barometer} / {barometerdrempel(new Tafel(spel.staat, inhoud))}</em>
         </span>
-        {missie.versnellers.map((v) => (
+        {missie.versnellers.map((v, nr) => (
           <span key={v.naam} className="kaartvak">
             <b>{v.naam}</b>
             <span>{v.effecttekst}</span>
-            <em><i className="munt">{v.prijs}</i> versneller</em>
+            <em><i className="munt">{v.prijs}</i> versneller{kopers[nr]!.map((wie, i) => <Fiche key={i} wie={wie} />)}</em>
           </span>
         ))}
       </span>
@@ -68,6 +69,9 @@ export function Wetkaart({ wet, variant, label }: { wet: string; variant?: numbe
     </button>
   );
 }
+
+/** Het fiche van een familie: haar kleur en haar symbool. Zo zie je wie een vakje bezet of iets gekocht heeft. */
+export const Fiche = ({ wie }: { wie: string }) => <i className="zegel fiche" style={kleur(HUIS[wie]!.kleur)} title={huis(inhoud, wie)}><Icoon naam={HUIS[wie]!.symbool} maat={13} /></i>;
 
 function Wetblad({ werken = false }: { werken?: boolean }) {
   return (

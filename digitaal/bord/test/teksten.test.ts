@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Partij, type Staat, type Zet } from "../../motor/src/index.ts";
-import { actienaam, keuzetekst, plekken, voorbijeEvents, zettekst } from "../src/teksten.ts";
+import { actienaam, keuzetekst, plekken, versnellerkopers, voorbijeEvents, zettekst } from "../src/teksten.ts";
 import { dobbel, motor } from "./hulp.ts";
 
 const { inhoud } = motor;
@@ -142,4 +142,21 @@ test("de wet op de tijdlijn en haar stemming zijn leesbaar", () => {
   assert.match(keuzetekst(inhoud, stand, { variant: 2 }), /^Deregulering van de bouw: /);
   assert.equal(zettekst(inhoud, staat, { soort: "herstemming", speler: "FB-05", wet: "WK-02" }), "Laat de tafel opnieuw stemmen over Handvest voor infrastructuur, met je familiebord");
   assert.deepEqual(voorbijeEvents(inhoud, [{ soort: "wet", tekst: "De tafel stemt over Handvest voor infrastructuur" }, { soort: "wet", tekst: "De tafel stemt opnieuw over Het kennisstatuut" }]), ["WK-02"]);
+});
+
+test("op de missiekaart liggen de fiches van wie een versneller kocht", () => {
+  const partij = Partij.nieuw(motor, { zaad: "versnellers", families: ["FB-01", "FB-02", "FB-03"] });
+  const kies = dobbel(11);
+  const gekocht: string[][] = [[], []];
+  let missie = partij.staat.missie.id;
+  for (let i = 0; i < 600 && partij.staat.fase !== "einde"; i++) {
+    const kan = motor.zetten(partij.staat).filter((z) => !z.reden);
+    const rechts = kan.find((z) => z.zet.soort === "missie-rechts");
+    const { zet } = rechts ?? kan[kies(kan.length)]!;
+    partij.doe(zet);
+    if (partij.staat.missie.id !== missie) [missie, gekocht[0], gekocht[1]] = [partij.staat.missie.id, [], []];
+    else if (zet.soort === "missie-rechts") gekocht[zet.versneller]!.push(zet.speler);
+    assert.deepEqual(versnellerkopers(partij.logboek, inhoud.missies.find((m) => m.id === missie)!.versnellers), gekocht);
+  }
+  assert.ok(partij.logboek.some((g) => / geld voor /.test(g.tekst)), "er is een versneller gekocht");
 });
