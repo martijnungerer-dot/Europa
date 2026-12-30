@@ -5,6 +5,10 @@ Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovena
 ## 2026-12-30
 
 - **Konvooischeepsbouw: korte kaarttekst.** Op de missiekaart Het Buitenringkonvooi staat voortaan "Plaats 1 basisschip naar keuze in de Dokring"; de spelregels leggen de rest uit. Besluit van Martijn (opmerking bij het bord, 30-12). Het effect verandert niet: een basisschip is een 2-1 of 1-2, en past het niet in een vloot, dan gaat het naar de Scheepswerf. Verwerkt in Bijlage B en `data/missiekaarten.csv`.
+- **De ontwikkelingslijn heeft 6 kaarten in plaats van 9 (TESTBASELINE).** Ze zijn alle 6 te koop; plekken om alleen te bekijken zijn er niet meer. De 3 kaarten die het eerst vallen (plek 4, 5 en 6) kosten 1 geld minder. Er valt nog steeds elke ronde één kaart. Besluit van Martijn via chat. Vervangt de plekken uit het besluit van 24-12-2026. Verwerkt in §5, §6, §7, §9, §11, §14, Bijlage A, B en C en `data/`.
+- **Kaarten aangepast aan de kortere lijn.** Wervingsgolf en Stoelendans gaan over plek 5 en 6. Rekruteringscentrum, Headhunter, Onyx, Onder vier ogen, Ongeluk in de luchtsluis en Technological Prowess mogen elke kaart van de lijn kiezen. Volgt uit het besluit hierboven.
+- **Afgesneden vluchtroute houdt een gevecht zonder schade niet gaande (TESTBASELINE).** Krijgt niemand schade, dan gaat de aanvaller terug, ook als de kaart is gespeeld. Voorstel van Claude, bevestigd door Martijn via chat. Verwerkt in §14; de motor deed dit al.
+- **Predictive Analysis (Datacentrum) geeft ook korting op plek 1 t/m 3 (TESTBASELINE).** "Personages op plek 1 t/m 3 van de ontwikkelingslijn kosten jou ook 1 geld minder." De oude tekst (plek 3 mogen kopen) deed niets meer nu alle 6 kaarten te koop zijn. Voorstel van Claude, gekozen door Martijn op de keuzepagina. Verwerkt in Bijlage A en `data/infrastructuur.csv`.
 
 ## 2026-12-29
 
@@ -208,7 +212,7 @@ Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovena
 
 ## Openstaande voorstellen
 
-- Geen.
+Geen.
 
 ## Eerdere besluiten
 

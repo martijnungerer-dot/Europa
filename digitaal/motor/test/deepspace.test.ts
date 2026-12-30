@@ -13,7 +13,7 @@ const beweegReden = (s: Staat, id: string, doel: number | "basis") =>
 /** Een beurt zonder gevolgen: geen events en een verval dat niets doet. */
 function stil(s: Staat): Staat {
   s.tijdlijn = [];
-  s.lijn[8] = "OK-smokkelaarsloods";
+  s.lijn[5] = "OK-smokkelaarsloods";
   return pas(s).staat;
 }
 
@@ -288,9 +288,9 @@ test("§11 non-kaart: kost het verval van Kolonel Reyk het laatste schip, dan is
   const reyk = "OK-kolonel-reyk";
   for (const stapel of [s.lijn, s.ontwikkelstapel]) {
     const plek = stapel.indexOf(reyk);
-    if (plek >= 0) stapel[plek] = s.lijn[8]!;
+    if (plek >= 0) stapel[plek] = s.lijn[5]!;
   }
-  s.lijn[8] = reyk;
+  s.lijn[5] = reyk;
   const v = vloot(s, ORSINI, 0, "2-1");
   const schip = van(s, v)!.schepen[0]!.id;
   for (const f of Object.values(s.families)) f.sporen.D = f.id === ORSINI ? 2 : 1;
@@ -313,7 +313,7 @@ test("§11 non-kaart: naar een eigen vloot kan alleen als het samen past", () =>
   assert.deepEqual([van(na, past.v)!.vak, van(na, past.v)!.schepen.length], [vak(3, 1), 3]);
 });
 
-test("§11, §14 non-kaart Verdwaalde koerier: het vakje blijft leeg en plek 9 valt meteen", () => {
+test("§11, §14 non-kaart Verdwaalde koerier: het vakje blijft leeg en plek 6 valt meteen", () => {
   let s = begin();
   sporen(s, ORSINI, 3, 2);
   s.laagdecks["2"] = ["N2-01", ...s.laagdecks["2"].filter((k) => k !== "N2-01")];
@@ -322,8 +322,8 @@ test("§11, §14 non-kaart Verdwaalde koerier: het vakje blijft leeg en plek 9 v
   s = beantwoord(ga(s, v, vak(2, 1)));
   assert.ok(van(s, v)!.vak! < 3, "alleen in de Dokring liggen kaarten");
   assert.equal(s.grid[vak(2, 1)]!.kaart, null);
-  assert.equal(s.lijn.length, 9);
-  assert.ok(!s.lijn.includes(lijn[8]!));
+  assert.equal(s.lijn.length, 6);
+  assert.ok(!s.lijn.includes(lijn[5]!));
 });
 
 test("§14 non-kaart Noodsignaal: een kaart van het hoogste fasedeck van deze generatie, achter het actieve event", () => {

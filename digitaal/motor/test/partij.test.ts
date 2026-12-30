@@ -58,7 +58,7 @@ test("ongedaan maken: binnen de beurt, niet voorbij nieuwe informatie of het ein
   partij.maakOngedaan();
   assert.deepEqual(partij.staat, voor);
   assert.equal(partij.logboek.length, regels);
-  const kaart = partij.staat.lijn[8]!;
+  const kaart = partij.staat.lijn[5]!;
   partij.doe({ soort: "koop-af", speler, kaart }); // trekt een nieuwe kaart
   assert.equal(partij.kanOngedaan, false);
   assert.throws(() => partij.maakOngedaan(), /ongedaan/);

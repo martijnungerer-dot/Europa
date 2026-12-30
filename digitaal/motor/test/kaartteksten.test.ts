@@ -16,7 +16,7 @@ function totVraag(s: Staat, soort: string): Staat {
     if (s.fase === "einde" || s.generatie > 1) throw new Error(`${soort} wordt niet gevraagd`);
     s.tijdlijn = [];
     s.pot = 80;
-    if (s.beurt) legKaart(s, 9, "OK-senator-malbrec");
+    if (s.beurt) legKaart(s, 6, "OK-senator-malbrec");
     s = s.vraag ? antwoord(s, s.vraag.opties[0]!) : pas(s).staat;
   }
   return s;
@@ -90,7 +90,7 @@ test("Aldric: de twee kaarten blijven in dezelfde volgorde en alleen de bezochte
   for (const id of VIER.slice(1)) f(s, id).sporen.T = 3;
   s.beurt!.speler = SARRA;
   s.stappen = s.stappen.filter((x) => x.doe !== "beurt");
-  legKaart(s, 9, "OK-kwantumfysicus-aldric");
+  legKaart(s, 6, "OK-kwantumfysicus-aldric");
   const [een, twee] = s.ontwikkelstapel;
   const uit = pas(s);
   assert.deepEqual([uit.staat.vraag, uit.staat.lijn[0], uit.staat.ontwikkelstapel[0]], [null, een, twee]);

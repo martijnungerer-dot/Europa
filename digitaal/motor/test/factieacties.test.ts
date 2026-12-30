@@ -69,7 +69,7 @@ test("§7 Gerichte Brownout: niemand gebruikt de tegel nog in deze biedfase, daa
 
 test("§7 Technological Prowess: het effect van een kaart met een T-eis, zonder te betalen", () => {
   const met6 = (kaart: string, T: number) => met(["technological-prowess"], (x) => {
-    legKaart(x, 6, kaart);
+    legKaart(x, 3, kaart);
     f(x).sporen.T = T;
   });
   const metEis = [...inhoud.ontwikkelingskaarten.values()].find((k) => k.voorwaarde.T && k.opbrengst)!;

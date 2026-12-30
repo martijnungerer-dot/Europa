@@ -34,7 +34,7 @@ GEWIJZIGD (29-12-2026, Martijn via de keuzepagina) — **Jij kiest zelf.** Moet 
 
 - **1e plaats — Indirect:** +1 invloed (resource), 1 invloedskaart.
 
-- 1e plaats — Actie (kies één): Technological Prowess — gebruik een ontwikkelingskaart van plek 4 t/m 9 van de ontwikkelingslijn (GEWIJZIGD 24-12-2026) met technologievoorwaarden zonder extra resourcekosten; je moet nog steeds aan alle technologievoorwaarden voldoen. GEWIJZIGD (29-12-2026, Martijn via de keuzepagina): de kaart gaat naar je huis en telt als een aankoop voor 0 geld. Alles wat op kopen reageert, geldt dus ook, zoals een Incentive op die kaart. Óf Deep Space Integratie — tot de volgende statusfase mag je één vloot extra hebben, maar nooit meer dan vijf (tijdelijk, geen permanente verhoging van het D-spoor). Vervalt de extra vloot, dan gaan de schepen die niet meer in een toegestane vloot passen naar de Scheepswerf (§11). GEWIJZIGD 10-11-2026.
+- 1e plaats — Actie (kies één): Technological Prowess — gebruik een ontwikkelingskaart van de ontwikkelingslijn (GEWIJZIGD 30-12-2026) met technologievoorwaarden zonder extra resourcekosten; je moet nog steeds aan alle technologievoorwaarden voldoen. GEWIJZIGD (29-12-2026, Martijn via de keuzepagina): de kaart gaat naar je huis en telt als een aankoop voor 0 geld. Alles wat op kopen reageert, geldt dus ook, zoals een Incentive op die kaart. Óf Deep Space Integratie — tot de volgende statusfase mag je één vloot extra hebben, maar nooit meer dan vijf (tijdelijk, geen permanente verhoging van het D-spoor). Vervalt de extra vloot, dan gaan de schepen die niet meer in een toegestane vloot passen naar de Scheepswerf (§11). GEWIJZIGD 10-11-2026.
 
 - **2e plaats:** kies één — Direct, Indirect, één van de acties, of behoud van de basis ability.
 

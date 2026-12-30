@@ -15,11 +15,11 @@ IE-nietig-verklaard,Nietig verklaard,bord,topeffect,Je eigen beurt in de biedfas
 IE-nog-een-keer,Nog een keer,bord,topeffect,Na je hoofdactie op een tegel,een Ingenieur in je huis,"Gebruik je tegel van level 1, 2 of 3 meteen opnieuw. Betaal opnieuw.",test
 IE-noodherstel,Noodherstel,bord,gewoon,Je eigen beurt in de biedfase,—,"Betaal 2 geld aan de pot. Herstel 1 ondergelopen tegel, van elk level.",test
 IE-noodpomp,Noodpomp,bord,gewoon,"Noodprotocol, na het aanwijzen van de tegels",—,Bescherm 1 aangewezen tegel zonder te betalen. Er wordt geen andere tegel voor aangewezen.,test
-IE-onder-vier-ogen,Onder vier ogen,bord,gewoon,Je eigen beurt in de biedfase,—,"Reserveer 1 personage van plek 4 t/m 9. Koop je het deze generatie, dan betaal je 1 geld minder.",test
+IE-onder-vier-ogen,Onder vier ogen,bord,gewoon,Je eigen beurt in de biedfase,—,"Reserveer 1 personage van de lijn. Koop je het deze generatie, dan betaal je 1 geld minder.",test
 IE-onderonsje,Onderonsje,bord,gewoon,"Factieresolutie, na het onthullen",—,Je wint deze generatie alle gelijke standen bij de facties.,test
-IE-ongeluk-in-de-luchtsluis,Ongeluk in de luchtsluis,bord,gewoon,Je eigen beurt in de biedfase,—,"Betaal 3 geld aan de pot. Leg 1 personage van plek 4 t/m 9 op de aflegstapel, zonder verval.",test
+IE-ongeluk-in-de-luchtsluis,Ongeluk in de luchtsluis,bord,gewoon,Je eigen beurt in de biedfase,—,"Betaal 3 geld aan de pot. Leg 1 personage van de lijn op de aflegstapel, zonder verval.",test
 IE-publieke-garantie,Publieke garantie,bord,gewoon,Als je bijdraagt aan de missie,—,Schuif de barometer 4 extra vooruit.,test
-IE-stoelendans,Stoelendans,bord,gewoon,"Einde van een ronde, vlak voor het verval",—,Wissel de personages op plek 8 en 9. Nu valt het andere.,test
+IE-stoelendans,Stoelendans,bord,gewoon,"Einde van een ronde, vlak voor het verval",—,Wissel de personages op plek 5 en 6. Nu valt het andere.,test
 IE-voldongen-feit,Voldongen feit,bord,topeffect,"Factieresolutie, na het bepalen van de rangorde",top 3 bij 3 facties en een Diplomaat in je huis,Win één factie waar je 2e of 3e staat.,test
 IE-vriendenprijs,Vriendenprijs,bord,gewoon,"Als je een upgrade, tech of enginekaart koopt",—,"Betaal 4 geld minder, met een minimum van 2 geld.",test
 IE-afgesneden-vluchtroute,Afgesneden vluchtroute,grid,gewoon,"Gevecht, begin van een ronde",—,"De vijandelijke vloot kan zich aan het einde van deze gevechtsronde niet terugtrekken, ook niet als dat verplicht is.",test

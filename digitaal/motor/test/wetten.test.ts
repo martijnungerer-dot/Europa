@@ -31,7 +31,7 @@ function laatste(pas: (s: Staat) => void = () => {}): Staat {
   let s = begin();
   while (s.ronde < 5 || s.beurt!.speler !== s.beurtvolgorde.at(-1)) s = volgendeBeurt(s);
   s.tijdlijn = [];
-  s.lijn[8] = "OK-smokkelaarsloods";
+  s.lijn[5] = "OK-smokkelaarsloods";
   s.pot = 60;
   for (const x of Object.values(s.families)) Object.assign(x, { geld: 10, materialen: 2, invloed: 0, legitimiteit: 0, bezoek: [], sporen: { G: 0, T: 1, D: 1, I: 0 } });
   pas(s);
@@ -235,7 +235,7 @@ function herstem(naam: Variantnaam = "Inzetregels", vooraf: (s: Staat) => void =
   const s = begin([SARRA, ORSINI, HALDEN, LINDQVIST]);
   s.generatie = 3;
   s.tijdlijn = [];
-  s.lijn[8] = "OK-smokkelaarsloods";
+  s.lijn[5] = "OK-smokkelaarsloods";
   for (const familie of Object.values(s.families)) Object.assign(familie, { invloed: 0, legitimiteit: 0 });
   vooraf(s);
   return wet(s, naam);
@@ -493,7 +493,7 @@ test("wet 9: Kolonisten met geld uit de pot, met een quotum voor de hele tafel, 
   const kaart = [...inhoud.ontwikkelingskaarten.values()].find((k) => k.categorie === "Kolonisten" && k.opbrengst && Object.keys(k.voorwaarde).length === 0)!;
   const koop = (naam: Variantnaam, pas: (s: Staat) => void = () => {}) => {
     const s = beurt(naam);
-    s.lijn[4] = kaart.id;
+    s.lijn[1] = kaart.id;
     s.pot = 5;
     pas(s);
     const na = doe(s, { soort: "koop-kaart", speler: ORSINI, kaart: kaart.id, betaal: "geld" });
