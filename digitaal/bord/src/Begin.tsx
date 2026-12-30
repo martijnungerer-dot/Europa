@@ -3,7 +3,6 @@ import { HUIS, inhoud, rijen } from "./spel.ts";
 import { Icoon, kleur } from "./Deel.tsx";
 
 export const NOG_NIET = [
-  "Magistraat Corwin",
   "Art voor de overige personages, vier tegels en de hemellichamen",
 ];
 

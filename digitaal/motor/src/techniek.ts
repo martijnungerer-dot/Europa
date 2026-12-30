@@ -26,6 +26,7 @@ export interface Doorlopend {
   negeerAlsVerdediger?: number;
   reach?: number;
   gelijkspel?: number;
+  stemkracht?: number;
   ruilacties?: number;
   voorwaardekorting?: number;
   activeringskorting?: number;

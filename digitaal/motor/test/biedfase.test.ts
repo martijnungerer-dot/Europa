@@ -120,9 +120,17 @@ test("§14: een voorwaarde blokkeert kopen, maar niet afkopen", () => {
 
 test("een kaart waarvan de motor het effect niet kent, is niet te koop maar wel af te kopen", () => {
   const s = begin();
-  legLijn(s, 6, "OK-magistraat-corwin");
-  assert.match(redenVan(s, { soort: "koop-kaart", kaart: "OK-magistraat-corwin" })!, /effect/);
-  assert.equal(redenVan(s, { soort: "koop-af", kaart: "OK-magistraat-corwin" }), null);
+  legLijn(s, 6, "OK-propagandist-ilva");
+  const kaart = inhoud.ontwikkelingskaarten.get("OK-propagandist-ilva")!;
+  const echt = { ...kaart };
+  try {
+    // Alsof deze tekst in data/ is veranderd.
+    Object.assign(kaart, { effecttekst: "Iets nieuws.", opbrengst: null });
+    assert.match(redenVan(s, { soort: "koop-kaart", kaart: kaart.id })!, /effect/);
+    assert.equal(redenVan(s, { soort: "koop-af", kaart: kaart.id }), null);
+  } finally {
+    Object.assign(kaart, echt);
+  }
 });
 
 test("§4: tokens naar keuze worden één voor één gevraagd, tot het maximum van een spoor", () => {

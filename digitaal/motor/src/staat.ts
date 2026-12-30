@@ -441,7 +441,7 @@ export type Stap =
   | { doe: "basis-ability"; speler: string; geplaatst: string[] }
   | { doe: "pot-bouwt" }
   | ({ doe: "stemming" } & Stemming)
-  | { doe: "kies-herstemming" | "kies-weghalen"; speler: string }
+  | { doe: "kies-herstemming" | "kies-weghalen" | "wetsstapel"; speler: string }
   /** `nu` is de stem waar de eerste van `wachtend` mee bezig is. */
   | { doe: "stem"; wachtend: string[]; stemmen: Record<string, Stem>; nu: Partial<Stem> }
   | { doe: "stemmen-open"; stemmen: Record<string, Stem> }

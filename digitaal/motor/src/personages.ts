@@ -8,6 +8,7 @@ import type { Baat } from "./opbrengst.ts";
 import type { Bezoek, Meekomer, Werkplaats } from "./staat.ts";
 import { RONDES, type Tafel } from "./tafel.ts";
 import { eigenSchepen, NOODSCHILD, RICHTLASER, som, type Doorlopend, type Techniek } from "./techniek.ts";
+import { herstembaar } from "./wetten.ts";
 
 /** Iets wat een gevallen personage pas later doet; zolang ligt de kaart met `wacht` bij de familie (§14). */
 export type Wacht =
@@ -40,6 +41,7 @@ interface Koop {
 
 const VOSS: Meekomer = { waarden: "3-4", fiche: null };
 const SOLVEIG: Meekomer = { waarden: "2-2", fiche: "IN-engineering-bay-l1:fiche" };
+const LEGITIMITEIT_WEGHALEN = 2;
 const PRIJS_VERSTEKELINGEN = 5;
 const MAX_VASTE_P = 3;
 const TARIEF = 2;
@@ -145,6 +147,24 @@ const KOOP: Record<string, Koop> = {
     voer: (tafel, speler) => tafel.eerst({ doe: "reserveer", speler }),
   },
   "Deze generatie tel je +3 invloed bij elke gelijke stand die met invloed wordt beslist": { geeft: { gelijkspel: 3 } },
+  "Wijs een geldende wet aan. Aan het einde van deze ronde stemt de tafel er opnieuw over. +2 stemkracht bij elke wetstemming deze generatie.": {
+    geeft: { stemkracht: 2 },
+    // TESTAANNAME: is er geen wet om opnieuw over te stemmen, dan geeft Corwin alleen de stemkracht (README, vraag 85).
+    voer(tafel, speler) {
+      if (herstembaar(tafel).length > 0) tafel.eerst({ doe: "kies-herstemming", speler });
+    },
+  },
+  "Lever 2 legitimiteit in en haal 1 geldende wet weg. Die kaart gaat uit het spel.": {
+    weiger(tafel, speler) {
+      const { legitimiteit } = tafel.familie(speler);
+      if (legitimiteit < LEGITIMITEIT_WEGHALEN) return `Dit kost ${LEGITIMITEIT_WEGHALEN} legitimiteit; je hebt er ${legitimiteit}`;
+      return tafel.staat.wetten.aangenomen.length === 0 ? "Er geldt nog geen wet" : null;
+    },
+    voer(tafel, speler) {
+      tafel.familie(speler).legitimiteit -= LEGITIMITEIT_WEGHALEN;
+      tafel.eerst({ doe: "kies-weghalen", speler });
+    },
+  },
   "Deze generatie een 2e ruilactie met de pot toegestaan.": { geeft: { ruilacties: 1 } },
   "Deze generatie geldt elke koopvoorwaarde voor ontwikkelingskaarten en technologiefiches als 1 lager (minimum 0) — infrastructuur en Reach blijven ongemoeid": {
     geeft: { voorwaardekorting: 1 },
@@ -183,6 +203,7 @@ const VERVAL: Record<string, Verval> = {
   "In je volgende gridactie heeft je vloot +1 snelheid.": { wacht: "grid-sneller" },
   "De volgende keer dat een vloot van jou vanuit een lagere laag in laag 2 of 3 komt, betaal je 2 geld aan de pot.": { wacht: "laag-tol" },
   "Je volgende ontdekking kost 1 materiaal. Heb je dat niet, dan mag je niet ontdekken.": { wacht: "ontdek-tol" },
+  "Bekijk de bovenste kaart van de gesloten wetsstapel. Laat hem liggen of leg hem onderop.": { voer: (tafel, speler) => tafel.eerst({ doe: "wetsstapel", speler }) },
   "Je volgende factiebod leg je open neer.": { wacht: "bod-open" },
   "In de komende statusfase mag jij geen tegels beschermen tegen onderlopen.": { wacht: "geen-bescherming" },
   "Plaats een Richtlaser-fiche op een schip zonder tech.": { voer: (tafel, speler) => tafel.eerst({ doe: "gratis-fiche", speler, level: 0, aantal: 1, fiche: RICHTLASER }) },

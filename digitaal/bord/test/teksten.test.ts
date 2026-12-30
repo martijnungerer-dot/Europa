@@ -28,7 +28,7 @@ test("elke zet en elke keuze heeft een eigen, leesbare tekst en een plek op het 
   const soorten = new Set<string>();
   const fouten = new Set<string>();
   const vragen = new Set<string>();
-  for (let zaad = 1; zaad <= 18; zaad++) {
+  for (let zaad = 1; zaad <= 20; zaad++) {
     const partij = Partij.nieuw(motor, { zaad: `tekst-${zaad}`, families: ["FB-01", "FB-02", "FB-03", "FB-04", "FB-05"].slice(0, 3 + (zaad % 3)) });
     if (zaad > 12) rijk(partij.staat);
     const kies = dobbel(zaad);
@@ -48,12 +48,12 @@ test("elke zet en elke keuze heeft een eigen, leesbare tekst en een plek op het 
       }
       const kan = zetten.filter((z) => !z.reden);
       // Zeldzame zetten eerst, anders hangt het van het toeval af of hun vraag voorkomt.
-      const zeldzaam = kan.find(({ zet }) => (zet.soort === "invloedskaart" && zet.kaart === "IK-23" && zet.gebruik === "bord") || (zet.soort === "koop-kaart" && ["OK-de-tinkerer", "OK-consul-baret"].includes(zet.kaart)));
+      const zeldzaam = kan.find(({ zet }) => (zet.soort === "invloedskaart" && zet.kaart === "IK-23" && zet.gebruik === "bord") || (zet.soort === "koop-kaart" && ["OK-de-tinkerer", "OK-consul-baret", "OK-magistraat-corwin", "OK-senator-malbrec"].includes(zet.kaart)));
       partij.doe((zeldzaam ?? kan[kies(kan.length)]!).zet);
     }
   }
   assert.deepEqual([...fouten].slice(0, 25), []);
-  for (const soort of ["vuist", "pot-bouwt", "spoor-terug", "sluisvloot", "sluisdoel", "andere-tegels", "tegelgebruik", "wet-kiezen", "stem", "vetorecht", "stemuitslag", "werk-plaatsen", "werk-door-wet", "startkaarten", "kaartmoment", "bezoek", "bouwvergunning", "luchtsluis", "inzien", "bordkorting", "gelijke-stand", "talentscout", "basis-ability", "tinkerplek"]) assert.ok(vragen.has(soort), `${soort} komt voor`);
+  for (const soort of ["vuist", "pot-bouwt", "spoor-terug", "sluisvloot", "sluisdoel", "andere-tegels", "tegelgebruik", "wet-kiezen", "stem", "vetorecht", "stemuitslag", "werk-plaatsen", "werk-door-wet", "startkaarten", "kaartmoment", "bezoek", "bouwvergunning", "luchtsluis", "inzien", "bordkorting", "gelijke-stand", "talentscout", "basis-ability", "tinkerplek", "kies-herstemming", "wetsstapel"]) assert.ok(vragen.has(soort), `${soort} komt voor`);
   for (const soort of ["laad-fiche", "plaats-werk", "invloedskaart"]) assert.ok(soorten.has(soort), `${soort} komt voor`);
   assert.ok(soorten.has("afluisteren"), "Signaalonderschepping komt voor");
   for (const soort of ["koeriersdienst", "speculeer", "gilde-herstel", "versnelde-bouw", "brownout", "prowess"]) assert.ok(soorten.has(soort), soort);

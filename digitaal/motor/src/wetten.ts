@@ -10,6 +10,7 @@ const RAAD = "FA-kolonistenraad";
 /** Zoveel wetten trekt de winnaar van de Kolonistenraad om er één uit te kiezen. */
 const TREKKEN = 3;
 const NIET = "niet";
+const LIGGEN = "laten liggen";
 const LEGITIMITEIT = 3;
 const VP = { voor: 2, grootste: 1 };
 const VARIANTEN = [0, 1, 2] as const;
@@ -194,7 +195,7 @@ function kracht(tafel: Tafel, speler: string, { invloed, metGeld, legitimiteit }
   const { sporen, stembonus } = tafel.familie(speler);
   const { door, herstemming } = tafel.staat.wetten.stemming!;
   // Wie een herstemming begint, krijgt de stemkracht voor het brengen van de wet niet (§19.2).
-  return sporen.I + invloed + metGeld + LEGITIMITEIT * legitimiteit + stembonus + (door === speler && !herstemming ? 1 : 0);
+  return sporen.I + invloed + metGeld + LEGITIMITEIT * legitimiteit + stembonus + som(tafel, speler, "stemkracht") + (door === speler && !herstemming ? 1 : 0);
 }
 
 const reeks = (n: number) => [...Array(n + 1).keys()];
@@ -205,7 +206,7 @@ function geefVp(tafel: Tafel, speler: string, vp: number, waarvoor: string): voi
   tafel.meld("vp", `${tafel.huis(speler)} krijgt ${vp} VP ${waarvoor}`, speler);
 }
 
-type Wetstap = "wet-kiezen" | "stemming" | "herstemmen" | "kies-herstemming" | "kies-weghalen" | "stem" | "stemmen-open" | "vetorecht" | "stemuitslag" | "bestuurswet" | "dividend" | "agendazetter";
+type Wetstap = "wet-kiezen" | "stemming" | "herstemmen" | "kies-herstemming" | "kies-weghalen" | "wetsstapel" | "stem" | "stemmen-open" | "vetorecht" | "stemuitslag" | "bestuurswet" | "dividend" | "agendazetter";
 
 export const WETSTAPPEN: { [D in Wetstap]: Afhandeling<StapVan<D>> } = {
   /** De winnaar van de Kolonistenraad trekt geheim drie wetten en legt er één op de volgende tijdlijn (§7, §19.1). */
@@ -247,6 +248,21 @@ export const WETSTAPPEN: { [D in Wetstap]: Afhandeling<StapVan<D>> } = {
   "kies-weghalen": {
     voer: (tafel, { speler }) => ({ speler, tekst: "Welke geldende wet haal je weg?", opties: tafel.staat.wetten.aangenomen.map((w) => w.wet) }),
     antwoord: (tafel, { speler }, keuze) => haalWetWeg(tafel, speler, keuze as string),
+  },
+  /** Het verval van Magistraat Corwin (Bijlage C). Welke wet het is, ziet alleen deze familie. */
+  wetsstapel: {
+    voer(tafel, { speler }) {
+      const bovenste = tafel.staat.wetten.stapel[0];
+      if (!bovenste) return tafel.meld("wet", "De wetsstapel is leeg; er gebeurt niets");
+      tafel.onthuld = true;
+      tafel.fluister("wet", `Bovenop de wetsstapel ligt ${wetkaart(bovenste).naam}`, speler);
+      return { speler, tekst: "Wat doe je met de bovenste kaart van de wetsstapel?", opties: [LIGGEN, "onderop"] };
+    },
+    antwoord(tafel, { speler }, keuze) {
+      const { wetten } = tafel.staat;
+      if (keuze !== LIGGEN) wetten.stapel.push(wetten.stapel.shift()!);
+      tafel.meld("wet", `${tafel.huis(speler)} ${keuze === LIGGEN ? "laat de bovenste wetkaart liggen" : "legt de bovenste wetkaart onderop"}`, speler);
+    },
   },
   /** Iedereen kiest gesloten; op één scherm gaat dat na elkaar. Wat je niet hebt, wordt niet gevraagd. */
   stem: {

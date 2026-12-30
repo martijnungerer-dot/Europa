@@ -62,7 +62,6 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 ## Wat nog niet werkt
 
 - **Meer dan 3 schepen na een gevecht** (§11): geen enkel effect voegt nu tijdens een gevecht een schip toe zonder zelf plaats te vragen, dus die regel zit er nog niet in.
-- **Magistraat Corwin** wacht op zijn nieuwe kaarttekst, zowel bij kopen als bij verval.
 - **Kaartteksten.** Eenvoudige teksten ("+2 invloed", "Verlies 2 geld aan…") leest de motor zelf uit `data/`. Bijzondere teksten staan letterlijk in `src/personages.ts`, `src/techniek.ts`, `src/gebeurtenissen.ts`, `src/invloedskaarten.ts` en `src/inhoud.ts`. Verandert zo'n tekst in `data/`, dan kent de motor hem niet meer en meldt een test dat.
 
 De motor doet nooit alsof: een kaart of versneller waarvan hij het effect niet kan uitvoeren, is niet te koop (afkopen kan wel). Een verval- of eventtekst die hij niet kan uitvoeren, meldt hij als `open-effect`.
@@ -123,3 +122,4 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 78 | De tegel naast de Tinkerwerkplaats is verplaatst met Herstructurering (§7, Bijlage C). Schuift de prijs in de werkplaats mee? | Ja, het is dezelfde actie |
 | 79 | Kun je met Herstructurering ook een ondergelopen tegel verplaatsen (§7)? | Ja; hij blijft ondergelopen |
 | 80 | Vanaf wanneer werkt de ability van de Corporatie in de statusfase (§7)? | Vanaf het moment dat je haar wint, tot de beloningen van de volgende factieresolutie |
+| 85 | Je koopt Magistraat Corwin en er is geen wet om opnieuw over te stemmen (§19, Bijlage C). Mag dat? | Ja; je krijgt dan alleen de +2 stemkracht |

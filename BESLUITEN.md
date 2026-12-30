@@ -2,6 +2,10 @@
 
 Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovenaan. Voorstellen die nog niet zijn bevestigd staan onder "Openstaande voorstellen".
 
+## 2026-12-30
+
+- **Magistraat Corwin en Senator Malbrec passen bij de wetten op de tijdlijn (TESTBASELINE).** Corwin (6 geld) laat de tafel aan het einde van de ronde opnieuw stemmen over een geldende wet en geeft +2 stemkracht bij elke wetstemming deze generatie; als hij valt, kijk je naar de bovenste kaart van de gesloten wetsstapel. Malbrec kost nu 8 geld met I ≥ 4 (was 6 geld zonder voorwaarde) en haalt voor 2 legitimiteit een geldende wet weg. Voorstel van Claude, beide kaarten goedgekeurd door Martijn op de nalooppagina (29-12-2026). De nieuwe afkoopprijzen en het zwaardere verval van Malbrec volgen met de rest van de spooropbouw. Verwerkt in Bijlage C, `data/ontwikkelingskaarten.csv`, de regelmotor en het digitale bord.
+
 ## 2026-12-29
 
 - **Wetten op de tijdlijn (TESTBASELINE).** De winnaar van de Kolonistenraad trekt drie wetten van een gesloten stapel, kiest er één en schudt de andere terug. De gekozen wet ligt in de volgende generatie open tussen vier eventkaarten. De tafel stemt aan het einde van de ronde waarin zij actief is, de pot krijgt eenmalig 2 tot 6 geld en de wet geldt direct. Wint niemand de Kolonistenraad, dan komt er geen wet. Het idee is van Martijn via chat; plek, ingang en potgeld zijn voorstellen van Claude, gekozen door Martijn op de keuzepagina. Vervangt van 27 en 28-12-2026: vijf wetten op een open rij, elke generatie een stemming, en stemmen in statusfase stap 7c. Verwerkt in §2, §4, §5, §6, §7, §12, §14, §18, §19 en `data/`.

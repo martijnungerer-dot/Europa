@@ -7,7 +7,7 @@ import { f, koop, legKaart, schipVan, tafel, valt, verder, VIER } from "./person
 const pTegel = (tegel: string): Zet => ({ soort: "p-tegel", speler: ORSINI, tegel });
 const railgun: Zet = { soort: "koop-techniek", speler: ORSINI, techniek: "IN-engineering-bay-l1:upgrade", schip: null, subactie: false };
 
-test("alleen Magistraat Corwin voert de motor nog niet uit", () => {
+test("de motor voert elk koopeffect uit", () => {
   const s = tafel();
   const niet = [...inhoud.ontwikkelingskaarten.keys()].filter((id) => {
     const x = structuredClone(s);
@@ -17,12 +17,10 @@ test("alleen Magistraat Corwin voert de motor nog niet uit", () => {
     vloot(x, ORSINI, 0, "2-1", "2-1");
     return /De motor kan/.test(reden(x, { soort: "koop-kaart", speler: ORSINI, kaart: id, betaal: "geld" }) ?? "");
   });
-  assert.deepEqual(niet.sort(), [
-    "OK-magistraat-corwin",
-  ]);
+  assert.deepEqual(niet, []);
 });
 
-test("verval dat de motor niet uitvoert, wordt gemeld: alleen Corwin, die op de wetten wacht", () => {
+test("de motor voert elk verval uit", () => {
   const open = [...inhoud.ontwikkelingskaarten.keys()].filter((id) => {
     const s = tafel();
     s.beurt!.speler = SARRA;
@@ -30,7 +28,7 @@ test("verval dat de motor niet uitvoert, wordt gemeld: alleen Corwin, die op de 
     legKaart(s, 9, id);
     return pas(s).gebeurtenissen.some((g) => g.soort === "open-effect");
   });
-  assert.deepEqual(open.sort(), ["OK-magistraat-corwin"]);
+  assert.deepEqual(open, []);
 });
 
 // ---------------------------------------------------------------- verval
@@ -132,6 +130,15 @@ test("Senator Malbrec: de volgende ontdekking kost 1 materiaal; zonder materiaal
   let s = valt("OK-senator-malbrec", vooraf(2));
   s = beantwoord(ga(s, s.vloten[0]!.id, vak(2, 1)));
   assert.deepEqual([f(s).materialen, f(s).bezoek.find((b) => b.kaart === "OK-senator-malbrec")!.wacht], [1, false]);
+});
+
+test("Magistraat Corwin valt: bekijk de bovenste wetkaart en laat hem liggen of leg hem onderop; alleen die familie ziet welke", () => {
+  const s = valt("OK-magistraat-corwin", (x) => (x.wetten.stapel = ["WK-01", "WK-02", "WK-03"]));
+  const stapel = s.wetten.stapel;
+  assert.deepEqual([s.vraag!.soort, s.vraag!.opties], ["wetsstapel", ["laten liggen", "onderop"]]);
+  assert.deepEqual(antwoord(s, "laten liggen").wetten.stapel, stapel);
+  assert.deepEqual(antwoord(s, "onderop").wetten.stapel, [...stapel.slice(1), stapel[0]]);
+  assert.equal(valt("OK-magistraat-corwin", (x) => (x.wetten.stapel = [])).vraag, null);
 });
 
 test("Dubbelagent: het volgende factiebod ligt open, daarna weer geheim", () => {

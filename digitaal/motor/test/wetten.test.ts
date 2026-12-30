@@ -305,6 +305,53 @@ test("§14, §19.2 Nietig verklaard: de wet stopt meteen, haar herstemming verva
   assert.match(reden(s, kaart)!, /kost 2 legitimiteit/);
 });
 
+const koopkaart = (kaart: string): Zet => ({ soort: "koop-kaart", speler: ORSINI, kaart, betaal: "geld" });
+const opPlek6 = (s: Staat, kaart: string): Staat => {
+  const plek = s.lijn.indexOf(kaart);
+  if (plek >= 0) s.lijn[plek] = s.lijn[5]!;
+  else s.ontwikkelstapel[s.ontwikkelstapel.indexOf(kaart)] = s.lijn[5]!;
+  s.lijn[5] = kaart;
+  return s;
+};
+
+test("Bijlage C Magistraat Corwin: een herstemming aan het einde van de ronde en +2 stemkracht deze generatie", () => {
+  const tweeWetten = beurt("Demilitarisering");
+  tweeWetten.wetten.aangenomen.push({ wet: "WK-04", variant: 0, vanaf: 1 });
+  let s = doe(opPlek6(tweeWetten, "OK-magistraat-corwin"), koopkaart("OK-magistraat-corwin"));
+  assert.deepEqual([s.vraag!.soort, s.vraag!.opties], ["kies-herstemming", ["WK-06", "WK-04"]]);
+  s = antwoord(s, "WK-06");
+  assert.deepEqual([s.wetten.herstemmingen, s.wetten.herstemd], [[{ wet: "WK-06", door: ORSINI }], ["WK-06"]]);
+  const zonder = doe(opPlek6(beurt(), "OK-magistraat-corwin"), koopkaart("OK-magistraat-corwin"));
+  assert.deepEqual([zonder.vraag, f(zonder, ORSINI).kaarten], [null, ["OK-magistraat-corwin"]]);
+
+  // Orsini heeft 1 stemkracht, tegen 2 van Halden en Sarra (die de wet bracht); met Corwin zijn het er 3.
+  const uitslag = (kaarten: string[]) => {
+    const x = stem(stemming((y) => {
+      f(y, ORSINI).kaarten = kaarten;
+      for (const id of [ORSINI, HALDEN]) f(y, id).sporen.I = 1;
+    }, "WK-04", SARRA), { [ORSINI]: [op(2)], [HALDEN]: [op(1)], [LINDQVIST]: [op(2)], [SARRA]: [op(1)] });
+    return x.wetten.aangenomen[0]!.variant;
+  };
+  assert.deepEqual([uitslag([]), uitslag(["OK-magistraat-corwin"])], [1, 2]);
+});
+
+test("Bijlage C Senator Malbrec: 8 geld, I ≥ 4 en 2 legitimiteit; de wet gaat uit het spel", () => {
+  const koop = koopkaart("OK-senator-malbrec");
+  const klaar = (wetnaam: Variantnaam | undefined, I: number, legitimiteit: number) => {
+    const s = opPlek6(beurt(wetnaam), "OK-senator-malbrec");
+    f(s, ORSINI).sporen.I = I;
+    f(s, ORSINI).legitimiteit = legitimiteit;
+    return s;
+  };
+  assert.match(reden(klaar("Demilitarisering", 3, 2), koop)!, /I ≥ 4/);
+  assert.match(reden(klaar("Demilitarisering", 4, 1), koop)!, /kost 2 legitimiteit/);
+  assert.match(reden(klaar(undefined, 4, 2), koop)!, /nog geen wet/);
+  let s = doe(klaar("Demilitarisering", 4, 2), koop);
+  if (s.vraag) s = antwoord(s, "WK-06");
+  assert.deepEqual([f(s, ORSINI).geld, f(s, ORSINI).legitimiteit, s.wetten.aangenomen], [22, 0, []]);
+  assert.ok(!s.wetten.stapel.includes("WK-06"));
+});
+
 test("Bijlage B Agendazetter: 1 I-token en 1 extra stemkracht die blijft liggen tot de volgende stemming", () => {
   const s = beurt();
   s.missie.id = "MI-de-volksraadpleging";

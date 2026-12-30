@@ -42,7 +42,7 @@ V21 — Structurele P betekent vaste voorraad, maximaal 3; tijdelijke P mag daar
 
 Piratenschip (baseline, GEWIJZIGD 10-11-2026): een 4-3, blokkeert zijn vak voor iedereen en verdedigt tegen elke aanvaller, behalve op een Safe Haven: daar doet het niets (§11, GEWIJZIGD 27-12-2026). Wie het verslaat, ligt op het hemellichaam eronder. Dat keert uit in statusfase stap 4, zoals elke inname (§11). GEWIJZIGD (27-12-2026, Martijn via chat): eerder claimde je het direct. TESTBASELINE (27-12-2026, Martijn via chat): zolang er een piratenschip op een hemellichaam ligt, keert het aan niemand uit; een familiefiche blijft liggen. GEWIJZIGD (27-12-2026): het piratenschip van de Kaper blijft liggen tot een vloot het verslaat (was: tot het einde van de generatie). Wegsturen met blokjes kan niet. Spelersschepen blijven na de generatie in bezit, zoals gekochte schepen (§11).
 
-Politici — Senator Voran; nog vijf ontwerpen staan verderop. GEWIJZIGD (22-12-2026): Corwin, Voran en Malbrec zijn aangepast aan §19. Het verval van Voran en Malbrec is een kaarteffect voor één familie, geen wet en zonder stemming (GEWIJZIGD 24-12-2026).
+Politici — Senator Voran; nog vijf ontwerpen staan verderop. GEWIJZIGD (22-12-2026): Corwin, Voran en Malbrec zijn aangepast aan §19. GEWIJZIGD (30-12-2026, Martijn via de nalooppagina): Corwin laat opnieuw stemmen en Malbrec haalt een wet weg (§19.2); Malbrec kost nu 8 geld met I ≥ 4, was 6 geld zonder voorwaarde. Het verval van Voran en Malbrec is een kaarteffect voor één familie, geen wet en zonder stemming (GEWIJZIGD 24-12-2026).
 
 | **Kaart**         | **Prijs** | **Voorwaarde** | **Gekocht**                                                                                                    | **Afkoop → bonus**                                               |
 |-------------------|-----------|----------------|-------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------|
@@ -97,10 +97,10 @@ Politici — Senator Voran; nog vijf ontwerpen staan verderop. GEWIJZIGD (22-12-
 
 | **Kaart**              | **Prijs** | **Voorwaarde**   | **Gekocht**                                                                                                                                                                                                                                     | **Afkoop → bonus** |
 |------------------------|-----------|------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------|
-| **Magistraat Corwin** | 6 | — | Vervang direct één wetkaart in de rij door de bovenste wetkaart van de stapel, op dezelfde plek. Bij een wetstemming in deze generatie heb je +2 stemkracht. | 5 → 1 I-token |
+| **Magistraat Corwin** | 6 | — | Wijs een geldende wet aan. Aan het einde van deze ronde stemt de tafel er opnieuw over. +2 stemkracht bij elke wetstemming deze generatie. | 5 → 1 I-token |
 | **Propagandist Ilva** | 5 | — | +1 legitimiteitstoken + 1 invloed (resource) | 5 → 1 I-token |
 | **Rechter Sebe** | 7 | Legitimiteit ≥ 1 | Deze generatie slaat rood verval jouw familie over; het zoekt de volgende familie op dat spoor (§14) | 5 → 1 I-token |
-| **Senator Malbrec** | 6 | — | +2 legitimiteitstokens. | 5 → 1 T-token |
+| **Senator Malbrec** | 8 | I ≥ 4 | Lever 2 legitimiteit in en haal 1 geldende wet weg. Die kaart gaat uit het spel. | 5 → 1 T-token |
 | **Crisismanager Dahl** | 7 | — | Deze generatie mag jij als eerste kiezen bij het Noodprotocol, ongeacht bijdragescore. | 5 → 1 T-token |
 
 **Kapiteins & Piraten — vervolg (vastgesteld 6-7-2026)**
@@ -192,7 +192,7 @@ GEWIJZIGD (24-12-2026, Martijn via chat) — TESTBASELINE. Elk personage heeft n
 | **Personage** | **Kleur** | **Zoekt** | **Als hij valt** |
 |---|---|---|---|
 | **Senator Voran**, de grenswachter | Rood | D vooraan | De volgende keer dat een vloot van jou vanuit een lagere laag in laag 2 of 3 komt, betaal je 2 geld aan de pot. |
-| **Magistraat Corwin**, de informant | Groen | I achteraan | Bekijk de bovenste wetkaart. Laat hem liggen of leg hem onderop. |
+| **Magistraat Corwin**, de informant | Groen | I achteraan | Bekijk de bovenste kaart van de gesloten wetsstapel. Laat hem liggen of leg hem onderop. |
 | **Propagandist Ilva**, de roddelaar | Rood | I vooraan | Verlies 1 losse invloed. |
 | **Rechter Sebe**, de strenge rechter | Rood | I vooraan | Kies: betaal 2 geld aan de pot of verlies 1 losse invloed. |
 | **Senator Malbrec**, de quarantainemeester | Rood | D vooraan | Je volgende ontdekking kost 1 materiaal. Heb je dat niet, dan mag je niet ontdekken. |
