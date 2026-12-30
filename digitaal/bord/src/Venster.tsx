@@ -11,8 +11,8 @@ import { KORTING_VANAF, Tafel } from "../../motor/src/tafel.ts";
 import { wetkaart } from "../../motor/src/wetkaarten.ts";
 import { tegelprijs } from "../../motor/src/wetten.ts";
 import { CATEGORIE, FACTIE, HUIS, inhoud, rijen, SPOORKLEUR } from "./spel.ts";
-import { kleur, Pionnen, useBlad } from "./Deel.tsx";
-import { beeld } from "./beelden.ts";
+import { Icoon, kleur, Pionnen, useBlad } from "./Deel.tsx";
+import { achter, beeld, huisbeeld } from "./beelden.ts";
 import { Eenmalig, Middelen, Sporen } from "./Huisbalk.tsx";
 import { voorwaarde } from "./Kolonie.tsx";
 import { actienaam, CONVERSIE, doelplek, factienaam, fichenaam, huis, kaartactie, levering, middeltekst, openIncentive, plaatsnaam, plekken, schipkort, tegelnaam, vlootnaam, waartekst, WERKPLAATS, zettekst } from "./teksten.ts";
@@ -244,6 +244,38 @@ export function Acties({ zetten }: { zetten: MogelijkeZet[] }) {
 
 function Regel({ kop, children }: { kop: string; children: ReactNode }) {
   return children ? <p><strong>{kop}</strong> {children}</p> : null;
+}
+
+/**
+ * Het bord van een andere familie als lange balk, net zo lang als je eigen familiebord, met alles wat je als
+ * tegenstander mag zien: middelen, pionnetjes, sporen, het eenmalige fiche, techniek, kaarten en biedingen.
+ */
+export function Familiebalk({ id }: { id: string }) {
+  const { zicht, open } = useBlad();
+  const f = zicht.families[id]!;
+  const rij = rijen.families[id]!;
+  return (
+    <div className="balk gast" style={kleur(HUIS[id]!.kleur)}>
+      <button className="balkhuis" onClick={() => open(`familie:${id}`)} title="Open dit familiebord">
+        <span className="art" style={achter(huisbeeld(huis(inhoud, id)))} /><span className="tint" />
+        <small>Plaats {zicht.beurtvolgorde.indexOf(id) + 1}</small>
+        <b>{huis(inhoud, id)}</b>
+        <span className="rol"><Icoon naam={HUIS[id]!.symbool} maat={12} /> {rij.richting}</span>
+        <em>VP {f.vp}</em>
+      </button>
+      <div className="vak vak-middelen"><Middelen id={id} /><Eenmalig id={id} /></div>
+      <div className="vak vak-sporen"><Sporen id={id} /></div>
+      <div className="vak vak-weten">
+        <Bereik id={id} />
+        <Regel kop="Startbonus">{rij.startbonus}</Regel>
+        <Regel kop="Eenmalig">{rij.eenmalig_effect}</Regel>
+        <Regel kop="Techniek">{f.techniek.map((t) => inhoud.techniek.get(t)!.tekst).join(" · ")}</Regel>
+        <Regel kop="Gesloten op het familiebord">{f.fiches.length > 0 && `${f.fiches.length} ${f.fiches.length === 1 ? "fiche" : "fiches"}`}</Regel>
+        <Regel kop="Kaarten">{[...f.kaarten, ...f.bezoek.map((b) => b.kaart)].map((k) => inhoud.ontwikkelingskaarten.get(k)!.naam).join(", ")}</Regel>
+        <Regel kop="Biedingen">{f.biedingen.map((b) => `${b.munt} op ${b.factie ? factienaam(inhoud, b.factie) : "een geheime factie"}`).join(", ")}</Regel>
+      </div>
+    </div>
+  );
 }
 
 /** Wat het venster van een onderdeel vertelt, zonder de acties: voor de uitschuifbladen van de linkerstrook. Met een kaart erin komt die in plaats van de tekst. */

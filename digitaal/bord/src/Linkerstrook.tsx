@@ -7,7 +7,7 @@ import { achter, huisbeeld } from "./beelden.ts";
 import { Icoon, kanHier, kleur, Merk, Pionnen, Teken, useBlad } from "./Deel.tsx";
 import { HUIS, inhoud } from "./spel.ts";
 import { huis, versnellerkopers } from "./teksten.ts";
-import { Inzicht } from "./Venster.tsx";
+import { Familiebalk, Inzicht } from "./Venster.tsx";
 import { PubliekeWerken, Wetten } from "./Wetten.tsx";
 
 
@@ -323,12 +323,17 @@ export function Linksoverzicht({ sluit }: { sluit(): void }) {
     <div className="achter" onClick={sluit}>
       <div className="linksoverzicht groot" role="dialog" aria-label="De linkerkant van het bord" onClick={(e) => e.stopPropagation()}>
         <header><b>De linkerkant van het bord</b><button onClick={sluit} aria-label="Sluiten">✕</button></header>
-        <div className="pasvlak"><div ref={ref} className="bladen">
-          <div className="bovenrij">
+        <div className="pasvlak"><div ref={ref} className="tweedelen">
+          <section className="deel deel-kolonie">
+            <h3>De kolonie</h3>
             <Missieblad />
-            <div className="naastmissie"><Wetlijst /><PubliekeWerken /></div>
-          </div>
-          <div className="huizenrij">{rest.map((id) => <Inzicht key={id} sleutel={`familie:${id}`} />)}</div>
+            <Wetlijst />
+            <PubliekeWerken />
+          </section>
+          <section className="deel deel-families">
+            <h3>De andere families</h3>
+            {rest.map((id) => <Familiebalk key={id} id={id} />)}
+          </section>
         </div></div>
       </div>
     </div>

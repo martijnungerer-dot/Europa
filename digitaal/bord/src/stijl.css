@@ -395,3 +395,9 @@ details { margin-top: 8px; } details .zet { margin-top: 5px; } summary { cursor:
 .middelen { gap: 6px; } .middelen span b { gap: 3px; font-size: 16px; } .munt.groot { min-width: 32px; height: 32px; font-size: 16px; }
 .middelen .pop .pionnen { height: 32px; gap: 3px; } .middelen .pop .pionnen i { width: 15px; height: 8px; } .middelen .pop .pionnen svg { width: 12px; height: 17px; }
 .middelen .pop .pionnen { flex-direction: row; align-items: flex-end; }
+
+/* Stand 3 in twee gescheiden delen: links de kolonie (missie, wetten, Publieke Werken onder elkaar), rechts de andere families als lange balken. */
+.tweedelen { display: flex; gap: 28px; align-items: flex-start; width: max-content; }
+.deel { display: flex; flex-direction: column; gap: 12px; } .deel h3 { margin: 0; font: 700 13px/18px "Barlow Semi Condensed", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--koper-licht); }
+.deel-kolonie { width: 588px; padding-right: 28px; border-right: 1px solid rgba(201, 154, 85, .4); } .deel-kolonie .werken { min-height: 120px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; padding: 10px 14px; margin: 0; } .deel-kolonie .werken .sluier { background: linear-gradient(90deg, rgba(6, 12, 18, .85) 0%, rgba(6, 12, 18, .3) 45%, transparent 75%); } .deel-kolonie .wetlijst { flex: none; min-height: 60px; }
+.deel-families { width: 940px; } .balk.gast { margin: 0; height: 174px; } .balk.gast .vak-weten { flex: 1; min-width: 0; justify-content: flex-start; gap: 3px; border-right: 0; font: 500 13px/17px Barlow, sans-serif; overflow: hidden; } .balk.gast .vak-weten p { margin: 0; } .balk.gast .vak-weten strong { color: var(--koper-licht); }
