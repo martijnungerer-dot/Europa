@@ -276,7 +276,7 @@ const VERSNELLERSTAP: Record<string, Versnellerstap> = {
   "koop direct een infrastructuurtegel volgens de gewone regels": "bouwploeg",
   "leg een marker op een Safe Haven; komt daar deze generatie een vloot van een ander aan, dan krijg jij 2 geld van de bank": "havenrechten",
   "één van je vloten heeft deze generatie +1 snelheid": "loodsen",
-  "+1 invloedontwikkelingstoken en +1 stemkracht bij de eerstvolgende wetstemming in deze generatie": "agendazetter",
+  "+1 invloedontwikkelingstoken en +1 stemkracht bij de eerstvolgende wetstemming": "agendazetter",
   "win deze generatie alle gelijke standen bij de factieresolutie": "achterkamer",
   "reserveer 1 kaart van plek 4 t/m 9 van de ontwikkelingslijn; alleen jij mag deze kopen tot einde generatie, met 2 geld korting": "reserveer",
   "bekijk de bovenste 3 kaarten van de ontwikkelingsstapel en leg ze terug in zelfgekozen volgorde": "talentscout",

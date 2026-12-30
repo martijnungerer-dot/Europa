@@ -61,7 +61,7 @@ TOEGEVOEGD (29-12-2026, Martijn via keuzepagina; uitwerking van Claude).
 
 ## 19.3 Afspraken voor de kaarten
 
-**Bouwregels.** Een wet is één zin, heeft meestal een klein effect, verbiedt niets en past naast elke andere wet. Vier varianten zijn bewust zwaarder: Progressieve herverdeling, Deregulering van de bouw, Coalitiebestuur en Volledige robotisering (gekozen door Martijn, 29-12-2026). Hooguit twee wetkaarten raken dezelfde handeling. Een wet verandert de andere kaarten op de tijdlijn niet.
+**Bouwregels.** Een wet is één zin, heeft meestal een klein effect, verbiedt niets en past naast elke andere wet. Vier varianten zijn bewust zwaarder: Progressieve herverdeling, Deregulering van de bouw, Coalitiebestuur en Volledige robotisering (gekozen door Martijn, 29-12-2026). Geen van de vier heeft een positieve stembonus (GEWIJZIGD 30-12-2026, Martijn via keuzepagina; was +2 bij Deregulering van de bouw en +1 bij Volledige robotisering). Hooguit twee wetkaarten raken dezelfde handeling. Een wet verandert de andere kaarten op de tijdlijn niet.
 
 **Links, midden en rechts.** Elke wetkaart stelt een politieke vraag die spelers uit de echte wereld herkennen. Links is het collectieve antwoord: herverdelen, publiek bezit, bescherming, plicht. Midden past de gewone regels gematigd aan. Rechts is het antwoord van markt, eigen bezit, orde of een sterke winnaar. De woorden links, midden en rechts staan niet op de kaart; plaats en inhoud laten de richting zien. Geen richting is de juiste, en echte politici of partijen komen niet voor.
 
@@ -93,7 +93,7 @@ De kolom "Herkenbaar als" is uitleg en komt niet op de kaart. De stembonus telt 
 |---|---|---|---|---|---|
 | Links | **Publieke exploitatie** | Publiek bezit: gebruik levert de gemeenschap iets op | Wie een tegel van level 2 of hoger activeert, betaalt 1 geld extra aan de pot. | 0 | 3 |
 | Midden | **Gebruikersbijdrage** | De grote gebruiker betaalt | Wie een tegel van level 3 of 4 activeert, betaalt 1 geld extra aan de pot. | +1 | 3 |
-| Rechts | **Deregulering van de bouw** | Minder regels: bouwen is goedkoop, de rekening komt later | Zelf bouwen kost 2 geld minder; het onderhoud is 4 geld hoger. | +2 | 6 |
+| Rechts | **Deregulering van de bouw** | Minder regels: bouwen is goedkoop, de rekening komt later | Zelf bouwen kost 2 geld minder; het onderhoud is 4 geld hoger. | 0 | 6 |
 
 ### 3. Handvest voor buitenaardse claims
 
@@ -183,7 +183,7 @@ De kolom "Herkenbaar als" is uitleg en komt niet op de kaart. De stembonus telt 
 |---|---|---|---|---|---|
 | Links | **Menselijke arbeid voorop** | Mensenwerk maakt het verschil | Neem je een hemellichaam in laag 2 of 3 in, dan mag je 1 P inzetten: zet er een verdedigingswerk op. | 0 | 4 |
 | Midden | **Gereguleerde automatisering** | Machines mogen, de gemeenschap deelt mee | Je eerste claim per generatie geeft jou en de pot elk 1 geld extra. | +2 | 2 |
-| Rechts | **Volledige robotisering** | Winst eerst, de uitputting komt later | Elke claim geeft 3 geld extra; in het deck van laag 2 en dat van laag 3 zitten voortaan twee kaarten Uitgeputte sector. | +1 | 4 |
+| Rechts | **Volledige robotisering** | Winst eerst, de uitputting komt later | Elke claim geeft 3 geld extra; in het deck van laag 2 en dat van laag 3 zitten voortaan twee kaarten Uitgeputte sector. | 0 | 4 |
 
 **Uitleg bij de kaarten**
 

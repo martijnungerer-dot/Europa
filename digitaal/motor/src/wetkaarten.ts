@@ -20,7 +20,7 @@ export const WETTEN = [
     varianten: [
       { naam: "Publieke exploitatie", tekst: "Wie een tegel van level 2 of hoger activeert, betaalt 1 geld extra aan de pot.", stembonus: 0, pot: 3 },
       { naam: "Gebruikersbijdrage", tekst: "Wie een tegel van level 3 of 4 activeert, betaalt 1 geld extra aan de pot.", stembonus: 1, pot: 3 },
-      { naam: "Deregulering van de bouw", tekst: "Zelf bouwen kost 2 geld minder; het onderhoud is 4 geld hoger.", stembonus: 2, pot: 6 },
+      { naam: "Deregulering van de bouw", tekst: "Zelf bouwen kost 2 geld minder; het onderhoud is 4 geld hoger.", stembonus: 0, pot: 6 },
     ],
   },
   {
@@ -110,7 +110,7 @@ export const WETTEN = [
     varianten: [
       { naam: "Menselijke arbeid voorop", tekst: "Neem je een hemellichaam in laag 2 of 3 in, dan mag je 1 P inzetten: zet er een verdedigingswerk op.", stembonus: 0, pot: 4 },
       { naam: "Gereguleerde automatisering", tekst: "Je eerste claim per generatie geeft jou en de pot elk 1 geld extra.", stembonus: 2, pot: 2 },
-      { naam: "Volledige robotisering", tekst: "Elke claim geeft 3 geld extra; in het deck van laag 2 en dat van laag 3 zitten voortaan twee kaarten Uitgeputte sector.", stembonus: 1, pot: 4 },
+      { naam: "Volledige robotisering", tekst: "Elke claim geeft 3 geld extra; in het deck van laag 2 en dat van laag 3 zitten voortaan twee kaarten Uitgeputte sector.", stembonus: 0, pot: 4 },
     ],
   },
 ] as const;

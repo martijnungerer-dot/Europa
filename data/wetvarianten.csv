@@ -4,7 +4,7 @@ WK-01-M,WK-01,midden,Koloniale reservebijdrage,Inkomen: iedereen betaalt 1 geld 
 WK-01-R,WK-01,rechts,Burgerdividend,Na het onderhoud: iedereen krijgt 1 geld uit de pot.,2,6,test,§19.4
 WK-02-L,WK-02,links,Publieke exploitatie,"Tegel van level 2+ activeren: 1 geld extra, aan de pot.",0,3,test,§19.4
 WK-02-M,WK-02,midden,Gebruikersbijdrage,"Tegel van level 3+ activeren: 1 geld extra, aan de pot.",1,3,test,§19.4
-WK-02-R,WK-02,rechts,Deregulering van de bouw,Zelf bouwen: 2 geld goedkoper. Onderhoud: 4 geld hoger.,2,6,test,§19.4
+WK-02-R,WK-02,rechts,Deregulering van de bouw,Zelf bouwen: 2 geld goedkoper. Onderhoud: 4 geld hoger.,0,6,test,§19.4
 WK-03-L,WK-03,links,Gemeenschappelijk erfgoed,Claim in laag 2 of 3: betaal 1 geld aan de pot.,0,3,test,§19.4
 WK-03-M,WK-03,midden,Exploratievergunningen,Vanaf je 2e claim per generatie: betaal 1 geld aan de pot.,1,3,test,§19.4
 WK-03-R,WK-03,rechts,Eerste claimdoctrine,"Claim in laag 2 of 3: jij krijgt 1 geld, de pot 1 geld minder.",2,5,test,§19.4
@@ -31,4 +31,4 @@ WK-10-M,WK-10,midden,Gereguleerde aanbesteding,Koop je een 2e tegel in de bouwst
 WK-10-R,WK-10,rechts,Beschermde concessies,Tegel van een ander activeren: betaal 1 geld aan de koper.,1,4,test,§19.4
 WK-11-L,WK-11,links,Menselijke arbeid voorop,Inname in laag 2 of 3: zet 1 P in voor een verdedigingswerk daar.,0,4,test,§19.4
 WK-11-M,WK-11,midden,Gereguleerde automatisering,Je 1e claim per generatie: 1 geld extra voor jou en voor de pot.,2,2,test,§19.4
-WK-11-R,WK-11,rechts,Volledige robotisering,Elke claim: 3 geld extra. Laag 2 en 3: elk 2 kaarten Uitgeputte sector erbij.,1,4,test,§19.4
+WK-11-R,WK-11,rechts,Volledige robotisering,Elke claim: 3 geld extra. Laag 2 en 3: elk 2 kaarten Uitgeputte sector erbij.,0,4,test,§19.4

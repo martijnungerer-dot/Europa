@@ -146,7 +146,7 @@ Open: houden Deregulering (+2) en Robotisering (+1) hun stembonus? Vraag `wt-bon
 ## Waar je op moet letten
 
 - **De Diplomaat verliest punten.** Er is één gewone stemming minder. In ons puntenmodel daalt zijn winstkans met ongeveer 4 tot 5 procentpunt. Herstemmingen en het nieuwe huiseffect geven iets terug, maar hoeveel is niet doorgerekend. Meten in de testpartij.
-- **De Volksraadpleging.** De versneller geeft +1 stemkracht bij de eerstvolgende stemming "in deze generatie". Is de wet dan al geweest, dan is dat niets waard. Voorstel: die drie woorden schrappen.
+- **De Volksraadpleging.** De versneller geeft +1 stemkracht bij de eerstvolgende stemming "in deze generatie". Is de wet dan al geweest, dan is dat niets waard. Gekozen door Martijn (verwerkt 30-12-2026): die drie woorden zijn geschrapt.
 - **Zwaardere wetten** worden minder riskant, want de tafel kan ze terugdraaien. Welke wetten een zwaardere kant krijgen, kan daarom nu worden gekozen. Een wet die daardoor de pot meer kost, krijgt een hoger bedrag volgens de tabel hierboven.
 - **Losse invloed** is in de biedfase ook nodig voor andere dingen. Een stemming in ronde 1 zal goedkoper zijn dan een in ronde 5.
 

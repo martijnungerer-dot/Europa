@@ -365,7 +365,7 @@ export interface Familie {
   arbeid: boolean;
   /** Juridisch Vetorecht is deze generatie al gebruikt. */
   veto: boolean;
-  /** Extra stemkracht bij de eerstvolgende stemming van deze generatie. */
+  /** Extra stemkracht bij de eerstvolgende stemming; blijft liggen, ook na de statusfase (Bijlage B). */
   stembonus: number;
   /** Upgrades en enginekaarten. */
   techniek: string[];

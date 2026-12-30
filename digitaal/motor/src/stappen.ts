@@ -729,7 +729,6 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
           publiekeWerken: false,
           arbeid: false,
           veto: false,
-          stembonus: 0,
           subacties: 0,
           afgeluisterd: null,
           ingezien: [],

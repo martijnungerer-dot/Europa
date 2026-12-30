@@ -305,13 +305,15 @@ test("§14, §19.2 Nietig verklaard: de wet stopt meteen, haar herstemming verva
   assert.match(reden(s, kaart)!, /kost 2 legitimiteit/);
 });
 
-test("Bijlage B Agendazetter: 1 I-token en 1 extra stemkracht bij de stemming van deze generatie", () => {
+test("Bijlage B Agendazetter: 1 I-token en 1 extra stemkracht die blijft liggen tot de volgende stemming", () => {
   const s = beurt();
   s.missie.id = "MI-de-volksraadpleging";
   const na = doe(s, { soort: "missie-rechts", speler: ORSINI, versneller: 1 });
   assert.deepEqual([f(na, ORSINI).sporen.I, f(na, ORSINI).stembonus], [f(s, ORSINI).sporen.I + 1, 1]);
   const gestemd = stem(stemming((x) => (f(x, ORSINI).stembonus = 1)), Object.fromEntries(ALLEN.map((id) => [id, [op(0)]])));
   assert.equal(f(gestemd, ORSINI).stembonus, 0, "alleen bij de eerstvolgende stemming");
+  const later = tot(naarStatusfase(laatste((x) => (f(x, ORSINI).stembonus = 1))), "beurtvolgorde");
+  assert.deepEqual([later.generatie, f(later, ORSINI).stembonus], [2, 1]);
 });
 
 test("wet 1: herverdeling van de hoogste naar de laagste G, een bijdrage uit inkomen, of dividend uit de pot", () => {
