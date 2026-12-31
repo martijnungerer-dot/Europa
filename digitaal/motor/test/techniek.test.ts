@@ -49,14 +49,19 @@ test("data/: elke upgrade, elk fiche en elke enginekaart is gelezen, met een pri
   // Zonder de Richtlaser en het Noodschild: die staan niet in data/ en zijn niet te koop.
   const alle = [...inhoud.techniek.values()].filter((t) => t.tegel);
   assert.deepEqual(["upgrade", "fiche", "engine"].map((soort) => alle.filter((t) => t.soort === soort).length), [11, 10, 10]);
-  assert.ok(alle.every((t) => t.prijs > 0));
+  assert.ok(alle.every((t) => t.prijs + t.P > 0));
+  assert.deepEqual(alle.filter((t) => t.soort === "upgrade").map((t) => [t.P, t.prijs]), alle.filter((t) => t.soort === "upgrade").map((t) => [1, [0, 7, 11, 19][t.level - 1]]), "§10: 1 P, met geld vanaf level 2");
+  assert.ok(alle.every((t) => t.soort === "upgrade" || t.P === 0));
   assert.ok(alle.every((t) => t.werking));
 });
 
 test("§10 upgrade kopen: prijs, hoofdactie, één verkoop per biedfase, niet twee keer dezelfde, voorraad N − level", () => {
   let s = tafel();
   s = doe(s, koop(`${BAY}:upgrade`));
-  assert.deepEqual([f(s).geld, s.beurt!.hoofdacties, f(s).techniek], [91, 0, [`${BAY}:upgrade`]]);
+  assert.deepEqual([f(s).geld, f(s).P, s.beurt!.hoofdacties, f(s).techniek], [100, 4, 0, [`${BAY}:upgrade`]]);
+  const arm = tafel();
+  f(arm).P = 0;
+  assert.match(reden(arm, koop(`${BAY}:upgrade`))!, /1 P/);
   s = volgendeBeurt(s);
   assert.match(reden(s, koop(`${BAY}:upgrade`))!, /al/);
   s.beurt!.speler = HALDEN;
@@ -345,12 +350,12 @@ test("Onderhandelingsmandaat: +1 invloed bij een gelijke stand op één factie",
 
 test("§9 P-tegels: 1 P en een hoofdactie, één keer per biedfase, met hun eigen voorwaarde", () => {
   let s = tafel("IN-onderhoudscorps-l2");
-  assert.match(reden(s, gebruik("IN-onderhoudscorps-l2"))!, /T ≥ 2/);
-  sporen(s, ORSINI, 2, 1);
+  assert.match(reden(s, gebruik("IN-onderhoudscorps-l2"))!, /G ≥ 2/);
+  f(s).sporen.G = 2;
   s = doe(s, gebruik("IN-onderhoudscorps-l2"));
   assert.deepEqual([f(s).P, s.beurt!.hoofdacties, s.onderhoudsverlaging, s.vraag!.soort], [4, 0, 4, "kies-token"]);
   s = beantwoord(s);
-  assert.equal(f(s).sporen.G, 2);
+  assert.equal(f(s).sporen.G, 4);
   s.beurt!.hoofdacties = 1;
   assert.match(reden(s, gebruik("IN-onderhoudscorps-l2"))!, /deze biedfase/);
   assert.match(reden(s, gebruik(BAY))!, /geen actie/);
@@ -359,7 +364,7 @@ test("§9 P-tegels: 1 P en een hoofdactie, één keer per biedfase, met hun eige
 
 test("§9 Pompstation: de gekozen tegel kan niet onderlopen en zijn actie is gratis, met zijn P-kost", () => {
   let s = tafel("IN-onderhoudscorps-l2");
-  sporen(s, ORSINI, 2, 1);
+  f(s).sporen.G = 2;
   s = doe(s, gebruik("IN-pompstation-l1"));
   assert.equal(s.vraag!.soort, "pompstation");
   s = antwoord(s, "IN-onderhoudscorps-l2");
@@ -387,7 +392,9 @@ function afluisteraar(): Staat {
 
 test("§10 Signaalonderschepping is te koop voor 16 geld", () => {
   const s = tafel("IN-inlichtingendienst-l2");
-  sporen(s, ORSINI, 9, 9);
+  sporen(s, ORSINI, 9, 9, 2);
+  assert.match(reden(s, koop(SIGNAAL))!, /I ≥ 3/, "de voorwaarde van de tegel gaat voor");
+  sporen(s, ORSINI, 1, 1, 3);
   assert.match(reden(s, luister(HALDEN, DENKTANK))!, /geen Signaalonderschepping/);
   const na = doe(s, koop(SIGNAAL));
   assert.deepEqual([f(na).geld, f(na).techniek], [84, [SIGNAAL]]);
@@ -464,7 +471,7 @@ test("§9 Diepteboorstation: trek 2, kies 1, leg hem neer en zet er een schip ui
 
 test("§9 Rekruteringscentrum: tot 3 kaarten weg zonder verval, dan 1 reserveren met 2 geld korting", () => {
   let s = tafel("IN-rekruteringscentrum-l2");
-  sporen(s, ORSINI, 2, 1);
+  sporen(s, ORSINI, 2, 1, 2);
   const lijn = [...s.lijn];
   s = doe(s, gebruik("IN-rekruteringscentrum-l2"));
   assert.deepEqual(s.vraag!.opties, ["klaar", ...lijn]);

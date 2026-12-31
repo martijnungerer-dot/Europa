@@ -18,7 +18,7 @@ GEWIJZIGD (29-12-2026, Martijn via de keuzepagina) — **Jij kiest zelf.** Moet 
 
 - **1e plaats — Direct:** +4 geld, +2 invloed.
 
-- **1e plaats — Indirect:** +2 geldontwikkeling — verhoogt het inkomen in de volgende statusfase.
+- **1e plaats — Indirect:** +1 geldontwikkeling (GEWIJZIGD 31-12-2026, Martijn via de keuzepagina, was +2) — verhoogt het inkomen in de volgende statusfase.
 
 - **1e plaats — Actie:** plaats een Corporatiekaart in de eventlijn; het effect wordt uitgevoerd en de opbrengst gaat naar de gemeenschapspot. GEWIJZIGD (20-12-2026): wie de kaart plaatst, krijgt direct 1 VP. GEWIJZIGD (31-12-2026): de vier Corporatiekaarten zijn goed voor de plaatser en slecht voor de rest (§14).
 
@@ -30,7 +30,7 @@ GEWIJZIGD (29-12-2026, Martijn via de keuzepagina) — **Jij kiest zelf.** Moet 
 
 **Basis ability (hertaald):** één keer per biedfase mag de speler een aankoop (upgrade, technologiefiche of enginekaart) doen op een infrastructuurtegel waarvan die aankoop deze biedfase al is geblokkeerd door een andere speler — mits de voorraad het toelaat. Alle overige voorwaarden blijven gelden.
 
-- **1e plaats — Direct:** +2 technologieontwikkelingstokens, +1 invloedontwikkelingstoken.
+- **1e plaats — Direct:** +1 technologieontwikkelingstoken, +1 invloedontwikkelingstoken. GEWIJZIGD (31-12-2026, Martijn via de keuzepagina), was +2 en +1.
 
 - **1e plaats — Indirect:** +1 invloed (resource), 1 invloedskaart.
 
@@ -78,11 +78,11 @@ GEWIJZIGD (20-12-2026) — De 1e plaats krijgt alleen de basis ability en de Act
 
 De vier Gilde-acties: **Reparatie** — herstel 1 inactieve infrastructuur tijdens de biedfase en voer direct één actie uit op deze infrastructuur. **Versnelde Bouw** — bouw 1 infrastructuur tijdens de biedfase (volgens alle normale regels) en voer direct één actie uit op deze infrastructuur. **Gerichte Brownout** — kies 1 infrastructuur; deze kan gedurende de huidige biedfase niet gebruikt worden. **Herstructurering** — verplaats tijdens de biedfase een tegel 1 level omhoog of omlaag, als daar een plek vrij is. Alles wat je er met geld koopt of activeert, wordt 2 geld goedkoper per level omlaag en 2 geld duurder per level omhoog. De voorwaarden blijven gelijk. De Scheepswerf kun je niet verplaatsen. GEWIJZIGD (29-12-2026, Martijn via de keuzepagina).
 
-Een verplaatste tegel blijft op zijn nieuwe level liggen en betaalt daar onderhoud voor (§12). Voorbeeld: gaat het Hooggerechtshof van level 3 naar level 2, dan kost Juridisch Vetorecht 18 geld in plaats van 20 en betaalt de pot 2 onderhoud in plaats van 3.
+Een verplaatste tegel blijft op zijn nieuwe level liggen en betaalt daar onderhoud voor (§12). Voorbeeld: gaat het Hooggerechtshof van level 3 naar level 2, dan kost Juridisch Vetorecht 18 geld in plaats van 20 en betaalt de pot 2 onderhoud in plaats van 3. Bij een upgrade verandert alleen het geld, tot minstens 0; de P blijft 1 (31-12-2026, uitwerking van Claude).
 
 Reparatie en Noodreparatie zijn elk samen **één hoofdactie**: het herstel is gratis, wat je daarna op de tegel activeert of koopt, betaal je gewoon (bevestigd 29-12-2026, Martijn via de keuzepagina).
 
-- **1e plaats:** Direct: +1 technologieontwikkelingstoken, +1 invloedkaart (§14). Én: kies 3 van de vier Gilde-acties (GEWIJZIGD 20-12-2026, was 2). Én: de basis ability. Én: kies in statusfase stap 7b welke tegels de gemeenschapspot bouwt, en ontvang de ontwikkelingstokens daarvan (§9; GEWIJZIGD 28-12-2026).
+- **1e plaats:** Direct: +1 technologieontwikkelingstoken, +1 invloedkaart (§14). Én: kies 3 van de vier Gilde-acties (GEWIJZIGD 20-12-2026, was 2). Én: de basis ability. Én: kies in statusfase stap 7b welke tegels de gemeenschapspot bouwt (§9; GEWIJZIGD 28-12-2026). Je krijgt daar geen ontwikkelingstokens voor (GEWIJZIGD 31-12-2026, Martijn via de keuzepagina).
 
 - **2e plaats:** kies 1 van de vier Gilde-acties. Én: de basis ability.
 

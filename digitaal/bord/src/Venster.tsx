@@ -352,7 +352,7 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
           <p className="zacht">{kaart.categorie}{plek > 0 && ` · plek ${plek} van de lijn${plek >= KORTING_VANAF ? ", 1 geld korting" : ""}`}</p>
           <Regel kop="Kopen">{rij.prijs} geld, {voorwaarde(kaart.voorwaarde)}</Regel>
           <Regel kop="Effect">{[rij.effect, rij.tokens].filter((x) => x && x !== "—").join(". Tokens: ")}</Regel>
-          <Regel kop="Afkopen">{rij.afkoop!.replace(" → ", " geld, je krijgt ")}</Regel>
+          <Regel kop="Afkopen">{rij.afkoop!.replace(" → niets", " geld, zonder opbrengst").replace(" → ", " geld: ")}</Regel>
           <p className={kaart.kleur === "groen" ? "geschenk" : "verval"}><strong>Valt de kaart van de lijn, dan bezoekt {rij.bijnaam || kaart.naam} een familie ({rij.zoekt}).</strong> {kaart.vervaltekst}</p>
           {ligt && <p>Deze kaart ligt op het bord. Blokjes: {ligt.blokjes.map((id) => huis(inhoud, id)).join(", ") || "nog geen"}.</p>}
         </>

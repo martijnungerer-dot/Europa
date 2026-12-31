@@ -13,7 +13,7 @@ De gemeenschapspot is de collectieve schatkist van de kolonie; de stand is altij
 
 - **Hemellichamen** — een hemellichaam in laag 2 en 3 geeft zijn **potwaarde** (rechts op de kaart) aan de pot **bij elke inname** in stap 4: de eerste keer en elke keer dat een andere speler het overneemt of terugneemt (§11). Daarnaast krijgt de pot **1 geld** voor elke generatie dat een speler een hemellichaam bezet houdt (GEWIJZIGD 21-12-2026). Er is geen aparte restwaarde. De potwaarde is 2 geld bij acht kaarten en 1 materiaal bij elf kaarten met erts, ijs of wrakken; Moederader Megaclite geeft 2 materialen (GEWIJZIGD 31-12-2026, Martijn via keuzekaart en chat; was: altijd 2 geld). Een bonus kiezen levert de pot niets, ook niet in de Dokring. TESTBASELINE (15-12-2026, §13); GEWIJZIGD — was: structurele bijdrage bij claims plus volledige restwaarde. GEWIJZIGD (20-12-2026) — was: eenmalig, wanneer het hemellichaam van het bord gaat; hemellichamen blijven nu liggen.
 
-- **Rendabele infrastructuur** — maximaal 20% van de tegels sluist een deel van activatiekosten door.
+- **Rendabele infrastructuur** — maximaal 20% van de tegels sluist een deel van activatiekosten door. Nu is dat alleen het Kredietkantoor: 2 geld per gebruik (TOEGEVOEGD 31-12-2026, §9).
 
 - **Spelers** — 2 geld per gevuld linkervakje van de missiekaart en per gebruikte versneller (§8), 2 geld per afgekochte ontwikkelingskaart (§14; GEWIJZIGD 28-12-2026, Martijn via keuzepagina en keuzekaart, was: al het missie- en afkoopgeld), het verval van enkele personages (alleen als de kaart "aan de pot" zegt, §14, GEWIJZIGD 24-12-2026) en ruil (1× per biedfase; invloed die de pot ingaat, gaat verloren).
 
