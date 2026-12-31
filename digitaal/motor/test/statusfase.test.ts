@@ -343,13 +343,13 @@ test("§2, §7 wie pas bij de missie 40 haalt, eindigt het spel ook; een gewonne
   assert.equal(na.families[SARRA]!.vp, 1);
 });
 
-test("§9 generatieschip: vanaf generatie 4, wie de minste VP heeft eerst, hooguit 2 delen en per spoor één keer", () => {
+test("§9 generatieschip: in elke generatie, wie de minste VP heeft eerst, hooguit 2 delen en per spoor één keer", () => {
   const rijk = (generatie: number, P = 2) => naarStatusfase(laatsteBeurt((x) => {
     Object.assign(x, { generatie, pot: 80, aanbod: [] });
     for (const id of [ORSINI, SARRA]) Object.assign(x.families[id]!, { geld: 40, materialen: 9, P, sporen: { G: 6, T: 5, D: 6, I: 6 } });
     x.families[ORSINI]!.vp = 5;
   }));
-  assert.notEqual(tot(rijk(3), "schipbouw").vraag?.soort, "schipbouw", "in generatie 3 kan het nog niet");
+  assert.equal(tot(rijk(1), "schipbouw").vraag?.soort, "schipbouw", "het kan al in generatie 1");
   let s = tot(rijk(4), "schipbouw");
   assert.deepEqual([s.vraag!.speler, s.vraag!.opties], [SARRA, ["pas", "GS-motor", "GS-roboticsbay", "GS-boerderij", "GS-terraformingkamer", "GS-brug", "GS-generatieraad"]], "Technologie moet op 6 staan");
   const { geld, materialen } = s.families[SARRA]!;

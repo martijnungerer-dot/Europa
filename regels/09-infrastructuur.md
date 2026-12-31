@@ -67,7 +67,7 @@ Een beperkt aantal tegels heeft een actie die met **1 populatie** wordt geactive
 **Punten op tegels.** TOEGEVOEGD (31-12-2026, Martijn via de keuzepagina), TESTBASELINE — Koop je zelf een tegel van level 3, dan krijg je direct 2 VP; bij level 4 zijn dat 3 VP. Level 1 en 2 geven geen VP. Je krijgt ze één keer, bij de koop, ook als je de tegel met een kaart of Actie koopt. Bouwt de pot de tegel, of komt hij gratis op het bord, dan krijgt niemand VP.
 
 ## Het generatieschip
-TOEGEVOEGD (31-12-2026, Martijn via de keuzepagina), TESTBASELINE — Vanaf generatie 4 bouwen de families samen aan een schip dat Europa verlaat. Dat gebeurt in statusfase stap 7c, na het bouwen met de pot.
+TOEGEVOEGD (31-12-2026, Martijn via de keuzepagina), TESTBASELINE — De families bouwen samen aan een schip dat Europa verlaat. Dat gebeurt in statusfase stap 7c, na het bouwen met de pot, in elke generatie. GEWIJZIGD (31-12-2026, Martijn via chat), was pas vanaf generatie 4.
 
 Het schip gaat tweehonderd jaar onderweg zijn. De mensen aan boord weten niet precies waarheen, en maken zich klaar voor een wereld die niemand kent (idee van Martijn).
 

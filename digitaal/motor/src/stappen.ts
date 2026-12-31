@@ -8,7 +8,7 @@ import { betaalLoges, geefDoor, laatVallen, neemBezoek } from "./lijn.ts";
 import { herstelSchepen, zet, resetVloten, RUIMTESTAPPEN, sluisdoelen, vlootsnelheid } from "./deepspace.ts";
 import { DOKRING, neemSchip, vlotenVan, vlootVan } from "./grid.ts";
 import { eventeffect, EVENTSTAPPEN } from "./gebeurtenissen.ts";
-import { bouwbareDelen, bouwSchipdeel, SCHIP_VANAF, SCHIPDELEN_PER_GENERATIE } from "./generatieschip.ts";
+import { bouwbareDelen, bouwSchipdeel, SCHIPDELEN_PER_GENERATIE } from "./generatieschip.ts";
 import { HEMELSTAPPEN } from "./hemel.ts";
 import { HANDELSTAP } from "./havenhandel.ts";
 import { CORPORATIE, geldkeuzes, inkoopbaar, INVLOEDSTAPPEN, kaartmoment, koopInvloed } from "./invloedskaarten.ts";
@@ -298,7 +298,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
         { doe: "dividend" },
         { doe: "aanschaf", beurt: 0, passen: 0, gekocht: {} },
         { doe: "pot-bouwt" },
-        ...(s.generatie >= SCHIP_VANAF ? [{ doe: "schipbouw", rij: [], beurt: 0, passen: 0, gebouwd: {} } satisfies Stap] : []),
+        { doe: "schipbouw", rij: [], beurt: 0, passen: 0, gebouwd: {} },
         { doe: "missie" },
         { doe: "generatie-einde" },
       );

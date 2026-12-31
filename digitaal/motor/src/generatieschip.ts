@@ -1,7 +1,6 @@
 import type { Tafel } from "./tafel.ts";
 
-/** Vanaf deze generatie kun je aan het generatieschip bouwen (§9). */
-export const SCHIP_VANAF = 4;
+/** Hooguit zoveel onderdelen van het generatieschip per familie per generatie (§9). */
 export const SCHIPDELEN_PER_GENERATIE = 2;
 
 /** De onderdelen die deze familie nu kan bouwen: hooguit één per spoor per familie. */
