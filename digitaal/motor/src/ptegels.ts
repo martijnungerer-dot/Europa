@@ -2,7 +2,9 @@ import { bezet, heropener, isDicht, weigerTegel } from "./bordpersonages.ts";
 import { hemellagen } from "./hemel.ts";
 import { vervul } from "./incentives.ts";
 import { betaalInvloed, weigerInvloed } from "./invloedskaarten.ts";
+import { tol } from "./bordpersonages.ts";
 import { activeringsprijs, betaalActivering, draaiOm } from "./personages.ts";
+import { SPOREN } from "./opbrengst.ts";
 import { kaartOp, laagVan, MAX_VLOTEN, reach, vlotenVan } from "./grid.ts";
 import { Tafel } from "./tafel.ts";
 import { tegelzetten } from "./biedfase.ts";
@@ -27,6 +29,9 @@ export const boorschepen = (tafel: Tafel, speler: string) => {
 
 const GETIJDENCENTRALE = "IN-getijdencentrale-l4";
 const NIET_VIA_GETIJDEN = ["IN-pompstation-l1", "IN-scheepswerf-l1", GETIJDENCENTRALE];
+/** Van het geld voor het Kredietkantoor gaat 2 naar de pot (§9, Bijlage A). */
+const KREDIETKANTOOR = "IN-kredietkantoor-l1";
+const KREDIET_NAAR_POT = 2;
 const [KELPGELD, KELPMAXIMUM] = [4, 16];
 
 /** De tegels die deze familie via de Getijdencentrale nog kan gebruiken, zonder P (Bijlage A). */
@@ -52,7 +57,8 @@ const ACTIES: Record<string, Actie> = {
   },
   "IN-diplomatiek-kantoor-l1": { voer: (tafel, speler) => tafel.geef(speler, [{ soort: "invloedskaarten", aantal: 2 }], "Diplomatiek Kantoor") },
   "IN-inlichtingendienst-l2": { voer: (tafel, speler) => tafel.geef(speler, [{ soort: "invloedskaarten", aantal: 3 }], "Inlichtingendienst") },
-  "IN-academie-l3": { voer: (tafel, speler) => tafel.eerst({ doe: "spoor-terug", speler }) },
+  "IN-academie-l3": { voer: (tafel, speler) => tafel.eerst({ doe: "kies-token", speler, uit: [...SPOREN], aantal: 3, hooguit: 1 }) },
+  [KREDIETKANTOOR]: { voer: (tafel, speler) => tafel.geef(speler, [{ soort: "token", spoor: "G", aantal: 1 }], "Kredietkantoor") },
   "IN-kelpkoepel-l3": {
     voer(tafel, speler) {
       const { grid, vloten } = tafel.staat;
@@ -125,6 +131,8 @@ export function gebruikPTegel(tafel: Tafel, speler: string, tegel: string, grati
   tafel.familie(speler).P -= prijs.P;
   const keuze = betaalInvloed(tafel, speler, prijs.invloed);
   const geld = betaalActivering(tafel, speler, tegel, prijs.geld, null);
+  // Het geld van Kaan ging al naar de pot.
+  if (tegel === KREDIETKANTOOR) tafel.staat.pot += Math.min(KREDIET_NAAR_POT, Math.max(0, geld - tol(tafel, tegel)));
   bezet(tafel, speler, tegel);
   const betaald = [...(prijs.P > 0 ? [`${prijs.P} P`] : []), ...(geld > 0 ? [`${geld} geld`] : []), ...(prijs.invloed > 0 ? [`${prijs.invloed} invloed`] : [])].join(" en ");
   tafel.meld("p-tegel", `${tafel.huis(speler)} gebruikt ${tafel.tegel(tegel).naam}${betaald ? ` voor ${betaald}` : ""}`, speler);

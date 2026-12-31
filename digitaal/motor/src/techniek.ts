@@ -51,7 +51,9 @@ export interface Techniek {
   tegel: string;
   level: number;
   tekst: string;
+  /** De prijs in geld; een upgrade kost ook `P` (§10). */
   prijs: number;
+  P: number;
   /** null als de motor de tekst nog niet kan uitvoeren. */
   werking: Werking | null;
 }
@@ -113,19 +115,19 @@ export const LOSSE_FICHES: Techniek[] = [
   { id: RICHTLASER, tekst: "Richtlaser Eenmalig: +1 aanval in één gevechtsronde", werking: fiche("torpedo") },
   { id: NOODSCHILD, tekst: "Noodschild Eenmalig: negeer 1 schade", werking: fiche("noodschild") },
   { id: VERDEDIGINGSWERK, tekst: "Verdedigingswerk 1-3", werking: fiche("verdedigingswerk") },
-].map((x) => ({ ...x, soort: "fiche", tegel: "", level: 0, prijs: 0 }));
+].map((x) => ({ ...x, soort: "fiche", tegel: "", level: 0, prijs: 0, P: 0 }));
 
 export function leesTechniek(veld: string, soort: Techniek["soort"], tegel: string, level: number): Techniek[] {
   if (veld === "" || veld === "—") return [];
-  const gelezen = /^(.+) (\d+) geld$/.exec(veld);
-  if (!gelezen) throw new Error(`Onleesbare prijs bij ${tegel}: "${veld}"`);
+  const gelezen = /^(.+?) (?:(\d+) P)?(?: \+ )?(?:(\d+) geld)?$/.exec(veld);
+  if (!gelezen || !(gelezen[2] ?? gelezen[3])) throw new Error(`Onleesbare prijs bij ${tegel}: "${veld}"`);
   const tekst = gelezen[1]!;
   let werking: Werking | null = null;
   for (const [patroon, maak] of TEKSTEN) {
     const [, een, twee, drie] = patroon.exec(tekst) ?? [null];
     if (patroon.test(tekst)) werking = maak(Number(een), Number(twee), Number(drie));
   }
-  return [{ id: `${tegel}:${soort}`, soort, tegel, level, tekst, prijs: Number(gelezen[2]), werking }];
+  return [{ id: `${tegel}:${soort}`, soort, tegel, level, tekst, prijs: Number(gelezen[3] ?? 0), P: Number(gelezen[2] ?? 0), werking }];
 }
 
 /** De som van een blijvend voordeel over alle upgrades, enginekaarten en gekochte personages van deze familie. */

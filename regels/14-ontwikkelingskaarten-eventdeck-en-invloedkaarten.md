@@ -58,7 +58,7 @@ GEWIJZIGD (30-12-2026, Martijn via chat) — TESTBASELINE. *Was: 9 kaarten, waar
 - **Prijzen hoeven niet gelijk te zijn** en het spoor hoeft niet bij de categorie te passen: asymmetrie hoort bij het spel. Xenobioloog Petra kost 5 om af te kopen en 4 om te kopen.
 
 - **Afkopen met een apart effect.** TOEGEVOEGD (31-12-2026) — TESTBASELINE. De effecten zijn door Martijn gekozen, deze uitwerking is van Claude.
-  - **Je volgende aankoop op een tegel kost 4 geld minder** (Chef-Werktuigbouw, Kesh, Baas): een upgrade, technologiefiche, enginekaart of schepen op de Scheepswerf. Alleen het geld daalt, tot minstens 0. De afgekochte kaart ligt zolang bij je. Heb je de korting aan het einde van de generatie niet gebruikt, dan vervalt hij.
+  - **Je volgende aankoop op een tegel kost 4 geld minder** (Chef-Werktuigbouw, Kesh, Baas): een upgrade, technologiefiche, enginekaart of schepen op de Scheepswerf. Alleen het geld daalt, tot minstens 0. Kost een aankoop geen geld, dan bewaar je de korting. De afgekochte kaart ligt zolang bij je. Heb je de korting aan het einde van de generatie niet gebruikt, dan vervalt hij.
   - **+1 snelheid** (Prototype-Navigator, Thessaly, Kade): kies meteen welke vloot. De bonus geldt tot het einde van de generatie. Voegt die vloot samen met een andere, dan houdt de nieuwe vloot de bonus. Heb je geen vloot, dan krijg je niets.
   - **1 gridactie** (Torpedobouwer): een extra gridactie in deze beurt.
   - **Een basisschip** (Rhea, Osei): volgens de gewone vlootregels (§11).

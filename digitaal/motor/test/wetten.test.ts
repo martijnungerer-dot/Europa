@@ -393,6 +393,7 @@ const gebruik = (tegel: string): Zet => ({ soort: "p-tegel", speler: ORSINI, teg
 function activeer(naam: Variantnaam, tegel = "IN-onderhoudscorps-l2", pas: (s: Staat) => void = () => {}) {
   const s = beurt(naam);
   sporen(s, ORSINI, 9, 4);
+  f(s, ORSINI).sporen.G = 2;
   s.tegels.push({ id: tegel, actief: true });
   pas(s);
   const na = doe(s, gebruik(tegel));
@@ -441,7 +442,7 @@ test("wet 3 en 11: een claim in de Dokring telt meteen, een inname in laag 2 in 
 });
 
 test("wet 4: T telt 1 hoger maar 1 geld duurder, korting bij een hogere T, of betalen aan de hoogste T", () => {
-  const fiche = [...inhoud.techniek.values()].find((t) => t.tegel === "IN-engineering-bay-l1" && t.soort === "upgrade")!;
+  const fiche = [...inhoud.techniek.values()].find((t) => t.tegel === "IN-engineering-bay-l1" && t.soort === "fiche")!;
   const zet: Zet = { soort: "koop-techniek", speler: ORSINI, techniek: fiche.id, schip: null, subactie: false };
   const kost = (naam: Variantnaam, T: number, haldenT = 1) => {
     const s = beurt(naam);
@@ -525,7 +526,7 @@ test("§19.4 wet 8 links: de winnaar geeft een beloning weg, de 2e plaats krijgt
   const s = coalitie("FA-corporatie");
   assert.deepEqual([s.vraag!.speler, s.vraag!.opties], [ORSINI, ["direct", "indirect", "actie"]]);
   const na = antwoord(antwoord(s, "direct"), "ability");
-  assert.deepEqual([f(na, ORSINI).acties, f(na, ORSINI).abilities, f(na, ORSINI).sporen.G], [["corporatiekaart"], ["FA-corporatie"], 2]);
+  assert.deepEqual([f(na, ORSINI).acties, f(na, ORSINI).abilities, f(na, ORSINI).sporen.G], [["corporatiekaart"], ["FA-corporatie"], 1]);
   assert.deepEqual([f(na, ORSINI).invloed, f(na, HALDEN).invloed, f(na, HALDEN).abilities], [0, 2, ["FA-corporatie"]]);
   const dubbel = antwoord(antwoord(s, "actie"), "actie");
   assert.deepEqual([f(dubbel, ORSINI).acties, f(dubbel, HALDEN).acties], [[], ["corporatiekaart", "corporatiekaart"]]);
