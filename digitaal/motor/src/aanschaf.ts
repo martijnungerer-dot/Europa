@@ -5,6 +5,9 @@ import { tegelprijs } from "./wetten.ts";
 /** Per beurtvolgorde in stap 7a, plus wat Bouwploeg al gebruikte of een laagbonus erbij gaf (§5). */
 export const MAX_AANSCHAF = 2;
 
+/** Zoveel VP krijgt wie zelf een tegel van level 1, 2, 3 of 4 koopt; de pot geeft niemand VP (§9). */
+export const TEGEL_VP = [0, 0, 2, 3];
+
 /** De plekken voor tegels per level bij n spelers (§9). */
 export const tegelplekken = (n: number): number[] => [n + 4, n + 1, n - 1, n - 2];
 
@@ -41,6 +44,10 @@ export function koopTegel(tafel: Tafel, speler: string, id: string, nieuw = fals
   familie.materialen -= aanschafMaterialen;
   bouw(tafel, id, { nieuw, koper: speler });
   tafel.meld("aanschaf", `${tafel.huis(speler)} koopt ${naam} (level ${level})`, speler);
+  const vp = TEGEL_VP[level - 1]!;
+  if (vp === 0) return;
+  familie.vp += vp;
+  tafel.meld("vp", `${tafel.huis(speler)} krijgt ${vp} VP voor ${naam}`, speler);
 }
 
 /** Een tegel buiten de bouwstap van de statusfase; hij telt mee voor het maximum per generatie (§14, Bijlage B). */
