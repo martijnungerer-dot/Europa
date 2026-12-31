@@ -7,7 +7,7 @@ import { som as voordeel } from "../../motor/src/techniek.ts";
 import { biedtTerug, handelaars, havenruil, haventol, ruilbaar } from "../../motor/src/havenhandel.ts";
 import { incentivebeloning } from "../../motor/src/incentives.ts";
 import type { Conversie, Handelswaar, MogelijkeZet, Vloot, Werkplaats, Zet } from "../../motor/src/index.ts";
-import { KORTING_VANAF, Tafel } from "../../motor/src/tafel.ts";
+import { KORTING_VANAF, noemPotdeel, Tafel } from "../../motor/src/tafel.ts";
 import { wetkaart } from "../../motor/src/wetkaarten.ts";
 import { tegelprijs } from "../../motor/src/wetten.ts";
 import { CATEGORIE, FACTIE, HUIS, inhoud, rijen, SPOORKLEUR } from "./spel.ts";
@@ -412,6 +412,7 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
           <>
             <Regel kop="Barometer">{zicht.missie.barometer}</Regel>
             <Regel kop="Bijgedragen door">{zicht.missie.links.map((x) => huis(inhoud, x)).join(", ") || "nog niemand"}</Regel>
+            <Regel kop="Bijdragen">{zicht.beurtvolgorde.slice(1).map((_, i) => `${i + 1}e: ${missie.vpPerPositie[i] ?? missie.vpPerPositie.at(-1)} VP voor ${missie.prijsPerPositie[i] ?? missie.prijsPerPositie.at(-1)} geld`).join(", ")}</Regel>
             {missie.versnellers.map((v) => <Regel key={v.naam} kop={`${v.naam} (${v.prijs} geld)`}>{v.effecttekst}</Regel>)}
             {missie.resultaattekst && <Regel kop="Bij een volle barometer">{missie.resultaattekst}</Regel>}
             <Regel kop="Naar de pot">{missie.naarPot} geld per bijdrage en per versneller; de rest gaat naar de bank</Regel>
@@ -421,12 +422,12 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
     }
     case "event": {
       const event = inhoud.events.get(id!)!;
-      return { titel: event.naam, tint: "#8a651a", inhoud: <><Regel kop="Naar de pot">{event.waarde} geld</Regel><p>{event.effecttekst || "Geen extra effect."}</p></> };
+      return { titel: event.naam, tint: "#8a651a", inhoud: <><Regel kop="Naar de pot">{noemPotdeel(event.waarde)}</Regel><p>{event.effecttekst || "Geen extra effect."}</p></> };
     }
     case "tijdlijn":
       return { titel: "Tijdlijn", tint: "#8a651a", inhoud: null };
     case "pot":
-      return { titel: `De pot: ${zicht.pot} geld`, tint: "#a87a22", inhoud: <><p className="zacht">Hieruit betaalt de kolonie het onderhoud. Je kunt ermee ruilen.</p><Ruilhulp /></> };
+      return { titel: `De pot: ${noemPotdeel({ geld: zicht.pot, materialen: zicht.potMaterialen })}`, tint: "#a87a22", inhoud: <><p className="zacht">Het geld betaalt het onderhoud. Een nieuwe tegel kost de pot 2 geld en 1 materiaal per level. Je kunt ook met de pot ruilen.</p><Ruilhulp /></> };
     case "werkplaats": {
       const { naam, kaart: van } = WERKPLAATS[id as Werkplaats["soort"]];
       const ligt = zicht.werkplaatsen.find((w) => w.soort === id);
@@ -493,7 +494,6 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
             {bezetter && <Regel kop="Bezet door">{huis(inhoud, bezetter)}</Regel>}
             {werk && <Regel kop="Verdedigingswerk">{huis(inhoud, bezetter)}: aanval {werk.aanval}, verdediging {werk.verdediging}{werk.schade > 0 && `, ${werk.schade} schade`}. Wie hier eindigt, moet vechten.</Regel>}
             {aanDeRand.length > 0 && <Regel kop="Fiche aan de rand">{aanDeRand.map((f) => huis(inhoud, f)).join(", ")} (kreeg de VP al)</Regel>}
-            {zicht.havenrechten.filter((h) => h.vak === vak).map(({ speler }, i) => <Regel key={i} kop="Havenrechten">{huis(inhoud, speler)} krijgt 2 geld van de bank als hier een vloot van een ander aankomt</Regel>)}
             {zicht.vloten.filter((v) => v.vak === vak).map((v) => <Regel key={v.id} kop={huis(inhoud, v.eigenaar)}>{v.schepen.map(schipkort).join(", ")}</Regel>)}
           </>
         ),
@@ -507,7 +507,6 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
         tint: vloot?.eigenaar ? HUIS[vloot.eigenaar]!.kleur : "#444",
         inhoud: (
           <ul>
-            {vloot?.loodsen && <li>Loodsen: +{vloot.loodsen} snelheid deze generatie</li>}
             {vloot?.schepen.map((s) => (
               <li key={s.id}>Aanval {s.aanval}, verdediging {s.verdediging}{s.schade > 0 && `, ${s.schade} schade`}{s.fiche && ` · ${inhoud.techniek.get(s.fiche)!.tekst}`}{s.drone && " · drone"}</li>
             ))}

@@ -6,7 +6,7 @@ import { tegelprijs } from "../../motor/src/wetten.ts";
 import { achter, beeld, huisbeeld } from "./beelden.ts";
 import { CATEGORIE, FACTIE, HUIS, inhoud, SPOORKLEUR } from "./spel.ts";
 import { Icoon, kanHier, Merk, kleur, Kop, useBlad } from "./Deel.tsx";
-import { factienaam, huis, tijdlijnnaam, voorbijeEvents, WERKPLAATS } from "./teksten.ts";
+import { factienaam, huis, kortPotdeel, tijdlijnnaam, voorbijeEvents, WERKPLAATS } from "./teksten.ts";
 
 const tijdlijnplek = (kaart: string) => `${isWet(kaart) ? "wet" : "event"}:${kaart}`;
 const kort = (wie: string) => huis(inhoud, wie).replace("Huis ", "");
@@ -68,12 +68,12 @@ export function Kolonie() {
               <button key={kaart} data-onderdeel={tijdlijnplek(kaart)} className={`${i === 0 ? "nu" : ""} ${wet ? "wet" : ""}`} onClick={() => open(tijdlijnplek(kaart))} title={i === 0 ? `${naam}: ${wet ? "de tafel stemt" : ""} aan het einde van deze ronde` : naam}>
                 <span>{naam}</span>
                 {plaatser && <i className="stip" style={{ background: HUIS[plaatser]!.kleur }} title={`Geplaatst door ${huis(inhoud, plaatser)}`} />}
-                <b>{wet ? <Icoon naam="zuil" maat={12} /> : inhoud.events.get(kaart)!.waarde}</b>
+                <b>{wet ? <Icoon naam="zuil" maat={12} /> : kortPotdeel(inhoud.events.get(kaart)!.waarde)}</b>
               </button>
             );
           })}
         </div>
-        <button data-onderdeel="pot" className={`pot ${kan.has("pot") ? "kan" : ""}`} onClick={() => open("pot")}><small>Pot</small> <b>{zicht.pot}</b></button>
+        <button data-onderdeel="pot" className={`pot ${kan.has("pot") ? "kan" : ""}`} onClick={() => open("pot")}><small>Pot</small> <b>{kortPotdeel({ geld: zicht.pot, materialen: zicht.potMaterialen })}</b></button>
       </div>
 
       <section className="markt" data-onderdeel="SCHERM-ontwikkelingslijn">

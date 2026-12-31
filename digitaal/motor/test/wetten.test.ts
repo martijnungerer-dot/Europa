@@ -305,16 +305,29 @@ test("§14, §19.2 Nietig verklaard: de wet stopt meteen, haar herstemming verva
   assert.match(reden(s, kaart)!, /kost 2 legitimiteit/);
 });
 
-test("Bijlage B Agendazetter: 1 I-token en 1 extra stemkracht die blijft liggen tot de volgende stemming", () => {
-  const s = beurt();
-  s.missie.id = "MI-de-volksraadpleging";
-  const na = doe(s, { soort: "missie-rechts", speler: ORSINI, versneller: 1 });
-  assert.deepEqual([f(na, ORSINI).sporen.I, f(na, ORSINI).stembonus], [f(s, ORSINI).sporen.I + 1, 1]);
-  const gestemd = stem(stemming((x) => (f(x, ORSINI).stembonus = 1)), Object.fromEntries(ALLEN.map((id) => [id, [op(0)]])));
-  assert.equal(f(gestemd, ORSINI).stembonus, 0, "alleen bij de eerstvolgende stemming");
-  const later = tot(naarStatusfase(laatste((x) => (f(x, ORSINI).stembonus = 1))), "beurtvolgorde");
-  assert.deepEqual([later.generatie, f(later, ORSINI).stembonus], [2, 1]);
+test("Bijlage B Agendazetter: een herstemming aan het einde van de ronde, met 3 stemkracht extra voor wie haar begint", () => {
+  const zet: Zet = { soort: "missie-rechts", speler: SARRA, versneller: 1 };
+  const maak = () => herstem("Inzetregels", (x) => (x.missie.id = "MI-de-volksraadpleging"));
+  const zonder = maak();
+  zonder.wetten.aangenomen = [];
+  assert.match(reden(zonder, zet)!, /geen geldende wet/);
+  let s = doe(maak(), zet);
+  // Er geldt maar één wet, dus er valt niets te kiezen.
+  assert.deepEqual([s.wetten.herstemmingen, f(s, SARRA).gebruikt], [[{ wet: "WK-06", door: SARRA, extra: 3 }], []]);
+  s.beurt!.hoofdacties = 1;
+  assert.match(reden(s, zet)!, /geen geldende wet/, "hooguit één herstemming per wet per generatie");
+  s.beurt!.hoofdacties = 0;
+  s = naarStem(s);
+  for (const id of ALLEN) f(s, id).sporen.I = 0;
+  const { gebeurtenissen } = motor.doe(voorLaatsteStemVan(s), { soort: "antwoord", speler: s.beurtvolgorde.at(-1)!, keuze: op(1) });
+  const kracht = Object.fromEntries(gebeurtenissen.filter((g) => g.soort === "stem").map((g) => [g.speler, Number(/met (\d+) stemkracht/.exec(g.tekst)![1])]));
+  assert.deepEqual(kracht, { [ORSINI]: 0, [HALDEN]: 0, [LINDQVIST]: 0, [SARRA]: 3 });
 });
+/** Iedereen stemt op het midden, behalve wie als laatste aan de beurt is. */
+function voorLaatsteStemVan(s: Staat): Staat {
+  while (s.vraag!.speler !== s.beurtvolgorde.at(-1)) s = antwoord(s, op(1));
+  return s;
+}
 
 test("wet 1: herverdeling van de hoogste naar de laagste G, een bijdrage uit inkomen, of dividend uit de pot", () => {
   const G = (s: Staat) => ALLEN.forEach((id, i) => (f(s, id).sporen.G = [3, 2, 2, 1][i]!));
@@ -511,10 +524,11 @@ test("wet 10: de pot bouwt goedkoper, een tweede tegel kost 2, of huur voor de k
   const bouw = statusfase("Gemeenschappelijke productie", "pot-bouwt", (s) => {
     s.aanbod = ["IN-datacentrum-l1", "IN-sensorpost-l1"];
     s.pot = 100;
+    s.potMaterialen = 5;
     bied(s, ORSINI, "FA-technisch-gilde", 5);
   });
-  assert.equal(antwoord(bouw.zonder, "IN-datacentrum-l1").pot - bouw.zonder.pot, -4);
-  assert.equal(antwoord(bouw.met, "IN-datacentrum-l1").pot - bouw.met.pot, -2);
+  const betaalt = (s: Staat) => { const na = antwoord(s, "IN-datacentrum-l1"); return [s.pot - na.pot, s.potMaterialen - na.potMaterialen]; };
+  assert.deepEqual([betaalt(bouw.zonder), betaalt(bouw.met)], [[2, 1], [0, 1]]);
 
   let s = statusfase("Gereguleerde aanbesteding", "aanschaf", (x) => (x.aanbod = ["IN-datacentrum-l1", "IN-sensorpost-l1"])).met;
   const { speler } = s.vraag!;

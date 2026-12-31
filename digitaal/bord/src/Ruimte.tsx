@@ -82,7 +82,7 @@ export function Ruimte({ gekozen: aangeklikt, kiesVloot }: { gekozen: string | n
         tabIndex={0}
         className={`vloot ${eigen ? "kan" : ""} ${gekozen === vloot.id ? "gekozen" : ""}`}
         style={{ background: kleur }}
-        title={`${huis(inhoud, vloot.eigenaar)}: ${vloot.schepen.map(schipkort).join(", ") || "leeg"}${vloot.loodsen ? `, +${vloot.loodsen} snelheid` : ""}${eigen ? ". Klik om te bewegen" : ""}`}
+        title={`${huis(inhoud, vloot.eigenaar)}: ${vloot.schepen.map(schipkort).join(", ") || "leeg"}${eigen ? ". Klik om te bewegen" : ""}`}
         onClick={(e) => {
           e.stopPropagation();
           if (eigen && gekozen !== vloot.id) kies(vloot.id);
@@ -119,8 +119,7 @@ export function Ruimte({ gekozen: aangeklikt, kiesVloot }: { gekozen: string | n
           </span>
         )}
         <span className="rand">{ingenomen.filter((f) => f !== bezetter).map((f) => <i key={f} className="stip" style={{ background: HUIS[f]!.kleur }} title={`${huis(inhoud, f)} kreeg hier de VP al; telt niet als bezet`} />)}
-          {zicht.havenrechten.filter((h) => h.vak === vak).map(({ speler }, i) => <i key={`h${i}`} className="havenmarker" style={{ background: HUIS[speler]!.kleur }} title={`Havenrechten: ${huis(inhoud, speler)} krijgt 2 geld als hier een vloot van een ander aankomt`}>2</i>)}
-          {werk && <i className="havenmarker" style={{ background: HUIS[bezetter!]!.kleur }} title={`Verdedigingswerk van ${huis(inhoud, bezetter)}: ${schipkort(werk)}${werk.schade > 0 ? `, ${werk.schade} schade` : ""}`}><Icoon naam="schild" maat={10} /></i>}
+          {werk && <i className="werkmarker" style={{ background: HUIS[bezetter!]!.kleur }} title={`Verdedigingswerk van ${huis(inhoud, bezetter)}: ${schipkort(werk)}${werk.schade > 0 ? `, ${werk.schade} schade` : ""}`}><Icoon naam="schild" maat={10} /></i>}
         </span>
         <Merk plek={`vak:${vak}`} />
         <span className="vloten">{zicht.vloten.filter((v) => v.vak === vak).map(fiche)}</span>

@@ -80,6 +80,8 @@ export interface Stemming {
   wet: string;
   door: string;
   herstemming: boolean;
+  /** Stemkracht die `door` bij deze stemming extra heeft, door Agendazetter (Bijlage B). */
+  extra?: number;
 }
 
 /** De ene actie op het gezamenlijke bord waar een Incentive om vraagt (§14). */
@@ -257,8 +259,6 @@ export interface Vloot {
   tot: number | null;
   /** Door een kaart of tegel geplaatst; mag boven de vlootlimiet blijven staan. */
   extra: boolean;
-  /** Loodsen: zoveel extra snelheid deze generatie. */
-  loodsen?: number;
   schepen: Schip[];
 }
 
@@ -365,8 +365,6 @@ export interface Familie {
   arbeid: boolean;
   /** Juridisch Vetorecht is deze generatie al gebruikt. */
   veto: boolean;
-  /** Extra stemkracht bij de eerstvolgende stemming; blijft liggen, ook na de statusfase (Bijlage B). */
-  stembonus: number;
   /** Upgrades en enginekaarten. */
   techniek: string[];
   /** Gebruikte technische subacties in deze generatie. */
@@ -456,9 +454,7 @@ export type Stap =
   | { doe: "scheur"; aantal: number; gekozen: string[] }
   | { doe: "redden"; tegel: string; nodig: number; wachtend: string[] }
   | { doe: "gratis-herstel"; aantal: number }
-  | { doe: "bouwploeg" | "agendazetter" | "havenrechten" | "loodsen" | "missie-tegel" | "missie-haven" | "achterkamer"; speler: string }
-  /** `gelegd`: de kaarten die al op volgorde liggen, de bovenste eerst. */
-  | { doe: "talentscout"; speler: string; gelegd?: string[] }
+  | { doe: "bouwploeg" | "agendazetter" | "headhunter" | "talentscout" | "leerwerkplaats" | "gridkaarten" | "missie-tegel" | "missie-haven" | "achterkamer"; speler: string }
   /** `samen`: er lag al een eigen vloot, dus een Safe Haven geeft geen extra hoofdactie. */
   | ({ doe: "aankomst"; samen?: boolean } & Reis)
   | ({ doe: "uitwijk" } & Reis)
@@ -502,8 +498,8 @@ export type Stap =
   | { doe: "werk-plaatsen" | "werk-door-wet"; speler: string; vak: number }
   | { doe: "terugtocht"; kant: "aanvaller" | "verdediger"; verplicht: boolean }
   | ({ doe: "doorbraak"; vak: number; over: number } & Reis)
-  /** `overal`: ook in een vloot in de basis of op een Safe Haven. */
-  | { doe: "schip"; speler: string; waarden?: string; overal?: true }
+  /** `overal`: ook in een vloot in de basis of op een Safe Haven. `haven`: ook op een Safe Haven binnen je Reach, met of zonder vloot. */
+  | { doe: "schip"; speler: string; waarden?: string; overal?: true; haven?: true }
   | { doe: "vloot-weg" | "terugkeer"; speler: string }
   | { doe: "verkenning"; speler: string; laag: 2 | 3; kaarten: string[]; vp: boolean }
   | { doe: "evacuatie"; kant: "aanvaller" | "verdediger" }
@@ -563,14 +559,15 @@ export interface Staat {
   /** Wat de motor hierna doet; de eerste stap is aan de beurt. */
   stappen: Stap[];
   families: Record<string, Familie>;
+  /** Het geld in de gemeenschapspot. */
   pot: number;
+  /** De materialen in de pot: alleen om tegels te bouwen (§12). */
+  potMaterialen: number;
   onderhoudsverlaging: number;
   /** Kelpkoepel: de vaste P kost deze generatie geen onderhoud. */
   populatieGratis: boolean;
   /** De Grote Sluis: extra snelheid voor alle vloten in deze generatie. */
   snelheid: number;
-  /** Havenrechten: wie deze generatie geld krijgt als een ander op dit vakje aankomt. */
-  havenrechten: { vak: number; speler: string }[];
   /** De wetten (§19). Een wet die op de tijdlijn ligt, staat in `tijdlijn`. */
   wetten: {
     /** Gesloten; de bovenste eerst. */
@@ -580,7 +577,7 @@ export interface Staat {
     /** `vanaf`: de generatie waarin deze variant is aangenomen. */
     aangenomen: { wet: string; variant: Variant; vanaf: number }[];
     /** Waar de tafel aan het einde van deze ronde opnieuw over stemt. */
-    herstemmingen: { wet: string; door: string }[];
+    herstemmingen: { wet: string; door: string; extra?: number }[];
     /** Over deze wetten is deze generatie al een herstemming begonnen. */
     herstemd: string[];
   };

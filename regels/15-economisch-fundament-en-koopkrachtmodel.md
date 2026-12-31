@@ -21,8 +21,8 @@ G6 aan het einde van generatie 3 is een moeilijk maar realistisch doel: inkomen 
 | **Laag**   | **Opbrengst speler** | **Extra**                                   |
 |------------|----------------------|---------------------------------------------|
 | **Laag 1** | ≈ 3–4 geldwaarde     | —                                           |
-| **Laag 2** | ≈ 6–8 geldwaarde     | +2 geld naar de pot; daarna 2 geld per generatie bezetting |
-| **Laag 3** | ≈ 10–14 geldwaarde   | +2 geld naar de pot, plus unieke actiebonus; daarna 4 geld per generatie bezetting |
+| **Laag 2** | ≈ 6–8 geldwaarde     | +2 geld of 1 materiaal naar de pot; daarna 2 geld per generatie bezetting |
+| **Laag 3** | ≈ 10–14 geldwaarde   | +2 geld of 1 materiaal naar de pot (Megaclite 2 materialen), plus unieke actiebonus; daarna 4 geld per generatie bezetting |
 
 Een goedkoop schip (4 geldwaarde, §11) verdient zich daarmee terug in één claim in de Dokring; een claim in laag 2 blijft winst, ook als je een goedkoop schip verliest (GEWIJZIGD 2-11-2026; oud: één schip van 8 geldwaarde in 2–3 laag-1-claims); laag 3 is de enige plek waar Deep Space écht rijk maakt.
 
@@ -39,7 +39,7 @@ Een goedkoop schip (4 geldwaarde, §11) verdient zich daarmee terug in één cla
 | **Schip 2-2**                          | 4 geld + 1 materiaal  | 6              |
 | **Verdedigingswerk 1-3** (NIEUW 28-12-2026) | 1 geld + 1 materiaal | 3 |
 | **Ontwikkelingskaart**                 | 3–10 geld             | 3–10           |
-| **Missiebijdrage links (1e/2e/3e)**    | 12 / 8 / 4 geld       | 4 geld per VP  |
+| **Missiebijdrage links (1e/2e/3e)**    | 7 / 4 / 2 geld        | 4 / 2 / 1 VP (GEWIJZIGD 31-12-2026) |
 | **Populatie (referentiewaarde)**       | —                     | 9              |
 | **1 VP (zuivere ankerwaarde)**         | —                     | 9              |
 
