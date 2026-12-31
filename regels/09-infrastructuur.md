@@ -71,14 +71,14 @@ TOEGEVOEGD (31-12-2026, Martijn via de keuzepagina), TESTBASELINE — De familie
 
 Het schip gaat tweehonderd jaar onderweg zijn. De mensen aan boord weten niet precies waarheen, en maken zich klaar voor een wereld die niemand kent (idee van Martijn).
 
-| **Spoor op 6** | **Onderdeel voor 3 VP** | **Onderdeel voor 2 VP** |
+| **Spoor** | **3 VP: spoor op 8, kost 1 P** | **2 VP: spoor op 6, kost 8 geld** |
 |---|---|---|
 | **Deep Space** | Motor | Roboticsbay |
 | **Technologie** | Scheeps-AI | Laboratorium |
 | **Geld** | Boerderij | Terraformingkamer |
 | **Invloed** | Brug | Generatieraad |
 
-- Elk onderdeel kost 1 beschikbare P en is er één keer. Het bijbehorende spoor moet op 6 staan. GEWIJZIGD (31-12-2026, Martijn via chat), was 8 geld + 2 materialen.
+- Elk onderdeel is er één keer. Een onderdeel van 3 VP kost 1 beschikbare P en vraagt het bijbehorende spoor op 8. Een onderdeel van 2 VP kost 8 geld en vraagt het spoor op 6. GEWIJZIGD (31-12-2026, Martijn via een keuzekaart), was voor alle onderdelen 1 P met het spoor op 6.
 - De P gaat aan boord, maar de vaste voorraad blijft gelijk: in stap 9 vul je de beschikbare P gewoon weer aan (§4). Tijdelijke P mag ook.
 - Leg een token van je familie op het onderdeel.
 - Een familie bouwt per spoor hooguit één onderdeel.

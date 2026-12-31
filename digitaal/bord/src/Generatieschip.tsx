@@ -69,14 +69,16 @@ export function Generatieschip() {
   );
 }
 
-/** Wat een onderdeel vraagt, in de tokens van de kaarten: het spoor met zijn niveau, en populatie. */
+/** Wat een onderdeel vraagt, in de tokens van de kaarten: het spoor met zijn niveau, en geld of populatie. */
 export function Schipprijs({ deel }: { deel: string }) {
-  const { spoor, niveau, P } = inhoud.generatieschip.get(deel)!;
+  const { spoor, niveau, geld, P } = inhoud.generatieschip.get(deel)!;
+  const tekst = `${SPOORNAAM[spoor]} ${niveau}, kost ${[geld && `${geld} geld`, P && `${P} populatie`].filter(Boolean).join(" en ")}`;
   return (
-    <span className="schipprijs" role="img" aria-label={`${SPOORNAAM[spoor]} ${niveau}, kost ${P} populatie`} title={`${SPOORNAAM[spoor]} ${niveau}, kost ${P} populatie`}>
+    <span className="schipprijs" role="img" aria-label={tekst} title={tekst}>
       <b>{niveau}</b><img src={zegel(spoor)} alt="" />
       <i />
-      <b>{P}</b><img src={zegel("populatie")} alt="" />
+      {geld > 0 && <><b>{geld}</b><img src={zegel("geld")} alt="" /></>}
+      {P > 0 && <><b>{P}</b><img src={zegel("populatie")} alt="" /></>}
     </span>
   );
 }
