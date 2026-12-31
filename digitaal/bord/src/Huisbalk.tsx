@@ -131,11 +131,11 @@ export function Smallebalk() {
   const id = spel.kijker;
   const f = zicht.families[id]!;
   return (
-    <footer className="balk smal" style={kleur(HUIS[id]!.kleur)}>
+    <footer className="balk smal" style={kleur(HUIS[id]!.kleur)} onClick={() => zetBalk("vast")} title="Klik om je familiebord te openen">
       <button className="balkopen" onClick={() => zetBalk("vast")} title="Je familiebord openen">
         <i className="zegel"><Icoon naam={HUIS[id]!.symbool} maat={13} /></i><b>{huis(inhoud, id)}</b><span>{f.invloedskaarten.filter((x) => x !== null).length} kaarten in de hand</span><em>familiebord openen ▴</em>
       </button>
-      <Beurtknoppen />
+      <span className="knopwrap" onClick={(e) => e.stopPropagation()}><Beurtknoppen /></span>
     </footer>
   );
 }

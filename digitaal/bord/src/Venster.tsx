@@ -310,7 +310,7 @@ export function Venster({ sleutel, sluit }: { sleutel: string; sluit(): void }) 
   const plaatje = beeld(sleutel);
   return (
     <div className="achter" onClick={sluit}>
-      <div className={`venster ${sleutel === "facties" || sleutel === "infra" ? "wijd" : ""}`} role="dialog" aria-label={titel} style={kleur(tint)} onClick={(e) => e.stopPropagation()}>
+      <div className={`venster ${sleutel === "facties" || sleutel.startsWith("infra") ? "wijd" : ""}`} role="dialog" aria-label={titel} style={kleur(tint)} onClick={(e) => e.stopPropagation()}>
         <header><b>{titel}</b><button onClick={sluit} aria-label="Sluiten">✕</button></header>
         {plaatje && <div className={`vensterbeeld ${sleutel.startsWith("OK-") ? "portret" : ""}`} style={{ backgroundImage: `url(${plaatje})` }} />}
         <div className="vensterlijf">
@@ -503,7 +503,7 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
     case "facties":
       return { titel: "De vijf facties", tint: "#6d4fa3", inhoud: <Factieoverzicht />, eigen: (z) => plekken(inhoud, z.zet).some((p) => p in FACTIE) };
     case "infra":
-      return { titel: "Infrastructuur", tint: "#2f7d63", inhoud: <Infraoverzicht />, eigen: (z) => plekken(inhoud, z.zet).some((p) => inhoud.tegels.has(p)) };
+      return { titel: id ? `Infrastructuur, level ${id}` : "Infrastructuur", tint: "#2f7d63", inhoud: <Infraoverzicht alleen={id ? Number(id) : undefined} />, eigen: (z) => plekken(inhoud, z.zet).some((p) => inhoud.tegels.has(p) && (!id || inhoud.tegels.get(p)!.level === Number(id))) };
     case "generatieschip":
       return { titel: "Het generatieschip", tint: "#3c4bb4", inhoud: <Schipvenster /> };
     case "publieke-werken":

@@ -5,6 +5,7 @@ import { isWet } from "../../motor/src/wetkaarten.ts";
 import { tegelprijs } from "../../motor/src/wetten.ts";
 import { achter, beeld, huisbeeld, kaartbeeld, tegelbeeld } from "./beelden.ts";
 import { BELONINGEN } from "../../motor/src/facties.ts";
+import { tegelplekken } from "../../motor/src/aanschaf.ts";
 import { CATEGORIE, FACTIE, HUIS, inhoud, SPOORKLEUR } from "./spel.ts";
 import { Icoon, kanHier, Merk, kleur, Kop, useBlad, Pionnen, Teken } from "./Deel.tsx";
 import { factienaam, huis, kortPotdeel, tijdlijnnaam, voorbijeEvents, WERKPLAATS } from "./teksten.ts";
@@ -46,7 +47,7 @@ export function Kolonie() {
       <div className="tijdlijn lijnkader">
         {kan.has("tijdlijn") && <button className="label roest kan" onClick={() => open("tijdlijn")} title="Plaats een Corporatiekaart">+</button>}
         <div className="events">
-          {zicht.tijdlijn.map(({ kaart, plaatser }, i) => {
+          {zicht.tijdlijn.map((k, i) => ({ ...k, i })).reverse().map(({ kaart, plaatser, i }) => {
             const naam = tijdlijnnaam(inhoud, kaart);
             const wet = isWet(kaart);
             return (
@@ -150,18 +151,20 @@ export function Kolonie() {
 
         <section className="infra">
           <Kop tint="groen" rechts={<LosOpBord />}>Infrastructuur · 4 lagen</Kop>
-          <div className="lijnkader tegelkader infrakader" role="button" tabIndex={0} title="Klik op het kader: alle tegels groot, met wat je er kunt doen" onClick={() => open("infra")}>
+          <div className="infrakader">
             {[1, 2, 3, 4].map((level) => {
               const rij = bordtegels(zicht, tafel).filter((t) => tafel.tegel(t.id).level === level);
+              const spelers = Object.keys(zicht.families).length;
+              const over = Math.max(0, tegelplekken(5)[level - 1]! - Math.max(rij.length, tegelplekken(spelers)[level - 1]!));
               return (
-                <div key={level} className={`laag laag-${level}`}>
-                  <span className="level">{level}</span>
+                <div key={level} className={`lijnkader tegelkader laag laag-${level}`} role="button" tabIndex={0} title={`Klik op het kader: alle tegels van level ${level} groot, met wat je er kunt doen`} onClick={() => open(`infra:${level}`)}>
+                  <span className="level" title={`Level ${level}`}>{level}</span>
                   {rij.map(({ id, actief, gebouwd }, n) => {
                     const tegel = inhoud.tegels.get(id)!;
                     const personage = zicht.opBord.find((p) => p.plek === id);
                     const groot = tegelbeeld(id);
                     return (
-                      <div key={id} className={`plek tplek ${n > rij.length / 2 ? "naarlinks" : ""}`}>
+                      <div key={id} className={`plek tplek ${n > 4 || level === 4 ? "naarlinks" : ""}`}>
                         <button className={`tegel ${gebouwd ? `karton ${actief ? "aan" : "water"}` : "leegvak"} ${kan.has(id) ? "kan" : ""}`} onClick={(e) => { e.stopPropagation(); open(id); }}>
                           {gebouwd && <><span className="art" style={achter(id)} /><span className="sluier" /></>}
                           <b className="tegelnaam">{tegel.naam}<Merk plek={id} /></b>
@@ -179,6 +182,9 @@ export function Kolonie() {
                       </div>
                     );
                   })}
+                  {Array.from({ length: over }, (_, n) => (
+                    <div key={n} className="plek tplek"><span className="tegel leegvak ongebruikt" title="Deze plek doet alleen mee met meer spelers"><small>bij {5 - over + n + 1} spelers</small></span></div>
+                  ))}
                 </div>
               );
             })}
@@ -237,12 +243,12 @@ export function Factieoverzicht() {
 }
 
 /** Alle tegels groot, per laag; een klik op een tegel opent wat je er kunt doen. */
-export function Infraoverzicht() {
+export function Infraoverzicht({ alleen }: { alleen?: number }) {
   const { open, zicht, spel } = useBlad();
   const tafel = new Tafel(spel.staat, inhoud);
   return (
     <div className="grootlagen">
-      {[1, 2, 3, 4].map((level) => (
+      {[1, 2, 3, 4].filter((level) => !alleen || level === alleen).map((level) => (
         <div key={level} className="grootlaag">
           <span className="level">{level}</span>
           <div className="grootrij">

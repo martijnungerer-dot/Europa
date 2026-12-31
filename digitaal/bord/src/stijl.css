@@ -500,3 +500,18 @@ details { margin-top: 8px; } details .zet { margin-top: 5px; } summary { cursor:
 .boven { grid-template-rows: minmax(100%, auto); }
 .infrakader .tegelnaam { hyphens: auto; overflow-wrap: anywhere; } .biedvakken .leegrond { border-width: 2px; background: rgba(3, 8, 12, .72); }
 .kolom.links.breed > * { flex: none; }
+
+/* Eén linker- en rechterlijn voor het hele midden; kaarten schuiven naar rechts; een kader per level (31-12-2026, avond). */
+.kolonie .lijnkader { padding: 10px; } .kolonie .kop { padding-left: 0; padding-right: 0; }
+.tijdlijn.lijnkader { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)) minmax(0, .5fr); gap: 8px; align-items: stretch; } .tijdlijn .events { grid-column: 1 / 6; gap: 8px; min-width: 0; margin: 0; padding: 0; } .tijdlijn .afleg { grid-column: 6; width: auto; margin: 0; } .tijdlijn .pot { grid-column: 7; width: auto; min-width: 0; margin: 0; flex-direction: column; } .tijdlijn > .label { position: absolute; }
+.balk.smal { cursor: pointer; } .knopwrap { display: contents; }
+.infrakader { container-type: inline-size; display: flex; flex-wrap: wrap; gap: 14px 12px; padding: 0; background: none; border: 0; box-shadow: none; --tw: calc((100cqw - 20px - 8 * 8px) / 9); }
+.infrakader .laag { position: relative; flex: none; display: flex; align-items: stretch; gap: 8px; padding: 10px; background-color: rgba(8, 30, 24, .55); } .infrakader .laag-1 { width: 100%; } .infrakader .laag-2 { width: auto; margin-right: 30%; }
+.infrakader .tplek { width: var(--tw); aspect-ratio: 68 / 44; }
+.infrakader .level { position: absolute; top: -9px; left: 12px; z-index: 2; width: 20px; height: 18px; border-radius: 4px; font: 800 12.5px/16px "Barlow Semi Condensed", sans-serif; text-align: center; }
+.infrakader .tegelnaam { font-size: 13.5px; line-height: 15px; } .infrakader .tegel { padding: 7px 8px; } .tegelvoet .munt { min-width: 20px; height: 20px; font-size: 12px; }
+.tegel.ongebruikt { display: grid; place-items: center; width: 100%; height: 100%; opacity: .55; border-style: dotted; } .tegel.ongebruikt small { font: 600 11px/1 "Barlow Semi Condensed", sans-serif; letter-spacing: .04em; text-transform: uppercase; color: var(--stil); }
+.links.breed .schipvak { flex-direction: row; flex-wrap: wrap; justify-content: space-between; padding: 4px 8px; gap: 2px 6px; } .links.breed .schipvak .gewoon { display: none; } .links.breed .schipvak .schiptekening { width: 100%; max-height: 34px; }
+.kolom.links.breed > * { zoom: var(--pas, 1); }
+/* De linkerstrook blijft staan als het midden schuift. */
+.boven { container-type: size; } .boven > .kolom.links { position: sticky; top: 0; align-self: start; height: 100cqh; }

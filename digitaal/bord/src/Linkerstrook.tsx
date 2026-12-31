@@ -162,6 +162,23 @@ export function Linkerstrook() {
   };
   const stap = () => { weg(); if (breed) open("links"); else zetBreed(true); };
 
+  // De brede balk past altijd in zijn geheel: is de inhoud hoger dan het scherm, dan wordt hij in zijn geheel iets kleiner getekend.
+  useLayoutEffect(() => {
+    const pas = () => {
+      const el = strook.current;
+      if (!el) return;
+      el.style.setProperty("--pas", "1");
+      if (!breed) return;
+      const vast = 22 + 8 * (el.children.length - 1); // rand en tussenruimte krimpen niet mee
+      const maat = (el.clientHeight - vast) / (el.scrollHeight - vast);
+      if (maat < 1) el.style.setProperty("--pas", String(Math.max(0.6, Math.floor(maat * 100) / 100)));
+    };
+    pas();
+    const later = window.setTimeout(pas, 350); // na het breder schuiven nog een keer meten
+    window.addEventListener("resize", pas);
+    return () => { window.clearTimeout(later); window.removeEventListener("resize", pas); };
+  }, [breed, balk, zicht.wetten.aangenomen.length, Object.keys(zicht.families).length]);
+
   return (
     <aside
       ref={strook}
