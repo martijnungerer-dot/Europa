@@ -424,7 +424,7 @@ export type Stap =
   | { doe: "beurtvolgorde"; wachtend: string[]; plekken: (string | null)[] }
   | { doe: "beurt"; nummer: number; speler: string }
   | { doe: "ronde" | "tijdlijn" | "herstemmen" | "loges" | "verval" | "lijn-aanvullen" | "statusfase" }
-  | { doe: "onthulling" | "facties" | "kaarten-op" | "inkomen" | "onderhoud" | "dividend" | "wet-kiezen" | "missie" | "reset" | "eindtelling" }
+  | { doe: "onthulling" | "facties" | "kaarten-op" | "inkomen" | "onderhoud" | "dividend" | "wet-kiezen" | "missie" | "reset" | "generatie-einde" }
   /** `zonder`: deze beloning gaf de winnaar met Coalitiebestuur weg. */
   | { doe: "beloon"; speler: string; factie: string; plaats: number; zonder?: string }
   /** Coalitiebestuur: de winnaar kiest wat de 2e plaats van hem krijgt (§19.4). */
@@ -443,6 +443,8 @@ export type Stap =
   | { doe: "basis-ability"; speler: string; geplaatst: string[] }
   | { doe: "pot-bouwt" }
   | { doe: "exclusief"; speler: string; gekozen: string[] }
+  /** `rij`: de volgorde bij het generatieschip, wie de minste VP heeft eerst; leeg tot de stap begint. */
+  | { doe: "schipbouw"; rij: string[]; beurt: number; passen: number; gebouwd: Record<string, number> }
   | ({ doe: "stemming" } & Stemming)
   | { doe: "kies-herstemming" | "kies-weghalen"; speler: string }
   /** `nu` is de stem waar de eerste van `wachtend` mee bezig is. */
@@ -609,6 +611,8 @@ export interface Staat {
   /** `verschoven`: zoveel levels hoger of lager dan op de tegel staat, door Herstructurering. */
   tegels: { id: string; actief: boolean; nieuw?: true; koper?: string; verschoven?: number }[];
   aanbod: string[];
+  /** De gebouwde onderdelen van het generatieschip, in de volgorde waarin ze gebouwd zijn (§9). */
+  generatieschip: { deel: string; familie: string }[];
   /** Tegels die deze generatie niet kunnen onderlopen. */
   beschermd: string[];
   /** Tegels waarvan de eigen actie deze biedfase gebruikt zijn, en upgrades en enginekaarten die verkocht zijn, met door wie. */

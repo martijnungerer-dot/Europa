@@ -1,7 +1,7 @@
 import { LIVIABOD, meebieder } from "./bordpersonages.ts";
 import { betaalInvloed, weigerInvloed } from "./invloedskaarten.ts";
 import type { Baat } from "./opbrengst.ts";
-import { GENERATIES, type Tafel } from "./tafel.ts";
+import type { Tafel } from "./tafel.ts";
 import { som } from "./techniek.ts";
 
 /** Eén onderdeel van een factiebeloning (§7). */
@@ -112,7 +112,7 @@ export const BELONINGEN: Record<string, [Beloning, Beloning, Beloning]> = {
   ],
 };
 
-/** Deze acties geven 1 VP; in generatie 5 is er geen biedfase meer en komt die direct (§7). */
+/** Deze acties geven 1 VP; na de laatste generatie komt die bij de eindtelling (§7). */
 const VP_ACTIES = ["corporatiekaart", "verkenningsmissie-2"];
 
 const BODBONUS = 2;
@@ -197,10 +197,17 @@ function keerUit(tafel: Tafel, speler: string, factie: string, onderdeel: Onderd
     familie.vpPolitiek += RAAD_VP;
     return tafel.meld("vp", `${tafel.huis(speler)} krijgt ${RAAD_VP} VP als winnaar van de Kolonistenraad`, speler);
   }
-  if (tafel.staat.generatie < GENERATIES) familie.acties.push(onderdeel.actie);
-  else if (VP_ACTIES.includes(onderdeel.actie)) {
-    familie.vp += 1;
-    tafel.meld("vp", `${tafel.huis(speler)} krijgt 1 VP voor ${onderdeel.tekst}`, speler);
+  familie.acties.push(onderdeel.actie);
+}
+
+/** Na de laatste generatie komt er geen biedfase meer: een Actie met een VP-haak geeft dan bij de eindtelling haar VP (§7). */
+export function verzilverActies(tafel: Tafel): void {
+  for (const speler of tafel.staat.beurtvolgorde) {
+    const familie = tafel.familie(speler);
+    const aantal = familie.acties.filter((actie) => VP_ACTIES.includes(actie)).length;
+    if (aantal === 0) continue;
+    familie.vp += aantal;
+    tafel.meld("vp", `${tafel.huis(speler)} krijgt ${aantal} VP voor gewonnen Acties die niet meer gebruikt worden`, speler);
   }
 }
 

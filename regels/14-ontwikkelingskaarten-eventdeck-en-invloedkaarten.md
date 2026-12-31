@@ -134,7 +134,7 @@ GEWIJZIGD (22-12-2026) — Alle acht categorieën hebben kaartontwerpen, en de o
 
 **Eventdeck**
 
-5 kaarten per generatie op de tijdlijn (GEWIJZIGD 2-11-2026, was 7), of 4 eventkaarten en 1 wet (GEWIJZIGD 29-12-2026); per ronde schuift de lijn op en vloeit de waarde van de actieve kaart in de pot. GEWIJZIGD (15-12-2026) — Het doel groeit mee: ±14 geldwaarde in generatie 1 (gemiddeld ±3 per kaart) tot ±23 in generatie 5. Het deck is de economische ruggengraat van de kolonie en escaleert over drie generatiefasen. GEWIJZIGD (31-12-2026, Martijn via keuzekaart en chat): een deel van de waarde komt in materialen, 1 materiaal in plaats van 2 geld. De pot heeft ze nodig om te bouwen (§9, §12).
+5 kaarten per generatie op de tijdlijn (GEWIJZIGD 2-11-2026, was 7), of 4 eventkaarten en 1 wet (GEWIJZIGD 29-12-2026); per ronde schuift de lijn op en vloeit de waarde van de actieve kaart in de pot. GEWIJZIGD (15-12-2026) — Het doel groeit mee: ±14 geldwaarde in generatie 1 (gemiddeld ±3 per kaart) tot ±23 in generatie 5 en 6. Het deck is de economische ruggengraat van de kolonie en escaleert over drie generatiefasen. GEWIJZIGD (31-12-2026, Martijn via keuzekaart en chat): een deel van de waarde komt in materialen, 1 materiaal in plaats van 2 geld. De pot heeft ze nodig om te bouwen (§9, §12).
 
 TESTBASELINE (15-12-2026) — Het eventdeck groeit mee met de kolonie. De kaarten staan in `data/eventkaarten.csv`. Aanleiding: het potmodel van het Noodprotocol (`ontwerp/noodprotocol/voorstel.md`) laat zien dat een vast deck van ±14 geld vanaf generatie 3 ver achterblijft bij het onderhoud. Dit is een werkbaar skelet; de bedragen worden in playtest en simulatie bijgesteld.
 
@@ -148,6 +148,7 @@ TESTBASELINE (15-12-2026) — Het eventdeck groeit mee met de kolonie. De kaarte
 | 3 | 1 / 3 / 1 | ±14 geld, ±2,5 mat. | — / 3 / 1 | ±16 geld, ±2 mat. |
 | 4 | — / 3 / 2 | ±16 geld, ±2,5 mat. | — / 2 / 2 | ±17 geld, ±2 mat. |
 | 5 | — / 1 / 4 | ±17 geld, ±3 mat. | — / — / 4 | ±17 geld, ±3 mat. |
+| 6 (TOEGEVOEGD 31-12-2026) | — / 1 / 4 | ±17 geld, ±3 mat. | — / — / 4 | ±17 geld, ±3 mat. |
 
 - **Een wet is geen eventkaart.** Zij schuift wel mee op de tijdlijn, maar effecten op eventkaarten raken haar niet. Schuift zij door een extra eventkaart voorbij ronde 5, dan stemt de tafel in statusfase stap 5, op haar plek in de volgorde (§19). TESTBASELINE (29-12-2026).
 - **Gebruikte eventkaarten** gaan uit het spel; er is geen herhaling binnen een partij.
@@ -168,7 +169,7 @@ TESTBASELINE (15-12-2026) — Het eventdeck groeit mee met de kolonie. De kaarte
   - De families leggen in beurtvolgorde materialen in. Is het level van een tegel gehaald, dan blijft hij werken.
   - Een ondergelopen tegel kost geen onderhoud, ook niet als hij als gevolg van een restkaart pas in stap 5 onderloopt (§13).
   - Herstellen gaat zoals in §13.
-- **De Ark Arriveert.** Valt de kaart in ronde 5, dan krijg je de tijdelijke P in statusfase stap 9, na de reset. In generatie 5 vervalt stap 9; dan doet de kaart niets.
+- **De Ark Arriveert.** Valt de kaart in ronde 5, dan krijg je de tijdelijke P in statusfase stap 9, na de reset. In de laatste generatie vervalt stap 9; dan doet de kaart niets.
 - **In de Greep van Jupiter.** De beweging volgt de gewone regels van §11 en kost geen gridactie. In ronde 5 is dit de laatste beweging voordat er wordt ingenomen.
 - **De Beurskrach.** Elke aankoop telt, ook twee keer dezelfde versneller. Eén linkerbijdrage in deze generatie is genoeg om niets te betalen.
 - **Iets Leeft onder het IJs.** Staan meer sporen even laag, dan kies je zelf welk spoor beide tokens krijgt.

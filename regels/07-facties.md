@@ -8,7 +8,7 @@ Factiebieden gebruikt geld: één munt van 1, 3 of 5 per hoofdactie; meerdere bi
 
 **Een factie manipuleren (besloten 27-12-2026, Martijn via chat).** Je mag de rangorde van een factie alleen met een kaart of effect veranderen als je zelf op die factie staat, dus als 1e, 2e of 3e. Gezant Mira maakt van een 2e plaats een 1e en van een 3e een 2e, maar geeft geen plaats aan wie er geen heeft. Mira gaat vóór de invloedskaarten die op de rangorde werken (besloten 29-12-2026, Martijn via de keuzepagina). De regel geldt niet voor Consul Baret en de Dubbelagent (besloten 28-12-2026, Martijn): Baret verandert de rangorde niet, en de Dubbelagent verplaatst alleen een eigen munt vóór de factieresolutie. Zij werken dus ook bij een factie waar je niet op staat.
 
-**VP-haken — TESTBASELINE (20-12-2026).** Twee Acties van de 1e plaats geven 1 VP bovenop hun gewone effect: de Corporatiekaart (Corporatie) en een claim met een kaart uit de Verkenningsmissie (Prospecteerders). In generatie 5 volgt geen biedfase meer; wie daar zo'n Actie wint, krijgt de 1 VP direct bij de factieresolutie. Het Technisch Gilde krijgt geen VP-haak: zijn kracht is macht over infrastructuur (keuze B3 uit `ontwerp/voorstel-factiebalans.md`).
+**VP-haken — TESTBASELINE (20-12-2026).** Twee Acties van de 1e plaats geven 1 VP bovenop hun gewone effect: de Corporatiekaart (Corporatie) en een claim met een kaart uit de Verkenningsmissie (Prospecteerders). Na de laatste generatie volgt geen biedfase meer; wie dan zo'n Actie wint, krijgt de 1 VP bij de eindtelling (§2; GEWIJZIGD 31-12-2026, was: in generatie 5 direct bij de factieresolutie). Het Technisch Gilde krijgt geen VP-haak: zijn kracht is macht over infrastructuur (keuze B3 uit `ontwerp/voorstel-factiebalans.md`).
 
 **De Corporatie — As: Geld (primair) + Invloed (secundair)**
 
@@ -46,7 +46,7 @@ Basis ability: na het terugzetten van beschikbare P naar de vaste voorraad ontva
 
 GEWIJZIGD (20-12-2026) — De 1e plaats krijgt alleen de basis ability en de Actie; Direct en Indirect gaan samen naar de 2e plaats (`ontwerp/voorstel-factiebalans.md`, keuze A1).
 
-- 1e plaats — Actie: Europa Verenigd — je krijgt direct 2 VP. Bij het klaarleggen van de volgende tijdlijn (stap 9) trek je geheim drie wetkaarten van de gesloten stapel en kies je er één; die komt op de tijdlijn. Bij de stemming over die wet heb je +1 stemkracht en beslis je bij gelijkspel (§2, §19). In generatie 5 krijg je alleen de 2 VP. GEWIJZIGD (29-12-2026, Martijn via keuzepagina) — was: een wet uit een open rij bovenaan leggen.
+- 1e plaats — Actie: Europa Verenigd — je krijgt direct 2 VP. Bij het klaarleggen van de volgende tijdlijn (stap 9) trek je geheim drie wetkaarten van de gesloten stapel en kies je er één; die komt op de tijdlijn. Bij de stemming over die wet heb je +1 stemkracht en beslis je bij gelijkspel (§2, §19). In de laatste generatie krijg je alleen de 2 VP. GEWIJZIGD (29-12-2026, Martijn via keuzepagina) — was: een wet uit een open rij bovenaan leggen.
 
 - 2e plaats — TESTBASELINE (GEWIJZIGD 20-12-2026), later opnieuw te beoordelen: kies Direct én Indirect samen (+1 invloed (resource) en +1 invloedontwikkelingstoken) of Vrienden in de Vakbond — betaal 3 losse invloed voor +1 tijdelijke P. Vrienden in het Volk en tijdelijke wetten zijn verwijderd en GEPARKEERD.
 

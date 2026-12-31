@@ -35,7 +35,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 
 | Onderdeel | Regels |
 |---|---|
-| Opzet voor 3 tot en met 5 families, beurtvolgorde kiezen met losse invloed in de vuist, 5 generaties van 5 rondes | §5, §6 |
+| Opzet voor 3 tot en met 5 families, beurtvolgorde kiezen met losse invloed in de vuist, 4 tot 6 generaties van 5 rondes, met de race tot 40 | §2, §5, §6 |
 | Bieden met geheime factie, rangorde, minimumbod voor plaats 2, beloningen en keuzes | §6, §7 |
 | Ontwikkelingslijn: kopen, afkopen, doorschuiven en vallen; het verval van 55 van de 56 personages, met het piratenschip van De Zwarte Kaper, ook wat pas later gebeurt of langs meer families gaat | §14, Bijlage C |
 | Personages die op het bord blijven liggen: Kaan, Mei, Amara, Noor en Livia, met de blokjes en de beloningen | §14 |
@@ -49,7 +49,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 | Alle 38 eventkaarten, met de veertien grote gebeurtenissen, ook als restkaart in stap 5 | §14 |
 | Missie links en rechts, barometer, alle 16 versnellers, en het resultaat van De Open Bouwplaats en De Nieuwe Vrijhaven | §8, Bijlage B |
 | Onderhoud en het hele Noodprotocol, met aanwijzen, beschermen en herstellen | §13 |
-| Tegels kopen in de statusfase, en bouwen met de pot door de winnaar van het Technisch Gilde | §5, §9 |
+| Tegels kopen in de statusfase, met VP op level 3 en 4, bouwen met de pot door de winnaar van het Technisch Gilde, en het generatieschip | §5, §9 |
 | Deep Space: grid van 18 vakjes, laagdecks, Reach, vlootlimiet, Scheepswerf, bewegen over hyperlanes, schepen achterlaten en oppikken, ontdekken en kaarten draaien, non-kaarten | §11 |
 | Technologiefiches gesloten bewaren op het familiebord en op een schip leggen; verdedigingswerken kopen, meenemen, plaatsen en ermee vechten | §9, §10, §11 |
 | Gevechten: schade verdelen, terugtrekken, cascade, doorbraak, herstel | §11 |
@@ -116,9 +116,12 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 64 | Kost het materiaal van De Markt op het IJs of De Grote Veiling je hoofdactie (§14)? | Nee |
 | 65 | Een personage met een werkplaats komt later weer op de lijn, terwijl zijn werkplaats er nog ligt (Bijlage C). Is hij te koop? | Nee, alleen af te kopen |
 | 71 | Kosten de Koeriersdienst, de Vashti Fabriek en de Tinkerwerkplaats onderhoud, en kunnen ze onderlopen (§13, Bijlage C)? | Nee, allebei niet |
-| 72 | Mag Consul Baret een factie kiezen waar je niet op bood (Bijlage C)? | Ja; in generatie 5 doet hij niets meer |
+| 72 | Mag Consul Baret een factie kiezen waar je niet op bood (Bijlage C)? | Ja; in de laatste generatie doet hij niets meer |
 | 74 | Telt een tegel van Versnelde Bouw mee voor de 2 tegels per generatie (§7, §9)? | Ja, en hij betaalt gewoon onderhoud |
 | 78 | De tegel naast de Tinkerwerkplaats is verplaatst met Herstructurering (§7, Bijlage C). Schuift de prijs in de werkplaats mee? | Ja, het is dezelfde actie |
 | 79 | Kun je met Herstructurering ook een ondergelopen tegel verplaatsen (§7)? | Ja; hij blijft ondergelopen |
 | 80 | Vanaf wanneer werkt de ability van de Corporatie in de statusfase (§7)? | Vanaf het moment dat je haar wint, tot de beloningen van de volgende factieresolutie |
 | 83 | Je plaatst met Havenrechten een schip op een Safe Haven (Bijlage B). Krijg je de extra hoofdactie van een aankomst, en mag het op elke Safe Haven? | Nee, neerzetten is geen aankomst; alleen op een Safe Haven binnen je Reach waar geen vloot van een ander ligt |
+| 86 | Iemand haalt de 40 VP pas in de statusfase, bijvoorbeeld bij de missie (§2). Eindigt het spel dan al? | Ja, deze generatie is dan de laatste |
+| 87 | Je wint een Actie met een VP-haak, maar pas later in die statusfase blijkt het de laatste generatie (§2, §7). Krijg je de 1 VP? | Ja, altijd bij de eindtelling |
+| 88 | Twee families hebben evenveel VP bij het generatieschip (§9). Wie kiest eerst? | Wie eerder in de beurtvolgorde staat |
