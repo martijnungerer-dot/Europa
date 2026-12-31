@@ -7,7 +7,7 @@ import { som as voordeel } from "../../motor/src/techniek.ts";
 import { biedtTerug, handelaars, havenruil, haventol, ruilbaar } from "../../motor/src/havenhandel.ts";
 import { incentivebeloning } from "../../motor/src/incentives.ts";
 import type { Conversie, Handelswaar, MogelijkeZet, Vloot, Werkplaats, Zet } from "../../motor/src/index.ts";
-import { KORTING_VANAF, Tafel } from "../../motor/src/tafel.ts";
+import { KORTING_VANAF, noemPotdeel, Tafel } from "../../motor/src/tafel.ts";
 import { wetkaart } from "../../motor/src/wetkaarten.ts";
 import { tegelprijs } from "../../motor/src/wetten.ts";
 import { CATEGORIE, FACTIE, HUIS, inhoud, rijen, SPOORKLEUR } from "./spel.ts";
@@ -422,12 +422,12 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
     }
     case "event": {
       const event = inhoud.events.get(id!)!;
-      return { titel: event.naam, tint: "#8a651a", inhoud: <><Regel kop="Naar de pot">{event.waarde} geld</Regel><p>{event.effecttekst || "Geen extra effect."}</p></> };
+      return { titel: event.naam, tint: "#8a651a", inhoud: <><Regel kop="Naar de pot">{noemPotdeel(event.waarde)}</Regel><p>{event.effecttekst || "Geen extra effect."}</p></> };
     }
     case "tijdlijn":
       return { titel: "Tijdlijn", tint: "#8a651a", inhoud: null };
     case "pot":
-      return { titel: `De pot: ${zicht.pot} geld`, tint: "#a87a22", inhoud: <><p className="zacht">Hieruit betaalt de kolonie het onderhoud. Je kunt ermee ruilen.</p><Ruilhulp /></> };
+      return { titel: `De pot: ${noemPotdeel({ geld: zicht.pot, materialen: zicht.potMaterialen })}`, tint: "#a87a22", inhoud: <><p className="zacht">Het geld betaalt het onderhoud. Een nieuwe tegel kost de pot 2 geld en 1 materiaal per level. Je kunt ook met de pot ruilen.</p><Ruilhulp /></> };
     case "werkplaats": {
       const { naam, kaart: van } = WERKPLAATS[id as Werkplaats["soort"]];
       const ligt = zicht.werkplaatsen.find((w) => w.soort === id);

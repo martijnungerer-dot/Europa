@@ -30,7 +30,7 @@ export const WETTEN = [
     varianten: [
       { naam: "Gemeenschappelijk erfgoed", tekst: "Bij elke claim in laag 2 of 3 betaal je 1 geld aan de pot.", stembonus: 0, pot: 3 },
       { naam: "Exploratievergunningen", tekst: "Vanaf je tweede claim in een generatie betaal je per claim 1 geld aan de pot.", stembonus: 1, pot: 3 },
-      { naam: "Eerste claimdoctrine", tekst: "Bij elke claim in laag 2 of 3 krijg jij 1 van de 2 geld die naar de pot gaan.", stembonus: 2, pot: 5 },
+      { naam: "Eerste claimdoctrine", tekst: "Bij elke claim in laag 2 of 3 krijg jij 1 geld uit de pot.", stembonus: 2, pot: 5 },
     ],
   },
   {
@@ -98,7 +98,7 @@ export const WETTEN = [
     naam: "De wet op koloniale productie",
     vraag: "Wie bouwt en wie bezit?",
     varianten: [
-      { naam: "Gemeenschappelijke productie", tekst: "Infrastructuur die de pot betaalt, kost 2 geld minder.", stembonus: 0, pot: 3 },
+      { naam: "Gemeenschappelijke productie", tekst: "Infrastructuur die de pot betaalt, kost 2 geld minder; materialen betaalt zij gewoon.", stembonus: 0, pot: 3 },
       { naam: "Gereguleerde aanbesteding", tekst: "Wie in één bouwstap een tweede tegel koopt, betaalt 2 geld aan de pot.", stembonus: 2, pot: 3 },
       { naam: "Beschermde concessies", tekst: "Wie een tegel activeert die een andere familie kocht, betaalt die familie 1 geld.", stembonus: 1, pot: 4 },
     ],

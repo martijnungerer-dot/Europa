@@ -93,7 +93,8 @@ export function wetNaClaim(tafel: Tafel, speler: string, vak: number): void {
   }
   if (laagVan(vak) > 1) {
     if (geldt(tafel, "Gemeenschappelijk erfgoed")) betaalWet(tafel, speler, 1, "pot", "Gemeenschappelijk erfgoed");
-    if (geldt(tafel, "Eerste claimdoctrine")) {
+    // De potwaarde kan ook materiaal zijn; zonder geld in de pot valt er niets te krijgen (§19).
+    if (geldt(tafel, "Eerste claimdoctrine") && tafel.staat.pot > 0) {
       tafel.staat.pot -= 1;
       krijg(tafel, speler, "geld", 1, "Eerste claimdoctrine");
     }
