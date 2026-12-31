@@ -333,6 +333,13 @@ function keuzezin(inhoud: Inhoud, stand: Stand, keuze: Keuze): string {
 
 const schipkeuze = (stand: Stand, waarde: string) => (/^\d-\d$/.test(waarde) ? `een ${waarde}` : schipnaam(stand, waarde));
 
+/** Een laagdeck heeft lege kaarten met dezelfde naam; liggen er twee tegelijk voor je, dan krijgen ze een nummer. */
+function hemelnaam(inhoud: Inhoud, stand: Stand, id: string): string | undefined {
+  const naam = inhoud.hemellichamen.get(id)?.naam;
+  const zelfde = (stand.vraag?.opties ?? []).filter((x) => typeof x === "string" && naam && inhoud.hemellichamen.get(x)?.naam === naam);
+  return zelfde.length > 1 && zelfde.includes(id) ? `${naam} (kaart ${zelfde.indexOf(id) + 1})` : naam;
+}
+
 function woordkeuze(inhoud: Inhoud, stand: Stand, keuze: string): string {
   const vast = VASTE_KEUZES[keuze];
   if (vast) return vast;
@@ -341,7 +348,7 @@ function woordkeuze(inhoud: Inhoud, stand: Stand, keuze: string): string {
   const naam =
     inhoud.ontwikkelingskaarten.get(keuze)?.naam ??
     (inhoud.tegels.has(keuze) ? tegelnaam(inhoud, keuze, stand) : undefined) ??
-    inhoud.hemellichamen.get(keuze)?.naam ??
+    hemelnaam(inhoud, stand, keuze) ??
     inhoud.facties.find((f) => f.id === keuze)?.naam ??
     inhoud.families.find((f) => f.id === keuze)?.naam ??
     WETTEN.find((w) => w.id === keuze)?.naam;

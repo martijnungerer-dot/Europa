@@ -343,30 +343,32 @@ test("§2, §7 wie pas bij de missie 40 haalt, eindigt het spel ook; een gewonne
   assert.equal(na.families[SARRA]!.vp, 1);
 });
 
-test("§9 generatieschip: vanaf generatie 4, wie de minste VP heeft eerst, hooguit 2 delen en per spoor één keer", () => {
-  const rijk = (generatie: number, P = 2) => naarStatusfase(laatsteBeurt((x) => {
+test("§9 generatieschip: in elke generatie, wie de minste VP heeft eerst, hooguit 2 delen en per spoor één keer", () => {
+  const rijk = (generatie: number, P = 2, geld = 40) => naarStatusfase(laatsteBeurt((x) => {
     Object.assign(x, { generatie, pot: 80, aanbod: [] });
-    for (const id of [ORSINI, SARRA]) Object.assign(x.families[id]!, { geld: 40, materialen: 9, P, sporen: { G: 6, T: 5, D: 6, I: 6 } });
+    for (const id of [ORSINI, SARRA]) Object.assign(x.families[id]!, { geld, materialen: 9, P, sporen: { G: 6, T: 5, D: 8, I: 8 } });
     x.families[ORSINI]!.vp = 5;
   }));
-  assert.notEqual(tot(rijk(3), "schipbouw").vraag?.soort, "schipbouw", "in generatie 3 kan het nog niet");
+  assert.equal(tot(rijk(1), "schipbouw").vraag?.soort, "schipbouw", "het kan al in generatie 1");
   let s = tot(rijk(4), "schipbouw");
-  assert.deepEqual([s.vraag!.speler, s.vraag!.opties], [SARRA, ["pas", "GS-motor", "GS-roboticsbay", "GS-boerderij", "GS-terraformingkamer", "GS-brug", "GS-generatieraad"]], "Technologie moet op 6 staan");
+  assert.deepEqual([s.vraag!.speler, s.vraag!.opties], [SARRA, ["pas", "GS-motor", "GS-roboticsbay", "GS-terraformingkamer", "GS-brug", "GS-generatieraad"]], "3 VP vraagt spoor 8, 2 VP spoor 6");
   const { geld, materialen } = s.families[SARRA]!;
   s = antwoord(s, "GS-motor");
   const { vp, P, vasteP, ...na } = s.families[SARRA]!;
-  assert.deepEqual([vp, P, na.geld, na.materialen], [3, 1, geld, materialen], "alleen 1 P, geen geld of materialen");
+  assert.deepEqual([vp, P, na.geld, na.materialen], [3, 1, geld, materialen], "3 VP kost alleen 1 P");
   assert.equal(vasteP, 2, "de vaste voorraad blijft");
   assert.equal(s.vraag!.speler, ORSINI);
   assert.ok(!s.vraag!.opties.includes("GS-motor"), "elk onderdeel is er één keer");
+  const orsini = s.families[ORSINI]!;
   s = antwoord(s, "GS-roboticsbay");
+  assert.deepEqual([s.families[ORSINI]!.geld, s.families[ORSINI]!.P], [orsini.geld - 8, orsini.P], "2 VP kost alleen 8 geld");
   assert.equal(s.families[ORSINI]!.vp, 5 + 2);
-  assert.deepEqual([s.vraag!.speler, s.vraag!.opties], [SARRA, ["pas", "GS-boerderij", "GS-terraformingkamer", "GS-brug", "GS-generatieraad"]], "Sarra heeft op Deep Space al een onderdeel");
+  assert.deepEqual([s.vraag!.speler, s.vraag!.opties], [SARRA, ["pas", "GS-terraformingkamer", "GS-brug", "GS-generatieraad"]], "Sarra heeft op Deep Space al een onderdeel");
   s = antwoord(s, "GS-brug");
   s = antwoord(s, "pas");
   assert.notEqual(s.vraag?.soort, "schipbouw", "Sarra heeft er al 2 en Orsini paste");
   assert.deepEqual(s.generatieschip, [{ deel: "GS-motor", familie: SARRA }, { deel: "GS-roboticsbay", familie: ORSINI }, { deel: "GS-brug", familie: SARRA }]);
-  assert.notEqual(tot(rijk(4, 0), "schipbouw").vraag?.soort, "schipbouw", "zonder populatie geen vraag");
+  assert.deepEqual(tot(rijk(4, 0), "schipbouw").vraag!.opties, ["pas", "GS-roboticsbay", "GS-terraformingkamer", "GS-generatieraad"], "zonder populatie alleen de onderdelen voor geld");
 });
 
 test("§9 punten op tegels: 2 VP op level 3 en 3 VP op level 4 voor de koper, niets als de pot bouwt", () => {
