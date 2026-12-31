@@ -496,3 +496,7 @@ details { margin-top: 8px; } details .zet { margin-top: 5px; } summary { cursor:
 .tekenrij { display: inline-flex; align-items: center; gap: 5px; } .vpteken { padding: 1px 7px; border-radius: 6px; background: #f6f9fb; color: #0a121a; font: 800 13px/18px "Barlow Semi Condensed", sans-serif; }
 .links:not(.breed) .tab-schip { position: relative; height: 46px; overflow: hidden; display: grid; place-items: end center; --kaderkleur: #6f7fd6; } .tab-schip small { position: relative; font: 700 10.5px/14px "Barlow Semi Condensed", sans-serif; padding: 0 4px; border-radius: 4px; background: rgba(6, 10, 26, .75); }
 .links.breed .schipvak, .deel-kolonie .schipvak { margin-top: 0; }
+.markt { flex: none; } .lijn.lijnkader { flex: none; align-items: start; } .lijn .plek > .kaart.echt { aspect-ratio: 440 / 616; } .lijn .vervalvak { align-self: stretch; }
+.boven { grid-template-rows: minmax(100%, auto); }
+.infrakader .tegelnaam { hyphens: auto; overflow-wrap: anywhere; } .biedvakken .leegrond { border-width: 2px; background: rgba(3, 8, 12, .72); }
+.kolom.links.breed > * { flex: none; }
