@@ -6,7 +6,7 @@ Verkleinde art voor het speelbare bord in `digitaal/bord/`. Martijn koos op 28-1
 |---|---|
 | `kaarten/` | De achttien portretten die Martijn koos, zonder de tekstvakken van de kaart |
 | `infra/`, `facties/`, `huizen/` | Art per tegel, factie en huis |
-| `schip/` | Het generatieschip van opzij (`schip.jpg`) en een beeld per onderdeel |
+| `schip/` | Het generatieschip van opzij (`schip.jpg`) en een beeld per onderdeel, verkleind uit de schermbeelden uit Flow van 31-12-2026 |
 | `zegels/` | De glimmende tokens van de kaarten: geld, materiaal en de vier sporen |
 | `achtergronden/` | Europa van boven voor de kolonie, en Europa met Jupiter voor het grid |
 

@@ -19,8 +19,8 @@ const VORM: Record<string, { vorm: ReactNode; x: number; y: number }> = {
 const nummers = Object.keys(VORM);
 /** Waar het onderdeel op het beeld van het schip zit, in procenten van links en van boven. */
 const PLEK: Record<string, [number, number]> = {
-  "GS-motor": [12, 50], "GS-dronebay": [29, 72], "GS-boerderij": [29, 28], "GS-terraformingkamer": [49, 24],
-  "GS-laboratorium": [49, 76], "GS-generatieraad": [68, 28], "GS-scheeps-ai": [68, 72], "GS-brug": [88, 50],
+  "GS-motor": [11, 49], "GS-dronebay": [27, 84], "GS-boerderij": [28, 15], "GS-terraformingkamer": [49, 13],
+  "GS-laboratorium": [49, 86], "GS-generatieraad": [69, 17], "GS-scheeps-ai": [69, 84], "GS-brug": [89, 49],
 };
 
 /** Het schip van opzij: een gebouwd onderdeel krijgt de kleur van de familie, de rest is een stippellijn. */
