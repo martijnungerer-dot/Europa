@@ -46,6 +46,8 @@ export interface Verslag {
   bord: [number, string, number, string | null][];
   /** Tegels per level aan het einde van elke generatie, met het level na Herstructurering. */
   bezetting: number[][];
+  /** Onderdelen van het generatieschip: generatie, onderdeel, familie. */
+  schip: [number, string, string][];
 }
 
 const vpBron = (g: Gebeurtenis): Bron | null => {
@@ -73,7 +75,7 @@ export function speel(motor: Motor, zaad: string, families: string[], spelers: R
   for (const id of families) {
     d[id] = { id, speler: spelers[id]!.naam, plek: 0, vp: 0, spoorVp: 0, eind: 0, bronnen: {}, zetten: {}, gekocht: [], afgekocht: [], techniek: [], tegels: [], tegelacties: [], versnellers: [], invloedskaarten: [], facties: [], perGeneratie: [], volgorde: [] };
   }
-  const verslag: Verslag = { zaad, verloren: false, n: families.length, zetten: 0, spelers: Object.values(d), kolonie: [], gevechten: 0, waarschuwingen: [], bord: s.tegels.map((t) => [0, t.id, motor.inhoud.tegels.get(t.id)!.level, null]), bezetting: [] };
+  const verslag: Verslag = { zaad, verloren: false, n: families.length, zetten: 0, spelers: Object.values(d), kolonie: [], gevechten: 0, waarschuwingen: [], bord: s.tegels.map((t) => [0, t.id, motor.inhoud.tegels.get(t.id)!.level, null]), bezetting: [], schip: [] };
   while (s.fase !== "einde") {
     if (log.length > 6000) throw Object.assign(new Error("partij eindigt niet"), { log });
     const mag = motor.zetten(s).filter((z) => z.reden === null).map((z) => z.zet);
@@ -118,6 +120,7 @@ function noteer(motor: Motor, voor: Staat, zet: Zet, na: Staat, gebeurd: Gebeurt
     if (m) d[e.speler!]!.invloedskaarten.push([g, m[2]!]);
   }
   if (zet.soort === "invloedskaart" && zet.gebruik === "middel") mij.zetten["kaart als middel"] = (mij.zetten["kaart als middel"] ?? 0) + 1;
+  for (const x of na.generatieschip.slice(voor.generatieschip.length)) verslag.schip.push([g, x.deel, x.familie]);
   for (const t of na.tegels) {
     if (!voor.tegels.some((x) => x.id === t.id)) verslag.bord.push([g, t.id, motor.inhoud.tegels.get(t.id)!.level, t.koper ?? null]);
     if (t.koper && !voor.tegels.some((x) => x.id === t.id && x.koper)) d[t.koper]!.tegels.push([g, t.id]);

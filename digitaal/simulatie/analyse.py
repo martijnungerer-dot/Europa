@@ -76,13 +76,24 @@ def hele_reeks(partijen):
           [["sporen", gem(x["spoorVp"] for _, x in alle), gem(x["spoorVp"] for _, x in win)]])
     print("## Verloop per generatie")
     tabel(["generatie", "VP", "sporen VP", "G", "T", "D", "I", "geld over", "techniek", "schepen", "bezet"], [
-        [g + 1] + [gem(x["perGeneratie"][g][k] for _, x in alle) for k in ("vp", "spoorVp", "G", "T", "D", "I", "geld", "techniek", "schepen", "bezet")] for g in range(5)])
+        [g + 1] + [gem(x["perGeneratie"][g][k] for _, x in alle if len(x["perGeneratie"]) > g) for k in ("vp", "spoorVp", "G", "T", "D", "I", "geld", "techniek", "schepen", "bezet")] for g in range(6)])
+    print("## Race en generatieschip")
+    tabel(["spelers", "partijen", "4 generaties %", "5 %", "6 %", "40 VP gehaald %", "koploper na 3 wint %", "na 4 %", "schipdelen per partij", "deelbouwers winnen % vaker"], [
+        [n, len(ps)] + [100 * gem(len(p["bezetting"]) == g for p in ps) for g in (4, 5, 6)] +
+        [100 * gem(max(x["perGeneratie"][-1]["vp"] for x in p["spelers"]) >= 40 for p in ps)] +
+        [100 * gem(max(p["spelers"], key=lambda x: x["perGeneratie"][g]["vp"])["eind"] == 1 for p in ps) for g in (2, 3)] +
+        [gem(len(p["schip"]) for p in ps), 100 * gem(int(x["eind"] == 1) - 1 / n for p in ps for x in p["spelers"] if any(d[2] == x["id"] for d in p["schip"]))]
+        for n in (3, 4, 5) if (ps := [p for p in goed if p["n"] == n])])
+    delen = {r["id"]: r for r in rijen("generatieschip.csv")}
+    bouw = [(d, g) for p in goed for g, d, _ in p["schip"]]
+    tabel(["onderdeel", "spoor", "VP", "gebouwd %"] + [f"gen {g} %" for g in range(1, 7)], [
+        [r["naam"], f"{r['spoor']} {r['spoorniveau']}", r["vp"], 100 * sum(d == i for d, _ in bouw) / len(goed)] + [100 * bouw.count((i, g)) / len(goed) for g in range(1, 7)] for i, r in delen.items()])
     print("## Kolonie per generatie")
     regels = []
-    for g in range(1, 6):
+    for g in range(1, 7):
         ks = [k for p in partijen for k in p["kolonie"] if k["g"] == g]
         c = Counter(k["nood"] for k in ks)
-        regels.append([g, len(ks)] + [100 * c[n] / len(ks) for n in ("Spanning", "Crisis", "Catastrofe")] + [gem(k["pot"] for k in ks), gem(k["tegels"] for k in ks), gem(k["onder"] for k in ks)])
+        if ks: regels.append([g, len(ks)] + [100 * c[n] / len(ks) for n in ("Spanning", "Crisis", "Catastrofe")] + [gem(k["pot"] for k in ks), gem(k["tegels"] for k in ks), gem(k["onder"] for k in ks)])
     tabel(["generatie", "partijen", "Spanning %", "Crisis %", "Catastrofe %", "pot over", "tegels", "ondergelopen"], regels)
     print(f"gevechten per partij {gem(p['gevechten'] for p in partijen):.1f}\n")
 
@@ -104,7 +115,7 @@ def hele_reeks(partijen):
     for f in fnaam:
         rs = [(p, x, r) for p, x in alle for r in x["facties"] if r["factie"] == f]
         eerste = [r for _, _, r in rs if r["plaats"] == 1]
-        n = len(goed) * 5
+        n = sum(len(p["bezetting"]) for p in goed)
         w = [int(x["eind"] == 1) - 1 / p["n"] for p, x, r in rs if r["plaats"] == 1]
         regels.append([fnaam[f], 100 * len(eerste) / n, sum(r["bod"] for _, _, r in rs) / n, gem(r["bod"] for r in eerste)] +
                       [gem(r["bod"] for r in eerste if r["g"] == g) for g in range(1, 6)] + [100 * gem(w)])

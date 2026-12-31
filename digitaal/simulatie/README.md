@@ -31,4 +31,4 @@ De laatste speler in de lijst vult de tafel: `"zonder personages,geleerd"` zet Ã
 
 De geleerde speler kent alleen het spel waarop zij oefende (`geleerd/gewichten.bin`, kenmerken in `geleerd/kenmerken.json`). Komen er kaarten bij of verandert er veel, laat haar dan opnieuw oefenen met `./oefen.sh`. Dat duurt op vier kernen een paar uur.
 
-Laatst geoefend op 31-12-2026: vier rondes van 520 partijen op `main` met PR 108 t/m 112 en de vernieuwde tegels van PR 100.
+Laatst geoefend op 31-12-2026 op `main` met PR 113: vier rondes op bijna dezelfde regels en daarna nog twee, telkens 520 partijen.
