@@ -1,13 +1,15 @@
 import { barometerdrempel, vpOpPositie } from "../../motor/src/biedfase.ts";
 import { laagVan, reach, vlootlimiet } from "../../motor/src/grid.ts";
+import { bouwbareDelen } from "../../motor/src/generatieschip.ts";
 import type { Inhoud } from "../../motor/src/inhoud.ts";
 import { SPOREN, type Baat } from "../../motor/src/opbrengst.ts";
 import type { Familie, Staat } from "../../motor/src/staat.ts";
-import { Tafel, TOP } from "../../motor/src/tafel.ts";
+import { tegelplekken } from "../../motor/src/aanschaf.ts";
+import { GENERATIES, RACEDOEL, Tafel, TOP } from "../../motor/src/tafel.ts";
 import { subactierecht } from "../../motor/src/techniek.ts";
 
 const INKOMEN = [0, 1, 2, 4, 6, 9, 12, 14, 16, 18];
-const STAPPEN = ["facties", "deep-space", "inkomen", "onderhoud", "aanschaf", "pot-bouwt", "wet-kiezen", "missie", "reset"] as const;
+const STAPPEN = ["facties", "deep-space", "inkomen", "onderhoud", "aanschaf", "pot-bouwt", "schipbouw", "missie", "generatie-einde"] as const;
 const ACTIES = ["corporatiekaart", "technological-prowess", "deep-space-integratie", "europa-verenigd", "verkenningsmissie-1", "verkenningsmissie-2", "reparatie", "versnelde-bouw", "gerichte-brownout", "herstructurering"];
 
 export const spoorVp = (f: Familie): number =>
@@ -19,26 +21,34 @@ export function geldwaarde(baten: Baat[]): number {
   return baten.reduce((n, b) => n + (prijs[b.soort] ?? 0) * ("aantal" in b ? b.aantal : 1), 0);
 }
 
-/** Wat elke familie op het grid in stap 4 gaat krijgen als er niets meer verandert. */
-export interface Gridstand { vp: number; geld: number; dok: number; laag2: number; laag3: number; vast: number; bedreigd: number }
+/** Wat elke familie op het grid in stap 4 gaat krijgen als er niets meer verandert; `geld` is de waarde van een onderste balk die nog open is. */
+export interface Gridstand { vp: number; geld: number; dok: number; laag2: number; laag3: number; vast: number; bedreigd: number; bonus: number }
 export function gridstand(s: Staat, inhoud: Inhoud): Record<string, Gridstand> {
   const uit: Record<string, Gridstand> = {};
-  for (const id of s.beurtvolgorde) uit[id] = { vp: 0, geld: 0, dok: 0, laag2: 0, laag3: 0, vast: 0, bedreigd: 0 };
+  for (const id of s.beurtvolgorde) uit[id] = { vp: 0, geld: 0, dok: 0, laag2: 0, laag3: 0, vast: 0, bedreigd: 0, bonus: 0 };
   s.grid.forEach((vak, i) => {
     const kaart = vak.kaart ? inhoud.hemellichamen.get(vak.kaart)! : null;
     if (kaart?.soort !== "hemellichaam") return;
     const laag = laagVan(i);
-    const hier = s.vloten.filter((v) => v.vak === i && v.eigenaar && uit[v.eigenaar]).sort((a, b) => a.aankomst - b.aankomst);
-    const claimer = hier[0]?.eigenaar ?? (laag > 1 ? vak.bezetter : null);
-    if (!claimer) return;
+    const hier = s.vloten.filter((v) => v.vak === i);
+    if (laag === 1) {
+      for (const id of new Set(hier.map((v) => v.eigenaar))) if (id && uit[id]) uit[id].dok += 1;
+      return;
+    }
+    if (hier.some((v) => !v.eigenaar)) return;
+    const claimer = hier[0]?.eigenaar ?? vak.bezetter;
+    if (!claimer || !uit[claimer]) return;
     const g = uit[claimer]!;
-    if (laag === 1) { g.dok += 1; g.geld += geldwaarde(kaart.links); return; }
     const nieuw = vak.bezetter !== claimer;
-    g.geld += nieuw ? geldwaarde(kaart.links) + (kaart.bonus ? 4 : 0) : laag === 2 ? 2 : 4;
-    if (!nieuw || !vak.ingenomen.includes(claimer)) g.vp += kaart.vp;
+    if (hier.length > 0) {
+      if (kaart.balk && !vak.balkOp) g.geld += 4;
+      // Bonussen die je nog kunt activeren (§11); de beste telt.
+      g.bonus += Math.max(0, ...kaart.keuzes.map((k, j) => (vak.gebruikt.includes(j) ? 0 : k.fiche ? 4 * k.fiche : geldwaarde(k.baten))));
+    }
+    g.vp += nieuw ? (vak.ingenomen.includes(claimer) ? 0 : kaart.vp) : kaart.vpBezit;
     if (nieuw && vak.verkend === claimer) g.vp += 1;
     g[laag === 2 ? "laag2" : "laag3"] += 1;
-    if (vak.bezetter === claimer) g.vast += kaart.vp;
+    if (vak.bezetter === claimer) g.vast += kaart.vpBezit;
     if (hier.length === 0 && !vak.werk) g.bedreigd += 1;
   });
   return uit;
@@ -105,13 +115,18 @@ export class Kenmerken {
     const beurt = s.beurt?.speler === wie && !klaar ? s.beurt : null;
 
     z("een", 1);
-    for (let g = 1; g <= 5; g++) z(`gen${g}`, s.generatie === g ? 1 : 0);
+    for (let g = 1; g <= GENERATIES.hooguit; g++) z(`gen${g}`, s.generatie === g ? 1 : 0);
     for (let k = 3; k <= 5; k++) z(`n${k}`, n === k ? 1 : 0);
     z("ronde", status ? 1 : s.ronde / 5);
     z("status", status ? 1 : 0);
     z("voor", s.fase === "voorbereiding" ? 1 : 0);
-    // De naam van het kenmerk blijft "wetten", zodat bewaarde gewichten passen.
-    for (const stap of STAPPEN) z(`nog:${stap === "wet-kiezen" ? "wetten" : stap}`, nog(stap) ? 1 : 0);
+    // De race: staat iemand op 40 VP, dan is dit vanaf generatie 4 de laatste (§2).
+    const top = Math.max(...s.beurtvolgorde.map((id) => s.families[id]!.vp));
+    const laat = s.generatie >= GENERATIES.minstens;
+    z("race", Math.min(1, top / RACEDOEL));
+    z("laatste", s.generatie >= GENERATIES.hooguit || (laat && top >= RACEDOEL) ? 1 : 0);
+    for (const d of [5, 10, 15, 20]) z(`bijna:${d}`, laat && top >= RACEDOEL - d ? 1 : 0);
+    for (const stap of STAPPEN) z(`nog:${stap}`, nog(stap) ? 1 : 0);
     // Hoeveel beurten heeft deze familie nog in deze biedfase?
     const mijnBeurten = s.stappen.filter((x) => x.doe === "beurt" && x.speler === wie).length;
     z("beurten", status ? 0 : (Math.max(0, 5 - Math.max(1, s.ronde)) + mijnBeurten) / 5);
@@ -123,7 +138,7 @@ export class Kenmerken {
     const levels = tafel.actieveLevels();
     const vasteP = Object.values(s.families).reduce((som, x) => som + x.vasteP, 0);
     const schuld = Math.max(0, 5 + (s.populatieGratis ? 0 : vasteP) + levels - s.onderhoudsverlaging);
-    const komt = s.tijdlijn.reduce((som, x) => som + (this.#inhoud.events.get(x.kaart)?.waarde ?? 0), 0); // een wet heeft geen waarde
+    const komt = s.tijdlijn.reduce((som, x) => som + (this.#inhoud.events.get(x.kaart)?.waarde.geld ?? 0), 0); // een wet heeft geen waarde
     const tekort = nog("onderhoud") ? schuld - s.pot - komt : 0;
     z("pot", s.pot / 20);
     z("tekort", Math.max(0, tekort) / 10);
@@ -133,6 +148,20 @@ export class Kenmerken {
     z("ondergelopen", s.tegels.filter((t) => !t.actief).length / 5);
     z("levels", levels / 20);
     z("tegels", s.tegels.length / 15);
+    z("potMaterialen", s.potMaterialen / 10);
+    // Tegels: wat er per level nog bij kan, en wat deze familie nu zou kunnen kopen.
+    const perLevel = [1, 2, 3, 4].map((level) => s.tegels.filter((t) => tafel.tegel(t.id).level === level).length);
+    tegelplekken(n).forEach((plekken, i) => z(`plekvrij${i + 1}`, Math.max(0, plekken - perLevel[i]!) / 4));
+    for (const level of [1, 2, 3, 4]) {
+      const mag = s.aanbod.filter((id) => tafel.tegel(id).level === level && tafel.tekort(wie, tafel.tegel(id).voorwaarde) === null);
+      const vrij = perLevel[level - 1]! < tegelplekken(n)[level - 1]! && mag.length > 0;
+      z(`tegelmag${level}`, vrij ? 1 : 0);
+      z(`tegelkan${level}`, vrij && mag.some((id) => f.geld >= tafel.tegel(id).aanschafGeld && f.materialen >= tafel.tegel(id).aanschafMaterialen) ? 1 : 0);
+    }
+    z("eigenTegels", s.tegels.filter((t) => t.koper === wie).length / 3);
+    z("schipdelen", s.generatieschip.length / 8);
+    for (const sp of SPOREN) z(`schip:${sp}`, s.generatieschip.some((x) => x.familie === wie && this.#inhoud.generatieschip.get(x.deel)!.spoor === sp) ? 1 : 0);
+    z("schipkan", bouwbareDelen(tafel, wie).length / 4);
 
     // Eigen middelen.
     z("geld", f.geld / 20);
@@ -179,7 +208,8 @@ export class Kenmerken {
     z("versnellers", f.versnellers);
     z("speculatie", f.speculatie / 3);
     z("onderonsje", f.onderonsje ? 1 : 0);
-    z("stembonus", f.stembonus);
+    // Bestaat pas met de spooropbouw (PR 100).
+    z("tegelkorting", ((f as { tegelkorting?: number }).tegelkorting ?? 0) / 2);
     z("verkenning", f.verkenning.length);
     z("verkenningVp", f.verkenning.reduce((som, k) => som + this.#inhoud.hemellichamen.get(k.kaart)!.vp + (k.vp ? 1 : 0), 0) / 3);
 
@@ -212,7 +242,8 @@ export class Kenmerken {
     const claimt = nog("deep-space");
     z("claimVp", claimt ? g.vp / 3 : 0);
     z("claimGeld", claimt ? g.geld / 10 : 0);
-    z("claimDok", claimt ? g.dok : 0);
+    z("claimDok", g.dok);
+    z("bonusOpen", g.bonus / 10);
     z("laag2", g.laag2 / 2);
     z("laag3", g.laag3);
     z("vast", g.vast / 3);

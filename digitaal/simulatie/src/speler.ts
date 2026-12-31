@@ -1,5 +1,6 @@
 import type { Motor } from "../../motor/src/motor.ts";
 import type { Staat, Zet } from "../../motor/src/staat.ts";
+import { GENERATIES, RACEDOEL } from "../../motor/src/tafel.ts";
 import { Toeval } from "../../motor/src/toeval.ts";
 import { gridstand, spoorVp, type Kenmerken } from "./kenmerken.ts";
 import { kloon } from "./kloon.ts";
@@ -30,6 +31,13 @@ export function willekeurig(toeval: Toeval): Speler {
 
 const INKOMEN = [0, 1, 2, 4, 6, 9, 12, 14, 16, 18];
 
+/** Hoeveel generaties er waarschijnlijk nog komen: meestal zijn het er 5, en vanaf generatie 4 telt de race. */
+function verwachtNog(s: Staat): number {
+  const top = Math.max(...Object.values(s.families).map((f) => f.vp));
+  if (s.generatie >= GENERATIES.minstens) return s.generatie < GENERATIES.hooguit && top < RACEDOEL - 10 ? 1 : 0;
+  return 5 - s.generatie;
+}
+
 /** Een vaste vuistregel: alles omgerekend naar VP met de tabel in §3. Weet niets van samenhang tussen onderdelen. */
 export function vuistregel(motor: Motor): Beoordelaar {
   const grid = (s: Staat) => gridstand(s, motor.inhoud);
@@ -37,7 +45,7 @@ export function vuistregel(motor: Motor): Beoordelaar {
   return {
     waarde(s, wie, klaar) {
       const f = s.families[wie]!;
-      const rest = 5 - s.generatie;
+      const rest = verwachtNog(s);
       const nogBeurten = rest * 5 + (s.fase === "statusfase" ? 0 : 5 - s.ronde);
       const geldVp = nogBeurten > 0 ? 0.11 : 0.005;
       const g = grid(s)[wie]!;
@@ -178,7 +186,8 @@ export function verberg(echt: Staat, wie: string, toeval: Toeval): Staat {
   // Wie drie wetten trok en er één kiest, ziet die bovenste kaarten wel.
   if (s.stappen[0]?.doe !== "wet-kiezen") s.wetten.stapel = toeval.schud(s.wetten.stapel);
   for (const deck of Object.keys(s.eventdecks)) s.eventdecks[deck] = toeval.schud(s.eventdecks[deck]!);
-  for (const laag of ["2", "3"] as const) s.laagdecks[laag] = toeval.schud(s.laagdecks[laag]);
+  // Wie kaarten uit een laagdeck bekijkt, kent de bovenste.
+  if (!["kies-hemel", "laagvolgorde"].includes(s.vraag?.soort ?? "")) for (const laag of ["2", "3"] as const) s.laagdecks[laag] = toeval.schud(s.laagdecks[laag]);
   const anderen = Object.values(s.families).filter((f) => f.id !== wie);
   // Bij een vraag aan een ander of een gevecht liggen kaarten vast in de opties; laat de handen dan heel.
   if (!s.vraag && !s.stappen.some((x) => x.doe === "startkaarten")) {

@@ -33,7 +33,7 @@ test("de snelle kopie geeft precies dezelfde partij als structuredClone", () => 
 test("alle VP in het verslag hebben een bron", () => {
   const { verslag } = speel(motor, "bronnen", VIER, tafel("bronnen"));
   for (const x of verslag.spelers) assert.equal(Object.values(x.bronnen).reduce((a, b) => a + b, 0) + x.spoorVp, x.vp);
-  assert.equal(verslag.spelers.every((x) => x.perGeneratie.length === 5 && x.facties.length === 25), !verslag.verloren);
+  assert.equal(verslag.spelers.every((x) => x.perGeneratie.length >= 4 && x.perGeneratie.length <= 6 && x.facties.length === 5 * x.perGeneratie.length), !verslag.verloren);
 });
 
 test("een speler rekent niet met wat zij niet mag weten", () => {

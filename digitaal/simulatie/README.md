@@ -20,6 +20,7 @@ Eerst één keer `npm ci` in `digitaal/motor/` en hier. Node 22.18 of nieuwer. P
 |---|---|
 | Een reeks spelen | `node src/reeks.ts <naam> <van> <tot> <uit.jsonl> <aantal spelers, 0 is wisselend> <spelers, met komma's> [bewaak]` |
 | De reeks lezen | `python3 analyse.py <uit.jsonl>` |
+| Tellen hoeveel tegels er komen en welke plekken leeg blijven | `python3 analyse_tegels.py <uit.jsonl>` |
 | Twee soorten spelers vergelijken | `python3 analyse.py --duel <uit.jsonl>` |
 | Meten wat een gratis extra waard is | `node src/giften.ts <van> <tot> <uit.jsonl> <personages, middelen, techniek of facties>` en daarna `python3 analyse_giften.py <uit.jsonl>` |
 | Controleren | `npm run controle` |
@@ -29,3 +30,5 @@ De laatste speler in de lijst vult de tafel: `"zonder personages,geleerd"` zet �
 ## Na een wijziging aan regels, kaarten of motor
 
 De geleerde speler kent alleen het spel waarop zij oefende (`geleerd/gewichten.bin`, kenmerken in `geleerd/kenmerken.json`). Komen er kaarten bij of verandert er veel, laat haar dan opnieuw oefenen met `./oefen.sh`. Dat duurt op vier kernen een paar uur.
+
+Laatst geoefend op 31-12-2026: vier rondes van 520 partijen op `main` met PR 108 t/m 112 en de vernieuwde tegels van PR 100 (toen nog niet gemerged).

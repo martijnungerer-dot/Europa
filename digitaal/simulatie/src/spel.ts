@@ -3,7 +3,7 @@ import type { Gebeurtenis, Staat, Zet } from "../../motor/src/staat.ts";
 import { spoorVp } from "./kenmerken.ts";
 import type { Speler } from "./speler.ts";
 
-export type Bron = "publieke werken" | "missie" | "deep space" | "wetten" | "raad" | "facties" | "invloedskaart" | "anders";
+export type Bron = "publieke werken" | "missie" | "deep space" | "wetten" | "raad" | "tegels" | "schip" | "facties" | "invloedskaart" | "anders";
 
 export interface Generatiestand { vp: number; spoorVp: number; G: number; T: number; D: number; I: number; geld: number; materialen: number; techniek: number; schepen: number; bezet: number }
 
@@ -42,6 +42,10 @@ export interface Verslag {
   kolonie: { g: number; pot: number; nood: string | null; tekort: number; tegels: number; onder: number; levels: number }[];
   gevechten: number;
   waarschuwingen: string[];
+  /** Elke tegel die op het bord kwam: generatie, id, level en wie hem kocht (null is de pot of de opzet). */
+  bord: [number, string, number, string | null][];
+  /** Tegels per level aan het einde van elke generatie, met het level na Herstructurering. */
+  bezetting: number[][];
 }
 
 const vpBron = (g: Gebeurtenis): Bron | null => {
@@ -49,8 +53,10 @@ const vpBron = (g: Gebeurtenis): Bron | null => {
   if (["inname", "bezetting", "claim"].includes(g.soort)) return "deep space";
   if (g.soort === "event") return "facties";
   if (g.soort !== "vp") return null;
+  if (g.tekst.includes("generatieschip")) return "schip";
+  if (/krijgt \d+ VP voor (?!een |gewonnen|Verkenningsmissie)/.test(g.tekst) && !/Kolonistenraad/.test(g.tekst)) return "tegels";
   if (g.tekst.includes("van de missie")) return "missie";
-  if (/voor (een Corporatiekaart|Verkenningsmissie)/.test(g.tekst)) return "facties";
+  if (/voor (een Corporatiekaart|Verkenningsmissie|gewonnen Acties)/.test(g.tekst)) return "facties";
   return / VP van /.test(g.tekst) ? "invloedskaart" : /Kolonistenraad/.test(g.tekst) ? "raad" : "wetten";
 };
 
@@ -67,7 +73,7 @@ export function speel(motor: Motor, zaad: string, families: string[], spelers: R
   for (const id of families) {
     d[id] = { id, speler: spelers[id]!.naam, plek: 0, vp: 0, spoorVp: 0, eind: 0, bronnen: {}, zetten: {}, gekocht: [], afgekocht: [], techniek: [], tegels: [], tegelacties: [], versnellers: [], invloedskaarten: [], facties: [], perGeneratie: [], volgorde: [] };
   }
-  const verslag: Verslag = { zaad, verloren: false, n: families.length, zetten: 0, spelers: Object.values(d), kolonie: [], gevechten: 0, waarschuwingen: [] };
+  const verslag: Verslag = { zaad, verloren: false, n: families.length, zetten: 0, spelers: Object.values(d), kolonie: [], gevechten: 0, waarschuwingen: [], bord: s.tegels.map((t) => [0, t.id, motor.inhoud.tegels.get(t.id)!.level, null]), bezetting: [] };
   while (s.fase !== "einde") {
     if (log.length > 6000) throw Object.assign(new Error("partij eindigt niet"), { log });
     const mag = motor.zetten(s).filter((z) => z.reden === null).map((z) => z.zet);
@@ -113,6 +119,7 @@ function noteer(motor: Motor, voor: Staat, zet: Zet, na: Staat, gebeurd: Gebeurt
   }
   if (zet.soort === "invloedskaart" && zet.gebruik === "middel") mij.zetten["kaart als middel"] = (mij.zetten["kaart als middel"] ?? 0) + 1;
   for (const t of na.tegels) {
+    if (!voor.tegels.some((x) => x.id === t.id)) verslag.bord.push([g, t.id, motor.inhoud.tegels.get(t.id)!.level, t.koper ?? null]);
     if (t.koper && !voor.tegels.some((x) => x.id === t.id && x.koper)) d[t.koper]!.tegels.push([g, t.id]);
   }
 
@@ -147,6 +154,8 @@ function noteer(motor: Motor, voor: Staat, zet: Zet, na: Staat, gebeurd: Gebeurt
   const klaar = na.generatie > g || na.fase === "einde";
   if (na.biedingenOpen && na.generatie === g) for (const x of verslag.spelers) x.biedingen = na.families[x.id]!.biedingen.map((b) => [b.factie, b.munt]);
   if (klaar) {
+    const levels = na.tegels.map((t) => motor.inhoud.tegels.get(t.id)!.level + (t.verschoven ?? 0));
+    verslag.bezetting.push([1, 2, 3, 4].map((l) => levels.filter((x) => x === l).length));
     const k = verslag.kolonie.at(-1);
     if (k?.g === g) Object.assign(k, { onder: na.tegels.filter((t) => !t.actief).length, tegels: na.tegels.length });
     for (const x of verslag.spelers) {
