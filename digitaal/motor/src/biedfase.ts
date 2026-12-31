@@ -580,14 +580,14 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     },
   },
 
-  /** Handelskonvooi en Handelsdag. TESTAANNAME: dit kost geen hoofdactie (README, vraag 64). */
+  /** De Markt op het IJs en De Grote Veiling. TESTAANNAME: dit kost geen hoofdactie (README, vraag 64). */
   markt: {
     paragraaf: "§14",
     kost: () => null,
     kandidaten: (tafel, speler) => (tafel.staat.markt?.ronde === tafel.staat.ronde ? [{ soort: "markt", speler }] : []),
     weiger(tafel, { speler }) {
       const { markt, ronde } = tafel.staat;
-      if (markt?.ronde !== ronde) return "Er is deze ronde geen Handelskonvooi of Handelsdag";
+      if (markt?.ronde !== ronde) return "Er geldt deze ronde geen De Markt op het IJs of De Grote Veiling";
       return markt.open.includes(speler) ? genoeg(tafel.familie(speler).geld, MARKTPRIJS, "geld") : "Dit mag één keer";
     },
     voer(tafel, { speler }) {
@@ -807,7 +807,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       const familie = tafel.familie(speler);
       const tegel = tafel.staat.tegels.find((t) => t.id === techniek.tegel);
       if (!tegel) return "Deze tegel is niet in het spel";
-      const dicht = weigerTegel(tafel, tegel.id);
+      const dicht = weigerTegel(tafel, speler, tegel.id);
       if (dicht) return dicht;
       // TESTAANNAME: voor een aankoop telt alleen de T-drempel van het level (README, vraag 17).
       const tekort = tafel.tekort(speler, { T: LEVELDREMPEL[techniek.level - 1]! - technischeT(tafel) }, techniek.soort === "fiche" ? voordeel(tafel, speler, "voorwaardekorting") : 0);
@@ -1056,7 +1056,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       const familie = tafel.familie(speler);
       const inFabriek = tafel.werkplaats?.soort === "vashti-fabriek";
       if (!inFabriek && !tafel.staat.tegels.some((t) => t.id === WERF && t.actief)) return "De Scheepswerf is ondergelopen";
-      const amara = inFabriek ? null : weigerTegel(tafel, WERF);
+      const amara = inFabriek ? null : weigerTegel(tafel, speler, WERF);
       if (amara) return amara;
       if (inFabriek && (terug.length > 0 || werken > 0)) return "In de Vashti Fabriek koop je alleen schepen";
       if (!Array.isArray(koop) || !Array.isArray(terug) || !Number.isInteger(werken) || werken < 0) return "Onbekende aankoop";

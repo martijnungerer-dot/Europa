@@ -15,6 +15,8 @@ import { aanvalDoorWet, betaalWet, geldt, wetNaClaim } from "./wetten.ts";
 
 const BASISSNELHEID = 1;
 const HAVENGELD = 2;
+/** Tol op de Hyperlanes: geld per grens tussen twee lagen (§14). */
+const LAAGTOL = 2;
 /** De snelheid zonder de bonus van één gridactie (§11). */
 export const vlootsnelheid = (tafel: Tafel, { eigenaar, loodsen = 0 }: Vloot) => BASISSNELHEID + tafel.staat.snelheid + loodsen + som(tafel, eigenaar, "snelheid");
 export const safeHavens = (tafel: Tafel): number[] => [...tafel.staat.grid.keys()].filter((vak) => isSafeHaven(tafel, vak));
@@ -200,9 +202,15 @@ export function sluisdoelen(tafel: Tafel, vloot: Vloot): number[] {
 const eigenErbij = (tafel: Tafel, vloot: Vloot, vak: number | null) => vlotenVan(tafel, vloot.eigenaar!).some((v) => v.id !== vloot.id && v.vak === vak);
 const ligtNaastEigen = (tafel: Tafel, vloot: Vloot) => eigenErbij(tafel, vloot, vloot.vak);
 
+/** De basis hoort bij de laag van de Dokring. */
+const laagOf = (vak: number | null) => (vak === null ? 1 : laagVan(vak));
+
 function vlieg(tafel: Tafel, vloot: Vloot, doel: Plek): void {
-  const omhoog = doel !== "basis" && laagVan(doel) > (vloot.vak === null ? 1 : laagVan(vloot.vak));
+  const omhoog = laagOf(doel === "basis" ? null : doel) > laagOf(vloot.vak);
+  const grenzen = Math.abs(laagOf(doel === "basis" ? null : doel) - laagOf(vloot.vak));
   verplaats(tafel, vloot, doel);
+  const { tol } = tafel.staat;
+  if (tol && grenzen > 0 && tol.vrij !== vloot.eigenaar) tafel.neem(vloot.eigenaar!, [{ soort: "geld", aantal: LAAGTOL * grenzen }], false, "Tol op de Hyperlanes");
   if (omhoog && verbruik(tafel, vloot.eigenaar!, "laag-tol") > 0) tafel.neem(vloot.eigenaar!, [{ soort: "geld", aantal: 2 }], true, "tol");
   tafel.meld("beweging", `Een vloot van ${wie(tafel, vloot)} gaat naar ${noem(doel)}`, vloot.eigenaar!);
 }

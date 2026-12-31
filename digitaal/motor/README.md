@@ -115,7 +115,7 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 59 | Geeft Vuur tijdens de terugtocht schade door een schild of Verstevigde Romp heen (§14)? | Ja, die golden voor de ronde die voorbij is |
 | 60 | Werkt Publieke garantie ook als je een versneller koopt (§8, §14)? | Ja, dat is ook bijdragen |
 | 62 | Leg je een kaart klaar en gebruik je hem niet: ben je hem kwijt (§14)? | Nee, hij blijft in je hand |
-| 64 | Kost het materiaal van Handelskonvooi of Handelsdag je hoofdactie (§14)? | Nee |
+| 64 | Kost het materiaal van De Markt op het IJs of De Grote Veiling je hoofdactie (§14)? | Nee |
 | 65 | Een personage met een werkplaats komt later weer op de lijn, terwijl zijn werkplaats er nog ligt (Bijlage C). Is hij te koop? | Nee, alleen af te kopen |
 | 71 | Kosten de Koeriersdienst, de Vashti Fabriek en de Tinkerwerkplaats onderhoud, en kunnen ze onderlopen (§13, Bijlage C)? | Nee, allebei niet |
 | 72 | Mag Consul Baret een factie kiezen waar je niet op bood (Bijlage C)? | Ja; in generatie 5 doet hij niets meer |

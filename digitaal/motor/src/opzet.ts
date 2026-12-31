@@ -172,6 +172,8 @@ export function zetOp(inhoud: Inhoud, opties: Spelopties): Tafel {
     opBord: [],
     werkplaatsen: [],
     brownout: [],
+    tol: null,
+    exclusief: null,
     markt: null,
     verkocht: {},
     incentives: [],

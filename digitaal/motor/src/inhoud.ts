@@ -47,7 +47,6 @@ export interface Event {
   /** Wat de kaart aan de pot geeft (§12, §14). */
   waarde: Potdeel;
   effecttekst: string;
-  plaatser: Baat[] | null;
 }
 
 export type Versnellerstap = "bouwploeg" | "havenrechten" | "loodsen" | "agendazetter" | "achterkamer" | "reserveer" | "talentscout";
@@ -256,16 +255,12 @@ function leesTegel(rij: Rij): Tegel {
 }
 
 function leesEvent(rij: Rij): Event {
-  const effecttekst = rij.effect!;
-  const plaatser = /^De speler die deze kaart heeft geplaatst, ontvangt (.+) van de bank\.$/.exec(effecttekst)
-    ?? /^De speler die deze kaart heeft geplaatst, ontvangt (.+)\.$/.exec(effecttekst);
   return {
     id: rij.id!,
     deck: rij.deck!,
     naam: rij.naam!,
     waarde: { geld: Number(rij.waarde), materialen: Number(rij.materialen) },
-    effecttekst,
-    plaatser: plaatser ? leesOpbrengst(plaatser[1]!) : null,
+    effecttekst: rij.effect!,
   };
 }
 
