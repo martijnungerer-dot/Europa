@@ -99,7 +99,7 @@ export function Schipvenster() {
             <li key={id} className={wie ? "af" : ""}>
               <div className="art" style={beeld(id) ? { backgroundImage: `url(${beeld(id)})` } : undefined}><small>{i + 1}</small></div>
               <div className="naam"><b>{naam}</b><em>{vp} VP</em></div>
-              {wie ? <span className="gebouwddoor"><Huisfiche wie={wie} /> {huis(inhoud, wie)}</span> : <Schipprijs deel={id} />}
+              {wie ? <span className="gebouwddoor"><Huisfiche wie={wie} /> Gebouwd door {huis(inhoud, wie)}</span> : <Schipprijs deel={id} />}
               <q>{sfeertekst}</q>
             </li>
           );
