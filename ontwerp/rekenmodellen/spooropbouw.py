@@ -2,19 +2,17 @@
 """Waar komen spoorstappen vandaan? Nu, en na het voorstel in ontwerp/voorstel-spooropbouw-infrastructuur.md.
 
 Eerste orde, geen spelsimulatie. 4 families (Econoom, Expansionist, Institutionalist, Diplomaat), 5 generaties.
-Uit de regels en data/: tokens per bron, plekken per level, koopvoorwaarden, 2 tegels per familie per generatie.
+NU is de stand van voor 31-12-2026; de keuzes van Martijn staan sindsdien in regels/ en data/.
+Uit de regels en data/ van toen: tokens per bron, plekken per level, koopvoorwaarden, 2 tegels per familie per generatie.
 AANNAMES, niet getest: hoe vaak iemand een kaart koopt of afkoopt (als in de simulaties van de ontwikkelingslijn:
 0,38 per beurt, waarvan 30% afkopen), het bouwbudget, hoe vaak een factie een 2e en 3e plaats heeft,
 en het aantal claims (vp-model.py). In beide standen gelijk, zodat alleen het voorstel verschil maakt.
 
 Gebruik: python3 spooropbouw.py [aantal partijen]
 """
-import csv, os, random, sys
+import random, sys
 from collections import Counter
 
-HIER = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.join(HIER, "..", "..", "data")
-LETTER = {"Geld": "G", "Tech": "T", "Deep Space": "D", "Invloed": "I"}
 MAX = {"G": 9, "T": 9, "D": 10, "I": 10}
 VOORKEUR = ["GTDI", "DTIG", "ITGD", "IGTD"]            # hoofdspoor eerst
 CLAIM2 = [[0, 0, .3, .6, .8], [0, .4, 1.8, 2.5, 3], [0, 0, .2, .3, .4], [0, 0, .2, .4, .6]]
@@ -73,20 +71,40 @@ FACTIES = {
 }
 
 
+# De tegels van voor 31-12-2026: id, level, T-eis, D-eis, stappen. Vast, omdat data/ nu de nieuwe stappen heeft.
+TEGELS_WAS = [
+    ('engineering-bay-l1', 1, 1, 1, 'T'),
+    ('interjovian-motion-systems-l1', 1, 1, 1, 'D'),
+    ('sensorpost-l1', 1, 1, 1, 'T'),
+    ('constructiewerf-l1', 1, 1, 0, 'D'),
+    ('extractieplatform-l1', 1, 1, 0, 'D'),
+    ('datacentrum-l1', 1, 1, 0, 'T'),
+    ('diplomatiek-kantoor-l1', 1, 1, 0, 'I'),
+    ('mediastation-l1', 1, 1, 0, 'I'),
+    ('wapendepot-l2', 2, 3, 2, 'T'),
+    ('interjovian-motion-systems-l2', 2, 3, 2, 'D'),
+    ('schildfaciliteit-l2', 2, 3, 2, 'T'),
+    ('raffinaderij-l2', 2, 3, 0, 'D'),
+    ('inlichtingendienst-l2', 2, 3, 0, 'I'),
+    ('interjovian-motion-systems-l3', 3, 6, 3, 'D'),
+    ('wapenarsenaal-l3', 3, 6, 3, 'T'),
+    ('hooggerechtshof-l3', 3, 6, 0, 'I'),
+    ('commandocentrum-l4', 4, 9, 3, 'II'),
+    ('het-conglomeraat-l4', 4, 9, 0, 'GG'),
+    ('pompstation-l1', 1, 1, 0, ''),
+    ('diepteboorstation-l1', 1, 1, 0, ''),
+    ('scheepswerf-l1', 1, 1, 0, 'D'),
+    ('onderhoudscorps-l2', 2, 3, 0, ''),
+    ('rekruteringscentrum-l2', 2, 3, 0, ''),
+    ('academie-l3', 3, 6, 0, 'G'),
+    ('getijdencentrale-l4', 4, 9, 0, 'GI'),
+    ('kelpkoepel-l3', 3, 5, 0, 'G'),
+    ('de-grote-sluis-l4', 4, 7, 0, 'DG'),
+]
+
+
 def tegels_nu():
-    uit = []
-    for r in csv.DictReader(open(os.path.join(DATA, "infrastructuur.csv"), encoding="utf-8")):
-        s = ""
-        for deel in filter(None, r["ontw_token"].split(" + ")):
-            n, naam = deel.split(" ", 1)
-            s += LETTER[naam] * int(n)
-        eis = r["koopvoorwaarde"]
-        t = int(eis.split("T ≥ ")[1].split()[0]) if "T ≥" in eis else T_EIS[int(r["level"])]
-        d = int(eis.split("D ≥ ")[1].split()[0]) if "D ≥" in eis else 0
-        if r["id"] == "IN-kelpkoepel-l3": t = 5
-        if r["id"] == "IN-de-grote-sluis-l4": t = 7
-        uit.append((r["id"][3:], int(r["level"]), t, d, s))
-    return uit
+    return TEGELS_WAS
 
 
 def speel(rng, nieuw, bank, p_kaart=.38, p_afkoop=.30, kiezen=False, facties="nu", verloop=None, extreem=False, keuze=False, bankactie=False):
