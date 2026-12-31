@@ -175,7 +175,23 @@ TESTBASELINE (15-12-2026) — Het eventdeck groeit mee met de kolonie. De kaarte
 - **Iets Leeft onder het IJs.** Staan meer sporen even laag, dan kies je zelf welk spoor beide tokens krijgt.
 - **De Dag van Vrijheid.** De aangevulde P kun je deze generatie nog gebruiken. In ronde 5 doet die P niets meer; de 2 invloed houd je.
 
-**Corporatiekaarten.** De winnaar van de Corporatie mag als Actie (§7) een Corporatiekaart in de tijdlijn leggen, direct achter de actieve eventkaart. Trek de bovenste van het Corporatiestapeltje (4 kaarten, waarde 3–5, waarvan de Corporatie-handelsmissie 1 geld en 1 materiaal geeft); de waarde gaat naar de pot zodra de kaart actief wordt, en het effect (meestal een kleine opbrengst voor de plaatser) wordt dan uitgevoerd. Een gebruikte Corporatiekaart gaat terug onder het stapeltje. GEWIJZIGD (20-12-2026): wie de kaart legt, krijgt direct 1 VP (§7).
+**Corporatiekaarten.** De winnaar van de Corporatie mag als Actie (§7) een Corporatiekaart in de tijdlijn leggen, direct achter de actieve eventkaart. Trek de bovenste van het Corporatiestapeltje (4 kaarten); de waarde gaat naar de pot zodra de kaart actief wordt, en het effect wordt dan uitgevoerd. Een gebruikte Corporatiekaart gaat terug onder het stapeltje. GEWIJZIGD (20-12-2026): wie de kaart legt, krijgt direct 1 VP (§7).
+
+GEWIJZIGD (31-12-2026, Martijn via chat) — TESTBASELINE. De vier kaarten zijn nu een dreiging: de plaatser verdient, de kolonie betaalt. "De plaatser" is de familie die de kaart op de tijdlijn legde.
+
+| **Kaart** | **Naar de pot** | **Effect** |
+|-----------|-----------------|------------|
+| **De Lege Kluis** | 3 geld | Alle materialen in de pot verdwijnen. De plaatser krijgt er 2 van. |
+| **Tol op de Hyperlanes** | 3 geld | Deze generatie kost elke grens tussen twee lagen die je vloot oversteekt 2 geld. De plaatser betaalt niets. |
+| **Exclusieve Rechten** | 3 geld | De plaatser kiest 2 tegels. Alleen de plaatser mag ze deze generatie nog gebruiken. |
+| **Het Dividend** | 0 | De plaatser krijgt 4 geld uit de pot. |
+
+Bijzondere gevallen (uitwerking van Claude):
+
+- **Niet genoeg in de pot.** De plaatser krijgt wat er ligt, ook als dat minder is dan 2 materialen of 4 geld.
+- **Tol op de Hyperlanes.** De tol gaat naar de bank en geldt omhoog en omlaag. De basis en de Dokring tellen samen als één laag. Heb je te weinig geld, dan betaal je wat je hebt. Terugtrekken en teruggestuurd worden kost geen tol.
+- **Exclusieve Rechten.** De plaatser kiest zodra de kaart actief wordt, uit de tegels die niet zijn ondergelopen. De Scheepswerf mag ook. De pot betaalt het onderhoud van deze tegels gewoon door. De werkplaatsen naast een tegel (Bijlage C) blijven open voor iedereen.
+- **Restkaart.** Tol op de Hyperlanes en Exclusieve Rechten doen dan niets meer; alleen hun geld gaat naar de pot.
 
 Te meten in de playtest: of de pot bij een gemiddelde tafel in ongeveer de helft van de generaties tekortkomt (§12), en of het tekort vanaf generatie 3 spannend blijft zonder dat tafels die veel investeren structureel onderlopen.
 
@@ -270,7 +286,7 @@ Uitwerking per kaart (van Claude, TESTBASELINE):
 - **Achterkamertje:** je stijgt altijd precies 1 plaats. Is de plaats boven je leeg, dan schuif je erin. Staat Livia Castellane er, dan wissel je met haar. Je kunt zo dus 2e worden met een bod van minder dan 3 (GEWIJZIGD 29-12-2026, Martijn via de keuzepagina).
 - **Asiel onder het ijs:** elke familie waar het personage aankomt, mag de kaart spelen, ook als een ander het doorgeeft. Geld dat al op het personage ligt, gaat naar de bank (GEWIJZIGD 29-12-2026, Martijn via de keuzepagina).
 - **Tweede oogst:** je krijgt de VP die je bij de eerste inname krijgt (3 in laag 3), niet de VP per generatie voor bezit (31-12-2026, akkoord van Martijn via chat, §11).
-- **Rijke ader** (eventkaart): telt voor wie deze generatie zelf een kaart in laag 2 of 3 ontdekte, of daar een hemellichaam innam (bevestigd 29-12-2026, Martijn via de keuzepagina).
+- **Schatten uit de Wilde Grens** (eventkaart): telt voor wie deze generatie zelf een kaart in laag 2 of 3 ontdekte, of daar een hemellichaam innam (bevestigd 29-12-2026, Martijn via de keuzepagina).
 - **Het laatste woord:** je wisselt van plaats met de familie naast je. Wie al vooraan of achteraan staat, kan maar één kant op.
 - **Herstemming:** betaal 2 invloed in je eigen beurt in de biedfase en wijs een geldende wet aan. De tafel stemt aan het einde van deze ronde opnieuw (§19.2). Je speelt hem niet als er over elke geldende wet deze generatie al een herstemming is begonnen.
 - **Reserveschip** en **Verdedigingsplatform:** nieuwe schepen en verdedigingswerken komen van Europa, de Dokring of een Safe Haven, nooit zomaar op een hemellichaam (Martijn, 28-12-2026). Voor Verdedigingsplatform heb je Railgun-sloten niet nodig (§11).

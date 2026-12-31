@@ -78,8 +78,7 @@ function handelEventAf(tafel: Tafel): void {
   const event = tafel.inhoud.events.get(kaart)!;
   tafel.meld("event", `${event.naam}: ${tafel.vulPot(event.waarde)} naar de pot`);
   const effect = eventeffect(event.effecttekst);
-  if (plaatser && event.plaatser) tafel.geef(plaatser, event.plaatser, event.naam);
-  else if (effect) effect(tafel, event.naam);
+  if (effect) effect(tafel, event.naam, plaatser);
   else if (event.effecttekst) tafel.meldOpen(event.naam, event.effecttekst);
   if (event.deck === "Corporatie") s.eventdecks.Corporatie!.push(kaart);
 }
@@ -755,6 +754,8 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       s.bezet = {};
       s.markt = null;
       s.brownout = [];
+      s.tol = null;
+      s.exclusief = null;
       s.onderhoudsverlaging = 0;
       s.populatieGratis = false;
       s.snelheid = 0;
