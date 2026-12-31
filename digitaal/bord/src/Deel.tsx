@@ -1,6 +1,7 @@
 import { createContext, useContext, type ReactNode } from "react";
 import type { Keuze, MogelijkeZet, Zet, Zicht } from "../../motor/src/index.ts";
 import { HUIS, ICONEN, inhoud, TEKENS } from "./spel.ts";
+import { zegel } from "./beelden.ts";
 import { doelplek, plekken } from "./teksten.ts";
 import type { Verloop } from "./verloop.ts";
 
@@ -82,6 +83,8 @@ export function Pionnen({ wie, P, vast, groot }: { wie: string; P: number; vast:
  * gekleurd rondje, een spoortoken (G, T, D, I) in een zeshoek. Kleuren en symbolen komen uit dezelfde bestanden.
  */
 export function Teken({ naam, maat = 22, uitleg }: { naam: string; maat?: number; uitleg?: string }) {
+  const glim = zegel(naam === "?" ? "keuze" : naam);
+  if (glim) return <img className="teken glim" src={glim} alt="" title={uitleg} style={{ width: maat * (TEKENS.zeshoek[naam] ? 1.14 : 1.08), height: maat * 1.08 }} />;
   const hex = TEKENS.zeshoek[naam];
   if (hex) return <i className="teken hex" style={{ background: hex.kleur, color: hex.inkt ?? "#fff", width: maat * 1.12, height: maat }} title={uitleg}><Icoon naam={hex.icoon} maat={maat * 0.62} /></i>;
   const rond = TEKENS.rond[naam]!;

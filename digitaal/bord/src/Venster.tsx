@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { TEGEL_VP } from "../../motor/src/aanschaf.ts";
 import { PUBLIEKE_WERKEN as W, RESERVEERKORTING, ruilkoersen, ruilViaBord, weigerBeurtzet } from "../../motor/src/biedfase.ts";
 import { BELONINGEN } from "../../motor/src/facties.ts";
 import { reach, vlootlimiet } from "../../motor/src/grid.ts";
@@ -11,10 +12,11 @@ import { KORTING_VANAF, noemPotdeel, Tafel } from "../../motor/src/tafel.ts";
 import { wetkaart } from "../../motor/src/wetkaarten.ts";
 import { tegelprijs } from "../../motor/src/wetten.ts";
 import { CATEGORIE, FACTIE, HUIS, inhoud, rijen, SPOORKLEUR } from "./spel.ts";
-import { Icoon, kleur, Pionnen, useBlad } from "./Deel.tsx";
+import { Icoon, kleur, Pionnen, Teken, useBlad } from "./Deel.tsx";
 import { achter, beeld, huisbeeld } from "./beelden.ts";
 import { Eenmalig, enginekaarten, Middelen, Sporen, Stapel } from "./Huisbalk.tsx";
-import { voorwaarde } from "./Kolonie.tsx";
+import { Schipvenster } from "./Generatieschip.tsx";
+import { Factieoverzicht, Infraoverzicht, voorwaarde } from "./Kolonie.tsx";
 import { Bonussen } from "./Ruimte.tsx";
 import { actienaam, CONVERSIE, doelplek, factienaam, fichenaam, huis, kaartactie, levering, middeltekst, openIncentive, plaatsnaam, plekken, schipkort, tegelnaam, vlootnaam, waartekst, WERKPLAATS, zettekst } from "./teksten.ts";
 
@@ -308,7 +310,7 @@ export function Venster({ sleutel, sluit }: { sleutel: string; sluit(): void }) 
   const plaatje = beeld(sleutel);
   return (
     <div className="achter" onClick={sluit}>
-      <div className="venster" role="dialog" aria-label={titel} style={kleur(tint)} onClick={(e) => e.stopPropagation()}>
+      <div className={`venster ${sleutel === "facties" || sleutel === "infra" ? "wijd" : ""}`} role="dialog" aria-label={titel} style={kleur(tint)} onClick={(e) => e.stopPropagation()}>
         <header><b>{titel}</b><button onClick={sluit} aria-label="Sluiten">✕</button></header>
         {plaatje && <div className={`vensterbeeld ${sleutel.startsWith("OK-") ? "portret" : ""}`} style={{ backgroundImage: `url(${plaatje})` }} />}
         <div className="vensterlijf">
@@ -429,6 +431,7 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
           {tinker && <Regel kop={`Tinkerwerkplaats van ${huis(inhoud, tinker.eigenaar)}:`}>hier kun je hetzelfde doen, voor 1 geld minder. Is de werkplaats van een ander, dan krijgt die familie 1 geld van de bank.</Regel>}
           {staat?.koper && <Regel kop="Gekocht door">{huis(inhoud, staat.koper)}</Regel>}
           {!staat && <Regel kop="Prijs">{tegelprijs(tafel, sleutel)} geld en {tegel.aanschafMaterialen} materialen, {voorwaarde(tegel.voorwaarde)}</Regel>}
+          {!staat && TEGEL_VP[tegel.level - 1]! > 0 && <Regel kop="Voor de koper">{TEGEL_VP[tegel.level - 1]} VP; bouwt de pot de tegel, dan krijgt niemand die</Regel>}
           {(["upgrade", "technologiefiche", "enginekaart", "actie", "voorwaarde", "systeembreed_effect", "persoonlijke_winst", "activeringsprijs"] as const).map((veld) => {
             const tekst = rij[veld];
             const kop = { upgrade: "Upgrade", technologiefiche: "Technologiefiche", enginekaart: "Enginekaart", actie: "Actie", voorwaarde: "Voorwaarde", systeembreed_effect: "Voor de hele kolonie", persoonlijke_winst: "Voor jou", activeringsprijs: "Gebruiken kost" }[veld];
@@ -497,15 +500,21 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
         ),
       };
     }
+    case "facties":
+      return { titel: "De vijf facties", tint: "#6d4fa3", inhoud: <Factieoverzicht />, eigen: (z) => plekken(inhoud, z.zet).some((p) => p in FACTIE) };
+    case "infra":
+      return { titel: "Infrastructuur", tint: "#2f7d63", inhoud: <Infraoverzicht />, eigen: (z) => plekken(inhoud, z.zet).some((p) => inhoud.tegels.has(p)) };
+    case "generatieschip":
+      return { titel: "Het generatieschip", tint: "#3c4bb4", inhoud: <Schipvenster /> };
     case "publieke-werken":
       return {
         titel: "Publieke Werken",
-        tint: "#3f7d5c",
+        tint: "#a87a22",
         inhoud: (
           <>
-            <Regel kop="Je betaalt">{W.P} P en je hoofdactie</Regel>
-            <Regel kop="Je krijgt">{W.vp} VP en {W.materialen} materialen</Regel>
-            <Regel kop="Voor de kolonie">het onderhoud daalt {W.onderhoud} geld{zicht.onderhoudsverlaging > 0 && ` (deze generatie al ${zicht.onderhoudsverlaging} lager)`}</Regel>
+            <Regel kop="Je betaalt"><span className="tekenrij">{W.P}<Teken naam="populatie" maat={22} uitleg="populatie" /> en je hoofdactie</span></Regel>
+            <Regel kop="Je krijgt"><span className="tekenrij"><b className="vpteken">{W.vp} VP</b> en {W.materialen}<Teken naam="materiaal" maat={22} uitleg="materialen" /></span></Regel>
+            <Regel kop="Voor de kolonie"><span className="tekenrij">onderhoud −<i className="munt">{W.onderhoud}</i></span>{zicht.onderhoudsverlaging > 0 && ` (deze generatie al ${zicht.onderhoudsverlaging} lager)`}</Regel>
           </>
         ),
       };

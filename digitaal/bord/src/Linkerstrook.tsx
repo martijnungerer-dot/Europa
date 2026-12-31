@@ -9,6 +9,7 @@ import { HUIS, inhoud } from "./spel.ts";
 import { huis, versnellerkopers } from "./teksten.ts";
 import { Familiebalk, Inzicht } from "./Venster.tsx";
 import { PubliekeWerken, Wetten } from "./Wetten.tsx";
+import { Generatieschip } from "./Generatieschip.tsx";
 
 
 /** De andere families, in de beurtvolgorde vanaf jou. */
@@ -200,6 +201,13 @@ export function Linkerstrook() {
         </button>
       )}
 
+      {breed ? <Generatieschip /> : (
+        <button className="tab tab-schip kader" title="" aria-label="Het generatieschip" {...toon("generatieschip")} onClick={() => { weg(); open("generatieschip"); }}>
+          <span className="art" style={achter("schip")} />
+          <small>{zicht.generatieschip.length}/{inhoud.generatieschip.size}</small>
+        </button>
+      )}
+
       {anderen(zicht.beurtvolgorde, spel.kijker).map((id) => (
         <button key={id} className={`tab familie kader ${id === spel.actief ? "aan-zet" : ""}`} style={kleur(HUIS[id]!.kleur)} title="" aria-label={huis(inhoud, id)} {...toon(`familie:${id}`)} onClick={() => { weg(); open(`familie:${id}`); }}>
           <Huistab id={id} breed={breed} />
@@ -320,6 +328,7 @@ export function Linksoverzicht({ sluit }: { sluit(): void }) {
             <Missieblad />
             <Wetstapel />
             <PubliekeWerken />
+            <Generatieschip />
           </section>
           <section ref={families} className="deel deel-families">
             <h3>De andere families</h3>

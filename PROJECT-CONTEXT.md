@@ -3,7 +3,7 @@
 Gebruik dit als projectinstructie of eerste bericht in een nieuw Claude-project. De repo is altijd leidend; dit document is een samenvatting per 29-12-2026.
 
 ## Wat is Europa
-Een Nederlandstalig bordspel dat Martijn (eigenaar en beslisser) ontwerpt met AI-auteurs en -reviewers (Claude, ChatGPT/Codex, Gemini). Spelopzet: 4 spelers, 5 generaties, ongeveer 4 uur. Per generatie 5 biedrondes met per beurt een hoofdactie en een gridactie, gevolgd door een statusfase met 9 stappen. Familiebord met sporen G, T, D en I, een gemeenschapspot, vijf facties, Deep Space met vloten en drie lagen (Dokring, laag 2, laag 3), missiekaarten, Incentives, wetten en het Noodprotocol. Doel: eerst een speelbare digitale versie in de browser (besluit 9-11-2026), daarna een fysiek prototype.
+Een Nederlandstalig bordspel dat Martijn (eigenaar en beslisser) ontwerpt met AI-auteurs en -reviewers (Claude, ChatGPT/Codex, Gemini). Spelopzet: 4 spelers, een race tot 40 VP in 4 tot 6 generaties, ongeveer 4 uur. Per generatie 5 biedrondes met per beurt een hoofdactie en een gridactie, gevolgd door een statusfase met 9 stappen. Familiebord met sporen G, T, D en I, een gemeenschapspot, vijf facties, Deep Space met vloten en drie lagen (Dokring, laag 2, laag 3), missiekaarten, Incentives, wetten en het Noodprotocol. Doel: eerst een speelbare digitale versie in de browser (besluit 9-11-2026), daarna een fysiek prototype.
 
 ## Waar staat wat
 - GitHub `martijnungerer-dot/Europa` (openbaar: zet er geen sleutels, privégegevens of niet-goedgekeurde art in), standaardbranch `main`.

@@ -4,7 +4,7 @@ import { DOKRING, laagVan, maakSchip, maakVloot, MAX_SCHEPEN, noem, vlootlimiet,
 import type { Boete, Spoor } from "./opbrengst.ts";
 import { SPOREN } from "./opbrengst.ts";
 import type { Afhandeling, Keuze, Scheepstype, Stap, StapVan } from "./staat.ts";
-import { GENERATIES, RONDES, type Tafel } from "./tafel.ts";
+import { isLaatsteGeneratie, RONDES, type Tafel } from "./tafel.ts";
 
 const PAS = "pas";
 const NIET = "niet";
@@ -142,11 +142,10 @@ export const EVENTSTAPPEN: { [D in Eventstap]: Afhandeling<StapVan<D>> } = {
     },
     antwoord: (tafel, _, keuze, speler) => tafel.neem(speler, [VERDUISTERING[keuze as string]!], false, "De Lange Verduistering"),
   },
-  /** De Ark Arriveert. In ronde 5 komt de P pas na de reset, en in generatie 5 dus nooit (§14). */
+  /** De Ark Arriveert. In ronde 5 komt de P pas na de reset, en in de laatste generatie dus nooit (§14). */
   ark: {
     voer(tafel, { speler }) {
-      const { ronde, generatie } = tafel.staat;
-      if (ronde === RONDES && generatie === GENERATIES) return;
+      if (tafel.staat.ronde === RONDES && isLaatsteGeneratie(tafel.staat)) return;
       return { speler, tekst: `Koop je 1 tijdelijke P voor ${ARKPRIJS} geld?`, opties: [PAS, ...(tafel.familie(speler).geld >= ARKPRIJS ? [EXTRA_P] : [])] };
     },
     antwoord(tafel, _, keuze, speler) {

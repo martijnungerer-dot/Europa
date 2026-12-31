@@ -131,6 +131,24 @@ i, em { font-style: normal; }
 .aangenomen i { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .14); } .aangenomen .marker { background: linear-gradient(180deg, #f6dc9a, #c8962f); box-shadow: 0 0 7px rgba(240, 200, 110, .7); }
 .werken { display: flex; flex-direction: column; align-items: center; margin-top: 7px; padding: 7px 6px; border-radius: 8px; border: 1px solid #c8962f; background: linear-gradient(180deg, rgba(92, 68, 18, .85), rgba(48, 34, 8, .9)); color: #f6dc9a; box-shadow: inset 0 1px 0 rgba(255, 240, 200, .22); line-height: 1.25; }
 .werken small { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; } .werken b { font-size: 14px; font-weight: 800; } .werken .gewoon { font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; } .werken:hover { filter: brightness(1.2); }
+/* Generatieschip: onder Publieke Werken, en groter in het venster */
+.schipvak { display: flex; flex-direction: column; align-items: center; gap: 3px; margin-top: -6px; padding: 7px 8px; border-radius: 8px; border: 1px solid #6f7fd6; background: linear-gradient(180deg, rgba(30, 38, 92, .85), rgba(10, 14, 38, .9)); color: #cfd8ff; font-family: "Barlow Semi Condensed", sans-serif; line-height: 1.25; } .schipvak:hover { filter: brightness(1.2); }
+.schipvak small { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; } .schipvak .gewoon { font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.schiptekening { display: block; width: 100%; } .schiptekening .romp { fill: #2b3566; stroke: #8f9ce6; stroke-width: 1.5; }
+.schiptekening .deel { fill: rgba(143, 156, 230, .1); stroke: #8f9ce6; stroke-width: 2; stroke-dasharray: 5 4; } .schiptekening .gebouwd { stroke: #f6dc9a; stroke-dasharray: none; }
+.schiptekening text { fill: #fff; stroke: none; font: 700 15px "Barlow Semi Condensed", sans-serif; text-anchor: middle; dominant-baseline: central; }
+.venster:has(.schipdelen) { width: min(920px, 94%); } .vensterlijf > .schiptekening { width: 56%; } .vensterlijf > .schipart { width: 74%; margin: 0 auto 8px; }
+.vensterlijf .schipdelen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.schipdelen li { display: flex; flex-direction: column; border-radius: 6px; overflow: hidden; background: #131c3a; border: 1px solid #4a579c; box-shadow: 0 3px 0 #6b5a3e, 0 6px 10px rgba(0, 0, 0, .5); } .schipdelen .af { border-color: #f6dc9a; }
+.schipdelen .art { position: relative; aspect-ratio: 16 / 9; background: linear-gradient(160deg, #35429a, #0a0f26) center / cover; } .schipdelen li:not(.af) .art { filter: brightness(.72) saturate(.75); }
+.schipdelen .art small { position: absolute; left: 6px; top: 6px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: rgba(6, 10, 26, .85); color: #fff; font-weight: 700; }
+.schipdelen .naam { display: flex; justify-content: space-between; padding: 6px 8px 0; font: 700 15px/19px "Barlow Semi Condensed", sans-serif; } .schipdelen em { color: #fde68a; font-style: normal; font-weight: 700; white-space: nowrap; }
+.schipdelen li > span { padding: 4px 8px 0; min-height: 28px; } .schipdelen q { padding: 4px 8px 8px; font-size: 12.5px; line-height: 16px; color: var(--stil); font-style: italic; quotes: none; }
+.schipart { position: relative; aspect-ratio: 3.4; background: center / cover; mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); } .schipart > span { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; }
+.vensterlijf .schipart > span:not(.af) { width: 20px; height: 20px; border-radius: 50%; background: rgba(6, 10, 26, .85); border: 1px dashed #aab4f0; color: #fff; font-size: 12px; font-weight: 700; } .schipvak .schipart { margin: 5px 0; border-radius: 5px; mask-image: none; } .schipvak .huisfiche { width: 17px; height: 17px; } .schipvak .huisfiche svg { width: 11px; height: 11px; }
+.schipprijs { display: inline-flex; align-items: center; gap: 3px; } .schipprijs b { font-size: 15px; } .schipprijs img { height: 22px; width: auto; display: block; } .schipprijs img + b { margin-left: 7px; } .schipprijs i { width: 1px; height: 18px; margin: 0 1px 0 7px; background: #5b6ab8; }
+.schipdelen .tokenplek { position: absolute; right: 7px; top: 7px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; border: 2px dashed rgba(255, 255, 255, .75); background: rgba(6, 10, 26, .6); } .schipdelen .af .tokenplek { border: 0; background: none; } .tokenplek .huisfiche { width: 36px; height: 36px; border-width: 2px; } .tokenplek .huisfiche svg { width: 23px; height: 23px; }
+.huisfiche { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #f6dca8; color: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
 .tegenstanders { display: flex; flex-direction: column; gap: 10px; } .rechts .tegenstanders { gap: 14px; }
 .familie { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 4px; border-radius: 12px; border-left: 3px solid var(--k); padding: 8px 10px; background: #0a131b; text-shadow: 0 1px 3px #000, 0 0 8px rgba(0, 0, 0, .8); --kaderkleur: var(--koper); transition: transform .16s; }
 .familie:hover, .kaart:hover, .factie:hover, .tegel:hover, .missie:hover, .events button:hover { transform: translateY(-2px); z-index: 2; }
@@ -438,3 +456,43 @@ details { margin-top: 8px; } details .zet { margin-top: 5px; } summary { cursor:
 /* Familiebalk van een tegenstander: zijn enginekaarten in plaats van tekst. */
 .balk.gast .vak-engine { flex: 1; min-width: 0; border-right: 0; justify-content: flex-start; }
 .tijdlijn.lijnkader { height: 128px; } .events button .eventtekst { overflow: hidden; } .events button .eventdoet { flex: none; -webkit-line-clamp: 5; } .events button:not(.nu) .eventkop strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .nu .eventdoet { -webkit-line-clamp: 5; font-size: 11.5px; line-height: 14px; }
+
+/* Facties en infrastructuur als kartonnen tegels in een kader (31-12-2026). Een leeg vakje is een uitsparing met stippelrand. */
+.teken.glim { display: inline-block; object-fit: contain; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .7)); }
+.munt { background: radial-gradient(circle at 32% 24%, #fff6cf 0%, #f7cf5c 30%, #d99a1f 68%, #8e5d0b 100%); border-color: #6f4a08; box-shadow: inset 0 1px 1px rgba(255, 255, 255, .7), inset 0 -2px 2px rgba(90, 50, 0, .55), 0 1px 2px rgba(0, 0, 0, .6); text-shadow: 0 1px 0 rgba(255, 240, 190, .7); }
+.karton { border: 2px solid #d8c59a; border-radius: 7px; box-shadow: 0 1px 0 #f4e9cd inset, 0 2px 0 #a48a5c, 0 4px 0 #6e5a38, 0 5px 0 #3d3120, 0 9px 12px rgba(0, 0, 0, .65); }
+.leegvak, .leegrond { border: 1.5px dashed rgba(216, 197, 154, .6); background: rgba(3, 8, 12, .45); box-shadow: inset 0 3px 8px rgba(0, 0, 0, .7); }
+.leegrond { display: inline-block; width: 22px; height: 22px; border-radius: 50%; }
+.tegelkader { cursor: pointer; padding: 10px 10px 13px; } .tegelkader:hover { border-color: var(--koper-licht); }
+.tplek { display: block; } .tplek > button { width: 100%; height: 100%; }
+.zweefgroot { display: none; position: absolute; z-index: 45; bottom: calc(100% + 12px); left: 0; pointer-events: none; } .tplek.naarlinks > .zweefgroot { left: auto; right: 0; } .tplek:hover > .zweefgroot { display: block; } .tplek:hover { z-index: 45; }
+.onder-de-koepel { flex: none; gap: 12px; } .koepel { display: none; }
+
+.facties { height: auto; } .factiekader { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.factiekader .factie { height: 104px; border-radius: 7px; overflow: hidden; } .factie.karton:hover { transform: translateY(-2px); }
+.factiekop { display: flex; align-items: center; gap: 7px; } .factiekop .teken { margin: -2px 0; }
+.factievoet { justify-content: flex-end; align-items: flex-end; padding: 0 9px 8px; } .biedvakken { display: flex; gap: 5px; } .biedvakken .munt { min-width: 22px; height: 22px; border-radius: 11px; border-width: 2px; } .biedvakken .leegrond { border-style: dashed; background: rgba(3, 8, 12, .6); }
+.factiegroot { position: relative; display: flex; flex-direction: column; width: 440px; aspect-ratio: 88 / 63; overflow: hidden; background: #0a131b; text-align: left; font-family: Barlow, sans-serif; color: #f3f6f8; }
+.factiegroot .art { opacity: 1; } .factiegroot .sluier { background: linear-gradient(180deg, transparent 0%, rgba(6, 12, 18, .25) 34%, rgba(6, 12, 18, .93) 62%); }
+.factiegroot .factiekop { font: 700 19px/24px "Barlow Semi Condensed", sans-serif; padding: 7px 12px; }
+.plaatsen { position: relative; margin-top: auto; display: flex; flex-direction: column; gap: 5px; padding: 8px 12px 11px; font-size: 12.5px; line-height: 15.5px; } .plaatsen > span { display: flex; gap: 8px; } .plaatsen b { flex: none; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--k); color: #0a121a; font: 800 12px/1 "Barlow Semi Condensed", sans-serif; }
+
+.infra { flex: none; } .infrakader { container-type: inline-size; display: flex; flex-wrap: wrap; gap: 10px 14px; background-color: rgba(8, 30, 24, .55); }
+.infrakader .laag { flex: none; display: flex; align-items: stretch; gap: 7px; padding: 0; border: 0; } .laag-1, .laag-2 { width: 100%; }
+.infrakader .level { align-self: center; width: 24px; height: 24px; padding: 0; border-radius: 5px; background: linear-gradient(180deg, #f0cf7a, #c99a3a); color: #2a1c04; border: 1px solid #7a5a16; font: 800 15px/22px "Barlow Semi Condensed", sans-serif; }
+.infrakader .tplek { width: calc((100cqw - 24px - 11 * 7px) / 11); aspect-ratio: 68 / 44; }
+.infrakader .tegel { position: relative; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 2px; padding: 5px 6px; border-radius: 7px; overflow: hidden; text-align: left; background: #0a131b; }
+.infrakader .tegel.leegvak { background: rgba(3, 8, 12, .45); border: 1.5px dashed rgba(216, 197, 154, .5); } .infrakader .tegel.leegvak .tegelnaam { color: rgba(226, 232, 238, .62); font-weight: 600; }
+.infrakader .tegelnaam { position: relative; display: block; flex: none; max-width: 100%; font: 700 12px/13.5px "Barlow Semi Condensed", sans-serif; text-shadow: 0 1px 3px #000; overflow: hidden; }
+.infrakader .tegel .sluier { background: linear-gradient(180deg, rgba(6, 12, 18, .82) 0%, rgba(6, 12, 18, .25) 60%, rgba(6, 12, 18, .5) 100%); }
+.tegelvoet { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 3px; width: 100%; font-size: 11px; } .tegelvoet .ligt { font-size: 10.5px; padding: 0 4px; } .tegelvoet .prijs { position: static; margin-left: auto; gap: 2px; font-size: 12px; } .tegelvoet .munt { min-width: 18px; height: 18px; font-size: 11px; }
+.infrakader .tegel.karton.aan { border-color: #d8c59a; box-shadow: 0 1px 0 #f4e9cd inset, 0 2px 0 #a48a5c, 0 4px 0 #6e5a38, 0 5px 0 #3d3120, 0 9px 12px rgba(0, 0, 0, .65); }
+.groottegel { width: 470px; border-radius: 12px; border: 3px solid #d8c59a; box-shadow: 0 3px 0 #a48a5c, 0 6px 0 #6e5a38, 0 7px 0 #3d3120, 0 18px 40px rgba(0, 0, 0, .85); }
+
+.venster.wijd { width: min(1380px, 97%); } .grootrij { display: flex; flex-wrap: wrap; gap: 14px; } .grootrij > button { padding: 0; border-radius: 9px; transition: transform .15s; } .grootrij > button:hover { transform: translateY(-3px); }
+.venster.wijd .factiegroot { width: 256px; aspect-ratio: 63 / 88; } .venster.wijd .factiegroot .art { background-position: center top; background-size: auto 46%; background-repeat: no-repeat; } .venster.wijd .factiegroot .sluier { background: linear-gradient(180deg, transparent 0%, transparent 30%, #0a131b 46%); } .venster.wijd .plaatsen { font-size: 12px; line-height: 15px; }
+.grootlagen { display: flex; flex-direction: column; gap: 12px; } .grootlaag { display: flex; gap: 10px; align-items: flex-start; } .grootlaag .level { margin-top: 6px; width: 26px; height: 26px; padding: 0; border-radius: 5px; background: linear-gradient(180deg, #f0cf7a, #c99a3a); color: #2a1c04; font: 800 16px/24px "Barlow Semi Condensed", sans-serif; }
+.grootlaag .grootrij { gap: 10px; } .grootlaag img { display: block; width: 300px; border-radius: 8px; border: 2px solid #d8c59a; box-shadow: 0 3px 0 #6e5a38, 0 6px 10px rgba(0, 0, 0, .6); } .grootlaag .nog-niet img { opacity: .5; border-style: dashed; box-shadow: none; } .grootlaag .water img { filter: saturate(.5) hue-rotate(150deg) brightness(.7); }
+.tekenrij { display: inline-flex; align-items: center; gap: 5px; } .vpteken { padding: 1px 7px; border-radius: 6px; background: #f6f9fb; color: #0a121a; font: 800 13px/18px "Barlow Semi Condensed", sans-serif; }
+.links:not(.breed) .tab-schip { position: relative; height: 46px; overflow: hidden; display: grid; place-items: end center; --kaderkleur: #6f7fd6; } .tab-schip small { position: relative; font: 700 10.5px/14px "Barlow Semi Condensed", sans-serif; padding: 0 4px; border-radius: 4px; background: rgba(6, 10, 26, .75); }
+.links.breed .schipvak, .deel-kolonie .schipvak { margin-top: 0; }

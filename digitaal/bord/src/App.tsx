@@ -3,7 +3,7 @@ import { NOG_NIET, Begin } from "./Begin.tsx";
 import { barometerdrempel } from "../../motor/src/biedfase.ts";
 import { laagVan } from "../../motor/src/grid.ts";
 import type { Staat } from "../../motor/src/index.ts";
-import { Tafel } from "../../motor/src/tafel.ts";
+import { GENERATIES, RACEDOEL, Tafel } from "../../motor/src/tafel.ts";
 import { achter } from "./beelden.ts";
 import { type Balkstand, BladAanbieder, kleur, type Tafelblad } from "./Deel.tsx";
 import { Beurtknoppen, Huisbalk, INKLAPBAAR, Smallebalk } from "./Huisbalk.tsx";
@@ -12,7 +12,7 @@ import { Ruimte } from "./Ruimte.tsx";
 import { naarCsv } from "../../logboek/src/csv.ts";
 import { logregels } from "../../logboek/src/logregels.ts";
 import { HUIS, inhoud, motor } from "./spel.ts";
-import { huis, kortPotdeel } from "./teksten.ts";
+import { huis, kortPotdeel, racetekst } from "./teksten.ts";
 import { Venster } from "./Venster.tsx";
 import { Verloop } from "./verloop.ts";
 import { Vraag } from "./Vraag.tsx";
@@ -162,6 +162,7 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
         <span className="stand">
           <i className="lampje" />
           <b>Generatie {staat.generatie} · Ronde {staat.ronde}</b>
+          <span title={`Haalt iemand ${RACEDOEL} VP op het scorespoor, dan is dat de laatste generatie. Het spel duurt ${GENERATIES.minstens} tot ${GENERATIES.hooguit} generaties.`}>{racetekst(staat)}</span>
           <s />
           <span className="fase">{fasenaam}{wie && ` — ${wie}: ${opdracht(staat)}`}</span>
         </span>
