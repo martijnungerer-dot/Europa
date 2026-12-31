@@ -259,6 +259,8 @@ export interface Vloot {
   tot: number | null;
   /** Door een kaart of tegel geplaatst; mag boven de vlootlimiet blijven staan. */
   extra: boolean;
+  /** Extra snelheid tot het einde van de generatie, door een afgekocht personage (§14). */
+  snel?: number;
   schepen: Schip[];
 }
 
@@ -377,6 +379,8 @@ export interface Familie {
   reserveringen: string[];
   /** De korting op een gereserveerde kaart, als die anders is dan 2 geld. */
   reservekorting: Record<string, number>;
+  /** Zoveel geld is de volgende aankoop op een tegel goedkoper, door afgekochte personages (§14). */
+  tegelkorting: number;
   /** De factie waar het Onderhandelingsmandaat geldt. */
   mandaat: string | null;
   /** De factie waar het totaalbod deze generatie 2 hoger telt. */
@@ -446,7 +450,7 @@ export type Stap =
   /** `rij`: de volgorde bij het generatieschip, wie de minste VP heeft eerst; leeg tot de stap begint. */
   | { doe: "schipbouw"; rij: string[]; beurt: number; passen: number; gebouwd: Record<string, number> }
   | ({ doe: "stemming" } & Stemming)
-  | { doe: "kies-herstemming" | "kies-weghalen"; speler: string }
+  | { doe: "kies-herstemming" | "kies-weghalen" | "wetsstapel"; speler: string }
   /** `nu` is de stem waar de eerste van `wachtend` mee bezig is. */
   | { doe: "stem"; wachtend: string[]; stemmen: Record<string, Stem>; nu: Partial<Stem> }
   | { doe: "stemmen-open"; stemmen: Record<string, Stem> }
@@ -483,7 +487,11 @@ export type Stap =
   /** De kaart zwerft tot een familie hem neemt. */
   | { doe: "opvang"; kaart: string; wachtend: string[]; prijs: number }
   | { doe: "lading"; kaart: string; wachtend: string[]; geld: number }
-  | { doe: "heel-vloot" | "leg-laag" | "munt-verplaatsen" | "bod-hoger" | "marker-hoger" | "herstel-of-materialen"; speler: string }
+  | { doe: "heel-vloot" | "leg-laag" | "munt-verplaatsen" | "bod-hoger" | "marker-hoger"; speler: string }
+  /** `aantal`: zoveel materialen in plaats van een herstel. */
+  | { doe: "herstel-of-materialen"; speler: string; aantal: number }
+  | { doe: "snelle-vloot" | "tegel-beschermen" | "kijk-laag"; speler: string }
+  | { doe: "laagvolgorde"; speler: string; laag: 2 | 3 }
   /** Noor: elke familie wint hooguit één factie. `alsTweede`: wie bij welke factie de 2e beloning krijgt in plaats van de 1e. */
   | { doe: "een-winst"; wachtend: string[]; alsTweede: { speler: string; factie: string }[] }
   | { doe: "uitbetalen"; alsTweede: { speler: string; factie: string }[] }
@@ -493,7 +501,7 @@ export type Stap =
   /** Getijdencentrale: `gebruikt` zijn de tegels die al gekozen zijn. */
   | { doe: "andere-tegels"; speler: string; gebruikt: string[] }
   | { doe: "incentive-weg"; speler: string }
-  | { doe: "spoor-terug" | "sluisvloot"; speler: string }
+  | { doe: "sluisvloot"; speler: string }
   | { doe: "sluisdoel"; speler: string; vloot: string }
   | { doe: "handel"; zet: Handelszet }
   | { doe: "sabotage" | "soldij"; speler: string; kaart: string }

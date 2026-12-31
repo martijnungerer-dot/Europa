@@ -72,7 +72,7 @@ test("Handelsraad-lid gaat één keer rond naar links; de laatste familie houdt 
     s = antwoord(s, "doorgeven");
   }
   assert.equal(s.vraag, null);
-  assert.deepEqual([f(s, SARRA).geld, f(s, SARRA).bezoek.map((b) => b.kaart)], [50 - 4 + 6, ["OK-handelsraad-lid"]]);
+  assert.deepEqual([f(s, SARRA).geld, f(s, SARRA).bezoek.map((b) => b.kaart)], [50 - 6 + 12, ["OK-handelsraad-lid"]]);
 });
 
 test("Handelsraad-lid slaat de familie met Rechter Sebe over bij het doorgeven", () => {
@@ -151,12 +151,12 @@ test("Richtlaser en Noodschild zijn nergens te koop of gratis te kiezen", () => 
   }
 });
 
-test("Kolonel Reyk valt: 3 geld soldij of een schip naar keuze, ook van de Scheepswerf", () => {
-  assert.equal(f(valt("OK-kolonel-reyk")).geld, 47, "zonder schip betaal je");
+test("Kolonel Reyk valt: 4 geld soldij of een schip naar keuze, ook van de Scheepswerf", () => {
+  assert.equal(f(valt("OK-kolonel-reyk")).geld, 46, "zonder schip betaal je");
   const s = valt("OK-kolonel-reyk", (x) => vloot(x, ORSINI, 0, "2-1", "1-2"));
   const [een, twee] = s.vloten[0]!.schepen.map((x) => x.id);
-  assert.deepEqual(s.vraag!.opties, ["3 geld", een, twee]);
-  assert.equal(f(antwoord(s, "3 geld")).geld, 47);
+  assert.deepEqual(s.vraag!.opties, ["4 geld", een, twee]);
+  assert.equal(f(antwoord(s, "4 geld")).geld, 46);
   const na = antwoord(s, een!);
   assert.deepEqual([f(na).geld, na.vloten[0]!.schepen.map((x) => x.id)], [50, [twee]]);
   const werf = valt("OK-kolonel-reyk", (x) => {

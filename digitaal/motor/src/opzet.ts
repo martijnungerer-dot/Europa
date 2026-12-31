@@ -73,6 +73,7 @@ export function nieuweFamilie(id: string): Familie {
     subacties: 0,
     reserveringen: [],
     reservekorting: {},
+    tegelkorting: 0,
     mandaat: null,
     bodbonus: null,
     afgeluisterd: null,

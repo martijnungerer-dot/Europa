@@ -50,7 +50,7 @@ In het logboek staat `Download alle acties`: een CSV met één rij per actie, vo
 
 ## Wat nog niet werkt
 
-- Alles wat de motor nog niet kan (zie zijn README), zoals Magistraat Corwin. Het bord doet nooit alsof: een effect dat ontbreekt, staat in het logboek.
+- Alles wat de motor nog niet kan (zie zijn README). Het bord doet nooit alsof: een effect dat ontbreekt, staat in het logboek.
 - Art voor de personages die Martijn nog niet heeft gekozen, vier tegels en de hemellichamen. Daar staat een kleurverloop. De beelden die er zijn, staan in `ontwerp/digitaal-bord/kaartstijl/`.
 - Op afstand spelen, computertegenstanders en een indeling voor telefoons. Het bord is bedoeld voor een scherm van minstens 1080 punten breed.
 

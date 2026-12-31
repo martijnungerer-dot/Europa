@@ -7,7 +7,7 @@ import { f, koop, legKaart, schipVan, tafel, valt, verder, VIER } from "./person
 const pTegel = (tegel: string): Zet => ({ soort: "p-tegel", speler: ORSINI, tegel });
 const railgun: Zet = { soort: "koop-techniek", speler: ORSINI, techniek: "IN-engineering-bay-l1:upgrade", schip: null, subactie: false };
 
-test("alleen Magistraat Corwin voert de motor nog niet uit", () => {
+test("de motor voert elk koopeffect uit", () => {
   const s = tafel();
   const niet = [...inhoud.ontwikkelingskaarten.keys()].filter((id) => {
     const x = structuredClone(s);
@@ -17,12 +17,10 @@ test("alleen Magistraat Corwin voert de motor nog niet uit", () => {
     vloot(x, ORSINI, 0, "2-1", "2-1");
     return /De motor kan/.test(reden(x, { soort: "koop-kaart", speler: ORSINI, kaart: id, betaal: "geld" }) ?? "");
   });
-  assert.deepEqual(niet.sort(), [
-    "OK-magistraat-corwin",
-  ]);
+  assert.deepEqual(niet, []);
 });
 
-test("verval dat de motor niet uitvoert, wordt gemeld: alleen Corwin, die op de wetten wacht", () => {
+test("de motor voert elk verval uit", () => {
   const open = [...inhoud.ontwikkelingskaarten.keys()].filter((id) => {
     const s = tafel();
     s.beurt!.speler = SARRA;
@@ -30,7 +28,7 @@ test("verval dat de motor niet uitvoert, wordt gemeld: alleen Corwin, die op de 
     legKaart(s, 6, id);
     return pas(s).gebeurtenissen.some((g) => g.soort === "open-effect");
   });
-  assert.deepEqual(open.sort(), ["OK-magistraat-corwin"]);
+  assert.deepEqual(open, []);
 });
 
 // ---------------------------------------------------------------- verval
@@ -60,36 +58,36 @@ test("Verstekelingen in ronde 5: de tijdelijke P komt na de reset", () => {
   assert.equal(f(s).latereP, 1);
 });
 
-test("Handelsraad-lid: houden kost 4 geld en geeft wat erop ligt; doorgeven legt er 2 op", () => {
+test("Handelsraad-lid: houden kost 6 geld en geeft wat erop ligt; doorgeven legt er 4 op", () => {
   const s = valt("OK-handelsraad-lid");
   assert.deepEqual(s.vraag!.opties, ["houden", "doorgeven"]);
-  assert.equal(f(antwoord(s, "houden")).geld, 46);
+  assert.equal(f(antwoord(s, "houden")).geld, 44);
   let na = antwoord(s, "doorgeven");
-  assert.deepEqual([f(na).geld, na.vraag!.speler], [48, HALDEN]);
+  assert.deepEqual([f(na).geld, na.vraag!.speler], [46, HALDEN]);
   na = antwoord(na, "houden");
-  assert.deepEqual([f(na, HALDEN).geld, f(na, HALDEN).bezoek.length], [50 - 4 + 2, 1]);
+  assert.deepEqual([f(na, HALDEN).geld, f(na, HALDEN).bezoek.length], [50 - 6 + 4, 1]);
   const arm = valt("OK-handelsraad-lid", (x) => (f(x).geld = 1));
   assert.equal(f(arm).geld, 0);
 });
 
-test("Contractarbeiders en Hoofd Onderhoud: de volgende P-tegel kost 2 geld extra, of niet", () => {
+test("Contractarbeiders en Hoofd Onderhoud: de volgende P-tegel kost 4 geld extra, met korting 2", () => {
   let s = beantwoord(valt("OK-contractarbeiders"));
   s.beurt!.speler = ORSINI;
   s = doe(s, pTegel("IN-pompstation-l1"));
-  assert.equal(f(s).geld, 48);
+  assert.equal(f(s).geld, 46);
   assert.equal(f(s).bezoek[0]!.wacht, false);
-  const gratis = valt("OK-contractarbeiders");
-  gratis.beurt!.speler = ORSINI;
-  f(gratis).kaarten = ["OK-hoofd-onderhoud"];
-  gratis.ontwikkelstapel = gratis.ontwikkelstapel.filter((k) => k !== "OK-hoofd-onderhoud");
-  assert.equal(f(doe(gratis, pTegel("IN-pompstation-l1"))).geld, 50);
+  const minder = valt("OK-contractarbeiders");
+  minder.beurt!.speler = ORSINI;
+  f(minder).kaarten = ["OK-hoofd-onderhoud"];
+  minder.ontwikkelstapel = minder.ontwikkelstapel.filter((k) => k !== "OK-hoofd-onderhoud");
+  assert.equal(f(doe(minder, pTegel("IN-pompstation-l1"))).geld, 48);
 });
 
 test("De Tinkerer: alleen de volgende upgrade, fiche of enginekaart kost 2 geld extra", () => {
   let s = valt("OK-de-tinkerer");
   s.beurt!.speler = ORSINI;
   s = doe(s, railgun);
-  assert.equal(f(s).geld, 50 - 11);
+  assert.equal(f(s).geld, 50 - 2);
   assert.equal(f(s).bezoek[0]!.wacht, false);
 });
 
@@ -112,26 +110,35 @@ test("Smokkelaarsloods: +1 snelheid in de volgende gridactie, ook als die geen b
   assert.equal(f(na).bezoek[0]!.wacht, false);
 });
 
-test("Senator Voran: 2 geld aan de pot als een vloot vanuit een lagere laag in laag 2 of 3 komt, één keer", () => {
+test("Senator Voran: 4 geld aan de pot als een vloot vanuit een lagere laag in laag 2 of 3 komt, één keer", () => {
   let s = valt("OK-senator-voran", (x) => {
     sporen(x, ORSINI, 3, 5);
     vloot(x, ORSINI, vak(1, 1), "2-1");
   });
   s = ga(s, s.vloten[0]!.id, vak(2, 1));
-  assert.deepEqual([f(s).geld, s.pot, f(s).bezoek[0]!.wacht], [48, 2, false]);
+  assert.deepEqual([f(s).geld, s.pot, f(s).bezoek[0]!.wacht], [46, 4, false]);
 });
 
-test("Senator Malbrec: de volgende ontdekking kost 1 materiaal; zonder materiaal ontdek je niet", () => {
+test("Senator Malbrec: de volgende ontdekking kost 2 materialen; heb je die niet, dan ontdek je niet", () => {
   const vooraf = (materialen: number) => (x: Staat) => {
     sporen(x, ORSINI, 3, 5);
     vloot(x, ORSINI, vak(1, 1), "2-1");
     f(x).materialen = materialen;
   };
-  const arm = valt("OK-senator-malbrec", vooraf(0));
+  const arm = valt("OK-senator-malbrec", vooraf(1));
   assert.match(reden(arm, { soort: "beweeg", speler: ORSINI, vloot: arm.vloten[0]!.id, doel: vak(2, 1) })!, /leeg vakje/);
   let s = valt("OK-senator-malbrec", vooraf(2));
   s = beantwoord(ga(s, s.vloten[0]!.id, vak(2, 1)));
-  assert.deepEqual([f(s).materialen, f(s).bezoek.find((b) => b.kaart === "OK-senator-malbrec")!.wacht], [1, false]);
+  assert.deepEqual([f(s).materialen, f(s).bezoek.find((b) => b.kaart === "OK-senator-malbrec")!.wacht], [0, false]);
+});
+
+test("Magistraat Corwin valt: bekijk de bovenste wetkaart en laat hem liggen of leg hem onderop; alleen die familie ziet welke", () => {
+  const s = valt("OK-magistraat-corwin", (x) => (x.wetten.stapel = ["WK-01", "WK-02", "WK-03"]));
+  const stapel = s.wetten.stapel;
+  assert.deepEqual([s.vraag!.soort, s.vraag!.opties], ["wetsstapel", ["laten liggen", "onderop"]]);
+  assert.deepEqual(antwoord(s, "laten liggen").wetten.stapel, stapel);
+  assert.deepEqual(antwoord(s, "onderop").wetten.stapel, [...stapel.slice(1), stapel[0]]);
+  assert.equal(valt("OK-magistraat-corwin", (x) => (x.wetten.stapel = [])).vraag, null);
 });
 
 test("Dubbelagent: het volgende factiebod ligt open, daarna weer geheim", () => {
@@ -170,13 +177,13 @@ test("Hoofd Onderhoud: alle schade van één vloot weg, of 2 geld als er geen sc
   assert.deepEqual([s.vloten[0]!.schepen[1]!.schade, f(s).geld], [0, 50]);
 });
 
-test("Squadron Leader Vray: 1 schade op een schip naar keuze; zou het sneuvelen, dan 2 geld", () => {
-  assert.equal(f(valt("OK-squadron-leader-vray")).geld, 48);
-  const s = valt("OK-squadron-leader-vray", (x) => vloot(x, ORSINI, 0, "2-1", "1-2"));
+test("Squadron Leader Vray: 2 schade op een schip naar keuze, dat kan sneuvelen; zonder schip gebeurt er niets", () => {
+  assert.equal(f(valt("OK-squadron-leader-vray")).geld, 50);
+  const s = valt("OK-squadron-leader-vray", (x) => vloot(x, ORSINI, 0, "2-2", "1-3"));
   const [zwak, sterk] = s.vloten[0]!.schepen;
-  assert.equal(f(antwoord(s, zwak!.id)).geld, 48);
+  assert.deepEqual(antwoord(s, zwak!.id).vloten[0]!.schepen.map((x) => x.id), [sterk!.id]);
   const na = antwoord(s, sterk!.id);
-  assert.deepEqual([f(na).geld, schipVan(na, na.vloten[0]!.id, 1).schade], [50, 1]);
+  assert.deepEqual([f(na).geld, schipVan(na, na.vloten[0]!.id, 1).schade], [50, 2]);
 });
 
 test("Verkenner Solveig valt: de bovenste laag-3-kaart komt op een leeg vakje naar keuze, zonder schip", () => {
@@ -484,8 +491,8 @@ test("kopen op een tegel telt ook als activatie: Chef-Werktuigbouw één keer en
   let s = valt("OK-chef-werktuigbouw", (x) => (f(x).sporen.T = 1));
   s.beurt!.speler = ORSINI;
   const geld = f(s).geld;
-  s = doe(s, railgun);
-  assert.deepEqual([geld - f(s).geld, f(s).bezoek[0]!.wacht], [7, false]);
+  s = doe(s, { ...railgun, techniek: "IN-engineering-bay-l1:fiche" } as Zet);
+  assert.deepEqual([geld - f(s).geld, f(s).bezoek[0]!.wacht], [2, false]);
   s = koop("OK-hoofd-onderhoud");
   s.beurt!.hoofdacties = 2;
   const id = vloot(s, ORSINI, 0, "2-1", "2-1");
@@ -509,7 +516,7 @@ test("randen van het verval: een zwervende kaart ligt bij niemand, en wie te wei
   for (let i = 0; i < 2; i++) s = antwoord(s, "doorgeven");
   assert.deepEqual(VIER.map((id) => f(s, id).bezoek.length), [0, 0, 0, 0]);
   s = antwoord(s, "houden");
-  assert.equal(f(s, LINDQVIST).geld, 50 - 4 + 4);
+  assert.equal(f(s, LINDQVIST).geld, 50 - 6 + 8);
   s = valt("OK-verstekelingen", (x) => {
     f(x, SARRA).P = 0;
     f(x, SARRA).geld = 4;
@@ -517,7 +524,7 @@ test("randen van het verval: een zwervende kaart ligt bij niemand, en wie te wei
   assert.equal(s.vraag!.speler, ORSINI, "Sarra kan geen 5 geld betalen");
   s = valt("OK-contractarbeiders", (x) => (f(x).geld = 1));
   s.beurt!.speler = ORSINI;
-  assert.match(reden(s, pTegel("IN-pompstation-l1"))!, /2 geld/);
+  assert.match(reden(s, pTegel("IN-pompstation-l1"))!, /4 geld/);
 });
 
 test("Aldric met nog één kaart op de stapel: de aflegstapel gaat er geschud onder", () => {

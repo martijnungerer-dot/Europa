@@ -32,7 +32,7 @@ GEWIJZIGD (30-12-2026, Martijn via chat) — TESTBASELINE. *Was: 9 kaarten, waar
 
 - Tokens (optioneel) — G/T/D/I-ontwikkeling; bij kolonisten afzonderlijk tijdelijke P of een verhoging van de vaste voorraad tot maximaal 3.
 
-- **Afkoopstrip** — de afkoopprijs en het spoor waarop je een stap zet.
+- **Afkoopstrip** — de afkoopprijs en wat je ervoor krijgt. Staat er alleen een prijs, dan krijg je niets.
 
 - **Verval** — wie het personage zoekt en wat er gebeurt als hij valt. De kleur zegt of het iets kost (rood) of iets geeft (groen). Elke kaart heeft dit.
 
@@ -48,9 +48,24 @@ GEWIJZIGD (30-12-2026, Martijn via chat) — TESTBASELINE. *Was: 9 kaarten, waar
 
 - **Kopen:** betaal de koopprijs — het geld gaat naar de bank. Prijsbanden (baseline): klein 3–4, middel 5–7, groot 8–10, zeer groot 11–13 (alleen kaarten met een brute schip 4-3 of 3-4; GEWIJZIGD 2-11-2026). Kaarten met populatietokens zitten in de hoogste band (1 populatie = 9 geldwaarde).
 
-- **Afkopen:** GEWIJZIGD (27-12-2026), Martijn via chat — TESTBASELINE. *Was: koopprijs − 2 met een kleine bonus.* Betaal de afkoopprijs op de kaart, meestal 5 geld, haal de kaart van de lijn en zet een stap op het spoor dat op de kaart staat. **Van elke afkoop gaat 2 geld naar de gemeenschapspot**, de rest gaat naar de bank (GEWIJZIGD 28-12-2026, Martijn via keuzepagina; was: alles naar de pot). Betaal je door korting minder dan 2, dan gaat alles wat je betaalt naar de pot.
+- **Afkopen:** GEWIJZIGD (31-12-2026, Martijn via de keuzepagina en de nalooppagina) — TESTBASELINE. *Was: bijna altijd 5 geld voor 1 stap op een spoor (27-12-2026).* Betaal de afkoopprijs op de kaart, haal de kaart van de lijn en krijg wat er op de afkoopstrip staat. **Van elke afkoop gaat 2 geld naar de gemeenschapspot**, de rest gaat naar de bank (28-12-2026). Betaal je door korting minder dan 2, dan gaat alles wat je betaalt naar de pot.
 
-- **Het spoor hoeft niet bij de categorie te passen,** en prijzen hoeven niet gelijk te zijn: asymmetrie hoort bij het spel. Xenobioloog Petra kost 3 om af te kopen, De Zwarte Kaper 8, net zoveel als kopen, en de personages die op het bord blijven liggen 5 tot 9.
+- **Wat levert afkopen op?** De sporen bouw je vooral op met infrastructuur (§9). Er zijn drie soorten afkoop:
+  - **Niets.** Twaalf personages kosten 2 geld en geven niets. Hun verval is ongeveer twee keer zo duur als afkopen, zodat je ze toch wilt tegenhouden.
+  - **Iets kleins.** Bijvoorbeeld materialen, losse invloed, een invloedskaart of een basisschip, voor 3 tot 6 geld.
+  - **Een stap op een spoor,** voor 5 tot 9 geld.
+
+- **Prijzen hoeven niet gelijk te zijn** en het spoor hoeft niet bij de categorie te passen: asymmetrie hoort bij het spel. Xenobioloog Petra kost 5 om af te kopen en 4 om te kopen.
+
+- **Afkopen met een apart effect.** TOEGEVOEGD (31-12-2026) — TESTBASELINE. De effecten zijn door Martijn gekozen, deze uitwerking is van Claude.
+  - **Je volgende aankoop op een tegel kost 4 geld minder** (Chef-Werktuigbouw, Kesh, Baas): een upgrade, technologiefiche, enginekaart of schepen op de Scheepswerf. Alleen het geld daalt, tot minstens 0. Kost een aankoop geen geld, dan bewaar je de korting. De afgekochte kaart ligt zolang bij je. Heb je de korting aan het einde van de generatie niet gebruikt, dan vervalt hij.
+  - **+1 snelheid** (Prototype-Navigator, Thessaly, Kade): kies meteen welke vloot. De bonus geldt tot het einde van de generatie. Voegt die vloot samen met een andere, dan houdt de nieuwe vloot de bonus. Heb je geen vloot, dan krijg je niets.
+  - **1 gridactie** (Torpedobouwer): een extra gridactie in deze beurt.
+  - **Een basisschip** (Rhea, Osei): volgens de gewone vlootregels (§11).
+  - **Reserveer de bovenste ontwikkelingskaart** (Aldric): je neemt de kaart ongezien van de trekstapel. Daarna gelden de gewone regels voor reserveren.
+  - **Bekijk de bovenste 2 kaarten van laag 2 of 3** (Solveig): alleen jij ziet ze.
+  - **Kies 1 tegel die niet kan onderlopen** (Dahl): een actieve tegel, ook de Scheepswerf.
+  - **Repareer één vloot** (Pioniersfamilie): haal alle schade van één van je vloten.
 
 - **Gating werkt asymmetrisch:** een kaart met een spoorvoorwaarde die je niet haalt kun je niet kopen, maar wél afkopen — denial blijft altijd beschikbaar.
 
@@ -66,7 +81,7 @@ Gevallen personages, verlopen gekochte kaarten en verlopen reserveringen gaan na
 
 GEWIJZIGD (24-12-2026), Martijn via chat — TESTBASELINE. *Eerder had ongeveer 30% van het deck (19 van de 51 kaarten) een verval, vaak voor de hele kolonie, dat in statusfase stap 3 gebeurde voor elke kaart die nog in de rij lag (2–3 per generatie). Nu heeft elke kaart een verval, valt er elke ronde één en raakt het verval één familie.* De oude teksten staan in `ontwerp/oude-vervaleffecten.md`.
 
-Elke kaart op de lijn kent drie uitkomsten: **gekocht** (de koper krijgt het effect), **afgekocht** (kaart uit het spel, kleine bonus, dreiging afgewend) of **gevallen** (het verval gebeurt). Kopen, afkopen of reserveren voorkomt het verval van die kaart. Wat elk personage doet als hij valt, staat in Bijlage C.
+Elke kaart op de lijn kent drie uitkomsten: **gekocht** (de koper krijgt het effect), **afgekocht** (kaart uit het spel, soms een kleine opbrengst, dreiging afgewend) of **gevallen** (het verval gebeurt). Kopen, afkopen of reserveren voorkomt het verval van die kaart. Wat elk personage doet als hij valt, staat in Bijlage C.
 
 **Rood en groen verval.** GEWIJZIGD (27-12-2026), Martijn via chat: de woorden "rat" en "held" vervallen. Rood verval kost iets, groen verval geeft iets. Wie bezoek krijgt, staat los van de kleur.
 
@@ -85,6 +100,7 @@ Elke kaart op de lijn kent drie uitkomsten: **gekocht** (de koper krijgt het eff
 - **Bij een keuze** kiest de bezochte familie. Zij mag niets kiezen wat zij niet kan betalen; kan zij geen van beide betalen, dan geeft zij het geld dat zij heeft.
 - **Intrekken.** Trekt een personage bij je in, dan betaal je vanaf het einde van de volgende ronde elke ronde 1 geld. Dat gaat vanzelf en kost geen actie. Hij blijft tot je hem met een hoofdactie wegstuurt of tot zijn kaart wordt opgeruimd. Er kunnen er meer tegelijk bij je zijn; elk personage wegsturen kost een eigen hoofdactie. Dat staat ook op de kaart.
 - **Doorsturen** (Verstekelingen en Handelsraad-lid). Je geeft de kaart door naar links (GEWIJZIGD 27-12-2026; de Verstekelingen gingen in beurtvolgorde, het Handelsraad-lid naar een familie naar keuze). Bij de Verstekelingen geldt: elke familie krijgt ze hooguit één keer aangeboden en betaalt 1 geld minder dan de vorige: 5, 4, 3, 2 (bij vijf families daarna 1). Vallen ze in ronde 5, dan komt de tijdelijke P in statusfase stap 9, na de reset. Het Handelsraad-lid gaat hooguit één keer rond: heeft iedereen hem gehad, dan houdt de laatste familie hem.
+- **Sabotage** (Vray): het gekozen schip krijgt 2 schade en kan daardoor sneuvelen. Heb je geen schip, dan gebeurt er niets (Martijn, 30-12-2026).
 - **Premiejager Onyx** raakt de Politicus of Magnaat op de hoogste plek van de lijn. Die kaart gaat naar de aflegstapel zonder verval, daarna wordt de lijn aangevuld tot 6. Ligt er geen, dan mist Onyx.
 - **Rechter Sebe** gekocht: alle rood verval slaat jouw familie deze generatie over, ook bij doorsturen; het zoekt de volgende familie op dat spoor. Groen verval komt gewoon bij je langs. Personages die al bij je waren ingetrokken, blijven. GEWIJZIGD (27-12-2026): was "alle ratten". Consul Baret, Kesh en Baas komen dus nu wel langs, en de Pioniersfamilie, Rhea en de Ceremoniemeester niet meer. De Zwarte Kaper bezoekt geen familie en valt hier dus buiten.
 - **Laatste ronde van het spel:** een verval dat pas na het spel zou werken, mist.
