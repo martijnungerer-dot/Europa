@@ -20,7 +20,7 @@ Alle concrete spelinhoud als CSV-bestanden. Dit is **één bron voor twee doelen
 | `eventkaarten.csv` | 38 kaarten: Fase I (12), Fase II (12), Fase III (10) en Corporatie (4) | §14 |
 | `invloedskaarten.csv` | 24 invloedskaarten, elk 2 keer in de stapel: een middel, een bordeffect en een grideffect | §14 |
 | `invloedseffecten.csv` | 35 effecten op de invloedskaarten: 23 bord en 12 grid, waarvan 9 topeffecten | §14 |
-| `generatieschip.csv` | 4 onderdelen van het generatieschip, elk 2 keer; `vp` geeft de VP van het eerste en het tweede exemplaar (sinds 31-12-2026) | §9 |
+| `generatieschip.csv` | 8 onderdelen van het generatieschip, twee per spoor, met een sfeertekst (sinds 31-12-2026) | §9 |
 | `familieborden.csv` | 5 familieborden met startbonus en eenmalig effect | §4 |
 
 ## Regels voor deze map

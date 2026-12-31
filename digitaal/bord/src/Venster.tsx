@@ -2,7 +2,6 @@ import { useState, type ReactNode } from "react";
 import { TEGEL_VP } from "../../motor/src/aanschaf.ts";
 import { PUBLIEKE_WERKEN as W, RESERVEERKORTING, ruilkoersen, ruilViaBord, weigerBeurtzet } from "../../motor/src/biedfase.ts";
 import { BELONINGEN } from "../../motor/src/facties.ts";
-import { SCHIP_VANAF, SCHIPDELEN_PER_GENERATIE } from "../../motor/src/generatieschip.ts";
 import { reach, vlootlimiet } from "../../motor/src/grid.ts";
 import { isBeurteffect } from "../../motor/src/invloedskaarten.ts";
 import { som as voordeel } from "../../motor/src/techniek.ts";
@@ -13,11 +12,12 @@ import { KORTING_VANAF, Tafel } from "../../motor/src/tafel.ts";
 import { wetkaart } from "../../motor/src/wetkaarten.ts";
 import { tegelprijs } from "../../motor/src/wetten.ts";
 import { CATEGORIE, FACTIE, HUIS, inhoud, rijen, SPOORKLEUR } from "./spel.ts";
+import { Schipvenster } from "./Generatieschip.tsx";
 import { kleur, useBlad } from "./Deel.tsx";
 import { beeld } from "./beelden.ts";
 import { Middelen, Sporen } from "./Huisbalk.tsx";
 import { voorwaarde } from "./Kolonie.tsx";
-import { actienaam, CONVERSIE, doelplek, factienaam, fichenaam, huis, kaartactie, levering, middeltekst, openIncentive, plaatsnaam, plekken, schipkort, SPOORNAAM, tegelnaam, vlootnaam, waartekst, WERKPLAATS, zettekst } from "./teksten.ts";
+import { actienaam, CONVERSIE, doelplek, factienaam, fichenaam, huis, kaartactie, levering, middeltekst, openIncentive, plaatsnaam, plekken, schipkort, tegelnaam, vlootnaam, waartekst, WERKPLAATS, zettekst } from "./teksten.ts";
 
 type Kaartzet = Extract<Zet, { soort: "invloedskaart" }>;
 type Werfzet = Extract<Zet, { soort: "scheepswerf" }>;
@@ -447,19 +447,7 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
       };
     }
     case "generatieschip":
-      return {
-        titel: "Het generatieschip",
-        tint: "#3c4bb4",
-        inhoud: (
-          <>
-            <p className="zacht">Bouwen kan in de statusfase, vanaf generatie {SCHIP_VANAF}: hooguit {SCHIPDELEN_PER_GENERATIE} onderdelen per generatie en elk onderdeel één keer per familie.</p>
-            {[...inhoud.generatieschip.values()].map((deel) => {
-              const door = zicht.generatieschip.filter((x) => x.deel === deel.id).map((x) => huis(inhoud, x.familie));
-              return <Regel key={deel.id} kop={`${deel.naam}:`}>{SPOORNAAM[deel.spoor]} {deel.niveau}, {deel.geld} geld en {deel.materialen} materialen. De eerste geeft {deel.vp[0]} VP, de tweede {deel.vp[1]} VP. {door.length > 0 ? `Gebouwd door ${door.join(" en ")}.` : "Nog niet gebouwd."}</Regel>;
-            })}
-          </>
-        ),
-      };
+      return { titel: "Het generatieschip", tint: "#3c4bb4", inhoud: <Schipvenster /> };
     case "publieke-werken":
       return {
         titel: "Publieke Werken",

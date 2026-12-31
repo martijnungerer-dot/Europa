@@ -4,27 +4,25 @@ import type { Tafel } from "./tafel.ts";
 export const SCHIP_VANAF = 4;
 export const SCHIPDELEN_PER_GENERATIE = 2;
 
-/** De VP van het volgende exemplaar van dit onderdeel, of undefined als ze allemaal gebouwd zijn. */
-export const deelVp = (tafel: Tafel, id: string): number | undefined =>
-  tafel.inhoud.generatieschip.get(id)!.vp[tafel.staat.generatieschip.filter((x) => x.deel === id).length];
-
-/** De onderdelen die deze familie nu kan bouwen: elk soort hooguit één keer per familie. */
+/** De onderdelen die deze familie nu kan bouwen: hooguit één per spoor per familie. */
 export function bouwbareDelen(tafel: Tafel, speler: string): string[] {
   const familie = tafel.familie(speler);
-  return [...tafel.inhoud.generatieschip.values()]
+  const delen = tafel.inhoud.generatieschip;
+  const gebouwd = tafel.staat.generatieschip;
+  const eigen = gebouwd.filter((x) => x.familie === speler).map((x) => delen.get(x.deel)!.spoor);
+  return [...delen.values()]
     .filter(({ id, spoor, niveau, geld, materialen }) =>
       familie.sporen[spoor] >= niveau && familie.geld >= geld && familie.materialen >= materialen &&
-      deelVp(tafel, id) !== undefined && !tafel.staat.generatieschip.some((x) => x.deel === id && x.familie === speler))
+      !eigen.includes(spoor) && !gebouwd.some((x) => x.deel === id))
     .map(({ id }) => id);
 }
 
 export function bouwSchipdeel(tafel: Tafel, speler: string, id: string): void {
-  const { naam, geld, materialen } = tafel.inhoud.generatieschip.get(id)!;
+  const { naam, geld, materialen, vp } = tafel.inhoud.generatieschip.get(id)!;
   const familie = tafel.familie(speler);
-  const vp = deelVp(tafel, id)!;
   familie.geld -= geld;
   familie.materialen -= materialen;
   familie.vp += vp;
   tafel.staat.generatieschip.push({ deel: id, familie: speler });
-  tafel.meld("vp", `${tafel.huis(speler)} bouwt ${naam} van het generatieschip en krijgt ${vp} VP`, speler);
+  tafel.meld("vp", `${tafel.huis(speler)} bouwt een onderdeel van het generatieschip, ${naam}, en krijgt ${vp} VP`, speler);
 }

@@ -342,7 +342,7 @@ function woordkeuze(inhoud: Inhoud, stand: Stand, keuze: string): string {
     WETTEN.find((w) => w.id === keuze)?.naam;
   if (naam) return naam;
   const deel = inhoud.generatieschip.get(keuze);
-  if (deel) return `${deel.naam} van het generatieschip`;
+  if (deel) return deel.naam;
   if (inhoud.invloedskaarten.has(keuze)) return invloedskaartnaam(inhoud, keuze);
   if (inhoud.techniek.has(keuze)) return techniektekst(inhoud, keuze);
   if (stand.vloten.some((v) => v.id === keuze)) return vlootnaam(inhoud, stand, keuze);

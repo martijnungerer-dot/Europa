@@ -144,7 +144,7 @@ export interface Invloedseffect {
   tekst: string;
 }
 
-/** Een onderdeel van het generatieschip; `vp` geeft de VP van het eerste en het tweede exemplaar (§9). */
+/** Een onderdeel van het generatieschip; elk onderdeel is er één keer (§9). */
 export interface Schipdeel {
   id: string;
   naam: string;
@@ -152,7 +152,8 @@ export interface Schipdeel {
   niveau: number;
   geld: number;
   materialen: number;
-  vp: number[];
+  vp: number;
+  sfeertekst: string;
 }
 
 export interface Inhoud {
@@ -416,7 +417,8 @@ export function laadInhoud(bestanden: Record<string, string>): Inhoud {
       niveau: Number(r.spoorniveau),
       geld: Number(r.geld),
       materialen: Number(r.materialen),
-      vp: r.vp!.split("; ").map(Number),
+      vp: Number(r.vp),
+      sfeertekst: r.sfeertekst!,
     }))),
   };
 }

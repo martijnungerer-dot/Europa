@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { TEGEL_VP } from "../../motor/src/aanschaf.ts";
-import { deelVp } from "../../motor/src/generatieschip.ts";
 import { potprijs } from "../../motor/src/stappen.ts";
 import type { Keuze } from "../../motor/src/index.ts";
 import { Tafel } from "../../motor/src/tafel.ts";
@@ -73,7 +72,7 @@ export function Vraag() {
     if (vraag.soort === "handel" && inhoud.invloedskaarten.has(keuze)) return kaarttekst(keuze);
     const tegel = inhoud.tegels.get(keuze);
     const deel = inhoud.generatieschip.get(keuze);
-    if (deel) return `${deel.geld} geld en ${deel.materialen} mat., je krijgt ${deelVp(tafel, keuze)} VP`;
+    if (deel) return `${deel.geld} geld en ${deel.materialen} mat., je krijgt ${deel.vp} VP`;
     if (vraag.soort === "pot-bouwt") return tegel ? `${potprijs(tafel, tegel.level)} geld uit de pot` : null;
     if (vraag.soort !== "aanschaf" && vraag.soort !== "bouwploeg") return null;
     if (!tegel) return null;

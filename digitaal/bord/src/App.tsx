@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { NOG_NIET, Begin } from "./Begin.tsx";
 import { barometerdrempel } from "../../motor/src/biedfase.ts";
-import { SCHIP_VANAF } from "../../motor/src/generatieschip.ts";
 import { laagVan } from "../../motor/src/grid.ts";
 import type { Staat } from "../../motor/src/index.ts";
 import { GENERATIES, RACEDOEL, Tafel } from "../../motor/src/tafel.ts";
 import { achter } from "./beelden.ts";
 import { BladAanbieder, kleur, type Tafelblad } from "./Deel.tsx";
+import { Generatieschip } from "./Generatieschip.tsx";
 import { Beurtknoppen, Huisbalk } from "./Huisbalk.tsx";
 import { Kolonie, Tegenstanders } from "./Kolonie.tsx";
 import { Ruimte } from "./Ruimte.tsx";
@@ -165,7 +165,6 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
           <span className="fase">{fasenaam}{wie && ` — ${wie}: ${opdracht(staat)}`}</span>
         </span>
         <span className="knoppen">
-          {staat.generatie >= SCHIP_VANAF && <button onClick={() => open("generatieschip")}>Generatieschip</button>}
           <button onClick={() => zetPaneel(paneel === "logboek" ? null : "logboek")}>Logboek</button>
           <button onClick={() => zetPaneel(paneel === "hulp" ? null : "hulp")}>Speelhulp</button>
         </span>
@@ -176,7 +175,7 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
           <section className="scherm" inert={scherm !== 0} aria-label="De kolonie">
             <div className="bodem" style={achter("hoofdbord-koepelstad")}>
               <div className="boven">
-                <aside className="kolom"><Wetten /><Tegenstanders /></aside>
+                <aside className="kolom"><Wetten /><Generatieschip /><Tegenstanders /></aside>
                 <Kolonie />
               </div>
               <Huisbalk />

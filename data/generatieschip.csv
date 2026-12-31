@@ -1,5 +1,9 @@
-id,naam,spoor,spoorniveau,geld,materialen,vp
-GS-motor,Motor,D,6,8,2,3; 2
-GS-reactor,Reactor,T,6,8,2,3; 2
-GS-vrachtruim,Vrachtruim,G,6,8,2,3; 2
-GS-brug,Brug,I,6,8,2,3; 2
+id,naam,spoor,spoorniveau,geld,materialen,vp,sfeertekst
+GS-motor,Motor,D,6,8,2,3,"Hij brandt één keer lang, en daarna is het tweehonderd jaar stil."
+GS-dronebay,Dronebay,D,6,8,2,2,"Drones vliegen vooruit en kijken of er iets is om naartoe te gaan."
+GS-scheeps-ai,Scheeps-AI,T,6,8,2,3,"Zij onthoudt waarom we vertrokken, ook als niemand dat meer weet."
+GS-laboratorium,Laboratorium,T,6,8,2,2,"Past de wereld niet bij ons, dan passen we onszelf aan."
+GS-boerderij,Boerderij,G,6,8,2,3,"Kelp van Europa, tarwe van een aarde die niemand aan boord nog heeft gezien."
+GS-terraformingkamer,Terraformingkamer,G,6,8,2,2,"Hier oefenen ze een hemel, in een ruimte van tien bij tien."
+GS-brug,Brug,I,6,8,2,3,"De stoel van de kapitein is gemaakt voor iemand die nog geboren moet worden."
+GS-generatieraad,Generatieraad,I,6,8,2,2,"Zij beslissen waar de reis eindigt. Zij zullen er zelf niet bij zijn."
