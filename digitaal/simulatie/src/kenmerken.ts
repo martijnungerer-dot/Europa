@@ -208,8 +208,7 @@ export class Kenmerken {
     z("versnellers", f.versnellers);
     z("speculatie", f.speculatie / 3);
     z("onderonsje", f.onderonsje ? 1 : 0);
-    // Bestaat pas met de spooropbouw (PR 100).
-    z("tegelkorting", ((f as { tegelkorting?: number }).tegelkorting ?? 0) / 2);
+    z("tegelkorting", f.tegelkorting / 2);
     z("verkenning", f.verkenning.length);
     z("verkenningVp", f.verkenning.reduce((som, k) => som + this.#inhoud.hemellichamen.get(k.kaart)!.vp + (k.vp ? 1 : 0), 0) / 3);
 
