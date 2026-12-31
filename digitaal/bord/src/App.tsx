@@ -242,7 +242,7 @@ function Hulp({ alles, stop }: { alles(): void; stop(): void }) {
       <h4>Je beurt</h4>
       <p>Je hebt één hoofdactie en één gridactie. Wat nu kan, heeft een gouden rand. Klik erop om te zien wat je kunt doen en wat het kost.</p>
       <h4>Vloten</h4>
-      <p>Klik rechts op de strook Deep Space, of druk op de pijltjestoets. Klik daar op je vloot en daarna op een oplichtend vakje. Het cijfer bij een vloot is het aantal schepen. Nieuwe schepen koop je bij de Scheepswerf in de kolonie.</p>
+      <p>Klik rechts op de strook Deep Space, of druk op de pijltjestoets. Klik daar op je vloot en daarna op een oplichtend vakje. Het cijfer bij een vloot is het aantal schepen. Kom je op een hemellichaam aan, dan kies je meteen een bonus; met een gridactie kies je er later nog een. Nieuwe schepen koop je bij de Scheepswerf in de kolonie.</p>
       <h4>Incentives</h4>
       <p>Vanaf I 1 kun je geld bieden voor een actie van een ander. Plaatsen kost 2 geld, een ultieme 8. Klik op het onderdeel van het bord en kies Incentive plaatsen. Waar er een ligt, staat een roze label met de beloning.</p>
       <h4>Terugnemen</h4>
