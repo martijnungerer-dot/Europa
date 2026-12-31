@@ -10,16 +10,18 @@ const ID = /\b(OK|WK|IN|FA|FB|EV\d|MI|H[D23]|S[23]|KO)-|\b[SVI]\d+\b|undefined|n
 
 const ACTIES = ["reparatie", "versnelde-bouw", "gerichte-brownout", "technological-prowess"];
 
-/** Bijna alle tegels gebouwd en families die alles kunnen gebruiken. */
+/** Bijna alle tegels gebouwd en families die alles kunnen gebruiken, ook Asiel onder het ijs (IK-06). */
 function rijk(s: Staat): void {
   // Drie tegels zijn nog te koop en een deel is ondergelopen, zodat herstellen en bouwen ook kan.
   const alle = [...inhoud.tegels.keys()];
   s.aanbod = alle.slice(0, 3);
+  // Wet 11 links geldt al: de vraag om een verdedigingswerk voor 1 P komt anders zelden voor.
+  s.wetten.aangenomen = [{ wet: "WK-11", variant: 0, vanaf: 1 }];
   s.tegels = alle.slice(3).map((id, i) => ({ id, actief: i % 4 !== 1 || id === "IN-de-grote-sluis-l4" }));
   const [a, b, c] = s.beurtvolgorde as [string, string, string];
   s.werkplaatsen = [{ soort: "koeriersdienst", eigenaar: a }, { soort: "vashti-fabriek", eigenaar: b }, { soort: "tinkerwerkplaats", eigenaar: c, tegel: "IN-extractieplatform-l1" }];
   for (const f of Object.values(s.families)) {
-    Object.assign(f, { geld: 400, materialen: 60, P: 5, speculatie: 3, acties: [...ACTIES], abilities: inhoud.facties.map((x) => x.id) });
+    Object.assign(f, { geld: 400, materialen: 60, P: 5, speculatie: 3, invloedskaarten: ["IK-06"], acties: [...ACTIES], abilities: inhoud.facties.map((x) => x.id) });
     Object.assign(f.sporen, { T: 9, D: 7, I: 8 });
   }
 }

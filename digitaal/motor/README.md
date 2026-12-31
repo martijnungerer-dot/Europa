@@ -69,7 +69,7 @@ De motor doet nooit alsof: een kaart of versneller waarvan hij het effect niet k
 
 ## Vragen voor Martijn
 
-Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze; dat is geen besluit. Vraag 1, 2, 3, 4, 5, 8, 11, 13, 15, 23, 25, 26, 27, 31, 33, 36, 38, 39, 54, 61, 63, 66 t/m 70, 73, 75 t/m 77, 81 en 82 zijn beantwoord en staan nu in §5, §7, §8, §9, §11, §14, §19 en Bijlage A en C.
+Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze; dat is geen besluit. Vraag 1, 2, 3, 4, 5, 8, 11, 13, 15, 23, 25, 26, 27, 31, 33, 36, 38, 39, 54, 61, 63, 66 t/m 70, 73, 75 t/m 77, 81 en 82 zijn beantwoord en staan nu in §5, §7, §8, §9, §11, §14, §19 en Bijlage A en C. Vraag 48 (Loodsen) is vervallen met het nieuwe effect van die versneller.
 
 | Nr. | Vraag | Voorlopig in de motor |
 |---|---|---|
@@ -102,7 +102,6 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 45 | De Grote Sluis kan in één generatie twee keer worden gebruikt, bijvoorbeeld via de Getijdencentrale. Hebben alle vloten dan +2 snelheid? | Nee, het blijft +1; de verplaatsing krijg je wel twee keer |
 | 46 | Kan een tegel die je met Bouwploeg koopt dezelfde generatie al onderlopen (Bijlage B, §13)? | Ja; hij kost alleen nog geen onderhoud |
 | 47 | In de Greep van Jupiter beweegt een vloot buiten een beurt (§14). Geeft een Safe Haven dan een extra hoofdactie, en werkt Strategisch Commando? | Nee, allebei niet |
-| 48 | Loodsen geeft één vloot +1 snelheid (Bijlage B). Wie houdt de bonus als die vloot splitst of samengaat? | Bij splitsen het deel dat vertrekt; gaat de hele vloot op in een andere, dan houdt de samengevoegde vloot hem |
 | 49 | Heeft een piratenschip met Gemilitariseerde grens ook +1 aanval (§19)? | Ja; het kost alleen geen onderhoud |
 | 50 | Kan een variant zonder stemmen winnen door de stembonus op de kaart (§19)? | Ja |
 | 51 | Geldt Open protocollen (je T telt 1 hoger) ook voor technische subacties (§19)? | Nee, alleen voor het kopen van een upgrade, fiche of enginekaart |
@@ -123,3 +122,4 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 78 | De tegel naast de Tinkerwerkplaats is verplaatst met Herstructurering (§7, Bijlage C). Schuift de prijs in de werkplaats mee? | Ja, het is dezelfde actie |
 | 79 | Kun je met Herstructurering ook een ondergelopen tegel verplaatsen (§7)? | Ja; hij blijft ondergelopen |
 | 80 | Vanaf wanneer werkt de ability van de Corporatie in de statusfase (§7)? | Vanaf het moment dat je haar wint, tot de beloningen van de volgende factieresolutie |
+| 83 | Je plaatst met Havenrechten een schip op een Safe Haven (Bijlage B). Krijg je de extra hoofdactie van een aankomst, en mag het op elke Safe Haven? | Nee, neerzetten is geen aankomst; alleen op een Safe Haven binnen je Reach waar geen vloot van een ander ligt |

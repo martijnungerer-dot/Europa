@@ -57,7 +57,7 @@ test("§14 vervullen: alleen een toegelaten familie, betaald door de bank, alle 
   assert.equal(mis.incentives.length, 1);
   const pot = s.pot;
   let na = doe(beurtVan(s, HALDEN), { soort: "missie-links", speler: HALDEN });
-  assert.deepEqual([na.incentives.length, f(na, HALDEN).geld, na.pot], [0, 50 - 12 + 4 + 4, pot + 2]);
+  assert.deepEqual([na.incentives.length, f(na, HALDEN).geld, na.pot], [0, 50 - 7 + 4 + 4, pot + 2]);
   na = beurtVan(na, ORSINI);
   assert.equal(doe(na, plaats(LINKS), plaats(RECHTS)).incentives.length, 2, "een vervulde mag in dezelfde generatie opnieuw");
 });
@@ -72,7 +72,7 @@ test("§14 ultieme Incentive: 8 geld, vanaf I 4, naast de gewone, één keer per
   assert.deepEqual([f(s).geld, s.incentives[1]!.beloning], [40, "stap"]);
   const G = f(s, HALDEN).sporen.G;
   s = doe(beurtVan(s, HALDEN), { soort: "missie-links", speler: HALDEN });
-  assert.deepEqual([s.vraag!.speler, s.vraag!.opties, f(s, HALDEN).geld], [HALDEN, ["G", "T", "D", "I"], 38]);
+  assert.deepEqual([s.vraag!.speler, s.vraag!.opties, f(s, HALDEN).geld], [HALDEN, ["G", "T", "D", "I"], 43]);
   s = beurtVan(antwoord(s, "G"), ORSINI);
   assert.equal(f(s, HALDEN).sporen.G, G + 1);
   assert.match(reden(s, plaats(LINKS, true))!, /per generatie/);
