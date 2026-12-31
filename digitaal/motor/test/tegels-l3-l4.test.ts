@@ -126,7 +126,8 @@ test("De Grote Sluis: iedereen +1 snelheid, en je verplaatst een vloot los van s
   assert.equal(s.vraag!.opties.some((o) => typeof o === "object" && "vak" in o && o.vak === vak(2, 2)), true, "samen is dat één vloot van 2 schepen");
   assert.equal(s.vraag!.opties.length, 18);
   s = antwoord(s, { vak: vak(6, 1) });
-  assert.deepEqual([van(s, eigen)!.vak, s.beurt!.gridacties, s.vraag], [vak(6, 1), 1, null]);
+  assert.deepEqual([van(s, eigen)!.vak, s.beurt!.gridacties, s.vraag!.soort], [vak(6, 1), 1, "hemelbonus"]);
+  s = antwoord(s, s.vraag!.opties[1]!);
   // Halden komt met snelheid 2 vanuit de basis in laag 2.
   sporen(s, HALDEN, 3, 2);
   s.beurt = { speler: HALDEN, hoofdacties: 1, gridacties: 1, snelheid: 0, commando: false, klaar: [], laatsteTegel: null };

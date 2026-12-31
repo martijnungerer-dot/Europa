@@ -413,7 +413,7 @@ D ≥ 3</td>
 <td>T ≥ 9</td>
 <td>2 Geld</td>
 <td><p>Fabricator Unit</p>
-<p>Elke claim van je vloten in laag 3 levert de unieke actiebonus twee keer</p>
+<p>De onderste balk van een hemellichaam in laag 3 krijg je twee keer</p>
 <p><em>28 geld</em></p></td>
 <td>—</td>
 <td><p>Monopolie-positie</p>

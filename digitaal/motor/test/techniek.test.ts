@@ -121,7 +121,7 @@ test("§10 technische subacties: T2 één fiche, T5 één brede, T8 twee; gebrui
 
 test("§11 snelheid: upgrades geven +1 per level, voor elke beweging", () => {
   let s = tafel();
-  s.grid.fill({ kaart: null, gedraaid: false, bezetter: null, ingenomen: [], verkend: null, werk: null }, 3);
+  s.grid.fill({ kaart: null, gedraaid: false, bezetter: null, ingenomen: [], verkend: null, werk: null, gebruikt: [], balkOp: false }, 3);
   sporen(s, ORSINI, 3, 2);
   const a = vloot(s, ORSINI, null, "2-1");
   assert.match(reden(s, { soort: "beweeg", speler: ORSINI, vloot: a, doel: vak(3, 1) })!, /1 stap/);
@@ -160,7 +160,7 @@ test("Whisperdrive: één blokkade passeren", () => {
   const s = tafel();
   sporen(s, ORSINI, 3, 2);
   f(s).techniek = ["IN-interjovian-motion-systems-l1:upgrade"];
-  s.grid.fill({ kaart: null, gedraaid: false, bezetter: null, ingenomen: [], verkend: null, werk: null }, 0);
+  s.grid.fill({ kaart: null, gedraaid: false, bezetter: null, ingenomen: [], verkend: null, werk: null, gebruikt: [], balkOp: false }, 0);
   const a = vloot(s, ORSINI, vak(1, 1), "2-1");
   vloot(s, HALDEN, vak(2, 1), "2-1");
   vloot(s, HALDEN, vak(2, 2), "2-1");
@@ -192,7 +192,7 @@ function gevecht(aanval: string[], verdediging: string[], vooraf: (s: Staat, a: 
   const a = vloot(s, ORSINI, vak(1, 1), ...aanval);
   const v = vloot(s, HALDEN, vak(2, 1), ...verdediging);
   vooraf(s, a, v);
-  s.grid[vak(2, 1)] = { kaart: null, gedraaid: false, bezetter: null, ingenomen: [], verkend: null, werk: null };
+  s.grid[vak(2, 1)] = { kaart: null, gedraaid: false, bezetter: null, ingenomen: [], verkend: null, werk: null, gebruikt: [], balkOp: false };
   return { s: ga(s, a, vak(2, 1)), a, v };
 }
 const schade = (s: Staat) => Object.values((s.vraag!.opties[0] as { schade: Record<string, number> }).schade).reduce((x, y) => x + y, 0);
@@ -303,8 +303,8 @@ test("claims: Mijnbouwlaser, Industriële Extractie, Raffinage, Monopolie-positi
     "IN-extractieplatform-l1:upgrade", "IN-extractieplatform-l1:engine", "IN-raffinaderij-l2:engine",
     "IN-het-conglomeraat-l4:engine", "IN-het-conglomeraat-l4:upgrade",
   ] as const;
-  const laag2 = [...inhoud.hemellichamen.values()].find((h) => h.laag === 2 && h.links.length > 0 && h.open.length === 0)!.id;
-  const laag3 = [...inhoud.hemellichamen.values()].find((h) => h.bonus === "bod" || h.bonus === "gridactie")!.id;
+  const laag2 = "H2-01";
+  const laag3 = "H3-03";
   assert.deepEqual(winst(vak(2, 1), laag2, [laser, extractie, raffinage, monopolie]), [6, 1, 0]);
   assert.deepEqual(winst(vak(2, 1), laag2, [laser, extractie, raffinage, monopolie], ORSINI), [4, 0, 0], "bezet houden is geen claim");
   assert.deepEqual(winst(vak(4, 1), laag3, [raffinage, monopolie, fabricator]), [2, 0, 1]);
@@ -457,7 +457,8 @@ test("§9 Diepteboorstation: trek 2, kies 1, leg hem neer en zet er een schip ui
   assert.equal(s.grid[vak(3, 2)]!.kaart, "H2-02");
   const nieuw = s.vloten.find((v) => v.vak === vak(3, 2))!;
   assert.deepEqual([nieuw.schepen.map((x) => x.id), van(s, a)!.schepen.length], [[schip], 1]);
-  const na = statusfase(s);
+  assert.deepEqual([s.vraag!.soort, s.vraag!.speler], ["hemelbonus", ORSINI], "het schip komt er aan");
+  const na = statusfase(antwoord(s, "2 materialen"));
   assert.equal(na.vloten.filter((v) => v.eigenaar === ORSINI).length, 2, "de extra vloot mag blijven staan (§11)");
 });
 
@@ -492,15 +493,9 @@ test("Labowrak Praxidike: een L1-technologiefiche naar keuze op een eigen schip"
   const s = tafel();
   sporen(s, ORSINI, 3, 2);
   leg(s, vak(2, 1), "H2-13");
-  const a = vloot(s, ORSINI, vak(2, 1), "2-1");
-  s.pot = 80;
-  let na = s;
-  while (na.beurt) {
-    na.tijdlijn = [];
-    na = pas(na).staat;
-    while (na.vraag && na.vraag.soort !== "gratis-fiche") na = antwoord(na, na.vraag.opties[0]!);
-  }
-  assert.equal(na.vraag!.speler, ORSINI);
+  const a = vloot(s, ORSINI, 0, "2-1");
+  let na = antwoord(ga(s, a, vak(2, 1)), "1 L1-technologiefiche naar keuze uit de voorraad");
+  assert.deepEqual([na.vraag!.soort, na.vraag!.speler], ["gratis-fiche", ORSINI]);
   na = antwoord(na, na.vraag!.opties[0]!);
   assert.equal(inhoud.techniek.get(schipVan(na, a).fiche!)!.level, 1);
 });
