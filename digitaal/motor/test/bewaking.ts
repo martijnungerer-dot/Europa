@@ -74,7 +74,7 @@ function bewaakTechniek(s: Staat): void {
 
 export function bewaakt(s: Staat): void {
   bewaakTechniek(s);
-  assert.ok(s.pot >= 0);
+  assert.ok(s.pot >= 0 && s.potMaterialen >= 0);
   // Kiest iemand bij een verval, dan wordt de lijn pas daarna aangevuld (§5).
   const volgende = s.stappen.find((x) => x.doe === "lijn-aanvullen" || x.doe === "verval");
   assert.ok(s.lijn.length === 6 || (volgende?.doe === "lijn-aanvullen" && s.lijn.length === 5), "de lijn is vol");
@@ -123,6 +123,7 @@ export function vloten(van: number, tot: number): void {
           f.techniek.push("IN-engineering-bay-l1:upgrade");
         }
         s.pot = 300;
+        s.potMaterialen = 100;
         // In de helft van de partijen zijn twee hemellichamen in laag 2 al bezet en bewaakt, zodat er ook tegen verdedigingswerken gevochten wordt.
         const bewaakt = s.laagdecks["2"].filter((k) => inhoud.hemellichamen.get(k)!.soort === "hemellichaam").slice(0, 2 * (i % 2));
         bewaakt.forEach((k, j) => {
@@ -132,11 +133,13 @@ export function vloten(van: number, tot: number): void {
           Object.assign(s.grid[vak(2, 1 + 2 * j)]!, { bezetter, ingenomen: [bezetter], werk });
         });
         // Elke familie begint met een paar kaarten die je omdraait, zodat ook die vaak aan bod komen.
-        const kaarten = s.ontwikkelstapel.filter((k) => TAPKAARTEN.includes(k));
+        // In een op de vijf partijen ligt De Zwarte Kaper op de lijn in plaats van bij een familie, zodat hij ook vervalt en een piratenschip brengt.
+        const kaperOpLijn = (k: string) => i % 5 === 0 && k === "OK-de-zwarte-kaper";
+        const kaarten = s.ontwikkelstapel.filter((k) => TAPKAARTEN.includes(k) && !kaperOpLijn(k));
         s.ontwikkelstapel = s.ontwikkelstapel.filter((k) => !kaarten.includes(k));
         kaarten.forEach((k, j) => s.families[s.beurtvolgorde[(i + j) % s.beurtvolgorde.length]!]!.kaarten.push(k));
         // En de personages die op het bord blijven, vallen in de eerste ronden.
-        const liggers = s.ontwikkelstapel.filter((k) => LIGGERS.includes(k));
+        const liggers = s.ontwikkelstapel.filter((k) => LIGGERS.includes(k) || kaperOpLijn(k));
         s.ontwikkelstapel = s.ontwikkelstapel.filter((k) => !liggers.includes(k));
         liggers.forEach((k, j) => s.ontwikkelstapel.push(s.lijn.splice(5 - j, 1, k)[0]!));
       });

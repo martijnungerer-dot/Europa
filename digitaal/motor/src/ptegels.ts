@@ -103,7 +103,7 @@ export function weigerPTegel(tafel: Tafel, speler: string, tegel: string, gratis
   if (!isPTegel(tegel)) return "Deze tegel heeft geen actie";
   const opBord = tafel.staat.tegels.find((t) => t.id === tegel);
   if (!opBord) return "Deze tegel is niet in het spel";
-  const amara = weigerTegel(tafel, tegel);
+  const amara = weigerTegel(tafel, speler, tegel);
   if (amara) return amara;
   if (isDicht(tafel, tegel, tegel) && (gratis || !heropener(tafel, speler, tegel))) return "Deze tegel is deze biedfase al gebruikt";
   const prijs = kosten(tafel, tegel, gratis);

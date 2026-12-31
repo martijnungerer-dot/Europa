@@ -35,7 +35,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 
 | Onderdeel | Regels |
 |---|---|
-| Opzet voor 3 tot en met 5 families, beurtvolgorde kiezen met losse invloed in de vuist, 5 generaties van 5 rondes | §5, §6 |
+| Opzet voor 3 tot en met 5 families, beurtvolgorde kiezen met losse invloed in de vuist, 4 tot 6 generaties van 5 rondes, met de race tot 40 | §2, §5, §6 |
 | Bieden met geheime factie, rangorde, minimumbod voor plaats 2, beloningen en keuzes | §6, §7 |
 | Ontwikkelingslijn: kopen, afkopen, doorschuiven en vallen; het verval van 55 van de 56 personages, met het piratenschip van De Zwarte Kaper, ook wat pas later gebeurt of langs meer families gaat | §14, Bijlage C |
 | Personages die op het bord blijven liggen: Kaan, Mei, Amara, Noor en Livia, met de blokjes en de beloningen | §14 |
@@ -49,11 +49,11 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 | Alle 38 eventkaarten, met de veertien grote gebeurtenissen, ook als restkaart in stap 5 | §14 |
 | Missie links en rechts, barometer, alle 16 versnellers, en het resultaat van De Open Bouwplaats en De Nieuwe Vrijhaven | §8, Bijlage B |
 | Onderhoud en het hele Noodprotocol, met aanwijzen, beschermen en herstellen | §13 |
-| Tegels kopen in de statusfase, en bouwen met de pot door de winnaar van het Technisch Gilde | §5, §9 |
+| Tegels kopen in de statusfase, met VP op level 3 en 4, bouwen met de pot door de winnaar van het Technisch Gilde, en het generatieschip | §5, §9 |
 | Deep Space: grid van 18 vakjes, laagdecks, Reach, vlootlimiet, Scheepswerf, bewegen over hyperlanes, schepen achterlaten en oppikken, ontdekken en kaarten draaien, non-kaarten | §11 |
 | Technologiefiches gesloten bewaren op het familiebord en op een schip leggen; verdedigingswerken kopen, meenemen, plaatsen en ermee vechten | §9, §10, §11 |
 | Gevechten: schade verdelen, terugtrekken, cascade, doorbraak, herstel | §11 |
-| Claims, inname, bezetting en de bonussen van laag 3; het familiefiche; Safe Havens met extra hoofdactie, die blijven liggen, en de ruil die op elke Safe Haven mag | §11, §12 |
+| Een bonus kiezen bij aankomst (stap `hemelbonus`) of met de gridactie `activeer`, inname, VP voor bezit en de onderste balk van laag 3; het familiefiche; Safe Havens met extra hoofdactie, die blijven liggen, en de ruil die op elke Safe Haven mag | §11, §12 |
 | Prospecteerders (ability en Verkenningsmissie), Deep Space Integratie, startschip en snelheid van Huis Marek | §4, §7, §11 |
 | Wetten: een van drie kiezen uit de gesloten stapel, de wet op de tijdlijn, de gesloten stemming aan het einde van de ronde met VP en geld voor de pot, en het effect van alle 33 varianten; opnieuw stemmen en een wet weghalen; Juridisch Vetorecht, Agendazetter en het familiebord van Huis Sarra | §14, §19, Bijlage A en B |
 | Eindtelling en gelijkspel | §2 |
@@ -69,7 +69,7 @@ De motor doet nooit alsof: een kaart of versneller waarvan hij het effect niet k
 
 ## Vragen voor Martijn
 
-Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze; dat is geen besluit. Vraag 1, 2, 3, 4, 5, 8, 11, 13, 15, 23, 25, 26, 27, 31, 33, 36, 38, 39, 54, 61, 63, 66 t/m 70, 73, 75 t/m 77, 81 en 82 zijn beantwoord en staan nu in §5, §7, §8, §9, §11, §14, §19 en Bijlage A en C.
+Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze; dat is geen besluit. Vraag 1, 2, 3, 4, 5, 8, 11, 12, 13, 15, 23, 25, 26, 27, 31, 33, 36, 38, 39, 54, 61, 63, 66 t/m 70, 73, 75 t/m 77, 81 en 82 zijn beantwoord en staan nu in §5, §7, §8, §9, §11, §14, §19 en Bijlage A en C. Vraag 48 (Loodsen) is vervallen met het nieuwe effect van die versneller.
 
 | Nr. | Vraag | Voorlopig in de motor |
 |---|---|---|
@@ -77,7 +77,6 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 7 | Wat gebeurt er bij ruilen als de pot te weinig geld heeft (§12)? | Die ruil kan dan niet |
 | 9 | Welke koopvoorwaarde hebben de P-tegels? In `data/` staat alleen de voorwaarde om ze te gebruiken. | De gewone voorwaarde van het level (T ≥ 1 of T ≥ 3) |
 | 10 | Liggen de tegels die in dit spel te koop zijn vanaf het begin open (§9)? | Ja, geloot bij de opzet |
-| 12 | Telt een vloot die je net in de Dokring koopt als aangekomen, zodat zij daar kan claimen zonder te bewegen (§11)? | Ja |
 | 14 | Geeft terugtrekken naar een Safe Haven ook de extra hoofdactie (§11)? | Nee |
 | 16 | Hoeveel technologiefiches van elke soort zijn er (§10)? En mag een gekocht fiche op elk eigen schip, waar het ook ligt? | N − level, minstens 1, net als bij upgrades; ja, op elk schip. Een bewaard fiche alleen op een schip in de basis, de Dokring of op de Scheepswerf (§10) |
 | 17 | Geldt voor een aankoop op een tegel ook de D-voorwaarde van die tegel (§10)? | Nee, alleen de T-drempel van het level: 1, 3, 6 of 9 |
@@ -102,7 +101,6 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 45 | De Grote Sluis kan in één generatie twee keer worden gebruikt, bijvoorbeeld via de Getijdencentrale. Hebben alle vloten dan +2 snelheid? | Nee, het blijft +1; de verplaatsing krijg je wel twee keer |
 | 46 | Kan een tegel die je met Bouwploeg koopt dezelfde generatie al onderlopen (Bijlage B, §13)? | Ja; hij kost alleen nog geen onderhoud |
 | 47 | In de Greep van Jupiter beweegt een vloot buiten een beurt (§14). Geeft een Safe Haven dan een extra hoofdactie, en werkt Strategisch Commando? | Nee, allebei niet |
-| 48 | Loodsen geeft één vloot +1 snelheid (Bijlage B). Wie houdt de bonus als die vloot splitst of samengaat? | Bij splitsen het deel dat vertrekt; gaat de hele vloot op in een andere, dan houdt de samengevoegde vloot hem |
 | 49 | Heeft een piratenschip met Gemilitariseerde grens ook +1 aanval (§19)? | Ja; het kost alleen geen onderhoud |
 | 50 | Kan een variant zonder stemmen winnen door de stembonus op de kaart (§19)? | Ja |
 | 51 | Geldt Open protocollen (je T telt 1 hoger) ook voor technische subacties (§19)? | Nee, alleen voor het kopen van een upgrade, fiche of enginekaart |
@@ -115,11 +113,15 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 59 | Geeft Vuur tijdens de terugtocht schade door een schild of Verstevigde Romp heen (§14)? | Ja, die golden voor de ronde die voorbij is |
 | 60 | Werkt Publieke garantie ook als je een versneller koopt (§8, §14)? | Ja, dat is ook bijdragen |
 | 62 | Leg je een kaart klaar en gebruik je hem niet: ben je hem kwijt (§14)? | Nee, hij blijft in je hand |
-| 64 | Kost het materiaal van Handelskonvooi of Handelsdag je hoofdactie (§14)? | Nee |
+| 64 | Kost het materiaal van De Markt op het IJs of De Grote Veiling je hoofdactie (§14)? | Nee |
 | 65 | Een personage met een werkplaats komt later weer op de lijn, terwijl zijn werkplaats er nog ligt (Bijlage C). Is hij te koop? | Nee, alleen af te kopen |
 | 71 | Kosten de Koeriersdienst, de Vashti Fabriek en de Tinkerwerkplaats onderhoud, en kunnen ze onderlopen (§13, Bijlage C)? | Nee, allebei niet |
-| 72 | Mag Consul Baret een factie kiezen waar je niet op bood (Bijlage C)? | Ja; in generatie 5 doet hij niets meer |
+| 72 | Mag Consul Baret een factie kiezen waar je niet op bood (Bijlage C)? | Ja; in de laatste generatie doet hij niets meer |
 | 74 | Telt een tegel van Versnelde Bouw mee voor de 2 tegels per generatie (§7, §9)? | Ja, en hij betaalt gewoon onderhoud |
 | 78 | De tegel naast de Tinkerwerkplaats is verplaatst met Herstructurering (§7, Bijlage C). Schuift de prijs in de werkplaats mee? | Ja, het is dezelfde actie |
 | 79 | Kun je met Herstructurering ook een ondergelopen tegel verplaatsen (§7)? | Ja; hij blijft ondergelopen |
 | 80 | Vanaf wanneer werkt de ability van de Corporatie in de statusfase (§7)? | Vanaf het moment dat je haar wint, tot de beloningen van de volgende factieresolutie |
+| 83 | Je plaatst met Havenrechten een schip op een Safe Haven (Bijlage B). Krijg je de extra hoofdactie van een aankomst, en mag het op elke Safe Haven? | Nee, neerzetten is geen aankomst; alleen op een Safe Haven binnen je Reach waar geen vloot van een ander ligt |
+| 86 | Iemand haalt de 40 VP pas in de statusfase, bijvoorbeeld bij de missie (§2). Eindigt het spel dan al? | Ja, deze generatie is dan de laatste |
+| 87 | Je wint een Actie met een VP-haak, maar pas later in die statusfase blijkt het de laatste generatie (§2, §7). Krijg je de 1 VP? | Ja, altijd bij de eindtelling |
+| 88 | Twee families hebben evenveel VP bij het generatieschip (§9). Wie kiest eerst? | Wie eerder in de beurtvolgorde staat |

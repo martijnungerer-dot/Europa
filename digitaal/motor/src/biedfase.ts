@@ -1,15 +1,16 @@
 import { koopbareTegels, koopTussendoor, MAX_AANSCHAF, plekVrij } from "./aanschaf.ts";
 import { bezet, bordregel, heropener, isDicht, legBlokje, weigerBlokje, weigerTegel } from "./bordpersonages.ts";
 import { handelsvoorstellen, weigerHandel } from "./havenhandel.ts";
-import { bestemmingen, beweeg, plaatsWerk, reishulp, safeHavens, teVer, verbruikFiche, vertrekgroepen, viaVan, vlootsnelheid, weigerRoute, weigerWerk } from "./deepspace.ts";
+import { bestemmingen, beweeg, kiesBonus, plaatsWerk, reishulp, teVer, verbruikFiche, vertrekgroepen, viaVan, vlootsnelheid, vrijeBonussen, weigerRoute, weigerWerk } from "./deepspace.ts";
 import {
-  bereik, DOKRING, laagVan, magLos, maakSchip, maakVloot, MAX_SCHEPEN, reach, VAKKEN, vlotenVan, vlootlimiet, vlootVan, type Reishulp,
+  bereik, DOKRING, kaartOp, laagVan, magLos, maakSchip, maakVloot, MAX_SCHEPEN, reach, VAKKEN, vlotenVan, vlootlimiet, vlootVan, type Reishulp,
 } from "./grid.ts";
 import { incentivezetten, magOpenBieden, plaatsIncentive, vervul, weigerIncentive } from "./incentives.ts";
 import { afkoopkorting, betaalInvloed, gebruikAbility, gebruikKlaar, heeftAbility, kaartzetten, klaarliggend, speelKaart, weigerInvloed, weigerKaart } from "./invloedskaarten.ts";
-import { activeringsprijs, betaalActivering, draaiOm, koopeffect, tapbaar, verbruik, wachtend, WERKPLAATSNAAM } from "./personages.ts";
+import { activeringsprijs, betaalActivering, draaiOm, gratisTechniek, koopeffect, tapbaar, verbruik, wachtend, WERKPLAATSNAAM } from "./personages.ts";
 import { gebruikPTegel, isPTegel, weigerPTegel } from "./ptegels.ts";
-import type { Bod, Conversie, MogelijkeZet, Scheepstype, Schip, Tegelgebruik, Tussenstop, Tweelingplaats, Vloot, Werkplaats, Zet } from "./staat.ts";
+import type { Versnellerstap } from "./inhoud.ts";
+import type { Afhandeling, Bod, Conversie, MogelijkeZet, Scheepstype, Schip, StapVan, Tegelgebruik, Tussenstop, Tweelingplaats, Vloot, Werkplaats, Zet } from "./staat.ts";
 import { KORTING_VANAF, Regelfout, type Tafel } from "./tafel.ts";
 import { arbeid, beginHerstemming, herstembaar, kolonistprijs, missietoeslag, techniekprijs, tegelprijs, technischeT, wetNaActivering, wetNaBijdrage, wetNaTechniek } from "./wetten.ts";
 import { alleSchepen, eigenSchepen, ficheVan, legFiche, LEVELDREMPEL, som as voordeel, subactierecht, VERDEDIGINGSWERK, voorraad, type Techniek } from "./techniek.ts";
@@ -42,9 +43,10 @@ const lijnkorting = (tafel: Tafel, speler: string, kaart: string) => {
 export const RESERVEERKORTING = 2;
 const gereserveerd = (tafel: Tafel, speler: string, kaart: string) => tafel.familie(speler).reserveringen.includes(kaart);
 const isKolonist = (tafel: Tafel, kaart: string) => tafel.kaart(kaart).categorie === "Kolonisten";
-/** De prijs in geld, met wat de pot bij een Kolonist meebetaalt (§14, wet 9). */
-export function koopprijs(tafel: Tafel, speler: string, kaart: string): { prijs: number; uitPot: number } {
-  const prijs = tafel.kaart(kaart).prijs - (gereserveerd(tafel, speler, kaart) ? (tafel.familie(speler).reservekorting[kaart] ?? RESERVEERKORTING) : lijnkorting(tafel, speler, kaart));
+/** De prijs in geld, met wat de pot bij een Kolonist meebetaalt (§14, wet 9). `korting`: van een versneller, in plaats van die van de plek of de reservering. */
+export function koopprijs(tafel: Tafel, speler: string, kaart: string, korting?: number): { prijs: number; uitPot: number } {
+  const eigen = gereserveerd(tafel, speler, kaart) ? (tafel.familie(speler).reservekorting[kaart] ?? RESERVEERKORTING) : lijnkorting(tafel, speler, kaart);
+  const prijs = Math.max(0, tafel.kaart(kaart).prijs - (korting ?? eigen));
   return isKolonist(tafel, kaart) ? kolonistprijs(tafel, prijs) : { prijs, uitPot: 0 };
 }
 const afkoopprijs = (tafel: Tafel, speler: string, kaart: string) =>
@@ -60,6 +62,31 @@ export function voerKoopeffect(tafel: Tafel, speler: string, kaart: string): voi
   if (baten.length > 0) tafel.geef(speler, baten, naam);
   effect?.voer?.(tafel, speler);
   vervul(tafel, speler, { soort: "kaart", actie: "kopen", kaart });
+}
+
+/** De kaarten die deze familie met een versneller direct kan kopen, met deze korting; `vooraf` betaalt zij eerst (Bijlage B). */
+export const directTeKoop = (tafel: Tafel, speler: string, kaarten: string[], korting: number): string[] =>
+  kaarten.filter((kaart) => {
+    const { voorwaarde, opbrengst } = tafel.kaart(kaart);
+    const effect = koopeffect(tafel, kaart);
+    return (
+      !tafel.tekort(speler, voorwaarde, voordeel(tafel, speler, "voorwaardekorting")) &&
+      tafel.familie(speler).geld >= koopprijs(tafel, speler, kaart, korting).prijs &&
+      Boolean(opbrengst || effect) &&
+      !effect?.weiger?.(tafel, speler)
+    );
+  });
+
+/** Koopt een kaart van de lijn of van de stapel, zonder hoofdactie (Bijlage B). */
+export function koopDirect(tafel: Tafel, speler: string, kaart: string, korting: number): void {
+  const { prijs, uitPot } = koopprijs(tafel, speler, kaart, korting);
+  tafel.familie(speler).geld -= prijs;
+  tafel.staat.pot -= uitPot;
+  tafel.meld("koop", `${tafel.huis(speler)} koopt ${tafel.kaart(kaart).naam} voor ${prijs} geld`, speler);
+  const { lijn, ontwikkelstapel } = tafel.staat;
+  if (lijn.includes(kaart)) haalVanLijn(tafel, kaart);
+  else ontwikkelstapel.splice(ontwikkelstapel.indexOf(kaart), 1);
+  voerKoopeffect(tafel, speler, kaart);
 }
 
 export function haalVanLijn(tafel: Tafel, kaart: string): void {
@@ -78,15 +105,20 @@ export function vpOpPositie(tafel: Tafel, positie: number): number {
   return vpPerPositie[Math.min(positie, vpPerPositie.length - 1)]!;
 }
 
+export function prijsOpPositie(tafel: Tafel, positie: number): number {
+  const { prijsPerPositie } = missieVan(tafel);
+  return prijsPerPositie[Math.min(positie, prijsPerPositie.length - 1)]!;
+}
+
 /** N − 1 vakjes; de drempel is de som van alle linkerposities (§8). */
 export function barometerdrempel(tafel: Tafel): number {
   const vakjes = tafel.staat.beurtvolgorde.length - 1;
-  return [...Array(vakjes).keys()].reduce((som, i) => som + vpOpPositie(tafel, i) * missieVan(tafel).prijsPerVp, 0);
+  return [...Array(vakjes).keys()].reduce((som, i) => som + prijsOpPositie(tafel, i), 0);
 }
 
 /** Wat de volgende bijdrage links kost; met Dubbele bijdrage zijn het er twee na elkaar. */
 const bijdragen = (tafel: Tafel, speler: string): number[] =>
-  Array.from({ length: klaarliggend(tafel, speler, DUBBEL) ? 2 : 1 }, (_, i) => vpOpPositie(tafel, tafel.staat.missie.links.length + i) * missieVan(tafel).prijsPerVp);
+  Array.from({ length: klaarliggend(tafel, speler, DUBBEL) ? 2 : 1 }, (_, i) => prijsOpPositie(tafel, tafel.staat.missie.links.length + i));
 
 const DUBBEL = "IE-dubbele-bijdrage";
 /** Publieke garantie schuift de barometer verder zonder dat het geld kost (§14). */
@@ -99,9 +131,107 @@ const weigerMaximum = (tafel: Tafel, speler: string) =>
   MAX_AANSCHAF + tafel.familie(speler).extraAanschaf <= 0 ? `Je kocht deze generatie al ${MAX_AANSCHAF} tegels` : null;
 
 /** Bouwploeg telt mee voor de tegels die je per generatie mag kopen (Bijlage B). */
-function weigerBouwploeg(tafel: Tafel, speler: string, prijs: number): string | null {
-  return weigerMaximum(tafel, speler) ?? (koopbareTegels(tafel, speler, prijs).length > 0 ? null : "Er is geen tegel die je daarna nog kunt kopen");
+function weigerBouwploeg(tafel: Tafel, speler: string): string | null {
+  return weigerMaximum(tafel, speler) ?? (koopbareTegels(tafel, speler).length > 0 ? null : "Er is geen tegel die je daarna nog kunt kopen");
 }
+
+const HEADHUNTERKORTING = 4;
+const VLAM = "Door de Zonnevlam krijg je geen gridactie";
+const zonnevlam = (tafel: Tafel) => tafel.staat.zonnevlam === "nu";
+/** De laagdecks binnen je Reach waar nog kaarten in zitten. */
+const gridlagen = (tafel: Tafel, speler: string) => ([2, 3] as const).filter((laag) => laag <= reach(tafel, speler) && tafel.staat.laagdecks[laag].length > 0);
+/** De P-tegels die nog open zijn en die deze familie nu zonder P kan gebruiken (Bijlage B). */
+const vrijePTegels = (tafel: Tafel, speler: string) =>
+  tafel.staat.tegels.map((t) => t.id).filter((id) => (tafel.tegel(id).activering?.P ?? 0) > 0 && !isDicht(tafel, id, id) && tegelzetten(tafel, speler, id, true).some((zet) => zet.soort === "p-tegel"));
+
+/** Rekent uit wat er kan als deze familie dit bedrag al heeft betaald. */
+function naUitgave<T>(tafel: Tafel, speler: string, bedrag: number, reken: () => T): T {
+  const familie = tafel.familie(speler);
+  familie.geld -= bedrag;
+  try {
+    return reken();
+  } finally {
+    familie.geld += bedrag;
+  }
+}
+
+/** Een versneller die nu niets kan opleveren, is niet te koop (Bijlage B). */
+const VERSNELLEREIS: Partial<Record<Versnellerstap, (tafel: Tafel, speler: string) => string | null>> = {
+  bouwploeg: weigerBouwploeg,
+  headhunter: (tafel, speler) => (directTeKoop(tafel, speler, tafel.staat.lijn, HEADHUNTERKORTING).length > 0 ? null : "Er ligt geen kaart op de lijn die je daarna nog kunt kopen"),
+  enginekaart: (tafel, speler) => (gratisTechniek(tafel, speler, "engine", 1).length > 0 ? null : "Je hebt alle enginekaarten van level 1 al"),
+  upgrade: (tafel, speler) => (gratisTechniek(tafel, speler, "upgrade", 1).length > 0 ? null : "Je hebt alle upgrades van level 1 al"),
+  loodsen: (tafel, speler) => (zonnevlam(tafel) && gridlagen(tafel, speler).length === 0 ? `Er is geen laagdeck binnen je Reach. ${VLAM}` : null),
+  agendazetter: (tafel) => (herstembaar(tafel).length > 0 ? null : "Er is geen geldende wet waarover de tafel deze generatie nog opnieuw kan stemmen"),
+  leerwerkplaats: (tafel, speler) => (vrijePTegels(tafel, speler).length > 0 ? null : "Er is geen vrije P-tegel die je daarna nog kunt gebruiken"),
+};
+
+/** Eén gridactie extra in deze beurt; tijdens de Zonnevlam kan niemand iets op het grid doen. */
+function extraGridactie(tafel: Tafel, speler: string, bron: string): void {
+  if (zonnevlam(tafel)) return tafel.meld("missie", VLAM, speler);
+  tafel.staat.beurt!.gridacties += 1;
+  tafel.meld("missie", `${tafel.huis(speler)} heeft deze beurt 1 extra gridactie door ${bron}`, speler);
+}
+
+type Versnellervraag = "headhunter" | "talentscout" | "leerwerkplaats" | "gridkaarten";
+/** Wat een versneller in gang zet die niet als opbrengst te lezen is (Bijlage B). */
+function startVersneller(tafel: Tafel, speler: string, stap: Versnellerstap, naam: string): void {
+  if (stap === "enginekaart") return tafel.eerst({ doe: "gratis-techniek", speler, soort: "engine", level: 1 });
+  if (stap === "upgrade") return tafel.eerst({ doe: "gratis-techniek", speler, soort: "upgrade", level: 1 });
+  if (stap === "havenrechten" || stap === "loodsen") {
+    extraGridactie(tafel, speler, naam);
+    return tafel.eerst(stap === "loodsen" ? { doe: "gridkaarten", speler } : { doe: "schip", speler, waarden: "2-3", haven: true });
+  }
+  tafel.eerst({ doe: stap, speler });
+}
+
+const GRIDKAARTEN = 2;
+const SCOUTKAARTEN = 3;
+const SCOUTKORTING = 2;
+const NIET = "niet";
+export const VERSNELLERSTAPPEN: { [D in Versnellervraag]: Afhandeling<StapVan<D>> } = {
+  headhunter: {
+    voer: (tafel, { speler }) => ({ speler, tekst: "Welke kaart van de lijn koop je met Headhunter?", opties: directTeKoop(tafel, speler, tafel.staat.lijn, HEADHUNTERKORTING) }),
+    antwoord: (tafel, { speler }, keuze) => koopDirect(tafel, speler, keuze as string, HEADHUNTERKORTING),
+  },
+  /** Wat de familie niet koopt, blijft in dezelfde volgorde op de stapel. */
+  talentscout: {
+    voer(tafel, { speler }) {
+      const s = tafel.staat;
+      if (s.ontwikkelstapel.length < SCOUTKAARTEN) s.ontwikkelstapel.push(...tafel.schud(s.aflegstapel.splice(0)));
+      const boven = s.ontwikkelstapel.slice(0, SCOUTKAARTEN);
+      tafel.onthuld = true;
+      tafel.fluister("verkenning", `Bovenop de ontwikkelingsstapel liggen, in deze volgorde: ${boven.map((k) => tafel.kaart(k).naam).join(", ")}`, speler);
+      const opties = directTeKoop(tafel, speler, boven, SCOUTKORTING);
+      if (opties.length > 0) return { speler, tekst: "Welke kaart koop je met Talentscout?", opties: [NIET, ...opties], geheim: true };
+    },
+    antwoord(tafel, { speler }, keuze) {
+      if (keuze !== NIET) koopDirect(tafel, speler, keuze as string, SCOUTKORTING);
+    },
+  },
+  leerwerkplaats: {
+    voer: (tafel, { speler }) => ({ speler, tekst: "Welke P-tegel gebruik je met de Leerwerkplaats?", opties: vrijePTegels(tafel, speler) }),
+    antwoord(tafel, { speler }, keuze) {
+      const tegel = keuze as string;
+      gebruikTegel(tafel, tegel, tegelzetten(tafel, speler, tegel, true).find((zet) => zet.soort === "p-tegel")!, true);
+    },
+  },
+  gridkaarten: {
+    voer(tafel, { speler }) {
+      const lagen = gridlagen(tafel, speler);
+      if (lagen.length > 0) return { speler, tekst: "Uit welke laag neem je gridkaarten in je hand?", opties: lagen.map((laag) => ({ laag })) };
+      tafel.meld("verkenning", `Er is geen laagdeck binnen de Reach van ${tafel.huis(speler)}`, speler);
+    },
+    antwoord(tafel, { speler }, keuze) {
+      const { laag } = keuze as { laag: 2 | 3 };
+      const kaarten = tafel.staat.laagdecks[laag].splice(0, GRIDKAARTEN);
+      tafel.onthuld = true;
+      tafel.familie(speler).verkenning.push(...kaarten.map((kaart) => ({ kaart, laag, vp: false })));
+      tafel.meld("verkenning", `${tafel.huis(speler)} neemt ${kaarten.length} kaarten uit het deck van laag ${laag} in de hand`, speler);
+      tafel.fluister("verkenning", `Je houdt in je hand: ${kaarten.map((k) => tafel.inhoud.hemellichamen.get(k)!.naam).join(" en ")}`, speler);
+    },
+  },
+};
 
 function betaalMissie(tafel: Tafel, speler: string, bedrag: number): void {
   tafel.familie(speler).geld -= bedrag;
@@ -461,9 +591,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       if (!keuze) return "Onbekende versneller";
       return (
         genoeg(tafel.familie(speler).geld, keuze.prijs, "geld") ??
-        (keuze.stap === "bouwploeg" ? weigerBouwploeg(tafel, speler, keuze.prijs) : null) ??
-        (keuze.stap === "havenrechten" && safeHavens(tafel).length === 0 ? "Er ligt geen Safe Haven op het grid" : null) ??
-        (keuze.stap === "loodsen" && vlotenVan(tafel, speler).length === 0 ? "Je hebt geen vloot" : null) ??
+        (keuze.stap ? naUitgave(tafel, speler, keuze.prijs, () => VERSNELLEREIS[keuze.stap!]?.(tafel, speler) ?? null) : null) ??
         (keuze.opbrengst || keuze.stap ? null : "De motor kan het effect van deze versneller nog niet uitvoeren")
       );
     },
@@ -474,7 +602,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       tafel.meld("missie", `${tafel.huis(speler)} betaalt ${prijs} geld voor ${naam}`, speler);
       wetNaBijdrage(tafel, speler, "rechts");
       geefGarantie(tafel, speler);
-      if (stap) tafel.eerst({ doe: stap, speler });
+      if (stap) startVersneller(tafel, speler, stap, naam);
       else tafel.geef(speler, opbrengst!, naam);
       vervul(tafel, speler, { soort: "missie", kant: "rechts" });
     },
@@ -580,14 +708,14 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     },
   },
 
-  /** Handelskonvooi en Handelsdag. TESTAANNAME: dit kost geen hoofdactie (README, vraag 64). */
+  /** De Markt op het IJs en De Grote Veiling. TESTAANNAME: dit kost geen hoofdactie (README, vraag 64). */
   markt: {
     paragraaf: "§14",
     kost: () => null,
     kandidaten: (tafel, speler) => (tafel.staat.markt?.ronde === tafel.staat.ronde ? [{ soort: "markt", speler }] : []),
     weiger(tafel, { speler }) {
       const { markt, ronde } = tafel.staat;
-      if (markt?.ronde !== ronde) return "Er is deze ronde geen Handelskonvooi of Handelsdag";
+      if (markt?.ronde !== ronde) return "Er geldt deze ronde geen De Markt op het IJs of De Grote Veiling";
       return markt.open.includes(speler) ? genoeg(tafel.familie(speler).geld, MARKTPRIJS, "geld") : "Dit mag één keer";
     },
     voer(tafel, { speler }) {
@@ -807,7 +935,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       const familie = tafel.familie(speler);
       const tegel = tafel.staat.tegels.find((t) => t.id === techniek.tegel);
       if (!tegel) return "Deze tegel is niet in het spel";
-      const dicht = weigerTegel(tafel, tegel.id);
+      const dicht = weigerTegel(tafel, speler, tegel.id);
       if (dicht) return dicht;
       // TESTAANNAME: voor een aankoop telt alleen de T-drempel van het level (README, vraag 17).
       const tekort = tafel.tekort(speler, { T: LEVELDREMPEL[techniek.level - 1]! - technischeT(tafel) }, techniek.soort === "fiche" ? voordeel(tafel, speler, "voorwaardekorting") : 0);
@@ -895,6 +1023,18 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     },
   },
 
+  activeer: {
+    paragraaf: "§11",
+    kost: () => "gridactie",
+    kandidaten: (tafel, speler) =>
+      vlotenVan(tafel, speler).flatMap(({ vak }) => (vak !== null && laagVan(vak) > 1 && kaartOp(tafel, vak)?.soort === "hemellichaam" ? [{ soort: "activeer", speler, vak }] : [])),
+    weiger(tafel, { speler, vak }) {
+      if (!vlotenVan(tafel, speler).some((v) => v.vak === vak)) return "Je hebt hier geen schip";
+      if (laagVan(vak) === 1) return "In de Dokring kun je niet activeren; je krijgt er alleen een bonus als je aankomt";
+      return vrijeBonussen(tafel, vak).length > 0 ? null : "Op dit hemellichaam is geen bonus meer over";
+    },
+    voer: (tafel, { speler, vak }) => kiesBonus(tafel, speler, vak),
+  },
   beweeg: {
     paragraaf: "§11",
     kost: ({ fiches }, tafel) => (fiches && alleSchepen(tafel.staat).some((x) => fiches.includes(x.id) && ficheVan(tafel, x)?.actie === "stuwers") ? null : "gridactie"),
@@ -1056,7 +1196,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       const familie = tafel.familie(speler);
       const inFabriek = tafel.werkplaats?.soort === "vashti-fabriek";
       if (!inFabriek && !tafel.staat.tegels.some((t) => t.id === WERF && t.actief)) return "De Scheepswerf is ondergelopen";
-      const amara = inFabriek ? null : weigerTegel(tafel, WERF);
+      const amara = inFabriek ? null : weigerTegel(tafel, speler, WERF);
       if (amara) return amara;
       if (inFabriek && (terug.length > 0 || werken > 0)) return "In de Vashti Fabriek koop je alleen schepen";
       if (!Array.isArray(koop) || !Array.isArray(terug) || !Number.isInteger(werken) || werken < 0) return "Onbekende aankoop";

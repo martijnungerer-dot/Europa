@@ -20,6 +20,7 @@ const TIJDLIJN = [
   [1, 3, 1],
   [0, 3, 2],
   [0, 1, 4],
+  [0, 1, 4],
 ];
 /** Hetzelfde als er een wet op de tijdlijn ligt: die neemt de plaats van één eventkaart in (§14). Generatie 1 heeft geen wet. */
 const TIJDLIJN_MET_WET = [
@@ -27,6 +28,7 @@ const TIJDLIJN_MET_WET = [
   [2, 2, 0],
   [0, 3, 1],
   [0, 2, 2],
+  [0, 0, 4],
   [0, 0, 4],
 ];
 /** Hieruit kiest elke familie er 2 (§14). */
@@ -67,7 +69,6 @@ export function nieuweFamilie(id: string): Familie {
     publiekeWerken: false,
     arbeid: false,
     veto: false,
-    stembonus: 0,
     techniek: [],
     subacties: 0,
     reserveringen: [],
@@ -146,10 +147,10 @@ export function zetOp(inhoud: Inhoud, opties: Spelopties): Tafel {
     stappen: [],
     families: Object.fromEntries(families.map((id) => [id, nieuweFamilie(id)])),
     pot: 0,
+    potMaterialen: 0,
     onderhoudsverlaging: 0,
     populatieGratis: false,
     snelheid: 0,
-    havenrechten: [],
     wetten: { stapel: [], stemming: null, aangenomen: [], herstemmingen: [], herstemd: [] },
     kolonisten: 0,
     zonnevlam: null,
@@ -166,11 +167,14 @@ export function zetOp(inhoud: Inhoud, opties: Spelopties): Tafel {
     missiestapel: [],
     tegels: ANKERS.map((id) => ({ id, actief: true })),
     aanbod: [],
+    generatieschip: [],
     beschermd: [],
     bezet: {},
     opBord: [],
     werkplaatsen: [],
     brownout: [],
+    tol: null,
+    exclusief: null,
     markt: null,
     verkocht: {},
     incentives: [],

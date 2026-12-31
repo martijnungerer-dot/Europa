@@ -16,15 +16,15 @@ GEWIJZIGD — Elk G-ontwikkelingstoken verhoogt het spoor één stap. Inkomen wo
 
 G6 aan het einde van generatie 3 is een moeilijk maar realistisch doel: inkomen 12 is dan inzetbaar in generatie 4 en 5. G9 geeft maximaal 18 (2 × 9). De top vlakt af met stappen van 2. Geld geeft geen extra hoofdacties en omzeilt de limiet van twee persoonlijke infrastructuuraankopen niet.
 
-**Hemellichaam-opbrengsten (ordegrootte, bij inname; GEWIJZIGD 20-12-2026: hemellichamen blijven liggen en geven daarna een bezettingsopbrengst, §11)**
+**Hemellichaam-opbrengsten (ordegrootte, per gekozen bonus; GEWIJZIGD 31-12-2026, Martijn via chat: je kiest één bonus bij aankomst en bezit geeft VP in plaats van geld, §11)**
 
 | **Laag**   | **Opbrengst speler** | **Extra**                                   |
 |------------|----------------------|---------------------------------------------|
 | **Laag 1** | ≈ 3–4 geldwaarde     | —                                           |
-| **Laag 2** | ≈ 6–8 geldwaarde     | +2 geld naar de pot; daarna 2 geld per generatie bezetting |
-| **Laag 3** | ≈ 10–14 geldwaarde   | +2 geld naar de pot, plus unieke actiebonus; daarna 4 geld per generatie bezetting |
+| **Laag 2** | ≈ 4–6 geldwaarde per bonus | bij inname 2 geld of 1 materiaal naar de pot; daarna 1 tot 3 VP per generatie bezit |
+| **Laag 3** | ≈ 5–6 geldwaarde per bonus | bij inname 2 geld of 1 materiaal naar de pot (Megaclite 2 materialen); één keer per spel de onderste balk; daarna 1 tot 3 VP per generatie bezit |
 
-Een goedkoop schip (4 geldwaarde, §11) verdient zich daarmee terug in één claim in de Dokring; een claim in laag 2 blijft winst, ook als je een goedkoop schip verliest (GEWIJZIGD 2-11-2026; oud: één schip van 8 geldwaarde in 2–3 laag-1-claims); laag 3 is de enige plek waar Deep Space écht rijk maakt.
+Een goedkoop schip (4 geldwaarde, §11) verdient zich daarmee terug in één of twee bonussen in de Dokring, en in één bonus in laag 2. Laag 3 geeft per bonus iets meer, en vooral de VP en de onderste balk (GEWIJZIGD 31-12-2026).
 
 **Prijsreferentie**
 
@@ -39,7 +39,7 @@ Een goedkoop schip (4 geldwaarde, §11) verdient zich daarmee terug in één cla
 | **Schip 2-2**                          | 4 geld + 1 materiaal  | 6              |
 | **Verdedigingswerk 1-3** (NIEUW 28-12-2026) | 1 geld + 1 materiaal | 3 |
 | **Ontwikkelingskaart**                 | 3–10 geld             | 3–10           |
-| **Missiebijdrage links (1e/2e/3e)**    | 12 / 8 / 4 geld       | 4 geld per VP  |
+| **Missiebijdrage links (1e/2e/3e)**    | 7 / 4 / 2 geld        | 4 / 2 / 1 VP (GEWIJZIGD 31-12-2026) |
 | **Populatie (referentiewaarde)**       | —                     | 9              |
 | **1 VP (zuivere ankerwaarde)**         | —                     | 9              |
 
@@ -48,18 +48,18 @@ Historische routebudgetten — alleen vergelijkingsbron, niet gevalideerd voor v
 | **Route**                                                | **Gen 1** | **Gen 2** | **Gen 3** | **Motor**                                                                                                           |
 |----------------------------------------------------------|-----------|-----------|-----------|---------------------------------------------------------------------------------------------------------------------|
 | **Econoom (geldspoor, Corporatie, economische kaarten)** | 22        | ±16       | ±22       | Spoor naar 5–6 tokens → 9–12 inkomen per statusfase; vanaf gen 3 stabiel rijk                                       |
-| **Expansionist (schepen, claims)**                       | 22        | ±13       | ±16       | Gen 1–2 is een bewust investeringsdal; vanaf Reach 2 kantelt het: 2 schepen × laag-2-claims = 12–16 per generatie   |
+| **Expansionist (schepen, claims)**                       | 22        | ±13       | ±16       | Gen 1–2 is een bewust investeringsdal; vanaf Reach 2 kantelt het: 2 schepen × laag-2-bonussen = 8–12 per generatie, plus een bonus per activering   |
 | **Institutionalist (missie links, facties)**             | 22        | ±7        | ±8        | Geen geldmotor — de motor is legitimiteit (§8): structurele invloed, stemmingsdominantie en exclusieve kaarttoegang |
 
 Eerdere modelbevindingen — opnieuw toetsen
 
 - De oude Institutionalist-begroting gebruikte legitimiteit als hoofdopbrengst. Het nieuwe I-incentivesysteem is hierin nog niet geprijsd; gebruik deze routebudgetten niet als bewijs dat I, G en D nu in balans zijn.
 
-- **De top van de markt is verlaagd naar 20 / 28** (was 24 / 32), zodat L3/L4-upgrades en -engines binnen vijf generaties realistisch bereikbaar zijn voor een sterke econoom — elitair, niet onhaalbaar.
+- **De top van de markt is verlaagd naar 20 / 28** (was 24 / 32), zodat L3/L4-upgrades en -engines binnen vier tot zes generaties realistisch bereikbaar zijn voor een sterke econoom — elitair, niet onhaalbaar.
 
 - **Het Deep Space-investeringsdal (gen 1–2) is bedoeld ontwerp:** twee generaties bouwen, daarna het hoogste variabele inkomen van het spel.
 
-- **Eventdeck-specificatie:** start ±13–15 geld per generatie (80–90% van 16 geld onderhoud), meegroeiend met elke gekochte tegel (§14). TESTBASELINE (15-12-2026): drie fasedecks, ±14 in generatie 1 oplopend tot ±23 in generatie 5.
+- **Eventdeck-specificatie:** start ±13–15 geld per generatie (80–90% van 16 geld onderhoud), meegroeiend met elke gekochte tegel (§14). TESTBASELINE (15-12-2026): drie fasedecks, ±14 in generatie 1 oplopend tot ±23 in generatie 5 en 6.
 
 **Dekkingsrekensom (4 spelers, eerste generatie)**
 

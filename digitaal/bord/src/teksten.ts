@@ -3,11 +3,15 @@ import { BELONINGEN, weggeefbaar } from "../../motor/src/facties.ts";
 import { laagVan } from "../../motor/src/grid.ts";
 import { GELD_PER_INVLOED, isKlaarlegger } from "../../motor/src/invloedskaarten.ts";
 import type { Conversie, Familie, Gebeurtenis, Handelswaar, Incentive, Incentivedoel, Keuze, Schip, Staat, Tegelgebruik, Tussenstop, Vloot, Werkplaats, Zet } from "../../motor/src/index.ts";
-import type { Inhoud } from "../../motor/src/inhoud.ts";
+import type { Inhoud, Potdeel } from "../../motor/src/inhoud.ts";
+import { isLaatsteGeneratie, RACEDOEL } from "../../motor/src/tafel.ts";
 import { isWet, WETTEN, wetkaart } from "../../motor/src/wetkaarten.ts";
 
 /** Wat het scherm nodig heeft van de staat om namen te maken; ook het zicht van één speler past. */
 export type Stand = Pick<Staat, "vloten" | "grid" | "incentives" | "missie" | "beurt" | "vraag"> & { wetten: Pick<Staat["wetten"], "stemming" | "aangenomen"> } & Partial<Pick<Staat, "tegels">> & { families: Record<string, Pick<Familie, "werf">> };
+
+/** Kort voor de tijdlijn en de pot: "3", "2M" of "1 · 1M". */
+export const kortPotdeel = ({ geld, materialen }: Potdeel) => (materialen === 0 ? `${geld}` : geld === 0 ? `${materialen}M` : `${geld} · ${materialen}M`);
 
 export const SPOORNAAM = { G: "Geld", T: "Technologie", D: "Deep Space", I: "Invloed" } as const;
 const SPOORZIN = { G: "Geldspoor", T: "Technologiespoor", D: "Deep Space-spoor", I: "Invloedspoor" } as const;
@@ -223,6 +227,8 @@ export function zettekst(inhoud: Inhoud, stand: Stand, zet: Zet): string {
       return `Herstel ${tegelnaam(inhoud, zet.tegel, stand)}`;
     case "legitimiteit-omzetten":
       return "Zet legitimiteit om";
+    case "activeer":
+      return `Kies nog een bonus op ${plaatsnaam(inhoud, stand, zet.vak)}`;
     case "beweeg": {
       const fiches = (zet.fiches ?? []).map((id) => {
         const gevonden = schipVan(stand, id)!;
@@ -241,7 +247,7 @@ export function zettekst(inhoud: Inhoud, stand: Stand, zet: Zet): string {
     case "speculeer":
       return `Marktspeculant: verkoop ${zet.aantal} ${zet.aantal === 1 ? "materiaal" : "materialen"} aan de pot voor ${zet.aantal * SPECULATIEPRIJS} geld`;
     case "handel":
-      return `Stel ${huis(inhoud, zet.met)} een ruil voor: ${waartekst(inhoud, stand, zet.geef)} voor ${waartekst(inhoud, stand, zet.krijg) || (zet.geef.fiche ? "een technologiefiche dat de ander kiest" : "een invloedskaart die de ander kiest")}${zet.geef.fiche && inhoud.techniek.has(zet.geef.fiche) && zet.krijg.geld ? " en een technologiefiche dat de ander kiest" : ""}`;
+      return `Stel ${huis(inhoud, zet.met)} op ${plaatsnaam(inhoud, stand, zet.vak)} een ruil voor: ${waartekst(inhoud, stand, zet.geef)} voor ${waartekst(inhoud, stand, zet.krijg) || (zet.geef.fiche ? "een technologiefiche dat de ander kiest" : "een invloedskaart die de ander kiest")}${zet.geef.fiche && inhoud.techniek.has(zet.geef.fiche) && zet.krijg.geld ? " en een technologiefiche dat de ander kiest" : ""}`;
     case "markt":
       return `Koop 1 materiaal van de pot voor ${MARKTPRIJS} geld, omdat het marktdag is`;
     case "gilde-herstel":
@@ -340,6 +346,8 @@ function woordkeuze(inhoud: Inhoud, stand: Stand, keuze: string): string {
     inhoud.families.find((f) => f.id === keuze)?.naam ??
     WETTEN.find((w) => w.id === keuze)?.naam;
   if (naam) return naam;
+  const deel = inhoud.generatieschip.get(keuze);
+  if (deel) return deel.naam;
   if (inhoud.invloedskaarten.has(keuze)) return invloedskaartnaam(inhoud, keuze);
   if (inhoud.techniek.has(keuze)) return techniektekst(inhoud, keuze);
   if (stand.vloten.some((v) => v.id === keuze)) return vlootnaam(inhoud, stand, keuze);
@@ -352,6 +360,10 @@ function woordkeuze(inhoud: Inhoud, stand: Stand, keuze: string): string {
 
 export const doelplek = (doel: Incentivedoel): string =>
   doel.soort === "tegel" ? doel.tegel : doel.soort === "kaart" ? doel.kaart : doel.soort === "missie" ? "missie" : doel.soort === "factie" ? doel.factie : `vak:${doel.vak}`;
+
+/** Hoe ver de race naar het einde is (§2). */
+export const racetekst = (staat: Pick<Staat, "generatie" | "families">): string =>
+  isLaatsteGeneratie(staat) ? "Laatste generatie" : `Race ${Math.max(...Object.values(staat.families).map((f) => f.vp))}/${RACEDOEL} VP`;
 
 /** Op welke onderdelen van het bord deze zet te vinden is. */
 export function plekken(inhoud: Inhoud, zet: Zet): string[] {
@@ -383,6 +395,7 @@ export function plekken(inhoud: Inhoud, zet: Zet): string[] {
     case "markt":
       return ["pot"];
     case "handel":
+    case "activeer":
       return [`vak:${zet.vak}`];
     case "koeriersdienst":
       return ["werkplaats:koeriersdienst"];

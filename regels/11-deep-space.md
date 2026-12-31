@@ -2,7 +2,7 @@
 
 **GEWIJZIGD (31-10 t/m 9-11-2026):** *Deze paragraaf is herschreven voor de nieuwe beurtstructuur en het systeem van vloten (voorstel en onderbouwing: `ontwerp/voorstel-beurtstructuur-en-vloten.md` en `ontwerp/aanpassingen-kaarten-vloten.md`). Vervallen zijn: schepen met slagkracht 3 en hits, de vlootcapaciteit van 1–5 schepen op het D-spoor, Reach via D alleen, Movement 2 per schip, bewegen als hoofdactie, het vrije combatvenster en het verdwijnen van hemellichamen in laag 1. In de plaats komen: de Dokring, schepen met aanval en verdediging, vloten van maximaal 3 schepen, het aantal vloten via I + D, snelheid per vloot, de gridactie, het nieuwe gevecht en de Safe Haven.*
 
-Deep Space combineert drie strategische lagen: **vlootbeheer** (hoeveel vloten en welke schepen), **routing via hyperlanes** (waar kun je langs) en **Reach** (in welke laag je mag komen). Alle vloten staan **open zichtbaar** op het bord. Gevechten worden direct in de biedfase afgehandeld; hemellichamen keren uit in de statusfase, aan wie ze bezet houdt.
+Deep Space combineert drie strategische lagen: **vlootbeheer** (hoeveel vloten en welke schepen), **routing via hyperlanes** (waar kun je langs) en **Reach** (in welke laag je mag komen). Alle vloten staan **open zichtbaar** op het bord. Gevechten worden direct in de biedfase afgehandeld; een hemellichaam geeft een bonus zodra je er aankomt, en in de statusfase VP aan wie het bezet houdt.
 
 ## Het grid
 
@@ -12,7 +12,7 @@ Het grid is **drie vakjes breed en zes rijen diep**. De drie **lagen** liggen bo
 
 | **Laag** | **Rijen × vakjes** | **Hemellichamen** | **Karakter** |
 |---|---|---|---|
-| **Laag 1 — De Dokring** | 1 × 3 = 3 | 3, gelegd bij de opzet; ze blijven het hele spel liggen | Neutraal: geen gevechten, geen blokkades. Vloten van alle spelers mogen samen op één vak staan. Claims zijn exclusief: wie het eerst aankomt, claimt. |
+| **Laag 1 — De Dokring** | 1 × 3 = 3 | 3, gelegd bij de opzet; ze blijven het hele spel liggen | Neutraal: geen gevechten, geen blokkades. Vloten van alle spelers mogen samen op één vak staan. Wie in een generatie het eerst aankomt, krijgt de bonus. |
 | **Laag 2 — Strategische Zone** | 2 × 3 = 6 | max N + 2, hooguit 6 (worden ontdekt) | Vloten van verschillende spelers kunnen niet samen op één vak staan. |
 | **Laag 3 — De Wilde Grens** | 3 × 3 = 9 | max N + 5, hooguit 9 (worden ontdekt) | Grootste beloningen, chokepoints, hoog risico. |
 
@@ -65,6 +65,7 @@ Het absolute maximum is 5 vloten (15 schepen), ook met tijdelijke effecten. D al
 In elke beurt doet een speler naast zijn hoofdactie **één gridactie** (§6). De gridactie is niet verplicht. De speler kiest of hij eerst de hoofdactie of eerst de gridactie doet. Een gridactie is één van de volgende:
 
 - **Bewegen of lanceren:** verplaats één vloot tot haar snelheid in stappen. Een lancering is een beweging vanuit de basis naar de Dokring.
+- **Een hemellichaam activeren:** kies nog een bonus op een hemellichaam in laag 2 of 3 waar je al een schip hebt (zie Een bonus kiezen). GEWIJZIGD (31-12-2026, Martijn via chat).
 - **Schepen kopen:** koop bij de Scheepswerf tot 3 schepen voor één vloot (§9), en eventueel verdedigingswerken (zie Verdedigingswerk). De schepen komen altijd in de **Dokring**, ongeacht Reach. Er is geen limiet per biedfase.
 - **Schepen terughalen:** haal tot 3 schepen van de Scheepswerf terug, gratis, als er plaats voor is. Dit telt mee voor de 3 schepen per gridactie.
 
@@ -78,12 +79,12 @@ GEWIJZIGD (28-12-2026, Martijn via de keuzepagina): *"Vloot wisselen" is geen gr
 - Een vloot beweegt via actieve hyperlanes. Elk vakje heeft maximaal **8 verbindingen**: links, rechts, boven, onder en de vier diagonalen. Dat geldt binnen een laag en over de grens tussen twee lagen: de bovenste rij van een laag grenst aan de onderste rij van de volgende.
 - Elke hemellichaamkaart toont welke hyperlanes actief zijn: **Dokring altijd alle 8**, **laag 2: 5–8**, **laag 3: 1–8**. Twee vakjes zijn alleen verbonden als **beide kaarten** een aansluitende hyperlane tonen. **Lege vakjes** hebben alle 8 open: je mag erdoorheen vliegen.
 - **Eigen vloten en fiches houden je niet tegen.** Je vliegt langs je eigen vloten en langs een hemellichaam waar alleen een fiche of verdedigingswerk van een ander ligt. Eindig je bij een verdedigingswerk van een ander, dan vecht je wel (zie Verdedigingswerk).
-- **Alleen waar je eindigt, gebeurt iets.** Vlieg je langs een Safe Haven, dan krijg je geen extra hoofdactie. Vlieg je langs een leeg vakje, dan ontdek je niets.
+- **Alleen waar je eindigt, gebeurt iets.** Vlieg je langs een hemellichaam, dan krijg je geen bonus. Vlieg je langs een Safe Haven, dan krijg je geen extra hoofdactie. Vlieg je langs een leeg vakje, dan ontdek je niets.
 - **Geen vloot op een leeg vakje.** GEWIJZIGD (27-12-2026, Martijn via chat): *eerder mocht een vloot op een leeg vakje eindigen en daar blijven staan.* Je beweging mag alleen op een leeg vakje eindigen als je daar een kaart ontdekt. Is het maximum van de laag bereikt of het laagdeck leeg, dan vlieg je er alleen doorheen.
-- **Ontdekken:** eindigt je beweging op een leeg vakje, dan trek je als onderdeel van dezelfde gridactie de bovenste kaart van het laagdeck van die rij en leg je haar daar. Je vloot is direct aanwezig.
+- **Ontdekken:** eindigt je beweging op een leeg vakje, dan trek je als onderdeel van dezelfde gridactie de bovenste kaart van het laagdeck van die rij en leg je haar daar. Je vloot is direct aanwezig en je kiest er als eerste een bonus.
 - **Non-kaart getrokken.** GEWIJZIGD (27-12-2026, Martijn via chat): *eerder bleef de vloot op het lege vakje staan.* Handel eerst de non-kaart af. Daarna gaat je vloot meteen naar een **aangrenzend vakje met een hemellichaam** naar keuze: terug of juist verder. Ligt daar een vloot van een ander, dan volgt een gevecht. De uitwerking hieronder is van Claude. TESTBASELINE.
   - Deze stap is gratis en kan ook als je snelheid op is. Hyperlanes en Reach gelden gewoon, en een vakje met een eigen vloot mag als jullie samen hooguit 3 schepen zijn. Daarna is de beweging voorbij.
-  - Een vakje in de **Dokring** en een **Safe Haven** tellen mee. Daar wordt niet gevochten. Een Safe Haven geeft de extra hoofdactie, behalve als je beweging daar begon.
+  - Een vakje in de **Dokring** en een **Safe Haven** tellen mee. Daar wordt niet gevochten. Een Safe Haven geeft de extra hoofdactie en een hemellichaam een bonus, behalve als je beweging daar begon.
   - Ligt er een **piratenschip** op het hemellichaam, dan vecht je daartegen.
   - Is er geen vakje waar je heen kunt, dan gaat de vloot terug naar waar haar beweging begon.
   - Legt een vallend personage intussen een kaart op het vakje, dan blijft je vloot daar.
@@ -137,7 +138,7 @@ Het gevecht eindigt als een kant geen schepen meer heeft of terugtrekt. **Sneuve
 
 **Voorbeeld.** De aanvaller heeft 2-1 en 2-2 (aanval 4); de verdediger heeft twee keer 1-2 (aanval 2). De verdediger krijgt 4 schade: beide 1-2's sneuvelen (2 + 2). De aanvaller krijgt 2 schade en kiest: 1 op de 2-1 (sneuvelt) en 1 op de 2-2 (overleeft met 1 schade). De aanvaller wint met een 2-2 die 1 schade draagt.
 
-**Doorbraak:** wint de aanvaller, dan mag hij na afhandeling van een eventuele terugtochtcascade met de resterende stappen van dezelfde beweging doorreizen of blijven. Aanwezigheid legt een claimpositie vast; de opbrengst volgt in de statusfase.
+**Doorbraak:** wint de aanvaller, dan mag hij na afhandeling van een eventuele terugtochtcascade met de resterende stappen van dezelfde beweging doorreizen of blijven. Eindigt zijn beweging op een hemellichaam, dan kiest hij daar meteen een bonus; de inname volgt in de statusfase.
 
 **Dodelijkheid.** Met alleen basisschepen is een gevecht hard en meestal na één ronde beslist. Dat is bedoeld; kaarten, techs en upgrades maken het werkbaarder.
 
@@ -166,21 +167,60 @@ De overlevende schepen van een terugtrekkende vloot blijven als vloot bijeen, te
 
 Een actie kan via volledig afgehandelde effecten en expliciete triggers vervolgacties openen. Kosten, voorwaarden en bestaande gebruiksrechten blijven gelden, tenzij een kaart ze doorbreekt. Ketens hoeven niet kort te zijn; meet eerst de investering, interactie, beurtduur en mogelijke herhaling. Voeg alleen een rem toe voor een concreet vastgesteld probleem. Militaire personen en tactische kaartconcepten staan in Bijlage D.
 
+## Een bonus kiezen
+
+**NIEUW (31-12-2026, Martijn via chat):** *eerder kreeg je bij een inname in de statusfase alles wat links op de kaart staat, en opnieuw geld in elke generatie dat je het hemellichaam bezet hield. Nu kies je bij aankomst één bonus. De bedragen en de uitwerking zijn een voorstel van Claude, akkoord van Martijn.* TESTBASELINE.
+
+Links op een hemellichaamkaart staan **één tot drie bonussen**. Onder op de kaarten van laag 3 staat ook een **onderste balk**.
+
+- **Aankomen.** Eindigt je beweging op een hemellichaam, dan kies je **meteen, in je eigen beurt**, één bonus waar nog geen fiche op ligt. Je krijgt hem direct en legt er een **neutraal fiche** op. In laag 2 en 3 is die bonus daarna voor iedereen op, voor de rest van het spel.
+- **Activeren.** Heb je in laag 2 of 3 al een schip op een hemellichaam, dan mag je als **gridactie** nog een bonus kiezen die vrij is. Er is geen maximum per familie: elke bonus kost je een gridactie.
+- **Twee dezelfde bonussen** zijn twee aparte bonussen, elk met een eigen fiche.
+- **Alles op.** Zijn alle bonussen gebruikt, dan geeft aankomen of activeren niets. Het hemellichaam geeft nog wel VP aan wie het bezet houdt.
+- **In de Dokring** komen de bonussen **elke generatie terug**: haal de fiches daar in stap 9 weg. Alleen de eerste familie die er in een generatie aankomt, krijgt de bonus. Activeren kan er niet. Een vloot die er al ligt, moet eerst weg en opnieuw aankomen. De bonus is een **claim** voor kaarten, tegels en wetten die over een claim spreken.
+
+**Wat telt als aankomen?**
+
+| **Situatie** | **Bonus?** |
+|---|---|
+| Je ontdekt het hemellichaam | Ja, je kiest als eerste |
+| Je wint er als aanvaller en blijft | Ja, na het gevecht |
+| Je wint en reist door | Alleen waar je beweging eindigt |
+| Je verslaat er een piratenschip en blijft | Ja |
+| Er staat een verdedigingswerk van een ander | Pas als het kapot is en jij er nog ligt |
+| Je wint er als verdediger | Nee; activeren mag later wel |
+| Je trekt terug of wordt teruggestuurd, ook naar een hemellichaam | Nee |
+| Je laat er onderweg schepen achter | Nee; activeren mag later wel |
+| Je schip komt er via Kapitein Voss, Verkenner Solveig of het Diepteboorstation | Ja |
+| Je beweging eindigt waar ze begon | Nee |
+| Je koopt schepen, die in de Dokring komen | Nee, kopen is geen aankomen |
+
+Wie na zijn keuze wordt weggejaagd, houdt de bonus.
+
+**De onderste balk** is een extra bonus die **één keer per spel** uitkeert, in statusfase stap 4. Hij gaat naar de familie die er dan met een **schip** ligt, ook als dat niet de familie is die er het eerst was. Alleen een familiefiche is niet genoeg. Leg daarna een neutraal fiche op de balk: hij is op. Staat er dat je deze statusfase 1 infrastructuurtegel mag kopen (Diepkern Sponde en Moederader Megaclite), dan komt die aankoop **boven op** het maximum van 2 tegels per generatie (§5, stap 7a). Je betaalt gewoon de prijs.
+
 ## Claimen, bezet houden en opbrengst
 
-**GEWIJZIGD (20-12-2026, Martijn via chat):** *hemellichamen in laag 2 en 3 verdwijnen niet meer na een claim, maar blijven liggen en leveren inkomen zolang je ze bezet houdt. Eerder verdween een geclaimd hemellichaam, werd het vakje weer leeg en keerde de claimende vloot terug naar de basis. Onderbouwing: `ontwerp/voorstel-hemellichamen-bezet-houden.md` (keuzes K1 tot K5, alle A).* TESTBASELINE.
+**GEWIJZIGD (20-12-2026, Martijn via chat):** *hemellichamen in laag 2 en 3 verdwijnen niet meer na een claim, maar blijven liggen en leveren VP op zolang je ze bezet houdt (tot 31-12-2026 ook geld). Eerder verdween een geclaimd hemellichaam, werd het vakje weer leeg en keerde de claimende vloot terug naar de basis. Onderbouwing: `ontwerp/voorstel-hemellichamen-bezet-houden.md` (keuzes K1 tot K5, alle A).* TESTBASELINE.
 
 - **Familiefiche.** GEWIJZIGD (27-12-2026, Martijn via chat): *eerder hield je een hemellichaam alleen bezet zolang je vloot er lag.* Een fiche in jouw familiekleur in het midden van een hemellichaam in laag 2 of 3 betekent dat jij het bezet houdt. Er ligt hooguit één familiefiche in het midden. Fiches aan de rand tellen niet als bezet; ze onthouden alleen wie de VP al kreeg. Waar de regels en kaarten zeggen dat je familiefiche er ligt, gaat het om het midden. Fiches zijn niet schaars. TESTBASELINE.
-- **Inname.** Ligt in statusfase stap 4 jouw vloot op een hemellichaam in laag 2 of 3 waar jouw fiche nog niet ligt, dan neem je het in. Je krijgt de opbrengst links op de kaart, inclusief een eventuele actiebonus, en de VP op de kaart; de pot krijgt de potwaarde (2 geld). Leg je fiche in het midden; ligt daar een fiche van een ander, dan schuift dat naar de rand van de kaart. Een inname is een **claim** voor kaarten, tegels en wetten die over een claim spreken.
-- **VP bij inname, één keer per speler per kaart.** Bevestigd op 28-12-2026 (Martijn via de keuzepagina). Neem je een hemellichaam terug dat eerder van jou was, dan krijg je de opbrengst links op de kaart, maar niet opnieuw de VP. Houd je het daarna vast, dan krijg je de VP wel weer elke generatie, via de bezettingsopbrengst. Zo onthoud je dat: ligt jouw fiche bij je inname aan de rand, dan schuif je het terug naar het midden en krijg je geen VP. Een aparte marker is niet nodig. GEWIJZIGD (28-12-2026, Martijn via de keuzepagina): *eerder ging een verdrongen fiche terug naar de eigenaar.* TESTBASELINE.
+- **Inname.** Ligt in statusfase stap 4 jouw vloot op een hemellichaam in laag 2 of 3 waar jouw fiche nog niet ligt, dan neem je het in. Je krijgt de VP op de kaart; de pot krijgt de potwaarde (rechts op de kaart: geld of materialen). Leg je fiche in het midden; ligt daar een fiche van een ander, dan schuift dat naar de rand van de kaart. Een inname is een **claim** voor kaarten, tegels en wetten die over een claim spreken.
+- **VP bij inname, één keer per speler per kaart.** Bevestigd op 28-12-2026 (Martijn via de keuzepagina). Neem je een hemellichaam terug dat eerder van jou was, dan krijg je niet opnieuw de VP op de kaart. Houd je het daarna vast, dan krijg je wel weer elke generatie de VP voor bezit. Zo onthoud je dat: ligt jouw fiche bij je inname aan de rand, dan schuif je het terug naar het midden en krijg je geen VP. Een aparte marker is niet nodig. GEWIJZIGD (28-12-2026, Martijn via de keuzepagina): *eerder ging een verdrongen fiche terug naar de eigenaar.* TESTBASELINE.
 - **Bezet houden.** Je fiche blijft liggen tot een ander het hemellichaam inneemt of het wordt bedekt. Je vloot hoeft er niet te blijven: vertrekt of sneuvelt zij, dan houd je het hemellichaam nog steeds bezet. Een fiche blokkeert niemand en verdedigt niet; een ander kan een onbewaakt hemellichaam dus zonder gevecht innemen, tenzij er een verdedigingswerk staat (zie Verdedigingswerk).
-- **Bezettingsopbrengst.** Ligt jouw fiche er in stap 4 al en neemt niemand anders het hemellichaam in, dan krijg je de bezettingsopbrengst: **laag 2: 2 geld, laag 3: 4 geld**, plus **opnieuw de VP op de kaart**, en de pot krijgt **1 geld**. Geen kaartopbrengst en geen actiebonus. De bezettingsopbrengst is geen claim. Elk hemellichaam keert zo per generatie aan hooguit één familie uit. (VP en potgeld bij bezetting: besluit 21-12-2026, `ontwerp/voorstel-hemellichamen-bezet-houden.md`, paragraaf 7.)
-- **Piratenschip.** Zolang er een piratenschip op het hemellichaam ligt, keert het aan niemand uit; het fiche blijft liggen (Bijlage C).
-- **Vloten blijven staan.** GEWIJZIGD (21-12-2026, Martijn via chat): *eerder keerden alle vloten in stap 9 terug naar de basis.* Vloten blijven aan het einde van de generatie staan waar ze zijn, ook op Safe Havens. In stap 9 mag elke speler elk van zijn vloten gratis naar de basis halen. Uitzondering: een vloot die in de Dokring claimt, keert in stap 4 verplicht terug (zie hieronder), anders blijft dezelfde speler elke generatie als eerste op die kaart. TESTBASELINE.
-- **In de Dokring** claimt wie het eerst op een hemellichaam is aangekomen. Een hemellichaam in de Dokring **blijft na de claim liggen** en kan de volgende generatie opnieuw worden geclaimd. Een vloot die in de Dokring claimt, keert terug naar de basis.
+- **VP voor bezit.** GEWIJZIGD (31-12-2026, Martijn via chat): *eerder 2 geld in laag 2 en 4 geld in laag 3, plus de VP op de kaart.* Ligt jouw fiche er in stap 4 al en neemt niemand anders het hemellichaam in, dan krijg je de **VP per generatie die op de kaart staat: 1, 2 of 3**. Je krijgt geen geld. De pot krijgt **1 geld**. Dit is geen claim. Elk hemellichaam geeft zo per generatie aan hooguit één familie VP. Ook de vier kaarten zonder VP bij de eerste inname geven VP voor bezit. Dat het per kaart verschilt, is van Martijn; de verdeling is van Claude. TESTBASELINE.
+
+  | **VP per generatie** | **Hemellichamen** |
+  |---|---|
+  | **3** | Handelsboei Himalia (laag 2), Stormoog Autonoe (laag 3) |
+  | **2** | Kristalveld Carme, Zoutmeer Pasiphae, IJsvlok Kale (laag 2), Diepkern Sponde, IJsreus Kore (laag 3) |
+  | **1** | de andere 13 |
+
+- **Piratenschip.** Zolang er een piratenschip op het hemellichaam ligt, keert het aan niemand uit: geen VP, geen onderste balk en niets voor de pot. Het fiche blijft liggen (Bijlage C).
+- **Vloten blijven staan.** GEWIJZIGD (21-12-2026, Martijn via chat): *eerder keerden alle vloten in stap 9 terug naar de basis.* Vloten blijven aan het einde van de generatie staan waar ze zijn, ook op Safe Havens. In stap 9 mag elke speler elk van zijn vloten gratis naar de basis halen. Dat geldt ook voor vloten in de Dokring (GEWIJZIGD (31-12-2026, Martijn via chat); *eerder keerde een vloot die daar claimde verplicht terug*). TESTBASELINE.
+- **In de Dokring** kun je niets innemen of bezet houden: daar krijgt alleen de eerste die in een generatie aankomt een bonus (zie Een bonus kiezen). GEWIJZIGD (31-12-2026, Martijn via chat): *eerder claimde wie er het eerst lag pas in stap 4, en keerde die vloot terug naar de basis.*
 - **Het grid loopt vol.** Omdat hemellichamen blijven liggen, wordt het maximum per laag (N + 2 en N + 5) in de loop van het spel bereikt; daarna kan in die laag niet meer worden ontdekt. Met minder dan 4 spelers blijft er dan in elke laag minstens één leeg vakje over, waar je alleen doorheen kunt vliegen; een vloot met snelheid 1 komt er dus niet langs. Het spel verschuift zo van verkennen naar veroveren. Een kaart die een route afsluit, blijft dat doen.
 - Hemellichamen zijn de **primaire bron van persoonlijk inkomen en ontwikkelingstokens** (alle sporen behalve populatie).
-- **Alleen aanwezigheid** telt: het aantal schepen heeft geen invloed op de beloning zelf.
+- **Alleen aanwezigheid** telt: het aantal schepen heeft geen invloed op de bonus of de VP.
 
 ## Verdedigingswerk
 
@@ -235,19 +275,19 @@ Non-kaarten voegen een ontwikkelingskaart toe aan de ontwikkelingslijn of een ev
 - **Meekomend schip.** GEWIJZIGD (29-12-2026, Martijn via de keuzepagina): *eerder stond het schip van Kapitein Voss en Verkenner Solveig meteen op het nieuwe hemellichaam.* Het schip start in de Dokring en vliegt er meteen heen. Dat is gratis en geen gridactie; afstand en Reach tellen niet. Er moet wel een vrije route zijn: actieve hyperlanes vanaf een vakje in de Dokring, zonder langs een vloot of piratenschip te komen dat de weg blokkeert (zie Snelheid en bewegen). De uitwerking hieronder is van Claude. TESTBASELINE.
   - Leg het hemellichaam op een vakje, en in een stand, waarbij er een vrije route is. Kan dat nergens, dan leg je het neer waar je wilt en blijft het schip als vloot in de Dokring, op een vakje naar keuze.
   - Onderweg gebeurt er niets: geen ontdekking, gevecht of extra hoofdactie, en je pikt geen schepen op.
-- **Een hemellichaam bedekken.** TESTBASELINE (27-12-2026, Martijn via chat). Ligt er een familiefiche op een kaart die door Solveig, Kapitein Voss of het Diepteboorstation wordt bedekt, dan gaat dat terug naar de eigenaar. Dat geldt ook voor de fiches aan de rand: op de nieuwe kaart kan iedereen de VP weer krijgen.
+- **Een hemellichaam bedekken.** TESTBASELINE (27-12-2026, Martijn via chat). Ligt er een familiefiche op een kaart die door Solveig, Kapitein Voss of het Diepteboorstation wordt bedekt, dan gaat dat terug naar de eigenaar. Dat geldt ook voor de fiches aan de rand: op de nieuwe kaart kan iedereen de VP weer krijgen. Neutrale fiches gaan ook weg: de nieuwe kaart begint met al haar bonussen en haar onderste balk.
 - **Kaarten mogen worden gedraaid.** GEWIJZIGD (20-12-2026, Martijn via chat): *eerder lagen kaarten altijd rechtop.* Wie een hemellichaam of Safe Haven op het grid legt, kiest zelf hoe de kaart ligt en draait daarmee de hyperlanes mee. Er zijn **twee standen**: rechtop of een halve slag gedraaid. Dwars leggen kan niet. Een kaart mag op elk leeg vakje komen waar de ontdekking plaatsvindt, ook als dat vakje niet aan een ander hemellichaam grenst, en mag zo worden gelegd dat zij anderen de weg afsnijdt. N is de richting weg van de Dokring (de rij erboven), Z die van de Dokring (de rij eronder); de hyperlanes in `data/hemellichamen.csv` beschrijven de kaart in de rechte stand.
-- **Opbrengst:** laag-2-kaarten met VP geven 1 VP plus 2 tot 4 geldwaarde; zonder VP 7 tot 8. Laag-3-kaarten geven 3 VP (op 5 van de 6) plus een kleine opbrengst en een unieke actiebonus. Elk hemellichaam in laag 2 en 3 geeft 2 geld aan de pot bij elke inname (de potwaarde, §12).
+- **Opbrengst:** een bonus in laag 2 of 3 is ongeveer 4 tot 6 geldwaarde. De eerste inname geeft 1 VP in laag 2 (op 11 van de 14 kaarten) en 3 VP in laag 3 (op 5 van de 6). Elk hemellichaam in laag 2 en 3 geeft bij elke inname zijn potwaarde aan de pot: 2 geld of 1 materiaal, en Moederader Megaclite 2 materialen (§12; GEWIJZIGD 31-12-2026, Martijn via keuzekaart en chat).
 
-Alle getrokken kaarten zijn direct openbaar. Een hemellichaamkaart toont links de bonus voor wie haar inneemt en rechts de potwaarde die bij elke inname naar de gemeenschapspot gaat.
+Alle getrokken kaarten zijn direct openbaar. Een hemellichaamkaart toont links de bonussen waaruit je kiest, onderaan in laag 3 de onderste balk, en rechts de potwaarde die bij elke inname naar de gemeenschapspot gaat.
 
 ## Opbrengst per laag
 
-| **Laag** | **Opbrengst bij inname** | **Opbrengst gemeenschapspot** | **Verdwijnt na inname?** |
+| **Laag** | **Bonussen links** | **Opbrengst gemeenschapspot** | **Verdwijnt na inname?** |
 |---|---|---|---|
-| **Dokring** | Materialen, óf een ontwikkelingstoken (T/D/G naar keuze), óf direct geld | Geen — te dicht bij Europa | Nee — blijft liggen en kan elke generatie opnieuw worden geclaimd |
-| **Laag 2** | Combinatie geld + materialen, of specifieke ontwikkeling (bijv. beschikbare tech); daarna 2 geld per generatie bezetting | Potwaarde, bij elke inname | Nee — blijft liggen |
-| **Laag 3** | Combinatie van inkomen + familiebordontwikkeling + unieke actiebonus (bijv. extra factiebieding, extra infrastructuuractie); daarna 4 geld per generatie bezetting | Potwaarde, bij elke inname | Nee — blijft liggen |
+| **Dokring** | Eén: materialen, óf een ontwikkelingstoken (T/D/G naar keuze), óf direct geld | Geen — te dicht bij Europa | Nee — blijft liggen; de bonus komt elke generatie terug |
+| **Laag 2** | Twee of drie om uit te kiezen: geld, materialen, ontwikkeling, een technologiefiche, invloed of een schip | Potwaarde, bij elke inname | Nee — blijft liggen |
+| **Laag 3** | Twee of drie om uit te kiezen, plus één keer de onderste balk (bijv. extra factiebieding, extra infrastructuuractie) | Potwaarde, bij elke inname | Nee — blijft liggen |
 
-- Richting: sommige hemellichaamkaarten bevatten **VP** — deze kaarten leveren dan minder overige resources (§2).
-- Hemellichamen in laag 2 en 3 geven hun potwaarde (2 geld) bij elke inname aan de gemeenschapspot, en 1 geld voor elke generatie dat iemand ze bezet houdt (TESTBASELINE 15-12-2026, §12 en §13; GEWIJZIGD 20 en 21-12-2026).
+- Kaarten zonder VP bij de eerste inname hebben **drie bonussen** in plaats van twee (§2).
+- Hemellichamen in laag 2 en 3 geven hun potwaarde (2 geld, 1 materiaal of 2 materialen) bij elke inname aan de gemeenschapspot, en 1 geld voor elke generatie dat iemand ze bezet houdt zonder dat een ander ze inneemt (TESTBASELINE 15-12-2026, §12 en §13; GEWIJZIGD 20 en 21-12-2026).

@@ -4,6 +4,8 @@ Categoriekleuren: **Combat** **Economisch** **Manipulatie (concepten)** **Popula
 
 *Baselines: upgrade L1 = 9 geldwaarde (9 geld, 1 populatie of equivalent), richtwaarden L2–L4: 16/20/28 \| technologiefiche: 4/8/12/16 \| enginekaart: 8/16/20/28. Voorraad upgrades en enginekaarten: N − level (min. 1). Aankoop: first-come, max 1 verkoop per item per biedfase; technologiefiches onbeperkt (voorraad-begrensd).*
 
+*Koop je zelf een tegel van level 3 of 4, dan krijg je direct 2 of 3 VP (§9; TOEGEVOEGD 31-12-2026).*
+
 **LEVEL 1 — Basis (8 plekken bij 4 spelers; ankers: Scheepswerf, Pompstation, Engineering Bay — overige plekken wisselen per spel)**
 
 <table>
@@ -413,7 +415,7 @@ D ≥ 3</td>
 <td>T ≥ 9</td>
 <td>2 Geld</td>
 <td><p>Fabricator Unit</p>
-<p>Elke claim van je vloten in laag 3 levert de unieke actiebonus twee keer</p>
+<p>De onderste balk van een hemellichaam in laag 3 krijg je twee keer</p>
 <p><em>28 geld</em></p></td>
 <td>—</td>
 <td><p>Monopolie-positie</p>

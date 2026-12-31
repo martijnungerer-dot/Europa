@@ -3,16 +3,17 @@ import { NOG_NIET, Begin } from "./Begin.tsx";
 import { barometerdrempel } from "../../motor/src/biedfase.ts";
 import { laagVan } from "../../motor/src/grid.ts";
 import type { Staat } from "../../motor/src/index.ts";
-import { Tafel } from "../../motor/src/tafel.ts";
+import { GENERATIES, RACEDOEL, Tafel } from "../../motor/src/tafel.ts";
 import { achter } from "./beelden.ts";
 import { BladAanbieder, kleur, type Tafelblad } from "./Deel.tsx";
+import { Generatieschip } from "./Generatieschip.tsx";
 import { Beurtknoppen, Huisbalk } from "./Huisbalk.tsx";
 import { Kolonie, Tegenstanders } from "./Kolonie.tsx";
 import { Ruimte } from "./Ruimte.tsx";
 import { naarCsv } from "../../logboek/src/csv.ts";
 import { logregels } from "../../logboek/src/logregels.ts";
 import { HUIS, inhoud, motor } from "./spel.ts";
-import { huis } from "./teksten.ts";
+import { huis, kortPotdeel, racetekst } from "./teksten.ts";
 import { Venster } from "./Venster.tsx";
 import { Verloop } from "./verloop.ts";
 import { Vraag } from "./Vraag.tsx";
@@ -159,6 +160,7 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
         <span className="stand">
           <i className="lampje" />
           <b>Generatie {staat.generatie} · Ronde {staat.ronde}</b>
+          <span title={`Haalt iemand ${RACEDOEL} VP op het scorespoor, dan is dat de laatste generatie. Het spel duurt ${GENERATIES.minstens} tot ${GENERATIES.hooguit} generaties.`}>{racetekst(staat)}</span>
           <s />
           <span className="fase">{fasenaam}{wie && ` — ${wie}: ${opdracht(staat)}`}</span>
         </span>
@@ -173,7 +175,7 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
           <section className="scherm" inert={scherm !== 0} aria-label="De kolonie">
             <div className="bodem" style={achter("hoofdbord-koepelstad")}>
               <div className="boven">
-                <aside className="kolom"><Wetten /><Tegenstanders /></aside>
+                <aside className="kolom"><Wetten /><Generatieschip /><Tegenstanders /></aside>
                 <Kolonie />
               </div>
               <Huisbalk />
@@ -193,7 +195,7 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
             <button className="strook naar-kolonie" onClick={() => schuif(0)} title="Terug naar de kolonie">
               <span className="strookkop"><i>←</i>Kolonie</span>
               <span className="strookvakken">
-                <span className="potvak"><small>Pot</small><b>{staat.pot}</b></span>
+                <span className="potvak"><small>Pot</small><b>{kortPotdeel({ geld: staat.pot, materialen: staat.potMaterialen })}</b></span>
                 <span><small>Fase</small>{fasenaam.replace("fase", "")}</span>
                 <span style={{ background: HUIS[spel.kijker]!.kleur }}><small>{huis(inhoud, spel.kijker).replace("Huis ", "")}</small>{eigen.geld} G<em>{eigen.materialen}M·{eigen.P}P·{eigen.invloed}I</em></span>
               </span>
@@ -242,7 +244,7 @@ function Hulp({ alles, stop }: { alles(): void; stop(): void }) {
       <h4>Je beurt</h4>
       <p>Je hebt één hoofdactie en één gridactie. Wat nu kan, heeft een gouden rand. Klik erop om te zien wat je kunt doen en wat het kost.</p>
       <h4>Vloten</h4>
-      <p>Klik rechts op de strook Deep Space, of druk op de pijltjestoets. Klik daar op je vloot en daarna op een oplichtend vakje. Het cijfer bij een vloot is het aantal schepen. Nieuwe schepen koop je bij de Scheepswerf in de kolonie.</p>
+      <p>Klik rechts op de strook Deep Space, of druk op de pijltjestoets. Klik daar op je vloot en daarna op een oplichtend vakje. Het cijfer bij een vloot is het aantal schepen. Kom je op een hemellichaam aan, dan kies je meteen een bonus; met een gridactie kies je er later nog een. Nieuwe schepen koop je bij de Scheepswerf in de kolonie.</p>
       <h4>Incentives</h4>
       <p>Vanaf I 1 kun je geld bieden voor een actie van een ander. Plaatsen kost 2 geld, een ultieme 8. Klik op het onderdeel van het bord en kies Incentive plaatsen. Waar er een ligt, staat een roze label met de beloning.</p>
       <h4>Terugnemen</h4>

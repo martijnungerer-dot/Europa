@@ -25,7 +25,7 @@ export type Plek = number | "basis";
 
 export const laagVan = (vak: number): 1 | 2 | 3 => (vak < 3 ? 1 : vak < 9 ? 2 : 3);
 
-export const leegVak = (kaart: string | null = null): Vak => ({ kaart, gedraaid: false, bezetter: null, ingenomen: [], verkend: null, werk: null });
+export const leegVak = (kaart: string | null = null): Vak => ({ kaart, gedraaid: false, bezetter: null, ingenomen: [], verkend: null, werk: null, gebruikt: [], balkOp: false });
 
 export const omgedraaid = (richting: Richting): Richting => STAPPEN[richting].terug;
 
@@ -92,11 +92,6 @@ export const magLos = (vak: number | null) => vak === null || laagVan(vak) === 1
 const andereVloten = (vloten: Vloot[], vloot: Vloot, vak: number | null) =>
   vloten.filter((v) => v.id !== vloot.id && v.eigenaar === vloot.eigenaar && v.vak === vak);
 
-/** Gaat een hele vloot op in een andere, dan gaat haar bonus van Loodsen mee. TESTAANNAME (README, vraag 48). */
-function neemLoodsen(vloot: Vloot, ander: Vloot): void {
-  if (ander.loodsen) vloot.loodsen = (vloot.loodsen ?? 0) + ander.loodsen;
-}
-
 const telSchepen = (vloten: Vloot[]) => vloten.reduce((n, v) => n + v.schepen.length, 0);
 
 /** Past deze vloot op dit vakje, samen met de eigen schepen die er al liggen? */
@@ -106,9 +101,7 @@ export const pastOp = (tafel: Tafel, vloot: Vloot, vak: number, vloten = tafel.s
 /** Voegt deze vloot samen met een andere eigen vloot; de vloot die beweegt houdt haar ID. */
 export function voegSamen(tafel: Tafel, vloot: Vloot, ander: Vloot): void {
   vloot.schepen.push(...ander.schepen);
-  vloot.aankomst = Math.min(vloot.aankomst, ander.aankomst);
   vloot.extra &&= ander.extra;
-  neemLoodsen(vloot, ander);
   verwijderVloot(tafel, ander.id);
 }
 
@@ -140,25 +133,18 @@ export function deelIn(vloten: Vloot[], vloot: Vloot, mee: string[], id: () => s
   const hier = andereVloten(vloten, vloot, vloot.vak);
   const blijft = vloot.schepen.filter((x) => !mee.includes(x.id));
   vloot.schepen = vloot.schepen.filter((x) => mee.includes(x.id));
-  let { aankomst } = vloot;
   for (const v of hier) {
     const opgepikt = v.schepen.filter((x) => mee.includes(x.id));
     if (opgepikt.length === 0) continue;
     vloot.schepen.push(...opgepikt);
     vloot.extra &&= v.extra;
     v.schepen = v.schepen.filter((x) => !mee.includes(x.id));
-    // Gaat een hele vloot mee, dan telt voor de claim wie er het eerst lag, net als bij `voegSamen`.
-    if (v.schepen.length > 0) continue;
-    aankomst = Math.min(aankomst, v.aankomst);
-    neemLoodsen(vloot, v);
   }
   const rest = magLos(vloot.vak) ? undefined : hier.find((v) => v.schepen.length > 0);
   if (rest) rest.schepen = [...rest.schepen, ...blijft];
   else if (blijft.length > 0) {
-    const { loodsen, ...basis } = vloot;
-    vloten = [...vloten, { ...basis, id: id(), extra: false, schepen: blijft }];
+    vloten = [...vloten, { ...vloot, id: id(), extra: false, schepen: blijft }];
   }
-  vloot.aankomst = aankomst;
   return vloten.filter((v) => !hier.includes(v) || v.schepen.length > 0);
 }
 
@@ -247,7 +233,7 @@ export function maakSchip(tafel: Tafel, waarden: string): Schip {
 
 export function maakVloot(tafel: Tafel, eigenaar: string | null, vak: number | null, schepen: Schip[], tot: number | null = null): Vloot {
   const s = tafel.staat;
-  const vloot: Vloot = { id: `V${s.teller++}`, eigenaar, vak, aankomst: s.teller++, tot, extra: false, schepen };
+  const vloot: Vloot = { id: `V${s.teller++}`, eigenaar, vak, tot, extra: false, schepen };
   s.vloten.push(vloot);
   return vloot;
 }
