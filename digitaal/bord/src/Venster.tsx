@@ -1,6 +1,8 @@
 import { useState, type ReactNode } from "react";
+import { TEGEL_VP } from "../../motor/src/aanschaf.ts";
 import { PUBLIEKE_WERKEN as W, RESERVEERKORTING, ruilkoersen, ruilViaBord, weigerBeurtzet } from "../../motor/src/biedfase.ts";
 import { BELONINGEN } from "../../motor/src/facties.ts";
+import { SCHIP_VANAF, SCHIPDELEN_PER_GENERATIE } from "../../motor/src/generatieschip.ts";
 import { reach, vlootlimiet } from "../../motor/src/grid.ts";
 import { isBeurteffect } from "../../motor/src/invloedskaarten.ts";
 import { som as voordeel } from "../../motor/src/techniek.ts";
@@ -15,7 +17,7 @@ import { kleur, useBlad } from "./Deel.tsx";
 import { beeld } from "./beelden.ts";
 import { Middelen, Sporen } from "./Huisbalk.tsx";
 import { voorwaarde } from "./Kolonie.tsx";
-import { actienaam, CONVERSIE, doelplek, factienaam, fichenaam, huis, kaartactie, levering, middeltekst, openIncentive, plaatsnaam, plekken, schipkort, tegelnaam, vlootnaam, waartekst, WERKPLAATS, zettekst } from "./teksten.ts";
+import { actienaam, CONVERSIE, doelplek, factienaam, fichenaam, huis, kaartactie, levering, middeltekst, openIncentive, plaatsnaam, plekken, schipkort, SPOORNAAM, tegelnaam, vlootnaam, waartekst, WERKPLAATS, zettekst } from "./teksten.ts";
 
 type Kaartzet = Extract<Zet, { soort: "invloedskaart" }>;
 type Werfzet = Extract<Zet, { soort: "scheepswerf" }>;
@@ -375,6 +377,7 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
           {tinker && <Regel kop={`Tinkerwerkplaats van ${huis(inhoud, tinker.eigenaar)}:`}>hier kun je hetzelfde doen, voor 1 geld minder. Is de werkplaats van een ander, dan krijgt die familie 1 geld van de bank.</Regel>}
           {staat?.koper && <Regel kop="Gekocht door">{huis(inhoud, staat.koper)}</Regel>}
           {!staat && <Regel kop="Prijs">{tegelprijs(tafel, sleutel)} geld en {tegel.aanschafMaterialen} materialen, {voorwaarde(tegel.voorwaarde)}</Regel>}
+          {!staat && TEGEL_VP[tegel.level - 1]! > 0 && <Regel kop="Voor de koper">{TEGEL_VP[tegel.level - 1]} VP; bouwt de pot de tegel, dan krijgt niemand die</Regel>}
           {(["upgrade", "technologiefiche", "enginekaart", "actie", "voorwaarde", "systeembreed_effect", "persoonlijke_winst", "activeringsprijs"] as const).map((veld) => {
             const tekst = rij[veld];
             const kop = { upgrade: "Upgrade", technologiefiche: "Technologiefiche", enginekaart: "Enginekaart", actie: "Actie", voorwaarde: "Voorwaarde", systeembreed_effect: "Voor de hele kolonie", persoonlijke_winst: "Voor jou", activeringsprijs: "Gebruiken kost" }[veld];
@@ -443,6 +446,20 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
         ),
       };
     }
+    case "generatieschip":
+      return {
+        titel: "Het generatieschip",
+        tint: "#3c4bb4",
+        inhoud: (
+          <>
+            <p className="zacht">Bouwen kan in de statusfase, vanaf generatie {SCHIP_VANAF}: hooguit {SCHIPDELEN_PER_GENERATIE} onderdelen per generatie en elk onderdeel één keer per familie.</p>
+            {[...inhoud.generatieschip.values()].map((deel) => {
+              const door = zicht.generatieschip.filter((x) => x.deel === deel.id).map((x) => huis(inhoud, x.familie));
+              return <Regel key={deel.id} kop={`${deel.naam}:`}>{SPOORNAAM[deel.spoor]} {deel.niveau}, {deel.geld} geld en {deel.materialen} materialen. De eerste geeft {deel.vp[0]} VP, de tweede {deel.vp[1]} VP. {door.length > 0 ? `Gebouwd door ${door.join(" en ")}.` : "Nog niet gebouwd."}</Regel>;
+            })}
+          </>
+        ),
+      };
     case "publieke-werken":
       return {
         titel: "Publieke Werken",

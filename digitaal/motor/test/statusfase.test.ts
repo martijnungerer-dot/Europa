@@ -292,9 +292,9 @@ test("§5 beurtvolgorde: zijn beide kanten even ver, dan kiest de plaatser de ri
   ]);
 });
 
-test("§2 eindtelling na generatie 5: spoor-VP, en Acties met een VP-haak direct", () => {
+test("§2 eindtelling na generatie 6: spoor-VP, en 1 VP voor een gewonnen Actie met een VP-haak", () => {
   const s = laatsteBeurt((x) => {
-    x.generatie = 5;
+    x.generatie = 6;
     x.pot = 60;
     bied(x, SARRA, "corporatie", 1);
     x.families[ORSINI]!.sporen = { G: 5, T: 9, D: 8, I: 3 }; // 1 + 4 + 3 + 0
@@ -311,9 +311,81 @@ test("§2 eindtelling na generatie 5: spoor-VP, en Acties met een VP-haak direct
   ]);
 });
 
+const pasOveral = (s: Staat): Staat => {
+  while (s.vraag && s.fase !== "einde" && s.vraag.soort !== "vuist") s = antwoord(s, s.vraag.opties.includes("pas") ? "pas" : s.vraag.opties[0]!);
+  return s;
+};
+const race = (generatie: number, vp: number, pas: (s: Staat) => void = () => {}) =>
+  pasOveral(naarStatusfase(laatsteBeurt((x) => { x.generatie = generatie; x.pot = 80; x.families[HALDEN]!.vp = vp; pas(x); })));
+
+test("§2 race tot 40: het spel eindigt na de generatie waarin iemand 40 VP haalt, op zijn vroegst na generatie 4", () => {
+  assert.equal(race(3, 45).generatie, 4, "in generatie 3 telt de grens nog niet");
+  assert.equal(race(4, 45).fase, "einde");
+  assert.equal(race(4, 39).generatie, 5);
+  assert.equal(race(5, 39).generatie, 6);
+  assert.equal(race(5, 40).fase, "einde");
+  assert.equal(race(6, 0).fase, "einde");
+});
+
+test("§2 race tot 40: spoor-VP tellen niet mee voor de grens", () => {
+  assert.equal(race(4, 30, (x) => { x.families[HALDEN]!.sporen = { G: 9, T: 9, D: 10, I: 10 }; }).generatie, 5);
+});
+
+test("§2, §7 wie pas bij de missie 40 haalt, eindigt het spel ook; een gewonnen Actie geeft dan alsnog haar VP", () => {
+  const na = race(4, 39, (x) => {
+    bied(x, SARRA, "corporatie", 1);
+    x.missie = { id: "MI-het-congres-van-europa", links: [HALDEN], barometer: 0 };
+  });
+  assert.equal(na.fase, "einde");
+  assert.equal(na.families[SARRA]!.vp, 1);
+});
+
+test("§9 generatieschip: vanaf generatie 4, wie de minste VP heeft eerst, hooguit 2 delen en elk soort één keer", () => {
+  const rijk = (generatie: number, materialen = 9) => naarStatusfase(laatsteBeurt((x) => {
+    Object.assign(x, { generatie, pot: 80, aanbod: [] });
+    for (const id of [ORSINI, SARRA]) Object.assign(x.families[id]!, { geld: 40, materialen, sporen: { G: 6, T: 5, D: 6, I: 6 } });
+    x.families[ORSINI]!.vp = 5;
+  }));
+  assert.notEqual(tot(rijk(3), "schipbouw").vraag?.soort, "schipbouw", "in generatie 3 kan het nog niet");
+  let s = tot(rijk(4), "schipbouw");
+  assert.deepEqual([s.vraag!.speler, s.vraag!.opties], [SARRA, ["pas", "GS-motor", "GS-vrachtruim", "GS-brug"]], "de Reactor vraagt Technologie 6");
+  const { geld, materialen } = s.families[SARRA]!;
+  s = antwoord(s, "GS-motor");
+  assert.deepEqual([s.families[SARRA]!.vp, s.families[SARRA]!.geld, s.families[SARRA]!.materialen], [3, geld - 8, materialen - 2]);
+  assert.equal(s.vraag!.speler, ORSINI);
+  s = antwoord(s, "GS-motor");
+  assert.equal(s.families[ORSINI]!.vp, 5 + 2, "het tweede exemplaar geeft 2 VP");
+  assert.deepEqual([s.vraag!.speler, s.vraag!.opties], [SARRA, ["pas", "GS-vrachtruim", "GS-brug"]]);
+  s = antwoord(s, "GS-brug");
+  s = antwoord(s, "pas");
+  assert.notEqual(s.vraag?.soort, "schipbouw", "Sarra heeft er al 2 en Orsini paste");
+  assert.deepEqual(s.generatieschip, [{ deel: "GS-motor", familie: SARRA }, { deel: "GS-motor", familie: ORSINI }, { deel: "GS-brug", familie: SARRA }]);
+  assert.notEqual(tot(rijk(4, 0), "schipbouw").vraag?.soort, "schipbouw", "zonder materialen geen vraag");
+});
+
+test("§9 punten op tegels: 2 VP op level 3 en 3 VP op level 4 voor de koper, niets als de pot bouwt", () => {
+  const koop = (tegel: string) => {
+    let s = tot(naarStatusfase(laatsteBeurt((x) => {
+      Object.assign(x, { generatie: 2, pot: 60, aanbod: [tegel] });
+      Object.assign(x.families[ORSINI]!, { geld: 40, materialen: 9, sporen: { G: 9, T: 9, D: 9, I: 9 } });
+    })), "aanschaf");
+    while (s.vraag!.speler !== ORSINI) s = antwoord(s, "pas");
+    return antwoord(s, tegel).families[ORSINI]!.vp;
+  };
+  assert.deepEqual(["IN-datacentrum-l1", "IN-wapenarsenaal-l3", "IN-commandocentrum-l4"].map(koop), [0, 2, 3]);
+  let s = tot(naarStatusfase(laatsteBeurt((x) => {
+    Object.assign(x, { generatie: 2, pot: 80, aanbod: ["IN-wapenarsenaal-l3"] });
+    bied(x, HALDEN, "technisch-gilde", 1);
+    Object.assign(x.families[ORSINI]!, { geld: 0, sporen: { G: 0, T: 9, D: 9, I: 0 } });
+  })), "pot-bouwt");
+  s = antwoord(s, "IN-wapenarsenaal-l3");
+  assert.ok(s.tegels.some((t) => t.id === "IN-wapenarsenaal-l3"));
+  assert.equal(s.families[HALDEN]!.vp, 0);
+});
+
 test("§2 gelijkspel: eerst de meeste VP uit politiek, dan pas de spoor-VP", () => {
   const na = beantwoord(naarStatusfase(laatsteBeurt((x) => {
-    x.generatie = 5;
+    x.generatie = 6;
     x.pot = 60;
     x.families[ORSINI]!.sporen.G = 4; // 1 spoor-VP
     Object.assign(x.families[SARRA]!, { vp: 1, vpPolitiek: 1 });
@@ -339,6 +411,7 @@ test("§14 tijdlijn: samenstelling per generatie volgens de tabel, en een leeg d
   assert.deepEqual(decks(3), ["I", "II", "II", "II", "III"]);
   assert.deepEqual(decks(4), ["II", "II", "II", "III", "III"]);
   assert.deepEqual(decks(5), ["II", "III", "III", "III", "III"]);
+  assert.deepEqual(decks(6), ["II", "III", "III", "III", "III"]);
   assert.deepEqual(decks(3, (x) => { x.eventdecks["Fase I"] = []; }), ["II", "II", "II", "II", "III"]);
 });
 

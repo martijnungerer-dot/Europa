@@ -4,7 +4,13 @@ import type { Familie, Gebeurtenis, Staat, Stap, Vraag, Werkplaats } from "./sta
 import { Toeval } from "./toeval.ts";
 
 export const RONDES = 5;
-export const GENERATIES = 5;
+/** Het spel duurt minstens 4 en hooguit 6 generaties (§2). */
+export const GENERATIES = { minstens: 4, hooguit: 6 };
+/** Staat iemand op zoveel VP op de tracker, dan is dit de laatste generatie (§2). */
+export const RACEDOEL = 40;
+/** VP gaan nooit omlaag, dus wat hier eenmaal klopt, blijft deze generatie kloppen. */
+export const isLaatsteGeneratie = ({ generatie, families }: { generatie: number; families: Record<string, Pick<Familie, "vp">> }): boolean =>
+  generatie >= GENERATIES.hooguit || (generatie >= GENERATIES.minstens && Object.values(families).some((f) => f.vp >= RACEDOEL));
 export const LIJN = 6;
 /** Op de laatste plekken van de lijn, die het eerst vallen, is kopen 1 geld goedkoper (§14). */
 export const KORTING_VANAF = 4;

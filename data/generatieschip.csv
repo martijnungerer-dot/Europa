@@ -1,0 +1,5 @@
+id,naam,spoor,spoorniveau,geld,materialen,vp
+GS-motor,Motor,D,6,8,2,3; 2
+GS-reactor,Reactor,T,6,8,2,3; 2
+GS-vrachtruim,Vrachtruim,G,6,8,2,3; 2
+GS-brug,Brug,I,6,8,2,3; 2

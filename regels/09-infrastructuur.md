@@ -64,6 +64,26 @@ Een beperkt aantal tegels heeft een actie die met **1 populatie** wordt geactive
 
 **Acties voor invloed.** TESTBASELINE (28-12-2026, Martijn via de keuzepagina) — Op het **Diplomatiek Kantoor** (level 1) betaal je 2 losse invloed en trek je 2 invloedskaarten, op de **Inlichtingendienst** (level 2) betaal je 3 losse invloed en trek je er 3 (§14). Het kost een hoofdactie en de tegel sluit na één gebruik per biedfase, zoals elke tegel. Via het Pompstation betaal je de invloed gewoon: dat maakt alleen geld, materialen en de hoofdactie gratis (uitwerking van Claude).
 
+**Punten op tegels.** TOEGEVOEGD (31-12-2026, Martijn via de keuzepagina), TESTBASELINE — Koop je zelf een tegel van level 3, dan krijg je direct 2 VP; bij level 4 zijn dat 3 VP. Level 1 en 2 geven geen VP. Je krijgt ze één keer, bij de koop, ook als je de tegel met een kaart of Actie koopt. Bouwt de pot de tegel, of komt hij gratis op het bord, dan krijgt niemand VP.
+
+## Het generatieschip
+TOEGEVOEGD (31-12-2026, Martijn via de keuzepagina), TESTBASELINE — Vanaf generatie 4 bouwen de families samen aan een schip dat Europa verlaat. Dat gebeurt in statusfase stap 7c, na het bouwen met de pot.
+
+| **Onderdeel** | **Voorwaarde** | **Prijs** | **Eerste exemplaar** | **Tweede exemplaar** |
+|---|---|---|---|---|
+| **Motor** | Deep Space 6 | 8 geld + 2 materialen | 3 VP | 2 VP |
+| **Reactor** | Technologie 6 | 8 geld + 2 materialen | 3 VP | 2 VP |
+| **Vrachtruim** | Geld 6 | 8 geld + 2 materialen | 3 VP | 2 VP |
+| **Brug** | Invloed 6 | 8 geld + 2 materialen | 3 VP | 2 VP |
+
+- Van elk onderdeel zijn er twee. Een familie bouwt elk soort hooguit één keer.
+- Je bouwt hooguit 2 onderdelen per generatie, één per beurt. De ronde gaat door tot iedereen na elkaar past.
+- De familie met de minste VP op de tracker kiest als eerste, daarna de volgende. De volgorde ligt vast aan het begin van stap 7c. Bij evenveel VP gaat de beurtvolgorde voor (uitwerking van Claude).
+- Je betaalt aan de bank en krijgt de VP direct. Een onderdeel telt niet als infrastructuurtegel en kost geen onderhoud.
+- Een vol schip eindigt het spel niet; dat doet alleen de race tot 40 (§2).
+
+De onderdelen staan in `data/generatieschip.csv`.
+
 ## Publieke Werken — vaste P-bestemming
 TESTBASELINE — Betaal 1 P en besteed één hoofdactie: ontvang 1 VP en 3 materialen en verlaag het onderhoud van de gemeenschapspot deze generatie met 3 geld. Deze bordactie is altijd beschikbaar, herhaalbaar en niet geblokkeerd na gebruik door een familie.
 

@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { TEGEL_VP } from "../../motor/src/aanschaf.ts";
+import { deelVp } from "../../motor/src/generatieschip.ts";
 import { potprijs } from "../../motor/src/stappen.ts";
 import type { Keuze } from "../../motor/src/index.ts";
 import { Tafel } from "../../motor/src/tafel.ts";
@@ -70,12 +72,14 @@ export function Vraag() {
     if (typeof keuze !== "string") return "speelt" in keuze ? inhoud.invloedseffecten.get(keuze.effect)!.tekst : null;
     if (vraag.soort === "handel" && inhoud.invloedskaarten.has(keuze)) return kaarttekst(keuze);
     const tegel = inhoud.tegels.get(keuze);
+    const deel = inhoud.generatieschip.get(keuze);
+    if (deel) return `${deel.geld} geld en ${deel.materialen} mat., je krijgt ${deelVp(tafel, keuze)} VP`;
     if (vraag.soort === "pot-bouwt") return tegel ? `${potprijs(tafel, tegel.level)} geld uit de pot` : null;
     if (vraag.soort !== "aanschaf" && vraag.soort !== "bouwploeg") return null;
     if (!tegel) return null;
     // Huis Halden: kun je de tegel anders niet betalen, dan gaat het familiebord vanzelf mee (§4).
     const viaBord = zicht.families[vraag.speler]!.geld < tegelprijs(tafel, keuze);
-    return `${tegelprijs(tafel, keuze)} geld en ${tegel.aanschafMaterialen} mat.${viaBord ? " Gebruikt je familiebord: 2 geld korting" : ""}`;
+    return `${tegelprijs(tafel, keuze)} geld en ${tegel.aanschafMaterialen} mat.${TEGEL_VP[tegel.level - 1] ? `, je krijgt ${TEGEL_VP[tegel.level - 1]} VP` : ""}${viaBord ? ". Gebruikt je familiebord: 2 geld korting" : ""}`;
   };
   return (
     <div className={vraag.reis ? "vraag opgrid reis" : opGrid ? "vraag opgrid" : "vraag"} role="dialog" aria-label="Keuze">

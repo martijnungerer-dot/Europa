@@ -20,11 +20,12 @@ Alle concrete spelinhoud als CSV-bestanden. Dit is **één bron voor twee doelen
 | `eventkaarten.csv` | 38 kaarten: Fase I (12), Fase II (12), Fase III (10) en Corporatie (4) | §14 |
 | `invloedskaarten.csv` | 24 invloedskaarten, elk 2 keer in de stapel: een middel, een bordeffect en een grideffect | §14 |
 | `invloedseffecten.csv` | 35 effecten op de invloedskaarten: 23 bord en 12 grid, waarvan 9 topeffecten | §14 |
+| `generatieschip.csv` | 4 onderdelen van het generatieschip, elk 2 keer; `vp` geeft de VP van het eerste en het tweede exemplaar (sinds 31-12-2026) | §9 |
 | `familieborden.csv` | 5 familieborden met startbonus en eenmalig effect | §4 |
 
 ## Regels voor deze map
 
-- **Elk record heeft een vast ID** (`OK-`, `IN-`, `MI-`, `MC-`, `WK-`, `FA-`, voor hemellichamen `HD-`, `H2-`, `H3-`, `S2-`, `S3-`, `N2-`, `N3-`, `U2-`, `U3-`, voor eventkaarten `EV1-`, `EV2-`, `EV3-`, `EC-`, voor familieborden `FB-`, voor invloedskaarten `IK-` en voor hun effecten `IE-`). Een variant van een wet heeft het ID van de wet met `-L`, `-M` of `-R`. Dat ID verandert nooit, ook niet als de naam verandert.
+- **Elk record heeft een vast ID** (`OK-`, `IN-`, `MI-`, `MC-`, `WK-`, `FA-`, voor hemellichamen `HD-`, `H2-`, `H3-`, `S2-`, `S3-`, `N2-`, `N3-`, `U2-`, `U3-`, voor eventkaarten `EV1-`, `EV2-`, `EV3-`, `EC-`, voor familieborden `FB-`, voor invloedskaarten `IK-` en voor hun effecten `IE-`, voor het generatieschip `GS-`). Een variant van een wet heeft het ID van de wet met `-L`, `-M` of `-R`. Dat ID verandert nooit, ook niet als de naam verandert.
 - **Kolom `status`:** `concept-v22` voor alles wat uit v22 komt. Later: `test`, `definitief`, `vervallen`.
 - **Kolom `afkoop`** (ontwikkelingskaarten): afkoopprijs → stap op een spoor, bijvoorbeeld `5 → 1 T-token` (sinds 27-12-2026; G, T, D of I), zoals in Bijlage C.
 - **Kolommen `bijnaam`, `zoekt`, `verval_soort` en `verval`** (ontwikkelingskaarten, sinds 24-12-2026): wat er gebeurt als het personage van plek 6 van de ontwikkelingslijn valt (§14). `zoekt` is wie bezoek krijgt; `verval_soort` is `kost`, `geeft` of `bijzonder` (raakt geen familie op een spoor). Bij `zoekt` met "kiest" kiest die familie alleen waar het personage of schip komt te liggen. `geeft` is groen verval, de andere twee zijn rood. De kolom `kant` (`rat` of `held`) is op 27-12-2026 vervallen. De kolom `effect` bevat alleen nog wat je krijgt als je de kaart koopt.

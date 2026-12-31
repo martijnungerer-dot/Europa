@@ -80,12 +80,12 @@ test("§14 De Grote Zonnevlam: de volgende ronde heeft niemand een gridactie, da
   }
 });
 
-test("§14 De Ark Arriveert: 1 P voor 5 geld; in ronde 5 pas na de reset, in generatie 5 helemaal niet", () => {
+test("§14 De Ark Arriveert: 1 P voor 5 geld; in ronde 5 pas na de reset, in de laatste generatie helemaal niet", () => {
   let s = alle(valt("EV2-03", (x) => (x.families[HALDEN]!.geld = 4)), () => "1 tijdelijke P");
   assert.deepEqual([van(s, "geld"), van(s, "P")], [[15, 4, 15, 15], [3, 2, 3, 3]]);
   s = antwoord(valt("EV2-03", (x) => (x.ronde = 5)), "1 tijdelijke P");
   assert.deepEqual([s.families[ORSINI]!.P, s.families[ORSINI]!.latereP], [2, 1]);
-  assert.notEqual(valt("EV2-03", (x) => Object.assign(x, { ronde: 5, generatie: 5 })).vraag?.soort, "ark");
+  assert.notEqual(valt("EV2-03", (x) => Object.assign(x, { ronde: 5, generatie: 6 })).vraag?.soort, "ark");
 });
 
 test("§14 In de Greep van Jupiter: iedere familie beweegt één vloot gratis", () => {

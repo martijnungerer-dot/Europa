@@ -1,10 +1,10 @@
 # 2. Spelstructuur en winnen
 
-Het spel duurt ongeveer 5 generaties; beoogde speelduur circa 4 uur. Elke generatie heeft een opzet, een biedfase met 5 rondes (per beurt een hoofdactie en een gridactie, §6) en een statusfase. Het eventdeck escaleert over vroeg, midden en laat. Een moeilijke specialisatie mag rond het einde van generatie 3 al macht opleveren die nog twee generaties bruikbaar is.
+Het spel is een race naar 40 VP en duurt 4 tot 6 generaties, meestal 5 (zie Einde van het spel; GEWIJZIGD 31-12-2026, was: altijd 5); beoogde speelduur circa 4 uur. Elke generatie heeft een opzet, een biedfase met 5 rondes (per beurt een hoofdactie en een gridactie, §6) en een statusfase. Het eventdeck escaleert over vroeg, midden en laat. Een moeilijke specialisatie mag rond het einde van generatie 3 al macht opleveren die nog twee generaties bruikbaar is.
 
 **Winnen**
 
-De speler met de meeste **overwinningspunten (VP)** aan het einde van de laatste generatie wint. Richtpunt is dat er per generatie ongeveer **10 VP** per speler haalbaar is; een winnende eindscore ligt naar verwachting rond de 30–40 VP.
+De speler met de meeste **overwinningspunten (VP)** aan het einde van de laatste generatie wint. Richtpunt is dat er per generatie ongeveer **10 VP** per speler haalbaar is; een winnende eindscore ligt naar verwachting rond de 60 VP, inclusief de spoor-VP (GEWIJZIGD 31-12-2026, was 30–40; gemeten met automatische spelers, niet met mensen).
 
 **VP-bronnen**
 
@@ -16,23 +16,35 @@ TESTBASELINE (15-12-2026) — De VP-bronnen en de eindtelling hieronder zijn een
 | **Publieke Werken** (§9) | 1 VP per actie | Direct |
 | **Deep Space** (§11) | Hemellichaam in laag 2: 1 VP (op 11 van de 14 hemellichamen); laag 3: 3 VP (op 5 van de 6); Dokring: 0 VP | In statusfase stap 4: bij een inname (één keer per speler per kaart, ook als je haar van een ander afpakt) en opnieuw in elke volgende generatie dat je familiefiche er nog ligt (GEWIJZIGD 27 en 28-12-2026) |
 | **Politiek** (§19) | +2 VP voor elke speler die op de aangenomen variant van een permanente-wetstemming stemde; +1 VP voor de familie met de meeste stemkracht op die variant, bij een gelijke stand voor niemand (GEWIJZIGD 28-12-2026, TESTBASELINE); bij een herstemming alleen 1 VP voor de grootste steun (GEWIJZIGD 29-12-2026); +2 VP voor de winnaar van de Kolonistenraad | Direct na de stemming; de 2 VP van de Kolonistenraad direct bij de factieresolutie |
+| **Generatieschip** (§9) | Per onderdeel dat je bouwt: 3 VP voor het eerste exemplaar, 2 VP voor het tweede (TOEGEVOEGD 31-12-2026, TESTBASELINE) | Direct, statusfase stap 7c vanaf generatie 4 |
+| **Infrastructuur** (§9) | Koop je zelf een tegel: 2 VP op level 3, 3 VP op level 4; level 1 en 2 geven niets, en bouwt de pot de tegel, dan krijgt niemand VP (TOEGEVOEGD 31-12-2026, TESTBASELINE) | Direct bij de koop |
 | **Sporen** (familiebord) | Per spoor G, T, D en I: niveau 4 = 1 VP, niveau 6 = 2 VP, niveau 8 = 3 VP, top (G9, T9, D10, I10) = 4 VP. Alleen het hoogste bereikte niveau per spoor telt (niet cumulatief); maximaal 16 VP | Alleen bij de eindtelling |
-| **Facties** (§7) | 1 VP via de Corporatiekaart (Corporatie) en via een claim met een kaart uit de Verkenningsmissie (Prospecteerders); in generatie 5 direct bij de factieresolutie. Verder geen VP (GEWIJZIGD 20-12-2026, was 0 VP) | Bij het plaatsen of de opbrengst |
+| **Facties** (§7) | 1 VP via de Corporatiekaart (Corporatie) en via een claim met een kaart uit de Verkenningsmissie (Prospecteerders); win je zo'n Actie in de laatste generatie, dan krijg je de 1 VP bij de eindtelling (GEWIJZIGD 31-12-2026). Verder geen VP (GEWIJZIGD 20-12-2026, was 0 VP) | Bij het plaatsen of de opbrengst |
 
 - **Missiekaarten** — circa een derde van een winnende score. De collectieve as van het spel; volledig uitgewerkt in §8, met VP-ankerwaarde in §3.
 - **Deep Space** — een hemellichaam met VP levert minder overige opbrengst (laag 2: 1 VP plus 2 tot 4 geldwaarde, zonder VP 7 tot 8; §11). Punten verdringen zo inkomen, zodat VP-jacht een bewuste afweging blijft. De VP blijven bij wie ze heeft gekregen, ook als hij het hemellichaam later verliest; wie een hemellichaam vasthoudt, krijgt de VP elke generatie opnieuw (§11). Zo is vasthouden de motor van de Deep Space-VP.
-- **Politiek** — wie de Kolonistenraad wint, krijgt direct 2 VP en brengt een wet op de volgende tijdlijn. De VP voor die wet volgen pas bij de stemming in de volgende generatie. In generatie 1 is er geen stemming; daarna hooguit één gewone stemming per generatie. In generatie 5 krijgt de winnaar alleen de 2 VP (GEWIJZIGD 29-12-2026).
+- **Politiek** — wie de Kolonistenraad wint, krijgt direct 2 VP en brengt een wet op de volgende tijdlijn. De VP voor die wet volgen pas bij de stemming in de volgende generatie. In generatie 1 is er geen stemming; daarna hooguit één gewone stemming per generatie. In de laatste generatie krijgt de winnaar alleen de 2 VP (GEWIJZIGD 31-12-2026, was: in generatie 5).
 - **Sporen** — structurele groei wordt aan het einde van het spel beloond. Elk familiebord toont de drempel-VP naast de sporen. In deze testversie hebben alle families dezelfde drempels; familie-eigen drempels zijn een optie bij het ontwerp van de familieborden (§4).
 
 **Scoretracker.** Alle VP die tijdens het spel worden verdiend, gaan direct op één gemeenschappelijke VP-tracker en zijn dus openbaar. Alleen de spoor-VP worden pas bij de eindtelling opgeteld.
 
+**Einde van het spel: de race tot 40**
+
+GEWIJZIGD (31-12-2026, Martijn via de keuzepagina), TESTBASELINE — *was: het spel eindigt na generatie 5.*
+
+- Haalt iemand **40 VP** op de VP-tracker, dan is dit de laatste generatie. Die speel je helemaal uit, dus iedereen heeft evenveel beurten.
+- Het spel duurt minstens 4 en hooguit 6 generaties. Staat iemand al vóór generatie 4 op 40, dan is generatie 4 de laatste. Haalt niemand 40, dan is generatie 6 de laatste.
+- Spoor-VP tellen niet mee voor de grens; die komen er pas bij de eindtelling bij.
+- Ook wie de 40 pas in de statusfase haalt, tot en met de missie-uitkering (stap 8), maakt van deze generatie de laatste.
+
 **Eindtelling**
 
-Het spel eindigt na de statusfase van generatie 5 (inclusief Noodprotocol, §13). Is Europa collectief verloren, dan wint niemand. Anders:
+De eindtelling volgt na stap 8 van de laatste statusfase (inclusief Noodprotocol, §13). Is Europa collectief verloren, dan wint niemand. Anders:
 
-1. Tel voor elke speler de spoor-VP op (per spoor het hoogste bereikte drempelniveau) en tel ze bij zijn stand op de VP-tracker.
-2. De speler met het hoogste totaal wint.
-3. Bij gelijkspel wint de speler met de meeste VP uit politiek; daarna de speler met de meeste spoor-VP; daarna de hoogste beurtvolgordepositie in generatie 5, net als bij gelijke invloed (§5).
+1. Won je in deze generatie een Actie met een VP-haak (§7), dan krijg je daar nu 1 VP voor.
+2. Tel voor elke speler de spoor-VP op (per spoor het hoogste bereikte drempelniveau) en tel ze bij zijn stand op de VP-tracker.
+3. De speler met het hoogste totaal wint.
+4. Bij gelijkspel wint de speler met de meeste VP uit politiek; daarna de speler met de meeste spoor-VP; daarna de hoogste beurtvolgordepositie in de laatste generatie, net als bij gelijke invloed (§5).
 
 **Meten in de playtest:** *of de diplomatieke route (invloed en stemmen) een sterkere eigen VP-bron nodig heeft: in het rekenmodel wint zij ≈ 8% tegen ≈ 25–35% voor de andere routes. Of de winnende score van ≈ 30 VP naar 35 VP moet; dan eerst de politieke bron verhogen. Beide meten in de playtest.*
 

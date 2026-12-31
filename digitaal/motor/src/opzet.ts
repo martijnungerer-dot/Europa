@@ -20,6 +20,7 @@ const TIJDLIJN = [
   [1, 3, 1],
   [0, 3, 2],
   [0, 1, 4],
+  [0, 1, 4],
 ];
 /** Hetzelfde als er een wet op de tijdlijn ligt: die neemt de plaats van één eventkaart in (§14). Generatie 1 heeft geen wet. */
 const TIJDLIJN_MET_WET = [
@@ -27,6 +28,7 @@ const TIJDLIJN_MET_WET = [
   [2, 2, 0],
   [0, 3, 1],
   [0, 2, 2],
+  [0, 0, 4],
   [0, 0, 4],
 ];
 /** Hieruit kiest elke familie er 2 (§14). */
@@ -164,6 +166,7 @@ export function zetOp(inhoud: Inhoud, opties: Spelopties): Tafel {
     missiestapel: [],
     tegels: ANKERS.map((id) => ({ id, actief: true })),
     aanbod: [],
+    generatieschip: [],
     beschermd: [],
     bezet: {},
     opBord: [],

@@ -55,11 +55,11 @@ Eerdere modelbevindingen — opnieuw toetsen
 
 - De oude Institutionalist-begroting gebruikte legitimiteit als hoofdopbrengst. Het nieuwe I-incentivesysteem is hierin nog niet geprijsd; gebruik deze routebudgetten niet als bewijs dat I, G en D nu in balans zijn.
 
-- **De top van de markt is verlaagd naar 20 / 28** (was 24 / 32), zodat L3/L4-upgrades en -engines binnen vijf generaties realistisch bereikbaar zijn voor een sterke econoom — elitair, niet onhaalbaar.
+- **De top van de markt is verlaagd naar 20 / 28** (was 24 / 32), zodat L3/L4-upgrades en -engines binnen vier tot zes generaties realistisch bereikbaar zijn voor een sterke econoom — elitair, niet onhaalbaar.
 
 - **Het Deep Space-investeringsdal (gen 1–2) is bedoeld ontwerp:** twee generaties bouwen, daarna het hoogste variabele inkomen van het spel.
 
-- **Eventdeck-specificatie:** start ±13–15 geld per generatie (80–90% van 16 geld onderhoud), meegroeiend met elke gekochte tegel (§14). TESTBASELINE (15-12-2026): drie fasedecks, ±14 in generatie 1 oplopend tot ±23 in generatie 5.
+- **Eventdeck-specificatie:** start ±13–15 geld per generatie (80–90% van 16 geld onderhoud), meegroeiend met elke gekochte tegel (§14). TESTBASELINE (15-12-2026): drie fasedecks, ±14 in generatie 1 oplopend tot ±23 in generatie 5 en 6.
 
 **Dekkingsrekensom (4 spelers, eerste generatie)**
 

@@ -1,12 +1,13 @@
 import { BORDKORTING, bouw, koopbareTegels, koopTegel, koopTussendoor, MAX_AANSCHAF, plekVrij } from "./aanschaf.ts";
 import { barometerdrempel, gebruikTegel, haalVanLijn, tegelzetten, VERSNELLERSTAPPEN, vpOpPositie } from "./biedfase.ts";
 import { bordplekken, heeftEenWinst, ruimBordOp } from "./bordpersonages.ts";
-import { beloon, bepaalRangorde, bieders, geefAbility, geefGeschenk, gelijkeStanden, kiesBeloning, plaatsen, schuifMarkerOp, weggeefbaar } from "./facties.ts";
+import { beloon, bepaalRangorde, bieders, geefAbility, geefGeschenk, gelijkeStanden, kiesBeloning, plaatsen, schuifMarkerOp, verzilverActies, weggeefbaar } from "./facties.ts";
 import { isWet } from "./wetkaarten.ts";
 import { betaalLoges, geefDoor, laatVallen, neemBezoek } from "./lijn.ts";
 import { herstelSchepen, zet, resetVloten, RUIMTESTAPPEN, sluisdoelen, vlootsnelheid } from "./deepspace.ts";
 import { neemSchip, vlotenVan, vlootVan } from "./grid.ts";
 import { eventeffect, EVENTSTAPPEN } from "./gebeurtenissen.ts";
+import { bouwbareDelen, bouwSchipdeel, SCHIP_VANAF, SCHIPDELEN_PER_GENERATIE } from "./generatieschip.ts";
 import { HEMELSTAPPEN } from "./hemel.ts";
 import { HANDELSTAP } from "./havenhandel.ts";
 import { CORPORATIE, geldkeuzes, inkoopbaar, INVLOEDSTAPPEN, kaartmoment, koopInvloed } from "./invloedskaarten.ts";
@@ -19,7 +20,7 @@ import { SPOREN } from "./opbrengst.ts";
 import { beurtvolgordeStap, onthulMissie } from "./opzet.ts";
 import { andereTegels, gebruikPTegel, isPTegel, voerTegelactie, weigerPTegel } from "./ptegels.ts";
 import type { Afhandeling, Keuze, Plekkeuze, Stap, StapVan, Tegelgebruik } from "./staat.ts";
-import { beschrijf, BORD, GENERATIES, RONDES, TOP, type Tafel } from "./tafel.ts";
+import { beschrijf, BORD, isLaatsteGeneratie, RONDES, TOP, type Tafel } from "./tafel.ts";
 import { eigenSchepen, legFiche, som, voorraad } from "./techniek.ts";
 import { betaalWet, geldt, onderhoudDoorWetten, potkorting, tegelprijs, wetBijInkomen, wetBijMissie, WETSTAPPEN, wetVoorOnderhoud } from "./wetten.ts";
 
@@ -161,6 +162,7 @@ function eindig(tafel: Tafel, verloren: boolean): void {
     s.uitslag = { verloren, stand: [] };
     return tafel.meld("einde", "Tweede Catastrofe: Europa is collectief verloren en niemand wint");
   }
+  verzilverActies(tafel);
   const stand = s.beurtvolgorde.map((speler) => {
     const familie = tafel.familie(speler);
     const vpSporen = spoorVp(familie.sporen);
@@ -293,10 +295,9 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
         { doe: "dividend" },
         { doe: "aanschaf", beurt: 0, passen: 0, gekocht: {} },
         { doe: "pot-bouwt" },
+        ...(s.generatie >= SCHIP_VANAF ? [{ doe: "schipbouw", rij: [], beurt: 0, passen: 0, gebouwd: {} } satisfies Stap] : []),
         { doe: "missie" },
-        ...(s.generatie < GENERATIES
-          ? [...s.beurtvolgorde.flatMap((speler): Stap[] => [{ doe: "terugkeer", speler }, { doe: "incentive-weg", speler }]), { doe: "kaarten-op" } as const, { doe: "reset" } as const]
-          : [{ doe: "eindtelling" } as const]),
+        { doe: "generatie-einde" },
       );
     },
   },
@@ -359,11 +360,11 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       })));
     },
   },
-  /** Consul Baret, ook bij een factie waar je niet op staat (§7). Na generatie 5 komt er geen biedfase meer. */
+  /** Consul Baret, ook bij een factie waar je niet op staat (§7). Na de laatste generatie komt er geen biedfase meer. */
   "basis-ability": {
     voer(tafel, { speler, geplaatst }) {
       const opties = tafel.inhoud.facties.map((f) => f.id).filter((id) => !geplaatst.includes(id));
-      if (tapbaar(tafel, speler, "basis-ability").length === 0 || opties.length === 0 || tafel.staat.generatie === GENERATIES) return;
+      if (tapbaar(tafel, speler, "basis-ability").length === 0 || opties.length === 0 || isLaatsteGeneratie(tafel.staat)) return;
       return { speler, tekst: "Van welke factie krijg je de basis ability?", opties };
     },
     antwoord(tafel, { speler }, keuze) {
@@ -637,6 +638,24 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       tafel.meld("aanschaf", `De pot bouwt ${naam} voor ${potprijs(tafel, level)} geld, gekozen door ${tafel.huis(speler)}`, speler);
       tafel.eerst({ doe: "pot-bouwt" });
       if (tokens.length > 0) tafel.geef(speler, tokens, naam);
+    },
+  },
+  /** Stap 7c: om de beurt een onderdeel van het generatieschip bouwen, wie de minste VP heeft eerst (§9). */
+  schipbouw: {
+    voer(tafel, stap) {
+      const s = tafel.staat;
+      // Sorteren is stabiel: bij evenveel VP gaat de beurtvolgorde voor. De volgorde blijft daarna deze stap staan.
+      if (stap.rij.length === 0) stap.rij = [...s.beurtvolgorde].sort((a, b) => tafel.familie(a).vp - tafel.familie(b).vp);
+      const { rij, beurt, passen, gebouwd } = stap;
+      if (passen >= rij.length) return;
+      const speler = rij[beurt % rij.length]!;
+      const opties = (gebouwd[speler] ?? 0) < SCHIPDELEN_PER_GENERATIE ? bouwbareDelen(tafel, speler) : [];
+      return { speler, tekst: "Bouw een onderdeel van het generatieschip, of pas", opties: [PAS, ...opties] };
+    },
+    antwoord(tafel, { rij, beurt, passen, gebouwd }, keuze, speler) {
+      if (keuze === PAS) return tafel.eerst({ doe: "schipbouw", rij, beurt: beurt + 1, passen: passen + 1, gebouwd });
+      bouwSchipdeel(tafel, speler, keuze as string);
+      tafel.eerst({ doe: "schipbouw", rij, beurt: beurt + 1, passen: 0, gebouwd: { ...gebouwd, [speler]: (gebouwd[speler] ?? 0) + 1 } });
     },
   },
   missie: {
@@ -1021,7 +1040,14 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       tafel.neem(speler, [baat], naarPot, tafel.kaart(kaart).naam);
     },
   },
-  eindtelling: { voer: (tafel) => eindig(tafel, false) },
+  /** Pas na stap 8 staat vast of iemand de grens haalde; dan volgt de eindtelling in plaats van stap 9 (§2, §5). */
+  "generatie-einde": {
+    voer(tafel) {
+      const s = tafel.staat;
+      if (isLaatsteGeneratie(s)) return eindig(tafel, false);
+      tafel.eerst(...s.beurtvolgorde.flatMap((speler): Stap[] => [{ doe: "terugkeer", speler }, { doe: "incentive-weg", speler }]), { doe: "kaarten-op" }, { doe: "reset" });
+    },
+  },
 };
 
 const vind = (stap: Stap) => AFHANDELING[stap.doe] as Afhandeling<Stap>;

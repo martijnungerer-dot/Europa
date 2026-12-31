@@ -8,7 +8,7 @@ GEWIJZIGD (29-12-2026, Martijn via chat en keuzepagina): wetten liggen op de tij
 
 **1. De stapel.** Schud bij de spelopzet alle elf wetkaarten tot een gesloten stapel.
 
-**2. Kiezen.** Wie de Kolonistenraad wint, trekt in statusfase stap 9 drie wetten en bekijkt ze geheim. Hij kiest er één en schudt de andere twee terug in de stapel. Wint niemand de Kolonistenraad, dan komt er geen wet. In generatie 5 vervalt stap 9; de winnaar krijgt dan alleen zijn 2 VP.
+**2. Kiezen.** Wie de Kolonistenraad wint, trekt in statusfase stap 9 drie wetten en bekijkt ze geheim. Hij kiest er één en schudt de andere twee terug in de stapel. Wint niemand de Kolonistenraad, dan komt er geen wet. In de laatste generatie vervalt stap 9; de winnaar krijgt dan alleen zijn 2 VP.
 
 **3. Op de tijdlijn.** De gekozen wet wordt met vier eventkaarten geschud en ligt open op de tijdlijn (§14). Generatie 1 heeft geen wet. Er zijn dus hooguit vier gewone stemmingen per spel.
 
