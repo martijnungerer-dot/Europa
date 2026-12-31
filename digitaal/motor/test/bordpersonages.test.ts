@@ -145,17 +145,16 @@ test("Kaan: elke activatie en aankoop op zijn level kost 1 geld extra, aan de po
     const na = doe(s, zet);
     return [f(s).geld - f(na).geld, na.pot - s.pot];
   };
-  const s = ligt(KAAN, "level 1", [], (x) => erbij(x, CORPS));
+  const s = ligt(KAAN, "level 1", [], (x) => (erbij(x, CORPS), (f(x).sporen.G = 2)));
   assert.deepEqual(verschil(s, gebruik(POMP)), [1, 1]);
   assert.deepEqual(verschil(s, gebruik(CORPS)), [0, 0], "level 2 niet");
-  assert.deepEqual(verschil(s, upgrade(BAY)), [10, 1]);
+  assert.deepEqual(verschil(s, upgrade(BAY)), [1, 1], "de P van een upgrade blijft 1");
   assert.deepEqual(verschil(s, werf(["2-1", "2-1"])), [5, 1], "één aankoop op de Scheepswerf");
-  f(s).geld = 9;
-  assert.match(reden(s, upgrade(BAY))!, /10 geld/);
   f(s).geld = 4;
   assert.match(reden(s, werf(["2-1", "2-1"]))!, /5 geld/);
   f(s).geld = 0;
   assert.match(reden(s, gebruik(POMP))!, /1 geld/);
+  assert.match(reden(s, upgrade(BAY))!, /1 geld/);
 });
 
 test("Kaan: schepen terughalen blijft gratis, en korting gaat ook van zijn geld af", () => {
@@ -262,7 +261,7 @@ test("§9 schepen kopen is één activatie: korting gaat van het hele bedrag af,
 
 test("§9 schepen kopen gebruikt een kaart op je volgende activatie op; terughalen niet", () => {
   const kaart = (tekst: RegExp) => [...motor.inhoud.ontwikkelingskaarten.values()].find((k) => tekst.test(JSON.stringify(k)))!.id;
-  for (const [tekst, prijs] of [[/volgende infrastructuuractivatie kost 2 geld extra/, 8], [/volgende infrastructuuractivatie kost 2 geld minder/, 4]] as const) {
+  for (const [tekst, prijs] of [[/volgende infrastructuuractivatie kost 4 geld extra/, 10], [/volgende infrastructuuractivatie kost 2 geld minder/, 4]] as const) {
     const s = tafel();
     f(s).bezoek = [{ kaart: kaart(tekst), wacht: true } as never];
     f(s).werf = [{ id: "S-oud", aanval: 2, verdediging: 1, schade: 0, fiche: null, drone: false }];

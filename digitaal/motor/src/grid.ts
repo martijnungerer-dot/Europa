@@ -102,6 +102,7 @@ export const pastOp = (tafel: Tafel, vloot: Vloot, vak: number, vloten = tafel.s
 export function voegSamen(tafel: Tafel, vloot: Vloot, ander: Vloot): void {
   vloot.schepen.push(...ander.schepen);
   vloot.extra &&= ander.extra;
+  if (ander.snel) vloot.snel = Math.max(vloot.snel ?? 0, ander.snel);
   verwijderVloot(tafel, ander.id);
 }
 
@@ -143,7 +144,7 @@ export function deelIn(vloten: Vloot[], vloot: Vloot, mee: string[], id: () => s
   const rest = magLos(vloot.vak) ? undefined : hier.find((v) => v.schepen.length > 0);
   if (rest) rest.schepen = [...rest.schepen, ...blijft];
   else if (blijft.length > 0) {
-    vloten = [...vloten, { ...vloot, id: id(), extra: false, schepen: blijft }];
+    vloten = [...vloten, { ...vloot, id: id(), extra: false, snel: 0, schepen: blijft }];
   }
   return vloten.filter((v) => !hier.includes(v) || v.schepen.length > 0);
 }

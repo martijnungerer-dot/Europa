@@ -54,12 +54,12 @@ test("§7 Corporatie: 1e krijgt alles, 2e kiest één onderdeel", () => {
     bied(x, HALDEN, "corporatie", 3);
   }));
   const eerste = na.families[ORSINI]!;
-  assert.deepEqual([eerste.geld, eerste.invloed, eerste.sporen.G], [14, 2, 2]);
+  assert.deepEqual([eerste.geld, eerste.invloed, eerste.sporen.G], [14, 2, 1]);
   assert.deepEqual(eerste.acties, ["corporatiekaart"]);
   assert.deepEqual(eerste.abilities, ["FA-corporatie"]);
   assert.deepEqual([na.vraag!.soort, na.vraag!.speler, na.vraag!.opties.length], ["factiekeuze", HALDEN, 4]);
   na = antwoord(na, "indirect");
-  assert.equal(na.families[HALDEN]!.sporen.G, 2);
+  assert.equal(na.families[HALDEN]!.sporen.G, 1);
   assert.deepEqual(na.families[HALDEN]!.abilities, []);
 });
 
@@ -203,7 +203,7 @@ function potbouw([pot, materialen]: [number, number], aanbod: string[], pas: (s:
   return s;
 }
 
-test("§9 stap 7b: de winnaar van het Technisch Gilde bouwt met de pot, 2 geld + 1 materiaal per level, en krijgt de tokens", () => {
+test("§9 stap 7b: de winnaar van het Technisch Gilde bouwt met de pot, 2 geld + 1 materiaal per level; niemand krijgt de tokens", () => {
   let s = potbouw([7, 4], ["IN-datacentrum-l1", "IN-sensorpost-l1", "IN-mediastation-l1", "IN-constructiewerf-l1"]);
   assert.deepEqual([s.vraag!.soort, s.vraag!.speler], ["pot-bouwt", HALDEN]);
   const { geld, materialen, sporen } = s.families[HALDEN]!;
@@ -214,7 +214,7 @@ test("§9 stap 7b: de winnaar van het Technisch Gilde bouwt met de pot, 2 geld +
   }
   assert.notEqual(s.vraag?.soort, "pot-bouwt", "met 1 geld kan de pot niets meer betalen; drie tegels mag wel");
   assert.ok(s.families[HALDEN]!.geld >= geld && s.families[HALDEN]!.materialen >= materialen, "de familie betaalt zelf niets");
-  assert.ok(s.families[HALDEN]!.sporen.T > sporen.T);
+  assert.deepEqual(s.families[HALDEN]!.sporen, sporen);
 });
 
 test("§9 stap 7b: één familie die aan de voorwaarde voldoet is genoeg, en de pot moet het level kunnen betalen", () => {

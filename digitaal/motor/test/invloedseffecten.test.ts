@@ -74,19 +74,19 @@ test("klaarleggen: de kaart blijft in je hand tot de actie, terugnemen kan, en e
 });
 
 test("Vriendenprijs en Doorbraak: korting op een upgrade, in de volgorde waarin je ze neerlegt", () => {
-  const prijs = inhoud.techniek.get(UPGRADE)!.prijs;
+  const L2 = "IN-schildfaciliteit-l2:upgrade";
   const met = (...namen: string[]) => {
-    let s = tafel();
+    let s = metTegel(tafel(), "IN-schildfaciliteit-l2");
     f(s).sporen.T = 6;
     for (const naam of namen) s = doe(geef(s, naam), speel(naam));
-    const na = doe(s, koop(UPGRADE));
-    return { betaald: f(s).geld - f(na).geld, over: f(na).invloedskaarten.length, afgelegd: na.invloedsafleg.length };
+    const na = doe(s, koop(L2));
+    return { betaald: f(s).geld - f(na).geld, P: f(s).P - f(na).P, over: f(na).invloedskaarten.length, afgelegd: na.invloedsafleg.length };
   };
-  assert.equal(prijs, 9);
-  assert.deepEqual(met("vriendenprijs"), { betaald: 5, over: 0, afgelegd: 1 });
-  assert.deepEqual(met("doorbraak"), { betaald: 5, over: 0, afgelegd: 1 });
+  assert.deepEqual(met(), { betaald: 7, P: 1, over: 0, afgelegd: 0 });
+  assert.deepEqual(met("vriendenprijs"), { betaald: 3, P: 1, over: 0, afgelegd: 1 });
+  assert.deepEqual(met("doorbraak"), { betaald: 4, P: 1, over: 0, afgelegd: 1 });
   assert.equal(met("doorbraak", "vriendenprijs").betaald, 2);
-  assert.equal(met("vriendenprijs", "doorbraak").betaald, 3);
+  assert.equal(met("vriendenprijs", "doorbraak").betaald, 2);
   assert.match(reden(geef(tafel(), "doorbraak"), speel("doorbraak"))!, /T ≥ 6/);
   const dubbel = geef(doe(geef(tafel(), "vriendenprijs"), speel("vriendenprijs")), "vriendenprijs");
   assert.match(reden(dubbel, { soort: "invloedskaart", speler: ORSINI, kaart: f(dubbel).invloedskaarten[1]!, gebruik: "bord" })!, /maar één keer/);
@@ -634,7 +634,7 @@ test("Leerwerkplaats: gebruik een vrije P-tegel zonder P en zonder extra hoofdac
   const s = metTegel(tafel(), CORPS);
   s.missie.id = "MI-de-open-bouwplaats";
   f(s).P = 0;
-  f(s).sporen.T = 3;
+  Object.assign(f(s).sporen, { G: 2, T: 3 });
   let na = doe(s, zet);
   assert.ok(na.vraag!.opties.includes(CORPS));
   assert.ok(na.vraag!.opties.every((id) => inhoud.tegels.get(id as string)!.activering!.P > 0), "alleen P-tegels");

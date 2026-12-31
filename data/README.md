@@ -10,7 +10,8 @@ Alle concrete spelinhoud als CSV-bestanden. Dit is **één bron voor twee doelen
 | Bestand | Inhoud | Bron in v22 |
 | --- | --- | --- |
 | `ontwikkelingskaarten.csv` | 56 personen in 8 categorieën | Bijlage C |
-| `infrastructuur.csv` | 27 infrastructuurtegels, level 1 tot 4 | Bijlage A |
+| `infrastructuur.csv` | 28 infrastructuurtegels, level 1 tot 4 | Bijlage A |
+| `tegelteksten.csv` | de korte teksten die op de tegel zelf passen (68 x 44 mm), per tegel en per onderdeel (sinds 31-12-2026); bij verschil gaat `infrastructuur.csv` voor | Bijlage A |
 | `missiekaarten.csv` | 8 missiekaarten met versnellers | Bijlage B |
 | `missiechassis.csv` | 1 gedeeld missiechassis (`MC-standaard`): bijdragevakjes, VP en prijs per positie, legitimiteit, barometer, versnellers en geldbestemming | Bijlage B, §8 |
 | `wetkaarten.csv` | 11 wetkaarten (alleen naam en thema; de volledige tekst staat in `regels/19-permanente-wetten.md`) | §19.4 |
@@ -31,7 +32,8 @@ Alle concrete spelinhoud als CSV-bestanden. Dit is **één bron voor twee doelen
 - **Kolommen `vp` en `vp_bezit`** (hemellichamen): `vp` krijg je bij je eerste inname, `vp_bezit` in elke volgende generatie dat je het hemellichaam bezet houdt (§11).
 - **Kolom `rechts`** (hemellichamen): de potwaarde, in geld of in materialen, bijvoorbeeld `2 geld` of `1 materiaal`.
 - **Kolom `status`:** `concept-v22` voor alles wat uit v22 komt. Later: `test`, `definitief`, `vervallen`.
-- **Kolom `afkoop`** (ontwikkelingskaarten): afkoopprijs → stap op een spoor, bijvoorbeeld `5 → 1 T-token` (sinds 27-12-2026; G, T, D of I), zoals in Bijlage C.
+- **Kolom `afkoop`** (ontwikkelingskaarten): afkoopprijs → opbrengst, zoals in Bijlage C (sinds 31-12-2026): `2 → niets`, een stap op een spoor (`5 → 1 T-token`), een middel (`4 → 2 materialen`) of een klein effect in woorden.
+- **Kolommen `ontw_token` en `upgrade_prijs`** (infrastructuur, sinds 31-12-2026): de spoorstappen voor de koper (`2 Tech + 1 Invloed`, of `1 naar keuze`) en de prijs van de upgrade: altijd `1 P`, vanaf level 2 met geld erbij (`1 P + 7 geld`).
 - **Kolommen `bijnaam`, `zoekt`, `verval_soort` en `verval`** (ontwikkelingskaarten, sinds 24-12-2026): wat er gebeurt als het personage van plek 6 van de ontwikkelingslijn valt (§14). `zoekt` is wie bezoek krijgt; `verval_soort` is `kost`, `geeft` of `bijzonder` (raakt geen familie op een spoor). Bij `zoekt` met "kiest" kiest die familie alleen waar het personage of schip komt te liggen. `geeft` is groen verval, de andere twee zijn rood. De kolom `kant` (`rat` of `held`) is op 27-12-2026 vervallen. De kolom `effect` bevat alleen nog wat je krijgt als je de kaart koopt.
 - **Kolom `afkoop`** (hemellichamen): leeg sinds 28-12-2026. Safe Havens kunnen niet meer worden afgekocht (§11).
 - **Kolom `factie`** (ontwikkelingskaarten en infrastructuur, sinds 15-12-2026): de factietag, als ID uit `facties.csv`, of leeg. Een kaart of tegel met een tag hoort thematisch bij die factie. Het gebruik bij factiegebonden verval van Safe Havens is op 27-12-2026 vervallen; nu heeft de tag geen werking in de regels. Niet elke kaart heeft een tag.

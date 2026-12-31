@@ -990,12 +990,13 @@ test("een antwoord van een tegenstander in jouw beurt kun je niet meer terugdraa
   for (const f of [speler, ander]) sporen(partij.staat, f, 3, 2);
   leg(partij.staat, vak(2, 2), "H2-02");
   const a = vloot(partij.staat, speler, 1, "2-2", "1-2");
-  vloot(partij.staat, ander, vak(2, 2), "1-2", "1-2");
+  vloot(partij.staat, ander, vak(2, 2), "1-3", "1-3");
   partij.doe({ soort: "beweeg", speler, vloot: a, doel: vak(2, 2) });
   assert.equal(partij.kanOngedaan, true);
-  while (partij.staat.vraag!.speler === speler) {
-    const { opties } = partij.staat.vraag!;
-    partij.doe({ soort: "antwoord", speler, keuze: opties.includes("doorvechten") ? "doorvechten" : opties.at(-1)! });
+  const vraag = () => partij.staat.vraag;
+  while (vraag()?.speler === speler) {
+    const { opties } = vraag()!;
+    partij.doe({ soort: "antwoord", speler, keuze: ["pas", "doorvechten"].find((o) => opties.includes(o)) ?? opties.at(-1)! });
   }
   partij.doe({ soort: "antwoord", speler: ander, keuze: partij.staat.vraag!.opties[0]! });
   assert.equal(partij.kanOngedaan, false);
