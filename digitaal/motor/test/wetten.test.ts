@@ -368,24 +368,29 @@ test("wet 2 rechts en wet 9 rechts: zelf bouwen 2 goedkoper en onderhoud 4 hoger
   assert.equal(statusfase("Immigratiestop", "aanschaf").pot, 1);
 });
 
-test("wet 3 en 11: claims in de Dokring en innames in laag 2 leveren op of kosten", () => {
-  const pas = (s: Staat) => {
-    leg(s, vak(2, 1), "H2-01");
-    vloot(s, ORSINI, 0, "2-1");
-    vloot(s, ORSINI, vak(2, 1), "2-1");
-    vloot(s, HALDEN, 1, "2-1");
-    sporen(s, ORSINI, 3, 4, 6);
-    s.grid.slice(0, 3).forEach((v, i) => (v.kaart = ["HD-01", "HD-02", "HD-03"][i]!));
+test("wet 3 en 11: een claim in de Dokring telt meteen, een inname in laag 2 in de statusfase", () => {
+  const dokring = (naam: Variantnaam) => {
+    const na = (s: Staat) => {
+      leg(s, 0, "HD-01"); // 2 materialen
+      return ga(s, vloot(s, ORSINI, null, "2-1"), 0);
+    };
+    const [zonder, met] = [na(beurt()), na(beurt(naam))];
+    return [f(met, ORSINI).geld - f(zonder, ORSINI).geld, met.pot - zonder.pot];
   };
-  const effect = (naam: Variantnaam) => {
-    const { geld: g, pot } = statusfase(naam, "aanschaf", pas);
-    return [g[0], g[1], pot];
+  const inname = (naam: Variantnaam) => {
+    const { geld: g, pot } = statusfase(naam, "aanschaf", (s) => {
+      leg(s, vak(2, 1), "H2-01");
+      vloot(s, ORSINI, vak(2, 1), "2-1");
+      f(s, ORSINI).claims = 1; // eerder deze generatie in de Dokring
+    });
+    return [g[0], pot];
   };
-  assert.deepEqual(effect("Gemeenschappelijk erfgoed"), [-1, 0, 1]);
-  assert.deepEqual(effect("Exploratievergunningen"), [-1, 0, 1], "alleen de tweede claim van Orsini");
-  assert.deepEqual(effect("Eerste claimdoctrine"), [1, 0, -1]);
-  assert.deepEqual(effect("Gereguleerde automatisering"), [1, 1, 2]);
-  assert.deepEqual(effect("Volledige robotisering"), [6, 3, 0]);
+  const effect = (naam: Variantnaam) => [dokring(naam), inname(naam)];
+  assert.deepEqual(effect("Gemeenschappelijk erfgoed"), [[0, 0], [-1, 1]]);
+  assert.deepEqual(effect("Exploratievergunningen"), [[0, 0], [-1, 1]], "alleen de tweede claim");
+  assert.deepEqual(effect("Eerste claimdoctrine"), [[0, 0], [1, -1]]);
+  assert.deepEqual(effect("Gereguleerde automatisering"), [[1, 1], [0, 0]]);
+  assert.deepEqual(effect("Volledige robotisering"), [[3, 0], [3, 0]]);
 });
 
 test("wet 4: T telt 1 hoger maar 1 geld duurder, korting bij een hogere T, of betalen aan de hoogste T", () => {

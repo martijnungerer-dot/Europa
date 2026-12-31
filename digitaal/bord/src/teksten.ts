@@ -226,6 +226,8 @@ export function zettekst(inhoud: Inhoud, stand: Stand, zet: Zet): string {
       return `Herstel ${tegelnaam(inhoud, zet.tegel, stand)}`;
     case "legitimiteit-omzetten":
       return "Zet legitimiteit om";
+    case "activeer":
+      return `Kies nog een bonus op ${plaatsnaam(inhoud, stand, zet.vak)}`;
     case "beweeg": {
       const fiches = (zet.fiches ?? []).map((id) => {
         const gevonden = schipVan(stand, id)!;
@@ -244,7 +246,7 @@ export function zettekst(inhoud: Inhoud, stand: Stand, zet: Zet): string {
     case "speculeer":
       return `Marktspeculant: verkoop ${zet.aantal} ${zet.aantal === 1 ? "materiaal" : "materialen"} aan de pot voor ${zet.aantal * SPECULATIEPRIJS} geld`;
     case "handel":
-      return `Stel ${huis(inhoud, zet.met)} een ruil voor: ${waartekst(inhoud, stand, zet.geef)} voor ${waartekst(inhoud, stand, zet.krijg) || (zet.geef.fiche ? "een technologiefiche dat de ander kiest" : "een invloedskaart die de ander kiest")}${zet.geef.fiche && inhoud.techniek.has(zet.geef.fiche) && zet.krijg.geld ? " en een technologiefiche dat de ander kiest" : ""}`;
+      return `Stel ${huis(inhoud, zet.met)} op ${plaatsnaam(inhoud, stand, zet.vak)} een ruil voor: ${waartekst(inhoud, stand, zet.geef)} voor ${waartekst(inhoud, stand, zet.krijg) || (zet.geef.fiche ? "een technologiefiche dat de ander kiest" : "een invloedskaart die de ander kiest")}${zet.geef.fiche && inhoud.techniek.has(zet.geef.fiche) && zet.krijg.geld ? " en een technologiefiche dat de ander kiest" : ""}`;
     case "markt":
       return `Koop 1 materiaal van de pot voor ${MARKTPRIJS} geld, omdat het marktdag is`;
     case "gilde-herstel":
@@ -386,6 +388,7 @@ export function plekken(inhoud: Inhoud, zet: Zet): string[] {
     case "markt":
       return ["pot"];
     case "handel":
+    case "activeer":
       return [`vak:${zet.vak}`];
     case "koeriersdienst":
       return ["werkplaats:koeriersdienst"];

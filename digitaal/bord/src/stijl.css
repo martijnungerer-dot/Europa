@@ -226,6 +226,7 @@ i, em { font-style: normal; }
 .lanes .open { stroke: #5fd4ff; stroke-width: 1.25; } .lanes .leeg { stroke: rgba(186, 230, 253, .34); } .lanes .dicht { stroke: rgba(170, 185, 200, .24); }
 .kern { position: relative; max-width: 74%; padding: 4px 10px; border-radius: 8px; border: 1px solid rgba(201, 154, 85, .38); background: #0b141c; box-shadow: 0 0 0 3px #0b141c, 0 0 0 4px rgba(201, 154, 85, .45), 0 2px 8px rgba(0, 0, 0, .6); text-align: center; }
 .kern b { display: block; font: 700 14px/1.2 "Barlow Semi Condensed"; } .kern .icoon { color: #8fdcf7; } .kern > span { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 2px; } .kern small { min-width: 0; font-size: 12px; line-height: 14px; color: var(--zacht); }
+.kern s { opacity: .55; }
 .kern em { flex: none; padding: 0 4px; border-radius: 4px; border: 1px solid rgba(226, 184, 103, .5); background: rgba(226, 184, 103, .16); color: #f3d48c; font: 800 12px/16px "Barlow Semi Condensed"; }
 .vloten { display: flex; flex-direction: column; gap: 4px; align-items: center; }
 .cel .rand { position: absolute; left: 8px; bottom: 3px; display: flex; gap: 3px; } .rand .stip { opacity: .85; } .werkmarker { width: 14px; height: 14px; margin-top: -3px; border-radius: 3px; border: 1px solid #f3d48c; color: #fff; font-weight: 700; font-style: normal; font-size: 10px; line-height: 12px; text-align: center; }

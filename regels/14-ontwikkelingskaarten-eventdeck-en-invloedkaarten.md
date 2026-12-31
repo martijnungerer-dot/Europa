@@ -268,6 +268,7 @@ Uitwerking per kaart (van Claude, TESTBASELINE):
 - **Voldongen feit** en **Achterkamertje** speel je voordat iemand een beloning kiest, na Gezant Mira. De families die je voorbijgaat, zakken één plaats.
 - **Achterkamertje:** je stijgt altijd precies 1 plaats. Is de plaats boven je leeg, dan schuif je erin. Staat Livia Castellane er, dan wissel je met haar. Je kunt zo dus 2e worden met een bod van minder dan 3 (GEWIJZIGD 29-12-2026, Martijn via de keuzepagina).
 - **Asiel onder het ijs:** elke familie waar het personage aankomt, mag de kaart spelen, ook als een ander het doorgeeft. Geld dat al op het personage ligt, gaat naar de bank (GEWIJZIGD 29-12-2026, Martijn via de keuzepagina).
+- **Tweede oogst:** je krijgt de VP die je bij de eerste inname krijgt (3 in laag 3), niet de VP per generatie voor bezit (31-12-2026, akkoord van Martijn via chat, §11).
 - **Rijke ader** (eventkaart): telt voor wie deze generatie zelf een kaart in laag 2 of 3 ontdekte, of daar een hemellichaam innam (bevestigd 29-12-2026, Martijn via de keuzepagina).
 - **Het laatste woord:** je wisselt van plaats met de familie naast je. Wie al vooraan of achteraan staat, kan maar één kant op.
 - **Herstemming:** betaal 2 invloed in je eigen beurt in de biedfase en wijs een geldende wet aan. De tafel stemt aan het einde van deze ronde opnieuw (§19.2). Je speelt hem niet als er over elke geldende wet deze generatie al een herstemming is begonnen.

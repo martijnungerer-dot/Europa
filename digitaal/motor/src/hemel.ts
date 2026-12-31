@@ -1,4 +1,5 @@
 import { buren, DOKRING, kaartOp, laagVan, leegVak, maakSchip, maakVloot, maximum, MAX_VLOTEN, neemSchip, noem, tegenstanderOp, verbonden, vlotenVan } from "./grid.ts";
+import { kiesBonus } from "./deepspace.ts";
 import { boorschepen } from "./ptegels.ts";
 import type { Afhandeling, Meekomer, Plaatswijze, Schip, StapVan, Vloot } from "./staat.ts";
 import type { Tafel } from "./tafel.ts";
@@ -57,6 +58,8 @@ export function trekTwee(tafel: Tafel, speler: string, laag: 2 | 3): string[] {
 function land(tafel: Tafel, speler: string, vak: number, vloot: Vloot): void {
   vloot.extra = true;
   tafel.meld("landing", `${tafel.huis(speler)} zet een schip op ${noem(vak)}`, speler);
+  // Blijft het schip in de Dokring omdat er geen vrije route is, dan komt het nergens aan (§11).
+  if (laagVan(vak) > 1) kiesBonus(tafel, speler, vak);
 }
 
 type Meevlieger = Exclude<Meekomer, string>;
