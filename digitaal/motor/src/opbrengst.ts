@@ -6,8 +6,7 @@ export type Middel = "geld" | "materialen" | "invloed" | "legitimiteit" | "invlo
 export type Baat =
   | { soort: Middel; aantal: number }
   | { soort: "token"; spoor: Spoor; aantal: number }
-  /** `verschillend`: elk token op een ander spoor. */
-  | { soort: "keuzetoken"; uit: Spoor[]; aantal: number; verschillend?: true }
+  | { soort: "keuzetoken"; uit: Spoor[]; aantal: number }
   /** Een gratis schip 2-1 of 1-2 in de Dokring. */
   | { soort: "schip" };
 
@@ -47,7 +46,6 @@ export function leesBaat(deel: string): Baat | null {
   const wat = gelezen[2]!;
   if (aantal === 1 && /^schip 2-1 of 1-2 /.test(wat)) return { soort: "schip" };
   if (aantal === 1 && wat === "ontwikkelingstoken t, d of g naar keuze") return { soort: "keuzetoken", uit: ["T", "D", "G"], aantal };
-  if (wat === "verschillende ontwikkelingstokens naar keuze") return { soort: "keuzetoken", uit: [...SPOREN], aantal, verschillend: true };
   if (/^non-populatietokens? naar keuze$/.test(wat) || (aantal === 1 && wat === "ontwikkelingstoken naar keuze")) {
     return { soort: "keuzetoken", uit: [...SPOREN], aantal };
   }
