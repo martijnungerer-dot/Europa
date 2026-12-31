@@ -1026,60 +1026,60 @@ function vrijhaven(): Staat {
   return s;
 }
 const versneller = (nummer: number): Zet => ({ soort: "missie-rechts", speler: ORSINI, versneller: nummer });
-/** De beurt gaat naar Halden, zonder de rest van de ronde te spelen. */
-const aanHalden = (s: Staat): Staat => {
-  s.beurt = { speler: HALDEN, hoofdacties: 1, gridacties: 1, snelheid: 0, commando: false, klaar: [], laatsteTegel: null };
-  return s;
-};
-
-test("Bijlage B Havenrechten: elke aankomst van een ander geeft 2 geld van de bank, tot en met stap 9", () => {
-  let s = vrijhaven();
-  const havens = s.grid.flatMap((v, i) => (v.kaart && inhoud.hemellichamen.get(v.kaart)!.soort === "safe haven" ? [i] : []));
-  s = doe(s, versneller(0));
-  if (s.vraag) {
-    assert.deepEqual(s.vraag.opties, havens.map((v) => ({ vak: v })));
-    s = antwoord(s, { vak: 0 });
-  }
-  assert.deepEqual(s.havenrechten, [{ vak: 0, speler: ORSINI }]);
-  const eigen = vloot(s, ORSINI, null, "2-1");
-  const { geld } = s.families[ORSINI]!;
-  assert.equal(ga(structuredClone(s), eigen, 0).families[ORSINI]!.geld, geld, "niet voor een eigen vloot");
-  const een = vloot(s, HALDEN, null, "2-1");
-  const twee = vloot(s, HALDEN, null, "2-1");
-  const [pot, halden] = [s.pot, s.families[HALDEN]!.geld];
-  s = ga(aanHalden(s), een, 0);
-  assert.deepEqual([s.families[ORSINI]!.geld, s.families[HALDEN]!.geld, s.pot], [geld + 2, halden, pot]);
-  s = ga(aanHalden(s), twee, 0);
-  assert.equal(s.families[ORSINI]!.geld, geld + 2, "daar lag al een eigen vloot van Halden");
-  assert.deepEqual(volgendeGeneratie(s).havenrechten, []);
-});
-
-test("Bijlage B Havenrechten: alleen te koop als er een Safe Haven ligt", () => {
+const HAVEN2 = vak(2, 1);
+/** Een Safe Haven in laag 2, met Reach 2 voor Orsini. */
+function haven2(): Staat {
   const s = vrijhaven();
-  for (const v of s.grid) if (v.kaart && inhoud.hemellichamen.get(v.kaart)!.soort === "safe haven") v.kaart = "HD-01";
-  assert.match(reden(s, versneller(0))!, /Safe Haven/);
+  sporen(s, ORSINI, 3, 4, 6);
+  leg(s, HAVEN2, [...inhoud.hemellichamen.values()].find((h) => h.laag === 2 && h.soort === "safe haven")!.id);
+  return s;
+}
+const havenkeuzes = (s: Staat) => (s.vraag!.opties as { schip: string; vloot: string; vak: number | null }[]);
+
+test("Bijlage B Havenrechten: een schip 2-3 in de Dokring of op een Safe Haven, plus 1 gridactie, zonder de hoofdactie van een aankomst", () => {
+  const s = haven2();
+  const na = doe(s, versneller(0));
+  assert.deepEqual([na.vraag!.soort, na.beurt!.gridacties, na.families[ORSINI]!.geld], ["schip", s.beurt!.gridacties + 1, s.families[ORSINI]!.geld - 3]);
+  assert.deepEqual(havenkeuzes(na).map((p) => [p.schip, p.vloot, p.vak]), [0, 1, 2, HAVEN2].map((v) => ["2-3", "nieuw", v]));
+  const op = antwoord(na, havenkeuzes(na).at(-1)!);
+  assert.deepEqual(op.vloten.map((v) => [v.eigenaar, v.vak, v.schepen.map((x) => [x.aanval, x.verdediging])]), [[ORSINI, HAVEN2, [[2, 3]]]]);
+  assert.equal(op.beurt!.hoofdacties, 0);
 });
 
-test("Bijlage B Loodsen: één eigen vloot heeft deze generatie +1 snelheid, bovenop andere bonussen", () => {
-  let s = vrijhaven();
-  assert.match(reden(s, versneller(1))!, /vloot/);
-  sporen(s, ORSINI, 3, 4, 6);
-  leg(s, vak(2, 1), "H2-01");
-  const een = vloot(s, ORSINI, null, "2-1", "1-2");
-  const twee = vloot(s, ORSINI, null, "2-1");
-  s = doe(s, versneller(1));
-  assert.deepEqual(s.vraag!.opties, [een, twee]);
-  s = antwoord(s, een);
-  assert.equal(beweegReden(s, een, vak(2, 1)), null);
-  assert.match(beweegReden(s, twee, vak(2, 1))!, /1 stap/);
-  s.snelheid = 1;
-  assert.equal(beweegReden(s, twee, vak(2, 1)), null);
-  // Splitst de vloot, dan gaat de bonus mee met het deel dat vertrekt.
-  const mee = [van(s, een)!.schepen[0]!.id];
-  const na = doe(s, { soort: "beweeg", speler: ORSINI, vloot: een, doel: 1, route: [{ vak: null, mee }] });
-  assert.deepEqual(na.vloten.filter((v) => v.loodsen).map((v) => v.id), [een]);
-  // Gaan twee vloten samen, dan houdt de nieuwe vloot de bonus.
-  const samen = doe(s, { soort: "beweeg", speler: ORSINI, vloot: twee, doel: 1, route: [{ vak: null, mee: [...van(s, twee)!.schepen, ...van(s, een)!.schepen].map((x) => x.id) }] });
-  assert.deepEqual(samen.vloten.filter((v) => v.loodsen).map((v) => v.id), [twee]);
-  assert.ok(volgendeGeneratie(na).vloten.every((v) => !v.loodsen));
+test("Bijlage B Havenrechten: niet op een Safe Haven buiten je Reach of waar een ander ligt; wel bij je eigen vloot, tot 3 schepen", () => {
+  const opHaven = (vooraf: (s: Staat) => void) => {
+    const s = haven2();
+    vooraf(s);
+    return havenkeuzes(doe(s, versneller(0))).filter((p) => p.vak === HAVEN2).map((p) => p.vloot);
+  };
+  assert.deepEqual(opHaven((s) => sporen(s, ORSINI, 0, 0)), []);
+  assert.deepEqual(opHaven((s) => vloot(s, HALDEN, HAVEN2, "2-1")), []);
+  let eigen = "";
+  assert.deepEqual(opHaven((s) => (eigen = vloot(s, ORSINI, HAVEN2, "2-1", "2-1"))), [eigen]);
+  assert.deepEqual(opHaven((s) => vloot(s, ORSINI, HAVEN2, "2-1", "2-1", "2-1")), []);
+});
+
+test("Bijlage B Loodsen: 2 gridkaarten uit een laag binnen je Reach in je hand, plus 1 gridactie", () => {
+  const s = haven2();
+  const boven = s.laagdecks["2"].slice(0, 2);
+  const na = doe(s, versneller(1));
+  assert.deepEqual(na.families[ORSINI]!.verkenning, boven.map((kaart) => ({ kaart, laag: 2, vp: false })));
+  assert.deepEqual([na.laagdecks["2"], na.beurt!.gridacties], [s.laagdecks["2"].slice(2), s.beurt!.gridacties + 1]);
+  const diep = structuredClone(s);
+  sporen(diep, ORSINI, 6, 4);
+  const keuze = doe(diep, versneller(1));
+  assert.deepEqual([keuze.vraag!.soort, keuze.vraag!.opties], ["gridkaarten", [{ laag: 2 }, { laag: 3 }]]);
+  // Met Reach 1 is er geen laag om uit te kiezen en krijg je alleen de gridactie.
+  sporen(s, ORSINI, 0, 0);
+  const klein = doe(s, versneller(1));
+  assert.deepEqual([klein.vraag, klein.families[ORSINI]!.verkenning, klein.beurt!.gridacties], [null, [], s.beurt!.gridacties + 1]);
+});
+
+test("Bijlage B: tijdens de Zonnevlam geven Havenrechten en Loodsen geen gridactie", () => {
+  const s = haven2();
+  s.zonnevlam = "nu";
+  s.beurt!.gridacties = 0;
+  assert.deepEqual([0, 1].map((nummer) => doe(s, versneller(nummer)).beurt!.gridacties), [0, 0]);
+  sporen(s, ORSINI, 0, 0);
+  assert.match(reden(s, versneller(1))!, /Zonnevlam/);
 });
