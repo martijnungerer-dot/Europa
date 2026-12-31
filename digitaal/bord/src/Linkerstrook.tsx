@@ -55,7 +55,7 @@ export function Missiekaart() {
               return (
                 <span key={i} className={wie ? "vol" : ""} title={wie ? `Bijgedragen door ${huis(inhoud, wie)}` : "Vrij bijdragevakje"}>
                   <strong>{vp(i)} VP</strong>
-                  <small>{wie ? <Fiche wie={wie} /> : <i className="munt">{vp(i) * missie.prijsPerVp}</i>}</small>
+                  <small>{wie ? <Fiche wie={wie} /> : <i className="munt">{missie.prijsPerPositie[Math.min(i, missie.prijsPerPositie.length - 1)]}</i>}</small>
                 </span>
               );
             })}

@@ -14,9 +14,8 @@ import { HANDLIMIET, type Tafel } from "./tafel.ts";
 import { aanvalDoorWet, betaalWet, geldt, wetNaClaim } from "./wetten.ts";
 
 const BASISSNELHEID = 1;
-const HAVENGELD = 2;
 /** De snelheid zonder de bonus van één gridactie (§11). */
-export const vlootsnelheid = (tafel: Tafel, { eigenaar, loodsen = 0 }: Vloot) => BASISSNELHEID + tafel.staat.snelheid + loodsen + som(tafel, eigenaar, "snelheid");
+export const vlootsnelheid = (tafel: Tafel, { eigenaar }: Vloot) => BASISSNELHEID + tafel.staat.snelheid + som(tafel, eigenaar, "snelheid");
 export const safeHavens = (tafel: Tafel): number[] => [...tafel.staat.grid.keys()].filter((vak) => isSafeHaven(tafel, vak));
 
 /** Wat deze vloot tijdens deze beweging extra kan door de fiches die ze inzet (§10). */
@@ -431,9 +430,6 @@ function naarWerf(tafel: Tafel, speler: string, schepen: Schip[]): void {
 
 /** Komt een vloot aan op een Safe Haven waar nog geen eigen vloot lag (`samen` bij de aankomst), dan krijgt de speler een extra hoofdactie (§11). */
 function safeHavenActie(tafel: Tafel, vloot: Vloot): void {
-  for (const { vak, speler } of tafel.staat.havenrechten) {
-    if (vak === vloot.vak && speler !== vloot.eigenaar) tafel.geef(speler, [{ soort: "geld", aantal: HAVENGELD }], "Havenrechten");
-  }
   const { beurt } = tafel.staat;
   // TESTAANNAME: een gratis beweging buiten een beurt geeft geen extra hoofdactie (README, vraag 47).
   if (!beurt) return;
@@ -511,7 +507,7 @@ function claimLaag(tafel: Tafel, plek: number): void {
 }
 
 type Ruimtestap =
-  | "havenrechten" | "loodsen" | "aankomst" | "ontdek" | "uitwijk" | "leg-kaart" | "gevechtsronde" | "gevechtsinzet" | "treffen" | "commando" | "schade" | "ronde-einde" | "terugtocht" | "doorbraak" | "schip" | "evacuatie" | "berging"
+  | "aankomst" | "ontdek" | "uitwijk" | "leg-kaart" | "gevechtsronde" | "gevechtsinzet" | "treffen" | "commando" | "schade" | "ronde-einde" | "terugtocht" | "doorbraak" | "schip" | "evacuatie" | "berging"
   | "hervat" | "werk-plaatsen" | "werk-door-wet" | "verkenning" | "vloot-weg" | "deep-space" | "terugkeer";
 
 export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
@@ -567,22 +563,6 @@ export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
       return { speler: vloot.eigenaar!, tekst: "Hier is geen hemellichaam. Naar welk vakje ernaast gaat je vloot?", opties: doelen.map((vak) => ({ vak: vak as number })) };
     },
     antwoord: (tafel, { vloot, vandaan, snelheid }, keuze) => zet(tafel, vlootVan(tafel, vloot)!, vakVan(keuze), 0, snelheid, vandaan),
-  },
-  havenrechten: {
-    voer: (tafel, { speler }) => ({ speler, tekst: "Op welke Safe Haven leg je de marker van Havenrechten?", opties: safeHavens(tafel).map((vak) => ({ vak })) }),
-    antwoord(tafel, { speler }, keuze) {
-      const vak = vakVan(keuze);
-      tafel.staat.havenrechten.push({ vak, speler });
-      tafel.meld("missie", `${tafel.huis(speler)} legt een marker op ${kaartOp(tafel, vak)!.naam}`, speler);
-    },
-  },
-  loodsen: {
-    voer: (tafel, { speler }) => ({ speler, tekst: "Welke vloot krijgt deze generatie +1 snelheid?", opties: vlotenVan(tafel, speler).map((v) => v.id) }),
-    antwoord(tafel, { speler }, keuze) {
-      const vloot = vlootVan(tafel, keuze as string)!;
-      vloot.loodsen = (vloot.loodsen ?? 0) + 1;
-      tafel.meld("missie", `Een vloot van ${tafel.huis(speler)} heeft deze generatie +1 snelheid`, speler);
-    },
   },
   "leg-kaart": {
     voer(tafel, { speler, vak, kaart, vliegt }) {
@@ -779,8 +759,8 @@ export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
   },
 
   schip: {
-    voer(tafel, { speler, waarden, overal }) {
-      const plekken = schipplekken(tafel, speler, overal);
+    voer(tafel, { speler, waarden, overal, haven }) {
+      const plekken = [...schipplekken(tafel, speler, overal), ...(haven ? havenplekken(tafel, speler) : [])];
       const doelen = plekken.length > 0 ? plekken : [{ vloot: "scheepswerf", vak: null }];
       return { speler, tekst: "Kies je gratis schip en waar het komt", opties: (waarden ? [waarden] : BASISSCHEPEN).flatMap((schip) => doelen.map((d) => ({ schip, ...d }))) };
     },
@@ -907,6 +887,19 @@ export function schipplekken(tafel: Tafel, speler: string, overal = false): { vl
     ...vloten.filter((v) => mag(v.vak) && v.schepen.length < MAX_SCHEPEN).map((v) => ({ vloot: v.id, vak: v.vak })),
     ...(vloten.length < vlootlimiet(tafel, speler) ? DOKRING.map((vak) => ({ vloot: "nieuw", vak })) : []),
   ];
+}
+
+/**
+ * Havenrechten: ook op een Safe Haven in laag 2 of 3 binnen je Reach, in de eigen vloot die er ligt of als nieuwe vloot op een leeg vakje.
+ * TESTBASELINE: neerzetten is geen aankomst, dus zonder extra hoofdactie (Bijlage B).
+ */
+function havenplekken(tafel: Tafel, speler: string): { vloot: string; vak: number }[] {
+  const vloten = vlotenVan(tafel, speler);
+  return safeHavens(tafel).filter((vak) => laagVan(vak) > 1 && laagVan(vak) <= reach(tafel, speler)).flatMap((vak) => {
+    const hier = tafel.staat.vloten.find((v) => v.vak === vak);
+    if (hier) return hier.eigenaar === speler && hier.schepen.length < MAX_SCHEPEN ? [{ vloot: hier.id, vak }] : [];
+    return vloten.length < vlootlimiet(tafel, speler) ? [{ vloot: "nieuw", vak }] : [];
+  });
 }
 
 /** Aan het begin van je beurt herstelt elke vloot in de basis één schip; op de Scheepswerf herstelt alles (§11). */

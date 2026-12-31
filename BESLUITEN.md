@@ -2,6 +2,18 @@
 
 Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovenaan. Voorstellen die nog niet zijn bevestigd staan onder "Openstaande voorstellen".
 
+## 2026-12-31
+
+- **De vakjes links op de missiekaart zijn goedkoper (TESTBASELINE).** 4, 2 en 1 VP voor 7, 4 en 2 geld; elke volgende positie 1 VP voor 2 geld. De drempel van de barometer blijft de som van de linkse posities en is bij 4 spelers nu 13. Vervangt 3, 2 en 1 VP voor 12, 8 en 4 geld (6-7-2026). Voorstel van Claude na een voorzet van Martijn, gekozen door Martijn op de keuzepagina. Verwerkt in §2, §8, §15, Bijlage B en `data/missiechassis.csv` (kolom `prijs_per_vp` heet nu `prijs_per_positie`).
+- **Ontwikkelingstokens horen bij ontwikkelingskaarten en infrastructuur, "eigenlijk niet te veel" op missies.** Ontwerpregel van Martijn via de keuzepagina. Alleen Navigatieopleiding (Het Buitenringkonvooi) houdt haar token.
+- **Tien versnellers hebben een nieuw effect of een nieuwe prijs (TESTBASELINE).** Gekozen door Martijn op de keuzepagina, uit voorstellen van Claude. De teksten staan in Bijlage B en `data/missiekaarten.csv`.
+  - Investeringsfonds (5 geld) en Restwarmtecontract (4 geld): een enginekaart van level 1. Onderzoeksconsortium (6 geld): een upgrade van level 1.
+  - Lobbyist (4 geld): 2 invloed en 1 invloedskaart.
+  - Headhunter (3 geld): koop direct een kaart van de lijn met 4 geld korting. Talentscout (3 geld): bekijk de bovenste 3 kaarten van de stapel en koop er hooguit één met 2 geld korting.
+  - Agendazetter (2 geld): een herstemming met 3 stemkracht extra. Vervangt de stemkracht die bleef liggen (29-12-2026).
+  - Leerwerkplaats (3 geld): gebruik direct een vrije P-tegel zonder P.
+  - Havenrechten (3 geld): een schip 2-3 in de Dokring en 1 extra gridactie. Loodsen (2 geld): 2 gridkaarten in je hand en 1 extra gridactie. Dat het schip ook op een Safe Haven mag, is van Martijn.
+
 ## 2026-12-30
 
 - **Konvooischeepsbouw: korte kaarttekst.** Op de missiekaart Het Buitenringkonvooi staat voortaan "Plaats 1 basisschip naar keuze in de Dokring"; de spelregels leggen de rest uit. Besluit van Martijn (opmerking bij het bord, 30-12). Het effect verandert niet: een basisschip is een 2-1 of 1-2, en past het niet in een vloot, dan gaat het naar de Scheepswerf. Verwerkt in Bijlage B en `data/missiekaarten.csv`.

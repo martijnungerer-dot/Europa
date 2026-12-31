@@ -31,7 +31,7 @@ De indeling is die van het goedgekeurde bord: plekken en maten komen uit `ontwer
 
 - links staat een smalle donkere strook met losse tabjes (wens 30-12-2026): van boven naar beneden de missie, de geldende wetten en de familieborden van de tegenstanders, en daaronder Publieke Werken. Wijs een tabje aan en het schuift uitvergroot over het bord; klik erop om er iets te doen. Een klik op de strook zelf, of op `Alles tonen`, laat alles van die kant tegelijk zien. Op een tablet tik je een tabje aan. De missie en de wetten staan er als echte kaart met art (`ontwerp/digitaal-bord/kaartstijl/missies` en `/wetten`); bij een geldende wet licht de gekozen variant op;
 - op Deep Space staan de knoppen Beurt beëindigen en Ongedaan maken ook rechtsonder, want daar is geen onderbalk;
-- klik je op je vloot, dan kies je in de groene balk welke schepen meevliegen en met `Tussenstop` waar je onderweg schepen achterlaat of oppikt; een `2` in een vakje is de marker van Havenrechten;
+- klik je op je vloot, dan kies je in de groene balk welke schepen meevliegen en met `Tussenstop` waar je onderweg schepen achterlaat of oppikt;
 - een schildje in een vakje is een verdedigingswerk; klik het vakje aan om er een te plaatsen. Fiches en werken die je bewaart, liggen in de stapel Engine, en van een ander zie je alleen het aantal;
 - een cijfer bij een vloot is het aantal schepen; vloten in de basis liggen naast de Dokring;
 - ligt je vloot met die van een ander op een Safe Haven, klik dan het vakje aan om een ruil voor te stellen; de ander beslist daarna zelf;
