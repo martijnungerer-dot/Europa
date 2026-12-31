@@ -4,6 +4,9 @@ Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovena
 
 ## 2026-12-31
 
+- **De gemeenschapspot heeft ook materialen, en betaalt een tegel met 2 geld + 1 materiaal per level (TESTBASELINE).** Dat is dezelfde prijs als voor een speler; was 4 geld per level. Het idee is van Martijn via chat, de prijs koos hij op een keuzekaart. Materialen betalen geen onderhoud en worden geen geld. Verwerkt in §5, §9, §12, §13 en §19.
+- **Twaalf hemellichamen en zestien eventkaarten geven de pot materialen (TESTBASELINE).** Meestal 1 materiaal in plaats van 2 geld; Moederader Megaclite geeft 2 materialen. De verdeling is een voorstel van Claude, akkoord van Martijn via chat. Verwerkt in §11, §12, §14, §15 en `data/`.
+- **Materialen in een ruil met de pot blijven van en naar de bank gaan (TESTBASELINE).** Anders raakt de pot zo vol dat de materialen op de kaarten er niet meer toe doen. Voorstel van Claude, akkoord van Martijn via chat. Verwerkt in §12.
 - **De vakjes links op de missiekaart zijn goedkoper (TESTBASELINE).** 4, 2 en 1 VP voor 7, 4 en 2 geld; elke volgende positie 1 VP voor 2 geld. De drempel van de barometer blijft de som van de linkse posities en is bij 4 spelers nu 13. Vervangt 3, 2 en 1 VP voor 12, 8 en 4 geld (6-7-2026). Voorstel van Claude na een voorzet van Martijn, gekozen door Martijn op de keuzepagina. Verwerkt in §2, §8, §15, Bijlage B en `data/missiechassis.csv` (kolom `prijs_per_vp` heet nu `prijs_per_positie`).
 - **Ontwikkelingstokens horen bij ontwikkelingskaarten en infrastructuur, "eigenlijk niet te veel" op missies.** Ontwerpregel van Martijn via de keuzepagina. Alleen Navigatieopleiding (Het Buitenringkonvooi) houdt haar token.
 - **Tien versnellers hebben een nieuw effect of een nieuwe prijs (TESTBASELINE).** Gekozen door Martijn op de keuzepagina, uit voorstellen van Claude. De teksten staan in Bijlage B en `data/missiekaarten.csv`.

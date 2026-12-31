@@ -201,7 +201,7 @@ test("§14 restkaart: alle overgebleven events werken in stap 5, na elkaar en v�
   // De Academie en het Wapendepot liepen in stap 5 onder: geen onderhoud, daarna herstelt de pot ze voor level + 2.
   const onderhoud = 5 + Object.values(s.families).reduce((n, f) => n + f.vasteP, 0) + 1 + 1;
   assert.deepEqual([van(s, "materialen"), dicht(s)], [[1, 1, 1, 1], []]);
-  assert.equal(s.pot, 100 + 3 + 4 + 4 - onderhoud - (2 + 2) - (3 + 2));
+  assert.deepEqual([s.pot, s.potMaterialen], [100 + 3 + 4 - onderhoud - (2 + 2) - (3 + 2), 2]);
 });
 
 test("§14 restkaart: Wervingsgolf laat de ontwikkelingslijn dan liggen", () => {

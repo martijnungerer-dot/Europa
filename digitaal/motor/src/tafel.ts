@@ -1,4 +1,4 @@
-import type { Bordeffect, Inhoud, Tegel, Voorwaarde } from "./inhoud.ts";
+import type { Bordeffect, Inhoud, Potdeel, Tegel, Voorwaarde } from "./inhoud.ts";
 import { SPOREN, type Baat, type Spoor } from "./opbrengst.ts";
 import type { Familie, Gebeurtenis, Staat, Stap, Vraag, Werkplaats } from "./staat.ts";
 import { Toeval } from "./toeval.ts";
@@ -126,6 +126,13 @@ export class Tafel {
     this.meld("ontvangst", `${this.huis(speler)} ontvangt ${beschrijf(baten)} (${waarvoor})`, speler);
   }
 
+  /** Een eventkaart of inname vult de pot; geeft terug wat het was, voor de melding (§12). */
+  vulPot(deel: Potdeel): string {
+    this.staat.pot += deel.geld;
+    this.staat.potMaterialen += deel.materialen;
+    return noemPotdeel(deel);
+  }
+
   /** Verlies door een kaart: wie niet alles heeft, geeft wat hij heeft (§14). */
   neem(speler: string, baten: readonly Baat[], naarPot: boolean, waarvoor: string): void {
     const familie = this.familie(speler);
@@ -214,6 +221,12 @@ const NAMEN = {
   invloedskaarten: "invloedskaart(en)",
   P: "tijdelijke P",
 };
+
+/** "1 geld en 2 materialen"; wat nul is, valt weg. */
+export function noemPotdeel({ geld, materialen }: Potdeel): string {
+  const delen = [geld > 0 && `${geld} geld`, materialen > 0 && `${materialen} ${materialen === 1 ? "materiaal" : "materialen"}`].filter(Boolean);
+  return delen.join(" en ") || "0 geld";
+}
 
 export function beschrijf(baten: readonly Baat[]): string {
   return baten

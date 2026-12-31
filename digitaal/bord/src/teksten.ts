@@ -3,12 +3,15 @@ import { BELONINGEN, weggeefbaar } from "../../motor/src/facties.ts";
 import { laagVan } from "../../motor/src/grid.ts";
 import { GELD_PER_INVLOED, isKlaarlegger } from "../../motor/src/invloedskaarten.ts";
 import type { Conversie, Familie, Gebeurtenis, Handelswaar, Incentive, Incentivedoel, Keuze, Schip, Staat, Tegelgebruik, Tussenstop, Vloot, Werkplaats, Zet } from "../../motor/src/index.ts";
-import type { Inhoud } from "../../motor/src/inhoud.ts";
+import type { Inhoud, Potdeel } from "../../motor/src/inhoud.ts";
 import { isLaatsteGeneratie, RACEDOEL } from "../../motor/src/tafel.ts";
 import { isWet, WETTEN, wetkaart } from "../../motor/src/wetkaarten.ts";
 
 /** Wat het scherm nodig heeft van de staat om namen te maken; ook het zicht van één speler past. */
 export type Stand = Pick<Staat, "vloten" | "grid" | "incentives" | "missie" | "beurt" | "vraag"> & { wetten: Pick<Staat["wetten"], "stemming" | "aangenomen"> } & Partial<Pick<Staat, "tegels">> & { families: Record<string, Pick<Familie, "werf">> };
+
+/** Kort voor de tijdlijn en de pot: "3", "2M" of "1 · 1M". */
+export const kortPotdeel = ({ geld, materialen }: Potdeel) => (materialen === 0 ? `${geld}` : geld === 0 ? `${materialen}M` : `${geld} · ${materialen}M`);
 
 export const SPOORNAAM = { G: "Geld", T: "Technologie", D: "Deep Space", I: "Invloed" } as const;
 const SPOORZIN = { G: "Geldspoor", T: "Technologiespoor", D: "Deep Space-spoor", I: "Invloedspoor" } as const;
@@ -81,6 +84,10 @@ export function plaatsnaam(inhoud: Inhoud, stand: Stand, vak: number | null): st
   const kaart = stand.grid[vak]?.kaart;
   return kaart ? inhoud.hemellichamen.get(kaart)!.naam : `leeg vakje in laag ${laagVan(vak)} (${vaknaam(vak)})`;
 }
+
+/** Op hoeveel vakjes twee families allebei een vloot hebben; bij meer dan één zegt een ruil ook waar hij is. */
+const samen = (stand: Stand, a: string, b: string) =>
+  new Set(stand.vloten.filter((v) => v.eigenaar === a && stand.vloten.some((w) => w.eigenaar === b && w.vak === v.vak)).map((v) => v.vak)).size;
 
 export const schipkort = (schip: Pick<Schip, "aanval" | "verdediging">) => `${schip.aanval}-${schip.verdediging}`;
 
@@ -242,7 +249,7 @@ export function zettekst(inhoud: Inhoud, stand: Stand, zet: Zet): string {
     case "speculeer":
       return `Marktspeculant: verkoop ${zet.aantal} ${zet.aantal === 1 ? "materiaal" : "materialen"} aan de pot voor ${zet.aantal * SPECULATIEPRIJS} geld`;
     case "handel":
-      return `Stel ${huis(inhoud, zet.met)} een ruil voor: ${waartekst(inhoud, stand, zet.geef)} voor ${waartekst(inhoud, stand, zet.krijg) || (zet.geef.fiche ? "een technologiefiche dat de ander kiest" : "een invloedskaart die de ander kiest")}${zet.geef.fiche && inhoud.techniek.has(zet.geef.fiche) && zet.krijg.geld ? " en een technologiefiche dat de ander kiest" : ""}`;
+      return `Stel ${huis(inhoud, zet.met)}${samen(stand, zet.speler, zet.met) > 1 ? ` bij ${plaatsnaam(inhoud, stand, zet.vak)}` : ""} een ruil voor: ${waartekst(inhoud, stand, zet.geef)} voor ${waartekst(inhoud, stand, zet.krijg) || (zet.geef.fiche ? "een technologiefiche dat de ander kiest" : "een invloedskaart die de ander kiest")}${zet.geef.fiche && inhoud.techniek.has(zet.geef.fiche) && zet.krijg.geld ? " en een technologiefiche dat de ander kiest" : ""}`;
     case "markt":
       return `Koop 1 materiaal van de pot voor ${MARKTPRIJS} geld, omdat het marktdag is`;
     case "gilde-herstel":

@@ -561,7 +561,10 @@ export interface Staat {
   /** Wat de motor hierna doet; de eerste stap is aan de beurt. */
   stappen: Stap[];
   families: Record<string, Familie>;
+  /** Het geld in de gemeenschapspot. */
   pot: number;
+  /** De materialen in de pot: alleen om tegels te bouwen (§12). */
+  potMaterialen: number;
   onderhoudsverlaging: number;
   /** Kelpkoepel: de vaste P kost deze generatie geen onderhoud. */
   populatieGratis: boolean;

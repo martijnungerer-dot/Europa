@@ -2,7 +2,7 @@ import { useState } from "react";
 import { TEGEL_VP } from "../../motor/src/aanschaf.ts";
 import { potprijs } from "../../motor/src/stappen.ts";
 import type { Keuze } from "../../motor/src/index.ts";
-import { Tafel } from "../../motor/src/tafel.ts";
+import { noemPotdeel, Tafel } from "../../motor/src/tafel.ts";
 import { isWet, wetkaart } from "../../motor/src/wetkaarten.ts";
 import { tegelprijs } from "../../motor/src/wetten.ts";
 import { Schipprijs } from "./Generatieschip.tsx";
@@ -74,7 +74,7 @@ export function Vraag() {
     const tegel = inhoud.tegels.get(keuze);
     const deel = inhoud.generatieschip.get(keuze);
     if (deel) return <><Schipprijs deel={keuze} /> {deel.vp} VP</>;
-    if (vraag.soort === "pot-bouwt") return tegel ? `${potprijs(tafel, tegel.level)} geld uit de pot` : null;
+    if (vraag.soort === "pot-bouwt") return tegel ? `${noemPotdeel(potprijs(tafel, tegel.level))} uit de pot` : null;
     if (vraag.soort !== "aanschaf" && vraag.soort !== "bouwploeg") return null;
     if (!tegel) return null;
     // Huis Halden: kun je de tegel anders niet betalen, dan gaat het familiebord vanzelf mee (§4).

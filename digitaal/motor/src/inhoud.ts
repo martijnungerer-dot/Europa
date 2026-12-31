@@ -44,7 +44,8 @@ export interface Event {
   id: string;
   deck: string;
   naam: string;
-  waarde: number;
+  /** Wat de kaart aan de pot geeft (§12, §14). */
+  waarde: Potdeel;
   effecttekst: string;
   plaatser: Baat[] | null;
 }
@@ -99,6 +100,12 @@ const LAAGBONUS: Record<string, Laagbonus> = {
   "neem gratis 1 basisschip (2-1 of 1-2), dat de volgende generatie in de Dokring komt": "schip",
 };
 
+/** Geld en materialen die naar de pot gaan of eruit komen (§12). */
+export interface Potdeel {
+  geld: number;
+  materialen: number;
+}
+
 export interface Hemellichaam {
   id: string;
   /** Laag 1 is de Dokring. */
@@ -110,7 +117,7 @@ export interface Hemellichaam {
   open: string[];
   bonus: Laagbonus | null;
   vp: number;
-  potwaarde: number;
+  potwaarde: Potdeel;
   /** Actieve hyperlanes als de kaart rechtop ligt. */
   lanes: Richting[];
   effecttekst: string;
@@ -271,7 +278,7 @@ function leesEvent(rij: Rij): Event {
     id: rij.id!,
     deck: rij.deck!,
     naam: rij.naam!,
-    waarde: Number(rij.waarde),
+    waarde: { geld: Number(rij.waarde), materialen: Number(rij.materialen) },
     effecttekst,
     plaatser: plaatser ? leesOpbrengst(plaatser[1]!) : null,
   };
@@ -325,6 +332,12 @@ function leesMissie(rij: Rij, chassis: Map<string, Rij>): Missie {
   };
 }
 
+function leesPotwaarde(tekst: string, id: string): Potdeel {
+  if (tekst === "—") return { geld: 0, materialen: 0 };
+  const [, aantal, soort] = lees(/^(\d+) (geld|materiaal|materialen)$/, tekst, id);
+  return soort === "geld" ? { geld: Number(aantal), materialen: 0 } : { geld: 0, materialen: Number(aantal) };
+}
+
 function leesHemellichaam(rij: Rij): Hemellichaam {
   const id = rij.id!;
   const laag = ({ Dokring: 1, "Laag 2": 2, "Laag 3": 3 } as const)[rij.deck as "Dokring"];
@@ -348,7 +361,7 @@ function leesHemellichaam(rij: Rij): Hemellichaam {
     bonus,
     ruil: rij.ruil ?? "",
     vp: Number(rij.vp),
-    potwaarde: rij.rechts === "—" ? 0 : Number(lees(/^(\d+) geld$/, rij.rechts!, id)[1]),
+    potwaarde: leesPotwaarde(rij.rechts!, id),
     lanes: lanes as Richting[],
     effecttekst: rij.effect!,
     wet,
