@@ -52,11 +52,13 @@ export function meebieder(tafel: Tafel, factie: string): string | null {
   return livia && teltBijFacties(livia, tafel) ? livia.kaart : null;
 }
 
-/** Waarom niemand deze tegel kan gebruiken, of null. De Tinkerwerkplaats ernaast werkt altijd (Bijlage C). */
-export function weigerTegel(tafel: Tafel, tegel: string): string | null {
+/** Waarom deze familie deze tegel niet kan gebruiken, of null. De Tinkerwerkplaats ernaast werkt altijd (Bijlage C). */
+export function weigerTegel(tafel: Tafel, speler: string, tegel: string): string | null {
   if (tafel.werkplaats?.soort === "tinkerwerkplaats") return null;
   if (!tafel.staat.tegels.some((t) => t.id === tegel && t.actief)) return "Deze tegel is ondergelopen";
   if (tafel.staat.brownout.includes(tegel)) return "Door een Gerichte Brownout gebruikt niemand deze tegel in deze biedfase";
+  const { exclusief } = tafel.staat;
+  if (exclusief?.tegels.includes(tegel) && exclusief.speler !== speler) return `Door Exclusieve Rechten gebruikt alleen ${tafel.huis(exclusief.speler)} deze tegel in deze generatie`;
   const amara = zoek(tafel, "dicht", tegel);
   return amara ? `${tafel.kaart(amara.kaart).naam} ligt op deze tegel; niemand kan hem gebruiken` : null;
 }

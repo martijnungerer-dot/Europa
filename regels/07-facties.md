@@ -20,7 +20,7 @@ GEWIJZIGD (29-12-2026, Martijn via de keuzepagina) — **Jij kiest zelf.** Moet 
 
 - **1e plaats — Indirect:** +1 geldontwikkeling (GEWIJZIGD 31-12-2026, Martijn via de keuzepagina, was +2) — verhoogt het inkomen in de volgende statusfase.
 
-- **1e plaats — Actie:** plaats een Corporatiekaart in de eventlijn; het effect wordt uitgevoerd en de opbrengst gaat naar de gemeenschapspot. GEWIJZIGD (20-12-2026): wie de kaart plaatst, krijgt direct 1 VP.
+- **1e plaats — Actie:** plaats een Corporatiekaart in de eventlijn; het effect wordt uitgevoerd en de opbrengst gaat naar de gemeenschapspot. GEWIJZIGD (20-12-2026): wie de kaart plaatst, krijgt direct 1 VP. GEWIJZIGD (31-12-2026): de vier Corporatiekaarten zijn goed voor de plaatser en slecht voor de rest (§14).
 
 - **2e plaats:** kies één — Direct, Indirect, Actie, of behoud van de basis ability.
 

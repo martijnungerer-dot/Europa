@@ -150,7 +150,7 @@ export type Zet =
   | { soort: "koeriersdienst"; speler: string }
   /** Marktspeculant: materialen aan de pot voor 3 geld, zonder ruilactie. */
   | { soort: "speculeer"; speler: string; aantal: number }
-  /** Handelskonvooi of Handelsdag: 1 materiaal van de pot voor 2 geld. */
+  /** De Markt op het IJs of De Grote Veiling: 1 materiaal van de pot voor 2 geld. */
   | { soort: "markt"; speler: string }
   /** Een ruil met een familie op dezelfde Safe Haven (§11). De ander beslist. Bij een invloedskaart en een fiche van het familiebord biedt die iets terug, en beslis jij daarna. */
   | { soort: "handel"; speler: string; vak: number; met: string; geef: Handelswaar; krijg: Handelswaar }
@@ -446,6 +446,7 @@ export type Stap =
   /** Consul Baret; `geplaatst`: de facties waar deze familie op plaats 1 t/m 3 eindigde. */
   | { doe: "basis-ability"; speler: string; geplaatst: string[] }
   | { doe: "pot-bouwt" }
+  | { doe: "exclusief"; speler: string; gekozen: string[] }
   /** `rij`: de volgorde bij het generatieschip, wie de minste VP heeft eerst; leeg tot de stap begint. */
   | { doe: "schipbouw"; rij: string[]; beurt: number; passen: number; gebouwd: Record<string, number> }
   | ({ doe: "stemming" } & Stemming)
@@ -628,7 +629,11 @@ export interface Staat {
   werkplaatsen: Werkplaats[];
   /** Tegels die door Gerichte Brownout deze biedfase dicht zijn. */
   brownout: string[];
-  /** Handelskonvooi of Handelsdag: in deze ronde mogen deze families nog 1 materiaal voor 2 geld kopen. */
+  /** Tol op de Hyperlanes: elke laaggrens kost deze generatie geld, behalve voor `vrij` (§14). */
+  tol: { vrij: string | null } | null;
+  /** Exclusieve Rechten: alleen deze familie gebruikt deze tegels deze generatie (§14). */
+  exclusief: { speler: string; tegels: string[] } | null;
+  /** De Markt op het IJs of De Grote Veiling: in deze ronde mogen deze families nog 1 materiaal voor 2 geld kopen. */
   markt: { ronde: number; open: string[] } | null;
   /** Personages die op het bord liggen. */
   opBord: Bordpersonage[];

@@ -269,10 +269,10 @@ test("§7 Corporatiekaart: direct achter het actieve event, 1 VP, effect voor de
   assert.deepEqual(na.families[ORSINI]!.acties, []);
   na.lijn[5] = na.lijn[4] = "OK-smokkelaarsloods";
   na = rondeUit(na);
-  const pot = na.pot;
+  na.pot = 6;
   na = rondeUit(na);
-  assert.equal(na.pot, pot + 3);
-  assert.equal(na.families[ORSINI]!.geld, 25);
+  assert.equal(na.pot, 2);
+  assert.equal(na.families[ORSINI]!.geld, 26);
   assert.equal(na.eventdecks.Corporatie!.at(-1), "EC-04");
 });
 
