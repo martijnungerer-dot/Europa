@@ -8,7 +8,7 @@ Deze matrix bakent de bestaande bronnen af. P is beschikbare of vaste voorraad, 
 | **Persoonlijk inkomen**         | Nee (wel indirect)         | Ja                     | Soms               | Corporatie  | Open       | Nee                          |
 | **Inkomen gemeenschapspot**     | Max 20%                    | Ja                     | Soms               | Nee         | Nee        | Ja (bijdragen)               |
 | **Ontwikkelingstokens**         | Ja — aan de koper          | Ja (behalve P)         | Ja; P als voorraad | Soms        | Soms       | Soms (rechts / legitimiteit) |
-| **Upgrades / fiches / engines** | Ja — toegangspoort         | Nee                    | Soms               | Nee         | Nee        | Soms (rechts)                |
+| **Upgrades / fiches / engines** | Ja — toegangspoort         | Soms: een L1-fiche     | Soms               | Nee         | Nee        | Soms (rechts)                |
 | **Deep Space Reach**            | Indirect: T/D-ontwikkeling | Nee                    | Soms               | Nee         | Nee        | Nee                          |
 | **Permanente familie-effecten** | Nee                        | Nee                    | Soms               | Nee         | Ja         | Nee                          |
 | **VP**                          | Nee                        | Ja (laag 2 en 3)       | Soms               | Nee         | Nee        | Ja (links)                   |

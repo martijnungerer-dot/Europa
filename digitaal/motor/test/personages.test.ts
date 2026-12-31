@@ -292,7 +292,7 @@ test("Verkenner Solveig: zonder leeg vakje over een hemellichaam zonder vloot, a
 
 test("Voss vliegt vanuit de Dokring: alleen vakjes met een vrije route; is die er niet, dan blijft het schip in de Dokring (§11)", () => {
   const muur = (...kolommen: number[]) => (x: Staat) => {
-    x.grid.fill({ kaart: null, gedraaid: false, bezetter: null, ingenomen: [], verkend: null, werk: null }, 3);
+    x.grid.fill({ kaart: null, gedraaid: false, bezetter: null, ingenomen: [], verkend: null, werk: null, gebruikt: [], balkOp: false }, 3);
     for (const kolom of kolommen) vloot(x, HALDEN, vak(2, kolom), "1-1");
   };
   const opties = (s: Staat) => s.vraag!.opties.map((o) => (o as { vak: number }).vak).sort((a, b) => a - b);
@@ -313,7 +313,7 @@ test("Voss vliegt vanuit de Dokring: alleen vakjes met een vrije route; is die e
 test("Voss: je legt de kaart in een stand waarbij de route open is (§11)", () => {
   // H2-08 heeft N, Z, ZW, W en NW. Alleen vakje (3, 1) is vrij, en dat is alleen via (2, 2) te bereiken: daarvoor moet ZO open zijn.
   const s = koop("OK-kapitein-voss", (x) => {
-    x.grid.fill({ kaart: null, gedraaid: false, bezetter: null, ingenomen: [], verkend: null, werk: null }, 3);
+    x.grid.fill({ kaart: null, gedraaid: false, bezetter: null, ingenomen: [], verkend: null, werk: null, gebruikt: [], balkOp: false }, 3);
     for (const plek of [vak(2, 1), vak(2, 3), vak(3, 2), vak(3, 3)]) vloot(x, HALDEN, plek, "1-1");
     leg(x, vak(2, 2), "H2-02");
     vloot(x, ORSINI, vak(2, 2), "2-1");
@@ -343,7 +343,7 @@ test("Commodore Rhea: een 4-3 in de Dokring", () => {
 function blokkade(...eigen: string[]): { s: Staat; id: string } {
   const s = koop("OK-smokkelaarsloods");
   f(s).techniek = ["IN-interjovian-motion-systems-l1:upgrade"];
-  s.grid.fill({ kaart: null, gedraaid: false, bezetter: null, ingenomen: [], verkend: null, werk: null }, 3);
+  s.grid.fill({ kaart: null, gedraaid: false, bezetter: null, ingenomen: [], verkend: null, werk: null, gebruikt: [], balkOp: false }, 3);
   const id = vloot(s, ORSINI, vak(1, 1), ...(eigen.length > 0 ? eigen : ["2-1"]));
   for (const kolom of [1, 2, 3]) vloot(s, HALDEN, vak(2, kolom), "1-1");
   return { s, id };

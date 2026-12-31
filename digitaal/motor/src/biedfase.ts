@@ -1,9 +1,9 @@
 import { koopbareTegels, koopTussendoor, MAX_AANSCHAF, plekVrij } from "./aanschaf.ts";
 import { bezet, bordregel, heropener, isDicht, legBlokje, weigerBlokje, weigerTegel } from "./bordpersonages.ts";
 import { handelsvoorstellen, weigerHandel } from "./havenhandel.ts";
-import { bestemmingen, beweeg, plaatsWerk, reishulp, teVer, verbruikFiche, vertrekgroepen, viaVan, vlootsnelheid, weigerRoute, weigerWerk } from "./deepspace.ts";
+import { bestemmingen, beweeg, kiesBonus, plaatsWerk, reishulp, teVer, verbruikFiche, vertrekgroepen, viaVan, vlootsnelheid, vrijeBonussen, weigerRoute, weigerWerk } from "./deepspace.ts";
 import {
-  bereik, DOKRING, laagVan, magLos, maakSchip, maakVloot, MAX_SCHEPEN, reach, VAKKEN, vlotenVan, vlootlimiet, vlootVan, type Reishulp,
+  bereik, DOKRING, kaartOp, laagVan, magLos, maakSchip, maakVloot, MAX_SCHEPEN, reach, VAKKEN, vlotenVan, vlootlimiet, vlootVan, type Reishulp,
 } from "./grid.ts";
 import { incentivezetten, magOpenBieden, plaatsIncentive, vervul, weigerIncentive } from "./incentives.ts";
 import { afkoopkorting, betaalInvloed, gebruikAbility, gebruikKlaar, heeftAbility, kaartzetten, klaarliggend, speelKaart, weigerInvloed, weigerKaart } from "./invloedskaarten.ts";
@@ -1023,6 +1023,18 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     },
   },
 
+  activeer: {
+    paragraaf: "§11",
+    kost: () => "gridactie",
+    kandidaten: (tafel, speler) =>
+      vlotenVan(tafel, speler).flatMap(({ vak }) => (vak !== null && laagVan(vak) > 1 && kaartOp(tafel, vak)?.soort === "hemellichaam" ? [{ soort: "activeer", speler, vak }] : [])),
+    weiger(tafel, { speler, vak }) {
+      if (!vlotenVan(tafel, speler).some((v) => v.vak === vak)) return "Je hebt hier geen schip";
+      if (laagVan(vak) === 1) return "In de Dokring kun je niet activeren; je krijgt er alleen een bonus als je aankomt";
+      return vrijeBonussen(tafel, vak).length > 0 ? null : "Op dit hemellichaam is geen bonus meer over";
+    },
+    voer: (tafel, { speler, vak }) => kiesBonus(tafel, speler, vak),
+  },
   beweeg: {
     paragraaf: "§11",
     kost: ({ fiches }, tafel) => (fiches && alleSchepen(tafel.staat).some((x) => fiches.includes(x.id) && ficheVan(tafel, x)?.actie === "stuwers") ? null : "gridactie"),
