@@ -5,6 +5,7 @@ import type { Keuze } from "../../motor/src/index.ts";
 import { Tafel } from "../../motor/src/tafel.ts";
 import { isWet, wetkaart } from "../../motor/src/wetkaarten.ts";
 import { tegelprijs } from "../../motor/src/wetten.ts";
+import { Schipprijs } from "./Generatieschip.tsx";
 import { inhoud } from "./spel.ts";
 import { useBlad } from "./Deel.tsx";
 import { huis, invloedskaartnaam, keuzetekst, middeltekst, plaatsnaam, schipkort, zettekst } from "./teksten.ts";
@@ -72,7 +73,7 @@ export function Vraag() {
     if (vraag.soort === "handel" && inhoud.invloedskaarten.has(keuze)) return kaarttekst(keuze);
     const tegel = inhoud.tegels.get(keuze);
     const deel = inhoud.generatieschip.get(keuze);
-    if (deel) return `${deel.geld} geld en ${deel.materialen} mat., je krijgt ${deel.vp} VP`;
+    if (deel) return <><Schipprijs deel={keuze} /> {deel.vp} VP</>;
     if (vraag.soort === "pot-bouwt") return tegel ? `${potprijs(tafel, tegel.level)} geld uit de pot` : null;
     if (vraag.soort !== "aanschaf" && vraag.soort !== "bouwploeg") return null;
     if (!tegel) return null;

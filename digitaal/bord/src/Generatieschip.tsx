@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { SCHIP_VANAF, SCHIPDELEN_PER_GENERATIE } from "../../motor/src/generatieschip.ts";
-import { useBlad } from "./Deel.tsx";
+import { beeld, zegel } from "./beelden.ts";
+import { Icoon, useBlad } from "./Deel.tsx";
 import { HUIS, inhoud } from "./spel.ts";
 import { huis, SPOORNAAM } from "./teksten.ts";
 
@@ -16,11 +17,28 @@ const VORM: Record<string, { vorm: ReactNode; x: number; y: number }> = {
   "GS-brug": { vorm: <path d="M256 42 H276 C296 44 310 54 314 60 C310 66 296 76 276 78 H256 Z" />, x: 280, y: 60 },
 };
 const nummers = Object.keys(VORM);
+/** Waar het onderdeel op het beeld van het schip zit, in procenten van links en van boven. */
+const PLEK: Record<string, [number, number]> = {
+  "GS-motor": [12, 50], "GS-dronebay": [29, 72], "GS-boerderij": [29, 28], "GS-terraformingkamer": [49, 24],
+  "GS-laboratorium": [49, 76], "GS-generatieraad": [68, 28], "GS-scheeps-ai": [68, 72], "GS-brug": [88, 50],
+};
 
 /** Het schip van opzij: een gebouwd onderdeel krijgt de kleur van de familie, de rest is een stippellijn. */
 function Schip({ genummerd = false }: { genummerd?: boolean }) {
   const { zicht } = useBlad();
   const gebouwd = zicht.generatieschip;
+  const art = beeld("schip");
+  if (art) {
+    return (
+      <div className="schiptekening schipart" style={{ backgroundImage: `url(${art})` }} role="img" aria-label={`Generatieschip, ${gebouwd.length} van de ${nummers.length} onderdelen gebouwd`}>
+        {nummers.map((id, i) => {
+          const wie = gebouwd.find((g) => g.deel === id)?.familie;
+          const [x, y] = PLEK[id]!;
+          return <span key={id} className={wie ? "af" : ""} style={{ left: `${x}%`, top: `${y}%` }}>{wie ? <Huisfiche wie={wie} /> : genummerd && i + 1}</span>;
+        })}
+      </div>
+    );
+  }
   return (
     <svg className="schiptekening" viewBox="0 0 324 116" role="img" aria-label={`Generatieschip, ${gebouwd.length} van de ${nummers.length} onderdelen gebouwd`}>
       <path className="romp" d="M46 50 H256 V70 H46 Z" />
@@ -51,6 +69,22 @@ export function Generatieschip() {
   );
 }
 
+/** Wat een onderdeel vraagt, in de tokens van de kaarten: het spoor met zijn niveau, geld en materialen. */
+export function Schipprijs({ deel }: { deel: string }) {
+  const { spoor, niveau, geld, materialen } = inhoud.generatieschip.get(deel)!;
+  return (
+    <span className="schipprijs" role="img" aria-label={`${SPOORNAAM[spoor]} ${niveau}, ${geld} geld en ${materialen} materialen`} title={`${SPOORNAAM[spoor]} ${niveau}, ${geld} geld en ${materialen} materialen`}>
+      <b>{niveau}</b><img src={zegel(spoor)} alt="" />
+      <i />
+      <b>{geld}</b><img src={zegel("geld")} alt="" />
+      <b>{materialen}</b><img src={zegel("materiaal")} alt="" />
+    </span>
+  );
+}
+
+/** Het fiche van de familie die iets bouwde: haar kleur en symbool. */
+const Huisfiche = ({ wie }: { wie: string }) => <i className="huisfiche" style={{ background: HUIS[wie]!.kleur }}><Icoon naam={HUIS[wie]!.symbool} maat={15} /></i>;
+
 export function Schipvenster() {
   const { zicht } = useBlad();
   return (
@@ -58,13 +92,14 @@ export function Schipvenster() {
       <Schip genummerd />
       <p className="zacht">Tweehonderd jaar onderweg, en niemand weet precies waarheen. Bouwen kan in de statusfase, vanaf generatie {SCHIP_VANAF}: hooguit {SCHIPDELEN_PER_GENERATIE} onderdelen per generatie, en één per spoor per familie.</p>
       <ol className="schipdelen">
-        {nummers.map((id) => {
-          const { naam, spoor, niveau, geld, materialen, vp, sfeertekst } = inhoud.generatieschip.get(id)!;
+        {nummers.map((id, i) => {
+          const { naam, vp, sfeertekst } = inhoud.generatieschip.get(id)!;
           const wie = zicht.generatieschip.find((g) => g.deel === id)?.familie;
           return (
-            <li key={id}>
-              <b>{naam}</b> <em>{vp} VP</em>
-              <span>{wie ? <><i className="stip" style={{ background: HUIS[wie]!.kleur }} /> Gebouwd door {huis(inhoud, wie)}</> : `${SPOORNAAM[spoor]} ${niveau} · ${geld} geld · ${materialen} mat.`}</span>
+            <li key={id} className={wie ? "af" : ""}>
+              <div className="art" style={beeld(id) ? { backgroundImage: `url(${beeld(id)})` } : undefined}><small>{i + 1}</small></div>
+              <div className="naam"><b>{naam}</b><em>{vp} VP</em></div>
+              {wie ? <span className="gebouwddoor"><Huisfiche wie={wie} /> {huis(inhoud, wie)}</span> : <Schipprijs deel={id} />}
               <q>{sfeertekst}</q>
             </li>
           );
