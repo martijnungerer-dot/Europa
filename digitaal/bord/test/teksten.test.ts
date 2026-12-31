@@ -56,7 +56,7 @@ test("elke zet en elke keuze heeft een eigen, leesbare tekst en een plek op het 
     }
   }
   assert.deepEqual([...fouten].slice(0, 25), []);
-  for (const soort of ["vuist", "pot-bouwt", "spoor-terug", "sluisvloot", "sluisdoel", "andere-tegels", "tegelgebruik", "wet-kiezen", "stem", "vetorecht", "stemuitslag", "werk-plaatsen", "werk-door-wet", "startkaarten", "kaartmoment", "bezoek", "bouwvergunning", "luchtsluis", "inzien", "bordkorting", "gelijke-stand", "talentscout", "basis-ability", "tinkerplek", "kies-herstemming", "wetsstapel"]) assert.ok(vragen.has(soort), `${soort} komt voor`);
+  for (const soort of ["vuist", "pot-bouwt", "spoor-terug", "sluisvloot", "sluisdoel", "andere-tegels", "tegelgebruik", "wet-kiezen", "stem", "vetorecht", "stemuitslag", "werk-plaatsen", "werk-door-wet", "startkaarten", "kaartmoment", "bezoek", "bouwvergunning", "luchtsluis", "inzien", "bordkorting", "gelijke-stand", "talentscout", "basis-ability", "tinkerplek", "kies-herstemming", "wetsstapel", "schipbouw"]) assert.ok(vragen.has(soort), `${soort} komt voor`);
   for (const soort of ["laad-fiche", "plaats-werk", "invloedskaart"]) assert.ok(soorten.has(soort), `${soort} komt voor`);
   assert.ok(soorten.has("afluisteren"), "Signaalonderschepping komt voor");
   for (const soort of ["koeriersdienst", "speculeer", "gilde-herstel", "versnelde-bouw", "brownout", "prowess"]) assert.ok(soorten.has(soort), soort);

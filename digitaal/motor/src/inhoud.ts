@@ -161,6 +161,18 @@ export interface Invloedseffect {
   tekst: string;
 }
 
+/** Een onderdeel van het generatieschip; elk onderdeel is er één keer (§9). */
+export interface Schipdeel {
+  id: string;
+  naam: string;
+  spoor: Spoor;
+  niveau: number;
+  /** Wat het kost, in populatie. */
+  P: number;
+  vp: number;
+  sfeertekst: string;
+}
+
 export interface Inhoud {
   ontwikkelingskaarten: Map<string, Ontwikkelingskaart>;
   tegels: Map<string, Tegel>;
@@ -173,6 +185,7 @@ export interface Inhoud {
   hemellichamen: Map<string, Hemellichaam>;
   invloedskaarten: Map<string, Invloedskaart>;
   invloedseffecten: Map<string, Invloedseffect>;
+  generatieschip: Map<string, Schipdeel>;
 }
 
 export const BESTANDEN = [
@@ -186,6 +199,7 @@ export const BESTANDEN = [
   "hemellichamen.csv",
   "invloedskaarten.csv",
   "invloedseffecten.csv",
+  "generatieschip.csv",
 ] as const;
 
 export function leesVoorwaarde(tekst: string): Voorwaarde {
@@ -424,5 +438,14 @@ export function laadInhoud(bestanden: Record<string, string>): Inhoud {
     hemellichamen: opId(rijen("hemellichamen.csv").map(leesHemellichaam)),
     invloedskaarten: opId(rijen("invloedskaarten.csv").map(leesInvloedskaart)),
     invloedseffecten: opId(rijen("invloedseffecten.csv").map(leesInvloedseffect)),
+    generatieschip: opId(rijen("generatieschip.csv").map((r) => ({
+      id: r.id!,
+      naam: r.naam!,
+      spoor: r.spoor as Spoor,
+      niveau: Number(r.spoorniveau),
+      P: Number(r.populatie),
+      vp: Number(r.vp),
+      sfeertekst: r.sfeertekst!,
+    }))),
   };
 }
