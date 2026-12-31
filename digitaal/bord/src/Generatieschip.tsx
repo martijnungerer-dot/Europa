@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { SCHIP_VANAF, SCHIPDELEN_PER_GENERATIE } from "../../motor/src/generatieschip.ts";
+import { SCHIPDELEN_PER_GENERATIE } from "../../motor/src/generatieschip.ts";
 import { beeld, zegel } from "./beelden.ts";
 import { Icoon, useBlad } from "./Deel.tsx";
 import { HUIS, inhoud } from "./spel.ts";
@@ -64,19 +64,21 @@ export function Generatieschip() {
     <button className="schipvak" onClick={() => open("generatieschip")} title="Bekijk de onderdelen van het generatieschip">
       <small>Generatieschip</small>
       <Schip />
-      <small className="gewoon">{zicht.generatie < SCHIP_VANAF ? `bouwen vanaf generatie ${SCHIP_VANAF}` : `${zicht.generatieschip.length} van ${nummers.length} gebouwd`}</small>
+      <small className="gewoon">{zicht.generatieschip.length} van {nummers.length} gebouwd</small>
     </button>
   );
 }
 
-/** Wat een onderdeel vraagt, in de tokens van de kaarten: het spoor met zijn niveau, en populatie. */
+/** Wat een onderdeel vraagt, in de tokens van de kaarten: het spoor met zijn niveau, en geld of populatie. */
 export function Schipprijs({ deel }: { deel: string }) {
-  const { spoor, niveau, P } = inhoud.generatieschip.get(deel)!;
+  const { spoor, niveau, geld, P } = inhoud.generatieschip.get(deel)!;
+  const tekst = `${SPOORNAAM[spoor]} ${niveau}, kost ${[geld && `${geld} geld`, P && `${P} populatie`].filter(Boolean).join(" en ")}`;
   return (
-    <span className="schipprijs" role="img" aria-label={`${SPOORNAAM[spoor]} ${niveau}, kost ${P} populatie`} title={`${SPOORNAAM[spoor]} ${niveau}, kost ${P} populatie`}>
+    <span className="schipprijs" role="img" aria-label={tekst} title={tekst}>
       <b>{niveau}</b><img src={zegel(spoor)} alt="" />
       <i />
-      <b>{P}</b><img src={zegel("populatie")} alt="" />
+      {geld > 0 && <><b>{geld}</b><img src={zegel("geld")} alt="" /></>}
+      {P > 0 && <><b>{P}</b><img src={zegel("populatie")} alt="" /></>}
     </span>
   );
 }
@@ -89,7 +91,7 @@ export function Schipvenster() {
   return (
     <>
       <Schip genummerd />
-      <p className="zacht">Tweehonderd jaar onderweg, en niemand weet precies waarheen. Bouwen kan in de statusfase, vanaf generatie {SCHIP_VANAF}: hooguit {SCHIPDELEN_PER_GENERATIE} onderdelen per generatie, en één per spoor per familie.</p>
+      <p className="zacht">Tweehonderd jaar onderweg, en niemand weet precies waarheen. Bouwen kan in de statusfase: hooguit {SCHIPDELEN_PER_GENERATIE} onderdelen per generatie, en één per spoor per familie.</p>
       <ol className="schipdelen">
         {nummers.map((id, i) => {
           const { naam, vp, sfeertekst } = inhoud.generatieschip.get(id)!;
