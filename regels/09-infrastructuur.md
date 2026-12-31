@@ -73,16 +73,18 @@ Het schip gaat tweehonderd jaar onderweg zijn. De mensen aan boord weten niet pr
 
 | **Spoor op 6** | **Onderdeel voor 3 VP** | **Onderdeel voor 2 VP** |
 |---|---|---|
-| **Deep Space** | Motor | Dronebay |
+| **Deep Space** | Motor | Roboticsbay |
 | **Technologie** | Scheeps-AI | Laboratorium |
 | **Geld** | Boerderij | Terraformingkamer |
 | **Invloed** | Brug | Generatieraad |
 
-- Elk onderdeel kost 8 geld + 2 materialen en is er één keer. Het bijbehorende spoor moet op 6 staan.
+- Elk onderdeel kost 1 beschikbare P en is er één keer. Het bijbehorende spoor moet op 6 staan. GEWIJZIGD (31-12-2026, Martijn via chat), was 8 geld + 2 materialen.
+- De P gaat aan boord, maar de vaste voorraad blijft gelijk: in stap 9 vul je de beschikbare P gewoon weer aan (§4). Tijdelijke P mag ook.
+- Leg een token van je familie op het onderdeel.
 - Een familie bouwt per spoor hooguit één onderdeel.
 - Je bouwt hooguit 2 onderdelen per generatie, één per beurt. De ronde gaat door tot iedereen na elkaar past.
 - De familie met de minste VP op de tracker kiest als eerste, daarna de volgende. De volgorde ligt vast aan het begin van stap 7c. Bij evenveel VP gaat de beurtvolgorde voor (uitwerking van Claude).
-- Je betaalt aan de bank en krijgt de VP direct. Een onderdeel telt niet als infrastructuurtegel en kost geen onderhoud.
+- Je krijgt de VP direct. Een onderdeel telt niet als infrastructuurtegel en kost geen onderhoud.
 - Een vol schip eindigt het spel niet; dat doet alleen de race tot 40 (§2).
 
 De onderdelen en hun sfeerteksten staan in `data/generatieschip.csv`.

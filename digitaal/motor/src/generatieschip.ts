@@ -11,17 +11,16 @@ export function bouwbareDelen(tafel: Tafel, speler: string): string[] {
   const gebouwd = tafel.staat.generatieschip;
   const eigen = gebouwd.filter((x) => x.familie === speler).map((x) => delen.get(x.deel)!.spoor);
   return [...delen.values()]
-    .filter(({ id, spoor, niveau, geld, materialen }) =>
-      familie.sporen[spoor] >= niveau && familie.geld >= geld && familie.materialen >= materialen &&
+    .filter(({ id, spoor, niveau, P }) =>
+      familie.sporen[spoor] >= niveau && familie.P >= P &&
       !eigen.includes(spoor) && !gebouwd.some((x) => x.deel === id))
     .map(({ id }) => id);
 }
 
 export function bouwSchipdeel(tafel: Tafel, speler: string, id: string): void {
-  const { naam, geld, materialen, vp } = tafel.inhoud.generatieschip.get(id)!;
+  const { naam, P, vp } = tafel.inhoud.generatieschip.get(id)!;
   const familie = tafel.familie(speler);
-  familie.geld -= geld;
-  familie.materialen -= materialen;
+  familie.P -= P;
   familie.vp += vp;
   tafel.staat.generatieschip.push({ deel: id, familie: speler });
   tafel.meld("vp", `${tafel.huis(speler)} bouwt een onderdeel van het generatieschip, ${naam}, en krijgt ${vp} VP`, speler);

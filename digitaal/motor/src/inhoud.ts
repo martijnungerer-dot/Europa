@@ -157,8 +157,8 @@ export interface Schipdeel {
   naam: string;
   spoor: Spoor;
   niveau: number;
-  geld: number;
-  materialen: number;
+  /** Wat het kost, in populatie. */
+  P: number;
   vp: number;
   sfeertekst: string;
 }
@@ -428,8 +428,7 @@ export function laadInhoud(bestanden: Record<string, string>): Inhoud {
       naam: r.naam!,
       spoor: r.spoor as Spoor,
       niveau: Number(r.spoorniveau),
-      geld: Number(r.geld),
-      materialen: Number(r.materialen),
+      P: Number(r.populatie),
       vp: Number(r.vp),
       sfeertekst: r.sfeertekst!,
     }))),

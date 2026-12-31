@@ -8,7 +8,7 @@ import { huis, SPOORNAAM } from "./teksten.ts";
 /** De vorm van elk onderdeel, van de staart naar de neus, en waar zijn nummer staat. */
 const VORM: Record<string, { vorm: ReactNode; x: number; y: number }> = {
   "GS-motor": { vorm: <path d="M46 44 L24 32 L12 32 L20 50 L10 60 L20 70 L12 88 L24 88 L46 76 Z" />, x: 32, y: 60 },
-  "GS-dronebay": { vorm: <path d="M66 74 H122 L114 98 H74 Z" />, x: 94, y: 85 },
+  "GS-roboticsbay": { vorm: <path d="M66 74 H122 L114 98 H74 Z" />, x: 94, y: 85 },
   "GS-boerderij": { vorm: <path d="M64 46 C64 10 124 10 124 46 Z" />, x: 94, y: 34 },
   "GS-terraformingkamer": { vorm: <circle cx="160" cy="30" r="21" />, x: 160, y: 30 },
   "GS-laboratorium": { vorm: <path d="M136 74 H184 V90 L174 102 H146 L136 90 Z" />, x: 160, y: 87 },
@@ -19,7 +19,7 @@ const VORM: Record<string, { vorm: ReactNode; x: number; y: number }> = {
 const nummers = Object.keys(VORM);
 /** Waar het onderdeel op het beeld van het schip zit, in procenten van links en van boven. */
 const PLEK: Record<string, [number, number]> = {
-  "GS-motor": [11, 49], "GS-dronebay": [27, 84], "GS-boerderij": [28, 15], "GS-terraformingkamer": [49, 13],
+  "GS-motor": [11, 49], "GS-roboticsbay": [27, 84], "GS-boerderij": [28, 15], "GS-terraformingkamer": [49, 13],
   "GS-laboratorium": [49, 86], "GS-generatieraad": [69, 17], "GS-scheeps-ai": [69, 84], "GS-brug": [89, 49],
 };
 
@@ -69,15 +69,14 @@ export function Generatieschip() {
   );
 }
 
-/** Wat een onderdeel vraagt, in de tokens van de kaarten: het spoor met zijn niveau, geld en materialen. */
+/** Wat een onderdeel vraagt, in de tokens van de kaarten: het spoor met zijn niveau, en populatie. */
 export function Schipprijs({ deel }: { deel: string }) {
-  const { spoor, niveau, geld, materialen } = inhoud.generatieschip.get(deel)!;
+  const { spoor, niveau, P } = inhoud.generatieschip.get(deel)!;
   return (
-    <span className="schipprijs" role="img" aria-label={`${SPOORNAAM[spoor]} ${niveau}, ${geld} geld en ${materialen} materialen`} title={`${SPOORNAAM[spoor]} ${niveau}, ${geld} geld en ${materialen} materialen`}>
+    <span className="schipprijs" role="img" aria-label={`${SPOORNAAM[spoor]} ${niveau}, kost ${P} populatie`} title={`${SPOORNAAM[spoor]} ${niveau}, kost ${P} populatie`}>
       <b>{niveau}</b><img src={zegel(spoor)} alt="" />
       <i />
-      <b>{geld}</b><img src={zegel("geld")} alt="" />
-      <b>{materialen}</b><img src={zegel("materiaal")} alt="" />
+      <b>{P}</b><img src={zegel("populatie")} alt="" />
     </span>
   );
 }
@@ -97,9 +96,9 @@ export function Schipvenster() {
           const wie = zicht.generatieschip.find((g) => g.deel === id)?.familie;
           return (
             <li key={id} className={wie ? "af" : ""}>
-              <div className="art" style={beeld(id) ? { backgroundImage: `url(${beeld(id)})` } : undefined}><small>{i + 1}</small></div>
+              <div className="art" style={beeld(id) ? { backgroundImage: `url(${beeld(id)})` } : undefined}><small>{i + 1}</small><span className="tokenplek" title={wie ? `Gebouwd door ${huis(inhoud, wie)}` : "Hier komt het token van de familie die dit bouwt"}>{wie && <Huisfiche wie={wie} />}</span></div>
               <div className="naam"><b>{naam}</b><em>{vp} VP</em></div>
-              {wie ? <span className="gebouwddoor"><Huisfiche wie={wie} /> Gebouwd door {huis(inhoud, wie)}</span> : <Schipprijs deel={id} />}
+              <Schipprijs deel={id} />
               <q>{sfeertekst}</q>
             </li>
           );
