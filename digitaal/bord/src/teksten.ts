@@ -3,11 +3,14 @@ import { BELONINGEN, weggeefbaar } from "../../motor/src/facties.ts";
 import { laagVan } from "../../motor/src/grid.ts";
 import { GELD_PER_INVLOED, isKlaarlegger } from "../../motor/src/invloedskaarten.ts";
 import type { Conversie, Familie, Gebeurtenis, Handelswaar, Incentive, Incentivedoel, Keuze, Schip, Staat, Tegelgebruik, Tussenstop, Vloot, Werkplaats, Zet } from "../../motor/src/index.ts";
-import type { Inhoud } from "../../motor/src/inhoud.ts";
+import type { Inhoud, Potdeel } from "../../motor/src/inhoud.ts";
 import { isWet, WETTEN, wetkaart } from "../../motor/src/wetkaarten.ts";
 
 /** Wat het scherm nodig heeft van de staat om namen te maken; ook het zicht van één speler past. */
 export type Stand = Pick<Staat, "vloten" | "grid" | "incentives" | "missie" | "beurt" | "vraag"> & { wetten: Pick<Staat["wetten"], "stemming" | "aangenomen"> } & Partial<Pick<Staat, "tegels">> & { families: Record<string, Pick<Familie, "werf">> };
+
+/** Kort voor de tijdlijn en de pot: "3", "2M" of "1 · 1M". */
+export const kortPotdeel = ({ geld, materialen }: Potdeel) => (materialen === 0 ? `${geld}` : geld === 0 ? `${materialen}M` : `${geld} · ${materialen}M`);
 
 export const SPOORNAAM = { G: "Geld", T: "Technologie", D: "Deep Space", I: "Invloed" } as const;
 const SPOORZIN = { G: "Geldspoor", T: "Technologiespoor", D: "Deep Space-spoor", I: "Invloedspoor" } as const;

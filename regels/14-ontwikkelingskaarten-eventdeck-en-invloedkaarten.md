@@ -134,20 +134,20 @@ GEWIJZIGD (22-12-2026) — Alle acht categorieën hebben kaartontwerpen, en de o
 
 **Eventdeck**
 
-5 kaarten per generatie op de tijdlijn (GEWIJZIGD 2-11-2026, was 7), of 4 eventkaarten en 1 wet (GEWIJZIGD 29-12-2026); per ronde schuift de lijn op en vloeit de waarde van de actieve kaart in de pot. GEWIJZIGD (15-12-2026) — Het doel groeit mee: ±14 geld in generatie 1 (gemiddeld ±3 per kaart) tot ±23 in generatie 5. Het deck is de economische ruggengraat van de kolonie en escaleert over drie generatiefasen.
+5 kaarten per generatie op de tijdlijn (GEWIJZIGD 2-11-2026, was 7), of 4 eventkaarten en 1 wet (GEWIJZIGD 29-12-2026); per ronde schuift de lijn op en vloeit de waarde van de actieve kaart in de pot. GEWIJZIGD (15-12-2026) — Het doel groeit mee: ±14 geldwaarde in generatie 1 (gemiddeld ±3 per kaart) tot ±23 in generatie 5. Het deck is de economische ruggengraat van de kolonie en escaleert over drie generatiefasen. GEWIJZIGD (31-12-2026, Martijn via keuzekaart en chat): een deel van de waarde komt in materialen, 1 materiaal in plaats van 2 geld. De pot heeft ze nodig om te bouwen (§9, §12).
 
 TESTBASELINE (15-12-2026) — Het eventdeck groeit mee met de kolonie. De kaarten staan in `data/eventkaarten.csv`. Aanleiding: het potmodel van het Noodprotocol (`ontwerp/noodprotocol/voorstel.md`) laat zien dat een vast deck van ±14 geld vanaf generatie 3 ver achterblijft bij het onderhoud. Dit is een werkbaar skelet; de bedragen worden in playtest en simulatie bijgesteld.
 
-- **Drie fasedecks**, elk apart geschud: Fase I (12 kaarten, waarde 1–4, gemiddeld 2,8), Fase II (12 kaarten, waarde 2–5, gemiddeld 3,8) en Fase III (10 kaarten, waarde 3–6, gemiddeld 4,8). Daarnaast 4 Corporatiekaarten (zie hieronder).
+- **Drie fasedecks**, elk apart geschud: Fase I (12 kaarten, waarde 1–4, gemiddeld 2,8), Fase II (12 kaarten, waarde 2–5, gemiddeld 3,8) en Fase III (10 kaarten, waarde 3–6, gemiddeld 4,8). Die waarde is in geldwaarde. In elk deck geven vijf kaarten ook materialen, of alleen materialen. Daarnaast 4 Corporatiekaarten (zie hieronder).
 - **Samenstelling van de tijdlijn.** Bij de voorbereiding van elke generatie (opzet en statusfase stap 9) trek je kaarten volgens deze tabel, schudt ze samen en legt ze open op de tijdlijn. Koos de winnaar van de Kolonistenraad een wet (§19), gebruik dan de kolommen "met wet" en schud de wet mee. Won niemand de Kolonistenraad, gebruik dan de kolommen "zonder wet". GEWIJZIGD (29-12-2026, Martijn via keuzepagina):
 
 | **Generatie** | **Zonder wet: fase I / II / III** | **Naar de pot** | **Met wet: fase I / II / III** | **Naar de pot, met de wet erbij** |
 |---|---|---|---|---|
-| 1 | 5 / — / — | ±14 | — | — |
-| 2 | 3 / 2 / — | ±16 | 2 / 2 / — | ±17 |
-| 3 | 1 / 3 / 1 | ±19 | — / 3 / 1 | ±20 |
-| 4 | — / 3 / 2 | ±21 | — / 2 / 2 | ±21 |
-| 5 | — / 1 / 4 | ±23 | — / — / 4 | ±23 |
+| 1 | 5 / — / — | ±9 geld, ±2,5 mat. | — | — |
+| 2 | 3 / 2 / — | ±12 geld, ±2,5 mat. | 2 / 2 / — | ±13 geld, ±2 mat. |
+| 3 | 1 / 3 / 1 | ±14 geld, ±2,5 mat. | — / 3 / 1 | ±16 geld, ±2 mat. |
+| 4 | — / 3 / 2 | ±16 geld, ±2,5 mat. | — / 2 / 2 | ±17 geld, ±2 mat. |
+| 5 | — / 1 / 4 | ±17 geld, ±3 mat. | — / — / 4 | ±17 geld, ±3 mat. |
 
 - **Een wet is geen eventkaart.** Zij schuift wel mee op de tijdlijn, maar effecten op eventkaarten raken haar niet. Schuift zij door een extra eventkaart voorbij ronde 5, dan stemt de tafel in statusfase stap 5, op haar plek in de volgorde (§19). TESTBASELINE (29-12-2026).
 - **Gebruikte eventkaarten** gaan uit het spel; er is geen herhaling binnen een partij.
@@ -174,9 +174,9 @@ TESTBASELINE (15-12-2026) — Het eventdeck groeit mee met de kolonie. De kaarte
 - **Iets Leeft onder het IJs.** Staan meer sporen even laag, dan kies je zelf welk spoor beide tokens krijgt.
 - **De Dag van Vrijheid.** De aangevulde P kun je deze generatie nog gebruiken. In ronde 5 doet die P niets meer; de 2 invloed houd je.
 
-**Corporatiekaarten.** De winnaar van de Corporatie mag als Actie (§7) een Corporatiekaart in de tijdlijn leggen, direct achter de actieve eventkaart. Trek de bovenste van het Corporatiestapeltje (4 kaarten, waarde 3–5); de waarde gaat naar de pot zodra de kaart actief wordt, en het effect (meestal een kleine opbrengst voor de plaatser) wordt dan uitgevoerd. Een gebruikte Corporatiekaart gaat terug onder het stapeltje. GEWIJZIGD (20-12-2026): wie de kaart legt, krijgt direct 1 VP (§7).
+**Corporatiekaarten.** De winnaar van de Corporatie mag als Actie (§7) een Corporatiekaart in de tijdlijn leggen, direct achter de actieve eventkaart. Trek de bovenste van het Corporatiestapeltje (4 kaarten, waarde 3–5, waarvan de Corporatie-handelsmissie 1 geld en 1 materiaal geeft); de waarde gaat naar de pot zodra de kaart actief wordt, en het effect (meestal een kleine opbrengst voor de plaatser) wordt dan uitgevoerd. Een gebruikte Corporatiekaart gaat terug onder het stapeltje. GEWIJZIGD (20-12-2026): wie de kaart legt, krijgt direct 1 VP (§7).
 
-Te meten in de playtest: of de dekking van 80–90% van het onderhoud bij een gemiddelde tafel blijft kloppen (§12), en of het tekort vanaf generatie 3 spannend blijft zonder dat tafels die veel investeren structureel onderlopen.
+Te meten in de playtest: of de pot bij een gemiddelde tafel in ongeveer de helft van de generaties tekortkomt (§12), en of het tekort vanaf generatie 3 spannend blijft zonder dat tafels die veel investeren structureel onderlopen.
 
 ## I — Incentives
 GEWIJZIGD (28-12-2026, Martijn via chat) — Het I-spoor maakt gewenste bordacties aantrekkelijk voor andere families. De speler legt een openbare Incentivemarkering bij een actie, betaalt daarvoor een vaste prijs aan de bank en bepaalt welke andere families mogen meedoen. Wie de actie uitvoert, krijgt een beloning uit de bank. Deelname is vrijwillig; een Incentive neemt geen actie of kans van een andere speler over. Dit vervangt de vrije inzet met een bonus erbovenop.

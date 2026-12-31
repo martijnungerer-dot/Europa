@@ -25,6 +25,8 @@ Alle concrete spelinhoud als CSV-bestanden. Dit is **één bron voor twee doelen
 ## Regels voor deze map
 
 - **Elk record heeft een vast ID** (`OK-`, `IN-`, `MI-`, `MC-`, `WK-`, `FA-`, voor hemellichamen `HD-`, `H2-`, `H3-`, `S2-`, `S3-`, `N2-`, `N3-`, `U2-`, `U3-`, voor eventkaarten `EV1-`, `EV2-`, `EV3-`, `EC-`, voor familieborden `FB-`, voor invloedskaarten `IK-` en voor hun effecten `IE-`). Een variant van een wet heeft het ID van de wet met `-L`, `-M` of `-R`. Dat ID verandert nooit, ook niet als de naam verandert.
+- **Kolommen `waarde` en `materialen`** (eventkaarten): het geld en de materialen die de kaart aan de gemeenschapspot geeft (sinds 31-12-2026; eerder was `waarde` alles in geld).
+- **Kolom `rechts`** (hemellichamen): de potwaarde, in geld of in materialen, bijvoorbeeld `2 geld` of `1 materiaal`.
 - **Kolom `status`:** `concept-v22` voor alles wat uit v22 komt. Later: `test`, `definitief`, `vervallen`.
 - **Kolom `afkoop`** (ontwikkelingskaarten): afkoopprijs → stap op een spoor, bijvoorbeeld `5 → 1 T-token` (sinds 27-12-2026; G, T, D of I), zoals in Bijlage C.
 - **Kolommen `bijnaam`, `zoekt`, `verval_soort` en `verval`** (ontwikkelingskaarten, sinds 24-12-2026): wat er gebeurt als het personage van plek 6 van de ontwikkelingslijn valt (§14). `zoekt` is wie bezoek krijgt; `verval_soort` is `kost`, `geeft` of `bijzonder` (raakt geen familie op een spoor). Bij `zoekt` met "kiest" kiest die familie alleen waar het personage of schip komt te liggen. `geeft` is groen verval, de andere twee zijn rood. De kolom `kant` (`rat` of `held`) is op 27-12-2026 vervallen. De kolom `effect` bevat alleen nog wat je krijgt als je de kaart koopt.
