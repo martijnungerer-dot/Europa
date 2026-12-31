@@ -2,6 +2,18 @@
 
 Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovenaan. Voorstellen die nog niet zijn bevestigd staan onder "Openstaande voorstellen".
 
+## 2026-12-31
+
+- **De vakjes links op de missiekaart zijn goedkoper (TESTBASELINE).** 4, 2 en 1 VP voor 7, 4 en 2 geld; elke volgende positie 1 VP voor 2 geld. De drempel van de barometer blijft de som van de linkse posities en is bij 4 spelers nu 13. Vervangt 3, 2 en 1 VP voor 12, 8 en 4 geld (6-7-2026). Voorstel van Claude na een voorzet van Martijn, gekozen door Martijn op de keuzepagina. Verwerkt in §2, §8, §15, Bijlage B en `data/missiechassis.csv` (kolom `prijs_per_vp` heet nu `prijs_per_positie`).
+- **Ontwikkelingstokens horen bij ontwikkelingskaarten en infrastructuur, "eigenlijk niet te veel" op missies.** Ontwerpregel van Martijn via de keuzepagina. Alleen Navigatieopleiding (Het Buitenringkonvooi) houdt haar token.
+- **Tien versnellers hebben een nieuw effect of een nieuwe prijs (TESTBASELINE).** Gekozen door Martijn op de keuzepagina, uit voorstellen van Claude. De teksten staan in Bijlage B en `data/missiekaarten.csv`.
+  - Investeringsfonds (5 geld) en Restwarmtecontract (4 geld): een enginekaart van level 1. Onderzoeksconsortium (6 geld): een upgrade van level 1.
+  - Lobbyist (4 geld): 2 invloed en 1 invloedskaart.
+  - Headhunter (3 geld): koop direct een kaart van de lijn met 4 geld korting. Talentscout (3 geld): bekijk de bovenste 3 kaarten van de stapel en koop er hooguit één met 2 geld korting.
+  - Agendazetter (2 geld): een herstemming met 3 stemkracht extra. Vervangt de stemkracht die bleef liggen (29-12-2026).
+  - Leerwerkplaats (3 geld): gebruik direct een vrije P-tegel zonder P.
+  - Havenrechten (3 geld): een schip 2-3 in de Dokring en 1 extra gridactie. Loodsen (2 geld): 2 gridkaarten in je hand en 1 extra gridactie. Dat het schip ook op een Safe Haven mag, is van Martijn.
+
 ## 2026-12-30
 
 - **Magistraat Corwin en Senator Malbrec passen bij de wetten op de tijdlijn (TESTBASELINE).** Corwin (6 geld) laat de tafel aan het einde van de ronde opnieuw stemmen over een geldende wet en geeft +2 stemkracht bij elke wetstemming deze generatie; als hij valt, kijk je naar de bovenste kaart van de gesloten wetsstapel. Malbrec kost nu 8 geld met I ≥ 4 (was 6 geld zonder voorwaarde) en haalt voor 2 legitimiteit een geldende wet weg. Voorstel van Claude, beide kaarten goedgekeurd door Martijn op de nalooppagina (29-12-2026). De nieuwe afkoopprijzen en het zwaardere verval van Malbrec volgen met de rest van de spooropbouw. Verwerkt in Bijlage C, `data/ontwikkelingskaarten.csv`, de regelmotor en het digitale bord.

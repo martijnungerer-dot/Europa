@@ -1,5 +1,5 @@
 import { BORDKORTING, bouw, koopbareTegels, koopTegel, koopTussendoor, MAX_AANSCHAF, plekVrij } from "./aanschaf.ts";
-import { barometerdrempel, gebruikTegel, haalVanLijn, tegelzetten, vpOpPositie } from "./biedfase.ts";
+import { barometerdrempel, gebruikTegel, haalVanLijn, tegelzetten, VERSNELLERSTAPPEN, vpOpPositie } from "./biedfase.ts";
 import { bordplekken, heeftEenWinst, ruimBordOp } from "./bordpersonages.ts";
 import { beloon, bepaalRangorde, bieders, geefAbility, geefGeschenk, gelijkeStanden, kiesBeloning, plaatsen, schuifMarkerOp, weggeefbaar } from "./facties.ts";
 import { isWet } from "./wetkaarten.ts";
@@ -37,7 +37,6 @@ const SOLDIJ = 3;
 /** De Open Bouwplaats legt een tegel van hooguit dit level neer (Bijlage B). */
 const MISSIETEGEL_LEVEL = 3;
 const POTPRIJS_PER_LEVEL = 4;
-const SCOUTKAARTEN = 3;
 const KAARTEN_PER_GENERATIE = 2;
 const INKOMEN = [0, 1, 2, 4, 6, 9, 12, 14, 16, 18];
 
@@ -623,25 +622,6 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       tafel.meld("factie", `${tafel.huis(speler)} wint deze generatie elke gelijke stand bij de facties`, speler);
     },
   },
-  talentscout: {
-    voer(tafel, { speler, gelegd = [] }) {
-      const s = tafel.staat;
-      if (gelegd.length === 0) {
-        if (s.ontwikkelstapel.length < SCOUTKAARTEN) s.ontwikkelstapel.push(...tafel.schud(s.aflegstapel.splice(0)));
-        tafel.onthuld = true;
-      }
-      const opties = s.ontwikkelstapel.slice(0, SCOUTKAARTEN).filter((k) => !gelegd.includes(k));
-      return { speler, tekst: `Welke kaart leg je ${gelegd.length === 0 ? "bovenop" : "daaronder"}?`, opties, geheim: true };
-    },
-    antwoord(tafel, { speler, gelegd = [] }, keuze) {
-      const nu = [...gelegd, keuze as string];
-      const stapel = tafel.staat.ontwikkelstapel;
-      const boven = stapel.slice(0, SCOUTKAARTEN);
-      if (nu.length < boven.length - 1) return tafel.eerst({ doe: "talentscout", speler, gelegd: nu });
-      stapel.splice(0, boven.length, ...nu, ...boven.filter((k) => !nu.includes(k)));
-      tafel.meld("verkenning", `${tafel.huis(speler)} legt de bovenste ${boven.length} ontwikkelingskaarten terug in een eigen volgorde`, speler);
-    },
-  },
   /** Stap 7b: de winnaar van het Technisch Gilde kiest wat de pot bouwt en krijgt de tokens (§9). */
   "pot-bouwt": {
     voer(tafel) {
@@ -753,8 +733,6 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       s.populatieGratis = false;
       s.snelheid = 0;
       s.kolonisten = 0;
-      s.havenrechten = [];
-      for (const vloot of s.vloten) delete vloot.loodsen;
       s.generatie += 1;
       s.ronde = 0;
       s.fase = "voorbereiding";
@@ -773,6 +751,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
     },
   },
   ...RUIMTESTAPPEN,
+  ...VERSNELLERSTAPPEN,
   ...INVLOEDSTAPPEN,
   handel: HANDELSTAP,
   ...HEMELSTAPPEN,

@@ -39,7 +39,7 @@ Een goedkoop schip (4 geldwaarde, §11) verdient zich daarmee terug in één cla
 | **Schip 2-2**                          | 4 geld + 1 materiaal  | 6              |
 | **Verdedigingswerk 1-3** (NIEUW 28-12-2026) | 1 geld + 1 materiaal | 3 |
 | **Ontwikkelingskaart**                 | 3–10 geld             | 3–10           |
-| **Missiebijdrage links (1e/2e/3e)**    | 12 / 8 / 4 geld       | 4 geld per VP  |
+| **Missiebijdrage links (1e/2e/3e)**    | 7 / 4 / 2 geld        | 4 / 2 / 1 VP (GEWIJZIGD 31-12-2026) |
 | **Populatie (referentiewaarde)**       | —                     | 9              |
 | **1 VP (zuivere ankerwaarde)**         | —                     | 9              |
 

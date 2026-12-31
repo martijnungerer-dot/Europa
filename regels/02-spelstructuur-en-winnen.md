@@ -12,7 +12,7 @@ TESTBASELINE (15-12-2026) — De VP-bronnen en de eindtelling hieronder zijn een
 
 | Bron | VP | Wanneer |
 |---|---|---|
-| **Missiekaarten** (§8) | Linkerzijde 3/2/1 VP in volgorde van bijdrage; barometerbonus +1 VP per gevuld linkervakje | Statusfase stap 8 |
+| **Missiekaarten** (§8) | Linkerzijde 4/2/1 VP in volgorde van bijdrage (GEWIJZIGD 31-12-2026, was 3/2/1); barometerbonus +1 VP per gevuld linkervakje | Statusfase stap 8 |
 | **Publieke Werken** (§9) | 1 VP per actie | Direct |
 | **Deep Space** (§11) | Hemellichaam in laag 2: 1 VP (op 11 van de 14 hemellichamen); laag 3: 3 VP (op 5 van de 6); Dokring: 0 VP | In statusfase stap 4: bij een inname (één keer per speler per kaart, ook als je haar van een ander afpakt) en opnieuw in elke volgende generatie dat je familiefiche er nog ligt (GEWIJZIGD 27 en 28-12-2026) |
 | **Politiek** (§19) | +2 VP voor elke speler die op de aangenomen variant van een permanente-wetstemming stemde; +1 VP voor de familie met de meeste stemkracht op die variant, bij een gelijke stand voor niemand (GEWIJZIGD 28-12-2026, TESTBASELINE); bij een herstemming alleen 1 VP voor de grootste steun (GEWIJZIGD 29-12-2026); +2 VP voor de winnaar van de Kolonistenraad | Direct na de stemming; de 2 VP van de Kolonistenraad direct bij de factieresolutie |

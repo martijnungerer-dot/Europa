@@ -39,10 +39,10 @@ Een effect dat je zelf mag inzetten, kies je gesloten bij je stem. Hooggerechtsh
 
 TOEGEVOEGD (29-12-2026, Martijn via keuzepagina; uitwerking van Claude).
 
-**Herstemming.** Sommige kaarten en één familiebord laten de tafel opnieuw stemmen. Wie dat begint, wijst meteen een geldende wet aan.
+**Herstemming.** Sommige kaarten, één familiebord en de versneller Agendazetter (Bijlage B, TOEGEVOEGD 31-12-2026) laten de tafel opnieuw stemmen. Wie dat begint, wijst meteen een geldende wet aan.
 
 - De tafel stemt aan het einde van deze ronde, na de tijdlijn, over de drie varianten van die wet. Stemmen en tellen gaat zoals in §19.1.
-- Wie de herstemming begon, beslist bij gelijkspel. De +1 stemkracht voor het brengen van de wet geldt niet.
+- Wie de herstemming begon, beslist bij gelijkspel. De +1 stemkracht voor het brengen van de wet geldt niet. Wie met Agendazetter begon, heeft bij deze stemming 3 stemkracht extra.
 - De nieuwe uitslag vervangt de oude en geldt direct. Dezelfde variant mag weer winnen.
 - De pot krijgt niets.
 - Alleen de familie met de meeste stemkracht op de aangenomen variant krijgt VP: 1. Bij een gelijke stand krijgt niemand die.

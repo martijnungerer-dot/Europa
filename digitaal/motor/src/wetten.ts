@@ -12,6 +12,8 @@ const TREKKEN = 3;
 const NIET = "niet";
 const LIGGEN = "laten liggen";
 const LEGITIMITEIT = 3;
+/** Zoveel stemkracht heeft Agendazetter extra (Bijlage B). */
+const AGENDAZETTER = 3;
 const VP = { voor: 2, grootste: 1 };
 const VARIANTEN = [0, 1, 2] as const;
 
@@ -166,11 +168,11 @@ export const herstembaar = (tafel: Tafel): string[] => {
   return aangenomen.map((w) => w.wet).filter((wet) => !herstemd.includes(wet));
 };
 
-/** De tafel stemt aan het einde van deze ronde opnieuw over deze wet (§19.2). */
-export function beginHerstemming(tafel: Tafel, speler: string, wet: string): void {
+/** De tafel stemt aan het einde van deze ronde opnieuw over deze wet (§19.2). `extra`: stemkracht voor wie haar begint. */
+export function beginHerstemming(tafel: Tafel, speler: string, wet: string, extra = 0): void {
   const { wetten } = tafel.staat;
   wetten.herstemd.push(wet);
-  wetten.herstemmingen.push({ wet, door: speler });
+  wetten.herstemmingen.push({ wet, door: speler, ...(extra > 0 && { extra }) });
   tafel.meld("wet", `${tafel.huis(speler)} laat de tafel aan het einde van deze ronde opnieuw stemmen over ${wetkaart(wet).naam}`, speler);
 }
 
@@ -192,10 +194,10 @@ const inStemming = (tafel: Tafel) => {
 
 /** De stemkracht die een familie op haar eigen variant legt (§19.1). */
 function kracht(tafel: Tafel, speler: string, { invloed, metGeld, legitimiteit }: Stem): number {
-  const { sporen, stembonus } = tafel.familie(speler);
-  const { door, herstemming } = tafel.staat.wetten.stemming!;
+  const { sporen } = tafel.familie(speler);
+  const { door, herstemming, extra = 0 } = tafel.staat.wetten.stemming!;
   // Wie een herstemming begint, krijgt de stemkracht voor het brengen van de wet niet (§19.2).
-  return sporen.I + invloed + metGeld + LEGITIMITEIT * legitimiteit + stembonus + som(tafel, speler, "stemkracht") + (door === speler && !herstemming ? 1 : 0);
+  return sporen.I + invloed + metGeld + LEGITIMITEIT * legitimiteit + som(tafel, speler, "stemkracht") + (door !== speler ? 0 : herstemming ? extra : 1);
 }
 
 const reeks = (n: number) => [...Array(n + 1).keys()];
@@ -359,8 +361,6 @@ export const WETSTAPPEN: { [D in Wetstap]: Afhandeling<StapVan<D>> } = {
       const hoogste = Math.max(...voor.map((id) => kracht(tafel, id, stemmen[id]!)));
       const grootste = voor.filter((id) => kracht(tafel, id, stemmen[id]!) === hoogste);
       if (grootste.length === 1) geefVp(tafel, grootste[0]!, VP.grootste, "voor de grootste steun");
-      // De Agendazetter telt alleen bij de eerstvolgende stemming (Bijlage B).
-      for (const familie of Object.values(s.families)) familie.stembonus = 0;
       s.wetten.stemming = null;
     },
   },
@@ -383,10 +383,8 @@ export const WETSTAPPEN: { [D in Wetstap]: Afhandeling<StapVan<D>> } = {
   },
   /** De Volksraadpleging (Bijlage B). */
   agendazetter: {
-    voer(tafel, { speler }) {
-      tafel.familie(speler).stembonus += 1;
-      tafel.geef(speler, [{ soort: "token", spoor: "I", aantal: 1 }], "Agendazetter");
-    },
+    voer: (tafel, { speler }) => ({ speler, tekst: "Over welke wet laat Agendazetter de tafel aan het einde van deze ronde opnieuw stemmen?", opties: herstembaar(tafel) }),
+    antwoord: (tafel, { speler }, keuze) => beginHerstemming(tafel, speler, keuze as string, AGENDAZETTER),
   },
 };
 

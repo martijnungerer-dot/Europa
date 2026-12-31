@@ -147,13 +147,13 @@ test("§4: tokens naar keuze worden één voor één gevraagd, tot het maximum v
   assert.equal(na.beurt!.speler, ORSINI);
 });
 
-test("§8 links: 12, 8 en 4 geld voor 3, 2 en 1 VP, 2 geld per vakje naar de pot, alles op de barometer, 1 legitimiteit", () => {
+test("§8 links: 7, 4 en 2 geld voor 4, 2 en 1 VP, 2 geld per vakje naar de pot, alles op de barometer, 1 legitimiteit", () => {
   let s = begin();
   s = doe(s, { soort: "missie-links", speler: ORSINI });
-  assert.deepEqual([s.families[ORSINI]!.geld, s.pot, s.missie.barometer, s.families[ORSINI]!.legitimiteit], [10, 2, 12, 1]);
+  assert.deepEqual([s.families[ORSINI]!.geld, s.pot, s.missie.barometer, s.families[ORSINI]!.legitimiteit], [15, 2, 7, 1]);
   s = doe(pas(s).staat, { soort: "missie-links", speler: HALDEN });
   s = doe(pas(s).staat, { soort: "missie-links", speler: LINDQVIST });
-  assert.deepEqual([s.families[HALDEN]!.geld, s.families[LINDQVIST]!.geld, s.pot, s.missie.barometer], [10, 14, 6, 24]);
+  assert.deepEqual([s.families[HALDEN]!.geld, s.families[LINDQVIST]!.geld, s.pot, s.missie.barometer], [14, 16, 6, 13]);
   assert.equal(s.families[ORSINI]!.vp, 0);
   assert.match(redenVan(pas(s).staat, { soort: "missie-links" })!, /vakjes/);
 });
