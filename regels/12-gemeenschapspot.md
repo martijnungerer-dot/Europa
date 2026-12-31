@@ -31,7 +31,7 @@ De gemeenschapspot is de collectieve schatkist van de kolonie; de stand is altij
 
 **Ruilkoersen met de pot (vastgesteld 6-7-2026)**
 
-Ruilen is een open actie, maximaal 1× per biedfase en **maximaal 3 conversies per actie** (vastgesteld 6-7-2026). Principe: **de pot rekent altijd een marge** — ruilen is een noodventiel, geen verdienmodel. **De materialen in een ruil komen uit de bank en gaan naar de bank**; alleen het geld komt uit de pot of gaat erin. Zo raakt de pot niet vol met materialen van spelers. Dit geldt ook voor Handelskonvooi, Handelsdag en de Marktspeculant. TESTBASELINE (31-12-2026, voorstel van Claude).
+Ruilen is een open actie, maximaal 1× per biedfase en **maximaal 3 conversies per actie** (vastgesteld 6-7-2026). Principe: **de pot rekent altijd een marge** — ruilen is een noodventiel, geen verdienmodel. **De materialen in een ruil komen uit de bank en gaan naar de bank**; alleen het geld komt uit de pot of gaat erin. Zo raakt de pot niet vol met materialen van spelers. Dit geldt ook voor De Markt op het IJs, De Grote Veiling en de Marktspeculant. TESTBASELINE (31-12-2026, voorstel van Claude).
 
 | **Ruil**                      | **Koers**                                                                       |
 |-------------------------------|---------------------------------------------------------------------------------|
