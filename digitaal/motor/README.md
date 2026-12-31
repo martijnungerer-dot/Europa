@@ -53,7 +53,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 | Deep Space: grid van 18 vakjes, laagdecks, Reach, vlootlimiet, Scheepswerf, bewegen over hyperlanes, schepen achterlaten en oppikken, ontdekken en kaarten draaien, non-kaarten | §11 |
 | Technologiefiches gesloten bewaren op het familiebord en op een schip leggen; verdedigingswerken kopen, meenemen, plaatsen en ermee vechten | §9, §10, §11 |
 | Gevechten: schade verdelen, terugtrekken, cascade, doorbraak, herstel | §11 |
-| Claims, inname, bezetting en de bonussen van laag 3; het familiefiche; Safe Havens met extra hoofdactie, die blijven liggen, en de ruil die op elke Safe Haven mag | §11, §12 |
+| Een bonus kiezen bij aankomst (stap `hemelbonus`) of met de gridactie `activeer`, inname, VP voor bezit en de onderste balk van laag 3; het familiefiche; Safe Havens met extra hoofdactie, die blijven liggen, en de ruil die op elke Safe Haven mag | §11, §12 |
 | Prospecteerders (ability en Verkenningsmissie), Deep Space Integratie, startschip en snelheid van Huis Marek | §4, §7, §11 |
 | Wetten: een van drie kiezen uit de gesloten stapel, de wet op de tijdlijn, de gesloten stemming aan het einde van de ronde met VP en geld voor de pot, en het effect van alle 33 varianten; opnieuw stemmen en een wet weghalen; Juridisch Vetorecht, Agendazetter en het familiebord van Huis Sarra | §14, §19, Bijlage A en B |
 | Eindtelling en gelijkspel | §2 |
@@ -69,7 +69,7 @@ De motor doet nooit alsof: een kaart of versneller waarvan hij het effect niet k
 
 ## Vragen voor Martijn
 
-Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze; dat is geen besluit. Vraag 1, 2, 3, 4, 5, 8, 11, 13, 15, 23, 25, 26, 27, 31, 33, 36, 38, 39, 54, 61, 63, 66 t/m 70, 73, 75 t/m 77, 81 en 82 zijn beantwoord en staan nu in §5, §7, §8, §9, §11, §14, §19 en Bijlage A en C. Vraag 48 (Loodsen) is vervallen met het nieuwe effect van die versneller.
+Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze; dat is geen besluit. Vraag 1, 2, 3, 4, 5, 8, 11, 12, 13, 15, 23, 25, 26, 27, 31, 33, 36, 38, 39, 54, 61, 63, 66 t/m 70, 73, 75 t/m 77, 81 en 82 zijn beantwoord en staan nu in §5, §7, §8, §9, §11, §14, §19 en Bijlage A en C. Vraag 48 (Loodsen) is vervallen met het nieuwe effect van die versneller.
 
 | Nr. | Vraag | Voorlopig in de motor |
 |---|---|---|
@@ -77,7 +77,6 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 7 | Wat gebeurt er bij ruilen als de pot te weinig geld heeft (§12)? | Die ruil kan dan niet |
 | 9 | Welke koopvoorwaarde hebben de P-tegels? In `data/` staat alleen de voorwaarde om ze te gebruiken. | De gewone voorwaarde van het level (T ≥ 1 of T ≥ 3) |
 | 10 | Liggen de tegels die in dit spel te koop zijn vanaf het begin open (§9)? | Ja, geloot bij de opzet |
-| 12 | Telt een vloot die je net in de Dokring koopt als aangekomen, zodat zij daar kan claimen zonder te bewegen (§11)? | Ja |
 | 14 | Geeft terugtrekken naar een Safe Haven ook de extra hoofdactie (§11)? | Nee |
 | 16 | Hoeveel technologiefiches van elke soort zijn er (§10)? En mag een gekocht fiche op elk eigen schip, waar het ook ligt? | N − level, minstens 1, net als bij upgrades; ja, op elk schip. Een bewaard fiche alleen op een schip in de basis, de Dokring of op de Scheepswerf (§10) |
 | 17 | Geldt voor een aankoop op een tegel ook de D-voorwaarde van die tegel (§10)? | Nee, alleen de T-drempel van het level: 1, 3, 6 of 9 |

@@ -65,7 +65,7 @@ export const vak = (rij: number, kolom: number) => (rij - 1) * 3 + kolom - 1;
 
 export function leg(s: Staat, plek: number, kaart: string, gedraaid = false): void {
   for (const laag of ["2", "3"] as const) s.laagdecks[laag] = s.laagdecks[laag].filter((k) => k !== kaart);
-  s.grid[plek] = { kaart, gedraaid, bezetter: null, ingenomen: [], verkend: null, werk: null };
+  s.grid[plek] = { kaart, gedraaid, bezetter: null, ingenomen: [], verkend: null, werk: null, gebruikt: [], balkOp: false };
 }
 
 /** Zet een vloot neer; schepen als "2-1". Geeft het ID van de vloot. */
@@ -75,7 +75,7 @@ export function vloot(s: Staat, eigenaar: string | null, plek: number | null, ..
     id,
     eigenaar,
     vak: plek,
-    aankomst: s.teller++,
+    
     tot: null,
     extra: false,
     schepen: schepen.map((waarden) => {

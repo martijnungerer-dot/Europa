@@ -92,7 +92,7 @@ const RICHTINGEN: Richting[] = ["N", "NO", "O", "ZO", "Z", "ZW", "W", "NW"];
 /** De unieke bonus van een hemellichaam in laag 3. */
 export type Laagbonus = "aanschaf" | "bod" | "gridactie" | "invloedskaart" | "schip";
 const LAAGBONUS: Record<string, Laagbonus> = {
-  "+1 persoonlijke infrastructuuraankoop in stap 7 van deze statusfase": "aanschaf",
+  "Je mag deze statusfase 1 infrastructuurtegel kopen": "aanschaf",
   "volgende generatie één factiebod van 1 zonder hoofdactie": "bod",
   "volgende generatie één extra gridactie in ronde 1": "gridactie",
   "trek direct 1 extra invloedskaart (handlimiet 5 blijft)": "invloedskaart",
@@ -105,17 +105,27 @@ export interface Potdeel {
   materialen: number;
 }
 
+/** Eén bonus op een hemellichaam: baten, of een gratis technologiefiche van dit level. */
+export interface Hemelbonus {
+  tekst: string;
+  baten: Baat[];
+  fiche: number | null;
+}
+
 export interface Hemellichaam {
   id: string;
   /** Laag 1 is de Dokring. */
   laag: 1 | 2 | 3;
   soort: "hemellichaam" | "safe haven" | "non-kaart";
   naam: string;
-  links: Baat[];
-  /** Delen van de opbrengst die de motor nog niet kan uitvoeren. */
-  open: string[];
-  bonus: Laagbonus | null;
+  /** De bonussen links: bij aankomst of activeren kies je er één (§11). */
+  keuzes: Hemelbonus[];
+  /** De onderste balk; alleen in laag 3. */
+  balk: Laagbonus | null;
+  /** De VP bij je eerste inname. */
   vp: number;
+  /** De VP voor de bezitter in elke volgende generatie. */
+  vpBezit: number;
   potwaarde: Potdeel;
   /** Actieve hyperlanes als de kaart rechtop ligt. */
   lanes: Richting[];
@@ -319,17 +329,22 @@ function leesPotwaarde(tekst: string, id: string): Potdeel {
   return soort === "geld" ? { geld: Number(aantal), materialen: 0 } : { geld: 0, materialen: Number(aantal) };
 }
 
+function leesHemelbonus(tekst: string, id: string): Hemelbonus {
+  const fiche = /^1 L(\d)-technologiefiche naar keuze uit de voorraad$/.exec(tekst);
+  const baten = fiche ? [] : leesOpbrengst(tekst);
+  if (!baten) throw new Error(`Onleesbare bonus bij ${id}: "${tekst}"`);
+  return { tekst, baten, fiche: fiche && Number(fiche[1]) };
+}
+
 function leesHemellichaam(rij: Rij): Hemellichaam {
   const id = rij.id!;
   const laag = ({ Dokring: 1, "Laag 2": 2, "Laag 3": 3 } as const)[rij.deck as "Dokring"];
   const wet = rij.soort === "wetkaart-extra";
   const soort = wet ? "non-kaart" : (rij.soort as Hemellichaam["soort"]);
   if (!laag || !["hemellichaam", "safe haven", "non-kaart"].includes(soort)) throw new Error(`Onbekend deck of soort bij ${id}`);
-  const [links, bonustekst] = rij.links!.split("; bonus: ");
-  const bonus = bonustekst ? LAAGBONUS[bonustekst] : null;
-  if (bonus === undefined) throw new Error(`Onleesbare bonus bij ${id}: "${bonustekst}"`);
-  // Wie een hemellichaam claimt, kiest daar niet voor per deel: wat leesbaar is krijgt hij, de rest blijft open.
-  const delen = links === "" ? [] : links!.split(" + ").map((tekst) => ({ tekst, baat: leesBaat(tekst) }));
+  const [links, balktekst] = rij.links!.split("; bonus: ");
+  const balk = balktekst ? LAAGBONUS[balktekst] : null;
+  if (balk === undefined) throw new Error(`Onleesbare onderste balk bij ${id}: "${balktekst}"`);
   const lanes = rij.hyperlanes_open === "Alle 8" ? RICHTINGEN : rij.hyperlanes_open!.split(", ").filter(Boolean);
   if (!lanes.every((r) => RICHTINGEN.includes(r as Richting))) throw new Error(`Onleesbare hyperlanes bij ${id}`);
   return {
@@ -337,11 +352,11 @@ function leesHemellichaam(rij: Rij): Hemellichaam {
     laag,
     soort,
     naam: rij.naam!,
-    links: delen.flatMap(({ baat }) => baat ?? []),
-    open: delen.filter(({ baat }) => !baat).map(({ tekst }) => tekst),
-    bonus,
+    keuzes: links === "" ? [] : links!.split(" / ").map((tekst) => leesHemelbonus(tekst, id)),
+    balk,
     ruil: rij.ruil ?? "",
     vp: Number(rij.vp),
+    vpBezit: Number(rij.vp_bezit),
     potwaarde: leesPotwaarde(rij.rechts!, id),
     lanes: lanes as Richting[],
     effecttekst: rij.effect!,
