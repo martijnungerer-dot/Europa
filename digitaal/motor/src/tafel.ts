@@ -116,8 +116,8 @@ export class Tafel {
     for (const baat of baten) {
       if (baat.soort === "token") this.token(speler, baat.spoor, baat.aantal);
       else if (baat.soort === "keuzetoken") {
-        const { uit, aantal, verschillend } = baat;
-        keuzes.push({ doe: "kies-token", speler, uit, aantal, ...(verschillend && { verschillend }) });
+        const { uit, aantal } = baat;
+        keuzes.push({ doe: "kies-token", speler, uit, aantal });
       } else if (baat.soort === "schip") keuzes.push({ doe: "schip", speler });
       else if (baat.soort === "invloedskaarten") this.trekInvloedskaarten(speler, baat.aantal);
       else familie[baat.soort] += baat.aantal;

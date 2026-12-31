@@ -25,7 +25,7 @@ const alle = (s: Staat, keuze: (s: Staat) => Keuze): Staat => {
 };
 const schip = (id: string, waarden = [2, 2]) => ({ id, aanval: waarden[0]!, verdediging: waarden[1]!, schade: 0, fiche: null, drone: false });
 const legVloot = (s: Staat, id: string, eigenaar: string | null, vak: number | null, ...schepen: ReturnType<typeof schip>[]) =>
-  s.vloten.push({ id, eigenaar, vak, aankomst: 0, tot: null, extra: false, schepen });
+  s.vloten.push({ id, eigenaar, vak, tot: null, extra: false, schepen });
 
 test("§14: de motor kent alle eventteksten", () => {
   const open = [...inhoud.events.values()].filter((e) => e.effecttekst && !e.plaatser && !eventeffect(e.effecttekst)).map((e) => e.naam);

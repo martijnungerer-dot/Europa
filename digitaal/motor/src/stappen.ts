@@ -6,7 +6,7 @@ import { beloon, bepaalRangorde, bieders, geefAbility, geefGeschenk, gelijkeStan
 import { isWet } from "./wetkaarten.ts";
 import { betaalLoges, geefDoor, laatVallen, neemBezoek } from "./lijn.ts";
 import { herstelSchepen, zet, resetVloten, RUIMTESTAPPEN, sluisdoelen, vlootsnelheid } from "./deepspace.ts";
-import { neemSchip, vlotenVan, vlootVan } from "./grid.ts";
+import { DOKRING, neemSchip, vlotenVan, vlootVan } from "./grid.ts";
 import { eventeffect, EVENTSTAPPEN } from "./gebeurtenissen.ts";
 import { bouwbareDelen, bouwSchipdeel, SCHIP_VANAF, SCHIPDELEN_PER_GENERATIE } from "./generatieschip.ts";
 import { HEMELSTAPPEN } from "./hemel.ts";
@@ -468,7 +468,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       tafel.token(stap.speler, keuze as Spoor, 1);
       tafel.meld("ontwikkeling", `${tafel.huis(stap.speler)} kiest 1 stap op het ${keuze as string}-spoor`, stap.speler);
       const gekozen = [...(stap.gekozen ?? []), keuze as Spoor];
-      const hooguit = stap.verschillend ? 1 : (stap.hooguit ?? Infinity);
+      const hooguit = stap.hooguit ?? Infinity;
       const uit = stap.uit.filter((spoor) => gekozen.filter((x) => x === spoor).length < hooguit);
       if (stap.aantal > 1) tafel.eerst({ ...stap, uit, aantal: stap.aantal - 1, gekozen });
     },
@@ -751,6 +751,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       s.biedingenOpen = false;
       s.beschermd = [];
       s.tegels = s.tegels.map(({ nieuw: _, ...tegel }) => tegel);
+      for (const vak of DOKRING) s.grid[vak]!.gebruikt = [];
       s.bezet = {};
       s.markt = null;
       s.brownout = [];

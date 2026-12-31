@@ -19,6 +19,7 @@ export const SOORTNAAM: Record<Zet["soort"], string> = {
   herstel: "Tegel herstellen",
   "legitimiteit-omzetten": "Legitimiteit omzetten",
   beweeg: "Vloot bewegen",
+  activeer: "Hemellichaam activeren",
   dronehangar: "Schepen",
   scheepswerf: "Schepen",
   "koop-techniek": "Techniek kopen",

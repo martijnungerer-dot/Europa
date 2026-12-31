@@ -85,10 +85,6 @@ export function plaatsnaam(inhoud: Inhoud, stand: Stand, vak: number | null): st
   return kaart ? inhoud.hemellichamen.get(kaart)!.naam : `leeg vakje in laag ${laagVan(vak)} (${vaknaam(vak)})`;
 }
 
-/** Op hoeveel vakjes twee families allebei een vloot hebben; bij meer dan één zegt een ruil ook waar hij is. */
-const samen = (stand: Stand, a: string, b: string) =>
-  new Set(stand.vloten.filter((v) => v.eigenaar === a && stand.vloten.some((w) => w.eigenaar === b && w.vak === v.vak)).map((v) => v.vak)).size;
-
 export const schipkort = (schip: Pick<Schip, "aanval" | "verdediging">) => `${schip.aanval}-${schip.verdediging}`;
 
 function schipVan(stand: Stand, id: string): { schip: Schip; vloot: Vloot | null; nummer: number } | null {
@@ -231,6 +227,8 @@ export function zettekst(inhoud: Inhoud, stand: Stand, zet: Zet): string {
       return `Herstel ${tegelnaam(inhoud, zet.tegel, stand)}`;
     case "legitimiteit-omzetten":
       return "Zet legitimiteit om";
+    case "activeer":
+      return `Kies nog een bonus op ${plaatsnaam(inhoud, stand, zet.vak)}`;
     case "beweeg": {
       const fiches = (zet.fiches ?? []).map((id) => {
         const gevonden = schipVan(stand, id)!;
@@ -249,7 +247,7 @@ export function zettekst(inhoud: Inhoud, stand: Stand, zet: Zet): string {
     case "speculeer":
       return `Marktspeculant: verkoop ${zet.aantal} ${zet.aantal === 1 ? "materiaal" : "materialen"} aan de pot voor ${zet.aantal * SPECULATIEPRIJS} geld`;
     case "handel":
-      return `Stel ${huis(inhoud, zet.met)}${samen(stand, zet.speler, zet.met) > 1 ? ` bij ${plaatsnaam(inhoud, stand, zet.vak)}` : ""} een ruil voor: ${waartekst(inhoud, stand, zet.geef)} voor ${waartekst(inhoud, stand, zet.krijg) || (zet.geef.fiche ? "een technologiefiche dat de ander kiest" : "een invloedskaart die de ander kiest")}${zet.geef.fiche && inhoud.techniek.has(zet.geef.fiche) && zet.krijg.geld ? " en een technologiefiche dat de ander kiest" : ""}`;
+      return `Stel ${huis(inhoud, zet.met)} op ${plaatsnaam(inhoud, stand, zet.vak)} een ruil voor: ${waartekst(inhoud, stand, zet.geef)} voor ${waartekst(inhoud, stand, zet.krijg) || (zet.geef.fiche ? "een technologiefiche dat de ander kiest" : "een invloedskaart die de ander kiest")}${zet.geef.fiche && inhoud.techniek.has(zet.geef.fiche) && zet.krijg.geld ? " en een technologiefiche dat de ander kiest" : ""}`;
     case "markt":
       return `Koop 1 materiaal van de pot voor ${MARKTPRIJS} geld, omdat het marktdag is`;
     case "gilde-herstel":
@@ -397,6 +395,7 @@ export function plekken(inhoud: Inhoud, zet: Zet): string[] {
     case "markt":
       return ["pot"];
     case "handel":
+    case "activeer":
       return [`vak:${zet.vak}`];
     case "koeriersdienst":
       return ["werkplaats:koeriersdienst"];

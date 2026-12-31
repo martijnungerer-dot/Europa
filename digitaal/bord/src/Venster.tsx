@@ -17,6 +17,7 @@ import { kleur, useBlad } from "./Deel.tsx";
 import { beeld } from "./beelden.ts";
 import { Middelen, Sporen } from "./Huisbalk.tsx";
 import { voorwaarde } from "./Kolonie.tsx";
+import { Bonussen } from "./Ruimte.tsx";
 import { actienaam, CONVERSIE, doelplek, factienaam, fichenaam, huis, kaartactie, levering, middeltekst, openIncentive, plaatsnaam, plekken, schipkort, tegelnaam, vlootnaam, waartekst, WERKPLAATS, zettekst } from "./teksten.ts";
 
 type Kaartzet = Extract<Zet, { soort: "invloedskaart" }>;
@@ -485,16 +486,22 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
       return { titel: "Eigen kaarten", tint: NEUTRAAL, inhoud: null };
     case "vak": {
       const vak = Number(id);
-      const { kaart: hemel, bezetter, ingenomen, werk } = zicht.grid[vak]!;
+      const { kaart: hemel, bezetter, ingenomen, werk, gebruikt, balkOp } = zicht.grid[vak]!;
       const aanDeRand = ingenomen.filter((f) => f !== bezetter);
       const rij = hemel ? rijen.hemel[hemel]! : null;
+      const kaart = hemel ? inhoud.hemellichamen.get(hemel)! : null;
+      const balktekst = rij?.links!.split("; bonus: ")[1];
       return {
         eigen: (z) => plekken(inhoud, z.zet).includes(sleutel) || opSchip(z, zicht.vloten.filter((v) => v.vak === vak), ["plaats-werk"]),
         titel: plaatsnaam(inhoud, zicht, vak)[0]!.toUpperCase() + plaatsnaam(inhoud, zicht, vak).slice(1),
         tint: "#34408a",
         inhoud: (
           <>
-            {rij ? <><Regel kop="Opbrengst">{rij.links}</Regel><Regel kop="VP">{rij.vp}</Regel><Regel kop="Voor de pot">{rij.rechts === "—" ? "" : rij.rechts}</Regel></> : <p className="zacht">Hier ligt nog niets.</p>}
+            {rij ? <>
+              {kaart!.keuzes.length > 0 && <Regel kop="Kies 1 bonus"><Bonussen hemel={kaart!} gebruikt={gebruikt} /></Regel>}
+              {kaart!.balk && <Regel kop="Onderste balk">{balkOp ? <s title="Al gebruikt">{balktekst}</s> : balktekst} (één keer, in de statusfase, voor de familie met een schip hier)</Regel>}
+              {kaart!.soort === "hemellichaam" && kaart!.laag > 1 && <Regel kop="VP">{kaart!.vp} bij je eerste inname, daarna {kaart!.vpBezit} per generatie</Regel>}
+              <Regel kop="Voor de pot">{rij.rechts === "—" ? "" : rij.rechts}</Regel></> : <p className="zacht">Hier ligt nog niets.</p>}
             {hemel && inhoud.hemellichamen.get(hemel)!.ruil && <Regel kop="Ruilen">{inhoud.hemellichamen.get(hemel)!.ruil}</Regel>}
             {bezetter && <Regel kop="Bezet door">{huis(inhoud, bezetter)}</Regel>}
             {werk && <Regel kop="Verdedigingswerk">{huis(inhoud, bezetter)}: aanval {werk.aanval}, verdediging {werk.verdediging}{werk.schade > 0 && `, ${werk.schade} schade`}. Wie hier eindigt, moet vechten.</Regel>}
