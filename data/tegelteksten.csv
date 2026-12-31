@@ -1,0 +1,50 @@
+id,onderdeel,tekst
+IN-engineering-bay-l1,Upgrade,+1 aanval per vloot.
+IN-engineering-bay-l1,Technologiefiche,Direct een extra gridactie: beweeg deze vloot.
+IN-interjovian-motion-systems-l1,Upgrade,+1 snelheid per vloot. Stapelt tot snelheid 4.
+IN-interjovian-motion-systems-l1,Technologiefiche,Beweeg via 1 ontbrekende hyperlane.
+IN-sensorpost-l1,Upgrade,+1 aanval per vloot met 3 schepen.
+IN-sensorpost-l1,Technologiefiche,+2 verdediging in dit gevecht als dit schip alleen verdedigt.
+IN-constructiewerf-l1,Technologiefiche,"+1 drone (1-1) in deze vloot, als er plaats is. Weg aan het einde van de generatie."
+IN-constructiewerf-l1,Enginekaart,1 geld korting per aankoop op de Scheepswerf.
+IN-extractieplatform-l1,Upgrade,+1 materiaal per claim van je vloten.
+IN-extractieplatform-l1,Enginekaart,+2 geld per claim van je vloten.
+IN-datacentrum-l1,Enginekaart,De kaarten op plek 1 t/m 3 van de ontwikkelingslijn kosten jou ook 1 geld minder.
+IN-diplomatiek-kantoor-l1,Actie,Trek 2 invloedskaarten.
+IN-diplomatiek-kantoor-l1,Enginekaart,1× per biedfase: +1 invloed bij een gelijke stand op een factie naar keuze.
+IN-mediastation-l1,Enginekaart,Een ontwikkelingskaart afkopen kost jou 1 geld minder.
+IN-wapendepot-l2,Upgrade,Elke vloot negeert 1 schade per gevechtsronde. Minstens 1 schade komt door.
+IN-wapendepot-l2,Technologiefiche,Deze vloot passeert 1 blokkade.
+IN-interjovian-motion-systems-l2,Upgrade,+1 snelheid per vloot. Stapelt tot snelheid 4.
+IN-interjovian-motion-systems-l2,Technologiefiche,Beweeg via 2 ontbrekende hyperlanes.
+IN-schildfaciliteit-l2,Upgrade,Elke vloot negeert 1 schade in de eerste gevechtsronde.
+IN-schildfaciliteit-l2,Technologiefiche,"Dit schip negeert één gevechtsronde alle schade, maar doet dan zelf geen schade."
+IN-raffinaderij-l2,Enginekaart,Statusfase: +2 geld per hemellichaam in laag 2 dat je inneemt of bezet houdt.
+IN-inlichtingendienst-l2,Actie,Trek 3 invloedskaarten.
+IN-inlichtingendienst-l2,Enginekaart,"1× per generatie, in je beurt: bekijk de gesloten biedingen van 1 tegenstander op 1 factie."
+IN-interjovian-motion-systems-l3,Upgrade,+1 snelheid per vloot. Stapelt tot snelheid 4.
+IN-interjovian-motion-systems-l3,Technologiefiche,Beweeg via 3 ontbrekende hyperlanes.
+IN-wapenarsenaal-l3,Upgrade,Elke vloot negeert nog 1 schade per gevechtsronde. Met het Wapendepot samen 2. Minstens 1 schade komt door.
+IN-wapenarsenaal-l3,Technologiefiche,+2 aanval in één gevechtsronde.
+IN-hooggerechtshof-l3,Enginekaart,"1× per generatie, na het onthullen van de inzetten bij een wet: één variant naar keuze telt 3 stemkracht minder."
+IN-commandocentrum-l4,Upgrade,Nog +1 aanval per vloot met 3 schepen.
+IN-commandocentrum-l4,Technologiefiche,De tech van 1 vijandelijk schip werkt dit gevecht niet.
+IN-commandocentrum-l4,Enginekaart,Wint je vloot als aanvaller? Direct een extra gridactie: beweeg die vloot. Hooguit 1× per beurt.
+IN-het-conglomeraat-l4,Upgrade,De onderste balk van een hemellichaam in laag 3 krijg je twee keer.
+IN-het-conglomeraat-l4,Enginekaart,Scheepswerf: 1 geld korting per aankoop. / Statusfase: +2 geld per hemellichaam in laag 2 of 3 dat je inneemt of bezet houdt. / Afkopen: 2 geld korting.
+IN-pompstation-l1,Voor iedereen,"Kies een andere tegel, niet de Scheepswerf. Die tegel kan deze generatie niet onderlopen."
+IN-pompstation-l1,Voor jou,Doe gratis de actie van die tegel.
+IN-diepteboorstation-l1,Voor iedereen,"Kies een laag binnen je Reach. Leg er een nieuw hemellichaam op een leeg vakje naar keuze. Is de laag vol, bedek er dan een zonder vloot."
+IN-diepteboorstation-l1,Voor jou,"Trek 2 kaarten van die laag en kies er 1. Zet er 1 schip uit je basis op, als eigen vloot."
+IN-scheepswerf-l1,Actie,Koop tot 3 schepen voor één vloot in de Dokring. / 2-1 of 1-2: 2 geld + 1 materiaal / 2-2: 4 geld + 1 materiaal / Met Railgun-sloten ook verdedigingswerk 1-3: 1 geld + 1 materiaal / Schepen van de Scheepswerf terughalen: gratis gridactie.
+IN-onderhoudscorps-l2,Voor iedereen,Het onderhoud van de pot is deze generatie 4 geld lager.
+IN-onderhoudscorps-l2,Voor jou,"Krijg 2 tokens naar keuze, geen populatie."
+IN-rekruteringscentrum-l2,Voor iedereen,"Leg tot 3 kaarten van de ontwikkelingslijn af, zonder verval. Vul de lijn aan."
+IN-rekruteringscentrum-l2,Voor jou,"Reserveer 1 kaart van de nieuwe lijn tot het einde van de generatie, met 2 geld korting."
+IN-academie-l3,Actie,"Samen 3 stappen vooruit, hooguit 1 per spoor."
+IN-getijdencentrale-l4,Actie,"Gebruik na elkaar 2 andere tegels, ook als ze al gebruikt zijn. Niet het Pompstation of de Scheepswerf. Je betaalt geen P, wel de andere kosten."
+IN-kelpkoepel-l3,Voor iedereen,De vaste populatie kost de pot deze generatie geen onderhoud.
+IN-kelpkoepel-l3,Voor jou,"+4 geld per hemellichaam in laag 2 en 3 met een vloot, van wie ook. Hooguit 16 geld."
+IN-de-grote-sluis-l4,Voor iedereen,Alle vloten van alle families: +1 snelheid deze generatie.
+IN-de-grote-sluis-l4,Voor jou,"Zet 1 vloot op een vakje naar keuze binnen je Reach. Staat daar een vijandelijke vloot, dan vecht je."
+IN-kredietkantoor-l1,Actie,1 stap op het geldspoor. Van de 5 geld gaat 2 geld naar de pot.

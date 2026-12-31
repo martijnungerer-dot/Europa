@@ -32,11 +32,11 @@ const actie = (id: string, tekst: string): Onderdeel => ({ tekst, actie: id });
 
 const CORPORATIE = {
   direct: { tekst: "4 geld en 2 invloed", baten: [middel("geld", 4), middel("invloed", 2)] },
-  indirect: { tekst: "2 geldontwikkeling", baten: [token("G", 2)] },
+  indirect: { tekst: "1 geldontwikkeling", baten: [token("G", 1)] },
   actie: actie("corporatiekaart", "een Corporatiekaart plaatsen"),
 };
 const DENKTANK = {
-  direct: { tekst: "2 technologie- en 1 invloedontwikkeling", baten: [token("T", 2), token("I", 1)] },
+  direct: { tekst: "1 technologie- en 1 invloedontwikkeling", baten: [token("T", 1), token("I", 1)] },
   indirect: { tekst: "1 invloed en 1 invloedskaart", baten: [middel("invloed", 1), middel("invloedskaarten", 1)] },
 };
 const DENKTANKACTIES = {

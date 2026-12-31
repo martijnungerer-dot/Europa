@@ -31,7 +31,7 @@ function laatste(pas: (s: Staat) => void = () => {}): Staat {
   let s = begin();
   while (s.ronde < 5 || s.beurt!.speler !== s.beurtvolgorde.at(-1)) s = volgendeBeurt(s);
   s.tijdlijn = [];
-  s.lijn[5] = "OK-smokkelaarsloods";
+  s.lijn[2] = "OK-smokkelaarsloods";
   s.pot = 60;
   for (const x of Object.values(s.families)) Object.assign(x, { geld: 10, materialen: 2, invloed: 0, legitimiteit: 0, bezoek: [], sporen: { G: 0, T: 1, D: 1, I: 0 } });
   pas(s);
@@ -235,7 +235,7 @@ function herstem(naam: Variantnaam = "Inzetregels", vooraf: (s: Staat) => void =
   const s = begin([SARRA, ORSINI, HALDEN, LINDQVIST]);
   s.generatie = 3;
   s.tijdlijn = [];
-  s.lijn[5] = "OK-smokkelaarsloods";
+  s.lijn[2] = "OK-smokkelaarsloods";
   for (const familie of Object.values(s.families)) Object.assign(familie, { invloed: 0, legitimiteit: 0 });
   vooraf(s);
   return wet(s, naam);
@@ -305,6 +305,53 @@ test("§14, §19.2 Nietig verklaard: de wet stopt meteen, haar herstemming verva
   assert.match(reden(s, kaart)!, /kost 2 legitimiteit/);
 });
 
+const koopkaart = (kaart: string): Zet => ({ soort: "koop-kaart", speler: ORSINI, kaart, betaal: "geld" });
+const opPlek3 = (s: Staat, kaart: string): Staat => {
+  const plek = s.lijn.indexOf(kaart);
+  if (plek >= 0) s.lijn[plek] = s.lijn[2]!;
+  else s.ontwikkelstapel[s.ontwikkelstapel.indexOf(kaart)] = s.lijn[2]!;
+  s.lijn[2] = kaart;
+  return s;
+};
+
+test("Bijlage C Magistraat Corwin: een herstemming aan het einde van de ronde en +2 stemkracht deze generatie", () => {
+  const tweeWetten = beurt("Demilitarisering");
+  tweeWetten.wetten.aangenomen.push({ wet: "WK-04", variant: 0, vanaf: 1 });
+  let s = doe(opPlek3(tweeWetten, "OK-magistraat-corwin"), koopkaart("OK-magistraat-corwin"));
+  assert.deepEqual([s.vraag!.soort, s.vraag!.opties], ["kies-herstemming", ["WK-06", "WK-04"]]);
+  s = antwoord(s, "WK-06");
+  assert.deepEqual([s.wetten.herstemmingen, s.wetten.herstemd], [[{ wet: "WK-06", door: ORSINI }], ["WK-06"]]);
+  const zonder = doe(opPlek3(beurt(), "OK-magistraat-corwin"), koopkaart("OK-magistraat-corwin"));
+  assert.deepEqual([zonder.vraag, f(zonder, ORSINI).kaarten], [null, ["OK-magistraat-corwin"]]);
+
+  // Orsini heeft 1 stemkracht, tegen 2 van Halden en Sarra (die de wet bracht); met Corwin zijn het er 3.
+  const uitslag = (kaarten: string[]) => {
+    const x = stem(stemming((y) => {
+      f(y, ORSINI).kaarten = kaarten;
+      for (const id of [ORSINI, HALDEN]) f(y, id).sporen.I = 1;
+    }, "WK-04", SARRA), { [ORSINI]: [op(2)], [HALDEN]: [op(1)], [LINDQVIST]: [op(2)], [SARRA]: [op(1)] });
+    return x.wetten.aangenomen[0]!.variant;
+  };
+  assert.deepEqual([uitslag([]), uitslag(["OK-magistraat-corwin"])], [1, 2]);
+});
+
+test("Bijlage C Senator Malbrec: 8 geld, I ≥ 4 en 2 legitimiteit; de wet gaat uit het spel", () => {
+  const koop = koopkaart("OK-senator-malbrec");
+  const klaar = (wetnaam: Variantnaam | undefined, I: number, legitimiteit: number) => {
+    const s = opPlek3(beurt(wetnaam), "OK-senator-malbrec");
+    f(s, ORSINI).sporen.I = I;
+    f(s, ORSINI).legitimiteit = legitimiteit;
+    return s;
+  };
+  assert.match(reden(klaar("Demilitarisering", 3, 2), koop)!, /I ≥ 4/);
+  assert.match(reden(klaar("Demilitarisering", 4, 1), koop)!, /kost 2 legitimiteit/);
+  assert.match(reden(klaar(undefined, 4, 2), koop)!, /nog geen wet/);
+  let s = doe(klaar("Demilitarisering", 4, 2), koop);
+  if (s.vraag) s = antwoord(s, "WK-06");
+  assert.deepEqual([f(s, ORSINI).geld, f(s, ORSINI).legitimiteit, s.wetten.aangenomen], [22, 0, []]);
+  assert.ok(!s.wetten.stapel.includes("WK-06"));
+});
+
 test("Bijlage B Agendazetter: een herstemming aan het einde van de ronde, met 3 stemkracht extra voor wie haar begint", () => {
   const zet: Zet = { soort: "missie-rechts", speler: SARRA, versneller: 1 };
   const maak = () => herstem("Inzetregels", (x) => (x.missie.id = "MI-de-volksraadpleging"));
@@ -346,6 +393,7 @@ const gebruik = (tegel: string): Zet => ({ soort: "p-tegel", speler: ORSINI, teg
 function activeer(naam: Variantnaam, tegel = "IN-onderhoudscorps-l2", pas: (s: Staat) => void = () => {}) {
   const s = beurt(naam);
   sporen(s, ORSINI, 9, 4);
+  f(s, ORSINI).sporen.G = 2;
   s.tegels.push({ id: tegel, actief: true });
   pas(s);
   const na = doe(s, gebruik(tegel));
@@ -394,7 +442,7 @@ test("wet 3 en 11: een claim in de Dokring telt meteen, een inname in laag 2 in 
 });
 
 test("wet 4: T telt 1 hoger maar 1 geld duurder, korting bij een hogere T, of betalen aan de hoogste T", () => {
-  const fiche = [...inhoud.techniek.values()].find((t) => t.tegel === "IN-engineering-bay-l1" && t.soort === "upgrade")!;
+  const fiche = [...inhoud.techniek.values()].find((t) => t.tegel === "IN-engineering-bay-l1" && t.soort === "fiche")!;
   const zet: Zet = { soort: "koop-techniek", speler: ORSINI, techniek: fiche.id, schip: null, subactie: false };
   const kost = (naam: Variantnaam, T: number, haldenT = 1) => {
     const s = beurt(naam);
@@ -478,7 +526,7 @@ test("§19.4 wet 8 links: de winnaar geeft een beloning weg, de 2e plaats krijgt
   const s = coalitie("FA-corporatie");
   assert.deepEqual([s.vraag!.speler, s.vraag!.opties], [ORSINI, ["direct", "indirect", "actie"]]);
   const na = antwoord(antwoord(s, "direct"), "ability");
-  assert.deepEqual([f(na, ORSINI).acties, f(na, ORSINI).abilities, f(na, ORSINI).sporen.G], [["corporatiekaart"], ["FA-corporatie"], 2]);
+  assert.deepEqual([f(na, ORSINI).acties, f(na, ORSINI).abilities, f(na, ORSINI).sporen.G], [["corporatiekaart"], ["FA-corporatie"], 1]);
   assert.deepEqual([f(na, ORSINI).invloed, f(na, HALDEN).invloed, f(na, HALDEN).abilities], [0, 2, ["FA-corporatie"]]);
   const dubbel = antwoord(antwoord(s, "actie"), "actie");
   assert.deepEqual([f(dubbel, ORSINI).acties, f(dubbel, HALDEN).acties], [[], ["corporatiekaart", "corporatiekaart"]]);

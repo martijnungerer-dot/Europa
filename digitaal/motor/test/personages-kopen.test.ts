@@ -137,16 +137,17 @@ test("De Tinkerer: de werkplaats werkt ook als de tegel ernaast onder water staa
   assert.equal(reden(s, upgrade({ werkplaats: "tinkerwerkplaats" })), null);
 });
 
-test("De Tinkerer: in de werkplaats is een upgrade 1 geld goedkoper, en een ander item blijft open bij de tegel zelf", () => {
+test("De Tinkerer: in de werkplaats is een aankoop 1 geld goedkoper, en een ander item blijft open bij de tegel zelf", () => {
   const BAY = "IN-engineering-bay-l1";
   const start = koop("OK-de-tinkerer", (x) => {
     if (!x.tegels.some((t) => t.id === BAY)) x.tegels.push({ id: BAY, actief: true });
   });
   const s = nieuweActie(antwoord(start, BAY));
-  const zet = (speler: string, extra = {}): Zet => ({ soort: "koop-techniek", speler, techniek: `${BAY}:upgrade`, schip: null, subactie: false, ...extra });
-  const gewoon = f(s).geld - f(doe(structuredClone(s), zet(ORSINI))).geld;
+  const zet = (speler: string, extra = {}, soort = "upgrade"): Zet => ({ soort: "koop-techniek", speler, techniek: `${BAY}:${soort}`, schip: null, subactie: false, ...extra });
+  const kost = (extra: object) => f(s).geld - f(doe(structuredClone(s), zet(ORSINI, extra, "fiche"))).geld;
+  assert.deepEqual([kost({}), kost({ werkplaats: "tinkerwerkplaats" })], [4, 3]);
   const na = doe(s, zet(ORSINI, { werkplaats: "tinkerwerkplaats" }));
-  assert.equal(f(s).geld - f(na).geld, gewoon - 1);
+  assert.deepEqual([f(s).geld - f(na).geld, f(s).P - f(na).P], [0, 1], "een upgrade van level 1 kost alleen 1 P");
   sporen(na, HALDEN, 9, 9);
   assert.equal(reden(aanBeurt(na, HALDEN), zet(HALDEN)), null);
 });
