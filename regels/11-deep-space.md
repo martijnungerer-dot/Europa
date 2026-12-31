@@ -197,7 +197,7 @@ Links op een hemellichaamkaart staan **één tot drie bonussen**. Onder op de ka
 
 Wie na zijn keuze wordt weggejaagd, houdt de bonus.
 
-**De onderste balk** is een extra bonus die **één keer per spel** uitkeert, in statusfase stap 4. Hij gaat naar de familie die er dan met een **schip** ligt, ook als dat niet de familie is die er het eerst was. Alleen een familiefiche is niet genoeg. Leg daarna een neutraal fiche op de balk: hij is op.
+**De onderste balk** is een extra bonus die **één keer per spel** uitkeert, in statusfase stap 4. Hij gaat naar de familie die er dan met een **schip** ligt, ook als dat niet de familie is die er het eerst was. Alleen een familiefiche is niet genoeg. Leg daarna een neutraal fiche op de balk: hij is op. Staat er dat je deze statusfase 1 infrastructuurtegel mag kopen (Diepkern Sponde en Moederader Megaclite), dan komt die aankoop **boven op** het maximum van 2 tegels per generatie (§5, stap 7a). Je betaalt gewoon de prijs.
 
 ## Claimen, bezet houden en opbrengst
 

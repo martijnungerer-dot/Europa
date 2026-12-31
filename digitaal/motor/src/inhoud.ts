@@ -93,7 +93,7 @@ const RICHTINGEN: Richting[] = ["N", "NO", "O", "ZO", "Z", "ZW", "W", "NW"];
 /** De unieke bonus van een hemellichaam in laag 3. */
 export type Laagbonus = "aanschaf" | "bod" | "gridactie" | "invloedskaart" | "schip";
 const LAAGBONUS: Record<string, Laagbonus> = {
-  "+1 persoonlijke infrastructuuraankoop in stap 7 van deze statusfase": "aanschaf",
+  "Je mag deze statusfase 1 infrastructuurtegel kopen": "aanschaf",
   "volgende generatie één factiebod van 1 zonder hoofdactie": "bod",
   "volgende generatie één extra gridactie in ronde 1": "gridactie",
   "trek direct 1 extra invloedskaart (handlimiet 5 blijft)": "invloedskaart",
