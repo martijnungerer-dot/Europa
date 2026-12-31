@@ -231,15 +231,15 @@ test("§9 stap 7b: de winnaar mag stoppen, en zonder winnaar bouwt de pot niet",
   assert.notEqual(potbouw(40, ["IN-datacentrum-l1"], () => {}).vraag?.soort, "pot-bouwt");
 });
 
-test("§8 uitkering: 3/2/1 VP, en +1 per vakje als de barometer de drempel haalt", () => {
+test("§8 uitkering: 4/2/1 VP, en +1 per vakje als de barometer de drempel haalt", () => {
   const maak = (barometer: number) => tot(naarStatusfase(laatsteBeurt((x) => {
     x.pot = 50;
     Object.assign(x.missie, { links: [SARRA, ORSINI], barometer });
   })), "beurtvolgorde");
-  const zonder = maak(23);
-  assert.deepEqual([zonder.families[SARRA]!.vp, zonder.families[ORSINI]!.vp], [3, 2]);
-  const met = maak(24);
-  assert.deepEqual([met.families[SARRA]!.vp, met.families[ORSINI]!.vp], [4, 3]);
+  const zonder = maak(12);
+  assert.deepEqual([zonder.families[SARRA]!.vp, zonder.families[ORSINI]!.vp], [4, 2]);
+  const met = maak(13);
+  assert.deepEqual([met.families[SARRA]!.vp, met.families[ORSINI]!.vp], [5, 3]);
 });
 
 test("§5 stap 9: P terug naar vast, 2 invloedskaarten met handlimiet 5, nieuwe missie en tijdlijn", () => {
@@ -396,7 +396,7 @@ const metMissie = (id: string, barometer: number, pas: (s: Staat) => void = () =
   })), soort);
 
 test("Bijlage B De Open Bouwplaats: de eerste bijdrager legt gratis een P-tegel neer, ook een uit de doos", () => {
-  const s = metMissie("MI-de-open-bouwplaats", 24, (x) => Object.assign(x, { generatie: 3, aanbod: [] }));
+  const s = metMissie("MI-de-open-bouwplaats", 13, (x) => Object.assign(x, { generatie: 3, aanbod: [] }));
   assert.deepEqual([s.vraag!.soort, s.vraag!.speler], ["missie-tegel", SARRA]);
   assert.deepEqual(s.vraag!.opties, ["IN-diepteboorstation-l1", "IN-onderhoudscorps-l2", "IN-rekruteringscentrum-l2", "IN-kelpkoepel-l3"]);
   const { geld, sporen } = s.families[SARRA]!;
@@ -406,8 +406,8 @@ test("Bijlage B De Open Bouwplaats: de eerste bijdrager legt gratis een P-tegel 
 });
 
 test("Bijlage B De Open Bouwplaats: niets onder de drempel of zonder vrije plek op het level", () => {
-  assert.notEqual(metMissie("MI-de-open-bouwplaats", 23).vraag?.soort, "missie-tegel");
-  const vol = metMissie("MI-de-open-bouwplaats", 24, (x) => {
+  assert.notEqual(metMissie("MI-de-open-bouwplaats", 12).vraag?.soort, "missie-tegel");
+  const vol = metMissie("MI-de-open-bouwplaats", 13, (x) => {
     const levelEen = [...inhoud.tegels.values()].filter((t) => t.level === 1 && t.id !== "IN-diepteboorstation-l1").map((t) => t.id);
     x.tegels = [...new Set([...x.tegels.map((t) => t.id), ...levelEen])].slice(0, 8).map((id) => ({ id, actief: true }));
     x.aanbod = [];
@@ -433,7 +433,7 @@ const laagTwee = (x: Staat) => {
 };
 
 test("Bijlage B De Nieuwe Vrijhaven: de eerste bijdrager zoekt een Safe Haven en legt haar op een leeg vakje in laag 2", () => {
-  let s = metMissie("MI-de-nieuwe-vrijhaven", 24, laagTwee, "missie-haven");
+  let s = metMissie("MI-de-nieuwe-vrijhaven", 13, laagTwee, "missie-haven");
   assert.deepEqual([s.vraag!.speler, [...s.vraag!.opties].sort()], [SARRA, ["S2-01", "S2-02", "S2-03", "S2-04"]]);
   const deck = s.laagdecks["2"].length;
   s = antwoord(s, "S2-03");
@@ -445,7 +445,7 @@ test("Bijlage B De Nieuwe Vrijhaven: de eerste bijdrager zoekt een Safe Haven en
 });
 
 test("Bijlage B De Nieuwe Vrijhaven: is laag 2 vol, dan over een hemellichaam zonder vloot of familiefiche", () => {
-  let s = metMissie("MI-de-nieuwe-vrijhaven", 24, (x) => {
+  let s = metMissie("MI-de-nieuwe-vrijhaven", 13, (x) => {
     laagTwee(x);
     const lichamen = x.laagdecks["2"].filter((k) => inhoud.hemellichamen.get(k)!.soort === "hemellichaam").slice(0, 6);
     x.laagdecks["2"] = x.laagdecks["2"].filter((k) => !lichamen.includes(k));
