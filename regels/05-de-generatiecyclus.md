@@ -2,7 +2,7 @@
 
 **Opzet**
 
-- 5 kaarten worden open op de tijdlijn geplaatst: 5 eventkaarten, of 4 eventkaarten en 1 wetkaart als iemand vorige generatie de Kolonistenraad won (§14, §19; GEWIJZIGD 29-12-2026); de volgorde ligt vast voor de hele generatie. GEWIJZIGD (2-11-2026) — was 7. GEWIJZIGD (15-12-2026) — De kaarten komen uit drie fasedecks volgens de tabel in §14; de opbrengst voor de pot groeit van ±14 geld in generatie 1 naar ±23 in generatie 5, de wet meegerekend.
+- 5 kaarten worden open op de tijdlijn geplaatst: 5 eventkaarten, of 4 eventkaarten en 1 wetkaart als iemand vorige generatie de Kolonistenraad won (§14, §19; GEWIJZIGD 29-12-2026); de volgorde ligt vast voor de hele generatie. GEWIJZIGD (2-11-2026) — was 7. GEWIJZIGD (15-12-2026) — De kaarten komen uit drie fasedecks volgens de tabel in §14; de opbrengst voor de pot groeit van ±14 geldwaarde in generatie 1 naar ±23 in generatie 5, de wet meegerekend. Een deel daarvan komt in materialen (GEWIJZIGD (31-12-2026, Martijn via keuzekaart en chat), §14).
 
 - Alleen bij de spelopzet worden 6 ontwikkelingskaarten open op de ontwikkelingslijn gelegd, op plek 1 t/m 6 (§14; GEWIJZIGD (30-12-2026, Martijn via chat), was 9). GEWIJZIGD (24-12-2026): daarna blijft de lijn het hele spel liggen; er komt geen nieuwe rij meer per generatie.
 
@@ -49,7 +49,7 @@ Kernprincipe: **oogsten → betalen → bouwen → opruimen.**
 >
 > **OPEN:** *Deze cap voorkomt dat infrastructuuraanschaf, sinds v19 actieloos, de vermogende speler onbeperkt laat uitbreiden binnen één generatie. Het maximum van 2 is een baseline; specifieke ontwikkelingskaarten, infrastructuurtegels of factie-effecten mogen dit expliciet oprekken (bijv. "+1 persoonlijke aanschaf deze generatie"). Te bevestigen tijdens playtesting.*
 >
-> **b) Collectieve aanschaf:** de winnaar van het Technisch Gilde (1e plaats in stap 2 van deze statusfase) mag met geld uit de gemeenschapspot tegels bouwen, zoveel als de pot kan betalen (§9). Won niemand het Gilde, dan bouwt de pot niet. GEWIJZIGD (28-12-2026, Martijn via keuzepagina).
+> **b) Collectieve aanschaf:** de winnaar van het Technisch Gilde (1e plaats in stap 2 van deze statusfase) mag met geld en materialen uit de gemeenschapspot tegels bouwen, zoveel als de pot kan betalen (§9). Won niemand het Gilde, dan bouwt de pot niet. GEWIJZIGD (28-12-2026, Martijn via keuzepagina).
 >
 > *Stap 7c, de wetstemming, vervalt (29-12-2026, Martijn via keuzepagina). De tafel stemt aan het einde van de ronde waarin de wet op de tijdlijn aan de beurt is (§19).*
 >

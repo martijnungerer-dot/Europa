@@ -74,7 +74,7 @@ function bewaakTechniek(s: Staat): void {
 
 export function bewaakt(s: Staat): void {
   bewaakTechniek(s);
-  assert.ok(s.pot >= 0);
+  assert.ok(s.pot >= 0 && s.potMaterialen >= 0);
   // Kiest iemand bij een verval, dan wordt de lijn pas daarna aangevuld (§5).
   const volgende = s.stappen.find((x) => x.doe === "lijn-aanvullen" || x.doe === "verval");
   assert.ok(s.lijn.length === 6 || (volgende?.doe === "lijn-aanvullen" && s.lijn.length === 5), "de lijn is vol");
@@ -123,6 +123,7 @@ export function vloten(van: number, tot: number): void {
           f.techniek.push("IN-engineering-bay-l1:upgrade");
         }
         s.pot = 300;
+        s.potMaterialen = 100;
         // In de helft van de partijen zijn twee hemellichamen in laag 2 al bezet en bewaakt, zodat er ook tegen verdedigingswerken gevochten wordt.
         const bewaakt = s.laagdecks["2"].filter((k) => inhoud.hemellichamen.get(k)!.soort === "hemellichaam").slice(0, 2 * (i % 2));
         bewaakt.forEach((k, j) => {

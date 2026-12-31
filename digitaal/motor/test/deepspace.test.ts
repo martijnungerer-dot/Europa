@@ -831,13 +831,16 @@ test("§11 familiefiche: onder een piratenschip keert het hemellichaam niet uit,
 });
 
 test("§11, §12: de potwaarde gaat bij inname naar de pot", () => {
-  const pot = (metVloot: boolean) => {
+  const pot = (kaart: string, metVloot: boolean) => {
     const s = begin();
-    leg(s, vak(2, 1), "H2-02");
+    leg(s, vak(2, 1), kaart);
     if (metVloot) vloot(s, HALDEN, vak(2, 1), "2-1");
-    return volgendeGeneratie(s).pot;
+    const na = volgendeGeneratie(s);
+    return [na.pot, na.potMaterialen] as const;
   };
-  assert.equal(pot(true) - pot(false), 2);
+  const erbij = (kaart: string) => [0, 1].map((i) => pot(kaart, true)[i]! - pot(kaart, false)[i]!);
+  assert.deepEqual(erbij("H2-03"), [2, 0], "Zoutmeer Pasiphae: 2 geld");
+  assert.deepEqual(erbij("H2-02"), [0, 1], "Kristalveld Carme: 1 materiaal");
 });
 
 test("§11 laag 3, bonussen: een extra gridactie in ronde 1 en een factiebod van 1 zonder hoofdactie", () => {

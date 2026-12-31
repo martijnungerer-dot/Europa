@@ -502,8 +502,7 @@ function claimLaag(tafel: Tafel, plek: number): void {
   if (!vak.ingenomen.includes(speler)) vak.ingenomen.push(speler);
   if (vak.verkend === speler) vak.verkend = null;
   familie.vp += vp;
-  s.pot += kaart.potwaarde;
-  tafel.meld("inname", `${tafel.huis(speler)} neemt ${kaart.naam} in: ${vp} VP; de pot krijgt ${kaart.potwaarde} geld`, speler);
+  tafel.meld("inname", `${tafel.huis(speler)} neemt ${kaart.naam} in: ${vp} VP; de pot krijgt ${tafel.vulPot(kaart.potwaarde)}`, speler);
   opbrengst(tafel, speler, kaart);
   claimExtra(tafel, speler, plek);
   if (kaart.bonus) for (let i = 0; i <= som(tafel, speler, "laag3Bonus"); i++) geefBonus(tafel, speler, kaart.bonus);

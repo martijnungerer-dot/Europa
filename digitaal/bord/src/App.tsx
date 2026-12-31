@@ -12,7 +12,7 @@ import { Ruimte } from "./Ruimte.tsx";
 import { naarCsv } from "../../logboek/src/csv.ts";
 import { logregels } from "../../logboek/src/logregels.ts";
 import { HUIS, inhoud, motor } from "./spel.ts";
-import { huis } from "./teksten.ts";
+import { huis, kortPotdeel } from "./teksten.ts";
 import { Venster } from "./Venster.tsx";
 import { Verloop } from "./verloop.ts";
 import { Vraag } from "./Vraag.tsx";
@@ -193,7 +193,7 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
             <button className="strook naar-kolonie" onClick={() => schuif(0)} title="Terug naar de kolonie">
               <span className="strookkop"><i>←</i>Kolonie</span>
               <span className="strookvakken">
-                <span className="potvak"><small>Pot</small><b>{staat.pot}</b></span>
+                <span className="potvak"><small>Pot</small><b>{kortPotdeel({ geld: staat.pot, materialen: staat.potMaterialen })}</b></span>
                 <span><small>Fase</small>{fasenaam.replace("fase", "")}</span>
                 <span style={{ background: HUIS[spel.kijker]!.kleur }}><small>{huis(inhoud, spel.kijker).replace("Huis ", "")}</small>{eigen.geld} G<em>{eigen.materialen}M·{eigen.P}P·{eigen.invloed}I</em></span>
               </span>

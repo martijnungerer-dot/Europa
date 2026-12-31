@@ -48,7 +48,7 @@ test("elke zet en elke keuze heeft een eigen, leesbare tekst en een plek op het 
       }
       const kan = zetten.filter((z) => !z.reden);
       // Zeldzame zetten eerst, anders hangt het van het toeval af of hun vraag voorkomt.
-      const zeldzaam = kan.find(({ zet }) => (zet.soort === "invloedskaart" && zet.kaart === "IK-23" && zet.gebruik === "bord") || (zet.soort === "koop-kaart" && ["OK-de-tinkerer", "OK-consul-baret"].includes(zet.kaart)));
+      const zeldzaam = kan.find(({ zet }) => (zet.soort === "invloedskaart" && zet.kaart === "IK-23" && zet.gebruik === "bord") || (zet.soort === "koop-kaart" && ["OK-de-tinkerer", "OK-consul-baret"].includes(zet.kaart)) || (zet.soort === "missie-rechts" && motor.inhoud.missies.find((m) => m.id === staat.missie.id)!.versnellers[zet.versneller]!.naam === "Talentscout"));
       partij.doe((zeldzaam ?? kan[kies(kan.length)]!).zet);
     }
   }

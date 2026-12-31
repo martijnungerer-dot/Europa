@@ -2,6 +2,12 @@
 
 Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovenaan. Voorstellen die nog niet zijn bevestigd staan onder "Openstaande voorstellen".
 
+## 2026-12-31
+
+- **De gemeenschapspot heeft ook materialen, en betaalt een tegel met 2 geld + 1 materiaal per level (TESTBASELINE).** Dat is dezelfde prijs als voor een speler; was 4 geld per level. Het idee is van Martijn via chat, de prijs koos hij op een keuzekaart. Materialen betalen geen onderhoud en worden geen geld. Verwerkt in §5, §9, §12, §13 en §19.
+- **Twaalf hemellichamen en zestien eventkaarten geven de pot materialen (TESTBASELINE).** Meestal 1 materiaal in plaats van 2 geld; Moederader Megaclite geeft 2 materialen. De verdeling is een voorstel van Claude, akkoord van Martijn via chat. Verwerkt in §11, §12, §14, §15 en `data/`.
+- **Materialen in een ruil met de pot blijven van en naar de bank gaan (TESTBASELINE).** Anders raakt de pot zo vol dat de materialen op de kaarten er niet meer toe doen. Voorstel van Claude, akkoord van Martijn via chat. Verwerkt in §12.
+
 ## 2026-12-30
 
 - **De ontwikkelingslijn heeft 6 kaarten in plaats van 9 (TESTBASELINE).** Ze zijn alle 6 te koop; plekken om alleen te bekijken zijn er niet meer. De 3 kaarten die het eerst vallen (plek 4, 5 en 6) kosten 1 geld minder. Er valt nog steeds elke ronde één kaart. Besluit van Martijn via chat. Vervangt de plekken uit het besluit van 24-12-2026. Verwerkt in §5, §6, §7, §9, §11, §14, Bijlage A, B en C en `data/`.

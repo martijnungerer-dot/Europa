@@ -103,7 +103,7 @@ De kolom "Herkenbaar als" is uitleg en komt niet op de kaart. De stembonus telt 
 |---|---|---|---|---|---|
 | Links | **Gemeenschappelijk erfgoed** | Grondstoffen zijn van iedereen | Bij elke claim in laag 2 of 3 betaal je 1 geld aan de pot. | 0 | 3 |
 | Midden | **Exploratievergunningen** | Vergunningen: wie veel wint, betaalt mee | Vanaf je tweede claim in een generatie betaal je per claim 1 geld aan de pot. | +1 | 3 |
-| Rechts | **Eerste claimdoctrine** | Wie het eerst komt, wordt eigenaar | Bij elke claim in laag 2 of 3 krijg jij 1 van de 2 geld die naar de pot gaan. | +2 | 5 |
+| Rechts | **Eerste claimdoctrine** | Wie het eerst komt, wordt eigenaar | Bij elke claim in laag 2 of 3 krijg jij 1 geld uit de pot. | +2 | 5 |
 
 ### 4. Het kennisstatuut
 
@@ -171,7 +171,7 @@ De kolom "Herkenbaar als" is uitleg en komt niet op de kaart. De stembonus telt 
 
 | | Variant | Herkenbaar als | Wet | Stembonus | Naar de pot |
 |---|---|---|---|---|---|
-| Links | **Gemeenschappelijke productie** | De staat bouwt | Infrastructuur die de pot betaalt, kost 2 geld minder. | 0 | 3 |
+| Links | **Gemeenschappelijke productie** | De staat bouwt | Infrastructuur die de pot betaalt, kost 2 geld minder; materialen betaalt zij gewoon. | 0 | 3 |
 | Midden | **Gereguleerde aanbesteding** | Een markt met een rem op de grootste | Wie in één bouwstap een tweede tegel koopt, betaalt 2 geld aan de pot. | +2 | 3 |
 | Rechts | **Beschermde concessies** | Privébezit: de eigenaar int huur | Wie een tegel activeert die een andere familie kocht, betaalt die familie 1 geld. | +1 | 4 |
 
@@ -196,6 +196,7 @@ De kolom "Herkenbaar als" is uitleg en komt niet op de kaart. De stembonus telt 
 - **Bestuursstatuut** (wet 8): geldt per factie. Is er geen 2e plaats, dan gebeurt er bij Coalitiebestuur en Consultatierecht niets.
 - **Coalitiebestuur** (wet 8): de winnaar kiest welke beloning hij weggeeft en krijgt die zelf niet. De 2e plaats krijgt haar naast zijn eigen keuze. De winnaar kiest eerst. Uitwerking van Claude: een Actie die hij mag kiezen, is één beloning. Bij de Denktank geeft hij dus een van de twee Acties weg en krijgt hij er zelf geen; bij het Technisch Gilde geeft hij één Gilde-actie weg en kiest hij er zelf nog twee uit de andere drie. Bij de Kolonistenraad verandert er niets, want daar krijgt de 2e plaats Direct en Indirect al. De basis ability geef je nooit weg.
 - **Betalingen aan "de pot"** gaan naar de gemeenschapspot. Staat er geen ontvanger bij, dan gaat het geld naar de bank (wet 4 links, wet 9).
+- **Eerste claimdoctrine** (wet 3): de pot betaalt de 1 geld uit haar geld, ook als het hemellichaam materialen geeft. Heeft de pot geen geld, dan krijg je niets. GEWIJZIGD (31-12-2026), omdat de potwaarde niet meer altijd geld is.
 - **Beschermde concessies** (wet 10): een fiche in de kleur van de koper ligt op de tegel (§9). Ankertegels en tegels die de pot bouwt, hebben geen koper; daar betaal je niets extra.
 - **Quotum** (wet 9): telt voor de hele tafel samen, niet per familie.
 - **Gemeenschappelijke productie** (wet 10): de winnaar van het Technisch Gilde kiest wat de pot bouwt, zoveel tegels als de pot kan betalen (§9).

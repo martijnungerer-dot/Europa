@@ -511,10 +511,11 @@ test("wet 10: de pot bouwt goedkoper, een tweede tegel kost 2, of huur voor de k
   const bouw = statusfase("Gemeenschappelijke productie", "pot-bouwt", (s) => {
     s.aanbod = ["IN-datacentrum-l1", "IN-sensorpost-l1"];
     s.pot = 100;
+    s.potMaterialen = 5;
     bied(s, ORSINI, "FA-technisch-gilde", 5);
   });
-  assert.equal(antwoord(bouw.zonder, "IN-datacentrum-l1").pot - bouw.zonder.pot, -4);
-  assert.equal(antwoord(bouw.met, "IN-datacentrum-l1").pot - bouw.met.pot, -2);
+  const betaalt = (s: Staat) => { const na = antwoord(s, "IN-datacentrum-l1"); return [s.pot - na.pot, s.potMaterialen - na.potMaterialen]; };
+  assert.deepEqual([betaalt(bouw.zonder), betaalt(bouw.met)], [[2, 1], [0, 1]]);
 
   let s = statusfase("Gereguleerde aanbesteding", "aanschaf", (x) => (x.aanbod = ["IN-datacentrum-l1", "IN-sensorpost-l1"])).met;
   const { speler } = s.vraag!;
