@@ -31,7 +31,7 @@ test("elke zet en elke keuze heeft een eigen, leesbare tekst en een plek op het 
   const soorten = new Set<string>();
   const fouten = new Set<string>();
   const vragen = new Set<string>();
-  for (let zaad = 1; zaad <= 20; zaad++) {
+  for (let zaad = 1; zaad <= 24; zaad++) {
     const partij = Partij.nieuw(motor, { zaad: `tekst-${zaad}`, families: ["FB-01", "FB-02", "FB-03", "FB-04", "FB-05"].slice(0, 3 + (zaad % 3)) });
     if (zaad > 12) rijk(partij.staat);
     const kies = dobbel(zaad);
@@ -115,14 +115,17 @@ test("de werkplaatsen, de factieacties en de markt hebben een eigen tekst en een
     [{ ...werf, werkplaats: "tinkerwerkplaats" }, "Scheepswerf, in de Tinkerwerkplaats: 1× 2-1 nieuw, naar nieuwe vloot bij de basis", [tegel]],
     [{ soort: "p-tegel", speler, tegel, werkplaats: "tinkerwerkplaats" }, "Gebruik Scheepswerf L1 in de Tinkerwerkplaats", [tegel]],
   ];
-  staat.vloten = [{ id: "V1", eigenaar: speler, vak: 4, aankomst: 1, tot: null, extra: false, schepen: [{ id: "S1", aanval: 2, verdediging: 1, schade: 0, fiche: null, drone: false }] }];
+  staat.vloten = [{ id: "V1", eigenaar: speler, vak: 4, tot: null, extra: false, schepen: [{ id: "S1", aanval: 2, verdediging: 1, schade: 0, fiche: null, drone: false }] }];
+  staat.grid[4]!.kaart = "HD-05";
+  staat.grid[9]!.kaart = "H2-01";
   verwacht.push(
-    [{ soort: "handel", speler, vak: 4, met: "FB-02", geef: { geld: 2, materialen: 1 }, krijg: { materialen: 3 } }, "Stel Huis Halden een ruil voor: 2 geld en 1 materiaal voor 3 materialen", ["vak:4"]],
-    [{ soort: "handel", speler, vak: 4, met: "FB-02", geef: { schip: "S1" }, krijg: { schip: "S1" } }, "Stel Huis Halden een ruil voor: schip 1 (2-1) van vloot 1 voor schip 1 (2-1) van vloot 1", ["vak:4"]],
+    [{ soort: "activeer", speler, vak: 9 }, "Kies nog een bonus op Ruwe Kern Ananke", ["vak:9"]],
+    [{ soort: "handel", speler, vak: 4, met: "FB-02", geef: { geld: 2, materialen: 1 }, krijg: { materialen: 3 } }, "Stel Huis Halden op Ankerplaats Sinope een ruil voor: 2 geld en 1 materiaal voor 3 materialen", ["vak:4"]],
+    [{ soort: "handel", speler, vak: 4, met: "FB-02", geef: { schip: "S1" }, krijg: { schip: "S1" } }, "Stel Huis Halden op Ankerplaats Sinope een ruil voor: schip 1 (2-1) van vloot 1 voor schip 1 (2-1) van vloot 1", ["vak:4"]],
     [{ soort: "herstructurering", speler, tegel: "IN-academie-l3", naar: 2 }, "Herstructurering: verplaats Academie L3 naar level 2", ["IN-academie-l3"]],
     [{ soort: "antwoord", speler, keuze: { metGeld: 2 } }, "6 geld als 2 invloed", ["beurt"]],
     [{ soort: "antwoord", speler, keuze: { metGeld: 0 } }, "Niets met geld", ["beurt"]],
-    [{ soort: "handel", speler, vak: 4, met: "FB-02", geef: { invloedskaart: "IK-07" }, krijg: {} }, "Stel Huis Halden een ruil voor: Vriendenprijs / Tweede oogst voor een invloedskaart die de ander kiest", ["vak:4"]],
+    [{ soort: "handel", speler, vak: 4, met: "FB-02", geef: { invloedskaart: "IK-07" }, krijg: {} }, "Stel Huis Halden op Ankerplaats Sinope een ruil voor: Vriendenprijs / Tweede oogst voor een invloedskaart die de ander kiest", ["vak:4"]],
   );
   for (const [zet, tekst, plek] of verwacht) assert.deepEqual([zettekst(inhoud, staat, zet), plekken(inhoud, zet)], [tekst, plek]);
   assert.equal(keuzetekst(inhoud, staat, "akkoord"), "Akkoord");

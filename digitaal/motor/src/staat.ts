@@ -139,6 +139,8 @@ export type Zet =
    * `bij`: de eigen vloot in de Dokring of de basis waar ze aan het einde bij gaat.
    */
   | { soort: "beweeg"; speler: string; vloot: string; doel: number | "basis"; fiches?: string[]; route?: Tussenstop[]; bij?: string }
+  /** Een andere bonus kiezen op een hemellichaam waar je al ligt (§11). */
+  | { soort: "activeer"; speler: string; vak: number }
   | { soort: "dronehangar"; speler: string; schip: string }
   /** `schip` alleen bij een technologiefiche: het schip dat het fiche krijgt, of null voor het familiebord. */
   | { soort: "koop-techniek"; speler: string; techniek: string; schip: string | null; subactie: boolean; werkplaats?: Tweelingplaats }
@@ -253,8 +255,6 @@ export interface Vloot {
   eigenaar: string | null;
   /** Nummer van het vakje op het grid, of null in de basis. */
   vak: number | null;
-  /** Volgnummer; in de Dokring claimt de laagste. */
-  aankomst: number;
   /** Een piratenschip vertrekt aan het einde van deze generatie; null is tot het verslagen is. */
   tot: number | null;
   /** Door een kaart of tegel geplaatst; mag boven de vlootlimiet blijven staan. */
@@ -274,6 +274,10 @@ export interface Vak {
   verkend: string | null;
   /** Het verdedigingswerk van de bezetter. Het is geen schip, maar vecht en krijgt schade zoals een 1-3 (§11). */
   werk: Schip | null;
+  /** De bonussen waar een neutraal fiche op ligt, als plaats in de rij op de kaart. In de Dokring gaan de fiches elke generatie weg (§11). */
+  gebruikt: number[];
+  /** De onderste balk is op, voor de rest van het spel. */
+  balkOp: boolean;
 }
 
 export interface Gevecht {
@@ -427,7 +431,7 @@ export type Stap =
   | { doe: "coalitie"; factie: string }
   | { doe: "geschenk"; speler: string; factie: string; deel: string }
   | { doe: "factiekeuze"; speler: string; factie: string; plaats: number; opties: string[] }
-  | { doe: "kies-token"; speler: string; uit: Spoor[]; aantal: number; verschillend?: true; hooguit?: number; gekozen?: Spoor[] }
+  | { doe: "kies-token"; speler: string; uit: Spoor[]; aantal: number; hooguit?: number; gekozen?: Spoor[] }
   | { doe: "aanwijzen"; posities: string[]; beurt: number; rest: number; aangewezen: string[] }
   | { doe: "beschermen"; wachtend: string[]; aangewezen: string[] }
   | { doe: "pot-herstel"; posities: string[]; beurt: number }
@@ -457,6 +461,7 @@ export type Stap =
   | { doe: "bouwploeg" | "agendazetter" | "headhunter" | "talentscout" | "leerwerkplaats" | "gridkaarten" | "missie-tegel" | "missie-haven" | "achterkamer"; speler: string }
   /** `samen`: er lag al een eigen vloot, dus een Safe Haven geeft geen extra hoofdactie. */
   | ({ doe: "aankomst"; samen?: boolean } & Reis)
+  | { doe: "hemelbonus"; speler: string; vak: number }
   | ({ doe: "uitwijk" } & Reis)
   | ({ doe: "ontdek"; opties: string[] } & Reis)
   | { doe: "leg-kaart"; speler: string; vak: number; vloot: string | null; kaart: string; verkend: string | null; vliegt?: true }
@@ -631,7 +636,7 @@ export interface Staat {
   hemelWeg: string[];
   vloten: Vloot[];
   gevecht: Gevecht | null;
-  /** Volgnummer voor nieuwe schepen en vloten en voor de volgorde van aankomst. */
+  /** Volgnummer voor nieuwe schepen en vloten. */
   teller: number;
 }
 

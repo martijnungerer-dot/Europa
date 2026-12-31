@@ -9,7 +9,7 @@ const schip = (id: string, meer = {}) => ({ id, aanval: 2, verdediging: 1, schad
 function haven(kaart: string, vak = inhoud.hemellichamen.get(kaart)!.laag === 1 ? 0 : inhoud.hemellichamen.get(kaart)!.laag === 2 ? 4 : 10): { s: Staat; bied: (geef: Handelswaar, krijg: Handelswaar) => Zet } {
   const s = begin();
   Object.assign(s.grid[vak]!, { kaart, gedraaid: false });
-  const vloot = (id: string, eigenaar: string, waar: number) => ({ id, eigenaar, vak: waar, aankomst: 1, tot: null, extra: false, schepen: [schip(`${id}-1`)] });
+  const vloot = (id: string, eigenaar: string, waar: number) => ({ id, eigenaar, vak: waar, tot: null, extra: false, schepen: [schip(`${id}-1`)] });
   s.vloten = [vloot("VA", ORSINI, vak), vloot("VB", HALDEN, vak), vloot("VC", SARRA, 2)];
   for (const f of Object.values(s.families)) Object.assign(f, { geld: 10, materialen: 5, invloed: 4 });
   s.pot = 0;
