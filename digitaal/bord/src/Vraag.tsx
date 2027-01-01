@@ -48,7 +48,7 @@ const kaarttekst = (id: string) => {
 export function Vraag() {
   const { spel, zicht, antwoord, open } = useBlad();
   const { vraag, gevecht } = zicht;
-  if (!vraag) return null;
+  if (!vraag || spel.automaat) return null;
   const { werk, bezetter } = gevecht ? zicht.grid[gevecht.vak]! : { werk: null, bezetter: null };
   const gekozen = spel.concept?.soort === "antwoord" ? JSON.stringify(spel.concept.keuze) : null;
   const opGrid = !gevecht && vraag.opties.every((o) => typeof o === "object" && Object.keys(o).join() === "vak");
