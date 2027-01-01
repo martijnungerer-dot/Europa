@@ -1,0 +1,17 @@
+{
+  "_uitleg": "Kleuren van de tekens op de kaarten en op het speelbare bord: middelen in een gekleurd rondje, spoortokens in een zeshoek. Eén bron voor maak_kaarten.py en digitaal/bord, zodat ze overal gelijk zijn. De symbolen zelf staan in ../iconen/.",
+  "rond": {
+    "geld": { "kleur": "#7f5609", "vlak": "#f6e7c4" },
+    "materiaal": { "kleur": "#4d6478", "vlak": "#e3eaf0" },
+    "populatie": { "kleur": "#14202c", "vlak": "#ffffff" },
+    "invloed": { "kleur": "#86365e", "vlak": "#f7e9f0" },
+    "legitimiteit": { "kleur": "#2f6f8a", "vlak": "#e4f2f7" }
+  },
+  "zeshoek": {
+    "G": { "kleur": "#e2ac2b", "inkt": "#3d2a02", "icoon": "geld" },
+    "T": { "kleur": "#1f6f99", "icoon": "tech" },
+    "D": { "kleur": "#34408a", "icoon": "deepspace" },
+    "I": { "kleur": "#86365e", "icoon": "invloed" },
+    "?": { "kleur": "#44515e", "icoon": "keuze" }
+  }
+}

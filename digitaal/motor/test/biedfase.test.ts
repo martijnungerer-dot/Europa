@@ -120,9 +120,17 @@ test("§14: een voorwaarde blokkeert kopen, maar niet afkopen", () => {
 
 test("een kaart waarvan de motor het effect niet kent, is niet te koop maar wel af te kopen", () => {
   const s = begin();
-  legLijn(s, 3, "OK-magistraat-corwin");
-  assert.match(redenVan(s, { soort: "koop-kaart", kaart: "OK-magistraat-corwin" })!, /effect/);
-  assert.equal(redenVan(s, { soort: "koop-af", kaart: "OK-magistraat-corwin" }), null);
+  legLijn(s, 3, "OK-propagandist-ilva");
+  const kaart = inhoud.ontwikkelingskaarten.get("OK-propagandist-ilva")!;
+  const echt = { ...kaart };
+  try {
+    // Alsof deze tekst in data/ is veranderd.
+    Object.assign(kaart, { effecttekst: "Iets nieuws.", opbrengst: null });
+    assert.match(redenVan(s, { soort: "koop-kaart", kaart: kaart.id })!, /effect/);
+    assert.equal(redenVan(s, { soort: "koop-af", kaart: kaart.id }), null);
+  } finally {
+    Object.assign(kaart, echt);
+  }
 });
 
 test("§4: tokens naar keuze worden één voor één gevraagd, tot het maximum van een spoor", () => {
@@ -261,10 +269,10 @@ test("§7 Corporatiekaart: direct achter het actieve event, 1 VP, effect voor de
   assert.deepEqual(na.families[ORSINI]!.acties, []);
   na.lijn[5] = na.lijn[4] = "OK-smokkelaarsloods";
   na = rondeUit(na);
-  const pot = na.pot;
+  na.pot = 6;
   na = rondeUit(na);
-  assert.equal(na.pot, pot + 3);
-  assert.equal(na.families[ORSINI]!.geld, 25);
+  assert.equal(na.pot, 2);
+  assert.equal(na.families[ORSINI]!.geld, 26);
   assert.equal(na.eventdecks.Corporatie!.at(-1), "EC-04");
 });
 

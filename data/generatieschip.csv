@@ -1,0 +1,9 @@
+id,naam,spoor,spoorniveau,geld,populatie,vp,sfeertekst
+GS-motor,Motor,D,8,0,1,3,"Hij brandt één keer lang, en daarna is het tweehonderd jaar stil."
+GS-roboticsbay,Roboticsbay,D,6,8,0,2,"Drones kijken vooruit, robots zetten de eerste stap. Pas daarna komen wij."
+GS-scheeps-ai,Scheeps-AI,T,8,0,1,3,"Zij onthoudt waarom we vertrokken, ook als niemand dat meer weet."
+GS-laboratorium,Laboratorium,T,6,8,0,2,"Past de wereld niet bij ons, dan passen we onszelf aan."
+GS-boerderij,Boerderij,G,8,0,1,3,"Kelp van Europa, tarwe van een Aarde die niemand aan boord ooit heeft gezien."
+GS-terraformingkamer,Terraformingkamer,G,6,8,0,2,"Hier oefenen ze een hemel, in een ruimte van tien bij tien."
+GS-brug,Brug,I,8,0,1,3,"De stoel van de kapitein is gemaakt voor iemand die nog geboren moet worden."
+GS-generatieraad,Generatieraad,I,6,8,0,2,"Zij beslissen waar de reis eindigt. Zij zullen er zelf niet bij zijn."

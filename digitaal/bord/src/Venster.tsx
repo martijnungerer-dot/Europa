@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { TEGEL_VP } from "../../motor/src/aanschaf.ts";
 import { PUBLIEKE_WERKEN as W, RESERVEERKORTING, ruilkoersen, ruilViaBord, weigerBeurtzet } from "../../motor/src/biedfase.ts";
 import { BELONINGEN } from "../../motor/src/facties.ts";
 import { reach, vlootlimiet } from "../../motor/src/grid.ts";
@@ -11,10 +12,11 @@ import { KORTING_VANAF, noemPotdeel, Tafel } from "../../motor/src/tafel.ts";
 import { wetkaart } from "../../motor/src/wetkaarten.ts";
 import { tegelprijs } from "../../motor/src/wetten.ts";
 import { CATEGORIE, FACTIE, HUIS, inhoud, rijen, SPOORKLEUR } from "./spel.ts";
-import { kleur, useBlad } from "./Deel.tsx";
-import { beeld } from "./beelden.ts";
-import { Middelen, Sporen } from "./Huisbalk.tsx";
-import { voorwaarde } from "./Kolonie.tsx";
+import { Icoon, kleur, Pionnen, Teken, useBlad } from "./Deel.tsx";
+import { achter, beeld, huisbeeld } from "./beelden.ts";
+import { Eenmalig, enginekaarten, Middelen, Sporen, Stapel } from "./Huisbalk.tsx";
+import { Schipvenster } from "./Generatieschip.tsx";
+import { Factieoverzicht, Infraoverzicht, voorwaarde } from "./Kolonie.tsx";
 import { Bonussen } from "./Ruimte.tsx";
 import { actienaam, CONVERSIE, doelplek, factienaam, fichenaam, huis, kaartactie, levering, middeltekst, openIncentive, plaatsnaam, plekken, schipkort, tegelnaam, vlootnaam, waartekst, WERKPLAATS, zettekst } from "./teksten.ts";
 
@@ -247,6 +249,59 @@ function Regel({ kop, children }: { kop: string; children: ReactNode }) {
   return children ? <p><strong>{kop}</strong> {children}</p> : null;
 }
 
+/**
+ * Het bord van een andere familie als lange balk, net zo lang als je eigen familiebord, met alles wat je als
+ * tegenstander mag zien: middelen, pionnetjes, sporen, het eenmalige fiche, techniek, kaarten en biedingen.
+ */
+export function Familiebalk({ id }: { id: string }) {
+  const { zicht, open } = useBlad();
+  const f = zicht.families[id]!;
+  const rij = rijen.families[id]!;
+  return (
+    <div data-onderdeel={`familie:${id}`} className="balk gast" style={kleur(HUIS[id]!.kleur)}>
+      <button className="balkhuis" onClick={() => open(`familie:${id}`)} title="Open dit familiebord">
+        <span className="art" style={achter(huisbeeld(huis(inhoud, id)))} /><span className="tint" />
+        <small>Plaats {zicht.beurtvolgorde.indexOf(id) + 1}</small>
+        <b>{huis(inhoud, id)}</b>
+        <span className="rol"><Icoon naam={HUIS[id]!.symbool} maat={12} /> {rij.richting}</span>
+        <Pionnen wie={id} P={f.P} vast={f.vasteP} groot />
+        <span className="fichevak"><Eenmalig id={id} /></span>
+        <em>VP {f.vp}</em>
+      </button>
+      <div className="vak vak-middelen"><Middelen id={id} zonderP /></div>
+      <div className="vak vak-sporen"><Sporen id={id} /></div>
+      <div className="vak vak-eigen vak-engine">
+        <div className="stapels"><Stapel titel="Engine" kaarten={enginekaarten(id, f, false, `familie:${id}`)} /></div>
+      </div>
+    </div>
+  );
+}
+
+/** Wat het venster van een onderdeel vertelt, zonder de acties: voor de uitschuifbladen van de linkerstrook. Met een kaart erin komt die in plaats van de tekst. */
+function Populatie({ id }: { id: string }) {
+  const f = useBlad().zicht.families[id]!;
+  return <div className="populatierij"><span>Populatie</span><Pionnen wie={id} P={f.P} vast={f.vasteP} groot /></div>;
+}
+
+export function Inzicht({ sleutel, children }: { sleutel: string; children?: ReactNode }) {
+  const { zicht, spel, open } = useBlad();
+  const { titel, tint, inhoud: tekst } = beschrijf(sleutel, zicht, new Tafel(spel.staat, inhoud));
+  const plaatje = beeld(sleutel);
+  return (
+    <section className="inzicht" data-onderdeel={sleutel} style={kleur(tint)}>
+      <button className="inzichtkop" onClick={() => open(sleutel)} title="Openen om hier iets te doen"><b>{titel}</b><span>openen ›</span></button>
+      {plaatje && <div className="vensterbeeld" style={{ backgroundImage: `url(${plaatje})` }} />}
+      {children ?? (
+      <div className="vensterlijf">
+        {sleutel.startsWith("familie:") && <Populatie id={sleutel.slice(8)} />}
+        {sleutel.startsWith("familie:") && <Bereik id={sleutel.slice(8)} />}
+        {tekst}
+      </div>
+      )}
+    </section>
+  );
+}
+
 export function Venster({ sleutel, sluit }: { sleutel: string; sluit(): void }) {
   const { zetten, zicht, spel } = useBlad();
   const afgeluisterd = spel.actief ? zicht.families[spel.actief]!.afgeluisterd : null;
@@ -255,7 +310,7 @@ export function Venster({ sleutel, sluit }: { sleutel: string; sluit(): void }) 
   const plaatje = beeld(sleutel);
   return (
     <div className="achter" onClick={sluit}>
-      <div className="venster" data-onderdeel={sleutel} role="dialog" aria-label={titel} style={kleur(tint)} onClick={(e) => e.stopPropagation()}>
+      <div data-onderdeel={sleutel} className={`venster ${sleutel === "facties" || sleutel.startsWith("infra") ? "wijd" : ""}`} role="dialog" aria-label={titel} style={kleur(tint)} onClick={(e) => e.stopPropagation()}>
         <header><b>{titel}</b><button onClick={sluit} aria-label="Sluiten">✕</button></header>
         {plaatje && <div className={`vensterbeeld ${sleutel.startsWith("OK-") ? "portret" : ""}`} style={{ backgroundImage: `url(${plaatje})` }} />}
         <div className="vensterlijf">
@@ -350,7 +405,7 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
           <p className="zacht">{kaart.categorie}{plek > 0 && ` · plek ${plek} van de lijn${plek >= KORTING_VANAF ? ", 1 geld korting" : ""}`}</p>
           <Regel kop="Kopen">{rij.prijs} geld, {voorwaarde(kaart.voorwaarde)}</Regel>
           <Regel kop="Effect">{[rij.effect, rij.tokens].filter((x) => x && x !== "—").join(". Tokens: ")}</Regel>
-          <Regel kop="Afkopen">{rij.afkoop!.replace(" → ", " geld, je krijgt ")}</Regel>
+          <Regel kop="Afkopen">{rij.afkoop!.replace(" → niets", " geld, zonder opbrengst").replace(" → ", " geld: ")}</Regel>
           <p className={kaart.kleur === "groen" ? "geschenk" : "verval"}><strong>Valt de kaart van de lijn, dan bezoekt {rij.bijnaam || kaart.naam} een familie ({rij.zoekt}).</strong> {kaart.vervaltekst}</p>
           {ligt && <p>Deze kaart ligt op het bord. Blokjes: {ligt.blokjes.map((id) => huis(inhoud, id)).join(", ") || "nog geen"}.</p>}
         </>
@@ -376,6 +431,7 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
           {tinker && <Regel kop={`Tinkerwerkplaats van ${huis(inhoud, tinker.eigenaar)}:`}>hier kun je hetzelfde doen, voor 1 geld minder. Is de werkplaats van een ander, dan krijgt die familie 1 geld van de bank.</Regel>}
           {staat?.koper && <Regel kop="Gekocht door">{huis(inhoud, staat.koper)}</Regel>}
           {!staat && <Regel kop="Prijs">{tegelprijs(tafel, sleutel)} geld en {tegel.aanschafMaterialen} materialen, {voorwaarde(tegel.voorwaarde)}</Regel>}
+          {!staat && TEGEL_VP[tegel.level - 1]! > 0 && <Regel kop="Voor de koper">{TEGEL_VP[tegel.level - 1]} VP; bouwt de pot de tegel, dan krijgt niemand die</Regel>}
           {(["upgrade", "technologiefiche", "enginekaart", "actie", "voorwaarde", "systeembreed_effect", "persoonlijke_winst", "activeringsprijs"] as const).map((veld) => {
             const tekst = rij[veld];
             const kop = { upgrade: "Upgrade", technologiefiche: "Technologiefiche", enginekaart: "Enginekaart", actie: "Actie", voorwaarde: "Voorwaarde", systeembreed_effect: "Voor de hele kolonie", persoonlijke_winst: "Voor jou", activeringsprijs: "Gebruiken kost" }[veld];
@@ -444,15 +500,21 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
         ),
       };
     }
+    case "facties":
+      return { titel: "De vijf facties", tint: "#6d4fa3", inhoud: <Factieoverzicht />, eigen: (z) => plekken(inhoud, z.zet).some((p) => p in FACTIE) };
+    case "infra":
+      return { titel: id ? `Infrastructuur, level ${id}` : "Infrastructuur", tint: "#2f7d63", inhoud: <Infraoverzicht alleen={id ? Number(id) : undefined} />, eigen: (z) => plekken(inhoud, z.zet).some((p) => inhoud.tegels.has(p) && (!id || inhoud.tegels.get(p)!.level === Number(id))) };
+    case "generatieschip":
+      return { titel: "Het generatieschip", tint: "#3c4bb4", inhoud: <Schipvenster /> };
     case "publieke-werken":
       return {
         titel: "Publieke Werken",
-        tint: "#3f7d5c",
+        tint: "#a87a22",
         inhoud: (
           <>
-            <Regel kop="Je betaalt">{W.P} P en je hoofdactie</Regel>
-            <Regel kop="Je krijgt">{W.vp} VP en {W.materialen} materialen</Regel>
-            <Regel kop="Voor de kolonie">het onderhoud daalt {W.onderhoud} geld{zicht.onderhoudsverlaging > 0 && ` (deze generatie al ${zicht.onderhoudsverlaging} lager)`}</Regel>
+            <Regel kop="Je betaalt"><span className="tekenrij">{W.P}<Teken naam="populatie" maat={22} uitleg="populatie" /> en je hoofdactie</span></Regel>
+            <Regel kop="Je krijgt"><span className="tekenrij"><b className="vpteken">{W.vp} VP</b> en {W.materialen}<Teken naam="materiaal" maat={22} uitleg="materialen" /></span></Regel>
+            <Regel kop="Voor de kolonie"><span className="tekenrij">onderhoud −<i className="munt">{W.onderhoud}</i></span>{zicht.onderhoudsverlaging > 0 && ` (deze generatie al ${zicht.onderhoudsverlaging} lager)`}</Regel>
           </>
         ),
       };
@@ -533,8 +595,9 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
         tint: HUIS[id!]!.kleur,
         inhoud: (
           <>
-            <Middelen id={id!} />
+            <Middelen id={id!} zonderP />
             <Sporen id={id!} />
+            <Eenmalig id={id!} />
             <Regel kop="Startbonus">{rij.startbonus}</Regel>
             <Regel kop="Eenmalig">{rij.eenmalig_effect}</Regel>
             <Regel kop="Techniek">{f.techniek.map((t) => inhoud.techniek.get(t)!.tekst).join(" · ")}</Regel>

@@ -14,8 +14,13 @@ import { HANDLIMIET, type Tafel } from "./tafel.ts";
 import { aanvalDoorWet, betaalWet, geldt, wetNaClaim } from "./wetten.ts";
 
 const BASISSNELHEID = 1;
+/** Senator Malbrec vraagt materialen voor een ontdekking, Senator Voran geld voor een diepere laag (Bijlage C). */
+const ONTDEKTOL = 2;
+const VORANTOL = 4;
+/** Tol op de Hyperlanes: geld per grens tussen twee lagen (§14). */
+const LAAGTOL = 2;
 /** De snelheid zonder de bonus van één gridactie (§11). */
-export const vlootsnelheid = (tafel: Tafel, { eigenaar }: Vloot) => BASISSNELHEID + tafel.staat.snelheid + som(tafel, eigenaar, "snelheid");
+export const vlootsnelheid = (tafel: Tafel, { eigenaar, snel = 0 }: Vloot) => BASISSNELHEID + tafel.staat.snelheid + snel + som(tafel, eigenaar, "snelheid");
 export const safeHavens = (tafel: Tafel): number[] => [...tafel.staat.grid.keys()].filter((vak) => isSafeHaven(tafel, vak));
 
 /** Wat deze vloot tijdens deze beweging extra kan door de fiches die ze inzet (§10). */
@@ -57,7 +62,7 @@ function ontdekopties(tafel: Tafel, speler: string, vak: number): string[] {
   const laag = laagVan(vak) as 2 | 3;
   const { grid, laagdecks } = tafel.staat;
   const familie = tafel.familie(speler);
-  if (wachtend(tafel, speler, "ontdek-tol").length > familie.materialen) return [];
+  if (ONTDEKTOL * wachtend(tafel, speler, "ontdek-tol").length > familie.materialen) return [];
   if (grid.filter((v, i) => v.kaart && laagVan(i) === laag).length >= maximum(tafel, laag)) return [];
   return [...(laagdecks[laag].length > 0 ? [BLIND] : []), ...familie.verkenning.filter((k) => k.laag === laag).map((k) => k.kaart)];
 }
@@ -197,10 +202,16 @@ export function sluisdoelen(tafel: Tafel, vloot: Vloot): number[] {
 const eigenErbij = (tafel: Tafel, vloot: Vloot, vak: number | null) => vlotenVan(tafel, vloot.eigenaar!).some((v) => v.id !== vloot.id && v.vak === vak);
 const ligtNaastEigen = (tafel: Tafel, vloot: Vloot) => eigenErbij(tafel, vloot, vloot.vak);
 
+/** De basis hoort bij de laag van de Dokring. */
+const laagOf = (vak: number | null) => (vak === null ? 1 : laagVan(vak));
+
 function vlieg(tafel: Tafel, vloot: Vloot, doel: Plek): void {
-  const omhoog = doel !== "basis" && laagVan(doel) > (vloot.vak === null ? 1 : laagVan(vloot.vak));
+  const omhoog = laagOf(doel === "basis" ? null : doel) > laagOf(vloot.vak);
+  const grenzen = Math.abs(laagOf(doel === "basis" ? null : doel) - laagOf(vloot.vak));
   verplaats(vloot, doel);
-  if (omhoog && verbruik(tafel, vloot.eigenaar!, "laag-tol") > 0) tafel.neem(vloot.eigenaar!, [{ soort: "geld", aantal: 2 }], true, "tol");
+  const { tol } = tafel.staat;
+  if (tol && grenzen > 0 && tol.vrij !== vloot.eigenaar) tafel.neem(vloot.eigenaar!, [{ soort: "geld", aantal: LAAGTOL * grenzen }], false, "Tol op de Hyperlanes");
+  if (omhoog && verbruik(tafel, vloot.eigenaar!, "laag-tol") > 0) tafel.neem(vloot.eigenaar!, [{ soort: "geld", aantal: VORANTOL }], true, "tol");
   tafel.meld("beweging", `Een vloot van ${wie(tafel, vloot)} gaat naar ${noem(doel)}`, vloot.eigenaar!);
 }
 
@@ -547,7 +558,7 @@ export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
       geheim: opties.some((o) => o !== BLIND),
     }),
     antwoord(tafel, { vloot: id, vandaan, snelheid }, keuze, speler) {
-      const tol = verbruik(tafel, speler, "ontdek-tol");
+      const tol = ONTDEKTOL * verbruik(tafel, speler, "ontdek-tol");
       if (tol > 0) tafel.neem(speler, [{ soort: "materialen", aantal: tol }], false, "tol");
       const s = tafel.staat;
       const { vak } = vlootVan(tafel, id)!;
@@ -932,7 +943,10 @@ export function herstelSchepen(tafel: Tafel, speler: string): void {
 /** Statusfase stap 9: alle schade verdwijnt en een piratenschip waarvan de tijd om is vertrekt. */
 export function resetVloten(tafel: Tafel): void {
   const s = tafel.staat;
-  for (const vloot of s.vloten) vloot.schepen = vloot.schepen.filter((x) => !x.drone);
+  for (const vloot of s.vloten) {
+    vloot.schepen = vloot.schepen.filter((x) => !x.drone);
+    delete vloot.snel;
+  }
   for (const familie of Object.values(s.families)) familie.werf = familie.werf.filter((x) => !x.drone);
   s.vloten = s.vloten.filter((v) => v.schepen.length > 0 && (v.tot === null || v.tot > s.generatie));
   for (const schip of [...s.vloten.flatMap((v) => v.schepen), ...Object.values(s.families).flatMap((f) => f.werf)]) schip.schade = 0;

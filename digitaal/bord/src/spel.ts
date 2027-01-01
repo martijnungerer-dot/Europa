@@ -12,6 +12,12 @@ const opId = (naam: string): Record<string, Rij> => Object.fromEntries(leesCsv(b
 export const rijen = { tegels: opId("infrastructuur.csv"), families: opId("familieborden.csv"), hemel: opId("hemellichamen.csv"), kaarten: opId("ontwikkelingskaarten.csv"), wetten: Object.fromEntries(leesCsv(bestand("wetvarianten.csv")).map((rij) => [rij.naam!, rij])) };
 
 const svg = import.meta.glob<string>("../../../ontwerp/digitaal-bord/iconen/*.svg", { query: "?raw", import: "default", eager: true });
+const tekens = import.meta.glob<string>("../../../ontwerp/digitaal-bord/kaarten/tekens.json", { query: "?raw", import: "default", eager: true });
+/** De kleuren van de tekens op de kaarten (middelen in een rondje, spoortokens in een zeshoek); hetzelfde bestand als maak_kaarten.py leest. */
+export const TEKENS = JSON.parse(Object.values(tekens)[0]!) as {
+  rond: Record<string, { kleur: string; vlak: string }>;
+  zeshoek: Record<string, { kleur: string; inkt?: string; icoon: string }>;
+};
 export const ICONEN: Record<string, string> = {
   ...Object.fromEntries(Object.entries(svg).map(([pad, tekst]) => [pad.split("/").at(-1)!.replace(".svg", ""), /<svg[^>]*>([\s\S]*)<\/svg>/.exec(tekst)![1]!])),
   // De symbolen van de huizen, uit ontwerp/digitaal-bord/designsysteem.html

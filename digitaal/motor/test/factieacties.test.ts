@@ -158,16 +158,16 @@ test("§7 Herstructurering: kopen op de tegel en activeren met geld schuift 2 ge
     s.beurt!.hoofdacties = 1;
     return f(s).geld - f(doe(s, zet)).geld;
   };
-  const s = metHof((x) => (f(x).geld = 60));
+  const s = metHof((x) => (Object.assign(f(x), { geld: 60 }), (f(x).sporen.G = 1)));
   assert.equal(kost(structuredClone(s), koop), 20);
   const laag = doe(s, verplaats(HOF, 2));
   assert.equal(kost(structuredClone(laag), koop), 18);
   assert.equal(new Tafel(s, inhoud).actieveLevels() - new Tafel(laag, inhoud).actieveLevels(), 1);
   assert.equal(kost(doe(s, verplaats(HOF, 4)), koop), 22);
-  // De voorwaarde blijft die van level 3.
-  sporen(laag, ORSINI, 3, 9, 9);
+  // De voorwaarde van de tegel zelf blijft gelijk.
+  sporen(laag, ORSINI, 9, 9, 4);
   laag.beurt!.hoofdacties = 1;
-  assert.match(reden(laag, koop)!, /T ≥ 6/);
+  assert.match(reden(laag, koop)!, /I ≥ 5/);
   const ACADEMIE = "IN-academie-l3";
   const a = metHof((x) => {
     x.aanbod = x.aanbod.filter((id) => id !== ACADEMIE);

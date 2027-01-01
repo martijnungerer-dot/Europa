@@ -33,12 +33,13 @@ Een goedkoop schip (4 geldwaarde, §11) verdient zich daarmee terug in één of 
 | **Winnende factiebieding (richtpunt)** | ± 8–12 geld (GEWIJZIGD 20-12-2026, was ± 4–5) | 8–12 |
 | **Infrastructuur L1 / L2 / L3 / L4**   | 4 / 8 / 12 / 16 gw    | 4–16           |
 | **Technologiefiche L1–L4**             | 4 / 8 / 12 / 16 geld  | 4–16           |
-| **Upgrade L1–L4**                      | 9 / 16 / 20 / 28      | 9–28           |
-| **Enginekaart L1–L4**                  | 8 / 16 / 20 / 28      | 8–28           |
+| **Upgrade L1–L4** (GEWIJZIGD 31-12-2026) | 1 P + 0 / 7 / 11 / 19 geld | 9–28       |
+| **Enginekaart L1–L4**                  | 8 / 16 / 20 / 28 (Deep Space Raffinage 12) | 8–28 |
 | **Schip 2-1 / 1-2** (GEWIJZIGD 2-11-2026) | 2 geld + 1 materiaal | 4              |
 | **Schip 2-2**                          | 4 geld + 1 materiaal  | 6              |
 | **Verdedigingswerk 1-3** (NIEUW 28-12-2026) | 1 geld + 1 materiaal | 3 |
 | **Ontwikkelingskaart**                 | 3–10 geld             | 3–10           |
+| **Personage afkopen** (GEWIJZIGD 31-12-2026) | 2 geld zonder opbrengst, anders 3–9 | 2–9 |
 | **Missiebijdrage links (1e/2e/3e)**    | 7 / 4 / 2 geld        | 4 / 2 / 1 VP (GEWIJZIGD 31-12-2026) |
 | **Populatie (referentiewaarde)**       | —                     | 9              |
 | **1 VP (zuivere ankerwaarde)**         | —                     | 9              |
@@ -55,15 +56,17 @@ Eerdere modelbevindingen — opnieuw toetsen
 
 - De oude Institutionalist-begroting gebruikte legitimiteit als hoofdopbrengst. Het nieuwe I-incentivesysteem is hierin nog niet geprijsd; gebruik deze routebudgetten niet als bewijs dat I, G en D nu in balans zijn.
 
-- **De top van de markt is verlaagd naar 20 / 28** (was 24 / 32), zodat L3/L4-upgrades en -engines binnen vijf generaties realistisch bereikbaar zijn voor een sterke econoom — elitair, niet onhaalbaar.
+- **De top van de markt is verlaagd naar 20 / 28** (was 24 / 32), zodat L3/L4-upgrades en -engines binnen vier tot zes generaties realistisch bereikbaar zijn voor een sterke econoom — elitair, niet onhaalbaar.
 
 - **Het Deep Space-investeringsdal (gen 1–2) is bedoeld ontwerp:** twee generaties bouwen, daarna het hoogste variabele inkomen van het spel.
 
-- **Eventdeck-specificatie:** start ±13–15 geld per generatie (80–90% van 16 geld onderhoud), meegroeiend met elke gekochte tegel (§14). TESTBASELINE (15-12-2026): drie fasedecks, ±14 in generatie 1 oplopend tot ±23 in generatie 5.
+- **Eventdeck-specificatie:** start ±13–15 geld per generatie (80–90% van 16 geld onderhoud), meegroeiend met elke gekochte tegel (§14). TESTBASELINE (15-12-2026): drie fasedecks, ±14 in generatie 1 oplopend tot ±23 in generatie 5 en 6.
 
 **Dekkingsrekensom (4 spelers, eerste generatie)**
 
 Onderhoud: 5 (facties) + 8 (populatie) + 3 (drie ankertegels L1) = **16 geld**. Eventdeck-doel: ±13–15 geld. Het bewuste tekort van ±1–3 geld dwingt spelersbijdragen af — via de missiekaart, afkoop van ontwikkelingskaarten, hemellichaam-claims of directe ruil. Dit tekort is een kernmechaniek, geen balansfout.
+
+**Waar komen de spoorstappen vandaan?** TOEGEVOEGD (31-12-2026) — schatting per familie voor een hele partij, uit `ontwerp/rekenmodellen/spooropbouw.py`; geen testuitslag. Infrastructuur geeft ongeveer 7 stappen, facties 8 en afkopen 1, samen ongeveer 22 tot 23 stappen met de andere bronnen erbij. Een familie die geen tegels koopt, loopt dus merkbaar achter.
 
 OPEN — Herbereken pas gericht na de inhoudelijke afronding en enkele proefrondes. Meet totale ontwikkeling per bron, betaalbaarheid op het relevante moment, actiegebruik, claims, Incentive-investeringen en P-bestedingen. Een generalist moet bruikbare keuzes behouden zonder iedere specialist op zijn eigen piek te evenaren.
 

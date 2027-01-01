@@ -10,7 +10,8 @@ test("150 willekeurige partijen lopen van opzet tot einde, met geldige standen n
     const { staat } = speelUit(`partij-${i}`, ALLE.slice(0, 3 + (i % 3)), bewaakt);
     if (!staat.uitslag!.verloren) {
       uitgespeeld++;
-      assert.equal(staat.generatie, 5);
+      const hoogste = Math.max(...Object.values(staat.families).map((f) => f.vp));
+      assert.ok(staat.generatie === 6 || (staat.generatie >= 4 && hoogste >= 40), "het spel eindigt bij de grens of na generatie 6");
       assert.equal(staat.uitslag!.stand.length, 3 + (i % 3));
     }
   }

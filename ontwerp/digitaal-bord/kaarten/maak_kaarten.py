@@ -33,20 +33,10 @@ FACTIES = {
     "FA-technisch-gilde": ("sleutel", "#a99bc4"),
 }
 # Rond is iets dat je uitgeeft, een zeshoek is iets dat je ontwikkelt.
-ROND = {
-    "geld": ("#7f5609", "#f6e7c4"),
-    "materiaal": ("#4d6478", "#e3eaf0"),
-    "populatie": ("#14202c", "#ffffff"),
-    "invloed": ("#86365e", "#f7e9f0"),
-    "legitimiteit": ("#2f6f8a", "#e4f2f7"),
-}
-ZESHOEK = {
-    "G": ("#e2ac2b;color:#3d2a02", "geld"),
-    "T": ("#1f6f99", "tech"),
-    "D": ("#34408a", "deepspace"),
-    "I": ("#86365e", "invloed"),
-    "?": ("#44515e", "keuze"),
-}
+# De kleuren van de tekens staan in tekens.json; het speelbare bord (digitaal/bord) leest hetzelfde bestand.
+_TEKENS = json.loads((Path(__file__).parent / "tekens.json").read_text(encoding="utf8"))
+ROND = {naam: (t["kleur"], t["vlak"]) for naam, t in _TEKENS["rond"].items()}
+ZESHOEK = {naam: (t["kleur"] + (f";color:{t['inkt']}" if "inkt" in t else ""), t["icoon"]) for naam, t in _TEKENS["zeshoek"].items()}
 LEGENDA = [
     ("geld", "geld"), ("materiaal", "materiaal"), ("populatie", "populatie"), ("tijdelijk", "tijdelijke populatie"),
     ("vast", "vaste populatie"), ("invloed", "invloed"), ("legitimiteit", "legitimiteit"), ("G", "geldtoken"),
@@ -178,9 +168,21 @@ def prijs(tekst):
     return munt(m[1]) + (f'<small>of {m[2]}</small>{symbool("populatie")}' if m[2] else "")
 
 
-def afkoop(tekst):
-    kosten, aantal, spoor = re.fullmatch(r"(\d+) → (\d+) ([GTDI])-token", tekst).groups()
-    return f'{munt(kosten)}<b>→ {aantal}</b>{symbool(spoor)}'
+AFKOOPSOORT = {"materiaal": "materiaal", "materialen": "materiaal", "losse invloed": "invloed", "invloedskaart": "invloedskaart", "invloedskaarten": "invloedskaart"}
+
+
+def afkoop(tekst, w):
+    """De prijs in een munt en wat je krijgt. Zonder opbrengst staat er alleen de munt (Martijn, 29-12-2026)."""
+    kosten, opbrengst = re.fullmatch(r"(\d+) → (.+)", tekst).groups()
+    if opbrengst == "niets":
+        return munt(kosten)
+    if w:
+        groot = w.get("rij", "")
+        return f'<div class="rij">{munt(kosten)}<b>→</b>{zet_om(groot)}</div>' + (f'<p class="regel">{zet_om(w["regel"])}</p>' if w.get("regel") else "")
+    m = re.fullmatch(r"(\d+) (?:([GTDI])-token|(.+))", opbrengst)
+    if not m or not (m[2] or m[3] in AFKOOPSOORT):
+        raise SystemExit(f"Onbekende opbrengst bij afkopen, zet 'afkopen' in kaartweergave.json: {tekst}")
+    return f'{munt(kosten)}<b>→ {m[1]}</b>{symbool(m[2] or AFKOOPSOORT[m[3]])}'
 
 
 def portret(kaart_id, licht, donker):
@@ -219,7 +221,7 @@ def kaart(r, w, licht, donker, ico):
     return f"""<figure id="{r['id']}">
 <div class="kaart">{portret(r['id'], licht, donker)}
 <header style="background:{licht};color:{donker};box-shadow:inset 0 -3px 0 {donker},0 1px 0 #b39a5c">{icoon(ico)}<h3>{html.escape(r['naam'])}</h3>{voorwaarde(r['voorwaarde'])}<span class="prijs">{prijs(r['prijs'])}</span></header>
-{merk}<div class="panelen">{effecten(w)}<div class="onder"><div class="afkoop">{afkoop(r['afkoop'])}</div>{vervalvak(r, w["verval"])}</div></div></div>
+{merk}<div class="panelen">{effecten(w)}<div class="onder"><div class="afkoop">{afkoop(r['afkoop'], w.get("afkopen"))}</div>{vervalvak(r, w["verval"])}</div></div></div>
 <figcaption>{open_}{html.escape(volledig)}<br><b>Verval, {html.escape(r["bijnaam"])}</b> ({html.escape(r["zoekt"])}): {html.escape(r["verval"])}</figcaption></figure>"""
 
 

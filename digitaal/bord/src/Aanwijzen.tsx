@@ -11,7 +11,7 @@ export interface Aanwijzing {
 }
 
 /** Vakken op het bord waar een spelregel bij hoort. */
-const BIJ_REGEL: Record<string, string> = { pot: "RG-pot", "publieke-werken": "RG-publieke-werken", tijdlijn: "RG-tijdlijn", deck: "RG-ontdekken", vloot: "RG-vloten" };
+const BIJ_REGEL: Record<string, string> = { pot: "RG-pot", "publieke-werken": "RG-publieke-werken", tijdlijn: "RG-tijdlijn", deck: "RG-ontdekken", vloot: "RG-vloten", generatieschip: "RG-generatieschip" };
 
 /** Van de sleutel op het bord naar een vast ID met een naam. */
 function onderdeel(el: Element, zicht: Zicht): Onderdeel {

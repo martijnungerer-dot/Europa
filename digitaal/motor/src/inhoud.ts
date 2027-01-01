@@ -1,6 +1,6 @@
 import { leesCsv, type Rij } from "./csv.ts";
 import { leesTechniek, LOSSE_FICHES, type Techniek } from "./techniek.ts";
-import { leesBaat, leesOpbrengst, leesVerval, type Baat, type Spoor, type Verval } from "./opbrengst.ts";
+import { leesBaat, leesOpbrengst, leesVerval, SPOREN, type Baat, type Spoor, type Verval } from "./opbrengst.ts";
 
 export type Voorwaarde = Partial<Record<Spoor | "legitimiteit", number>>;
 
@@ -18,7 +18,9 @@ export interface Ontwikkelingskaart {
   /** Het tokenveld apart, voor kaarten met een bijzonder effect. */
   tokens: Baat[];
   afkoopprijs: number;
-  afkoopbonus: Baat[];
+  /** Wat afkopen geeft; leeg is niets, null is een bijzonder effect (`afkoop.ts`). */
+  afkoopbonus: Baat[] | null;
+  afkooptekst: string;
   /** Rood verval kost iets, groen verval geeft iets (§14). */
   kleur: "rood" | "groen";
   zoekt: string;
@@ -47,7 +49,6 @@ export interface Event {
   /** Wat de kaart aan de pot geeft (§12, §14). */
   waarde: Potdeel;
   effecttekst: string;
-  plaatser: Baat[] | null;
 }
 
 export type Versnellerstap = "bouwploeg" | "headhunter" | "talentscout" | "enginekaart" | "upgrade" | "havenrechten" | "loodsen" | "agendazetter" | "achterkamer" | "leerwerkplaats";
@@ -161,6 +162,19 @@ export interface Invloedseffect {
   tekst: string;
 }
 
+/** Een onderdeel van het generatieschip; elk onderdeel is er één keer (§9). */
+export interface Schipdeel {
+  id: string;
+  naam: string;
+  spoor: Spoor;
+  niveau: number;
+  /** Wat het kost: geld of populatie. */
+  geld: number;
+  P: number;
+  vp: number;
+  sfeertekst: string;
+}
+
 export interface Inhoud {
   ontwikkelingskaarten: Map<string, Ontwikkelingskaart>;
   tegels: Map<string, Tegel>;
@@ -173,6 +187,7 @@ export interface Inhoud {
   hemellichamen: Map<string, Hemellichaam>;
   invloedskaarten: Map<string, Invloedskaart>;
   invloedseffecten: Map<string, Invloedseffect>;
+  generatieschip: Map<string, Schipdeel>;
 }
 
 export const BESTANDEN = [
@@ -186,6 +201,7 @@ export const BESTANDEN = [
   "hemellichamen.csv",
   "invloedskaarten.csv",
   "invloedseffecten.csv",
+  "generatieschip.csv",
 ] as const;
 
 export function leesVoorwaarde(tekst: string): Voorwaarde {
@@ -209,9 +225,7 @@ function lees(patroon: RegExp, tekst: string, waar: string): RegExpExecArray {
 function leesKaart(rij: Rij): Ontwikkelingskaart {
   const id = rij.id!;
   const prijs = lees(/^(\d+)(?: of (\d+) pop)?$/, rij.prijs!, id);
-  const afkoop = lees(/^(\d+) → (.+?)(?: \(.*\))?$/, rij.afkoop!, id);
-  const afkoopbonus = leesOpbrengst(afkoop[2]!);
-  if (!afkoopbonus) throw new Error(`Onleesbare afkoopbonus bij ${id}: "${rij.afkoop}"`);
+  const afkoop = lees(/^(\d+) → (.+)$/, rij.afkoop!, id);
   const kleur = ({ geeft: "groen", kost: "rood", bijzonder: "rood" } as const)[rij.verval_soort as "kost"];
   if (!kleur) throw new Error(`Onbekend verval bij ${id}: "${rij.verval_soort}"`);
   // Het effectveld en het tokenveld gelden samen; "—" betekent dat het veld leeg is.
@@ -229,7 +243,8 @@ function leesKaart(rij: Rij): Ontwikkelingskaart {
     opbrengst: effect && [...effect, ...tokens],
     tokens,
     afkoopprijs: Number(afkoop[1]),
-    afkoopbonus,
+    afkoopbonus: afkoop[2] === "niets" ? [] : leesOpbrengst(afkoop[2]!),
+    afkooptekst: afkoop[2]!,
     kleur,
     zoekt: rij.zoekt!,
     vervaltekst: rij.verval!,
@@ -240,14 +255,13 @@ function leesKaart(rij: Rij): Ontwikkelingskaart {
 function leesTegel(rij: Rij): Tegel {
   const id = rij.id!;
   const level = Number(rij.level);
-  // P-tegels hebben in data/ geen aanschafprijs of koopvoorwaarde; daar geldt de tabel in §9.
-  const prijs = lees(/^(\d+) geld \+ (\d+) mat\.$/, rij.aanschaf || `${level * 2} geld + ${level} mat.`, id);
-  const drempel = [1, 3, 6, 9][level - 1]!;
+  const prijs = lees(/^(\d+) geld \+ (\d+) mat\.$/, rij.aanschaf!, id);
   const activering = rij.activeringsprijs ? lees(/^(\d+) (P|geld|invloed)$/, rij.activeringsprijs, id) : null;
-  const voorwaarde = leesVoorwaarde(rij.koopvoorwaarde || `T ≥ ${drempel}`);
+  const voorwaarde = leesVoorwaarde(rij.koopvoorwaarde!);
   const tokens = rij.ontw_token
     ? rij.ontw_token.split(" + ").map((deel): Baat => {
-        const [, aantal, naam] = lees(/^(\d+) (Tech|Deep Space|Invloed|Geld)$/, deel, id);
+        const [, aantal, naam] = lees(/^(\d+) (Tech|Deep Space|Invloed|Geld|naar keuze)$/, deel, id);
+        if (naam === "naar keuze") return { soort: "keuzetoken", uit: [...SPOREN], aantal: Number(aantal) };
         const spoor = ({ Tech: "T", "Deep Space": "D", Invloed: "I", Geld: "G" } as const)[naam as "Tech"];
         return { soort: "token", spoor, aantal: Number(aantal) };
       })
@@ -267,16 +281,12 @@ function leesTegel(rij: Rij): Tegel {
 }
 
 function leesEvent(rij: Rij): Event {
-  const effecttekst = rij.effect!;
-  const plaatser = /^De speler die deze kaart heeft geplaatst, ontvangt (.+) van de bank\.$/.exec(effecttekst)
-    ?? /^De speler die deze kaart heeft geplaatst, ontvangt (.+)\.$/.exec(effecttekst);
   return {
     id: rij.id!,
     deck: rij.deck!,
     naam: rij.naam!,
     waarde: { geld: Number(rij.waarde), materialen: Number(rij.materialen) },
-    effecttekst,
-    plaatser: plaatser ? leesOpbrengst(plaatser[1]!) : null,
+    effecttekst: rij.effect!,
   };
 }
 
@@ -424,5 +434,15 @@ export function laadInhoud(bestanden: Record<string, string>): Inhoud {
     hemellichamen: opId(rijen("hemellichamen.csv").map(leesHemellichaam)),
     invloedskaarten: opId(rijen("invloedskaarten.csv").map(leesInvloedskaart)),
     invloedseffecten: opId(rijen("invloedseffecten.csv").map(leesInvloedseffect)),
+    generatieschip: opId(rijen("generatieschip.csv").map((r) => ({
+      id: r.id!,
+      naam: r.naam!,
+      spoor: r.spoor as Spoor,
+      niveau: Number(r.spoorniveau),
+      geld: Number(r.geld),
+      P: Number(r.populatie),
+      vp: Number(r.vp),
+      sfeertekst: r.sfeertekst!,
+    }))),
   };
 }

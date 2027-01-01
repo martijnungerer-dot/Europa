@@ -6,20 +6,20 @@ import { NOG_NIET, Begin } from "./Begin.tsx";
 import { barometerdrempel } from "../../motor/src/biedfase.ts";
 import { laagVan } from "../../motor/src/grid.ts";
 import type { Staat } from "../../motor/src/index.ts";
-import { Tafel } from "../../motor/src/tafel.ts";
+import { GENERATIES, RACEDOEL, Tafel } from "../../motor/src/tafel.ts";
 import { achter } from "./beelden.ts";
-import { BladAanbieder, kleur, type Tafelblad } from "./Deel.tsx";
-import { Beurtknoppen, Huisbalk } from "./Huisbalk.tsx";
+import { type Balkstand, BladAanbieder, kleur, type Tafelblad } from "./Deel.tsx";
+import { Beurtknoppen, Huisbalk, INKLAPBAAR, Smallebalk } from "./Huisbalk.tsx";
 import { Kolonie, Tegenstanders } from "./Kolonie.tsx";
 import { Ruimte } from "./Ruimte.tsx";
 import { naarCsv } from "../../logboek/src/csv.ts";
 import { logregels } from "../../logboek/src/logregels.ts";
 import { HUIS, inhoud, motor } from "./spel.ts";
-import { huis, kortPotdeel } from "./teksten.ts";
+import { huis, kortPotdeel, racetekst } from "./teksten.ts";
 import { Venster } from "./Venster.tsx";
 import { Verloop } from "./verloop.ts";
 import { Vraag } from "./Vraag.tsx";
-import { Wetten } from "./Wetten.tsx";
+import { Linkerstrook, Linksoverzicht } from "./Linkerstrook.tsx";
 
 const OPSLAG = "europa-partij";
 
@@ -82,6 +82,7 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
   const [vloot, kiesVloot] = useState<string | null>(null);
   const [bericht, meld] = useState<string | null>(null);
   const [nieuwsWeg, sluitNieuws] = useState(false);
+  const [balk, zetBalk] = useState<Balkstand>(INKLAPBAAR ? "dicht" : "vast");
   const klok = useRef(0);
   const { staat } = spel;
 
@@ -197,6 +198,8 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
     open,
     volgende: () => voer(() => spel.volgende()),
     terug: () => voer(() => spel.terug()),
+    balk,
+    zetBalk,
   };
   const fasenaam = { voorbereiding: "Voorbereiding", biedfase: "Biedfase", statusfase: "Statusfase", einde: "Einde" }[staat.fase];
   const wie = spel.actief && huis(inhoud, spel.actief);
@@ -228,6 +231,7 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
         <span className="stand">
           <i className="lampje" />
           <b>Generatie {staat.generatie} · Ronde {staat.ronde}</b>
+          <span title={`Haalt iemand ${RACEDOEL} VP op het scorespoor, dan is dat de laatste generatie. Het spel duurt ${GENERATIES.minstens} tot ${GENERATIES.hooguit} generaties.`}>{racetekst(staat)}</span>
           <s />
           <span className="fase">{fasenaam}{wie && ` — ${wie}: ${opdracht(staat)}`}</span>
         </span>
@@ -253,10 +257,11 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
           <section className="scherm" inert={scherm !== 0} aria-label="De kolonie">
             <div className="bodem" style={achter("hoofdbord-koepelstad")}>
               <div className="boven">
-                <aside className="kolom"><Wetten /><Tegenstanders /></aside>
+                <Linkerstrook />
                 <Kolonie />
               </div>
-              <Huisbalk />
+              {balk !== "vast" && <Smallebalk />}
+              {balk !== "dicht" && <Huisbalk />}
             </div>
             <button className="strook naar-ruimte" onClick={() => schuif(1)} title="Naar Deep Space">
               <span className="strookkop"><i>→</i>Deep Space</span>
@@ -290,7 +295,7 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
           </aside>
         )}
         <Vraag />
-        {venster && <Venster key={venster} sleutel={venster} sluit={() => open(null)} />}
+        {venster === "links" ? <Linksoverzicht sluit={() => open(null)} /> : venster && <Venster key={venster} sleutel={venster} sluit={() => open(null)} />}
         {paneel && (
           <aside className="paneel" data-onderdeel={`SCHERM-${paneel}`}>
             <header><b>{{ logboek: "Logboek", hulp: "Speelhulp", feedback: "Mijn feedback" }[paneel]}</b><button onClick={() => zetPaneel(null)} aria-label="Sluiten">✕</button></header>

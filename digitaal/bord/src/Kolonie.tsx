@@ -1,11 +1,13 @@
 import { Fragment } from "react";
-import { barometerdrempel, koopprijs } from "../../motor/src/biedfase.ts";
+import { koopprijs } from "../../motor/src/biedfase.ts";
 import { Tafel } from "../../motor/src/tafel.ts";
 import { isWet } from "../../motor/src/wetkaarten.ts";
 import { tegelprijs } from "../../motor/src/wetten.ts";
-import { achter, beeld, huisbeeld } from "./beelden.ts";
+import { achter, beeld, huisbeeld, kaartbeeld, tegelbeeld } from "./beelden.ts";
+import { BELONINGEN } from "../../motor/src/facties.ts";
+import { tegelplekken } from "../../motor/src/aanschaf.ts";
 import { CATEGORIE, FACTIE, HUIS, inhoud, SPOORKLEUR } from "./spel.ts";
-import { Icoon, kanHier, Merk, kleur, Kop, useBlad } from "./Deel.tsx";
+import { Icoon, kanHier, Merk, kleur, Kop, useBlad, Pionnen, Teken } from "./Deel.tsx";
 import { factienaam, huis, kortPotdeel, tijdlijnnaam, voorbijeEvents, WERKPLAATS } from "./teksten.ts";
 
 const tijdlijnplek = (kaart: string) => `${isWet(kaart) ? "wet" : "event"}:${kaart}`;
@@ -26,7 +28,7 @@ export function Tegenstanders() {
           <button key={id} data-onderdeel={`familie:${id}`} className={`familie kader ${id === spel.actief ? "aan-zet" : ""}`} style={kleur(k)} onClick={() => open(`familie:${id}`)} title={`${huis(inhoud, id)}, plaats ${zicht.beurtvolgorde.indexOf(id) + 1} in de beurtvolgorde`}>
             <span className="art" style={achter(huisbeeld(huis(inhoud, id)))} /><span className="sluier" />
             <span className="familiekop"><i className="zegel"><Icoon naam={symbool} maat={11} /></i><b>{kort(id)}</b><em>{f.vp} VP</em></span>
-            <span className="familievoet"><span>{f.geld}G · {f.materialen}M</span><span>{f.P}/{f.vasteP}P</span></span>
+            <span className="familievoet"><span className="bezit"><i className="munt">{f.geld}</i><Teken naam="materiaal" maat={18} />{f.materialen}</span><Pionnen wie={id} P={f.P} vast={f.vasteP} /></span>
           </button>
         );
       })}
@@ -37,61 +39,63 @@ export function Tegenstanders() {
 export function Kolonie() {
   const { spel, zicht, zetten, open } = useBlad();
   const kan = kanHier(zetten);
-  const missie = inhoud.missies.find((m) => m.id === zicht.missie.id)!;
   const tafel = new Tafel(spel.staat, inhoud);
-  const vakjes = zicht.beurtvolgorde.length - 1; // §8
   const voorbij = voorbijeEvents(inhoud, spel.logboek);
   return (
     <div className="kolonie">
-      <button data-onderdeel="missie" className={`missie kader glans ${kan.has("missie") ? "kan" : ""}`} onClick={() => open("missie")}>
-        <span className="etiket">Missie</span>
-        <b>{missie.naam}</b>
-        <span className="barometer">Barometer {zicht.missie.barometer} / {barometerdrempel(tafel)}</span>
-        <Merk plek="missie" />
-        <span className="vakjes">
-          {Array.from({ length: vakjes }, (_, i) => {
-            const wie = zicht.missie.links[i];
-            return <i key={i} className={wie ? "vol" : ""} title={wie ? `Bijgedragen door ${huis(inhoud, wie)}` : "Vrij bijdragevakje"}>{wie ? "✓" : (missie.vpPerPositie[i] ?? missie.vpPerPositie.at(-1))}</i>;
-          })}
-          <span className="poort" />
-        </span>
-      </button>
 
-      <div className="tijdlijn" data-onderdeel="tijdlijn">
-        {kan.has("tijdlijn") ? <button className="label roest kan" onClick={() => open("tijdlijn")} title="Plaats een Corporatiekaart">Tijdlijn +</button> : <span className="label roest">Tijdlijn</span>}
+      <div className="tijdlijn lijnkader" data-onderdeel="tijdlijn">
+        {kan.has("tijdlijn") && <button className="label roest kan" onClick={() => open("tijdlijn")} title="Plaats een Corporatiekaart">+</button>}
         <div className="events">
-          {voorbij.map((kaart, i) => <button key={`v${i}`} data-onderdeel={tijdlijnplek(kaart)} className="oud" onClick={() => open(tijdlijnplek(kaart))}><span>{tijdlijnnaam(inhoud, kaart)}</span><b>✓</b></button>)}
-          {zicht.tijdlijn.map(({ kaart, plaatser }, i) => {
+          {zicht.tijdlijn.map((k, i) => ({ ...k, i })).reverse().map(({ kaart, plaatser, i }) => {
             const naam = tijdlijnnaam(inhoud, kaart);
             const wet = isWet(kaart);
             return (
               <button key={kaart} data-onderdeel={tijdlijnplek(kaart)} className={`${i === 0 ? "nu" : ""} ${wet ? "wet" : ""}`} onClick={() => open(tijdlijnplek(kaart))} title={i === 0 ? `${naam}: ${wet ? "de tafel stemt" : ""} aan het einde van deze ronde` : naam}>
-                <span>{naam}</span>
-                {plaatser && <i className="stip" style={{ background: HUIS[plaatser]!.kleur }} title={`Geplaatst door ${huis(inhoud, plaatser)}`} />}
-                <b>{wet ? <Icoon naam="zuil" maat={12} /> : kortPotdeel(inhoud.events.get(kaart)!.waarde)}</b>
+                <span className="eventart" style={achter(kaart)} />
+                <span className="eventtekst">
+                  <span className="eventkop"><strong>{naam}</strong>{plaatser && <i className="stip" style={{ background: HUIS[plaatser]!.kleur }} title={`Geplaatst door ${huis(inhoud, plaatser)}`} />}<b title={wet ? "Wet: de tafel stemt" : "Geld naar de pot"}>{wet ? <Icoon naam="zuil" maat={12} /> : kortPotdeel(inhoud.events.get(kaart)!.waarde)}</b></span>
+                  <span className="eventdoet">{wet ? "De tafel stemt over deze wet." : inhoud.events.get(kaart)!.effecttekst || "Geen extra effect."}</span>
+                </span>
               </button>
             );
           })}
         </div>
+        <button data-onderdeel={voorbij.length > 0 ? tijdlijnplek(voorbij.at(-1)!) : "tijdlijn"} className={`afleg ${voorbij.length === 0 ? "leeg" : ""}`} disabled={voorbij.length === 0} onClick={() => open(tijdlijnplek(voorbij.at(-1)!))} title={voorbij.length === 0 ? "Hier komen de gebeurtenissen die voorbij zijn" : `Voorbij deze generatie: ${voorbij.map((k) => tijdlijnnaam(inhoud, k)).join(", ")}`}>
+          <small>Voorbij{voorbij.length > 0 && ` · ${voorbij.length}`}</small>
+          {voorbij.length > 0 && <span>{tijdlijnnaam(inhoud, voorbij.at(-1)!)}</span>}
+        </button>
         <button data-onderdeel="pot" className={`pot ${kan.has("pot") ? "kan" : ""}`} onClick={() => open("pot")}><small>Pot</small> <b>{kortPotdeel({ geld: zicht.pot, materialen: zicht.potMaterialen })}</b></button>
       </div>
 
       <section className="markt" data-onderdeel="SCHERM-ontwikkelingslijn">
         <Kop tint="ijs" rechts={`Nog ${zicht.ontwikkelstapel} in de stapel`}>De markt op het ijs — ontwikkelingskaarten</Kop>
-        <div className="lijn">
+        <div className="lijn lijnkader">
           {zicht.lijn.map((id) => {
             const kaart = inhoud.ontwikkelingskaarten.get(id)!;
             const { tint, icoon } = CATEGORIE[kaart.categorie]!;
             const { prijs } = koopprijs(tafel, spel.kijker, id);
+            const heel = kaartbeeld(id);
             const portret = beeld(id);
+            const titel = `${kaart.naam}${prijs === kaart.prijs ? "" : `, nu ${prijs} geld`}`;
+            if (heel) return (
+              <div key={id} className="plek">
+                <button data-onderdeel={id} className={`kaart echt ${kan.has(id) ? "kan" : ""}`} style={kleur(SPOORKLEUR[tint])} onClick={() => open(id)} aria-label={titel}>
+                  <img src={heel} alt="" />
+                  <Merk plek={id} />
+                  {prijs !== kaart.prijs && <span className="nuprijs" title={`Nu ${prijs} geld in plaats van ${kaart.prijs}`}><i className="munt">{prijs}</i></span>}
+                </button>
+                <img className="grootkaart" src={heel} alt="" />
+              </div>
+            );
             return (
+              <div key={id} className="plek">
               <button
-                key={id}
                 data-onderdeel={id}
                 className={`kaart kader kleurkader glans ${kan.has(id) ? "kan" : ""} sfeer-${tint}`}
                 style={{ ...kleur(SPOORKLEUR[tint]), ...(portret && { background: `url(${portret}) center 22% / cover` }) }}
                 onClick={() => open(id)}
-                title={`${kaart.naam}${prijs === kaart.prijs ? "" : `, nu ${prijs} geld`}`}
+                title={titel}
               >
                 <Merk plek={id} />
                 <span className="kaartkop">
@@ -102,8 +106,13 @@ export function Kolonie() {
                 </span>
                 <span className="kaartvoet">{voorwaarde(kaart.voorwaarde)}</span>
               </button>
+              </div>
             );
           })}
+          <div className={`vervalvak ${zicht.aflegstapel.length === 0 ? "leeg" : ""}`} title={zicht.aflegstapel.length === 0 ? "Hier komen de kaarten die van de lijn vallen" : `Vervallen: ${zicht.aflegstapel.map((k) => inhoud.ontwikkelingskaarten.get(k)!.naam).join(", ")}`}>
+            <small>Vervallen{zicht.aflegstapel.length > 0 && ` · ${zicht.aflegstapel.length}`}</small>
+            {zicht.aflegstapel.length > 0 && (kaartbeeld(zicht.aflegstapel.at(-1)!) ? <img src={kaartbeeld(zicht.aflegstapel.at(-1)!)} alt={inhoud.ontwikkelingskaarten.get(zicht.aflegstapel.at(-1)!)!.naam} /> : <span>{inhoud.ontwikkelingskaarten.get(zicht.aflegstapel.at(-1)!)!.naam}</span>)}
+          </div>
         </div>
       </section>
 
@@ -115,59 +124,71 @@ export function Kolonie() {
         </svg>
         <section className="facties" data-onderdeel="SCHERM-facties">
           <Kop tint="violet">Facties · onder de grote koepel</Kop>
-          <div className="rij">
-            {inhoud.facties.map(({ id }) => {
-              const { kleur: k, spoor } = FACTIE[id]!;
+          <div className="lijnkader tegelkader factiekader" role="button" tabIndex={0} title="Klik op het kader: alle facties groot, met wat je er kunt doen" onClick={() => open("facties")}>
+            {inhoud.facties.map(({ id }, n) => {
               const biedingen = Object.values(zicht.families).flatMap((f) => f.biedingen.filter((b) => b.factie === id).map((b) => ({ wie: f.id, munt: b.munt })));
               return (
-                <button key={id} data-onderdeel={id} className={`factie kader kleurkader glans ${kan.has(id) ? "kan" : ""}`} style={kleur(k)} onClick={() => open(id)}>
-                  <span className="art" style={achter(id)} /><span className="sluier" />
-                  <span className="factiekop">{factienaam(inhoud, id).replace(/^(De|Het) /, "")}</span>
-                  <span className="factievoet">
-                    <span>{spoor} <Merk plek={id} /></span>
-                    <span className="biedingen">
-                      {biedingen.map((b, i) => <i key={i} className="munt" style={{ borderColor: HUIS[b.wie]!.kleur }} title={`Bod van ${huis(inhoud, b.wie)}`}>{b.munt}G</i>)}
-                      {biedingen.length === 0 && <i className="geen">—</i>}
+                <div key={id} className={`plek tplek ${n >= 3 ? "naarlinks" : ""}`}>
+                  <button data-onderdeel={id} className={`factie karton ${kan.has(id) ? "kan" : ""}`} style={kleur(FACTIE[id]!.kleur)} onClick={(e) => { e.stopPropagation(); open(id); }}>
+                    <span className="art" style={achter(id)} /><span className="sluier" />
+                    <span className="factiekop"><Factieteken id={id} maat={20} />{factienaam(inhoud, id).replace(/^(De|Het) /, "")}<Merk plek={id} /></span>
+                    <span className="factievoet">
+                      <span className="biedvakken" title="Hier komen de biedingen te liggen">
+                        {zicht.beurtvolgorde.map((wie) => {
+                          const munten = biedingen.filter((b) => b.wie === wie);
+                          return munten.length > 0
+                            ? munten.map((b, i) => <i key={`${wie}${i}`} className="munt" style={{ borderColor: HUIS[wie]!.kleur }} title={`Bod van ${huis(inhoud, wie)}`}>{b.munt}</i>)
+                            : <i key={wie} className="leegrond" style={{ borderColor: HUIS[wie]!.kleur }} title={`Nog geen bod van ${huis(inhoud, wie)}`} />;
+                        })}
+                      </span>
                     </span>
-                  </span>
-                </button>
+                  </button>
+                  <span className="zweefgroot"><Factiegroot id={id} /></span>
+                </div>
               );
             })}
           </div>
         </section>
 
         <section className="infra" data-onderdeel="SCHERM-infrastructuur">
-          <Kop tint="groen" rechts={<LosOpBord />}>Infrastructuur · 4 lagen (L1–L4)</Kop>
-          <div className="lagen">
-            {[1, 2, 3, 4].map((level) => (
-              <div key={level} className={`laag diep-${level}`}>
-                <span className="level">L{level}</span>
-                <div className="tegels">
-                  {[...zicht.tegels.map((t) => ({ ...t, gebouwd: true })), ...zicht.aanbod.map((id) => ({ id, actief: false, gebouwd: false }))]
-                    .filter((t) => tafel.tegel(t.id).level === level)
-                    .map(({ id, actief, gebouwd }) => {
-                      const tegel = inhoud.tegels.get(id)!;
-                      const personage = zicht.opBord.find((p) => p.plek === id);
-                      return (
-                        <button key={id} data-onderdeel={id} className={`tegel ${gebouwd ? (actief ? "aan" : "water") : "uit"} ${kan.has(id) ? "kan" : ""}`} onClick={() => open(id)}>
-                          <span className="art" style={achter(id)} /><span className="sluier" />
-                          <span className="tegelnaam">
-                            <i className="bouwer" />
-                            <b>{tegel.naam}</b>
-                            <Merk plek={id} />
+          <Kop tint="groen" rechts={<LosOpBord />}>Infrastructuur · 4 lagen</Kop>
+          <div className="infrakader">
+            {[1, 2, 3, 4].map((level) => {
+              const rij = bordtegels(zicht, tafel).filter((t) => tafel.tegel(t.id).level === level);
+              const spelers = Object.keys(zicht.families).length;
+              const over = Math.max(0, tegelplekken(5)[level - 1]! - Math.max(rij.length, tegelplekken(spelers)[level - 1]!));
+              return (
+                <div key={level} className={`lijnkader tegelkader laag laag-${level}`} role="button" tabIndex={0} title={`Klik op het kader: alle tegels van level ${level} groot, met wat je er kunt doen`} onClick={() => open(`infra:${level}`)}>
+                  <span className="level" title={`Level ${level}`}>{level}</span>
+                  {rij.map(({ id, actief, gebouwd }, n) => {
+                    const tegel = inhoud.tegels.get(id)!;
+                    const personage = zicht.opBord.find((p) => p.plek === id);
+                    const groot = tegelbeeld(id);
+                    return (
+                      <div key={id} className={`plek tplek ${n > 4 || level === 4 ? "naarlinks" : ""}`}>
+                        <button data-onderdeel={id} className={`tegel ${gebouwd ? `karton ${actief ? "aan" : "water"}` : "leegvak"} ${kan.has(id) ? "kan" : ""}`} onClick={(e) => { e.stopPropagation(); open(id); }}>
+                          {gebouwd && <><span className="art" style={achter(id)} /><span className="sluier" /></>}
+                          <b className="tegelnaam">{tegel.naam}<Merk plek={id} /></b>
+                          <span className="tegelvoet">
                             {personage && <i className="ligt">{inhoud.ontwikkelingskaarten.get(personage.kaart)!.naam}</i>}
                             {zicht.werkplaatsen.some((w) => w.soort === "tinkerwerkplaats" && w.tegel === id) && <i className="ligt">Tinkerwerkplaats</i>}
                             {tafel.tegel(id).level !== tegel.level && <i className="ligt">was L{tegel.level}</i>}
                             {zicht.brownout.includes(id) && <i className="ligt">Brownout</i>}
+                            {gebouwd && !actief && <i className="ligt">ondergelopen</i>}
                             {(zicht.bezet[id] ?? []).map((wie, i) => <i key={i} className="stip" style={{ background: HUIS[wie]!.kleur }} title={`Gebruikt door ${huis(inhoud, wie)}`} />)}
+                            {!gebouwd && <span className="prijs"><i className="munt">{tegelprijs(tafel, id)}</i>{tegel.aanschafMaterialen > 0 && <>{tegel.aanschafMaterialen}<Teken naam="materiaal" maat={15} /></>}</span>}
                           </span>
-                          <span className="prijs">{gebouwd ? (actief ? "✓" : "ondergelopen") : `${tegelprijs(tafel, id)}G ${tegel.aanschafMaterialen}M`}</span>
                         </button>
-                      );
-                    })}
+                        {groot && <img className="zweefgroot groottegel" src={groot} alt="" />}
+                      </div>
+                    );
+                  })}
+                  {Array.from({ length: over }, (_, n) => (
+                    <div key={n} className="plek tplek"><span className="tegel leegvak ongebruikt" title="Deze plek doet alleen mee met meer spelers"><small>bij {5 - over + n + 1} spelers</small></span></div>
+                  ))}
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
       </div>
@@ -190,4 +211,56 @@ function LosOpBord() {
 export function voorwaarde(eis: Partial<Record<string, number>>): string {
   const delen = Object.entries(eis).map(([wat, n]) => `${wat === "legitimiteit" ? "Legitimiteit" : wat} ≥ ${n}`);
   return delen.join(", ") || "geen voorwaarde";
+}
+
+type Zicht = ReturnType<typeof useBlad>["zicht"];
+/** Alle tegels die op het bord een plek hebben: de gebouwde, en de plekken waar nog een tegel kan komen. */
+const bordtegels = (zicht: Zicht, _tafel: Tafel) => [...zicht.tegels.map((t) => ({ ...t, gebouwd: true })), ...zicht.aanbod.map((id) => ({ id, actief: false, gebouwd: false }))];
+
+const SPOORTEKEN: Record<string, string> = { Geld: "G", Technologie: "T", "Deep Space": "D", Invloed: "I", Populatie: "populatie" };
+const Factieteken = ({ id, maat }: { id: string; maat: number }) => <Teken naam={SPOORTEKEN[FACTIE[id]!.spoor]!} maat={maat} uitleg={FACTIE[id]!.spoor} />;
+
+/** De factie als grote kartonnen tegel: de art en wat de eerste, tweede en derde plaats opleveren. */
+export function Factiegroot({ id }: { id: string }) {
+  return (
+    <span className="factiegroot karton" style={kleur(FACTIE[id]!.kleur)}>
+      <span className="art" style={achter(id)} /><span className="sluier" />
+      <span className="factiekop"><Factieteken id={id} maat={26} />{factienaam(inhoud, id)}</span>
+      <span className="plaatsen">
+        {BELONINGEN[id]!.map(({ vast, keuze }, i) => {
+          const delen = vast.map((o) => o.tekst);
+          if (keuze) delen.push(`${keuze.aantal} naar keuze: ${Object.values(keuze.uit).map((o) => o.tekst).join("; ")}`);
+          return <span key={i}><b>{i + 1}e</b><span>{delen.join(" · ")}</span></span>;
+        })}
+      </span>
+    </span>
+  );
+}
+
+/** Alle facties groot naast elkaar; een klik op een factie opent wat je er kunt doen. */
+export function Factieoverzicht() {
+  const { open } = useBlad();
+  return <div className="grootrij">{inhoud.facties.map(({ id }) => <button key={id} data-onderdeel={id} onClick={() => open(id)}><Factiegroot id={id} /></button>)}</div>;
+}
+
+/** Alle tegels groot, per laag; een klik op een tegel opent wat je er kunt doen. */
+export function Infraoverzicht({ alleen }: { alleen?: number }) {
+  const { open, zicht, spel } = useBlad();
+  const tafel = new Tafel(spel.staat, inhoud);
+  return (
+    <div className="grootlagen">
+      {[1, 2, 3, 4].filter((level) => !alleen || level === alleen).map((level) => (
+        <div key={level} className="grootlaag">
+          <span className="level">{level}</span>
+          <div className="grootrij">
+            {bordtegels(zicht, tafel).filter((t) => tafel.tegel(t.id).level === level).map(({ id, gebouwd, actief }) => (
+              <button key={id} data-onderdeel={id} className={gebouwd ? (actief ? "ligt-er" : "ligt-er water") : "nog-niet"} onClick={() => open(id)} title={gebouwd ? (actief ? "Gebouwd" : "Gebouwd, ondergelopen") : "Nog niet gebouwd"}>
+                {tegelbeeld(id) ? <img src={tegelbeeld(id)} alt={inhoud.tegels.get(id)!.naam} /> : <b>{inhoud.tegels.get(id)!.naam}</b>}
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
 }

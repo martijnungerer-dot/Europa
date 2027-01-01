@@ -112,6 +112,7 @@ export const REGELNAAM: Record<string, string> = {
   "RG-verdedigingswerk": "Verdedigingswerk",
   "RG-ontdekken": "Ontdekken",
   "RG-tijdlijn": "De tijdlijn met gebeurtenissen",
+  "RG-generatieschip": "Het generatieschip",
 };
 
 /** Bij deze zetten gaat het oordeel over de spelregel, want er hoort geen eigen kaart of tegel bij. */
@@ -135,6 +136,7 @@ export const naamUitData = (inhoud: Inhoud, id: string): string | undefined =>
   inhoud.tegels.get(id)?.naam ??
   inhoud.events.get(id)?.naam ??
   inhoud.hemellichamen.get(id)?.naam ??
+  inhoud.generatieschip.get(id)?.naam ??
   inhoud.facties.find((x) => x.id === id)?.naam ??
   inhoud.families.find((x) => x.id === id)?.naam ??
   inhoud.missies.find((x) => x.id === id)?.naam ??

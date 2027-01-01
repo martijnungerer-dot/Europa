@@ -4,6 +4,7 @@ import { laagVan } from "../../motor/src/grid.ts";
 import { GELD_PER_INVLOED, isKlaarlegger } from "../../motor/src/invloedskaarten.ts";
 import type { Conversie, Familie, Gebeurtenis, Handelswaar, Incentive, Incentivedoel, Keuze, Schip, Staat, Tegelgebruik, Tussenstop, Vloot, Werkplaats, Zet } from "../../motor/src/index.ts";
 import type { Inhoud, Potdeel } from "../../motor/src/inhoud.ts";
+import { isLaatsteGeneratie, RACEDOEL } from "../../motor/src/tafel.ts";
 import { isWet, WETTEN, wetkaart } from "../../motor/src/wetkaarten.ts";
 
 /** Wat het scherm nodig heeft van de staat om namen te maken; ook het zicht van één speler past. */
@@ -332,6 +333,13 @@ function keuzezin(inhoud: Inhoud, stand: Stand, keuze: Keuze): string {
 
 const schipkeuze = (stand: Stand, waarde: string) => (/^\d-\d$/.test(waarde) ? `een ${waarde}` : schipnaam(stand, waarde));
 
+/** Een laagdeck heeft lege kaarten met dezelfde naam; liggen er twee tegelijk voor je, dan krijgen ze een nummer. */
+function hemelnaam(inhoud: Inhoud, stand: Stand, id: string): string | undefined {
+  const naam = inhoud.hemellichamen.get(id)?.naam;
+  const zelfde = (stand.vraag?.opties ?? []).filter((x) => typeof x === "string" && naam && inhoud.hemellichamen.get(x)?.naam === naam);
+  return zelfde.length > 1 && zelfde.includes(id) ? `${naam} (kaart ${zelfde.indexOf(id) + 1})` : naam;
+}
+
 function woordkeuze(inhoud: Inhoud, stand: Stand, keuze: string): string {
   const vast = VASTE_KEUZES[keuze];
   if (vast) return vast;
@@ -340,11 +348,13 @@ function woordkeuze(inhoud: Inhoud, stand: Stand, keuze: string): string {
   const naam =
     inhoud.ontwikkelingskaarten.get(keuze)?.naam ??
     (inhoud.tegels.has(keuze) ? tegelnaam(inhoud, keuze, stand) : undefined) ??
-    inhoud.hemellichamen.get(keuze)?.naam ??
+    hemelnaam(inhoud, stand, keuze) ??
     inhoud.facties.find((f) => f.id === keuze)?.naam ??
     inhoud.families.find((f) => f.id === keuze)?.naam ??
     WETTEN.find((w) => w.id === keuze)?.naam;
   if (naam) return naam;
+  const deel = inhoud.generatieschip.get(keuze);
+  if (deel) return deel.naam;
   if (inhoud.invloedskaarten.has(keuze)) return invloedskaartnaam(inhoud, keuze);
   if (inhoud.techniek.has(keuze)) return techniektekst(inhoud, keuze);
   if (stand.vloten.some((v) => v.id === keuze)) return vlootnaam(inhoud, stand, keuze);
@@ -357,6 +367,10 @@ function woordkeuze(inhoud: Inhoud, stand: Stand, keuze: string): string {
 
 export const doelplek = (doel: Incentivedoel): string =>
   doel.soort === "tegel" ? doel.tegel : doel.soort === "kaart" ? doel.kaart : doel.soort === "missie" ? "missie" : doel.soort === "factie" ? doel.factie : `vak:${doel.vak}`;
+
+/** Hoe ver de race naar het einde is (§2). */
+export const racetekst = (staat: Pick<Staat, "generatie" | "families">): string =>
+  isLaatsteGeneratie(staat) ? "Laatste generatie" : `Race ${Math.max(...Object.values(staat.families).map((f) => f.vp))}/${RACEDOEL} VP`;
 
 /** Op welke onderdelen van het bord deze zet te vinden is. */
 export function plekken(inhoud: Inhoud, zet: Zet): string[] {
@@ -438,4 +452,10 @@ export function voorbijeEvents(inhoud: Inhoud, logboek: readonly Gebeurtenis[]):
     const event = g.soort === "event" && [...inhoud.events.values()].find((e) => g.tekst.startsWith(`${e.naam}: `));
     return event ? [event.id] : [];
   });
+}
+
+/** Per versneller van de huidige missie: welke families hem kochten, in volgorde. Een versneller mag vaker, dus een familie kan er meer dan eens in staan. */
+export function versnellerkopers(logboek: readonly Gebeurtenis[], versnellers: readonly { naam: string }[]): string[][] {
+  const sinds = logboek.slice(logboek.findLastIndex((g) => g.soort === "missie" && g.tekst.startsWith("Nieuwe missie: ")) + 1);
+  return versnellers.map(({ naam }) => sinds.flatMap((g) => (g.soort === "missie" && g.speler && g.tekst.endsWith(` geld voor ${naam}`) ? [g.speler] : [])));
 }

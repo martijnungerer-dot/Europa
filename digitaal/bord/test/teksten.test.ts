@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Partij, type Staat, type Zet } from "../../motor/src/index.ts";
-import { actienaam, keuzetekst, plekken, voorbijeEvents, zettekst } from "../src/teksten.ts";
+import { actienaam, keuzetekst, plekken, versnellerkopers, voorbijeEvents, zettekst } from "../src/teksten.ts";
 import { dobbel, motor } from "./hulp.ts";
 
 const { inhoud } = motor;
@@ -16,6 +16,7 @@ function rijk(s: Staat): void {
   const alle = [...inhoud.tegels.keys()];
   s.aanbod = alle.slice(0, 3);
   // Wet 11 links geldt al: de vraag om een verdedigingswerk voor 1 P komt anders zelden voor.
+  s.wetten.stapel = s.wetten.stapel.filter((id) => id !== "WK-11");
   s.wetten.aangenomen = [{ wet: "WK-11", variant: 0, vanaf: 1 }];
   s.tegels = alle.slice(3).map((id, i) => ({ id, actief: i % 4 !== 1 || id === "IN-de-grote-sluis-l4" }));
   const [a, b, c] = s.beurtvolgorde as [string, string, string];
@@ -50,12 +51,12 @@ test("elke zet en elke keuze heeft een eigen, leesbare tekst en een plek op het 
       }
       const kan = zetten.filter((z) => !z.reden);
       // Zeldzame zetten eerst, anders hangt het van het toeval af of hun vraag voorkomt.
-      const zeldzaam = kan.find(({ zet }) => (zet.soort === "invloedskaart" && zet.kaart === "IK-23" && zet.gebruik === "bord") || (zet.soort === "koop-kaart" && ["OK-de-tinkerer", "OK-consul-baret"].includes(zet.kaart)) || (zet.soort === "missie-rechts" && motor.inhoud.missies.find((m) => m.id === staat.missie.id)!.versnellers[zet.versneller]!.naam === "Talentscout"));
+      const zeldzaam = kan.find(({ zet }) => (zet.soort === "invloedskaart" && zet.kaart === "IK-23" && zet.gebruik === "bord") || (zet.soort === "koop-kaart" && ["OK-de-tinkerer", "OK-consul-baret", "OK-magistraat-corwin"].includes(zet.kaart)) || (zet.soort === "missie-rechts" && motor.inhoud.missies.find((m) => m.id === staat.missie.id)!.versnellers[zet.versneller]!.naam === "Talentscout"));
       partij.doe((zeldzaam ?? kan[kies(kan.length)]!).zet);
     }
   }
   assert.deepEqual([...fouten].slice(0, 25), []);
-  for (const soort of ["vuist", "pot-bouwt", "spoor-terug", "sluisvloot", "sluisdoel", "andere-tegels", "tegelgebruik", "wet-kiezen", "stem", "vetorecht", "stemuitslag", "werk-plaatsen", "werk-door-wet", "startkaarten", "kaartmoment", "bezoek", "bouwvergunning", "luchtsluis", "inzien", "bordkorting", "gelijke-stand", "talentscout", "basis-ability", "tinkerplek"]) assert.ok(vragen.has(soort), `${soort} komt voor`);
+  for (const soort of ["vuist", "pot-bouwt", "snelle-vloot", "tegel-beschermen", "kijk-laag", "laagvolgorde", "herstel-of-materialen", "sluisvloot", "sluisdoel", "andere-tegels", "tegelgebruik", "wet-kiezen", "stem", "vetorecht", "stemuitslag", "werk-plaatsen", "werk-door-wet", "startkaarten", "kaartmoment", "bezoek", "bouwvergunning", "luchtsluis", "inzien", "bordkorting", "gelijke-stand", "talentscout", "basis-ability", "tinkerplek", "kies-herstemming", "wetsstapel", "schipbouw"]) assert.ok(vragen.has(soort), `${soort} komt voor`);
   for (const soort of ["laad-fiche", "plaats-werk", "invloedskaart"]) assert.ok(soorten.has(soort), `${soort} komt voor`);
   assert.ok(soorten.has("afluisteren"), "Signaalonderschepping komt voor");
   for (const soort of ["koeriersdienst", "speculeer", "gilde-herstel", "versnelde-bouw", "brownout", "prowess"]) assert.ok(soorten.has(soort), soort);
@@ -136,7 +137,7 @@ test("een beloning heet naar de factie waarvan je haar kiest", () => {
   const { staat } = Partij.nieuw(motor, { zaad: "beloning", families: ["FB-01", "FB-02", "FB-03"] });
   const tekst = (factie: string, keuze: string) => keuzetekst(inhoud, { ...staat, vraag: { soort: "coalitie", speler: "FB-01", tekst: "", opties: [keuze], factie } }, keuze);
   assert.deepEqual(["FA-corporatie", "FA-denktank", "FA-prospecteerders", "FA-technisch-gilde"].map((id) => tekst(id, "direct")), [
-    "4 geld en 2 invloed", "2 technologie- en 1 invloedontwikkeling", "2 geld en 2 materialen", "1 technologieontwikkeling en 1 invloedskaart",
+    "4 geld en 2 invloed", "1 technologie- en 1 invloedontwikkeling", "2 geld en 2 materialen", "1 technologieontwikkeling en 1 invloedskaart",
   ]);
   assert.equal(tekst("FA-prospecteerders", "actie"), "Verkenningsmissie (2)");
 });
@@ -147,4 +148,21 @@ test("de wet op de tijdlijn en haar stemming zijn leesbaar", () => {
   assert.match(keuzetekst(inhoud, stand, { variant: 2 }), /^Deregulering van de bouw: /);
   assert.equal(zettekst(inhoud, staat, { soort: "herstemming", speler: "FB-05", wet: "WK-02" }), "Laat de tafel opnieuw stemmen over Handvest voor infrastructuur, met je familiebord");
   assert.deepEqual(voorbijeEvents(inhoud, [{ soort: "wet", tekst: "De tafel stemt over Handvest voor infrastructuur" }, { soort: "wet", tekst: "De tafel stemt opnieuw over Het kennisstatuut" }]), ["WK-02"]);
+});
+
+test("op de missiekaart liggen de fiches van wie een versneller kocht", () => {
+  const partij = Partij.nieuw(motor, { zaad: "versnellers", families: ["FB-01", "FB-02", "FB-03"] });
+  const kies = dobbel(11);
+  const gekocht: string[][] = [[], []];
+  let missie = partij.staat.missie.id;
+  for (let i = 0; i < 600 && partij.staat.fase !== "einde"; i++) {
+    const kan = motor.zetten(partij.staat).filter((z) => !z.reden);
+    const rechts = kan.find((z) => z.zet.soort === "missie-rechts");
+    const { zet } = rechts ?? kan[kies(kan.length)]!;
+    partij.doe(zet);
+    if (partij.staat.missie.id !== missie) [missie, gekocht[0], gekocht[1]] = [partij.staat.missie.id, [], []];
+    else if (zet.soort === "missie-rechts") gekocht[zet.versneller]!.push(zet.speler);
+    assert.deepEqual(versnellerkopers(partij.logboek, inhoud.missies.find((m) => m.id === missie)!.versnellers), gekocht);
+  }
+  assert.ok(partij.logboek.some((g) => / geld voor /.test(g.tekst)), "er is een versneller gekocht");
 });

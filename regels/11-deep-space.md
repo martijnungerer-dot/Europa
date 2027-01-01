@@ -75,7 +75,7 @@ GEWIJZIGD (28-12-2026, Martijn via de keuzepagina): *"Vloot wisselen" is geen gr
 
 ## Snelheid en bewegen
 
-- **Snelheid geldt per vloot. De basissnelheid is 1.** Snelheidsupgrades (Snelle Reactieprotocollen, InterJovian Motion Systems L1–L3) geven elk +1 voor al je vloten en stapelen: met alle drie is de snelheid maximaal 4. Tijdelijke bonussen (bijvoorbeeld de Prospecteerders) komen daar bovenop.
+- **Snelheid geldt per vloot. De basissnelheid is 1.** Snelheidsupgrades (Snelle Reactieprotocollen, InterJovian level 1 tot en met 3) geven elk +1 voor al je vloten en stapelen: met alle drie is de snelheid maximaal 4. Tijdelijke bonussen (bijvoorbeeld de Prospecteerders) komen daar bovenop.
 - Een vloot beweegt via actieve hyperlanes. Elk vakje heeft maximaal **8 verbindingen**: links, rechts, boven, onder en de vier diagonalen. Dat geldt binnen een laag en over de grens tussen twee lagen: de bovenste rij van een laag grenst aan de onderste rij van de volgende.
 - Elke hemellichaamkaart toont welke hyperlanes actief zijn: **Dokring altijd alle 8**, **laag 2: 5–8**, **laag 3: 1–8**. Twee vakjes zijn alleen verbonden als **beide kaarten** een aansluitende hyperlane tonen. **Lege vakjes** hebben alle 8 open: je mag erdoorheen vliegen.
 - **Eigen vloten en fiches houden je niet tegen.** Je vliegt langs je eigen vloten en langs een hemellichaam waar alleen een fiche of verdedigingswerk van een ander ligt. Eindig je bij een verdedigingswerk van een ander, dan vecht je wel (zie Verdedigingswerk).
