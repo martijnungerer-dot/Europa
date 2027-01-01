@@ -37,9 +37,9 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 |---|---|
 | Opzet voor 3 tot en met 5 families, beurtvolgorde kiezen met losse invloed in de vuist, 4 tot 6 generaties van 5 rondes, met de race tot 40 | §2, §5, §6 |
 | Bieden met geheime factie, rangorde, minimumbod voor plaats 2, beloningen en keuzes | §6, §7 |
-| Ontwikkelingslijn: kopen, afkopen met alle opbrengsten (`src/afkoop.ts`), doorschuiven en vallen; het verval van 55 van de 56 personages, met het piratenschip van De Zwarte Kaper, ook wat pas later gebeurt of langs meer families gaat | §14, Bijlage C |
+| Ontwikkelingslijn: kopen, afkopen met alle opbrengsten (`src/afkoop.ts`), doorschuiven en vallen; het verval van alle 56 personages, met het piratenschip van De Zwarte Kaper, ook wat pas later gebeurt of langs meer families gaat | §14, Bijlage C |
 | Personages die op het bord blijven liggen: Kaan, Mei, Amara, Noor en Livia, met de blokjes en de beloningen | §14 |
-| Koopeffecten van 55 van de 56 personages, met kaarten die je omdraait (eenmalig of 1× per ronde), en de drie werkplaatsen: Koeriersdienst, Vashti Fabriek en Tinkerwerkplaats | §14, Bijlage C |
+| Koopeffecten van alle 56 personages, met kaarten die je omdraait (eenmalig of 1× per ronde), en de drie werkplaatsen: Koeriersdienst, Vashti Fabriek en Tinkerwerkplaats | §14, Bijlage C |
 | Tegels gebruiken: alle P-tegels, de Academie, de Getijdencentrale en het Kredietkantoor (voor geld), het Diplomatiek Kantoor en de Inlichtingendienst (voor invloed), upgrades (1 P, met geld vanaf level 2), technologiefiches, enginekaarten en de technische subacties; de ability van de Denktank | §7, §9, §10 |
 | Alle 24 invloedskaarten: 2 uit 4 kiezen, trekken, de handlimiet, inleveren als middel, en de 35 effecten, ook buiten je eigen beurt | §5, §14 |
 | Basis abilities van alle vijf facties, en al hun acties | §7 |

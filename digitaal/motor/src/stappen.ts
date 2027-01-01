@@ -238,10 +238,22 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       s.beurtvolgorde = nieuw as string[];
       s.ronde = 0;
       tafel.meld("beurtvolgorde", `Beurtvolgorde: ${s.beurtvolgorde.map((id) => tafel.huis(id)).join(", ")}`);
-      tafel.eerst(kaartmoment("beurtvolgorde", s.beurtvolgorde), { doe: "ronde" });
+      // Bij de opzet zijn de invloedskaarten al gekozen (§14).
+      tafel.eerst(kaartmoment("beurtvolgorde", s.beurtvolgorde), ...(s.generatie > 1 ? [{ doe: "nieuwe-hand" } as const] : []), { doe: "ronde" });
     },
   },
 
+  /** Het laatste deel van stap 9: pas na de beurtvolgorde krijgt iedereen nieuwe invloedskaarten (§5). */
+  "nieuwe-hand": {
+    voer(tafel) {
+      const { beurtvolgorde } = tafel.staat;
+      for (const speler of beurtvolgorde) {
+        tafel.trekInvloedskaarten(speler, KAARTEN_PER_GENERATIE);
+        tafel.meld("invloedskaart", `${tafel.huis(speler)} trekt ${KAARTEN_PER_GENERATIE} invloedskaarten`, speler);
+      }
+      tafel.eerst(...beurtvolgorde.map((speler): Stap => ({ doe: "handlimiet", speler })));
+    },
+  },
   ronde: {
     voer(tafel) {
       const s = tafel.staat;
@@ -772,12 +784,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       const schepen = s.beurtvolgorde.flatMap((speler) =>
         tafel.familie(speler).bonussen.filter((b) => b === "schip").map((): Stap => ({ doe: "schip", speler })),
       );
-      for (const speler of s.beurtvolgorde) {
-        tafel.trekInvloedskaarten(speler, KAARTEN_PER_GENERATIE);
-        tafel.meld("invloedskaart", `${tafel.huis(speler)} trekt ${KAARTEN_PER_GENERATIE} invloedskaarten`, speler);
-      }
-      const handen = s.beurtvolgorde.map((speler): Stap => ({ doe: "handlimiet", speler }));
-      tafel.eerst({ doe: "wet-kiezen" }, ...handen, ...schepen, { doe: "vuist", wachtend: s.beurtvolgorde, inzet: {}, metGeld: {} });
+      tafel.eerst({ doe: "wet-kiezen" }, ...schepen, { doe: "vuist", wachtend: s.beurtvolgorde, inzet: {}, metGeld: {} });
     },
   },
   ...AFKOOPSTAPPEN,

@@ -428,7 +428,7 @@ export type Stap =
   | { doe: "beurtvolgorde"; wachtend: string[]; plekken: (string | null)[] }
   | { doe: "beurt"; nummer: number; speler: string }
   | { doe: "ronde" | "tijdlijn" | "herstemmen" | "loges" | "verval" | "lijn-aanvullen" | "statusfase" }
-  | { doe: "onthulling" | "facties" | "kaarten-op" | "inkomen" | "onderhoud" | "dividend" | "wet-kiezen" | "missie" | "reset" | "generatie-einde" }
+  | { doe: "onthulling" | "facties" | "kaarten-op" | "inkomen" | "onderhoud" | "dividend" | "wet-kiezen" | "missie" | "reset" | "nieuwe-hand" | "generatie-einde" }
   /** `zonder`: deze beloning gaf de winnaar met Coalitiebestuur weg. */
   | { doe: "beloon"; speler: string; factie: string; plaats: number; zonder?: string }
   /** Coalitiebestuur: de winnaar kiest wat de 2e plaats van hem krijgt (§19.4). */

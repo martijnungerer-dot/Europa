@@ -27,6 +27,15 @@ function rijk(s: Staat): void {
   }
 }
 
+/** De Tinkerer ligt vooraan op de lijn en iedereen kan hem kopen; in een rijke partij ligt zijn werkplaats er al. */
+function metTinkerer(s: Staat): void {
+  const kaart = "OK-de-tinkerer";
+  const weg = s.lijn[0]!;
+  s.ontwikkelstapel = s.ontwikkelstapel.map((k) => (k === kaart ? weg : k));
+  s.lijn = [kaart, ...s.lijn.slice(1).map((k) => (k === kaart ? weg : k))];
+  for (const f of Object.values(s.families)) f.sporen.T = 3;
+}
+
 test("elke zet en elke keuze heeft een eigen, leesbare tekst en een plek op het bord", () => {
   const soorten = new Set<string>();
   const fouten = new Set<string>();
@@ -34,6 +43,7 @@ test("elke zet en elke keuze heeft een eigen, leesbare tekst en een plek op het 
   for (let zaad = 1; zaad <= 24; zaad++) {
     const partij = Partij.nieuw(motor, { zaad: `tekst-${zaad}`, families: ["FB-01", "FB-02", "FB-03", "FB-04", "FB-05"].slice(0, 3 + (zaad % 3)) });
     if (zaad > 12) rijk(partij.staat);
+    if (zaad === 1) metTinkerer(partij.staat);
     const kies = dobbel(zaad);
     for (let i = 0; partij.staat.fase !== "einde" && i < 3000; i++) {
       const { staat } = partij;
