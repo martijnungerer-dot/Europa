@@ -259,13 +259,26 @@ test("§5 stap 9: P terug naar vast, 2 invloedskaarten met handlimiet 5, nieuwe 
   })), "beurtvolgorde");
   const f = na.families[ORSINI]!;
   assert.deepEqual([na.generatie, f.P, na.families[HALDEN]!.P], [2, 2, 2]);
-  assert.deepEqual([f.invloedskaarten.length, na.families[HALDEN]!.invloedskaarten.length], [2, 5]);
+  // De nieuwe kaarten komen pas als de beurtvolgorde vaststaat.
+  assert.deepEqual([f.invloedskaarten.length, na.families[HALDEN]!.invloedskaarten.length], [0, 5]);
   assert.deepEqual(f.kaarten, []);
   assert.ok(na.aflegstapel.includes("OK-dr-yuen") && na.aflegstapel.includes("OK-astrofysica-chen"));
   assert.ok(f.bezoek.some((b) => b.kaart === "OK-wapensmid"));
   assert.deepEqual([na.missie.links, na.missie.barometer, na.onderhoudsverlaging, f.ruilacties], [[], 0, 0, 0]);
   const decks = na.tijdlijn.map((e) => inhoud.events.get(e.kaart)!.deck).sort();
   assert.deepEqual(decks, ["Fase I", "Fase I", "Fase I", "Fase II", "Fase II"]);
+});
+
+test("§5 stap 9: eerst de beurtvolgorde, daarna 2 invloedskaarten en de handlimiet in die volgorde", () => {
+  let na = tot(naarStatusfase(laatsteBeurt((x) => {
+    x.pot = 50;
+    x.families[HALDEN]!.invloedskaarten = x.invloedstapel.splice(0, 5);
+  })), "beurtvolgorde");
+  while (na.vraag?.soort === "beurtvolgorde") na = antwoord(na, { plek: 1 });
+  assert.deepEqual([na.vraag!.soort, na.vraag!.speler, na.fase], ["handlimiet", HALDEN, "voorbereiding"]);
+  assert.deepEqual([na.families[ORSINI]!, na.families[HALDEN]!].map((f) => f.invloedskaarten.length), [2, 7]);
+  while (na.vraag?.soort === "handlimiet") na = antwoord(na, na.vraag.opties[0]!);
+  assert.deepEqual([na.families[HALDEN]!.invloedskaarten.length, na.fase, na.ronde], [5, "biedfase", 1]);
 });
 
 test("§5 beurtvolgorde: minste invloed kiest eerst; een bezette plek schuift door", () => {
