@@ -69,7 +69,7 @@ export function Sporen({ id }: { id: string }) {
 export function Beurtknoppen() {
   const { spel, volgende, terug } = useBlad();
   return (
-    <div className="beurt">
+    <div className="beurt" data-onderdeel="SCHERM-beurtknoppen">
       <button className="goud" disabled={!spel.kanVolgende} onClick={volgende} title={spel.staat.vraag ? "Volgende" : "Beurt beëindigen"} aria-label={spel.staat.vraag ? "Volgende" : "Beurt beëindigen"}><i className="sym" aria-hidden>▶</i><span className="woord">{spel.staat.vraag ? "Volgende" : "Beurt beëindigen"}</span></button>
       <button className="stil" disabled={!spel.kanTerug} onClick={terug} title="Ongedaan maken" aria-label="Ongedaan maken"><i className="sym" aria-hidden>↶</i><span className="woord"> Ongedaan maken</span></button>
     </div>
@@ -98,7 +98,7 @@ export function Stapel({ titel, kaarten }: { titel: string; kaarten: Stapelkaart
         {kolommen.map((kolom, n) => (
           <div key={n} className="tabkolom">
             {kolom.map((k, i) => (
-              <button key={`${k.id}${i}`} className={`${k.kan ? "kan" : ""} ${k.weg ? "getapt" : ""}`} style={{ ...kleur(k.tint), top: i * 21 }} onClick={() => open(k.id)}>
+              <button key={`${k.id}${i}`} data-onderdeel={k.id} className={`${k.kan ? "kan" : ""} ${k.weg ? "getapt" : ""}`} style={{ ...kleur(k.tint), top: i * 21 }} onClick={() => open(k.id)}>
                 <b>{k.naam}</b><small>{k.regel}</small>
               </button>
             ))}
@@ -132,7 +132,7 @@ export function Smallebalk() {
   const f = zicht.families[id]!;
   return (
     <footer className="balk smal" style={kleur(HUIS[id]!.kleur)} onClick={() => zetBalk("vast")} title="Klik om je familiebord te openen">
-      <button className="balkopen" onClick={() => zetBalk("vast")} title="Je familiebord openen">
+      <button data-onderdeel="SCHERM-huisbalk" className="balkopen" onClick={() => zetBalk("vast")} title="Je familiebord openen">
         <i className="zegel"><Icoon naam={HUIS[id]!.symbool} maat={13} /></i><b>{huis(inhoud, id)}</b><span>{f.invloedskaarten.filter((x) => x !== null).length} kaarten in de hand</span><em>familiebord openen ▴</em>
       </button>
       <span className="knopwrap" onClick={(e) => e.stopPropagation()}><Beurtknoppen /></span>
@@ -162,9 +162,9 @@ export function Huisbalk() {
     return { id: kaart, ligtKlaar: plek >= 0 };
   });
   return (
-    <footer className={`balk ${balk === "kijk" ? "zweeft" : ""}`} style={kleur(k)}>
+    <footer data-onderdeel="SCHERM-huisbalk" className={`balk ${balk === "kijk" ? "zweeft" : ""}`} style={kleur(k)}>
       {INKLAPBAAR && balk === "vast" && <button className="balkdicht" title="Je familiebord inklappen" aria-label="Je familiebord inklappen" onClick={() => zetBalk("dicht")}>▾</button>}
-      <div className="balkhuis" role="button" tabIndex={0} onClick={() => open(`familie:${id}`)} onKeyDown={(e) => e.key === "Enter" && open(`familie:${id}`)} title="Open je familiebord">
+      <div data-onderdeel={`familie:${id}`} className="balkhuis" role="button" tabIndex={0} onClick={() => open(`familie:${id}`)} onKeyDown={(e) => e.key === "Enter" && open(`familie:${id}`)} title="Open je familiebord">
         <span className="art" style={achter(huisbeeld(huis(inhoud, id)))} /><span className="tint" />
         <small>Eigen homestead</small>
         <b>{huis(inhoud, id)}</b>
@@ -173,19 +173,19 @@ export function Huisbalk() {
         <span className="fichevak" onClick={(e) => e.stopPropagation()}><Eenmalig id={id} kan={extra} tekst={extra && !eenmaligKan ? "Extra's van je huis" : undefined} onClick={() => open(extra ? "huis" : `familie:${id}`)} /></span>
         <em>VP {f.vp}</em>
       </div>
-      <div className="vak vak-middelen"><Middelen id={id} zonderP /></div>
-      <div className="vak vak-sporen"><Sporen id={id} /></div>
-      <div className="vak vak-eigen">
+      <div className="vak vak-middelen" data-onderdeel="SCHERM-middelen"><Middelen id={id} zonderP /></div>
+      <div className="vak vak-sporen" data-onderdeel="SCHERM-sporen"><Sporen id={id} /></div>
+      <div className="vak vak-eigen" data-onderdeel="SCHERM-eigen-kaarten">
         <span className="vakkop"><span className="kolomkop">Eigen kaarten</span><button onClick={() => open("bezit")}>alles bekijken ›</button></span>
         <div className="stapels"><Stapel titel="Engine" kaarten={engine} /><Stapel titel="Personen" kaarten={personen} /></div>
       </div>
-      <div className="vak vak-hand">
+      <div className="vak vak-hand" data-onderdeel="SCHERM-hand">
         <span className="vakkop"><span className="kolomkop">Hand · invloedskaarten</span><small>{hand.length} van {HANDLIMIET}</small></span>
         <div className="hand">
           {hand.map(({ id: kaart, ligtKlaar }, i) => {
             const { bord, grid } = inhoud.invloedskaarten.get(kaart)!;
             return (
-              <button key={i} className={speelbaar.has(kaart) ? "kan" : ""} style={{ left: `min(${i * 122}px, calc((100% - 116px) * ${i / Math.max(1, hand.length - 1)}))`, zIndex: i }} onClick={() => open(kaart)} title={`Invloedskaart: ${invloedskaartnaam(inhoud, kaart)}`}>
+              <button key={i} data-onderdeel={kaart} className={speelbaar.has(kaart) ? "kan" : ""} style={{ left: `min(${i * 122}px, calc((100% - 116px) * ${i / Math.max(1, hand.length - 1)}))`, zIndex: i }} onClick={() => open(kaart)} title={`Invloedskaart: ${invloedskaartnaam(inhoud, kaart)}`}>
                 <b><Icoon naam="invloed" maat={11} /> {ligtKlaar ? "Ligt klaar" : middeltekst(inhoud, kaart)}</b><span /><small>{inhoud.invloedseffecten.get(bord)!.naam}</small><small>{inhoud.invloedseffecten.get(grid)!.naam}</small>
               </button>
             );

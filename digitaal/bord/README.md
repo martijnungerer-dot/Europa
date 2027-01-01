@@ -48,6 +48,21 @@ Wat je bij de facties won, staat bovenaan bij `alles bekijken`. De acties zelf v
 
 In het logboek staat `Download alle acties`: een CSV met één rij per actie, voor het logboek in Airtable ([`../logboek/`](../logboek/README.md)). Speel je met een afgedekt scherm, dan verschijnt de knop pas na afloop, want de geheime biedingen staan erin.
 
+## Feedback tijdens een testpartij
+
+Stap 1 van de feedbackmodule (besluit van Martijn, 29-12-2026: alle vier de stappen achter elkaar). Er doet nog geen AI mee.
+
+- `Feedback geven`: tik op een onderdeel of sleep over een stuk van het scherm, en schrijf wat er was. Hoe erg het was, kiest de speler zelf van 1 tot 5 (5 is het ergst).
+- `Bewaar dit moment`: één tik en je speelt door. Na de ronde vraagt het bord wat er was.
+- Na elke ronde komt elke familie langs in een vragenronde: de bewaarde momenten, en een cijfer van 1 tot 5 (5 is goed) voor hooguit drie dingen die zij die ronde gebruikte. Alles mag je overslaan, en onder `Mijn feedback` zet je de vragenronde uit.
+- `Mijn feedback`: alles nalezen, aanpassen, weghalen en downloaden.
+
+Er wordt geen schermafbeelding bewaard. Bij elke melding staat na hoeveel zetten hij kwam, met het scherm, de grootte van het venster en het aangewezen vlak. De partij zit in de download, dus het scherm is precies na te maken. Alleen acties die later zijn teruggenomen, zijn dan weg.
+
+De feedback staat in de browser, apart per partij, en gaat nergens anders heen. In de download staan de geheime biedingen.
+
+Een onderdeel op het bord is aan te wijzen als het `data-onderdeel` heeft. Kaarten, tegels, facties en families houden hun ID uit `data/`, regels heten `RG-*` en wat alleen op het scherm bestaat `SCHERM-*`.
+
 ## Wat nog niet werkt
 
 - Alles wat de motor nog niet kan (zie zijn README). Het bord doet nooit alsof: een effect dat ontbreekt, staat in het logboek.
@@ -70,6 +85,8 @@ De donkere stijl volgt het voorstel in kaartstijl. Die vervangt het gewone bord 
 | `src/reis.ts` | De route die je op het grid samenstelt; de motor keurt elke zet |
 | `src/Linkerstrook.tsx`, `src/Wetten.tsx` | De linkerstrook met tabjes, uitschuifbladen en het overzicht; de wetten en Publieke Werken |
 | `src/Huisbalk.tsx` | De onderbalk van je eigen huis |
+| `src/feedback.ts` | Meldingen, cijfers en wat er na een ronde gevraagd wordt. Zonder scherm te testen. |
+| `src/Aanwijzen.tsx`, `src/Feedbackvensters.tsx` | Tikken en slepen op het bord, en de vensters voor feedback |
 | `src/beelden.ts` | De art en de achtergronden |
 | `src/Venster.tsx`, `src/Vraag.tsx` | Wat je met een onderdeel kunt doen, en de vragen van de motor |
 

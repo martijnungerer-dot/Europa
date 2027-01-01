@@ -258,7 +258,7 @@ export function Familiebalk({ id }: { id: string }) {
   const f = zicht.families[id]!;
   const rij = rijen.families[id]!;
   return (
-    <div className="balk gast" style={kleur(HUIS[id]!.kleur)}>
+    <div data-onderdeel={`familie:${id}`} className="balk gast" style={kleur(HUIS[id]!.kleur)}>
       <button className="balkhuis" onClick={() => open(`familie:${id}`)} title="Open dit familiebord">
         <span className="art" style={achter(huisbeeld(huis(inhoud, id)))} /><span className="tint" />
         <small>Plaats {zicht.beurtvolgorde.indexOf(id) + 1}</small>
@@ -288,7 +288,7 @@ export function Inzicht({ sleutel, children }: { sleutel: string; children?: Rea
   const { titel, tint, inhoud: tekst } = beschrijf(sleutel, zicht, new Tafel(spel.staat, inhoud));
   const plaatje = beeld(sleutel);
   return (
-    <section className="inzicht" style={kleur(tint)}>
+    <section className="inzicht" data-onderdeel={sleutel} style={kleur(tint)}>
       <button className="inzichtkop" onClick={() => open(sleutel)} title="Openen om hier iets te doen"><b>{titel}</b><span>openen ›</span></button>
       {plaatje && <div className="vensterbeeld" style={{ backgroundImage: `url(${plaatje})` }} />}
       {children ?? (
@@ -310,7 +310,7 @@ export function Venster({ sleutel, sluit }: { sleutel: string; sluit(): void }) 
   const plaatje = beeld(sleutel);
   return (
     <div className="achter" onClick={sluit}>
-      <div className={`venster ${sleutel === "facties" || sleutel.startsWith("infra") ? "wijd" : ""}`} role="dialog" aria-label={titel} style={kleur(tint)} onClick={(e) => e.stopPropagation()}>
+      <div data-onderdeel={sleutel} className={`venster ${sleutel === "facties" || sleutel.startsWith("infra") ? "wijd" : ""}`} role="dialog" aria-label={titel} style={kleur(tint)} onClick={(e) => e.stopPropagation()}>
         <header><b>{titel}</b><button onClick={sluit} aria-label="Sluiten">✕</button></header>
         {plaatje && <div className={`vensterbeeld ${sleutel.startsWith("OK-") ? "portret" : ""}`} style={{ backgroundImage: `url(${plaatje})` }} />}
         <div className="vensterlijf">

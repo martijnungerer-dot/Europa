@@ -21,6 +21,7 @@ export function PubliekeWerken() {
   const kan = kanHier(zetten);
   return (
     <button
+      data-onderdeel="publieke-werken"
       className={`werken ${kan.has("publieke-werken") ? "kan" : ""}`}
       onClick={() => open("publieke-werken")}
       title={`Publieke Werken: betaal ${W.P} P en je hoofdactie. Je krijgt ${W.vp} VP en ${W.materialen} materialen, en het onderhoud daalt ${W.onderhoud} geld.`}

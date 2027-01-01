@@ -82,7 +82,7 @@ export function Vraag() {
     return `${tegelprijs(tafel, keuze)} geld en ${tegel.aanschafMaterialen} mat.${TEGEL_VP[tegel.level - 1] ? `, je krijgt ${TEGEL_VP[tegel.level - 1]} VP` : ""}${viaBord ? ". Gebruikt je familiebord: 2 geld korting" : ""}`;
   };
   return (
-    <div className={vraag.reis ? "vraag opgrid reis" : opGrid ? "vraag opgrid" : "vraag"} role="dialog" aria-label="Keuze">
+    <div className={vraag.reis ? "vraag opgrid reis" : opGrid ? "vraag opgrid" : "vraag"} data-onderdeel="SCHERM-keuzevenster" role="dialog" aria-label="Keuze">
       <div className="vraagkop">
         <small>{huis(inhoud, vraag.speler)}</small>
         <b>{vraag.tekst}</b>

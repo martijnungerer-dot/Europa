@@ -89,6 +89,7 @@ export function Ruimte({ gekozen: aangeklikt, kiesVloot }: { gekozen: string | n
     return (
       <span
         key={vloot.id}
+        data-onderdeel={`vloot:${vloot.id}`}
         role="button"
         tabIndex={0}
         className={`vloot ${eigen ? "kan" : ""} ${gekozen === vloot.id ? "gekozen" : ""}`}
@@ -115,7 +116,7 @@ export function Ruimte({ gekozen: aangeklikt, kiesVloot }: { gekozen: string | n
     const hemel = kaart ? inhoud.hemellichamen.get(kaart)! : null;
     const doel = doelen.has(vak) || (vakopties.has(vak) && !door);
     return (
-      <div key={vak} role="button" tabIndex={0} className={`cel ${hemel ? "" : "onbekend"} ${hemel?.soort === "safe haven" ? "haven" : ""} ${werkhier.has(vak) || activeerbaar.has(vak) ? "kan" : ""} ${doel ? "doel" : ""} ${gekozenVak === vak ? "gekozen" : ""} ${zicht.gevecht?.vak === vak ? "gevecht" : ""}`} onClick={() => klik(vak)}>
+      <div key={vak} data-onderdeel={`vak:${vak}`} role="button" tabIndex={0} className={`cel ${hemel ? "" : "onbekend"} ${hemel?.soort === "safe haven" ? "haven" : ""} ${werkhier.has(vak) || activeerbaar.has(vak) ? "kan" : ""} ${doel ? "doel" : ""} ${gekozenVak === vak ? "gekozen" : ""} ${zicht.gevecht?.vak === vak ? "gevecht" : ""}`} onClick={() => klik(vak)}>
         <svg className="lanes" viewBox="0 0 100 100" preserveAspectRatio="none">
           {RICHTINGEN.filter((r) => laneOpen(vak, r)).map((r) => {
             const buur = buren(vak).find((b) => b.richting === r);
@@ -141,7 +142,7 @@ export function Ruimte({ gekozen: aangeklikt, kiesVloot }: { gekozen: string | n
   const basis = zicht.vloten.filter((v) => v.vak === null && v.schepen.length > 0);
   const naarBasis = doelen.has("basis") || (opties.includes("basis") && !door);
   return (
-    <div className="ruimte" style={achter("grid-europa-jupiter")}>
+    <div className="ruimte" data-onderdeel="SCHERM-deep-space" style={achter("grid-europa-jupiter")}>
       <Sterren />
       {reis && keuzes.length > 0 && (
         <div className="vraag" role="dialog" aria-label="Hoe ga je erheen?">
@@ -152,7 +153,7 @@ export function Ruimte({ gekozen: aangeklikt, kiesVloot }: { gekozen: string | n
         </div>
       )}
       {reis && (
-        <div className="reisbalk">
+        <div className="reisbalk" data-onderdeel="SCHERM-reisbalk">
           {reis.route.length > 0 || reis.hier !== vloot!.vak ? `Bij ${plaatsnaam(inhoud, zicht, reis.hier)}. ` : ""}
           {stopkeuze ? "Klik het vakje aan waar je onderweg stopt." : reis.mee.length === 0 ? "Kies minstens één schip dat verder vliegt." : bewegingen.length === 0 ? `Zo kun je nergens heen${reden ? `: ${reden[0]!.toLowerCase()}${reden.slice(1)}` : ""}.` : "Klik een oplichtend vakje aan om daarheen te gaan."}
           {schepenHier(spel.staat, reis).length > 1 && (
@@ -180,7 +181,7 @@ export function Ruimte({ gekozen: aangeklikt, kiesVloot }: { gekozen: string | n
             <div className="cellen">{RIJEN.flatMap((rij) => [0, 1, 2].map((k) => rij * 3 + k)).filter((vak) => laagVan(vak) === laag).map(vakje)}</div>
             <div className="zijde">
               {laag > 1 ? (
-                <button className={`deck ${kan.has(`deck:${laag}`) ? "kan" : ""}`} onClick={() => open(`deck:${laag}`)}>
+                <button data-onderdeel={`deck:${laag}`} className={`deck ${kan.has(`deck:${laag}`) ? "kan" : ""}`} onClick={() => open(`deck:${laag}`)}>
                   <small>Laag {laag}</small>
                   <i>{laag === 3 ? "✦" : "◈"}</i>
                   <span><b>Deck</b><small>{zicht.laagdecks[laag as 2 | 3]} kaarten</small></span>

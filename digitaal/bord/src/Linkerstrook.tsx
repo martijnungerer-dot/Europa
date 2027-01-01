@@ -45,7 +45,7 @@ export function Missiekaart() {
   const kopers = versnellerkopers(spel.logboek, missie.versnellers);
   const vp = (i: number) => missie.vpPerPositie[i] ?? missie.vpPerPositie.at(-1)!;
   return (
-    <button className="speelkaart missiekaart" style={achter(missie.id)} onClick={() => open("missie")} title="Openen om bij te dragen of een versneller te kopen">
+    <button data-onderdeel="missie" className="speelkaart missiekaart" style={achter(missie.id)} onClick={() => open("missie")} title="Openen om bij te dragen of een versneller te kopen">
       {!achter(missie.id) && <span className="kaartnaam">{missie.naam}</span>}
       <span className="missievoet">
         <span className="kaartvak">
@@ -81,7 +81,7 @@ export function Wetkaart({ wet, variant, label }: { wet: string; variant?: numbe
   const kaart = wetkaart(wet);
   const plaat = achter(wet);
   return (
-    <button className={`speelkaart wetkaart ${kanHier(zetten).has(`wet:${wet}`) ? "kan" : ""}`} style={plaat} onClick={() => open(`wet:${wet}`)} title={variant === undefined ? kaart.naam : `${kaart.naam}: ${kaart.varianten[variant]!.naam}`}>
+    <button data-onderdeel={`wet:${wet}`} className={`speelkaart wetkaart ${kanHier(zetten).has(`wet:${wet}`) ? "kan" : ""}`} style={plaat} onClick={() => open(`wet:${wet}`)} title={variant === undefined ? kaart.naam : `${kaart.naam}: ${kaart.varianten[variant]!.naam}`}>
       {!plaat && <span className="kaartnaam">{kaart.naam}</span>}
       {label && <span className="kaartlabel">{label}</span>}
       {variant !== undefined && <span className={`wetkeuze plek-${variant}`} />}
@@ -94,7 +94,7 @@ export const Fiche = ({ wie }: { wie: string }) => <i className="zegel huisfiche
 
 function Wetblad({ werken = false }: { werken?: boolean }) {
   return (
-    <section className="inzicht wetblad" style={kleur("#6a4a9a")}>
+    <section data-onderdeel="SCHERM-wetten" className="inzicht wetblad" style={kleur("#6a4a9a")}>
       <div className="inzichtkop"><b>Wetten</b></div>
       <div className="vensterlijf"><Wetten />{werken && <PubliekeWerken />}</div>
     </section>
@@ -182,12 +182,13 @@ export function Linkerstrook() {
   return (
     <aside
       ref={strook}
+      data-onderdeel="SCHERM-linkerstrook"
       className={`kolom links ${breed ? "breed" : ""}`}
       title={breed ? "Klik nog een keer voor alles uitvergroot" : "Klik om de balk breder te maken"}
       onMouseLeave={() => !vast && wijs(null)}
       onClick={(e) => { if (e.target === e.currentTarget) stap(); }}
     >
-      <button className={`tab tab-missie kader glans ${kan.has("missie") ? "kan" : ""}`} title="" aria-label={`Missie: ${missie.naam}`} {...toon("missie")} onClick={() => { weg(); open("missie"); }}>
+      <button data-onderdeel="missie" className={`tab tab-missie kader glans ${kan.has("missie") ? "kan" : ""}`} title="" aria-label={`Missie: ${missie.naam}`} {...toon("missie")} onClick={() => { weg(); open("missie"); }}>
         <span className="tabkaart" style={achter(missie.id)} />
         {breed && <span className="etiket">Missie</span>}
         {breed && (
@@ -202,9 +203,9 @@ export function Linkerstrook() {
       </button>
       <Barometer kaal={!breed} />
 
-      <button className={`tab tab-wetten kader ${aangenomen.length === 0 ? "leeg" : ""} ${kanWet ? "kan" : ""}`} title="" aria-label={aangenomen.length === 0 ? "Wetten: nog geen wet aangenomen" : "Geldende wetten"} {...toon("wetten")} onClick={() => { wijs("wetten"); zetVast(true); }}>
+      <button data-onderdeel="SCHERM-wetten" className={`tab tab-wetten kader ${aangenomen.length === 0 ? "leeg" : ""} ${kanWet ? "kan" : ""}`} title="" aria-label={aangenomen.length === 0 ? "Wetten: nog geen wet aangenomen" : "Geldende wetten"} {...toon("wetten")} onClick={() => { wijs("wetten"); zetVast(true); }}>
         {aangenomen.map(({ wet, variant }) => (
-          <span key={wet} className="tabwet">
+          <span key={wet} data-onderdeel={`wet:${wet}`} className="tabwet">
             <span className="tabkaart" style={achter(wet)} title={wetkaart(wet).varianten[variant]!.naam} />
             {breed && <b>{wetkaart(wet).varianten[variant]!.naam}</b>}
           </span>
@@ -212,31 +213,31 @@ export function Linkerstrook() {
       </button>
 
       {breed ? <PubliekeWerken /> : (
-        <button className={`tab tab-werken kader ${kan.has("publieke-werken") ? "kan" : ""}`} title="" aria-label="Publieke Werken" {...toon("publieke-werken")} onClick={() => { weg(); open("publieke-werken"); }}>
+        <button data-onderdeel="publieke-werken" className={`tab tab-werken kader ${kan.has("publieke-werken") ? "kan" : ""}`} title="" aria-label="Publieke Werken" {...toon("publieke-werken")} onClick={() => { weg(); open("publieke-werken"); }}>
           <span className="art" style={achter("publieke-werken")} />
           {!achter("publieke-werken") && <Icoon naam="infrastructuur" maat={24} />}
         </button>
       )}
 
       {breed ? <Generatieschip /> : (
-        <button className="tab tab-schip kader" title="" aria-label="Het generatieschip" {...toon("generatieschip")} onClick={() => { weg(); open("generatieschip"); }}>
+        <button data-onderdeel="generatieschip" className="tab tab-schip kader" title="" aria-label="Het generatieschip" {...toon("generatieschip")} onClick={() => { weg(); open("generatieschip"); }}>
           <span className="art" style={achter("schip")} />
           <small>{zicht.generatieschip.length}/{inhoud.generatieschip.size}</small>
         </button>
       )}
 
       {anderen(zicht.beurtvolgorde, spel.kijker).map((id) => (
-        <button key={id} className={`tab familie kader ${id === spel.actief ? "aan-zet" : ""}`} style={kleur(HUIS[id]!.kleur)} title="" aria-label={huis(inhoud, id)} {...toon(`familie:${id}`)} onClick={() => { weg(); open(`familie:${id}`); }}>
+        <button key={id} data-onderdeel={`familie:${id}`} className={`tab familie kader ${id === spel.actief ? "aan-zet" : ""}`} style={kleur(HUIS[id]!.kleur)} title="" aria-label={huis(inhoud, id)} {...toon(`familie:${id}`)} onClick={() => { weg(); open(`familie:${id}`); }}>
           <Huistab id={id} breed={breed} />
         </button>
       ))}
 
       {breed ? (
-        <button className={`tab familie eigen kader ${balk === "vast" ? "open" : ""}`} style={kleur(HUIS[spel.kijker]!.kleur)} title="Je eigen huis: aanwijzen toont je familiebord, klikken zet het vast" aria-label={`Je eigen huis, ${huis(inhoud, spel.kijker)}`} {...eigenbalk}>
+        <button data-onderdeel={`familie:${spel.kijker}`} className={`tab familie eigen kader ${balk === "vast" ? "open" : ""}`} style={kleur(HUIS[spel.kijker]!.kleur)} title="Je eigen huis: aanwijzen toont je familiebord, klikken zet het vast" aria-label={`Je eigen huis, ${huis(inhoud, spel.kijker)}`} {...eigenbalk}>
           <Huistab id={spel.kijker} breed />
         </button>
       ) : (
-        <button className={`tab familie eigen kader ${tab === "eigen" ? "open" : ""}`} style={kleur(HUIS[spel.kijker]!.kleur)} title="Je eigen huis" aria-label={`Je eigen huis, ${huis(inhoud, spel.kijker)}`} onClick={(e) => { zetPlek(e.currentTarget.getBoundingClientRect().top); wijs(tab === "eigen" ? null : "eigen"); zetVast(tab !== "eigen"); }}>
+        <button data-onderdeel={`familie:${spel.kijker}`} className={`tab familie eigen kader ${tab === "eigen" ? "open" : ""}`} style={kleur(HUIS[spel.kijker]!.kleur)} title="Je eigen huis" aria-label={`Je eigen huis, ${huis(inhoud, spel.kijker)}`} onClick={(e) => { zetPlek(e.currentTarget.getBoundingClientRect().top); wijs(tab === "eigen" ? null : "eigen"); zetVast(tab !== "eigen"); }}>
           <Huistab id={spel.kijker} breed={false} />
         </button>
       )}
@@ -251,7 +252,7 @@ export function Linkerstrook() {
       {tab && createPortal(
         <div ref={blad} className={`uitschuif ${tab === "eigen" ? "smalblad" : ""}`} key={tab}>
           {tab === "eigen" ? (
-            <button className={`tab familie eigen kader breedvorm ${balk === "vast" ? "open" : ""}`} style={kleur(HUIS[spel.kijker]!.kleur)} title="Aanwijzen toont je familiebord, klikken zet het vast" {...eigenbalk}>
+            <button data-onderdeel={`familie:${spel.kijker}`} className={`tab familie eigen kader breedvorm ${balk === "vast" ? "open" : ""}`} style={kleur(HUIS[spel.kijker]!.kleur)} title="Aanwijzen toont je familiebord, klikken zet het vast" {...eigenbalk}>
               <Huistab id={spel.kijker} breed />
             </button>
           ) : <Blad tab={tab} />}

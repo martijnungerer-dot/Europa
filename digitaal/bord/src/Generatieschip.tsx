@@ -61,7 +61,7 @@ function Schip({ genummerd = false }: { genummerd?: boolean }) {
 export function Generatieschip() {
   const { zicht, open } = useBlad();
   return (
-    <button className="schipvak" onClick={() => open("generatieschip")} title="Bekijk de onderdelen van het generatieschip">
+    <button data-onderdeel="generatieschip" className="schipvak" onClick={() => open("generatieschip")} title="Bekijk de onderdelen van het generatieschip">
       <small>Generatieschip</small>
       <Schip />
       <small className="gewoon">{zicht.generatieschip.length} van {nummers.length} gebouwd</small>
@@ -97,7 +97,7 @@ export function Schipvenster() {
           const { naam, vp, sfeertekst } = inhoud.generatieschip.get(id)!;
           const wie = zicht.generatieschip.find((g) => g.deel === id)?.familie;
           return (
-            <li key={id} className={wie ? "af" : ""}>
+            <li key={id} data-onderdeel={id} className={wie ? "af" : ""}>
               <div className="art" style={beeld(id) ? { backgroundImage: `url(${beeld(id)})` } : undefined}><small>{i + 1}</small><span className="tokenplek" title={wie ? `Gebouwd door ${huis(inhoud, wie)}` : "Hier komt het token van de familie die dit bouwt"}>{wie && <Huisfiche wie={wie} />}</span></div>
               <div className="naam"><b>{naam}</b><em>{vp} VP</em></div>
               <Schipprijs deel={id} />
