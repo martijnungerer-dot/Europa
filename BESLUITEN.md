@@ -68,6 +68,7 @@ Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovena
 - **Rijke ader telt voor wie deze generatie ontdekte of innam.** Besluit van Martijn via de keuzepagina. Verwerkt in §14.
 - **Eén bod per beurt op elke Safe Haven, open voor allebei (TESTBASELINE).** Na een weigering bied je die beurt niets anders aan. Je ziet elkaars bod, maar past het niet meer aan. Besluit van Martijn via de keuzepagina. Uitwerking van Claude bij invloedskaarten en fiches op het familiebord: na het bod van de ander zeg jij ja of nee. Verwerkt in §11.
 - **Op Safe Havens ruil je alleen technologiefiches (TESTBASELINE).** Geen upgrades of enginekaarten; van schip naar schip of van familiebord naar familiebord. Besluit van Martijn via de keuzepagina. Verwerkt in §11 en `data/hemellichamen.csv`.
+- **Online spelen: inloggen met e-mail en wachtwoord.** Accounts maakt Martijn aan; wie geen account heeft, kan niet meespelen. Voorstel van Claude, gekozen door Martijn op een keuzekaart. Zie `ontwerp/digitaal-bord/online/voorstel.md`.
 
 ## 2026-12-28
 
