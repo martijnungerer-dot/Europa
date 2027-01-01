@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Aanwijzen } from "./Aanwijzen.tsx";
+import { maakAutomaat } from "./automaat.ts";
 import { Feedbacklijst, Meldingvenster, Vragenronde } from "./Feedbackvensters.tsx";
 import { bewaarMelding, bewaarWaardering, isOpen, nieuweFeedback, rondeVoorbij, teWaarderen, uitvoer, wisMelding, type Feedback, type Melding } from "./feedback.ts";
 import { NOG_NIET, Begin } from "./Begin.tsx";
@@ -65,14 +66,14 @@ export function App() {
   // De partij die je net stopte gaat voor op wat er bij het openen bewaard was.
   const [vorige, zetVorige] = useState(lees);
   if (!spel) {
-    const start = (families: string[], afdekken: boolean) => zetSpel(Verloop.nieuw(motor, { zaad: crypto.randomUUID(), families }, afdekken));
+    const start = (families: string[], afdekken: boolean, zelf: string | null) => zetSpel(Verloop.nieuw(motor, { zaad: crypto.randomUUID(), families }, afdekken, zelf));
     return <Begin start={start} verder={vorige && (() => zetSpel(vorige))} />;
   }
   return <Bord spel={spel} stop={() => (zetVorige(spel.staat.uitslag ? null : spel), zetSpel(null))} />;
 }
 
 function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
-  const [, teken] = useState(0);
+  const [getekend, teken] = useState(0);
   const [venster, open] = useState<string | null>(null);
   const [paneel, zetPaneel] = useState<"logboek" | "hulp" | "feedback" | null>(null);
   const [feedback, zetFeedback] = useState(() => leesFeedback(spel.opslaan().partij.opties.zaad));
@@ -123,18 +124,19 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
     window.clearTimeout(klok.current);
     klok.current = window.setTimeout(() => meld(null), 4200);
   };
-  const voer = (actie: () => void) => {
+  /** `stil`: een zet van een automatische familie; wat jij open hebt staan, blijft open. */
+  const voer = (actie: () => void, stil = false) => {
     const speler = spel.actief;
     const { generatie, ronde, fase } = staat;
-    meld(null);
+    if (!stil) meld(null);
     try {
       actie();
       bewaar(spel);
       if (feedback.vragenrondes && rondeVoorbij({ generatie, ronde, fase }, spel.staat)) {
-        bewaarFeedback({ ...feedback, nogVragen: [...spel.staat.beurtvolgorde], over: { generatie, ronde } });
+        bewaarFeedback({ ...feedback, nogVragen: spel.zelf ? [spel.zelf] : [...spel.staat.beurtvolgorde], over: { generatie, ronde } });
       }
-      open(null);
-      kiesVloot(null);
+      if (!stil) open(null);
+      if (!stil) kiesVloot(null);
       if (spel.nieuweInformatie && speler === spel.actief) toonMelding("Er is nieuwe informatie: wat je hiervoor deed, staat nu vast.");
       if (speler !== spel.actief) sluitNieuws(false);
     } catch (fout) {
@@ -173,6 +175,14 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
     ...deel,
   });
   const [vraagt, ...daarna] = feedback.nogVragen;
+  // De automatische families zetten één voor één, met een korte pauze, zodat je kunt volgen wat er gebeurt.
+  const [automaat] = useState(() => maakAutomaat(spel.opslaan().partij.opties.zaad));
+  const wacht = spel.automaat && !vraagt && !melding && !wijst;
+  useEffect(() => {
+    if (!wacht) return;
+    const klokje = window.setTimeout(() => voer(() => spel.speelAutomaat(automaat), true), 450);
+    return () => window.clearTimeout(klokje);
+  }, [wacht, getekend]);
   const vragenronde = vraagt && !melding && !wijst && (
     <Vragenronde
       key={vraagt}
@@ -192,7 +202,7 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
   const blad: Tafelblad = {
     spel,
     zicht: spel.zicht,
-    zetten: spel.bedekt ? [] : spel.mogelijk().filter((z) => z.zet.soort !== "antwoord"),
+    zetten: spel.bedekt || spel.automaat ? [] : spel.mogelijk().filter((z) => z.zet.soort !== "antwoord"),
     doe: (zet) => voer(() => spel.kies(zet)),
     antwoord: (keuze) => voer(() => spel.kies({ soort: "antwoord", speler: staat.vraag!.speler, keuze })),
     open,
@@ -233,7 +243,7 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
           <b>Generatie {staat.generatie} · Ronde {staat.ronde}</b>
           <span title={`Haalt iemand ${RACEDOEL} VP op het scorespoor, dan is dat de laatste generatie. Het spel duurt ${GENERATIES.minstens} tot ${GENERATIES.hooguit} generaties.`}>{racetekst(staat)}</span>
           <s />
-          <span className="fase">{fasenaam}{wie && ` — ${wie}: ${opdracht(staat)}`}</span>
+          <span className="fase">{fasenaam}{wie && (spel.automaat ? ` — ${wie} is aan zet (automatisch)` : ` — ${wie}: ${opdracht(staat)}`)}</span>
         </span>
         <span className="knoppen">
           <button className="feedbackknop" onClick={() => zetWijst(true)} title="Tik op iets op het bord, of sleep eroverheen, en zeg wat je ervan vindt">✎ Feedback geven</button>

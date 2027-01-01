@@ -64,6 +64,10 @@ De feedback staat in de browser, apart per partij, en gaat nergens anders heen. 
 
 Een onderdeel op het bord is aan te wijzen als het `data-onderdeel` heeft. Kaarten, tegels, facties en families houden hun ID uit `data/`, regels heten `RG-*` en wat alleen op het scherm bestaat `SCHERM-*`.
 
+## Eén familie zelf spelen
+
+Op het beginscherm kies je onder "Wie speel je zelf?" één familie. De andere families doen hun zetten dan automatisch, één zet per halve seconde, en het scherm blijft van jou. Wat zij deden, lees je in "Sinds je laatste actie" en in het logboek. De automatische families zijn de vuistregelspelers van de testpartijen (`digitaal/simulatie/`): ze kijken één zet vooruit en zien geen verborgen kaarten of geheime biedingen. Het zijn oefentegenstanders, geen sterke spelers. Verzoek van Martijn (2-1-2027).
+
 ## Wat nog niet werkt
 
 - Alles wat de motor nog niet kan (zie zijn README). Het bord doet nooit alsof: een effect dat ontbreekt, staat in het logboek.

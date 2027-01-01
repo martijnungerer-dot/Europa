@@ -538,3 +538,8 @@ details { margin-top: 8px; } details .zet { margin-top: 5px; } summary { cursor:
 .cijferrij { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; padding: 4px 0; } .cijferrij input { grid-column: 1 / -1; margin: 4px 0 6px; }
 .cijfersterren { white-space: nowrap; } .cijfersterren button { padding: 0 4px; font-size: 26px; line-height: 32px; color: rgba(255, 255, 255, .28); } .cijfersterren .vol { color: #f3cb62; }
 .gemeld { padding: 7px 0; border-top: 1px solid rgba(255, 255, 255, .1); } .gemeld small { color: var(--zacht); } .aanuit { display: block; padding: 0 14px 10px; }
+
+/* Eén familie zelf spelen: de keuze op het beginscherm. */
+.zelfkeus { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.zelfkeus button { padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .04); opacity: .7; }
+.zelfkeus .gekozen { opacity: 1; border: 2px solid var(--k, var(--koper-licht)); background: color-mix(in srgb, var(--k, var(--koper-licht)) 28%, transparent); }

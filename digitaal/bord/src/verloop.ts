@@ -4,6 +4,8 @@ type Spelopties = OpgeslagenPartij["opties"];
 
 export interface Opslag {
   afdekken: boolean;
+  /** De ene familie die je zelf speelt; de andere spelen dan automatisch. */
+  zelf?: string | null;
   partij: OpgeslagenPartij;
 }
 
@@ -26,6 +28,8 @@ export class Verloop {
   readonly motor: Motor;
   /** Tussen twee families in gaat er een scherm over de stand. */
   readonly afdekken: boolean;
+  /** Speel je één familie zelf, dan doen de andere hun zetten automatisch en blijft het scherm van jou. */
+  readonly zelf: string | null;
   readonly #partij: Partij;
   /** Een gekozen antwoord dat pas na Volgende geldt. */
   concept: Zet | null = null;
@@ -35,23 +39,24 @@ export class Verloop {
   /** Tot waar elke familie het logboek al zag. */
   #gelezen: Record<string, number> = {};
 
-  private constructor(motor: Motor, partij: Partij, afdekken: boolean) {
+  private constructor(motor: Motor, partij: Partij, afdekken: boolean, zelf: string | null) {
     this.motor = motor;
     this.#partij = partij;
-    this.afdekken = afdekken;
-    if (!afdekken) this.toon();
+    this.zelf = zelf;
+    this.afdekken = afdekken && zelf === null;
+    if (!this.afdekken) this.toon();
   }
 
-  static nieuw(motor: Motor, opties: Spelopties, afdekken: boolean): Verloop {
-    return new Verloop(motor, Partij.nieuw(motor, opties), afdekken);
+  static nieuw(motor: Motor, opties: Spelopties, afdekken: boolean, zelf: string | null = null): Verloop {
+    return new Verloop(motor, Partij.nieuw(motor, opties), afdekken, zelf);
   }
 
-  static laad(motor: Motor, { partij, afdekken }: Opslag): Verloop {
-    return new Verloop(motor, Partij.laad(motor, partij), afdekken);
+  static laad(motor: Motor, { partij, afdekken, zelf }: Opslag): Verloop {
+    return new Verloop(motor, Partij.laad(motor, partij), afdekken, zelf ?? null);
   }
 
   opslaan(): Opslag {
-    return { afdekken: this.afdekken, partij: this.#partij.opslaan() };
+    return { afdekken: this.afdekken, zelf: this.zelf, partij: this.#partij.opslaan() };
   }
 
   get staat(): Staat {
@@ -64,11 +69,26 @@ export class Verloop {
     return vraag?.speler ?? beurt?.speler ?? null;
   }
 
+  /** Een familie die automatisch speelt, is aan zet. */
+  get automaat(): boolean {
+    return this.zelf !== null && this.actief !== null && this.actief !== this.zelf;
+  }
+
+  /** Laat de automatische familie die aan zet is één zet doen. */
+  speelAutomaat(kies: (staat: Staat, zetten: Zet[]) => Zet): void {
+    if (!this.automaat) return;
+    this.concept = null;
+    this.#partij.doe(kies(this.staat, this.mogelijk().filter((z) => z.reden === null).map((z) => z.zet)));
+    this.nieuweInformatie = false;
+  }
+
   get kijker(): string {
+    if (this.zelf !== null) return this.zelf;
     return this.#kijker ?? this.actief ?? this.staat.beurtvolgorde[0]!;
   }
 
   get bedekt(): boolean {
+    if (this.zelf !== null) return false;
     return this.actief !== null && this.actief !== this.#kijker;
   }
 
@@ -106,6 +126,7 @@ export class Verloop {
   }
 
   kies(zet: Zet): void {
+    if (this.automaat) throw new Regelfout("Een andere familie is aan zet");
     if (this.bedekt) throw new Regelfout("Het scherm is nog afgedekt");
     if (this.#definitief) {
       this.concept = zet;
@@ -114,7 +135,7 @@ export class Verloop {
   }
 
   get kanVolgende(): boolean {
-    return !this.bedekt && (this.staat.vraag ? this.concept !== null : this.staat.beurt !== null);
+    return !this.bedekt && !this.automaat && (this.staat.vraag ? this.concept !== null : this.staat.beurt !== null);
   }
 
   volgende(): void {
@@ -128,6 +149,7 @@ export class Verloop {
   get kanTerug(): boolean {
     if (this.concept) return true;
     // Ook als er een vraag voor een ander klaarstaat, mag alleen de familie van de beurt terug.
+    if (this.automaat) return false;
     const eigen = !this.afdekken || this.#kijker === this.staat.beurt?.speler;
     return eigen && this.#partij.kanOngedaan;
   }
@@ -136,6 +158,8 @@ export class Verloop {
     if (this.concept) this.concept = null;
     else if (this.kanTerug) {
       this.#partij.maakOngedaan();
+      // Een zet van een automatische familie neem je mee terug, tot je zelf weer aan zet bent.
+      while (this.automaat && this.#partij.kanOngedaan) this.#partij.maakOngedaan();
       this.#gelezen[this.kijker] = Math.min(this.#gelezen[this.kijker] ?? 0, this.#partij.logboek.length);
       if (!this.afdekken) this.toon();
     }

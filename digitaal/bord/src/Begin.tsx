@@ -6,9 +6,11 @@ export const NOG_NIET = [
   "Deep Space heeft nog de eerste opmaak, en de hemellichamen hebben daar nog geen beeld",
 ];
 
-export function Begin({ start, verder }: { start(families: string[], afdekken: boolean): void; verder: (() => void) | null }) {
+export function Begin({ start, verder }: { start(families: string[], afdekken: boolean, zelf: string | null): void; verder: (() => void) | null }) {
   const [gekozen, kies] = useState(["FB-02", "FB-01", "FB-03"]);
   const [afdekken, dek] = useState(false);
+  const [alleen, zetAlleen] = useState<string | null>(null);
+  const zelf = alleen !== null && gekozen.includes(alleen) ? alleen : null;
   const wissel = (id: string) => kies(gekozen.includes(id) ? gekozen.filter((x) => x !== id) : [...gekozen, id]);
   const goed = gekozen.length >= 3;
   return (
@@ -31,9 +33,17 @@ export function Begin({ start, verder }: { start(families: string[], afdekken: b
             );
           })}
         </div>
-        <label><input type="checkbox" checked={afdekken} onChange={(e) => dek(e.target.checked)} /> Scherm afdekken als een andere familie aan de beurt is. Zet dit uit als je alleen wilt uitproberen.</label>
+        <h2>Wie speel je zelf?</h2>
+        <div className="zelfkeus">
+          <button className={zelf === null ? "gekozen" : ""} aria-pressed={zelf === null} onClick={() => zetAlleen(null)}>Alle families, aan één scherm</button>
+          {gekozen.map((id) => (
+            <button key={id} className={zelf === id ? "gekozen" : ""} aria-pressed={zelf === id} style={kleur(HUIS[id]!.kleur)} onClick={() => zetAlleen(id)}>Alleen {inhoud.families.find((f) => f.id === id)!.naam}</button>
+          ))}
+        </div>
+        {zelf !== null && <p className="zacht">De andere families doen hun zetten automatisch. Het zijn oefentegenstanders: ze spelen redelijk, niet sterk.</p>}
+        <label hidden={zelf !== null}><input type="checkbox" checked={afdekken} onChange={(e) => dek(e.target.checked)} /> Scherm afdekken als een andere familie aan de beurt is. Zet dit uit als je alleen wilt uitproberen.</label>
         <div className="knoppen">
-          <button className="goud" disabled={!goed} onClick={() => start(gekozen, afdekken)}>{goed ? "Nieuw spel" : "Kies minstens 3 families"}</button>
+          <button className="goud" disabled={!goed} onClick={() => start(gekozen, afdekken, zelf)}>{goed ? "Nieuw spel" : "Kies minstens 3 families"}</button>
           {verder && <button className="stil" onClick={verder}>Verder met de vorige partij</button>}
         </div>
         <details><summary>Wat nog niet werkt</summary><ul>{NOG_NIET.map((x) => <li key={x}>{x}</li>)}</ul></details>
