@@ -68,13 +68,14 @@ De motor doet nooit alsof: een kaart of versneller waarvan hij het effect niet k
 
 ## Vragen voor Martijn
 
-Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze; dat is geen besluit. Vraag 1, 2, 3, 4, 5, 8, 11, 12, 13, 15, 23, 25, 26, 27, 31, 33, 36, 38, 39, 54, 61, 63, 66 t/m 70, 73, 75 t/m 77, 81 en 82 zijn beantwoord en staan nu in §5, §7, §8, §9, §11, §14, §19 en Bijlage A en C. Vraag 48 (Loodsen) is vervallen met het nieuwe effect van die versneller.
+De vragen die je aan tafel merkt (6, 7, 16, 17, 20, 21, 24, 34, 41, 42, 43, 46, 50, 51, 52, 55, 57, 60, 65, 71, 72, 74, 85, 86, 88, 91 en 92) staan sinds 1-1-2027 op de keuzepagina, onder "Regels voor de testpartij". Vragen over de grid gaan mee in het stappenplan voor de grid.
+
+Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze; dat is geen besluit. Vraag 1, 2, 3, 4, 5, 8, 9, 11, 12, 13, 15, 23, 25, 26, 27, 31, 33, 36, 38, 39, 54, 61, 63, 66 t/m 70, 73, 75 t/m 77, 81 en 82 zijn beantwoord en staan nu in §5, §7, §8, §9, §11, §14, §19 en Bijlage A en C. Vraag 48 (Loodsen) is vervallen met het nieuwe effect van die versneller.
 
 | Nr. | Vraag | Voorlopig in de motor |
 |---|---|---|
 | 6 | Mag je je hoofdactie overslaan (§6)? | Ja |
 | 7 | Wat gebeurt er bij ruilen als de pot te weinig geld heeft (§12)? | Die ruil kan dan niet |
-| 9 | Welke koopvoorwaarde hebben de P-tegels? In `data/` staat alleen de voorwaarde om ze te gebruiken. | De gewone voorwaarde van het level (T ≥ 1 of T ≥ 3) |
 | 10 | Liggen de tegels die in dit spel te koop zijn vanaf het begin open (§9)? | Ja, geloot bij de opzet |
 | 14 | Geeft terugtrekken naar een Safe Haven ook de extra hoofdactie (§11)? | Nee |
 | 16 | Hoeveel technologiefiches van elke soort zijn er (§10)? En mag een gekocht fiche op elk eigen schip, waar het ook ligt? | N − level, minstens 1, net als bij upgrades; ja, op elk schip. Een bewaard fiche alleen op een schip in de basis, de Dokring of op de Scheepswerf (§10) |
@@ -127,3 +128,5 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 88 | Twee families hebben evenveel VP bij het generatieschip (§9). Wie kiest eerst? | Wie eerder in de beurtvolgorde staat |
 | 89 | Je kocht een kaart af voor "je volgende aankoop op een tegel kost 4 geld minder" en neemt daarna een upgrade van level 1, die geen geld kost (§14). Ben je de korting dan kwijt? | Nee, je bewaart haar tot een aankoop die wel geld kost, uiterlijk tot het einde van de generatie |
 | 90 | Een vloot met +1 snelheid van het afkopen splitst zich of gaat samen met een andere vloot (§14). Welke vloot houdt de bonus? | Schepen die je afsplitst verliezen hem; na samenvoegen heeft de hele vloot hem |
+| 91 | Bij een wetstemming heeft de ene familie Motie van orde en de andere Juridisch Vetorecht (§14, Bijlage A). Wie gaat eerst? | Eerst alle invloedskaarten, daarna het Vetorecht |
+| 92 | De Meteorenstorm geeft elke vloot in laag 2 en 3 schade (§14). Ook een verdedigingswerk? | Nee, alleen vloten |
