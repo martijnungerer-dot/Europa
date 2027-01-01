@@ -36,7 +36,8 @@ De indeling is die van het goedgekeurde bord: plekken en maten komen uit `ontwer
 - een doorgestreepte bonus op een hemellichaam is al gekozen; licht het vakje op waar je ligt, dan kun je er met je gridactie nog een bonus kiezen;
 - een cijfer bij een vloot is het aantal schepen; vloten in de basis liggen naast de Dokring;
 - ligt je vloot met die van een ander op een Safe Haven, klik dan het vakje aan om een ruil voor te stellen; de ander beslist daarna zelf;
-- een gouden rand laat zien wat je nu kunt doen.
+- een gouden rand laat zien wat je nu kunt doen, ook op de smalle regel van je dichte familiebord;
+- op een onderdeel van een tegel dat deze biedfase al gebruikt is (de actie, de upgrade of de enginekaart), ligt het fiche van de familie die het gebruikte (§9).
 
 De geldende wetten staan als kaart in het uitschuifblad van het tabje Wetten; de wet waarover nog gestemd wordt, ligt paars op de tijdlijn. Klik een wet aan voor de volledige tekst, die uit `data/wetvarianten.csv` komt. De stapel is gesloten en staat niet op het bord.
 
@@ -66,7 +67,7 @@ Een onderdeel op het bord is aan te wijzen als het `data-onderdeel` heeft. Kaart
 ## Wat nog niet werkt
 
 - Alles wat de motor nog niet kan (zie zijn README). Het bord doet nooit alsof: een effect dat ontbreekt, staat in het logboek.
-- Art voor de personages die Martijn nog niet heeft gekozen, vier tegels en de hemellichamen. Daar staat een kleurverloop. De beelden die er zijn, staan in `ontwerp/digitaal-bord/kaartstijl/`.
+- Deep Space heeft nog de eerste opmaak, en de hemellichamen hebben daar nog geen beeld (wacht op het stappenplan voor de grid). De beelden die er zijn, staan in `ontwerp/digitaal-bord/kaartstijl/`.
 - Op afstand spelen, computertegenstanders en een indeling voor telefoons. Het bord is bedoeld voor een scherm van minstens 1080 punten breed.
 
 De speler ziet deze lijst op het startscherm en in de Speelhulp (`NOG_NIET` in `src/Begin.tsx`).

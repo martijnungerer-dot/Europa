@@ -516,6 +516,13 @@ details { margin-top: 8px; } details .zet { margin-top: 5px; } summary { cursor:
 /* De linkerstrook blijft staan als het midden schuift. */
 .boven { container-type: size; } .boven > .kolom.links { position: sticky; top: 0; align-self: start; height: 100cqh; }
 
+/* Fiche op een gebruikt onderdeel van een tegel (besluit 31-12-2026): teken van het onderdeel met het fiche van de familie. */
+.gebruikt { display: inline-flex; align-items: center; gap: 4px; } .gebruiktdeel { display: inline-flex; align-items: center; gap: 1px; padding: 1px 2px 1px 3px; border-radius: 10px; background: rgba(5, 9, 15, .78); border: 1px solid rgba(246, 220, 168, .55); }
+.gebruikt .deelteken { display: grid; place-items: center; color: #f6dca8; } .gebruikt .huisfiche { width: 17px; height: 17px; }
+.groottegel { display: none; padding: 0; } .tplek:hover > .groottegel { display: block; } .groottegel > img { display: block; width: 100%; border-radius: 9px; }
+.grootrij > button { position: relative; }
+.gebruikt.groot { position: absolute; left: 8px; bottom: 8px; gap: 6px; } .gebruikt.groot .gebruiktdeel { gap: 4px; padding: 3px 4px 3px 8px; border-radius: 14px; background: rgba(5, 9, 15, .9); border-color: #f6dca8; box-shadow: 0 2px 6px rgba(0, 0, 0, .7); } .gebruikt.groot small { font: 700 12px/1 "Barlow Semi Condensed", sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #f6dca8; } .gebruikt.groot .huisfiche { width: 24px; height: 24px; }
+
 /* Feedback: aanwijzen in het geel van het feedbackpotlood, en de vensters erbij */
 .top .feedbackknop { background: #ffe066; border-color: #d4a800; color: #2e2420; } .top .feedbackknop:hover { background: #ffeb99; }
 .wijslaag { position: fixed; inset: 0; z-index: 80; cursor: crosshair; touch-action: none; background: rgba(0, 0, 0, .12); }
