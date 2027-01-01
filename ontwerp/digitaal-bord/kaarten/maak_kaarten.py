@@ -33,20 +33,10 @@ FACTIES = {
     "FA-technisch-gilde": ("sleutel", "#a99bc4"),
 }
 # Rond is iets dat je uitgeeft, een zeshoek is iets dat je ontwikkelt.
-ROND = {
-    "geld": ("#7f5609", "#f6e7c4"),
-    "materiaal": ("#4d6478", "#e3eaf0"),
-    "populatie": ("#14202c", "#ffffff"),
-    "invloed": ("#86365e", "#f7e9f0"),
-    "legitimiteit": ("#2f6f8a", "#e4f2f7"),
-}
-ZESHOEK = {
-    "G": ("#e2ac2b;color:#3d2a02", "geld"),
-    "T": ("#1f6f99", "tech"),
-    "D": ("#34408a", "deepspace"),
-    "I": ("#86365e", "invloed"),
-    "?": ("#44515e", "keuze"),
-}
+# De kleuren van de tekens staan in tekens.json; het speelbare bord (digitaal/bord) leest hetzelfde bestand.
+_TEKENS = json.loads((Path(__file__).parent / "tekens.json").read_text(encoding="utf8"))
+ROND = {naam: (t["kleur"], t["vlak"]) for naam, t in _TEKENS["rond"].items()}
+ZESHOEK = {naam: (t["kleur"] + (f";color:{t['inkt']}" if "inkt" in t else ""), t["icoon"]) for naam, t in _TEKENS["zeshoek"].items()}
 LEGENDA = [
     ("geld", "geld"), ("materiaal", "materiaal"), ("populatie", "populatie"), ("tijdelijk", "tijdelijke populatie"),
     ("vast", "vaste populatie"), ("invloed", "invloed"), ("legitimiteit", "legitimiteit"), ("G", "geldtoken"),

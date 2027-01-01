@@ -5,9 +5,8 @@ import { laagVan } from "../../motor/src/grid.ts";
 import type { Staat } from "../../motor/src/index.ts";
 import { GENERATIES, RACEDOEL, Tafel } from "../../motor/src/tafel.ts";
 import { achter } from "./beelden.ts";
-import { BladAanbieder, kleur, type Tafelblad } from "./Deel.tsx";
-import { Generatieschip } from "./Generatieschip.tsx";
-import { Beurtknoppen, Huisbalk } from "./Huisbalk.tsx";
+import { type Balkstand, BladAanbieder, kleur, type Tafelblad } from "./Deel.tsx";
+import { Beurtknoppen, Huisbalk, INKLAPBAAR, Smallebalk } from "./Huisbalk.tsx";
 import { Kolonie, Tegenstanders } from "./Kolonie.tsx";
 import { Ruimte } from "./Ruimte.tsx";
 import { naarCsv } from "../../logboek/src/csv.ts";
@@ -17,7 +16,7 @@ import { huis, kortPotdeel, racetekst } from "./teksten.ts";
 import { Venster } from "./Venster.tsx";
 import { Verloop } from "./verloop.ts";
 import { Vraag } from "./Vraag.tsx";
-import { Wetten } from "./Wetten.tsx";
+import { Linkerstrook, Linksoverzicht } from "./Linkerstrook.tsx";
 
 const OPSLAG = "europa-partij";
 
@@ -66,6 +65,7 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
   const [vloot, kiesVloot] = useState<string | null>(null);
   const [melding, meld] = useState<string | null>(null);
   const [nieuwsWeg, sluitNieuws] = useState(false);
+  const [balk, zetBalk] = useState<Balkstand>(INKLAPBAAR ? "dicht" : "vast");
   const klok = useRef(0);
   const { staat } = spel;
 
@@ -130,6 +130,8 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
     open,
     volgende: () => voer(() => spel.volgende()),
     terug: () => voer(() => spel.terug()),
+    balk,
+    zetBalk,
   };
   const fasenaam = { voorbereiding: "Voorbereiding", biedfase: "Biedfase", statusfase: "Statusfase", einde: "Einde" }[staat.fase];
   const wie = spel.actief && huis(inhoud, spel.actief);
@@ -175,10 +177,11 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
           <section className="scherm" inert={scherm !== 0} aria-label="De kolonie">
             <div className="bodem" style={achter("hoofdbord-koepelstad")}>
               <div className="boven">
-                <aside className="kolom"><Wetten /><Generatieschip /><Tegenstanders /></aside>
+                <Linkerstrook />
                 <Kolonie />
               </div>
-              <Huisbalk />
+              {balk !== "vast" && <Smallebalk />}
+              {balk !== "dicht" && <Huisbalk />}
             </div>
             <button className="strook naar-ruimte" onClick={() => schuif(1)} title="Naar Deep Space">
               <span className="strookkop"><i>→</i>Deep Space</span>
@@ -212,7 +215,7 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
           </aside>
         )}
         <Vraag />
-        {venster && <Venster key={venster} sleutel={venster} sluit={() => open(null)} />}
+        {venster === "links" ? <Linksoverzicht sluit={() => open(null)} /> : venster && <Venster key={venster} sleutel={venster} sluit={() => open(null)} />}
         {paneel && (
           <aside className="paneel">
             <header><b>{paneel === "logboek" ? "Logboek" : "Speelhulp"}</b><button onClick={() => zetPaneel(null)} aria-label="Sluiten">✕</button></header>
