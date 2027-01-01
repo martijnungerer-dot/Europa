@@ -53,6 +53,8 @@ De **Scheepswerf** is een standaard Level 1-tegel die in elk spel aanwezig is. *
 
 Een beperkt aantal tegels heeft een actie die met **1 populatie** wordt geactiveerd. Ontwerpprincipe: een populatie-activatie levert altijd **dubbele waarde** — een systeembreed effect (op tijdlijn, pot, grid of infrastructuurnetwerk) én directe persoonlijke winst. De impact ligt bewust hoger dan bij geldacties (1 populatie = 9 geldwaarde plus een actie), en de spoorvoorwaarden liggen bewust iets lager.
 
+Op de tegels heet het systeembrede effect **Voor de kolonie** en de persoonlijke winst **Voor de familie**: de familie die de populatie inzet (1-1-2027, Martijn via chat). De tegel blijft gemeengoed.
+
 | **Tegel**               | **Level** | **Voorwaarde** | **Systeembreed effect**                                                                                                            | **Persoonlijke winst**                                                                                             |
 |-------------------------|-----------|----------------|------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|
 | **Pompstation**         | 1         | T ≥ 1          | Kies 1 infrastructuurtegel, niet de Scheepswerf (GEWIJZIGD 28-12-2026); deze kan deze generatie niet onderlopen.                                                               | Voer direct gratis de actie van die tegel uit (geen geld, materialen of hoofdactie; een P-kost blijft betaald).                                                                  |
