@@ -2,6 +2,10 @@
 
 Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovenaan. Voorstellen die nog niet zijn bevestigd staan onder "Openstaande voorstellen".
 
+## 2027-01-01
+
+- **Op de populatietegels staat "Voor de kolonie" en "Voor de familie".** Was "Voor iedereen" en "Voor jou". Elke tegel is gemeengoed; "de familie" is de familie die de populatie inzet. Geldt voor het Pompstation, het Diepteboorstation, het Onderhoudscorps, het Rekruteringscentrum, de Kelpkoepel en De Grote Sluis. Besluit van Martijn via chat (1-1-2027). Verwerkt in §9, `data/tegelteksten.csv`, de tegelbeelden en het bord. De regel zelf verandert niet.
+
 ## 2026-12-31
 
 - **De sporen bouw je vooral op met infrastructuur (TESTBASELINE).** Een tegel geeft de koper evenveel stappen als zijn level, en één minder als de koper het spoor zelf kiest. Bouwt de pot, dan krijgt niemand stappen. De Denktank geeft op Direct 1 T en 1 I (was 2 en 1), de Corporatie op Indirect 1 G (was 2). Wens en keuzes van Martijn via chat, de keuzepagina (29-12) en de nalooppagina (31-12); de verdeling over de sporen is een voorstel van Claude met zijn akkoord. Verwerkt in §5, §7, §9, §15, §16, Bijlage A en `data/infrastructuur.csv`.
