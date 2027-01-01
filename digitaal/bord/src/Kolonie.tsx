@@ -175,11 +175,11 @@ export function Kolonie() {
                             {tafel.tegel(id).level !== tegel.level && <i className="ligt">was L{tegel.level}</i>}
                             {zicht.brownout.includes(id) && <i className="ligt">Brownout</i>}
                             {gebouwd && !actief && <i className="ligt">ondergelopen</i>}
-                            {(zicht.bezet[id] ?? []).map((wie, i) => <i key={i} className="stip" style={{ background: HUIS[wie]!.kleur }} title={`Gebruikt door ${huis(inhoud, wie)}`} />)}
+                            <Gebruikt id={id} />
                             {!gebouwd && <span className="prijs"><i className="munt">{tegelprijs(tafel, id)}</i>{tegel.aanschafMaterialen > 0 && <>{tegel.aanschafMaterialen}<Teken naam="materiaal" maat={15} /></>}</span>}
                           </span>
                         </button>
-                        {groot && <img className="zweefgroot groottegel" src={groot} alt="" />}
+                        {groot && <span className="zweefgroot groottegel"><img src={groot} alt="" /><Gebruikt id={id} groot /></span>}
                       </div>
                     );
                   })}
@@ -244,6 +244,27 @@ export function Factieoverzicht() {
 }
 
 /** Alle tegels groot, per laag; een klik op een tegel opent wat je er kunt doen. */
+/** De onderdelen van een tegel die één keer per biedfase kunnen: de eigen actie, de upgrade en de enginekaart (§9). */
+const ONDERDELEN = [["", "gridactie", "Actie"], [":upgrade", "upgrade", "Upgrade"], [":engine", "engine", "Enginekaart"]] as const;
+
+/** Op elk onderdeel dat deze biedfase gebruikt is, ligt het fiche van de familie die het gebruikte (§9, besluit 31-12-2026). */
+export function Gebruikt({ id, groot }: { id: string; groot?: boolean }) {
+  const { zicht } = useBlad();
+  const delen = ONDERDELEN.flatMap(([achter, teken, woord]) => (zicht.bezet[id + achter] ?? []).map((wie) => ({ teken, woord, wie })));
+  if (delen.length === 0) return null;
+  return (
+    <span className={groot ? "gebruikt groot" : "gebruikt"}>
+      {delen.map(({ teken, woord, wie }, i) => (
+        <span key={i} className="gebruiktdeel" title={`${woord}: deze biedfase gebruikt door ${huis(inhoud, wie)}`}>
+          <i className="deelteken"><Icoon naam={teken} maat={groot ? 15 : 11} /></i>
+          {groot && <small>{woord}</small>}
+          <i className="zegel huisfiche" style={kleur(HUIS[wie]!.kleur)}><Icoon naam={HUIS[wie]!.symbool} maat={groot ? 15 : 12} /></i>
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export function Infraoverzicht({ alleen }: { alleen?: number }) {
   const { open, zicht, spel } = useBlad();
   const tafel = new Tafel(spel.staat, inhoud);
@@ -256,6 +277,7 @@ export function Infraoverzicht({ alleen }: { alleen?: number }) {
             {bordtegels(zicht, tafel).filter((t) => tafel.tegel(t.id).level === level).map(({ id, gebouwd, actief }) => (
               <button key={id} data-onderdeel={id} className={gebouwd ? (actief ? "ligt-er" : "ligt-er water") : "nog-niet"} onClick={() => open(id)} title={gebouwd ? (actief ? "Gebouwd" : "Gebouwd, ondergelopen") : "Nog niet gebouwd"}>
                 {tegelbeeld(id) ? <img src={tegelbeeld(id)} alt={inhoud.tegels.get(id)!.naam} /> : <b>{inhoud.tegels.get(id)!.naam}</b>}
+                <Gebruikt id={id} groot />
               </button>
             ))}
           </div>
