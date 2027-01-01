@@ -3,7 +3,7 @@ import { HUIS, inhoud, rijen } from "./spel.ts";
 import { Icoon, kleur } from "./Deel.tsx";
 
 export const NOG_NIET = [
-  "Art voor de overige personages, vier tegels en de hemellichamen",
+  "Deep Space heeft nog de eerste opmaak, en de hemellichamen hebben daar nog geen beeld",
 ];
 
 export function Begin({ start, verder }: { start(families: string[], afdekken: boolean): void; verder: (() => void) | null }) {
