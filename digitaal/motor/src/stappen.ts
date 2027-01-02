@@ -166,19 +166,28 @@ function eindig(tafel: Tafel, verloren: boolean): void {
   s.fase = "einde";
   s.stappen = [];
   if (verloren) {
-    s.uitslag = { verloren, stand: [] };
+    s.uitslag = { verloren, winnaars: [], stand: [] };
     return tafel.meld("einde", "Tweede Catastrofe: Europa is collectief verloren en niemand wint");
   }
   verzilverActies(tafel);
   const stand = s.beurtvolgorde.map((speler) => {
     const familie = tafel.familie(speler);
     const vpSporen = spoorVp(familie.sporen);
-    return { speler, vp: familie.vp + vpSporen, spoorVp: vpSporen, politiek: familie.vpPolitiek };
+    return {
+      speler,
+      vp: familie.vp + vpSporen,
+      spoorVp: vpSporen,
+      delen: s.generatieschip.filter((x) => x.familie === speler).length,
+      stappen: SPOREN.reduce((n, spoor) => n + familie.sporen[spoor], 0),
+    };
   });
-  // Sorteren is stabiel, dus de beurtvolgorde beslist als laatste (§2).
-  stand.sort((a, b) => b.vp - a.vp || b.politiek - a.politiek || b.spoorVp - a.spoorVp);
-  s.uitslag = { verloren, stand: stand.map(({ speler, vp, spoorVp }) => ({ speler, vp, spoorVp })) };
-  tafel.meld("einde", `${tafel.huis(stand[0]!.speler)} wint met ${stand[0]!.vp} VP`);
+  type Regel = (typeof stand)[number];
+  // Gelijk in VP: de meeste onderdelen van het generatieschip, dan de meeste stappen op alle sporen samen, dan samen winnen (§2).
+  const verschil = (a: Regel, b: Regel) => b.vp - a.vp || b.delen - a.delen || b.stappen - a.stappen;
+  stand.sort(verschil);
+  const winnaars = stand.filter((x) => verschil(stand[0]!, x) === 0).map((x) => x.speler);
+  s.uitslag = { verloren, winnaars, stand };
+  tafel.meld("einde", `${winnaars.map((id) => tafel.huis(id)).join(" en ")} ${winnaars.length > 1 ? "winnen samen" : "wint"} met ${stand[0]!.vp} VP`);
 }
 
 /** Eén tegel in stap 7a, met de korting van het bord van Huis Halden als zij die gebruikt. */
@@ -736,10 +745,9 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       s.tegels = s.tegels.map(({ nieuw: _, ...tegel }) => tegel);
       for (const vak of DOKRING) s.grid[vak]!.gebruikt = [];
       s.bezet = {};
-      s.markt = null;
       s.brownout = [];
-      s.tol = null;
-      s.exclusief = null;
+      Object.assign(s, s.straks);
+      s.straks = { tol: null, exclusief: null, markt: null };
       s.onderhoudsverlaging = 0;
       s.populatieGratis = false;
       s.snelheid = 0;

@@ -11,6 +11,7 @@ TOEGEVOEGD (2-1-2027, Martijn via de keuzepagina). Deze regels gelden in het hel
 3. **Naar de bank.** Alles wat je betaalt gaat naar de bank, behalve als er "aan de pot" of een andere ontvanger staat.
 4. **Nooit onder 0.** Niets daalt onder 0. Korting die je overhoudt, krijg je niet uitbetaald.
 5. **Gelijke stand.** De familie met de meeste invloed gaat voor: haar I-spoor plus haar losse invloed op dat moment. Is dat ook gelijk, dan gaat voor wie eerder in de beurtvolgorde staat. Dit geldt ook bij verval, in het Noodprotocol en bij wetten. Alleen de eindoverwinning heeft een eigen regel (zie hieronder).
+6. **Te laat.** Na ronde 5 heeft niemand nog een beurt. Wat een kaart dan meteen kan doen, doe je meteen. Gaat hij over beurten die al voorbij zijn, dan geldt hij voor de volgende generatie. Is dit de laatste generatie, dan doet dat deel niets. De kaart blijft open liggen tot hij is uitgewerkt (§14).
 
 **Winnen**
 
@@ -54,7 +55,7 @@ De eindtelling volgt na stap 8 van de laatste statusfase (inclusief Noodprotocol
 1. Won je in deze generatie een Actie met een VP-haak (§7), dan krijg je daar nu 1 VP voor.
 2. Tel voor elke speler de spoor-VP op (per spoor het hoogste bereikte drempelniveau) en tel ze bij zijn stand op de VP-tracker.
 3. De speler met het hoogste totaal wint.
-4. Bij gelijkspel wint de speler met de meeste VP uit politiek; daarna de speler met de meeste spoor-VP; daarna de hoogste beurtvolgordepositie in de laatste generatie.
+4. Bij gelijkspel wint de familie met de meeste onderdelen in het generatieschip (§9). Is dat ook gelijk, dan wint de familie met de meeste stappen op de sporen G, T, D en I samen. Is dat ook gelijk, dan winnen ze samen. GEWIJZIGD (2-1-2027, Martijn via de keuzepagina), was: VP uit politiek, dan spoor-VP, dan de beurtvolgorde.
 
 **Meten in de playtest:** *of de diplomatieke route (invloed en stemmen) een sterkere eigen VP-bron nodig heeft: in het rekenmodel wint zij ≈ 8% tegen ≈ 25–35% voor de andere routes. Of de winnende score van ≈ 30 VP naar 35 VP moet; dan eerst de politieke bron verhogen. Beide meten in de playtest.*
 

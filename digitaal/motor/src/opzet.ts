@@ -177,6 +177,7 @@ export function zetOp(inhoud: Inhoud, opties: Spelopties): Tafel {
     tol: null,
     exclusief: null,
     markt: null,
+    straks: { tol: null, exclusief: null, markt: null },
     verkocht: {},
     incentives: [],
     biedingenOpen: false,

@@ -53,7 +53,7 @@ for (let i = Number(van); i < Number(tot); i++) {
     const vp = Object.fromEntries(families.map((f) => [f, staat.families[f]!.vp + spoorVp(staat.families[f]!)]));
     for (const f of families) {
       const anderen = families.filter((x) => x !== f);
-      const winnaar = staat.uitslag!.stand[0]?.speler === f;
+      const winnaar = staat.uitslag!.winnaars.includes(f);
       let doel = verloren ? VERLOREN : vp[f]! - anderen.reduce((n, x) => n + vp[x]!, 0) / anderen.length + (winnaar ? WINST : 0);
       const lijst = rijen[f]!;
       const w = kenmerken.aantal;

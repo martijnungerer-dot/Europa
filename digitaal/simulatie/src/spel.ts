@@ -95,7 +95,7 @@ export function speel(motor: Motor, zaad: string, families: string[], spelers: R
   verslag.verloren = s.uitslag!.verloren;
   for (const x of verslag.spelers) {
     const plaats = s.uitslag!.stand.findIndex((y) => y.speler === x.id);
-    x.eind = plaats + 1;
+    x.eind = s.uitslag!.winnaars.includes(x.id) ? 1 : plaats + 1;
     x.spoorVp = spoorVp(s.families[x.id]!);
     x.vp = s.families[x.id]!.vp + x.spoorVp;
   }

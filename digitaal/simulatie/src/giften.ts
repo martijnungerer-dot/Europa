@@ -107,7 +107,7 @@ function vervolg(o: Opstelling, begin: Staat, wie: string, zaad: string): Uitkom
   if (s.fase !== "einde") return { marge: o.oordeel.waarde(s, wie, false), vp: f.vp };
   const vp = (id: string) => s.families[id]!.vp + spoorVp(s.families[id]!);
   const anderen = Object.keys(s.families).filter((x) => x !== wie);
-  return { marge: s.uitslag!.verloren ? -20 : vp(wie) - anderen.reduce((n, x) => n + vp(x), 0) / anderen.length + (s.uitslag!.stand[0]!.speler === wie ? 6 : 0), vp: vp(wie) };
+  return { marge: s.uitslag!.verloren ? -20 : vp(wie) - anderen.reduce((n, x) => n + vp(x), 0) / anderen.length + (s.uitslag!.winnaars.includes(wie) ? 6 : 0), vp: vp(wie) };
 }
 
 writeFileSync(uit, "");
