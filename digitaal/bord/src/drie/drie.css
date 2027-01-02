@@ -89,7 +89,6 @@ body:has(.begin3d) #root { min-width: 0; min-height: 0; }
 .drie .links.breed .tab.familie .zegel { width: 24px; height: 24px; padding: 2px; } .gridhuis > .zegel { width: 42px; height: 42px; padding: 3px; }
 
 /* Het familiebord op het beginscherm: hetzelfde bord als in het spel, met de startbonus en de actie erbij. */
-.balk.startbord { box-sizing: border-box; width: min(1240px, 100%); margin: 26px 0 0; border-color: var(--k); } .startbord .huisactie { flex: 1; min-width: 0; border: 0; padding: 8px 20px; text-align: left; } .startbord h3 { margin: 0; font: 700 15px/19px "Barlow Semi Condensed", sans-serif; color: #f6cf7a; } .startbord .huisactie p { margin: 0 0 8px; font: 500 16px/21px Barlow, sans-serif; } .startbord .huisactie p:last-child { margin: 0; }
 .familiebord.getoond { transform: rotateX(12deg) translateY(-6px); filter: brightness(.9); } .familiebord.getoond.gekozen { filter: none; }
 
 /* Het beginscherm: de familieborden liggen klaar op de donkere tafel. */
