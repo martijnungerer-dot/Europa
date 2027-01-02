@@ -370,7 +370,7 @@ const dokplekken = (tafel: Tafel, speler: string) => [
 ];
 
 /** Prijs en opbrengst van Publieke Werken (§9). */
-export const PUBLIEKE_WERKEN = { P: 1, vp: 1, materialen: 3, onderhoud: 3 } as const;
+export const PUBLIEKE_WERKEN = { P: 1, vp: 1, materialen: 1, onderhoud: 3 } as const;
 
 const MUNTEN = [1, 3, 5] as const;
 
@@ -625,7 +625,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       familie.vp += vp;
       familie.materialen += materialen;
       tafel.staat.onderhoudsverlaging += onderhoud;
-      tafel.meld("publieke-werken", `${tafel.huis(speler)} doet Publieke Werken: ${vp} VP, ${materialen} materialen en ${onderhoud} minder onderhoud`, speler);
+      tafel.meld("publieke-werken", `${tafel.huis(speler)} doet Publieke Werken: ${vp} VP, ${materialen} materiaal en ${onderhoud} minder onderhoud`, speler);
     },
   },
 

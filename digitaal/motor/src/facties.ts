@@ -48,7 +48,7 @@ const PROSPECTEERDERS = {
   indirect: { tekst: "1 Deep Space- en 1 technologieontwikkeling", baten: [token("D", 1), token("T", 1)] },
   actie: actie("verkenningsmissie-2", "Verkenningsmissie (2)"),
 };
-const GILDE = { direct: { tekst: "1 technologieontwikkeling en 1 invloedskaart", baten: [token("T", 1), middel("invloedskaarten", 1)] } };
+const GILDE = { direct: { tekst: "1 technologie- en 1 invloedontwikkeling en 1 invloedskaart", baten: [token("T", 1), token("I", 1), middel("invloedskaarten", 1)] } };
 const VAKBOND: Onderdeel = { tekst: "Vrienden in de Vakbond: 3 invloed voor 1 tijdelijke P", invloed: 3, latereP: 1 };
 const GILDEACTIES = {
   reparatie: actie("reparatie", "Reparatie"),

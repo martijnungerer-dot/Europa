@@ -86,7 +86,7 @@ Een verplaatste tegel blijft op zijn nieuwe level liggen en betaalt daar onderho
 
 Reparatie en Noodreparatie zijn elk samen **één hoofdactie**: het herstel is gratis, wat je daarna op de tegel activeert of koopt, betaal je gewoon (bevestigd 29-12-2026, Martijn via de keuzepagina).
 
-- **1e plaats:** Direct: +1 technologieontwikkelingstoken, +1 invloedkaart (§14). Én: kies 3 van de vier Gilde-acties (GEWIJZIGD 20-12-2026, was 2). Én: de basis ability. Én: kies in statusfase stap 7b welke tegels de gemeenschapspot bouwt (§9; GEWIJZIGD 28-12-2026). Je krijgt daar geen ontwikkelingstokens voor (GEWIJZIGD 31-12-2026, Martijn via de keuzepagina).
+- **1e plaats:** Direct: +1 technologieontwikkelingstoken, +1 invloedontwikkelingstoken, +1 invloedkaart (§14). GEWIJZIGD (2-1-2027, Martijn via de keuzepagina): het invloedontwikkelingstoken is nieuw. Én: kies 3 van de vier Gilde-acties (GEWIJZIGD 20-12-2026, was 2). Én: de basis ability. Én: kies in statusfase stap 7b welke tegels de gemeenschapspot bouwt (§9; GEWIJZIGD 28-12-2026). Je krijgt daar geen ontwikkelingstokens voor (GEWIJZIGD 31-12-2026, Martijn via de keuzepagina).
 
 - **2e plaats:** kies 1 van de vier Gilde-acties. Én: de basis ability.
 

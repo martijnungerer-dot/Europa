@@ -20,9 +20,9 @@ G6 aan het einde van generatie 3 is een moeilijk maar realistisch doel: inkomen 
 
 | **Laag**   | **Opbrengst speler** | **Extra**                                   |
 |------------|----------------------|---------------------------------------------|
-| **Laag 1** | ≈ 3–4 geldwaarde     | —                                           |
-| **Laag 2** | ≈ 4–6 geldwaarde per bonus | bij inname 2 geld of 1 materiaal naar de pot; daarna 1 tot 3 VP per generatie bezit |
-| **Laag 3** | ≈ 5–6 geldwaarde per bonus | bij inname 2 geld of 1 materiaal naar de pot (Megaclite 2 materialen); één keer per spel de onderste balk; daarna 1 tot 3 VP per generatie bezit |
+| **Laag 1** | ≈ 3–6 geldwaarde     | —                                           |
+| **Laag 2** | ≈ 4–8 geldwaarde per bonus | bij inname 2 geld of 1 materiaal naar de pot; daarna 1 tot 3 VP per generatie bezit |
+| **Laag 3** | ≈ 5–8 geldwaarde per bonus | bij inname 2 geld of 1 materiaal naar de pot (Megaclite 2 materialen); één keer per spel de onderste balk; daarna 1 tot 3 VP per generatie bezit |
 
 Een goedkoop schip (4 geldwaarde, §11) verdient zich daarmee terug in één of twee bonussen in de Dokring, en in één bonus in laag 2. Laag 3 geeft per bonus iets meer, en vooral de VP en de onderste balk (GEWIJZIGD 31-12-2026).
 

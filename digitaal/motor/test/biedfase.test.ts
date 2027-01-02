@@ -166,10 +166,10 @@ test("§8 rechts: van een versneller gaat 2 geld naar de pot en alles op de baro
   assert.deepEqual([f.geld, f.materialen, f.legitimiteit, na.pot, na.missie.barometer], [18, 5, 0, 2, 4]);
 });
 
-test("§9 Publieke Werken: 1 P voor 1 VP, 3 materialen en 3 minder onderhoud", () => {
+test("§9 Publieke Werken: 1 P voor 1 VP, 1 materiaal en 3 minder onderhoud", () => {
   const na = doe(begin(), { soort: "publieke-werken", speler: ORSINI });
   const f = na.families[ORSINI]!;
-  assert.deepEqual([f.P, f.vasteP, f.vp, f.materialen, na.onderhoudsverlaging], [1, 2, 1, 5, 3]);
+  assert.deepEqual([f.P, f.vasteP, f.vp, f.materialen, na.onderhoudsverlaging], [1, 2, 1, 3, 3]);
 });
 
 test("§12 ruilen: koersen, hooguit 3 conversies en 1 ruilactie per biedfase", () => {

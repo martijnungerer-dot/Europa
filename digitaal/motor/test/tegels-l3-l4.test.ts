@@ -23,21 +23,17 @@ const opBord = (s: Staat, id: string) => s.tegels.find((t) => t.id === id)!;
 const hemel = (laag: 2 | 3) => [...inhoud.hemellichamen.values()].filter((h) => h.laag === laag && h.soort === "hemellichaam").map((h) => h.id);
 const haven = [...inhoud.hemellichamen.values()].find((h) => h.laag === 2 && h.soort === "safe haven")!.id;
 
-test("Academie: 6 geld en een hoofdactie; samen 3 stappen vooruit, hooguit 1 per spoor", () => {
+test("Academie: 6 geld en een hoofdactie; 1 stap op T, D en G, nooit op I", () => {
   let s = tafel(5, 2, ACADEMIE);
   assert.match(reden(s, gebruik(ACADEMIE))!, /T ≥ 6/);
   f(s).sporen.T = 6;
   f(s).geld = 5;
   assert.match(reden(s, gebruik(ACADEMIE))!, /6 geld/);
   f(s).geld = 20;
+  const [G, I] = [f(s).sporen.G + 1, f(s).sporen.I];
   s = doe(s, gebruik(ACADEMIE));
   assert.deepEqual([f(s).geld, f(s).P, s.beurt!.hoofdacties], [14, 5, 0]);
-  const { G, I } = f(s).sporen;
-  assert.deepEqual(s.vraag!.opties, ["G", "T", "D", "I"]);
-  s = antwoord(s, "T");
-  assert.deepEqual(s.vraag!.opties, ["G", "D", "I"], "hooguit 1 per spoor");
-  s = antwoord(antwoord(s, "G"), "I");
-  assert.deepEqual([f(s).sporen, s.vraag], [{ G: G + 1, T: 7, D: 2, I: I + 1 }, null]);
+  assert.deepEqual([f(s).sporen, s.vraag], [{ G, T: 7, D: 3, I }, null], "er valt niets te kiezen");
   s.beurt!.hoofdacties = 1;
   assert.match(reden(s, gebruik(ACADEMIE))!, /deze biedfase/);
 });
@@ -47,7 +43,7 @@ test("Academie via het Pompstation: het geld is gratis, zonder P voor de Academi
   s = antwoord(doe(s, gebruik(POMP)), ACADEMIE);
   assert.doesNotMatch(s.vraag!.tekst, /1 P/);
   s = antwoord(s, "gebruiken");
-  assert.deepEqual([f(s).geld, f(s).P, s.vraag!.tekst], [100, 4, "Kies een spoor voor je ontwikkelingstoken"]);
+  assert.deepEqual([f(s).geld, f(s).P, f(s).sporen.T, s.vraag], [100, 4, 7, null]);
 });
 
 test("een Incentive kan om het gebruiken van de Academie vragen", () => {

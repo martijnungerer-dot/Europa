@@ -101,7 +101,7 @@ test("een invloedskaart die je klaarlegt, neem je met dezelfde zet terug; de kno
   assert.equal(zettekst(inhoud, partij.staat, zet), "Leg Vriendenprijs (de kaart met Tweede oogst) klaar voor je volgende actie");
   partij.doe(zet);
   assert.equal(zettekst(inhoud, partij.staat, zet), "Neem Vriendenprijs (de kaart met Tweede oogst) terug in je hand");
-  assert.equal(zettekst(inhoud, partij.staat, { ...zet, gebruik: "middel" }), "Lever de kaart Vriendenprijs / Tweede oogst in voor 2 materialen");
+  assert.equal(zettekst(inhoud, partij.staat, { ...zet, gebruik: "middel" }), "Lever de kaart Vriendenprijs / Tweede oogst in voor 1 materiaal");
   // Bij de handlimiet kies je een hele kaart.
   assert.equal(keuzetekst(inhoud, partij.staat, "IK-07"), "Vriendenprijs / Tweede oogst");
 });
@@ -147,7 +147,7 @@ test("een beloning heet naar de factie waarvan je haar kiest", () => {
   const { staat } = Partij.nieuw(motor, { zaad: "beloning", families: ["FB-01", "FB-02", "FB-03"] });
   const tekst = (factie: string, keuze: string) => keuzetekst(inhoud, { ...staat, vraag: { soort: "coalitie", speler: "FB-01", tekst: "", opties: [keuze], factie } }, keuze);
   assert.deepEqual(["FA-corporatie", "FA-denktank", "FA-prospecteerders", "FA-technisch-gilde"].map((id) => tekst(id, "direct")), [
-    "4 geld en 2 invloed", "1 technologie- en 1 invloedontwikkeling", "2 geld en 2 materialen", "1 technologieontwikkeling en 1 invloedskaart",
+    "4 geld en 2 invloed", "1 technologie- en 1 invloedontwikkeling", "2 geld en 2 materialen", "1 technologie- en 1 invloedontwikkeling en 1 invloedskaart",
   ]);
   assert.equal(tekst("FA-prospecteerders", "actie"), "Verkenningsmissie (2)");
 });

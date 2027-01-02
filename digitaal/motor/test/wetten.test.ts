@@ -423,7 +423,7 @@ test("wet 2 rechts en wet 9 rechts: zelf bouwen 2 goedkoper en onderhoud 4 hoger
 test("wet 3 en 11: een claim in de Dokring telt meteen, een inname in laag 2 in de statusfase", () => {
   const dokring = (naam: Variantnaam) => {
     const na = (s: Staat) => {
-      leg(s, 0, "HD-01"); // 2 materialen
+      leg(s, 0, "HD-01"); // 3 materialen
       return ga(s, vloot(s, ORSINI, null, "2-1"), 0);
     };
     const [zonder, met] = [na(beurt()), na(beurt(naam))];

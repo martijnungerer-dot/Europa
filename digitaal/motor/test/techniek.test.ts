@@ -465,7 +465,7 @@ test("§9 Diepteboorstation: trek 2, kies 1, leg hem neer en zet er een schip ui
   const nieuw = s.vloten.find((v) => v.vak === vak(3, 2))!;
   assert.deepEqual([nieuw.schepen.map((x) => x.id), van(s, a)!.schepen.length], [[schip], 1]);
   assert.deepEqual([s.vraag!.soort, s.vraag!.speler], ["hemelbonus", ORSINI], "het schip komt er aan");
-  const na = statusfase(antwoord(s, "2 materialen"));
+  const na = statusfase(antwoord(s, "3 materialen"));
   assert.equal(na.vloten.filter((v) => v.eigenaar === ORSINI).length, 2, "de extra vloot mag blijven staan (§11)");
 });
 

@@ -54,7 +54,7 @@ export function invloedskaartnaam(inhoud: Inhoud, id: string): string {
 }
 export const middeltekst = (inhoud: Inhoud, id: string) => {
   const { soort, aantal } = inhoud.invloedskaarten.get(id)!.middel;
-  return `${aantal} ${soort}`;
+  return `${aantal} ${soort === "materialen" && aantal === 1 ? "materiaal" : soort}`;
 };
 /** Het effect, met het andere effect op de kaart erbij: hetzelfde effect staat soms op meer kaarten. */
 function effectnaam(inhoud: Inhoud, id: string, effect: string): string {
@@ -209,7 +209,7 @@ export function zettekst(inhoud: Inhoud, stand: Stand, zet: Zet): string {
       return `Koop versneller ${v.naam}: ${v.effecttekst}`;
     }
     case "publieke-werken":
-      return `Publieke Werken: ${W.P} P voor ${W.vp} VP, ${W.materialen} materialen en ${W.onderhoud} geld minder onderhoud`;
+      return `Publieke Werken: ${W.P} P voor ${W.vp} VP, ${W.materialen} materiaal en ${W.onderhoud} geld minder onderhoud`;
     case "herstemming":
       return `Laat de tafel opnieuw stemmen over ${wetkaart(zet.wet).naam}, met je familiebord`;
     case "arbeid":

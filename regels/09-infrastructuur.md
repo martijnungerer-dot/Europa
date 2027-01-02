@@ -28,7 +28,7 @@ Specifieke tegels kunnen aanvullende voorwaarden hebben (bijv. D ≥ 1) of een a
 
 - **Eventueel een actie** — activeerbaar met geld/materialen (baseline: 2/4/6/8 geld per level) of, bij specifieke tegels, met populatie of andere resources zoals invloed.
 
-- **Ontwikkelingstokens** voor de koper bij aanschaf: evenveel stappen als het level van de tegel. Welke sporen dat zijn, staat op de tegel; een tegel waarbij je zelf een spoor kiest, geeft er één minder. GEWIJZIGD (31-12-2026, Martijn via de keuzepagina en de nalooppagina) — TESTBASELINE; was meestal 1 stap. Infrastructuur is zo een belangrijke manier om op de sporen te groeien. Tegels die zonder koper op het bord komen (de drie ankertegels bij de opzet, bouwen met de pot, kaarteffecten, het resultaat van een missie) geven niemand tokens.
+- **Ontwikkelingstokens** voor de koper bij aanschaf: evenveel stappen als het level van de tegel. Welke sporen dat zijn, staat op de tegel; een tegel waarbij je zelf een spoor kiest (een vraagteken op de tegel), geeft er één minder. Een vraagteken is altijd Tech, Deep Space of Geld. Alleen het Mediastation geeft een stap Invloed: dat spoor groeit vooral via facties en missies. GEWIJZIGD (2-1-2027, Martijn via de keuzepagina). GEWIJZIGD (31-12-2026, Martijn via de keuzepagina en de nalooppagina) — TESTBASELINE; was meestal 1 stap. Infrastructuur is zo een belangrijke manier om op de sporen te groeien. Tegels die zonder koper op het bord komen (de drie ankertegels bij de opzet, bouwen met de pot, kaarteffecten, het resultaat van een missie) geven niemand tokens.
 - **Fiche van de koper.** Koop je een tegel met eigen geld, leg er dan een fiche in jouw kleur op. Wetkaart 10 gebruikt dat (§19). TESTBASELINE (28-12-2026).
 
 - **Eventueel inkomen voor de gemeenschapspot** — maximaal 20% van alle infrastructuur; een deel van de activatiekosten vloeit dan door naar de pot.
@@ -94,7 +94,7 @@ Het schip gaat tweehonderd jaar onderweg zijn. De mensen aan boord weten niet pr
 De onderdelen en hun sfeerteksten staan in `data/generatieschip.csv`.
 
 ## Publieke Werken — vaste P-bestemming
-TESTBASELINE — Betaal 1 P en besteed één hoofdactie: ontvang 1 VP en 3 materialen en verlaag het onderhoud van de gemeenschapspot deze generatie met 3 geld. Deze bordactie is altijd beschikbaar, herhaalbaar en niet geblokkeerd na gebruik door een familie.
+TESTBASELINE — Betaal 1 P en besteed één hoofdactie: ontvang 1 VP en 1 materiaal en verlaag het onderhoud van de gemeenschapspot deze generatie met 3 geld. GEWIJZIGD (2-1-2027, Martijn via de keuzepagina), was 3 materialen: materialen haal je vooral uit Deep Space. Deze bordactie is altijd beschikbaar, herhaalbaar en niet geblokkeerd na gebruik door een familie.
 
 Publieke Werken geeft geen missiepositie, legitimiteit of missiebijdrage. Onderhoud daalt nooit onder nul. De persoonlijke opbrengst blijft geldig als verdere onderhoudsverlaging niets oplevert; onbenutte verlaging wordt geen geld. Vergelijk de waarde in tests met de bijzondere P-plaatsen en P-personen (Bijlage D).
 
