@@ -76,7 +76,7 @@ export function zonesVan(id: string): Zone[] {
   if (id === "IN-scheepswerf-l1") {
     const werf = (sleutel: Werfkeus, x: number, y: number, b: number, h: number): Zone => ({ sleutel, x, y, b, h, werf: sleutel, hoort: ({ zet }) => zet.soort === "scheepswerf" && !zet.werkplaats });
     return [
-      werf("2-1", 0.17, 0.475, 0.105, 0.1), werf("1-2", 0.28, 0.475, 0.23, 0.1), werf("2-2", 0.17, 0.58, 0.34, 0.095), werf("werk", 0.17, 0.68, 0.64, 0.155),
+      werf("2-1", 0.178, 0.411, 0.258, 0.405), werf("1-2", 0.448, 0.411, 0.258, 0.405), werf("2-3", 0.718, 0.411, 0.258, 0.405), werf("werk", 0.178, 0.834, 0.798, 0.117),
       { sleutel: "bouw", x: 0.01, y: 0.44, b: 0.145, h: 0.35, hoort: opSoort(...TEGELZELF) },
     ];
   }

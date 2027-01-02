@@ -4,7 +4,7 @@ import type { Tafel } from "./tafel.ts";
 
 export type Munt = 1 | 3 | 5;
 export type Conversie = "materiaal-verkopen" | "materiaal-kopen" | "invloed-voor-geld" | "invloed-voor-materiaal";
-export type Scheepstype = "2-1" | "1-2" | "2-2";
+export type Scheepstype = "2-1" | "1-2" | "2-3";
 export type Verkenningsmissie = "verkenningsmissie-1" | "verkenningsmissie-2";
 /** Een plek in de beurtvolgorde. */
 export type Plekkeuze = { plek: number; richting?: "naar voren" | "naar achteren" };

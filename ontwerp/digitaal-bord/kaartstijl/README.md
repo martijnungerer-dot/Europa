@@ -16,7 +16,7 @@ Verkleinde art voor het speelbare bord in `digitaal/bord/`. Martijn koos op 28-1
 | `factietegels/` | De vijf factietegels (88 x 63 mm) met tekst en de factiekleur, gekozen door Martijn op 2-1-2027, en `zones.json` met de plaats van elk vak (deel van breedte en hoogte; sleutels zoals in de regelmotor) |
 | `borden/` | Familieborden, goedgekeurd door Martijn op 2-1-2027: `FB-0x.jpg` is je eigen bord (brede balk), `FB-0x-tegenstander.jpg` het bord van een ander (zonder voorraad en hand). Plaats van elk vak in `zones-borden.json`. Ook het generatieschip en Publieke Werken (goedgekeurd op 2-1-2027) |
 | `incentives/` | De Incentivefiches per huis: 2, 3, 4 of 5 geld (stap 1, 4, 7 en 10 op Invloed) en de ultieme met een eigen ontwerp |
-| `tegels-maken/` | `maak.py` maakt de factietegels (inhoud uit §7 staat in `F`), `borden.py` de borden |
+| `tegels-maken/` | `maak.py` maakt de factietegels (inhoud uit §7 staat in `F`), `borden.py` de borden, `scheepswerf.js` de Scheepswerftegel met een vakje per schip |
 | `zegels/` | De glimmende tokens van de kaarten (middelen en sporen), en de metalen logo's van de huizen, de verdedigingswerken, aanval en verdediging voor het gevechtsscherm |
 | `hemelart/` | De hemellichamen zonder kaart eromheen, voor het gevechtsscherm |
 | `symbolen.json`, `symbolen/` | Waar elk symbool staat op elke kaart en tegel, en de scripts die dat zoeken. Verandert een kaartbeeld, draai ze dan opnieuw voor dat beeld |

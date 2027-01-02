@@ -57,9 +57,14 @@ test("§14 De Lange Verduistering: 4 geld of 2 materialen; alleen wat je helemaa
 });
 
 test("§14 Het Eerste Konvooi: 1 geld goedkoper, materiaal gewoon, in de Dokring en binnen de vlootlimiet", () => {
-  let s = valt("EV1-01", (x) => legVloot(x, "V90", HALDEN, 4, schip("S90")));
+  const val = (D: number) => valt("EV1-01", (x) => {
+    legVloot(x, "V90", HALDEN, 4, schip("S90"));
+    x.families[ORSINI]!.sporen.D = D;
+  });
+  assert.equal(val(2).vraag!.opties.length, 1 + 2 * 3, "een elite vraagt D 3");
+  let s = val(3);
   assert.equal(s.vraag!.opties.length, 1 + 3 * 3);
-  s = antwoord(s, { schip: "2-2", vloot: "nieuw", vak: 1 });
+  s = antwoord(s, { schip: "2-3", vloot: "nieuw", vak: 1 });
   assert.deepEqual([s.families[ORSINI]!.geld, s.families[ORSINI]!.materialen], [17, 2]);
   assert.deepEqual(s.vloten.filter((v) => v.eigenaar === ORSINI).map((v) => [v.vak, v.schepen.length]), [[1, 1]]);
   // Halden zit aan de vlootlimiet zonder vloot in de Dokring.

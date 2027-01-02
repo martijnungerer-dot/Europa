@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { TEGEL_VP } from "../../motor/src/aanschaf.ts";
-import { PUBLIEKE_WERKEN as W, RESERVEERKORTING, ruilkoersen, ruilViaBord, weigerBeurtzet } from "../../motor/src/biedfase.ts";
+import { PUBLIEKE_WERKEN as W, RESERVEERKORTING, ruilkoersen, ruilViaBord, weigerBeurtzet, weigerSchip } from "../../motor/src/biedfase.ts";
 import { BELONINGEN } from "../../motor/src/facties.ts";
 import { reach, vlootlimiet } from "../../motor/src/grid.ts";
 import { isBeurteffect } from "../../motor/src/invloedskaarten.ts";
@@ -46,6 +46,7 @@ function Scheepswerf({ zetten, waar }: { zetten: MogelijkeZet[]; waar: string })
   // De motor noemt verdedigingswerken alleen los; samen met schepen stelt het bord de zet samen (motor-README).
   const los = zetten.filter((z) => (z.zet as Werfzet).vloot === "geen");
   const metWerk = los.some((z) => !z.reden);
+  const eliteReden = weigerSchip(new Tafel(spel.staat, inhoud), mag[0]?.zet.speler ?? spel.kijker, "2-3");
   if (mag.length === 0) return <p className="zacht">Schepen kopen{waar} kan nu niet: {zetten[0]?.reden}</p>;
   const doelen = new Map(mag.map((z) => [plek(z.zet as Werfzet), z.zet as Werfzet]));
   const nu = gekozen && doelen.has(gekozen) ? gekozen : [...doelen.keys()][0]!;
@@ -76,6 +77,7 @@ function Scheepswerf({ zetten, waar }: { zetten: MogelijkeZet[]; waar: string })
         return <Zetknop key={i} mogelijk={z} tekst={levering(koop, erbij)} />;
       })}
       {lijst.length === 0 && <p className="zacht">Zoveel verdedigingswerken kun je hier niet bij betalen.</p>}
+      {eliteReden && <p className="zacht">Elite 2-3: {eliteReden}.</p>}
       {!metWerk && los[0] && <p className="zacht">Verdedigingswerken: {los[0].reden}.</p>}
     </>
   );

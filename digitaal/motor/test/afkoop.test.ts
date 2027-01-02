@@ -36,7 +36,8 @@ test("§14 afkopen: 4 geld korting op je volgende aankoop, ook op de Scheepswerf
   assert.equal(f(upgrade).tegelkorting, 4, "een aankoop zonder geld verbruikt de korting niet");
   const pomp = doe(s, { soort: "p-tegel", speler: ORSINI, tegel: "IN-pompstation-l1" });
   assert.equal(f(pomp).tegelkorting, 4);
-  const werf = doe(s, { soort: "scheepswerf", speler: ORSINI, vloot: "nieuw", vak: 0, koop: ["2-2", "2-1"] });
+  f(s).sporen.D = 3;
+  const werf = doe(s, { soort: "scheepswerf", speler: ORSINI, vloot: "nieuw", vak: 0, koop: ["2-3", "2-1"] });
   assert.deepEqual([f(s).geld - f(werf).geld, f(werf).tegelkorting], [2, 0]);
   f(s).geld = 0;
   assert.equal(reden(s, FICHE), null, "4 geld min 4");

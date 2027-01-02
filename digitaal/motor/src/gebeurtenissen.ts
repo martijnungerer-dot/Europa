@@ -1,4 +1,4 @@
-import { SCHEEPSPRIJS } from "./biedfase.ts";
+import { SCHEEPSPRIJS, weigerSchip } from "./biedfase.ts";
 import { metReis, reisDoor, reiskeuzes, ruimOp, verdelingen, vlootsnelheid } from "./deepspace.ts";
 import { DOKRING, laagVan, maakSchip, maakVloot, MAX_SCHEPEN, noem, vlootlimiet, vlootVan, vlotenVan } from "./grid.ts";
 import type { Boete, Spoor } from "./opbrengst.ts";
@@ -148,9 +148,9 @@ export const EVENTSTAPPEN: { [D in Eventstap]: Afhandeling<StapVan<D>> } = {
         .filter((v) => laagVan(v.vak) === 1 && v.schepen.length < MAX_SCHEPEN)
         .map((v) => ({ vloot: v.id, vak: v.vak }));
       if (vloten.length < vlootlimiet(tafel, speler)) plekken.push(...DOKRING.map((vak) => ({ vloot: "nieuw", vak })));
-      const typen = (Object.keys(SCHEEPSPRIJS) as Scheepstype[]).filter((t) => geld >= SCHEEPSPRIJS[t] - KONVOOIKORTING && materialen >= SCHIPMATERIAAL);
+      const typen = (Object.keys(SCHEEPSPRIJS) as Scheepstype[]).filter((t) => weigerSchip(tafel, speler, t) === null && geld >= SCHEEPSPRIJS[t] - KONVOOIKORTING && materialen >= SCHIPMATERIAAL);
       const opties: Keuze[] = typen.flatMap((schip) => plekken.map((p) => ({ schip, ...p })));
-      return { speler, tekst: "Koop je een schip? Een 2-1 of 1-2 kost 1 geld + 1 materiaal, een 2-2 kost 3 geld + 1 materiaal", opties: [PAS, ...opties] };
+      return { speler, tekst: "Koop je een schip? Een 2-1 of 1-2 kost 1 geld + 1 materiaal, een 2-3 kost 3 geld + 1 materiaal en vraagt D 3", opties: [PAS, ...opties] };
     },
     antwoord(tafel, _, keuze, speler) {
       if (keuze === PAS) return;

@@ -8,7 +8,7 @@ import { scheepsvorm } from "./doelwitten.ts";
 import { Stukplaatje } from "./stukbeeld.tsx";
 
 type Werfzet = Extract<Zet, { soort: "scheepswerf" }>;
-export type Werfkeus = "2-1" | "1-2" | "2-2" | "werk";
+export type Werfkeus = "2-1" | "1-2" | "2-3" | "werk";
 const zelfde = (a: readonly string[], b: readonly string[]) => [...a].sort().join() === [...b].sort().join();
 const vormVan = (type: string) => { const [a, v] = type.split("-").map(Number); return { t: scheepsvorm(a!, v!) }; };
 
@@ -54,7 +54,7 @@ export function Werfknoppen({ waar, reden }: { waar: string; reden: string | nul
   if (reden) return <p className="zacht">{reden}</p>;
   return (
     <div className="werfknoppen">
-      {(["2-1", "1-2", "2-2", "werk"] as const).map((wat) => {
+      {(["2-1", "1-2", "2-3", "werk"] as const).map((wat) => {
         const hand = werfstap(blad, waar, wat);
         if (!hand && wat === "werk") return null;
         return (
