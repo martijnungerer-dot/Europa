@@ -14,6 +14,7 @@ import { isWerkplaats, werkplaatstegel, type Versnellerstap } from "./inhoud.ts"
 import type { Afhandeling, Bod, Conversie, MogelijkeZet, Scheepstype, Schip, StapVan, Tegelgebruik, Tussenstop, Tweelingplaats, Vloot, Werkplaats, Zet } from "./staat.ts";
 import { KORTING_VANAF, Regelfout, type Tafel } from "./tafel.ts";
 import { arbeid, beginHerstemming, herstembaar, kolonistprijs, missietoeslag, techniekprijs, tegelprijs, technischeT, wetNaActivering, wetNaBijdrage, wetNaTechniek } from "./wetten.ts";
+import { bouwSchipdeel, weigerDeel } from "./generatieschip.ts";
 import { alleSchepen, eigenSchepen, ficheVan, legFiche, LEVELDREMPEL, som as voordeel, subactierecht, VERDEDIGINGSWERK, voorraad, type Techniek } from "./techniek.ts";
 
 type Beurtzet = Exclude<Zet, { soort: "antwoord" }>;
@@ -629,6 +630,14 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     },
   },
 
+  schipdeel: {
+    paragraaf: "§9",
+    kost: () => "hoofdactie",
+    kandidaten: (tafel, speler) => [...tafel.inhoud.generatieschip.keys()].map((deel) => ({ soort: "schipdeel", speler, deel })),
+    weiger: (tafel, { speler, deel }) => weigerDeel(tafel, speler, deel),
+    voer: (tafel, { speler, deel }) => bouwSchipdeel(tafel, speler, deel),
+  },
+
   afluisteren: {
     paragraaf: "§10",
     kost: () => null,
@@ -944,9 +953,9 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       if (!tegel) return "Deze tegel is niet in het spel";
       const dicht = weigerTegel(tafel, speler, tegel.id);
       if (dicht) return dicht;
-      // Vraagt de tegel zelf geen T, dan geldt haar eigen voorwaarde (§10). TESTAANNAME: een D-eis van de tegel telt hier niet mee (README, vraag 17).
+      // Vraagt de tegel zelf geen T, dan geldt haar I-eis (§10). TESTAANNAME: een D-eis van de tegel telt hier niet mee (README, vraag 17).
       const { voorwaarde } = tafel.tegel(tegel.id);
-      const eis = voorwaarde.T === undefined ? voorwaarde : { T: LEVELDREMPEL[techniek.level - 1]! - technischeT(tafel) };
+      const eis = voorwaarde.T === undefined ? { I: voorwaarde.I } : { T: LEVELDREMPEL[techniek.level - 1]! - technischeT(tafel) };
       const tekort = tafel.tekort(speler, eis, techniek.soort === "fiche" ? voordeel(tafel, speler, "voorwaardekorting") : 0);
       if (tekort) return tekort;
       if (!techniek.werking) return "De motor kan het effect van deze aankoop nog niet uitvoeren";

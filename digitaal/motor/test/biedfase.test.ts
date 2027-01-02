@@ -79,6 +79,30 @@ test("§6: het bedrag van een bod is openbaar, de factie niet", () => {
   assert.ok(!openbaar.some((g) => /denktank/i.test(JSON.stringify(g))));
 });
 
+test("§9 generatieschip: een onderdeel bouwen is een hoofdactie, per spoor één per familie en elk onderdeel één keer", () => {
+  const rijk = (P = 2) => {
+    const s = begin();
+    for (const id of [ORSINI, HALDEN]) Object.assign(s.families[id]!, { geld: 40, P, sporen: { G: 6, T: 5, D: 8, I: 8 } });
+    return s;
+  };
+  const mag = (s: ReturnType<typeof begin>) => motor.zetten(s).flatMap(({ zet, reden }) => (zet.soort === "schipdeel" && !reden ? [zet.deel] : []));
+  const bouw = (s: ReturnType<typeof begin>, speler: string, deel: string) => doe(s, { soort: "schipdeel", speler, deel });
+  let s = rijk();
+  assert.deepEqual(mag(s), ["GS-motor", "GS-roboticsbay", "GS-terraformingkamer", "GS-brug", "GS-generatieraad"], "3 VP vraagt spoor 8, 2 VP spoor 6");
+  assert.deepEqual(mag(rijk(0)), ["GS-roboticsbay", "GS-terraformingkamer", "GS-generatieraad"], "zonder populatie alleen de onderdelen voor geld");
+  s = bouw(s, ORSINI, "GS-motor");
+  const { vp, P, geld } = s.families[ORSINI]!;
+  assert.deepEqual([vp, P, geld], [3, 1, 40], "3 VP kost alleen 1 P");
+  assert.throws(() => bouw(s, ORSINI, "GS-brug"), /hoofdactie/);
+  s = volgendeBeurt(s);
+  assert.throws(() => bouw(s, HALDEN, "GS-motor"), /al gebouwd/);
+  s = bouw(s, HALDEN, "GS-roboticsbay");
+  assert.deepEqual([s.families[HALDEN]!.vp, s.families[HALDEN]!.P, s.families[HALDEN]!.geld], [2, 2, 32], "2 VP kost alleen 8 geld");
+  assert.deepEqual(s.generatieschip, [{ deel: "GS-motor", familie: ORSINI }, { deel: "GS-roboticsbay", familie: HALDEN }]);
+  while (s.ronde === 1) s = volgendeBeurt(s);
+  assert.deepEqual(mag(s), ["GS-terraformingkamer", "GS-brug", "GS-generatieraad"], "Orsini heeft op Deep Space al een onderdeel");
+});
+
 test("zicht: geen zaad, toeval of volgorde van stapels", () => {
   const zicht = motor.zicht(begin(), HALDEN) as unknown as Record<string, unknown>;
   for (const veld of ["zaad", "toeval", "stappen"]) assert.ok(!(veld in zicht), veld);

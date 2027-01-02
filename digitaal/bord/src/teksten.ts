@@ -210,6 +210,10 @@ export function zettekst(inhoud: Inhoud, stand: Stand, zet: Zet): string {
     }
     case "publieke-werken":
       return `Publieke Werken: ${W.P} P voor ${W.vp} VP, ${W.materialen} materiaal en ${W.onderhoud} geld minder onderhoud`;
+    case "schipdeel": {
+      const { naam, geld, P, vp } = inhoud.generatieschip.get(zet.deel)!;
+      return `Bouw aan het generatieschip: ${naam} voor ${[geld && `${geld} geld`, P && `${P} P`].filter(Boolean).join(" en ")}, ${vp} VP`;
+    }
     case "herstemming":
       return `Laat de tafel opnieuw stemmen over ${wetkaart(zet.wet).naam}, met je familiebord`;
     case "arbeid":
@@ -354,8 +358,6 @@ function woordkeuze(inhoud: Inhoud, stand: Stand, keuze: string): string {
     inhoud.families.find((f) => f.id === keuze)?.naam ??
     WETTEN.find((w) => w.id === keuze)?.naam;
   if (naam) return naam;
-  const deel = inhoud.generatieschip.get(keuze);
-  if (deel) return deel.naam;
   if (inhoud.invloedskaarten.has(keuze)) return invloedskaartnaam(inhoud, keuze);
   if (inhoud.techniek.has(keuze)) return techniektekst(inhoud, keuze);
   if (stand.vloten.some((v) => v.id === keuze)) return vlootnaam(inhoud, stand, keuze);
@@ -392,6 +394,8 @@ export function plekken(inhoud: Inhoud, zet: Zet): string[] {
       return ["missie"];
     case "publieke-werken":
       return ["publieke-werken"];
+    case "schipdeel":
+      return ["generatieschip"];
     case "herstemming":
       return [`wet:${zet.wet}`, "huis"];
     case "arbeid":

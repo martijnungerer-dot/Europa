@@ -9,7 +9,6 @@ import { betaalLoges, geefDoor, laatVallen, neemBezoek } from "./lijn.ts";
 import { herstelSchepen, zet, resetVloten, RUIMTESTAPPEN, sluisdoelen, vlootsnelheid } from "./deepspace.ts";
 import { DOKRING, neemSchip, vlotenVan, vlootVan } from "./grid.ts";
 import { eventeffect, EVENTSTAPPEN } from "./gebeurtenissen.ts";
-import { bouwbareDelen, bouwSchipdeel, SCHIPDELEN_PER_GENERATIE } from "./generatieschip.ts";
 import { HEMELSTAPPEN } from "./hemel.ts";
 import { HANDELSTAP } from "./havenhandel.ts";
 import { CORPORATIE, geldkeuzes, inkoopbaar, INVLOEDSTAPPEN, kaartmoment, koopInvloed, liviafacties } from "./invloedskaarten.ts";
@@ -312,7 +311,6 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
         { doe: "dividend" },
         { doe: "aanschaf", beurt: 0, passen: 0, gekocht: {} },
         { doe: "pot-bouwt" },
-        { doe: "schipbouw", rij: [], beurt: 0, passen: 0, gebouwd: {} },
         { doe: "missie" },
         { doe: "generatie-einde" },
       );
@@ -653,24 +651,6 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       bouw(tafel, id);
       tafel.meld("aanschaf", `De pot bouwt ${naam} voor ${noemPotdeel(prijs)}, gekozen door ${tafel.huis(speler)}`, speler);
       tafel.eerst({ doe: "pot-bouwt" });
-    },
-  },
-  /** Stap 7c: om de beurt een onderdeel van het generatieschip bouwen, wie de minste VP heeft eerst (§9). */
-  schipbouw: {
-    voer(tafel, stap) {
-      const s = tafel.staat;
-      // Sorteren is stabiel: bij evenveel VP gaat de beurtvolgorde voor. De volgorde blijft daarna deze stap staan.
-      if (stap.rij.length === 0) stap.rij = [...s.beurtvolgorde].sort((a, b) => tafel.familie(a).vp - tafel.familie(b).vp);
-      const { rij, beurt, passen, gebouwd } = stap;
-      if (passen >= rij.length) return;
-      const speler = rij[beurt % rij.length]!;
-      const opties = (gebouwd[speler] ?? 0) < SCHIPDELEN_PER_GENERATIE ? bouwbareDelen(tafel, speler) : [];
-      return { speler, tekst: "Bouw een onderdeel van het generatieschip, of pas", opties: [PAS, ...opties] };
-    },
-    antwoord(tafel, { rij, beurt, passen, gebouwd }, keuze, speler) {
-      if (keuze === PAS) return tafel.eerst({ doe: "schipbouw", rij, beurt: beurt + 1, passen: passen + 1, gebouwd });
-      bouwSchipdeel(tafel, speler, keuze as string);
-      tafel.eerst({ doe: "schipbouw", rij, beurt: beurt + 1, passen: 0, gebouwd: { ...gebouwd, [speler]: (gebouwd[speler] ?? 0) + 1 } });
     },
   },
   missie: {

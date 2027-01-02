@@ -114,6 +114,8 @@ export type Zet =
   | { soort: "missie-links"; speler: string }
   | { soort: "missie-rechts"; speler: string; versneller: number }
   | { soort: "publieke-werken"; speler: string }
+  /** Een onderdeel van het generatieschip bouwen (§9). */
+  | { soort: "schipdeel"; speler: string; deel: string }
   /** Het familiebord van Huis Sarra: de tafel stemt aan het einde van de ronde opnieuw over deze wet (§4, §19.2). */
   | { soort: "herstemming"; speler: string; wet: string }
   /** Signaalonderschepping: de gesloten biedingen van één tegenstander op één factie (§10). */
@@ -447,8 +449,6 @@ export type Stap =
   | { doe: "basis-ability"; speler: string; geplaatst: string[] }
   | { doe: "pot-bouwt" }
   | { doe: "exclusief"; speler: string; gekozen: string[] }
-  /** `rij`: de volgorde bij het generatieschip, wie de minste VP heeft eerst; leeg tot de stap begint. */
-  | { doe: "schipbouw"; rij: string[]; beurt: number; passen: number; gebouwd: Record<string, number> }
   | ({ doe: "stemming" } & Stemming)
   | { doe: "kies-herstemming" | "kies-weghalen" | "wetsstapel"; speler: string }
   /** `nu` is de stem waar de eerste van `wachtend` mee bezig is. */
