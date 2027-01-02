@@ -137,7 +137,7 @@ Een gevecht ontstaat **direct in de biedfase** zodra een vloot haar beweging ein
 
 **Niemand raakt iemand.** GEWIJZIGD (2-1-2027, Martijn via chat). Krijgt in een gevechtsronde geen enkel schip schade, dan houdt de verdediger stand en trekt de aanvaller terug volgens de gewone regels (zie Terugtocht), ook als iemand Afgesneden vluchtroute speelde. Is er geen weg terug, dan gaat hij naar de **dichtstbijzijnde open tegel**, en anders naar de Dokring. Anders zou het gevecht nooit stoppen.
 
-- Een open tegel is een vakje met een kaart, dichter bij de Dokring, zonder vloot of verdedigingswerk van een ander en met plaats voor je schepen. Tel de vakjes; hyperlanes en snelheid doen er hier niet toe. Zijn er meer even dichtbij, dan kies je. (Uitwerking van Claude.)
+- Een open tegel is een vakje met een kaart, dichter bij de Dokring, zonder vloot of verdedigingswerk van een ander en met plaats voor je schepen. Tel de vakjes; hyperlanes en snelheid doen er hier niet toe. Zijn er meer even dichtbij, dan kies je. (Uitwerking van Claude, goedgekeurd door Martijn op 2-1-2027.)
 - Dit is geen aankomst: je krijgt geen bonus en geen extra hoofdactie. Schade uit eerdere rondes blijft liggen.
 
 *Eerder ging de aanvaller terug naar het vakje waar hij vandaan kwam, of naar zijn basis (27-12-2026).*

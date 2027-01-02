@@ -68,7 +68,7 @@ E={r['id'][3:]:r for r in csv.DictReader(open(R/'data/invloedseffecten.csv'))}; 
 assert set(E)==set(T),set(E)^set(T)
 GRID={'vlucht','gevecht','schip','ontdek'}
 D=dict(S={k:dict(n=v[0],g=k in GRID,i=v[2]) for k,v in S.items()},T={k:dict(s=v[0],e=v[1],m=v[2],t=v[3],n=E[k]['naam'],v=E[k]['effect'],vm=E[k]['spelmoment'],ve=E[k]['voorwaarde']) for k,v in T.items()},
-K=[dict(id=r['id'],m=r['middel'].split(),b=r['bord'][3:],g=r['grid'][3:]) for r in K],Z={n:zegel(n) for n in['G','T','I','invloed','materiaal','populatie','legitimiteit']},I={n:ic(n) for n in['upgrade','engine','fiche','vloot','schip','vizier']},C={n:dict(i=ic(i),k=k) for n,i,k in[('Magnaat','diamant','#a87a1c'),('Ingenieur','tandwiel','#1f7aa6'),('Diplomaat','envelop','#8f2f7d'),('Politicus','tafel','#a82e48')]})
+K=[dict(id=r['id'],m=r['middel'].split(),b=r['bord'][3:],g=r['grid'][3:]) for r in K],Z={n:zegel(n) for n in['G','T','I','invloed','materiaal','populatie','legitimiteit']},I={n:ic(n) for n in['upgrade','engine','fiche','vloot','schip','vizier']},C={n:dict(i=ic(i),k=k) for n,i,k in[('Magnaat','geld','#a87a1c'),('Ingenieur','tandwiel','#1f7aa6'),('Diplomaat','envelop','#8f2f7d'),('Politicus','tafel','#a82e48')]})
 F=''.join(f"@font-face{{font-family:{f};font-weight:{w};src:url(data:font/woff2;base64,{b64(open(B+'kaarten/letters/'+p,'rb').read())})}}" for f,w,p in[('B',500,'barlow-semi-condensed-latin-500-normal.woff2'),('B',600,'barlow-semi-condensed-latin-600-normal.woff2'),('B',700,'barlow-semi-condensed-latin-700-normal.woff2')])
 V=dict(a='#4a2209',b='#14284f',f='data:image/png;base64,'+b64((HIER/'achtergrond.png').read_bytes()))
 t=(HIER/'sjabloon.html').read_text().replace('/*LETTERS*/',F).replace('/*DATA*/','const D='+json.dumps(D,ensure_ascii=False)+',V='+json.dumps(V)+';')
