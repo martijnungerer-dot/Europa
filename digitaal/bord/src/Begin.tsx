@@ -6,9 +6,9 @@ export const NOG_NIET = [
   "Op het gewone bord heeft Deep Space nog de eerste opmaak, zonder beeld van de hemellichamen",
 ];
 
-export interface Beginkeuze { start(families: string[], afdekken: boolean, zelf: string | null): void; verder: (() => void) | null }
+export interface Beginkeuze { start(families: string[], afdekken: boolean, zelf: string | null): void; verder: (() => void) | null; online(): void }
 
-export function Begin({ start, verder }: Beginkeuze) {
+export function Begin({ start, verder, online }: Beginkeuze) {
   const [gekozen, kies] = useState(["FB-02", "FB-01", "FB-03"]);
   const [afdekken, dek] = useState(false);
   const [alleen, zetAlleen] = useState<string | null>(null);
@@ -47,6 +47,7 @@ export function Begin({ start, verder }: Beginkeuze) {
         <div className="knoppen">
           <button className="goud" disabled={!goed} onClick={() => start(gekozen, afdekken, zelf)}>{goed ? "Nieuw spel" : "Kies minstens 3 families"}</button>
           {verder && <button className="stil" onClick={verder}>Verder met de vorige partij</button>}
+          <button className="stil" onClick={online}>Online spelen</button>
         </div>
         <details><summary>Wat nog niet werkt</summary><ul>{NOG_NIET.map((x) => <li key={x}>{x}</li>)}</ul></details>
       </div>

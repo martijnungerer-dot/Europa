@@ -1,3 +1,4 @@
+import { klaarstukken } from "./Klaar.tsx";
 import { useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import type { MogelijkeZet, Zet } from "../../../motor/src/index.ts";
 import { isWerkplaats } from "../../../motor/src/inhoud.ts";
@@ -259,7 +260,8 @@ export function Zweefkaart({ id, bij, breed, hoog, om }: { id: string; bij: DOMR
 /* ---------- wat je in je hand hebt ---------- */
 
 export function Inhand({ toneel, naarGrid, opGrid }: { toneel: Toneel; naarGrid(open: boolean): void; opGrid: boolean }) {
-  const { drie, zetten } = useBlad();
+  const blad = useBlad();
+  const { drie, zetten } = blad;
   const { hand, pak } = drie!;
   const ref = useRef<HTMLDivElement>(null);
   const b = useStukbeeld(hand?.vorm ?? { soort: "blok" });
@@ -282,15 +284,24 @@ export function Inhand({ toneel, naarGrid, opGrid }: { toneel: Toneel; naarGrid(
     for (const el of groen) el.classList.add("doelwit");
     return () => { for (const el of groen) el.classList.remove("doelwit"); };
   }, [hand, zetten]);
-  if (!hand || !b) return null;
-  if (hand.vast) {
+  if (hand?.vast) {
+    if (!b) return null;
     const px = b.mm * (opGrid ? toneel.gridppmm * 1.3 : toneel.ppmm * 1.25);
     return <div ref={ref} className="aancursor"><img src={b.url} alt="" style={{ width: px, height: px, margin: `${-px / 2}px` }} /></div>;
   }
+  // Op het grid liggen ze onder de Dokring.
+  if (opGrid) return null;
+  const klaar = klaarstukken(blad).flatMap((k) => (k.hand && !k.voorraad ? [k.hand] : []));
+  if (hand && !hand.moet) klaar.unshift(hand);
+  if (klaar.length === 0) return null;
   return (
-    <button className="klaarliggend" aria-label={`${hand.titel}. Pak het op om het neer te leggen`} onClick={() => (hand.klaar ? hand.klaar() : pak({ ...hand, vast: true }))} data-hand>
-      <img src={b.url} alt="" draggable={false} />
-    </button>
+    <div className="klaarrij" style={{ "--maat": `${klaar.length > 2 ? 120 : klaar.length > 1 ? 150 : 190}px` } as CSSProperties}>
+      {klaar.map((h) => (
+        <button key={h.titel} className="klaarliggend" aria-label={`${h.titel}. Pak het op om het neer te leggen`} onClick={() => (h.klaar ? h.klaar() : pak({ ...h, vast: true }))} data-hand>
+          <Stukplaatje stuk={h.vorm} breed={190} />
+        </button>
+      ))}
+    </div>
   );
 }
 export const muis = { x: 0, y: 0 };

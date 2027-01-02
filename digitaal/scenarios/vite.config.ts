@@ -8,7 +8,7 @@ export default defineConfig(({ mode }) => ({
   assetsInclude: ["**/*.bin"],
   ...(mode === "bord" && { publicDir: false as const, build: { emptyOutDir: false, rollupOptions: { input: "bord.html" } } }),
   plugins: [react(), viteSingleFile()],
-  // Het bord hiernaast gebruikt dezelfde React en three als deze pagina.
-  resolve: { dedupe: ["react", "react-dom", "three"] },
+  // Het bord hiernaast gebruikt dezelfde pakketten als deze pagina.
+  resolve: { dedupe: ["react", "react-dom", "three", "@supabase/supabase-js"] },
   server: { fs: { allow: ["../.."] } },
 }));

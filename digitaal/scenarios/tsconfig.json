@@ -39,8 +39,12 @@
       ],
       "three/*": [
         "./node_modules/@types/three/*"
+      ],
+      "@supabase/supabase-js": [
+        "./node_modules/@supabase/supabase-js"
       ]
-    }
+    },
+    "skipLibCheck": true
   },
   "include": [
     "src",

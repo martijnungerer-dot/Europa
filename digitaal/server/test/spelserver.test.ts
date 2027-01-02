@@ -99,7 +99,8 @@ test("een hele partij: geheimen blijven geheim, terugnemen werkt en de opslag kl
     for (const familie of FAMILIES) {
       const alles = await o.als(spelers[familie]!.id, "select (select jsonb_agg(z) from public.zichten z) as z, (select jsonb_agg(g) from public.gebeurtenissen g) as g");
       assert.ok(!JSON.stringify(alles).includes(zaad), "het zaad komt nooit bij een speler");
-      const { zicht } = await kijk(partij, spelers[familie]!);
+      const { bod, ...zicht } = (await kijk(partij, spelers[familie]!)).zicht as Zicht["zicht"] & { bod?: unknown };
+      assert.equal(bod !== undefined, familie === aanZet(staat) && staat.stappen[0]?.doe === "handel", "het bod gaat alleen naar wie erover beslist");
       assert.deepEqual(zicht, JSON.parse(JSON.stringify(motor.zicht(staat, familie))));
     }
   }
