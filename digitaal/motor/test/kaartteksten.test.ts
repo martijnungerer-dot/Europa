@@ -126,7 +126,7 @@ test("Osei en Kade vallen: een Richtlaser of Noodschild op een schip zonder tech
   assert.match(inhoud.techniek.get(schipVan(s, s.vloten[0]!.id).fiche!)!.tekst, /^Richtlaser/);
   const inzet = { inzet: schipVan(s, s.vloten[0]!.id).id };
   s = ga(s, s.vloten[0]!.id, vak(2, 1));
-  assert.deepEqual(s.vraag!.opties, ["klaar", inzet]);
+  assert.deepEqual(s.vraag!.opties, ["pas", inzet]);
   s = antwoord(s, inzet);
   assert.deepEqual([schade(s), schipVan(s, s.vloten[0]!.id).fiche], [5, null]);
 
@@ -151,7 +151,7 @@ test("Richtlaser en Noodschild zijn nergens te koop of gratis te kiezen", () => 
   }
 });
 
-test("Kolonel Reyk valt: 4 geld soldij of een schip naar keuze, ook van de Scheepswerf", () => {
+test("Kolonel Reyk valt: 4 geld soldij of een schip naar keuze", () => {
   assert.equal(f(valt("OK-kolonel-reyk")).geld, 46, "zonder schip betaal je");
   const s = valt("OK-kolonel-reyk", (x) => vloot(x, ORSINI, 0, "2-1", "1-2"));
   const [een, twee] = s.vloten[0]!.schepen.map((x) => x.id);
@@ -161,10 +161,9 @@ test("Kolonel Reyk valt: 4 geld soldij of een schip naar keuze, ook van de Schee
   assert.deepEqual([f(na).geld, na.vloten[0]!.schepen.map((x) => x.id)], [50, [twee]]);
   const werf = valt("OK-kolonel-reyk", (x) => {
     vloot(x, ORSINI, 0, "2-1");
-    f(x).werf = x.vloten.pop()!.schepen;
     f(x).geld = 2;
   });
-  assert.deepEqual([f(werf).werf, f(werf).geld], [[], 2], "met 2 geld blijft alleen het schip over");
+  assert.deepEqual([werf.vloten.length, f(werf).geld], [0, 2], "met 2 geld blijft alleen het schip over");
   assert.equal(f(valt("OK-kolonel-reyk", (x) => (f(x).geld = 2))).geld, 0, "kan geen van beide, dan geef je het geld dat je hebt");
 });
 
@@ -255,7 +254,7 @@ test("§11 Safe Haven met een piratenschip: het wacht daar en doet niets", () =>
 test("De Zwarte Kaper en Kolonel Reyk: één keer +2 aanval in één gevechtsronde", () => {
   for (const kaart of ["OK-de-zwarte-kaper", "OK-kolonel-reyk"]) {
     let s = vecht(kaart, ["2-9"], ["1-9", "1-9"]);
-    assert.deepEqual(s.vraag!.opties, ["klaar", { inzet: kaart }]);
+    assert.deepEqual(s.vraag!.opties, ["pas", { inzet: kaart }]);
     s = antwoord(s, { inzet: kaart });
     assert.deepEqual([schade(s), f(s).getapt], [4, [kaart]]);
     s = verder(beantwoord(s));
@@ -267,11 +266,11 @@ test("Veteraan Kade: het schip gaat weg nadat de aanval vaststaat en vóór het 
   let s = vecht("OK-veteraan-kade", ["3-9", "2-9"], ["4-9", "1-9"], (x) => (f(x).sporen.I = 3));
   assert.deepEqual([s.vraag!.soort, s.vraag!.speler], ["evacuatie", ORSINI]);
   const [een, twee] = s.vloten[0]!.schepen.map((x) => x.id);
-  assert.deepEqual(s.vraag!.opties, ["niet", { schip: een, vloot: "nieuw", vak: null }, { schip: twee, vloot: "nieuw", vak: null }]);
+  assert.deepEqual(s.vraag!.opties, ["niet", ...[een, twee].flatMap((schip) => [0, 1, 2].map((vak) => ({ schip, vloot: "nieuw", vak })))]);
   s.vloten[0]!.schepen[0]!.schade = 2;
-  s = antwoord(s, { schip: een!, vloot: "nieuw", vak: null });
+  s = antwoord(s, { schip: een!, vloot: "nieuw", vak: 1 });
   assert.deepEqual([s.vraag!.speler, schade(s)], [HALDEN, 5], "de aanval van het schip telt nog mee");
-  const basis = s.vloten.find((v) => v.eigenaar === ORSINI && v.vak === null)!;
+  const basis = s.vloten.find((v) => v.eigenaar === ORSINI && v.vak === 1)!;
   assert.deepEqual(basis.schepen.map((x) => [x.id, x.schade]), [[een, 2]]);
   s = antwoord(s, s.vraag!.opties[0]!);
   // Er is nog één schip over: dat krijgt alle schade. Er is niets gesneuveld, dus Orsini trekt terug.
@@ -281,24 +280,23 @@ test("Veteraan Kade: het schip gaat weg nadat de aanval vaststaat en vóór het 
 test("Veteraan Kade: het laatste schip van de vloot weg is het einde van het gevecht", () => {
   let s = vecht("OK-veteraan-kade", ["2-1"], ["4-9"]);
   const schip = s.vloten[0]!.schepen[0]!.id;
-  s = antwoord(s, { schip, vloot: "nieuw", vak: null });
+  s = antwoord(s, { schip, vloot: "nieuw", vak: 2 });
   s = beantwoord(s);
   assert.equal(s.gevecht, null);
   const eigen = s.vloten.filter((v) => v.eigenaar === ORSINI);
-  assert.deepEqual(eigen.map((v) => [v.vak, v.schepen.map((x) => x.id)]), [[null, [schip]]]);
+  assert.deepEqual(eigen.map((v) => [v.vak, v.schepen.map((x) => x.id)]), [[2, [schip]]]);
   assert.equal(s.vloten.find((v) => v.eigenaar === HALDEN)!.schepen[0]!.schade, 2);
 });
 
-test("Veteraan Kade: zonder plaats in de basis gaat het schip naar de Scheepswerf, met plaats in een vloot daarheen", () => {
+test("Veteraan Kade: met plaats in een vloot in de Dokring kan het schip daarbij; een nieuwe vloot mag boven de limiet", () => {
   let s = vecht("OK-veteraan-kade", ["2-9", "2-9"], ["1-9"]);
-  assert.deepEqual((s.vraag!.opties[1] as { vloot: string }).vloot, "scheepswerf");
   s = antwoord(s, s.vraag!.opties[1]!);
-  assert.equal(f(s).werf.length, 1);
-  s = vecht("OK-veteraan-kade", ["2-9", "2-9"], ["1-9"], (x) => vloot(x, ORSINI, null, "2-1"));
-  const basis = s.vloten.find((v) => v.vak === null)!.id;
-  assert.equal((s.vraag!.opties[1] as { vloot: string }).vloot, basis);
+  assert.deepEqual(s.vloten.filter((v) => v.eigenaar === ORSINI).map((v) => v.extra), [false, true]);
+  s = vecht("OK-veteraan-kade", ["2-9", "2-9"], ["1-9"], (x) => vloot(x, ORSINI, 0, "2-1"));
+  const thuis = s.vloten.find((v) => v.vak === 0)!.id;
+  assert.equal((s.vraag!.opties[1] as { vloot: string }).vloot, thuis);
   s = antwoord(s, s.vraag!.opties[1]!);
-  assert.equal(van(s, basis)!.schepen.length, 2);
+  assert.equal(van(s, thuis)!.schepen.length, 2);
 });
 
 test("Bergingskapitein: 1 materiaal per gesneuveld schip na een gevecht, hooguit één keer per ronde", () => {
@@ -462,12 +460,14 @@ test("Bergingskapitein: ook na een gevecht dat met terugtrekken eindigt", () => 
   assert.deepEqual([s.gevecht, s.vraag?.soort, s.vraag?.opties], [null, "berging", ["niet", "1 materialen"]]);
 });
 
-test("Veteraan Kade: een volle vloot in de basis heeft geen plaats, en schade boven de eigen verdediging vervalt met de Decoy Suite", () => {
-  let s = vecht("OK-veteraan-kade", ["2-9", "2-9"], ["1-9"], (x) => vloot(x, ORSINI, null, "2-1", "2-1", "2-1"));
-  assert.equal((s.vraag!.opties[1] as { vloot: string }).vloot, "scheepswerf");
+test("Veteraan Kade: een volle vloot in de Dokring heeft geen plaats, en schade boven de eigen verdediging vervalt met de Decoy Suite", () => {
+  let s = vecht("OK-veteraan-kade", ["2-9", "2-9"], ["1-9"], (x) => vloot(x, ORSINI, 0, "2-1", "2-1", "2-1"));
+  assert.ok(s.vraag!.opties.slice(1).every((o) => (o as { vloot: string }).vloot === "nieuw"));
   s = vecht("OK-veteraan-kade", ["2-2", "2-2"], ["1-9"]);
-  s.vloten[0]!.schepen[0]!.schade = 3;
-  assert.equal(f(antwoord(s, s.vraag!.opties[1]!)).werf[0]!.schade, 1);
+  const schip = s.vloten[0]!.schepen[0]!;
+  schip.schade = 3;
+  s = antwoord(s, { schip: schip.id, vloot: "nieuw", vak: 0 });
+  assert.equal(s.vloten.flatMap((v) => v.schepen).find((x) => x.id === schip.id)!.schade, 1);
 });
 
 test("Zwarte Markt van Kalyke met een piratenschip erop: het nieuwe piratenschip komt in de plaats", () => {

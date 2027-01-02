@@ -56,7 +56,7 @@ export function Vraag({ inHand, kaartart }: { inHand?(schip: string): void; kaar
   // Een reis stel je op het grid samen; hier blijven dan alleen de andere antwoorden over.
   // Op de 3D-tafel kies je alleen het schip; waar het komt, wijs je op het grid aan.
   const schepen = inHand ? [...new Set(vraag.opties.flatMap((o) => (typeof o === "object" && "schip" in o && "vloot" in o ? [o.schip] : [])))] : [];
-  const keuzes = vraag.reis || schepen.length > 0 ? vraag.opties.filter((o) => typeof o === "string" && o !== "basis") : vraag.opties;
+  const keuzes = vraag.reis || schepen.length > 0 ? vraag.opties.filter((o) => typeof o === "string") : vraag.opties;
   const tafel = new Tafel(spel.staat, inhoud);
   // Invloedskaarten ruil je open (§11): wat er geboden is, staat er helemaal bij.
   const stap = spel.staat.stappen[0];
@@ -78,7 +78,7 @@ export function Vraag({ inHand, kaartart }: { inHand?(schip: string): void; kaar
     if (vraag.soort !== "aanschaf" && vraag.soort !== "bouwploeg") return null;
     if (!tegel) return null;
     // Huis Halden: kun je de tegel anders niet betalen, dan gaat het familiebord vanzelf mee (§4).
-    const viaBord = zicht.families[vraag.speler]!.geld < tegelprijs(tafel, keuze);
+    const viaBord = spel.staat.families[vraag.speler]!.geld < tegelprijs(tafel, keuze);
     return `${tegelprijs(tafel, keuze)} geld en ${tegel.aanschafMaterialen} mat.${TEGEL_VP[tegel.level - 1] ? `, je krijgt ${TEGEL_VP[tegel.level - 1]} VP` : ""}${viaBord ? ". Gebruikt je familiebord: 2 geld korting" : ""}`;
   };
   return (

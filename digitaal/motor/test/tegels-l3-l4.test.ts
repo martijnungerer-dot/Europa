@@ -106,10 +106,10 @@ test("Kelpkoepel: de vaste populatie kost deze generatie geen onderhoud, ook nie
 
 test("De Grote Sluis: iedereen +1 snelheid, en je verplaatst een vloot los van snelheid, hyperlanes en blokkades", () => {
   let s = tafel(7, 4, SLUIS);
-  const eigen = vloot(s, ORSINI, null, "2-1");
+  const eigen = vloot(s, ORSINI, 0, "2-1");
   const ander = vloot(s, ORSINI, vak(2, 2), "2-1");
   leg(s, vak(6, 1), hemel(3)[0]!);
-  const halden = vloot(s, HALDEN, null, "2-1");
+  const halden = vloot(s, HALDEN, 0, "2-1");
   const vol = structuredClone(s);
   van(vol, ander)!.schepen.push(...["X1", "X2"].map((id) => ({ ...van(vol, ander)!.schepen[0]!, id })));
   assert.equal(antwoord(doe(vol, gebruik(SLUIS)), eigen).vraag!.opties.some((o) => (o as { vak: number }).vak === vak(2, 2)), false, "samen zijn dat er 4");
@@ -118,11 +118,11 @@ test("De Grote Sluis: iedereen +1 snelheid, en je verplaatst een vloot los van s
   assert.deepEqual(antwoord(s, ander).vraag!.opties.some((o) => (o as { vak: number }).vak === vak(2, 2)), false, "niet naar waar ze al ligt");
   s = antwoord(s, eigen);
   assert.equal(s.vraag!.opties.some((o) => typeof o === "object" && "vak" in o && o.vak === vak(2, 2)), true, "samen is dat één vloot van 2 schepen");
-  assert.equal(s.vraag!.opties.length, 18);
+  assert.equal(s.vraag!.opties.length, 17);
   s = antwoord(s, { vak: vak(6, 1) });
   assert.deepEqual([van(s, eigen)!.vak, s.beurt!.gridacties, s.vraag!.soort], [vak(6, 1), 1, "hemelbonus"]);
   s = antwoord(s, s.vraag!.opties[1]!);
-  // Halden komt met snelheid 2 vanuit de basis in laag 2.
+  // Halden komt met snelheid 2 vanuit de Dokring in laag 2.
   sporen(s, HALDEN, 3, 2);
   s.beurt = { speler: HALDEN, hoofdacties: 1, gridacties: 1, snelheid: 0, commando: false, klaar: [], laatsteTegel: null };
   assert.equal(van(ga(s, halden, vak(2, 1)), halden)!.vak, vak(2, 1));
@@ -130,11 +130,11 @@ test("De Grote Sluis: iedereen +1 snelheid, en je verplaatst een vloot los van s
 
 test("De Grote Sluis: alleen binnen je Reach, vechten met een vijand, ontdekken en een extra hoofdactie op een Safe Haven", () => {
   const s = tafel(7, 2, SLUIS);
-  const eigen = vloot(s, ORSINI, null, "2-2");
+  const eigen = vloot(s, ORSINI, 0, "2-2");
   vloot(s, HALDEN, vak(3, 1), "1-1");
   leg(s, vak(2, 3), haven);
   const vraag = antwoord(doe(s, gebruik(SLUIS)), eigen);
-  assert.equal(vraag.vraag!.opties.length, 9, "laag 1 en 2");
+  assert.equal(vraag.vraag!.opties.length, 8, "laag 1 en 2, zonder haar eigen vakje");
   assert.equal(antwoord(vraag, { vak: vak(3, 1) }).gevecht?.verdediger ?? "gewonnen", "gewonnen");
   assert.match(motor.doe(vraag, { soort: "antwoord", speler: ORSINI, keuze: { vak: vak(3, 1) } }).gebeurtenissen.map((g) => g.tekst).join(), /valt Huis Halden aan/);
   vraag.laagdecks[2] = [hemel(2)[0]!];

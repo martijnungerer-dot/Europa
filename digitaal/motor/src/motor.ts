@@ -3,7 +3,8 @@ import { weigerDoorreis } from "./deepspace.ts";
 import { plaatsIncentive, weigerIncentive } from "./incentives.ts";
 import type { Inhoud } from "./inhoud.ts";
 import { zetOp, type Spelopties } from "./opzet.ts";
-import type { Keuze, MogelijkeZet, Staat, Uitkomst, Vraag, Zet, Zicht } from "./staat.ts";
+import type { Keuze, MogelijkeZet, Staat, Uitkomst, Vraag, Zet, Zicht, Middel } from "./staat.ts";
+import { MIDDELEN } from "./staat.ts";
 import { beantwoordVraag, gaVerder } from "./stappen.ts";
 import { Regelfout, Tafel } from "./tafel.ts";
 import { Toeval } from "./toeval.ts";
@@ -83,7 +84,9 @@ export class Motor {
           const verkenning = familie.verkenning.map((k) => (id === kijker ? k : { ...k, kaart: null }));
           const fiches = familie.fiches.map((x) => (id === kijker ? x : null));
           const invloedskaarten = familie.invloedskaarten.map((x) => (id === kijker ? x : null));
-          return [id, { ...familie, verkenning, fiches, invloedskaarten, afgeluisterd: id === kijker ? familie.afgeluisterd : null, ingezien: id === kijker ? familie.ingezien : [], mandaat: geheim ? null : familie.mandaat, biedingen: familie.biedingen.map((b) => (geheim && !b.open ? { factie: null, munt: b.munt } : b)) }];
+          // Na afloop mag iedereen alles zien.
+          const middelen = id === kijker || staat.fase === "einde" ? {} : (Object.fromEntries(MIDDELEN.map((m) => [m, null])) as Record<Middel, null>);
+          return [id, { ...familie, ...middelen, verkenning, fiches, invloedskaarten, afgeluisterd: id === kijker ? familie.afgeluisterd : null, ingezien: id === kijker ? familie.ingezien : [], mandaat: geheim ? null : familie.mandaat, biedingen: familie.biedingen.map((b) => (geheim && !b.open ? { factie: null, munt: null } : b)) }];
         }),
       ),
     };

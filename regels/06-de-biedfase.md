@@ -5,7 +5,7 @@ GEWIJZIGD (31-10-2026) — De biedfase heeft **5 rondes** (was 7). Bewegen en la
 **De beurt.** In elke ronde doet elke speler in beurtvolgorde één beurt. Een beurt bestaat uit:
 
 - **één hoofdactie** (hieronder), en
-- **één gridactie** (§11): één vloot bewegen of lanceren, een hemellichaam activeren, of schepen kopen of terughalen bij de Scheepswerf.
+- **één gridactie** (§11): met één vloot vliegen, nog een bonus pakken op een hemellichaam waar je al ligt, of schepen kopen bij de Scheepswerf.
 
 De speler kiest of hij eerst de hoofdactie of eerst de gridactie doet. De gridactie is niet verplicht. Technische subacties, Incentives en kaarttriggers volgen hun eigen expliciete rechten; zij voegen niet vanzelf extra hoofdacties of gridacties toe. Gevechten volgen de procedure in §11.
 
@@ -60,10 +60,12 @@ Zonder hoofdactie: technische subacties volgens T (§10), herstel van ondergelop
 
 **Dicht bieden in de digitale versie — TESTBASELINE (15-12-2026)**
 
-De digitale versie komt eerst (besluit 2026-10). Daar is geen biedkoker nodig: wie biedt, kiest in zijn eigen beurt factie en munt (1, 3 of 5) verborgen in de app. Het bedrag gaat direct van zijn geld af en de tafel ziet dát en hoeveel hij biedt, niet op welke factie. In statusfase stap 1 onthult de app alle biedingen tegelijk.
+De digitale versie komt eerst (besluit 2026-10). Daar is geen biedkoker nodig: wie biedt, kiest in zijn eigen beurt factie en munt (1, 3 of 5) verborgen in de app. Het bedrag gaat direct van zijn geld af. De tafel ziet alleen dát hij blind biedt (GEWIJZIGD 2-1-2027, zie hieronder). In statusfase stap 1 onthult de app alle biedingen tegelijk.
 
 - **Wie niet op tijd is:** elke beurt heeft een bedenktijd die de tafel bij de start instelt (bijvoorbeeld 2 minuten aan tafel, 24 uur bij een partij op afstand). Is de tijd om, dan eindigt zijn beurt: wat hij die beurt al heeft gedaan (bijvoorbeeld een gridactie met een ontdekking of gevecht) blijft staan, en de hoofdactie of gridactie die hij nog niet heeft gedaan, vervalt. Er wordt nooit automatisch een bod voor iemand geplaatst. Biedingen die hij eerder heeft gedaan, blijven gewoon staan.
 
-**Openbaar betalen, geheim bieden — TESTBASELINE (15-12-2026)**
+**Blind bieden — TESTBASELINE (2-1-2027)**
 
-Wat je betaalt is openbaar, waar je op biedt is geheim: de tafel ziet dát en hoeveel iemand biedt, niet op welke factie (besluit variant C, zie BESLUITEN.md). Dit geldt digitaal (hierboven) en fysiek. De fysieke uitwerking: bieden is een hoofdactie. De speler betaalt 1, 3 of 5 zichtbaar aan de bank, zet de biedteller op het onderdeel verder en werpt een waardefiche in spelerskleur in de sleuf van de factie in de eigen biedkoker. In stap 1 van de statusfase tilt iedereen tegelijk de koker op; de som van de fiches moet gelijk zijn aan de biedteller. De vorm van koker, teller en fiches is nog niet definitief en wordt in het fysieke prototype getest.
+GEWIJZIGD (2-1-2027, Martijn via chat). **Een bod op een factie is helemaal geheim.** De tafel hoort alleen dát een huis een blind bod deed, niet hoeveel en niet op welke factie. Een open bod van 5 voor een Incentive blijft wel zichtbaar. Al je voorraad is altijd geheim (§3), dus anderen zien het bedrag ook niet aan je geld. *Eerder zag de tafel wel hoeveel je bood (variant C).*
+
+Fysiek: je legt de munt van 1, 3 of 5 dicht in de sleuf van de factie in je eigen biedkoker. In stap 1 van de statusfase tilt iedereen tegelijk de koker op. De vorm van de koker is nog niet definitief; zonder biedteller moet het prototype laten zien hoe je controleert dat iedereen betaalt (uitwerking van Claude).

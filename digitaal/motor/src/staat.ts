@@ -13,7 +13,7 @@ export type Keuze =
   | Plekkeuze
   | { vak: number }
   /** Doorreizen: deze schepen gaan mee, de rest blijft als eigen vloot achter. */
-  | { doel: number | "basis"; mee: string[] }
+  | { doel: number; mee: string[] }
   | Doorreis
   /** Losse invloed in de vuist voor de beurtvolgorde. */
   | { invloed: number }
@@ -30,6 +30,8 @@ export type Keuze =
   | { laag: 2 | 3 }
   /** Een schip met een technologiefiche (of een kaart) die in deze gevechtsronde meedoet. */
   | { inzet: string; doel?: string }
+  /** Een vloot die je in statusfase stap 9 naar dit vakje in de Dokring haalt. */
+  | { vloot: string; vak: number }
   /** `schip` null: het fiche gaat gesloten naar het familiebord. */
   | { schip: string | null; fiche: string }
   | { schade: Record<string, number> }
@@ -40,7 +42,7 @@ export type Keuze =
 
 /** Doorreizen met schepen achterlaten of oppikken onderweg. Staat niet bij de opties; het mag als `Vraag.reis` er staat. */
 export interface Doorreis {
-  doel: number | "basis";
+  doel: number;
   route: Tussenstop[];
   bij?: string;
 }
@@ -142,7 +144,7 @@ export type Zet =
    * `route`: waar de vloot onderweg schepen achterlaat of oppikt, in volgorde; de eerste mag het vertrekpunt zijn.
    * `bij`: de eigen vloot in de Dokring of de basis waar ze aan het einde bij gaat.
    */
-  | { soort: "beweeg"; speler: string; vloot: string; doel: number | "basis"; fiches?: string[]; route?: Tussenstop[]; bij?: string }
+  | { soort: "beweeg"; speler: string; vloot: string; doel: number; fiches?: string[]; route?: Tussenstop[]; bij?: string }
   /** Een andere bonus kiezen op een hemellichaam waar je al ligt (§11). */
   | { soort: "activeer"; speler: string; vak: number }
   | { soort: "dronehangar"; speler: string; schip: string }
@@ -167,7 +169,7 @@ export type Zet =
    * Koop schepen en haal schepen terug, samen hooguit 3, voor één vloot in de Dokring.
    * `werken`: het aantal verdedigingswerken, die naar het familiebord gaan. Komt er geen schip bij, dan is `vloot` "geen".
    */
-  | { soort: "scheepswerf"; speler: string; vloot: string; vak: number | null; koop: Scheepstype[]; terug: string[]; werken?: number; werkplaats?: Tweelingplaats }
+  | { soort: "scheepswerf"; speler: string; vloot: string; vak: number | null; koop: Scheepstype[]; werken?: number; werkplaats?: Tweelingplaats }
   | { soort: "verkenningsmissie"; speler: string; missie: Verkenningsmissie; laag: 2 | 3 }
   | { soort: "incentive"; speler: string; doel: Incentivedoel; deelnemers: string[]; ultiem: boolean }
   /** Tijdelijke P door het koloniale arbeidsstatuut (wet 5). */
@@ -247,9 +249,9 @@ export interface Schip {
   drone: boolean;
 }
 
-/** Een vakje (null is de basis) waar een vloot van samenstelling verandert: alleen de schepen in `mee` vliegen verder (§11). */
+/** Een vakje waar een vloot van samenstelling verandert: alleen de schepen in `mee` vliegen verder (§11). */
 export interface Tussenstop {
-  vak: number | null;
+  vak: number;
   mee: string[];
 }
 
@@ -257,8 +259,8 @@ export interface Vloot {
   id: string;
   /** null is een piratenschip. */
   eigenaar: string | null;
-  /** Nummer van het vakje op het grid, of null in de basis. */
-  vak: number | null;
+  /** Nummer van het vakje op het grid. */
+  vak: number;
   /** Een piratenschip vertrekt aan het einde van deze generatie; null is tot het verslagen is. */
   tot: number | null;
   /** Door een kaart of tegel geplaatst; mag boven de vlootlimiet blijven staan. */
@@ -292,8 +294,6 @@ export interface Gevecht {
   aanvaller: string;
   /** De verdedigende vloot, of null als alleen het verdedigingswerk op dit vakje vecht. */
   verdediger: string | null;
-  /** Waar de aanvaller vandaan kwam; null is de basis. */
-  vandaan: number | null;
   /** Stappen die elke kant nog kan terugtrekken. */
   terug: { aanvaller: number; verdediger: number };
   /** Extra aanval in deze ronde, en schepen met een schild in deze ronde. */
@@ -317,8 +317,8 @@ export interface Gevecht {
 
 /** Waar een kaart buiten een beweging om mag komen. */
 export type Plaatswijze = "leeg" | "zonder-schip" | "leeg-of-over" | "leeg-anders-over" | "leeg-desnoods-over" | "haven";
-/** Het schip dat meekomt: uit de basis naar keuze, een piratenschip, of een nieuw schip. */
-export type Meekomer = "basis" | "piraat" | { waarden: string; fiche: string | null };
+/** Het schip dat meekomt: uit de Dokring naar keuze, een piratenschip, of een nieuw schip. */
+export type Meekomer = "dokring" | "piraat" | { waarden: string; fiche: string | null };
 
 export interface Verkend {
   kaart: string;
@@ -354,8 +354,6 @@ export interface Familie {
   ruilacties: number;
   /** Tijdelijke P die in stap 9 na de reset komt. */
   latereP: number;
-  /** Schepen op de Scheepswerf. */
-  werf: Schip[];
   /** Technologiefiches en verdedigingswerken die gesloten op het familiebord liggen (§10). */
   fiches: string[];
   /** Geheime kaarten uit een Verkenningsmissie. */
@@ -407,10 +405,10 @@ export interface Familie {
   ultiem: boolean;
 }
 
-/** Een lopende beweging: `vandaan` is het vakje waar ze begon (null is de basis), `snelheid` geldt voor een terugtocht. */
+/** Een lopende beweging: `vandaan` is het vakje waar ze begon , `snelheid` geldt voor een terugtocht. */
 export interface Reis {
   vloot: string;
-  vandaan: number | null;
+  vandaan: number;
   snelheid: number;
 }
 
@@ -486,7 +484,6 @@ export type Stap =
   | { doe: "pompactie"; speler: string; tegel: string }
   | { doe: "wegleggen"; speler: string; gekozen: string[] }
   | { doe: "gratis-fiche"; speler: string; level: number; aantal: number; fiche?: string }
-  | { doe: "gevechtsinzet"; kant: "aanvaller" | "verdediger" }
   | { doe: "commando"; vloot: string }
   | { doe: "gratis-techniek"; speler: string; soort: "upgrade" | "engine"; level: number }
   /** De kaart zwerft tot een familie hem neemt. */
@@ -517,9 +514,10 @@ export type Stap =
   /** De vloot trok zich terug; het verdedigingswerk vecht alleen verder. */
   | { doe: "hervat"; gevecht: Gevecht }
   | { doe: "werk-plaatsen" | "werk-door-wet"; speler: string; vak: number }
-  | { doe: "terugtocht"; kant: "aanvaller" | "verdediger"; verplicht: boolean }
+  | { doe: "terugtocht"; kant: "aanvaller" | "verdediger"; verplicht: boolean; patstelling?: true }
+  | { doe: "naar-dokring"; vloot: string }
   | ({ doe: "doorbraak"; vak: number; over: number } & Reis)
-  /** `overal`: ook in een vloot in de basis of op een Safe Haven. `haven`: ook op een Safe Haven binnen je Reach, met of zonder vloot. */
+  /** `overal`: ook in een vloot op een Safe Haven. `haven`: ook op een Safe Haven binnen je Reach, met of zonder vloot. */
   | { doe: "schip"; speler: string; waarden?: string; overal?: true; haven?: true }
   | { doe: "vloot-weg" | "terugkeer"; speler: string }
   | { doe: "verkenning"; speler: string; laag: 2 | 3; kaarten: string[]; vp: boolean }
@@ -682,6 +680,10 @@ export interface Uitkomst {
   onthuld: boolean;
 }
 
+/** Wat een familie hiervan in voorraad heeft, is altijd geheim: een ander ziet `null` (§3). Haar pionnetjes, Incentives en sporen zijn openbaar. */
+export const MIDDELEN = ["geld", "materialen", "invloed", "legitimiteit"] as const;
+export type Middel = (typeof MIDDELEN)[number];
+
 /** Een factie van een tegenstander is null zolang de biedingen geheim zijn. */
 export type Zicht = Omit<
   Staat,
@@ -693,10 +695,11 @@ export type Zicht = Omit<
   eventdecks: Record<string, number>;
   missiestapel: number;
   laagdecks: { "2": number; "3": number };
-  families: Record<string, Omit<Familie, "biedingen" | "verkenning" | "fiches" | "invloedskaarten"> & {
+  families: Record<string, Omit<Familie, "biedingen" | "verkenning" | "fiches" | "invloedskaarten" | Middel> & Record<Middel, number | null> & {
     /** Van een ander zie je alleen hoeveel het er zijn. */
     fiches: (string | null)[];
     invloedskaarten: (string | null)[];
     verkenning: (Omit<Verkend, "kaart"> & { kaart: string | null })[];
-    biedingen: { factie: string | null; munt: Munt; open?: true }[] }>;
+    /** Een blind bod van een ander: je weet dat het er ligt, niet waar en niet hoeveel (§6). */
+    biedingen: { factie: string | null; munt: Munt | null; open?: true }[] }>;
 };

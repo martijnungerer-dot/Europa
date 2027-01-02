@@ -124,8 +124,8 @@ TOEGEVOEGD (27-12-2026) — TESTBASELINE. Vijf personages bezoeken geen familie,
 - **Noor:** eerst wordt de rangorde bepaald, met alle kaarteffecten zoals Gezant Mira. Heeft een familie meer dan één 1e plaats, dan kiest zij welke factie zij wint. Bij haar andere 1e plaatsen krijgt zij de beloning van de 2e plaats, en die factie heeft geen winnaar. Voor de andere families verandert er niets.
   Zij telt dan overal als 2e, ook in het Noodprotocol (§7, 2-1-2027, Martijn via de keuzepagina).
 - **Livia:** haar bod van 6 telt mee in de rangorde. Bij een gelijk bod gaat de familie voor. De beloning van haar plaats wordt niet uitgekeerd; wordt zij eerste, dan heeft de factie geen winnaar. Wie haar neerlegt, hoeft zelf niet op die factie te staan: dit is verval.
-- **Amara:** zij mag op elke actieve tegel liggen, ook op de Scheepswerf. De tegel blijft actief en kost onderhoud, maar niemand kan hem gebruiken: niet activeren, niets kopen en geen schepen terughalen, ook niet via een kaart of factie. Wie het laatste blokje legt, mag de tegel direct gebruiken, ook als hij deze biedfase al gebruikt is. De gewone kosten en voorwaarden blijven gelden. Bij de Scheepswerf kost dat je gridactie; heb je die al gebruikt, dan krijg je niets (GEWIJZIGD 28-12-2026, Martijn via de keuzepagina).
-- **Kaan:** het extra geld geldt per activatie en per aankoop, ook bij een aankoop op de Scheepswerf. Schepen terughalen blijft gratis. Een korting, zoals die van Hoofd Onderhoud, gaat van het hele bedrag af, dus ook van het extra geld; de pot krijgt wat daarvan overblijft (28-12-2026, Martijn via de keuzepagina).
+- **Amara:** zij mag op elke actieve tegel liggen, ook op de Scheepswerf. De tegel blijft actief en kost onderhoud, maar niemand kan hem gebruiken: niet activeren, niets kopen, ook niet via een kaart of factie. Wie het laatste blokje legt, mag de tegel direct gebruiken, ook als hij deze biedfase al gebruikt is. De gewone kosten en voorwaarden blijven gelden. Bij de Scheepswerf kost dat je gridactie; heb je die al gebruikt, dan krijg je niets (GEWIJZIGD 28-12-2026, Martijn via de keuzepagina).
+- **Kaan:** het extra geld geldt per activatie en per aankoop, ook bij een aankoop op de Scheepswerf. Een korting, zoals die van Hoofd Onderhoud, gaat van het hele bedrag af, dus ook van het extra geld; de pot krijgt wat daarvan overblijft (28-12-2026, Martijn via de keuzepagina).
 - **Mei:** de voorraad en het maximum per speler blijven gelden (§10).
 
 **Verwachting** (simulatie van 8.000 partijen met 4 families, aanname: 1 tot 2 aankopen of afkopen per ronde): elke familie krijgt gemiddeld 1,2 keer bezoek per generatie, en in ongeveer 10% van de generaties krijgt één familie drie of meer nadelen. Over een hele partij scheelt het verval een familie gemiddeld hooguit ongeveer 4 geld. Alleen de playtest kan dit bevestigen.
@@ -211,7 +211,7 @@ GEWIJZIGD (31-12-2026, Martijn via chat) — TESTBASELINE. De vier kaarten zijn 
 
 Bijzondere gevallen (uitwerking van Claude):
 
-- **Tol op de Hyperlanes.** De tol geldt omhoog en omlaag. De basis en de Dokring tellen samen als één laag. Terugtrekken en teruggestuurd worden kost geen tol.
+- **Tol op de Hyperlanes.** De tol geldt omhoog en omlaag. Terugtrekken en teruggestuurd worden kost geen tol.
 - **Exclusieve Rechten.** De plaatser kiest zodra de kaart actief wordt, uit de tegels die niet zijn ondergelopen. De Scheepswerf mag ook. De pot betaalt het onderhoud van deze tegels gewoon door. De werkplaatsen naast een tegel (Bijlage C) blijven open voor iedereen.
 
 Te meten in de playtest: of de pot bij een gemiddelde tafel in ongeveer de helft van de generaties tekortkomt (§12), en of het tekort vanaf generatie 3 spannend blijft zonder dat tafels die veel investeren structureel onderlopen.
@@ -312,8 +312,8 @@ Uitwerking per kaart (van Claude, TESTBASELINE):
 - **Schatten uit de Wilde Grens** (eventkaart): telt voor wie deze generatie zelf een kaart in laag 2 of 3 ontdekte, of daar een hemellichaam innam (bevestigd 29-12-2026, Martijn via de keuzepagina).
 - **Het laatste woord:** je wisselt van plaats met de familie naast je. Wie al vooraan of achteraan staat, kan maar één kant op.
 - **Herstemming:** betaal 2 invloed in je eigen beurt in de biedfase en wijs een geldende wet aan. De tafel stemt aan het einde van deze ronde opnieuw (§19.2). Je speelt hem niet als er over elke geldende wet deze generatie al een herstemming is begonnen.
-- **Reserveschip** en **Verdedigingsplatform:** nieuwe schepen en verdedigingswerken komen van Europa, de Dokring of een Safe Haven, nooit zomaar op een hemellichaam (Martijn, 28-12-2026). Voor Verdedigingsplatform heb je Railgun-sloten niet nodig (§11).
-- **Afgesneden vluchtroute:** krijgt in die gevechtsronde niemand schade, dan gaat de aanvaller toch terug (§11, Niemand raakt iemand). De kaart houdt hem alleen vast als hij zelf wil terugtrekken, of moet omdat hij geen schip doodde (TOEGEVOEGD 30-12-2026, Martijn via chat).
+- **Reserveschip** en **Verdedigingsplatform:** nieuwe schepen en verdedigingswerken komen in de Dokring of op een Safe Haven, nooit zomaar op een hemellichaam (Martijn, 28-12-2026). Voor Verdedigingsplatform heb je Railgun-sloten niet nodig (§11).
+- **Afgesneden vluchtroute:** krijgt in die gevechtsronde niemand schade, dan gaat de aanvaller toch terug, volgens de gewone terugtocht (§11, Niemand raakt iemand). De kaart houdt hem alleen vast als hij zelf wil terugtrekken, of moet omdat hij geen schip doodde (TOEGEVOEGD 30-12-2026, Martijn via chat).
 - **Nieuwe Grens:** het maximum van de laag geldt. Een non-kaart die je zo trekt, heeft geen effect. De vloot van niemand claimt de nieuwe kaart.
 
 ## Bestaande effecten om te herontwerpen
@@ -321,7 +321,7 @@ Tijdlijn verschuiven (schuif de actieve eventkaart 1 positie terug) — beloont 
 
 Noodherstel (herstel direct 1 ondergelopen infrastructuurtegel, zonder de normale voorwaarde) — beloont met +1 techontwikkelingstoken (Engineer). Spelmoment: bij een infrastructuuractie (activeren, aanschaf of reparatie).
 
-Nieuwe Grens (ontdek een hemellichaam en leg het open op het bord; niemand claimt het) — beloont met +1 Deep Space-token (Expansionist). Spelmoment: bij een beweeg-, lancerings- of ontdekkingsactie.
+Nieuwe Grens (ontdek een hemellichaam en leg het open op het bord; niemand claimt het) — beloont met +1 Deep Space-token (Expansionist). Spelmoment: bij een beweeg- of ontdekkingsactie.
 
 Wetsblokkade — GEPARKEERD HERONTWERP. De oude werking verwees naar tijdelijke wetten en is niet actief. Een eventuele nieuwe versie wordt pas ontworpen samen met wet-Incentives; zij mag de basisprocedure van §19 niet stilzwijgend doorbreken.
 

@@ -8,19 +8,21 @@ import { HUISTEKORT } from "../../../motor/src/stappen.ts";
 import { Tafel } from "../../../motor/src/tafel.ts";
 import { isWet } from "../../../motor/src/wetkaarten.ts";
 import { tegelprijs } from "../../../motor/src/wetten.ts";
-import { beeld, eventbeeld, kaartbeeld, tegelbeeld, zegel } from "../beelden.ts";
+import { beeld, eventbeeld, kaartbeeld, tegelbeeld } from "../beelden.ts";
 import { Icoon, kanHier, kleur, Merk, useBlad } from "../Deel.tsx";
 import { fichehand, hemelbeeld, huisfiche, Inhand, isKaart, isOverzicht, muis, Overzicht, Vastgezet, vraaghand, Zweefkaart } from "./Kaart.tsx";
 import { zetMaker } from "./stukbeeld.tsx";
-import { bordtegels, SPOORTEKEN, tijdlijnplek, voorwaarde } from "../Kolonie.tsx";
+import { bordtegels, tijdlijnplek, voorwaarde } from "../Kolonie.tsx";
 import { Ruimte, type Gridbeeld } from "../Ruimte.tsx";
-import { FACTIE, HUIS, inhoud } from "../spel.ts";
+import { HUIS, inhoud } from "../spel.ts";
 import { doelplek, factienaam, huis, potverwachting, schipkort, tijdlijnnaam, voorbijeEvents, WERKPLAATS } from "../teksten.ts";
 import { doelwitten, munten, plekVan, scheepsvorm } from "./doelwitten.ts";
 import { klaarstukken } from "./Klaar.tsx";
 import { werfhand } from "./Werf.tsx";
 import * as P from "./platen.ts";
-import { BOUWPLEK, rondje } from "./zones.ts";
+import { BOUWPLEK, factiezones, rondje } from "./zones.ts";
+import { factietegel } from "../beelden.ts";
+import { bieders, plaatsen } from "../../../motor/src/facties.ts";
 import { isWerkplaats } from "../../../motor/src/inhoud.ts";
 import schipbestand from "./schip.bin?inline";
 import { GRIDBORD, Toneel, VLAK, type Bord, type Gloed, type Plaat, type Stuk } from "./toneel.ts";
@@ -390,7 +392,9 @@ const BOVEN = -VLAK.h / 2 + 7;
 const TEGEL = { b: 74, h: 47.9 };
 const KAART = { b: 73, h: 102 };
 const EVENT = { b: 88, h: 62.9 };
-const FAC = { b: 142, h: 72 };
+/** De factietegel is 88 x 63 mm; rechts ernaast liggen de munten van elke familie. */
+const FAC = { b: 100.6, h: 72 };
+const BOD = { b: 42, h: 72 };
 const rij = (boven: number, h: number) => ({ z: boven, h: h + RAND * 2, midden: boven + RAND + h / 2 });
 const R1 = rij(BOVEN, EVENT.h);
 const R2 = rij(R1.z + R1.h + 5, KAART.h);
@@ -434,7 +438,7 @@ function Koloniedeel() {
   const leg = (id: string, sleutel: string, beeldje: Plaat["beeld"], maat: { x: number; z: number; b: number; h: number }, titel: string, meer: Partial<Plaat> = {}, binnen?: ReactNode) => {
     platen.push({ id: sleutel, ...maat, beeld: beeldje, ...licht(id), ...meer });
     vlakken.push(<Vlak key={sleutel} bord="kolonie" id={id} til={sleutel} maat={{ ...maat, y: (meer.d ?? 0.9) + (meer.y ?? 0) }} titel={titel} onClick={klik(id)}>{binnen}<Merk plek={id} /></Vlak>);
-    incentives.get(id)?.forEach((n, i) => stukken.push({ id: `op:${sleutel}:incentive${n.id}`, ...huisfiche(n.eigenaar), x: maat.x - maat.b / 2 + 6 + i * 9, z: maat.z - maat.h / 2 + 5, y: (meer.d ?? 0.9) + (meer.y ?? 0), maat: 0.75 }));
+    incentives.get(id)?.forEach((n, i) => stukken.push({ id: `op:${sleutel}:incentive${n.id}`, ...huisfiche(n.eigenaar), x: maat.x - maat.b / 2 + 6 + i * 9, z: maat.z - maat.h / 2 + 5, y: (meer.d ?? 0.9) + (meer.y ?? 0) }));
   };
 
   // Kaders: sta je er stil boven, of klik je erop, dan zie je alles wat erin ligt groot.
@@ -453,7 +457,7 @@ function Koloniedeel() {
     const url = isWet(kaart) ? beeld(kaart) : eventbeeld(kaart);
     const maat = { ...EVENT, x: opRij(n - 1 - i, n, EVENT.b, EVENT.b * 5 + GAT * 4, inRij(1) - EVENT.b / 2), z: R1.midden };
     leg(tijdlijnplek(kaart), kaart, url ? P.heel(kaart, url, EVENT.b, EVENT.h) : P.naamkaart(kaart, naam, beeld(kaart), EVENT.b, EVENT.h), maat, naam, { y: i * 0.05, rand: i === 0 ? "goud" : "donker" });
-    if (plaatser) stukken.push({ id: `op:${kaart}:plaatser`, ...huisfiche(plaatser), x: maat.x + EVENT.b / 2 - 8, z: maat.z - EVENT.h / 2 + 8, y: 1 + i * 0.05, maat: 0.75 });
+    if (plaatser) stukken.push({ id: `op:${kaart}:plaatser`, ...huisfiche(plaatser), x: maat.x + EVENT.b / 2 - 8, z: maat.z - EVENT.h / 2 + 8, y: 1 + i * 0.05 });
   });
   const voorbij = voorbijeEvents(inhoud, spel.logboek);
   const laatste = voorbij.at(-1);
@@ -487,11 +491,21 @@ function Koloniedeel() {
   // Facties met de biedingen.
   const volgorde = zicht.beurtvolgorde;
   inhoud.facties.forEach(({ id }, i) => {
-    const maat = { ...FAC, x: opRij(i, 5, FAC.b), z: R3.midden };
-    leg(id, id, P.factie(id, factienaam(inhoud, id).replace(/^(De|Het) /, ""), FACTIE[id]!.kleur, beeld(id), zegel(SPOORTEKEN[FACTIE[id]!.spoor]!), volgorde.map((w) => HUIS[w]!.kleur), FAC.b, FAC.h), maat, factienaam(inhoud, id), { d: 2.2, rand: "karton" });
+    const samen = FAC.b + 2 + BOD.b;
+    const links = opRij(i, 5, samen) - samen / 2;
+    const maat = { ...FAC, x: links + FAC.b / 2, z: R3.midden };
+    const bodvak = { ...BOD, x: links + samen - BOD.b / 2, z: R3.midden };
+    leg(id, id, P.heel(id, factietegel(id)!, FAC.b, FAC.h), maat, factienaam(inhoud, id), { d: 2.2, rand: "karton" });
+    platen.push({ id: `bod:${id}`, ...bodvak, d: 0.4, ...licht(id), beeld: P.bodvak(volgorde.map((w) => HUIS[w]!), BOD.b, BOD.h) });
+    vlakken.push(<Vlak key={`bod:${id}`} bord="kolonie" id={id} til={id} maat={{ ...bodvak, y: 0.4 }} titel={`${factienaam(inhoud, id)}: de munten die open liggen`} onClick={klik(id)} />);
     volgorde.forEach((wie, j) => {
-      const [bx, bz] = P.biedplek(j, volgorde.length, FAC.b, FAC.h);
-      zicht.families[wie]!.biedingen.filter((b) => b.factie === id).forEach((b, k) => stukken.push({ id: `bod:${id}:${wie}:${k}`, soort: "munt", waarde: b.munt, x: maat.x - FAC.b / 2 + bx, z: maat.z - FAC.h / 2 + bz - k * 1.5, y: 2.2 + k * 1.9, maat: 0.92 }));
+      const [bx, bz] = P.biedplek(j, volgorde.length, BOD.b, BOD.h);
+      zicht.families[wie]!.biedingen.filter((b) => b.factie === id).forEach((b, k) => stukken.push({ id: `bod:${id}:${wie}:${k}`, soort: "munt", waarde: b.munt ?? "?", x: bodvak.x - BOD.b / 2 + bx, z: bodvak.z - BOD.h / 2 + bz - k * 1.5, y: 0.4 + k * 1.9, maat: 0.92 }));
+    });
+    // Liggen de biedingen open, dan staat op de tegel wie er 1e, 2e en 3e is (§7).
+    if (zicht.biedingenOpen) plaatsen(bieders(tafel, id)).forEach((wie, j) => {
+      const plek = factiezones(id)[`plek:${j + 1}`];
+      if (wie && plek && HUIS[wie]) stukken.push({ id: `op:${id}:plek${j}`, ...huisfiche(wie), x: maat.x + (plek.x + plek.b / 2 - 0.5) * FAC.b, z: maat.z + (plek.y + plek.h / 2 - 0.5) * FAC.h, y: 2.2 });
     });
   });
 
@@ -521,12 +535,12 @@ function Koloniedeel() {
       });
       // Het fiche van wie de tegel bouwde, en op elk gebruikt onderdeel een pion of fiche.
       const koper = zicht.tegels.find((q) => q.id === id)?.koper;
-      if (koper) stukken.push({ id: `op:${id}:koper`, ...huisfiche(koper), x: p.x + (BOUWPLEK.x - 0.5) * TEGEL.b, z: p.z + (BOUWPLEK.y - 0.5) * TEGEL.h, y: hoog, maat: 0.72 });
+      if (koper) stukken.push({ id: `op:${id}:koper`, ...huisfiche(koper), x: p.x + (BOUWPLEK.x - 0.5) * TEGEL.b, z: p.z + (BOUWPLEK.y - 0.5) * TEGEL.h, y: hoog });
       for (const deel of ["", ":upgrade", ":engine"] as const) (zicht.bezet[id + deel] ?? []).forEach((wie, k) => {
         const q = rondje(id, deel);
         const plek = { id: `op:${id}:${deel}${k}`, x: p.x + (q.x - 0.5 - k * 0.14) * TEGEL.b, z: p.z + (q.y - 0.5) * TEGEL.h, y: hoog };
         const pion = deel === ":upgrade" || (deel === "" && (t.activering?.P ?? 0) > 0);
-        stukken.push(pion ? { ...plek, soort: "pion", kleur: HUIS[wie]!.kleur, maat: 0.95 } : { ...plek, ...huisfiche(wie), maat: 0.72 });
+        stukken.push(pion ? { ...plek, soort: "pion", kleur: HUIS[wie]!.kleur, maat: 0.95 } : { ...plek, ...huisfiche(wie) });
       });
     });
     const spelers = volgorde.length;
@@ -555,7 +569,7 @@ const KLAARPLEK = { x: -47, z: 200, b: 284.6, h: 46 };
 /** Waar de vloten op een vakje staan: naast elkaar, en kleiner als het er veel zijn. */
 const vlootplek = (i: number, n: number) => ({ dx: (i - (n - 1) / 2) * Math.min(38, 78 / n) + (n === 1 ? 4 : 0), maat: n > 2 ? 0.7 : n === 2 ? 0.98 : 1.3 });
 
-function Griddeel({ klik, isDoel, kanHier: kanVak, gekozenVak, gekozen, kanVliegen, klikVloot, naarBasis }: Gridbeeld) {
+function Griddeel({ klik, isDoel, kanHier: kanVak, gekozenVak, gekozen, kanVliegen, klikVloot }: Gridbeeld) {
   const blad = useBlad();
   const { zicht, open, spel } = blad;
   const { toneel, licht } = useTafel();
@@ -598,10 +612,9 @@ function Griddeel({ klik, isDoel, kanHier: kanVak, gekozenVak, gekozen, kanVlieg
         }}
         onPointerUp={(e) => {
           if (!sleep.current?.bezig) return;
-          const op = document.elementsFromPoint(e.clientX, e.clientY).map((el) => el.getAttribute("data-onderdeel") ?? "").find((o) => o.startsWith("vak:") || o === "SCHERM-basis");
+          const op = document.elementsFromPoint(e.clientX, e.clientY).map((el) => el.getAttribute("data-onderdeel") ?? "").find((o) => o.startsWith("vak:"));
           toneel.loslaten();
-          if (op === "SCHERM-basis") naarBasis?.();
-          else if (op && isDoel(Number(op.slice(4)))) klik(Number(op.slice(4)));
+          if (op && isDoel(Number(op.slice(4)))) klik(Number(op.slice(4)));
         }}
         onPointerCancel={() => { sleep.current = null; toneel.loslaten(); }}
       >
@@ -621,7 +634,7 @@ function Griddeel({ klik, isDoel, kanHier: kanVak, gekozenVak, gekozen, kanVlieg
     else if (gloed) platen.push({ id: `leeg:${vak}`, ...p, b: 90.6, h: 58.6, d: 0.3, gloed, beeld: P.leegvak("", 90.6, 58.6, "#a8bdd888") });
     vlakken.push(<Vlak key={id} bord="grid" id={id} wijst={kaart ? id : null} til={kaart} maat={{ ...p, b: 90.6, h: 58.6, y: 1.1 }} titel={hemel?.naam ?? "Nog niet ontdekt"} onClick={() => klik(vak)}><Merk plek={id} /></Vlak>);
     const fiches = [...(bezetter ? [bezetter] : []), ...ingenomen.filter((f) => f !== bezetter)];
-    fiches.forEach((wie, i) => stukken.push({ id: `fiche:${vak}:${wie}`, ...huisfiche(wie), x: p.x - 36 + i * 9, z: p.z + 20, y: 1.1, maat: i === 0 && bezetter ? 1.05 : 0.6 }));
+    fiches.forEach((wie, i) => stukken.push({ id: `fiche:${vak}:${wie}`, ...huisfiche(wie), x: p.x - 36 + i * 9, z: p.z + 20, y: 1.1, dof: wie !== bezetter }));
     if (werk && bezetter) platen.push({ id: `werk:${vak}`, x: p.x + 36, z: p.z + 20, b: 13, h: 13, d: 3, y: 1.1, rand: "goud", beeld: P.schild(HUIS[bezetter]!.kleur, HUIS[bezetter]!.symbool) });
   });
   // Vloten na de vakjes, zodat hun klikvlak erboven ligt.
@@ -634,7 +647,7 @@ function Griddeel({ klik, isDoel, kanHier: kanVak, gekozenVak, gekozen, kanVlieg
     if (los) { const { dx, maat } = vlootplek(hier.length, hoeveel); stukken.push({ id: "vloot:concept", soort: "vloot", kleur: HUIS[spel.kijker]!.kleur, x: p.x + dx, z: p.z + 3, y: 1.1, maat, gloed: "gekozen", schepen: [{ t: scheepsvorm(nieuw.aanval, nieuw.verdediging) }] }); }
   });
 
-  // Rechts van het grid: de stapels van laag 2 en 3, en de basis naast de Dokring.
+  // Rechts van het grid: de stapels van laag 2 en 3.
   for (const laag of [2, 3] as const) {
     const vakken = zicht.grid.map((_, v) => v).filter((v) => laagVan(v) === laag);
     const z = vakken.reduce((a, v) => a + celplek(v).z, 0) / vakken.length;
@@ -642,18 +655,16 @@ function Griddeel({ klik, isDoel, kanHier: kanVak, gekozenVak, gekozen, kanVlieg
     platen.push({ id, x: ZIJ, z, b: 68, h: 44, d: 1 + zicht.laagdecks[laag] * 0.5, beeld: P.achterkant(`Laag ${laag}`, `${zicht.laagdecks[laag]} kaarten`, 68, 44), ...licht(id) });
     vlakken.push(<Vlak key={id} bord="grid" id={id} wijst={null} maat={{ x: ZIJ, z, b: 68, h: 44, y: 1 + zicht.laagdecks[laag] * 0.5 }} titel={`Stapel van laag ${laag}`} onClick={() => open(id)} />);
   }
-  // Onder de Dokring: eerst de vloten die nog in hun basis liggen, dan alles wat je nog moet neerleggen.
-  const basis = zicht.vloten.filter((v) => v.vak === null && v.schepen.length > 0);
+  // Onder de Dokring: alles wat je nog moet neerleggen.
   const klaar = klaarstukken(blad);
   const kp = KLAARPLEK;
-  platen.push({ id: "basis", ...kp, d: 0.4, beeld: P.leegvak("", kp.b, kp.h, "#f6cf7a66"), gloed: naarBasis ? "doel" : undefined });
-  vlakken.push(<Vlak key="basis" bord="grid" id="SCHERM-basis" wijst={null} maat={kp} titel={naarBasis ? "Terug naar de basis" : "Hier ligt wat nog op het grid moet"} onClick={() => naarBasis?.()} />);
-  const ruimte = Math.min(56, (kp.b - 12) / (basis.length + klaar.length));
+  platen.push({ id: "klaarplek", ...kp, d: 0.4, beeld: P.leegvak("", kp.b, kp.h, "#f6cf7a66") });
+  vlakken.push(<Vlak key="klaarplek" bord="grid" id="SCHERM-klaarplek" wijst={null} maat={kp} titel="Hier ligt wat nog op het grid moet" onClick={() => {}} />);
+  const ruimte = Math.min(56, (kp.b - 12) / Math.max(1, klaar.length));
   const klaarplek = (i: number) => kp.x - kp.b / 2 + 6 + ruimte * (i + 0.5);
   const klein = Math.min(1, ruimte / 40);
-  basis.forEach((v, i) => zetVloot(v, klaarplek(i), kp.z, klein));
   klaar.forEach(({ sleutel, vorm, titel, hand, weg }, i) => {
-    const x = klaarplek(basis.length + i);
+    const x = klaarplek(i);
     const maat = (vorm.soort === "techfiche" ? 1.9 : vorm.soort === "vloot" && vorm.schepen.length > 1 ? 1 : 1.35) * klein;
     if (!weg) stukken.push({ id: `klaar:${sleutel}`, ...vorm, x, z: kp.z, y: 1.1, maat, gloed: hand ? "kan" : undefined });
     const d = Math.min(ruimte, 40);
@@ -710,8 +721,8 @@ export function Gridhuizen() {
       {volgorde.map((id) => (
         <button key={id} data-onderdeel={`familie:${id}`} className={`gridhuis kader ${id === spel.kijker ? "eigen" : ""} ${id === spel.actief ? "aan-zet" : ""}`} style={kleur(HUIS[id]!.kleur)} aria-label={`${huis(inhoud, id)}: Reach ${reach(tafel, id)}, snelheid ${snelheid(id)}`} onMouseEnter={() => wijs(id)} onFocus={() => wijs(id)} onClick={() => open(`familie:${id}`)}>
           <i className="zegel"><Icoon naam={HUIS[id]!.symbool} maat={15} /></i>
-          <span title="Reach"><Icoon naam="kompas" maat={13} />{reach(tafel, id)}</span>
-          <span title="Snelheid"><Icoon naam="komeet" maat={13} />{snelheid(id)}</span>
+          <span data-symbool="reach"><Icoon naam="reach" maat={13} />{reach(tafel, id)}</span>
+          <span data-symbool="snelheid"><Icoon naam="snelheid" maat={13} />{snelheid(id)}</span>
         </button>
       ))}
       {wie && <Gridblad id={wie} zicht={zicht} reikt={reach(tafel, wie)} snel={snelheid(wie)} limiet={vlootlimiet(tafel, wie)} />}

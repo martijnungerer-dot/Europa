@@ -92,7 +92,7 @@ Politici — Senator Voran; nog vijf ontwerpen staan verderop. GEWIJZIGD (22-12-
 | **Wapeningenieur Baas** | 9 | T ≥ 2 | Plaats gratis 1 L2-technologiefiche op een schip zonder tech | 3 → je volgende aankoop op een tegel kost 4 geld minder |
 | **Admiraal Thessaly** | 7 | D ≥ 2 | Deze generatie, 1× per ronde: +2 aanval voor één vloot met 3 schepen, in één gevechtsronde. | 3 → één van je vloten heeft deze generatie +1 snelheid |
 | **Kolonel Reyk** | 5 | — | 1×: +2 aanval voor één schip in één gevechtsronde. | 2 → niets |
-| **Veteraan Kade** | 7 | — | 1×, tijdens een gevecht, vóór het verdelen van de schade: verplaats één van je schepen van de grid naar de basis. | 3 → één van je vloten heeft deze generatie +1 snelheid |
+| **Veteraan Kade** | 7 | — | 1×, tijdens een gevecht, vóór het verdelen van de schade: verplaats één van je schepen van de grid naar de Dokring. | 3 → één van je vloten heeft deze generatie +1 snelheid |
 
 **Politici — vervolg (vastgesteld 6-7-2026)**
 
@@ -139,7 +139,7 @@ Noodschild en Richtlaser zijn niet te koop. Ze volgen de regels voor technologie
 
 **Consul Baret en Magistraat Corwin.** TOEGEVOEGD (2-1-2027, Martijn via de keuzepagina) — Baret mag ook een factie kiezen waar je niet op bood. Is er geen wet om opnieuw over te stemmen, dan geeft Corwin alleen de +2 stemkracht.
 
-Veteraan Kade (besloten 27-12-2026): je haalt het schip weg vóór stap 4 van de gevechtsronde (§11), dus vóór het verdelen van de schade. Het moet een schip uit dit gevecht zijn, en zijn aanval telt deze ronde nog mee (besloten 28-12-2026). Schade die al op het schip lag, blijft liggen. De Zwarte Kaper en Kolonel Reyk hebben hetzelfde effect; hun prijs verschilt (8 en 5).
+Veteraan Kade (besloten 27-12-2026): je haalt het schip weg vóór stap 4 van de gevechtsronde (§11), dus vóór het verdelen van de schade. Het moet een schip uit dit gevecht zijn, en zijn aanval telt deze ronde nog mee (besloten 28-12-2026). Schade die al op het schip lag, blijft liggen tot het herstelt. Het schip gaat naar een vakje in de Dokring naar keuze, ook als je daarmee boven je vlootlimiet komt (GEWIJZIGD 2-1-2027, was: naar de basis; het tweede deel is een uitwerking van Claude). De Zwarte Kaper en Kolonel Reyk hebben hetzelfde effect; hun prijs verschilt (8 en 5).
 
 **De cast: wat gebeurt er als niemand hen koopt**
 
