@@ -1,5 +1,6 @@
 import type { MogelijkeZet } from "../../../motor/src/index.ts";
 import type { Werfkeus } from "./Werf.tsx";
+import factievakken from "../../../../ontwerp/digitaal-bord/kaartstijl/factietegels/zones.json" with { type: "json" };
 
 /**
  * De vakjes op de goedgekeurde kaarten die knoppen zijn, als deel van de breedte en hoogte van het beeld.
@@ -14,6 +15,8 @@ export interface Zone {
   hoort(z: MogelijkeZet): boolean;
   werf?: Werfkeus;
 }
+/** De vakken op de factietegels, uit hetzelfde bestand als de tegels zelf: een plaats ("1"), een beloning ("2:direct") of een rondje ("plek:1"). */
+export const factiezones = (id: string): Record<string, { x: number; y: number; b: number; h: number }> => (factievakken as Record<string, Record<string, { x: number; y: number; b: number; h: number }>>)[id] ?? {};
 const L = 0.18;
 /** Van elke tegel: de onderdelen van boven naar beneden, waar het ene ophoudt en het andere begint, en de hoogte van het rondje. */
 type Deel = "actie" | "upgrade" | "fiche" | "engine";
@@ -73,7 +76,7 @@ export function zonesVan(id: string): Zone[] {
   if (id === "IN-scheepswerf-l1") {
     const werf = (sleutel: Werfkeus, x: number, y: number, b: number, h: number): Zone => ({ sleutel, x, y, b, h, werf: sleutel, hoort: ({ zet }) => zet.soort === "scheepswerf" && !zet.werkplaats });
     return [
-      werf("2-1", 0.17, 0.475, 0.105, 0.1), werf("1-2", 0.28, 0.475, 0.23, 0.1), werf("2-2", 0.17, 0.58, 0.34, 0.095), werf("werk", 0.17, 0.68, 0.64, 0.155), werf("terug", 0.17, 0.84, 0.64, 0.14),
+      werf("2-1", 0.17, 0.475, 0.105, 0.1), werf("1-2", 0.28, 0.475, 0.23, 0.1), werf("2-2", 0.17, 0.58, 0.34, 0.095), werf("werk", 0.17, 0.68, 0.64, 0.155),
       { sleutel: "bouw", x: 0.01, y: 0.44, b: 0.145, h: 0.35, hoort: opSoort(...TEGELZELF) },
     ];
   }

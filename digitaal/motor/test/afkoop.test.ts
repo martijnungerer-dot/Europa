@@ -36,7 +36,7 @@ test("§14 afkopen: 4 geld korting op je volgende aankoop, ook op de Scheepswerf
   assert.equal(f(upgrade).tegelkorting, 4, "een aankoop zonder geld verbruikt de korting niet");
   const pomp = doe(s, { soort: "p-tegel", speler: ORSINI, tegel: "IN-pompstation-l1" });
   assert.equal(f(pomp).tegelkorting, 4);
-  const werf = doe(s, { soort: "scheepswerf", speler: ORSINI, vloot: "nieuw", vak: 0, koop: ["2-2", "2-1"], terug: [] });
+  const werf = doe(s, { soort: "scheepswerf", speler: ORSINI, vloot: "nieuw", vak: 0, koop: ["2-2", "2-1"] });
   assert.deepEqual([f(s).geld - f(werf).geld, f(werf).tegelkorting], [2, 0]);
   f(s).geld = 0;
   assert.equal(reden(s, FICHE), null, "4 geld min 4");
@@ -60,8 +60,8 @@ test("§14 afkopen: +1 snelheid voor één vloot, ook na samenvoegen en niet voo
   const samen = doe(s, { soort: "beweeg", speler: ORSINI, vloot: twee, doel: 0, bij: een });
   assert.equal(snel(samen, twee), 2, "de nieuwe vloot houdt de bonus");
   s.vloten = s.vloten.filter((v) => v.id !== twee);
-  const los = doe(s, { soort: "beweeg", speler: ORSINI, vloot: een, doel: "basis", route: [{ vak: 0, mee: [mee!.id] }] });
-  assert.deepEqual(los.vloten.map((v) => [v.vak, vlootsnelheid(new Tafel(los, inhoud), v)]).sort(), [[0, 1], [null, 2]].sort());
+  const los = doe(s, { soort: "beweeg", speler: ORSINI, vloot: een, doel: 1, route: [{ vak: 0, mee: [mee!.id] }] });
+  assert.deepEqual(los.vloten.map((v) => [v.vak, vlootsnelheid(new Tafel(los, inhoud), v)]).sort(), [[0, 1], [1, 2]].sort());
   assert.equal(af("OK-veteraan-kade").vraag, null, "zonder vloot gebeurt er niets");
 });
 

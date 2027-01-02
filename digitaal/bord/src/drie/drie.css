@@ -53,7 +53,7 @@ body:has(.begin3d) #root { min-width: 0; min-height: 0; }
 .wetgekozen { position: absolute; top: 62%; width: 29.6%; height: 32.5%; border: 3px solid #f6cf7a; border-radius: 6px; box-shadow: 0 0 18px rgba(246, 207, 122, .6); pointer-events: none; }
 .kaartzicht > .speelkaart { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; box-shadow: none; } .kaartzicht > .speelkaart:hover { filter: none; } .kaartzicht .kaartvak.vakje { position: static; border-radius: 0; }
 .kaartzicht > .factiegroot { width: 100%; height: 100%; aspect-ratio: auto; } .kaartzicht > .factiegroot .plaatsen { padding-bottom: 62px; font-size: 14px; line-height: 18px; }
-.biedmunten { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; gap: 10px; z-index: 2; } .vakje.rondvak { position: static; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; } .rondvak .munt { width: 38px; height: 38px; border-radius: 50%; font-size: 19px; } .rondvak.nee { opacity: .3; }
+.biedmunten { position: absolute; left: 36%; right: 2.5%; top: 12%; display: flex; justify-content: flex-end; gap: 10px; z-index: 2; } .vakje.rondvak { position: static; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; } .rondvak .munt { width: 38px; height: 38px; border-radius: 50%; font-size: 19px; } .rondvak.nee { opacity: .3; }
 
 .zweefkaart { position: absolute; z-index: 8; pointer-events: none; animation: groei .18s cubic-bezier(.2, .8, .3, 1) both; } @keyframes groei { from { transform: translate(var(--vx), var(--vy)) scale(var(--vs)); opacity: .5; } }
 .voorbeeld { position: absolute; z-index: 8; visibility: hidden; pointer-events: none; }
@@ -89,7 +89,6 @@ body:has(.begin3d) #root { min-width: 0; min-height: 0; }
 .drie .links.breed .tab.familie .zegel { width: 24px; height: 24px; padding: 2px; } .gridhuis > .zegel { width: 42px; height: 42px; padding: 3px; }
 
 /* Het familiebord op het beginscherm: hetzelfde bord als in het spel, met de startbonus en de actie erbij. */
-.balk.startbord { box-sizing: border-box; width: min(1240px, 100%); margin: 26px 0 0; border-color: var(--k); } .startbord .huisactie { flex: 1; min-width: 0; border: 0; padding: 8px 20px; text-align: left; } .startbord h3 { margin: 0; font: 700 15px/19px "Barlow Semi Condensed", sans-serif; color: #f6cf7a; } .startbord .huisactie p { margin: 0 0 8px; font: 500 16px/21px Barlow, sans-serif; } .startbord .huisactie p:last-child { margin: 0; }
 .familiebord.getoond { transform: rotateX(12deg) translateY(-6px); filter: brightness(.9); } .familiebord.getoond.gekozen { filter: none; }
 
 /* Het beginscherm: de familieborden liggen klaar op de donkere tafel. */

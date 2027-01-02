@@ -99,14 +99,14 @@ test("Kapitein Voss: alleen de eerstvolgende gridactie vervalt", () => {
 });
 
 test("Smokkelaarsloods: +1 snelheid in de volgende gridactie, ook als die geen beweging is", () => {
-  const s = valt("OK-smokkelaarsloods", (x) => vloot(x, ORSINI, null, "2-1"));
+  const s = valt("OK-smokkelaarsloods", (x) => vloot(x, ORSINI, 0, "2-1"));
   s.beurt!.speler = ORSINI;
   sporen(s, ORSINI, 3, 2);
   const id = s.vloten[0]!.id;
   assert.equal(van(ga(s, id, vak(2, 1)), id)!.vak, vak(2, 1));
   let na = doe(s, railgun);
   assert.equal(f(na).bezoek[0]!.wacht, true);
-  na = ga(na, id, 0);
+  na = ga(na, id, 1);
   assert.equal(f(na).bezoek[0]!.wacht, false);
 });
 
@@ -179,7 +179,7 @@ test("Hoofd Onderhoud: alle schade van één vloot weg, of 2 geld als er geen sc
 
 test("Squadron Leader Vray: 2 schade op een schip naar keuze, dat kan sneuvelen; zonder schip gebeurt er niets", () => {
   assert.equal(f(valt("OK-squadron-leader-vray")).geld, 50);
-  const s = valt("OK-squadron-leader-vray", (x) => vloot(x, ORSINI, 0, "2-2", "1-3"));
+  const s = valt("OK-squadron-leader-vray", (x) => (leg(x, vak(2, 1), "H2-02"), vloot(x, ORSINI, vak(2, 1), "2-2", "1-3")));
   const [zwak, sterk] = s.vloten[0]!.schepen;
   assert.deepEqual(antwoord(s, zwak!.id).vloten[0]!.schepen.map((x) => x.id), [sterk!.id]);
   const na = antwoord(s, sterk!.id);
@@ -439,8 +439,8 @@ test("Admiraal Thessaly: +2 aanval voor één vloot met 3 schepen in één gevec
   const kaart = { inzet: "OK-admiraal-thessaly" };
   const som = (x: Staat) => Object.values((x.vraag!.opties[0] as { schade: Record<string, number> }).schade).reduce((p, q) => p + q, 0);
   let s = begin(["2-9", "2-9", "2-9"]);
-  assert.deepEqual([s.vraag!.soort, s.vraag!.opties], ["gevechtsinzet", ["klaar", kaart]]);
-  assert.equal(som(antwoord(s, "klaar")), 6);
+  assert.deepEqual([s.vraag!.soort, s.vraag!.opties], ["kaartmoment", ["pas", kaart]]);
+  assert.equal(som(antwoord(s, "pas")), 6);
   s = antwoord(s, kaart);
   assert.deepEqual([som(s), f(s).getapt], [8, ["OK-admiraal-thessaly"]]);
   const vechtDoor = (x: Staat) => antwoord(x, x.vraag!.opties.includes("doorvechten") ? "doorvechten" : x.vraag!.opties[0]!);
@@ -448,7 +448,7 @@ test("Admiraal Thessaly: +2 aanval voor één vloot met 3 schepen in één gevec
   assert.equal(som(s), 6, "in de tweede gevechtsronde telt ze niet meer");
   s = beantwoord(s);
   assert.deepEqual(f(verder(s)).getapt, [], "de volgende ronde weer");
-  assert.notEqual(begin(["2-9", "2-9"]).vraag!.soort, "gevechtsinzet", "met 2 schepen kan het niet");
+  assert.notEqual(begin(["2-9", "2-9"]).vraag!.soort, "kaartmoment", "met 2 schepen kan het niet");
 });
 
 test("Onyx reserveert, Dietz geeft hooguit 2 op hetzelfde spoor, Handelsraad-lid geeft een tweede ruilactie", () => {
@@ -507,7 +507,7 @@ test("kopen op een tegel telt ook als activatie: Chef-Werktuigbouw één keer en
 test("Smokkelaarsloods: ook de Scheepswerf is een gridactie en verbruikt de snelheid", () => {
   let s = valt("OK-smokkelaarsloods");
   s.beurt!.speler = ORSINI;
-  s = doe(s, { soort: "scheepswerf", speler: ORSINI, vloot: "nieuw", vak: 0, koop: ["2-1"], terug: [] });
+  s = doe(s, { soort: "scheepswerf", speler: ORSINI, vloot: "nieuw", vak: 0, koop: ["2-1"] });
   assert.equal(f(s).bezoek[0]!.wacht, false);
 });
 
@@ -552,9 +552,9 @@ test("elk effect telt alleen voor zijn eigen moment", () => {
   s = doe(s, { soort: "bied", speler: ORSINI, factie: "FA-denktank", munt: 3, open: true });
   assert.equal(s.incentives.length, 1);
   // Met RCS Stuwers beweeg je ook in een gridactie.
-  s = valt("OK-smokkelaarsloods", (x) => (schipVan(x, vloot(x, ORSINI, null, "2-1")).fiche = "IN-engineering-bay-l1:fiche"));
+  s = valt("OK-smokkelaarsloods", (x) => (schipVan(x, vloot(x, ORSINI, 0, "2-1")).fiche = "IN-engineering-bay-l1:fiche"));
   s.beurt!.speler = ORSINI;
-  s = doe(s, { soort: "beweeg", speler: ORSINI, vloot: s.vloten[0]!.id, doel: 0, fiches: [schipVan(s, s.vloten[0]!.id).id] });
+  s = doe(s, { soort: "beweeg", speler: ORSINI, vloot: s.vloten[0]!.id, doel: 1, fiches: [schipVan(s, s.vloten[0]!.id).id] });
   assert.equal(f(s).bezoek[0]!.wacht, false);
 });
 

@@ -16,7 +16,9 @@ Verkleinde art voor het speelbare bord in `digitaal/bord/`. Martijn koos op 28-1
 | `factietegels/` | De vijf factietegels (88 x 63 mm) met tekst en de factiekleur, gekozen door Martijn op 2-1-2027, en `zones.json` met de plaats van elk vak (deel van breedte en hoogte; sleutels zoals in de regelmotor) |
 | `borden/` | Voorstel: vijf familieborden (A5), het generatieschip en Publieke Werken met art en regels in één beeld, en `zones-borden.json` |
 | `tegels-maken/` | `maak.py` maakt de factietegels (inhoud uit §7 staat in `F`), `borden.py` de borden |
-| `zegels/` | De glimmende tokens van de kaarten: geld, materiaal, populatie en de vier sporen |
+| `zegels/` | De glimmende tokens van de kaarten (middelen en sporen), en de metalen logo's van de huizen, de verdedigingswerken, aanval en verdediging voor het gevechtsscherm |
+| `hemelart/` | De hemellichamen zonder kaart eromheen, voor het gevechtsscherm |
+| `symbolen.json`, `symbolen/` | Waar elk symbool staat op elke kaart en tegel, en de scripts die dat zoeken. Verandert een kaartbeeld, draai ze dan opnieuw voor dat beeld |
 | `achtergronden/` | Europa van boven voor de kolonie, en Europa met Jupiter voor het grid |
 
 De bestandsnaam is het ID uit `data/`; huizen hebben hun naam. Mist er een beeld, dan toont het bord een kleurverloop. `kaartbeelden.py` zet de hele kaarten klaar vanaf de goedgekeurde bestanden. `verklein.py` maakt de beelden uit de grote originelen; de achtergronden zijn schermbeelden uit Flow van 1280 bij 720.

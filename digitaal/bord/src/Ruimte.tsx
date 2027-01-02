@@ -13,7 +13,7 @@ const RIJEN = [5, 4, 3, 2, 1, 0];
 
 /** Waar een reis kan eindigen, met de zet die dat doet. */
 interface Einde {
-  doel: number | "basis";
+  doel: number;
   zet: Zet;
 }
 
@@ -32,13 +32,11 @@ export interface Gridbeeld {
   klik(vak: number): void;
   isDoel(vak: number): boolean;
   kanHier(vak: number): boolean;
-  gekozenVak: number | "basis" | null;
+  gekozenVak: number | null;
   /** De vloot die je nu laat vliegen. */
   gekozen: string | null;
   kanVliegen(vloot: Vloot): boolean;
   klikVloot(vloot: Vloot): void;
-  /** Je vloot of je keuze kan naar de basis. */
-  naarBasis: (() => void) | null;
 }
 
 export function Ruimte({ gekozen: aangeklikt, kiesVloot, Beeld }: { gekozen: string | null; kiesVloot(id: string | null): void; Beeld?: ComponentType<Gridbeeld> }) {
@@ -62,7 +60,7 @@ export function Ruimte({ gekozen: aangeklikt, kiesVloot, Beeld }: { gekozen: str
   const reden = reis && bezwaar(inhoud, spel.staat, reis);
   const stops = reis ? tussenstops(inhoud, spel.staat, reis) : [];
   const stopkeuze = stopt && stops.length > 0;
-  const doelen = new Set<number | "basis">(stopkeuze ? stops : bewegingen.map((z) => z.doel));
+  const doelen = new Set<number>(stopkeuze ? stops : bewegingen.map((z) => z.doel));
   const verander = (nieuw: Reis | null) => {
     zetReis(nieuw);
     zetStopt(false);
@@ -75,7 +73,7 @@ export function Ruimte({ gekozen: aangeklikt, kiesVloot, Beeld }: { gekozen: str
   const opties = spel.bedekt ? [] : (zicht.vraag?.opties ?? []);
   const vakopties = new Set(opties.flatMap((o) => (typeof o === "object" && Object.keys(o).length === 1 && "vak" in o ? [o.vak] : [])));
   const concept = spel.concept?.soort === "antwoord" && typeof spel.concept.keuze === "object" ? spel.concept.keuze : null;
-  const gekozenVak = !concept ? null : "vak" in concept ? concept.vak : "doel" in concept ? concept.doel : null;
+  const gekozenVak = !concept ? null : "vak" in concept ? concept.vak ?? null : "doel" in concept && typeof concept.doel === "number" ? concept.doel : null;
 
   const laneOpen = (vak: number, r: keyof typeof EINDE) => {
     const { kaart, gedraaid } = zicht.grid[vak]!;
@@ -86,8 +84,8 @@ export function Ruimte({ gekozen: aangeklikt, kiesVloot, Beeld }: { gekozen: str
     if (zet.soort === "antwoord") antwoord(zet.keuze);
     else doe(zet);
   };
-  const naar = (doel: number | "basis") => {
-    if (stopkeuze) return verander(stop(reis!, doel as number));
+  const naar = (doel: number) => {
+    if (stopkeuze) return verander(stop(reis!, doel));
     const zet = bewegingen.filter((z) => z.doel === doel);
     if (zet.length > 1) return zetKeuzes(zet);
     voer(zet[0]!.zet);
@@ -150,7 +148,7 @@ export function Ruimte({ gekozen: aangeklikt, kiesVloot, Beeld }: { gekozen: str
           </span>
         )}
         <span className="rand">{ingenomen.filter((f) => f !== bezetter).map((f) => <i key={f} className="stip" style={{ background: HUIS[f]!.kleur }} title={`${huis(inhoud, f)} kreeg hier de VP al; telt niet als bezet`} />)}
-          {werk && <i className="werkmarker" style={{ background: HUIS[bezetter!]!.kleur }} title={`Verdedigingswerk van ${huis(inhoud, bezetter)}: ${schipkort(werk)}${werk.schade > 0 ? `, ${werk.schade} schade` : ""}`}><Icoon naam="schild" maat={10} /></i>}
+          {werk && <i className="werkmarker" style={{ background: HUIS[bezetter!]!.kleur }} title={`Verdedigingswerk van ${huis(inhoud, bezetter)}: ${schipkort(werk)}${werk.schade > 0 ? `, ${werk.schade} schade` : ""}`}><Icoon naam="schild" maat={10} symbool="verdediging" /></i>}
         </span>
         <Merk plek={`vak:${vak}`} />
         <span className="vloten">{zicht.vloten.filter((v) => v.vak === vak).map(fiche)}</span>
@@ -158,9 +156,6 @@ export function Ruimte({ gekozen: aangeklikt, kiesVloot, Beeld }: { gekozen: str
     );
   };
 
-  const basis = zicht.vloten.filter((v) => v.vak === null && v.schepen.length > 0);
-  const naarBasis = doelen.has("basis") || (opties.includes("basis") && !door);
-  const klikBasis = () => (doelen.has("basis") ? naar("basis") : opties.includes("basis") && antwoord("basis"));
   const balken = (
     <>
       {reis && keuzes.length > 0 && (
@@ -196,7 +191,7 @@ export function Ruimte({ gekozen: aangeklikt, kiesVloot, Beeld }: { gekozen: str
     return (
       <>
         {balken}
-        <Beeld klik={klik} isDoel={isDoel} kanHier={(vak) => werkhier.has(vak) || activeerbaar.has(vak)} gekozenVak={typeof gekozenVak === "number" ? gekozenVak : gekozenVak === "basis" ? "basis" : null} gekozen={gekozen} kanVliegen={kanVliegen} klikVloot={klikVloot} naarBasis={naarBasis ? klikBasis : null} />
+        <Beeld klik={klik} isDoel={isDoel} kanHier={(vak) => werkhier.has(vak) || activeerbaar.has(vak)} gekozenVak={gekozenVak} gekozen={gekozen} kanVliegen={kanVliegen} klikVloot={klikVloot} />
       </>
     );
   }
@@ -218,11 +213,6 @@ export function Ruimte({ gekozen: aangeklikt, kiesVloot, Beeld }: { gekozen: str
                   <small>Laag {laag}</small>
                   <i>{laag === 3 ? "✦" : "◈"}</i>
                   <span><b>Deck</b><small>{zicht.laagdecks[laag as 2 | 3]} kaarten</small></span>
-                </button>
-              ) : basis.length > 0 || naarBasis ? (
-                <button className={`deck ${naarBasis ? "doel" : ""}`} onClick={klikBasis}>
-                  <small>Basis</small>
-                  <span className="vloten">{basis.map(fiche)}</span>
                 </button>
               ) : <span className="vast">Dokring ligt vast bij start</span>}
             </div>

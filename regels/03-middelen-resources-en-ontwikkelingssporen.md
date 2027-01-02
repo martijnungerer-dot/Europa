@@ -11,6 +11,8 @@ G, T, D en I zijn permanente ontwikkelingssporen. P wordt apart bijgehouden als 
 | **Deep Space (D)**  | Alleen spoor                  | D1–D10: samen met T de Reach (T3 + D2, T6 + D4) en samen met I het aantal vloten (I3 + D2, I6 + D4, I8 + D7, I10 + D10). Overige stappen zijn stil (§11). GEWIJZIGD (2-11-2026). |
 | **Materialen**      | Alleen resource               | Bouwstof zonder spoor; onderdeel van kostenstructuren.                                                                                                                    |
 
+**Je voorraad is geheim.** TOEGEVOEGD (2-1-2027, Martijn via chat en keuzekaart). Je geld, materialen, losse invloed en legitimiteit zijn altijd verborgen voor de anderen. Je beschikbare populatie, je Incentives (hoeveel en welke je nog hebt), je sporen, je VP, je tegels en je personages zijn open. Wat je ergens openlijk betaalt of krijgt, mag iedereen zien; alleen een blind bod niet (§6). Vraagt een regel wie het meeste of het minste heeft, dan zeg je alleen wie dat is, niet hoeveel. Na de eindtelling gaat alles open. (De laatste drie zinnen zijn een uitwerking van Claude.)
+
 **Conversietabel (basiswaarden)**
 
 | **Middel**  | **Geldwaarde** |

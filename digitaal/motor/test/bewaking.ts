@@ -36,14 +36,15 @@ function bewaakGrid(s: Staat): void {
   }
   for (const f of Object.values(s.families)) {
     const vloten = s.vloten.filter((v) => v.eigenaar === f.id && v.schepen.length > 0);
-    assert.ok(vloten.length <= 5);
-    const diep = vloten.filter((v) => v.vak !== null && v.vak >= 3).map((v) => v.vak);
+    // Tijdens een keuze kan er even een vloot te veel liggen; het vernietigen staat dan al klaar.
+    assert.ok(vloten.length <= 5 || s.vraag?.soort === "vloot-weg" || s.stappen.some((x) => x.doe === "vloot-weg"));
+    const diep = vloten.filter((v) => v.vak >= 3).map((v) => v.vak);
     assert.equal(new Set(diep).size, diep.length, "twee eigen vloten samen mag alleen in de Dokring");
   }
   if (s.gevecht) return;
   const onderweg = s.stappen.flatMap((x) => (["aankomst", "ontdek", "uitwijk", "doorbraak", "leg-kaart"].includes(x.doe) ? [(x as { vloot: string | null }).vloot] : []));
   for (const v of s.vloten) {
-    if (v.eigenaar && v.vak !== null && !onderweg.includes(v.id)) assert.ok(s.grid[v.vak]!.kaart, "er staat geen vloot op een leeg vakje");
+    if (v.eigenaar && !onderweg.includes(v.id)) assert.ok(s.grid[v.vak]!.kaart, "er staat geen vloot op een leeg vakje");
   }
   for (const eigenaar of s.beurtvolgorde) assert.ok(s.grid.filter((v) => v.werk && v.bezetter === eigenaar).length <= 2, "hooguit twee verdedigingswerken geplaatst");
   const hervat = s.stappen.some((x) => x.doe === "hervat");
@@ -61,7 +62,7 @@ function bewaakGrid(s: Staat): void {
 /** De regels van §9 en §10 die na elke zet moeten kloppen. */
 function bewaakTechniek(s: Staat): void {
   const n = s.beurtvolgorde.length;
-  const opSchepen = [...s.vloten.flatMap((v) => v.schepen), ...Object.values(s.families).flatMap((f) => f.werf)].flatMap((x) => x.fiche ?? []);
+  const opSchepen = s.vloten.flatMap((v) => v.schepen).flatMap((x) => x.fiche ?? []);
   const fiches = [...opSchepen, ...Object.values(s.families).flatMap((f) => f.fiches)];
   for (const t of inhoud.techniek.values()) {
     if (t.id === VERDEDIGINGSWERK) continue;

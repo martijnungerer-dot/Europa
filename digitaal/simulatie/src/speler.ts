@@ -55,7 +55,7 @@ export function vuistregel(motor: Motor): Beoordelaar {
       geld += INKOMEN[f.sporen.G]! * (rest + (bezig || over.has("inkomen") ? 1 : 0));
       geld += (f.sporen.T + f.sporen.D + 0.7 * f.sporen.I) * rest;
       geld += f.techniek.length * 3 * rest + (f.vasteP - 2) * 8 * rest;
-      geld += s.vloten.filter((v) => v.eigenaar === wie).reduce((n, v) => n + v.schepen.length * (rest > 0 ? 4 : 1) + (v.vak === null ? 0 : v.vak >= 9 ? 3 : v.vak >= 3 ? 2 : 1), 0);
+      geld += s.vloten.filter((v) => v.eigenaar === wie).reduce((n, v) => n + v.schepen.length * (rest > 0 ? 4 : 1) + (v.vak >= 9 ? 3 : v.vak >= 3 ? 2 : 1), 0);
       if (bezig || over.has("deep-space")) geld += g.geld;
       if (bezig || over.has("facties")) {
         const anderen = s.beurtvolgorde.filter((x) => x !== wie);

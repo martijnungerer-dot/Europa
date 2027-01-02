@@ -22,7 +22,7 @@ import { beurtvolgordeStap, onthulMissie } from "./opzet.ts";
 import { andereTegels, gebruikPTegel, isPTegel, voerTegelactie, weigerPTegel } from "./ptegels.ts";
 import type { Afhandeling, Keuze, Plekkeuze, Stap, StapVan, Tegelgebruik } from "./staat.ts";
 import { beschrijf, BORD, isLaatsteGeneratie, noemPotdeel, NOOIT_ONDER, RONDES, TOP, type Tafel } from "./tafel.ts";
-import { eigenSchepen, legFiche, som, voorraad, voorrang } from "./techniek.ts";
+import { dokschepen, eigenSchepen, legFiche, som, voorraad, voorrang } from "./techniek.ts";
 import { betaalWet, geldt, onderhoudDoorWetten, potkorting, tegelprijs, wetBijInkomen, wetBijMissie, WETSTAPPEN, wetVoorOnderhoud } from "./wetten.ts";
 
 const GILDE = "FA-technisch-gilde";
@@ -844,7 +844,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
     voer(tafel, { speler, level, fiche }) {
       const fiches = [...tafel.inhoud.techniek.values()]
         .filter((t) => t.soort === "fiche" && t.level === level && (!fiche || t.id === fiche) && t.werking && voorraad(tafel, t) > 0);
-      const schepen = eigenSchepen(tafel, speler).filter((x) => !x.fiche);
+      const schepen = dokschepen(tafel, speler).filter((x) => !x.fiche);
       if (fiches.length === 0) return tafel.meld("fiche", `Er is geen technologiefiche meer voor ${tafel.huis(speler)}`, speler);
       // Zonder schip gaat het fiche gesloten naar het familiebord (§10).
       const plekken = [...schepen.map((x) => x.id), null];

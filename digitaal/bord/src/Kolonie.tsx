@@ -30,7 +30,7 @@ export function Tegenstanders() {
           <button key={id} data-onderdeel={`familie:${id}`} className={`familie kader ${id === spel.actief ? "aan-zet" : ""}`} style={kleur(k)} onClick={() => open(`familie:${id}`)} title={`${huis(inhoud, id)}, plaats ${zicht.beurtvolgorde.indexOf(id) + 1} in de beurtvolgorde`}>
             <span className="art" style={achter(huisbeeld(huis(inhoud, id)))} /><span className="sluier" />
             <span className="familiekop"><i className="zegel"><Icoon naam={symbool} maat={11} /></i><b>{kort(id)}</b><em>{f.vp} VP</em></span>
-            <span className="familievoet"><span className="bezit"><i className="munt">{f.geld}</i><Teken naam="materiaal" maat={18} />{f.materialen}</span><Pionnen wie={id} P={f.P} vast={f.vasteP} /></span>
+            <span className="familievoet">{f.geld !== null && <span className="bezit"><i className="munt">{f.geld}</i><Teken naam="materiaal" maat={18} />{f.materialen}</span>}<Pionnen wie={id} P={f.P} vast={f.vasteP} /></span>
           </button>
         );
       })}
@@ -57,7 +57,7 @@ export function Kolonie() {
               <button key={kaart} data-onderdeel={tijdlijnplek(kaart)} className={`${i === 0 ? "nu" : ""} ${wet ? "wet" : ""}`} onClick={() => open(tijdlijnplek(kaart))} title={i === 0 ? `${naam}: ${wet ? "de tafel stemt" : ""} aan het einde van deze ronde` : naam}>
                 <span className="eventart" style={achter(kaart)} />
                 <span className="eventtekst">
-                  <span className="eventkop"><strong>{naam}</strong>{plaatser && <i className="stip" style={{ background: HUIS[plaatser]!.kleur }} title={`Geplaatst door ${huis(inhoud, plaatser)}`} />}<b title={wet ? "Wet: de tafel stemt" : "Geld naar de pot"}>{wet ? <Icoon naam="zuil" maat={12} /> : kortPotdeel(inhoud.events.get(kaart)!.waarde)}</b></span>
+                  <span className="eventkop"><strong>{naam}</strong>{plaatser && <i className="stip" style={{ background: HUIS[plaatser]!.kleur }} title={`Geplaatst door ${huis(inhoud, plaatser)}`} />}<b title={wet ? "Wet: de tafel stemt" : "Geld naar de pot"}>{wet ? <Icoon naam="raad" maat={12} /> : kortPotdeel(inhoud.events.get(kaart)!.waarde)}</b></span>
                   <span className="eventdoet">{wet ? "De tafel stemt over deze wet." : inhoud.events.get(kaart)!.effecttekst || "Geen extra effect."}</span>
                 </span>
               </button>
@@ -102,7 +102,7 @@ export function Kolonie() {
               >
                 <Merk plek={id} />
                 <span className="kaartkop">
-                  <Icoon naam={icoon} uitleg={kaart.categorie} maat={13} />
+                  <Icoon naam={icoon} symbool={`categorie:${kaart.categorie}`} uitleg={kaart.categorie} maat={13} />
                   <span className="naam">{kaart.naam}</span>
                   {prijs !== kaart.prijs && <s>{kaart.prijs}</s>}
                   <span className="munt" title="Prijs in geld">{prijs}</span>

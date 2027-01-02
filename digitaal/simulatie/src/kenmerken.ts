@@ -253,11 +253,12 @@ export class Kenmerken {
     z("schepen", schepen.length / 5);
     z("aanval", schepen.reduce((som, x) => som + x.aanval, 0) / 8);
     z("verdediging", schepen.reduce((som, x) => som + x.verdediging - x.schade, 0) / 8);
-    z("schepenDok", vloten.filter((v) => v.vak !== null && v.vak < 3).length / 2);
-    z("schepenBasis", vloten.filter((v) => v.vak === null).length / 2);
-    z("vloten2", vloten.filter((v) => v.vak !== null && laagVan(v.vak) === 2).length / 2);
-    z("vloten3", vloten.filter((v) => v.vak !== null && laagVan(v.vak) === 3).length);
-    z("werf", f.werf.length / 3);
+    z("schepenDok", vloten.filter((v) => v.vak < 3).length / 2);
+    // De basis en de wachtplek op de Scheepswerf bestaan niet meer; het geleerde netwerk verwacht de kenmerken nog wel.
+    z("schepenBasis", 0);
+    z("vloten2", vloten.filter((v) => laagVan(v.vak) === 2).length / 2);
+    z("vloten3", vloten.filter((v) => laagVan(v.vak) === 3).length);
+    z("werf", 0);
     z("fiches", (f.fiches.length + schepen.filter((x) => x.fiche).length) / 3);
     z("werken", s.grid.filter((v) => v.werk && v.bezetter === wie).length);
     z("eigenWerkplaats", s.werkplaatsen.filter((w) => w.eigenaar === wie).length);

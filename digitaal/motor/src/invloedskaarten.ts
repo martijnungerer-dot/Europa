@@ -1,6 +1,6 @@
 import { koopbareTegels, koopTussendoor } from "./aanschaf.ts";
 import { tegelzetten, voerKoopeffect } from "./biedfase.ts";
-import { eindGevecht, ruimOp, schipplekken, trekTerug, vechtDoor, verdelingen, vlootAan, werkAan, wieVecht, type Kant } from "./deepspace.ts";
+import { eindGevecht, inzetten, ruimOp, schipplekken, trekTerug, vechtDoor, verdelingen, vlootAan, werkAan, wieVecht, zetIn, type Kant } from "./deepspace.ts";
 import { bieders, plaatsen } from "./facties.ts";
 import { hemelplekken } from "./hemel.ts";
 import { buren, isVrijplaats, kaartOp, laagVan, noem, pastOp, reach, verbonden, vijandOp, vijandigWerk, vlotenVan } from "./grid.ts";
@@ -66,12 +66,12 @@ const ander = (kant: Kant): Kant => (kant === "aanvaller" ? "verdediger" : "aanv
 const kantVan = (tafel: Tafel, speler: string): Kant => (wieVecht(tafel, "aanvaller") === speler ? "aanvaller" : "verdediger");
 const eigenVlootInGevecht = (tafel: Tafel, speler: string) => vlootAan(tafel, tafel.staat.gevecht!, kantVan(tafel, speler));
 
-/** De hoogste aanval van twee eigen vloten die via een hyperlane aan dit gevecht grenzen. De motor rekent met wat op de schepen staat (README, vraag 58). */
+/** De hoogste aanval van twee eigen vloten die via een hyperlane aan dit gevecht grenzen. De motor rekent met wat op de schepen staat (§11). */
 function slagorde(tafel: Tafel, speler: string): number {
   const gevecht = tafel.staat.gevecht!;
   const naast = buren(gevecht.vak).filter(({ vak, richting }) => verbonden(tafel, gevecht.vak, vak, richting)).map((b) => b.vak);
   return vlotenVan(tafel, speler)
-    .filter((v) => v.vak !== null && naast.includes(v.vak))
+    .filter((v) => naast.includes(v.vak))
     .map((v) => v.schepen.reduce((n, x) => n + x.aanval, 0))
     .sort((a, b) => b - a)
     .slice(0, 2)
@@ -92,9 +92,8 @@ function nieuweGildevolgorde(tafel: Tafel, factie: string): void {
   s.gildevolgorde = [...top, ...s.gildevolgorde.filter((id) => !top.includes(id))];
 }
 
-const ligtInHaven = (tafel: Tafel, vak: number | null) => vak === null || isVrijplaats(tafel, vak);
 const platformschepen = (tafel: Tafel, speler: string): Schip[] =>
-  vlotenVan(tafel, speler).filter((v) => ligtInHaven(tafel, v.vak)).flatMap((v) => v.schepen.filter((x) => !x.fiche));
+  vlotenVan(tafel, speler).filter((v) => isVrijplaats(tafel, v.vak)).flatMap((v) => v.schepen.filter((x) => !x.fiche));
 const oogstbaar = (tafel: Tafel, speler: string) =>
   [...tafel.staat.grid.keys()].filter((vak) => laagVan(vak) > 1 && tafel.staat.grid[vak]!.bezetter === speler && kaartOp(tafel, vak)!.vp > 0);
 const grenslagen = (tafel: Tafel, speler: string) =>
@@ -243,7 +242,7 @@ const EFFECTEN: Record<string, Effect> = {
     voer: (tafel, speler) => nieuweStap(tafel, speler, "grenslaag"),
   },
   "IE-reserveschip": {
-    tekst: "Zet gratis een schip 2-1 of 1-2 in een eigen vloot met plaats, in je basis, in de Dokring of op een Safe Haven. Heb je ruimte voor een nieuwe vloot, dan mag het ook als nieuwe vloot in de Dokring.",
+    tekst: "Zet gratis een schip 2-1 of 1-2 in een eigen vloot met plaats, in de Dokring of op een Safe Haven. Heb je ruimte voor een nieuwe vloot, dan mag het ook als nieuwe vloot in de Dokring.",
     weiger: (tafel, speler) => (schipplekken(tafel, speler, true).length > 0 ? null : "Je hebt geen vloot met plaats en geen ruimte voor een nieuwe vloot"),
     voer: (tafel, speler) => tafel.eerst({ doe: "schip", speler, overal: true }),
   },
@@ -251,13 +250,13 @@ const EFFECTEN: Record<string, Effect> = {
     tekst: "Krijg de VP van één hemellichaam dat je al sinds vorige generatie bezet houdt.",
     voorwaarde: "een eigen vloot in laag 3",
     weiger(tafel, speler) {
-      if (!vlotenVan(tafel, speler).some((v) => v.vak !== null && laagVan(v.vak) === 3)) return "Je hebt een eigen vloot in laag 3 nodig";
+      if (!vlotenVan(tafel, speler).some((v) => laagVan(v.vak) === 3)) return "Je hebt een eigen vloot in laag 3 nodig";
       return oogstbaar(tafel, speler).length > 0 ? null : "Je houdt geen hemellichaam bezet dat VP geeft";
     },
     voer: (tafel, speler) => nieuweStap(tafel, speler, "oogst"),
   },
   "IE-verdedigingsplatform": {
-    tekst: "Leg gratis een verdedigingswerk (1-3) op een eigen schip zonder tech, in je basis, in de Dokring of op een Safe Haven.",
+    tekst: "Leg gratis een verdedigingswerk (1-3) op een eigen schip zonder tech, in de Dokring of op een Safe Haven.",
     weiger: (tafel, speler) => (platformschepen(tafel, speler).length > 0 ? null : "Je hebt daar geen schip zonder tech"),
     voer: (tafel, speler) => nieuweStap(tafel, speler, "platform"),
   },
@@ -576,7 +575,7 @@ const MOMENTVRAAG: Record<Moment, string> = {
   rangorde: "Speel je een kaart of effect voordat iemand een beloning kiest?",
   aangewezen: "Speel je een invloedskaart voordat de aangewezen tegels onderlopen?",
   stemmen: "Speel je een kaart of effect nu de stemmen open liggen?",
-  gevecht: "Speel je een invloedskaart in deze gevechtsronde?",
+  gevecht: "Wat zet je in deze gevechtsronde in?",
 };
 
 /** Gekochte effecten die op hetzelfde moment werken als de kaarten: alles gaat één voor één, in beurtvolgorde (§14). */
@@ -611,7 +610,7 @@ export function noodsprongen(tafel: Tafel, kant: Kant, zonder: number[]): Keuze[
   const { eigenaar } = vloot;
   const kaarten = metEffect(tafel, eigenaar, "IE-noodsprong");
   if (kaarten.length === 0) return [];
-  return buren(vloot.vak!)
+  return buren(vloot.vak)
     .map((b) => b.vak)
     .filter((vak) => !zonder.includes(vak) && kaartOp(tafel, vak) && laagVan(vak) <= reach(tafel, eigenaar) && pastOp(tafel, vloot, vak))
     .filter((vak) => !vijandOp(tafel, vak, eigenaar) && !vijandigWerk(tafel, vak, eigenaar))
@@ -682,7 +681,8 @@ export const INVLOEDSTAPPEN: { [D in Invloedstap]: Afhandeling<StapVan<D>> } = {
       if (passen >= rij.length) return;
       const speler = rij[beurt % rij.length]!;
       const opties = speelkeuzes(tafel, moment, speler);
-      const open = openEffecten(tafel, moment, speler);
+      // In een gevecht gaan technologiefiches en personages mee in dezelfde ronde van om en om (§11).
+      const open = moment === "gevecht" ? inzetten(tafel, kantVan(tafel, speler)) : openEffecten(tafel, moment, speler);
       if (opties.length + open.length === 0) return tafel.eerst({ ...stap, beurt: beurt + 1, passen: passen + 1 });
       return { speler, tekst: MOMENTVRAAG[moment], opties: [PAS, ...open, ...opties], geheim: true, anoniem: true };
     },
@@ -690,6 +690,7 @@ export const INVLOEDSTAPPEN: { [D in Invloedstap]: Afhandeling<StapVan<D>> } = {
       if (keuze === PAS) return tafel.eerst({ ...stap, beurt: stap.beurt + 1, passen: stap.passen + 1 });
       tafel.eerst({ ...stap, beurt: stap.beurt + 1, passen: 0 });
       if (typeof keuze === "string") return tafel.eerst({ doe: OPEN_EFFECTEN[keuze]!.doe, speler });
+      if ("inzet" in (keuze as object)) return zetIn(tafel, speler, kantVan(tafel, speler), keuze as { inzet: string; doel?: string });
       const { speelt, effect, doel } = keuze as Speelkeuze;
       speel(tafel, speler, speelt, effect);
       if (stap.moment === "gevecht") tafel.staat.gevecht!.gespeeld.push({ speler, effect });
@@ -819,7 +820,7 @@ export const INVLOEDSTAPPEN: { [D in Invloedstap]: Afhandeling<StapVan<D>> } = {
     antwoord(tafel, { speler }, keuze) {
       const vloot = vlotenVan(tafel, speler).find((v) => v.schepen.some((x) => x.id === keuze))!;
       vloot.schepen.find((x) => x.id === keuze)!.fiche = VERDEDIGINGSWERK;
-      tafel.meld("fiche", `Een schip van ${tafel.huis(speler)} in ${noem(vloot.vak ?? "basis")} krijgt een verdedigingswerk`, speler);
+      tafel.meld("fiche", `Een schip van ${tafel.huis(speler)} in ${noem(vloot.vak)} krijgt een verdedigingswerk`, speler);
     },
   },
 };

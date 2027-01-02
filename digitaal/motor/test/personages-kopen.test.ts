@@ -97,7 +97,7 @@ test("de Koeriersdienst blijft liggen en gaat elke biedfase weer open", () => {
 test("Tycoon Vashti: tweede Scheepswerf, 1 geld korting per aankoop en 1 geld voor de eigenaar als een ander koopt", () => {
   const s = koop("OK-tycoon-vashti");
   s.tegels.find((t) => t.id === "IN-scheepswerf-l1")!.actief = false;
-  const zet = (speler: string, deel = {}): Zet => ({ soort: "scheepswerf", speler, vloot: "nieuw", vak: 0, koop: ["2-1", "2-1"], terug: [], werkplaats: "vashti-fabriek", ...deel });
+  const zet = (speler: string, deel = {}): Zet => ({ soort: "scheepswerf", speler, vloot: "nieuw", vak: 0, koop: ["2-1", "2-1"], werkplaats: "vashti-fabriek", ...deel });
   const [eigenaar, ander] = [f(s).geld, f(s, HALDEN).geld];
   const eigen = doe(nieuweActie(structuredClone(s)), zet(ORSINI));
   assert.deepEqual([eigenaar - f(eigen).geld, eigen.beurt!.gridacties], [3, 0]);
@@ -132,13 +132,13 @@ test("een werkplaats kan onderlopen; herstellen kost 3 en dan werkt zij weer", (
   assert.deepEqual([f(s).geld - f(na).geld, na.pot - s.pot, reden(na, dienst(ORSINI))], [3, 3, null]);
   const fabriek = nieuweActie(koop("OK-tycoon-vashti"));
   fabriek.tegels.at(-1)!.actief = false;
-  assert.match(reden(fabriek, { soort: "scheepswerf", speler: ORSINI, vloot: "nieuw", vak: 0, koop: ["2-1"], terug: [], werkplaats: "vashti-fabriek" })!, /ondergelopen/);
+  assert.match(reden(fabriek, { soort: "scheepswerf", speler: ORSINI, vloot: "nieuw", vak: 0, koop: ["2-1"], werkplaats: "vashti-fabriek" })!, /ondergelopen/);
 });
 
 test("een werkplaats krijgt een Incentive zoals elke tegel", () => {
   for (const [kaart, zet] of [
     ["OK-koerier-renn", dienst(ORSINI)],
-    ["OK-tycoon-vashti", { soort: "scheepswerf", speler: ORSINI, vloot: "nieuw", vak: 0, koop: ["2-1"], terug: [], werkplaats: "vashti-fabriek" }],
+    ["OK-tycoon-vashti", { soort: "scheepswerf", speler: ORSINI, vloot: "nieuw", vak: 0, koop: ["2-1"], werkplaats: "vashti-fabriek" }],
   ] as [string, Zet][]) {
     const s = nieuweActie(koop(kaart));
     const tegel = s.tegels.at(-1)!.id;

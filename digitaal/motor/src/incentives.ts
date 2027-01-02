@@ -1,6 +1,6 @@
 import { isWerkplaats } from "./inhoud.ts";
 import { noem } from "./grid.ts";
-import type { Incentivedoel, Zet } from "./staat.ts";
+import type { Incentivedoel, Staat, Zet } from "./staat.ts";
 import type { Tafel } from "./tafel.ts";
 
 export type Incentivezet = Extract<Zet, { soort: "incentive" }>;
@@ -65,6 +65,14 @@ export function doelen(tafel: Tafel): Incentivedoel[] {
 export function incentivezetten(tafel: Tafel, speler: string): Incentivezet[] {
   const deelnemers = tafel.staat.beurtvolgorde.filter((id) => id !== speler);
   return doelen(tafel).flatMap((doel) => [false, true].map((ultiem) => ({ soort: "incentive" as const, speler, doel, deelnemers, ultiem })));
+}
+
+/** Hoeveel gewone en ultieme Incentives deze familie nu nog kan plaatsen, los van haar geld. Dit mag iedereen zien (§3). */
+export function incentivevoorraad({ families, incentives }: { families: Record<string, { sporen: { I: number }; ultiem: boolean }>; incentives: Staat["incentives"] }, id: string): { gewoon: number; ultiem: number } {
+  const { sporen, ultiem } = families[id]!;
+  const hoogte = drempel(sporen.I);
+  const open = (stap: boolean) => incentives.filter((x) => x.eigenaar === id && (x.beloning === "stap") === stap).length;
+  return { gewoon: Math.max(0, VOORRAAD[hoogte]! - open(false)), ultiem: hoogte >= ULTIEM_VANAF && !ultiem && open(true) === 0 ? 1 : 0 };
 }
 
 /** Waarom deze familie nu geen Incentive van deze soort kan plaatsen, los van het doel. */

@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { achter, huisbeeld } from "../beelden.ts";
 import { Icoon, kleur } from "../Deel.tsx";
 import { HUIS, inhoud, motor, rijen } from "../spel.ts";
+import { Startbord } from "../Startbord.tsx";
 import { huis } from "../teksten.ts";
 import { OnlineVerloop } from "./onlineverloop.ts";
 import { lijn, lobby, login, luister, speeltZelfdeVersie, WACHTWOORD_MINIMAAL, type Partijrij } from "./verbinding.ts";
@@ -52,17 +54,26 @@ function Inloggen() {
   );
 }
 
+/** Kiezen uit de huizen. Wijs er een aan en je ziet eronder wat het kan, ook als een ander het al koos. */
 function Familiekeus({ bezet, gekozen, kies }: { bezet: string[]; gekozen: string | null; kies(id: string): void }) {
+  const [wijst, wijs] = useState<string | null>(null);
   return (
-    <div className="huizen">
-      {inhoud.families.map(({ id, naam }) => (
-        <button key={id} type="button" disabled={bezet.includes(id)} className={gekozen === id ? "gekozen" : ""} aria-pressed={gekozen === id} style={kleur(HUIS[id]!.kleur)} onClick={() => kies(id)}>
-          <i className="zegel"><Icoon naam={HUIS[id]!.symbool} maat={18} /></i>
-          <b>{naam}</b>
-          <small>{bezet.includes(id) ? "Al gekozen" : rijen.families[id]!.richting}</small>
-        </button>
-      ))}
-    </div>
+    <>
+      <div className="huizen" onMouseLeave={() => wijs(null)}>
+        {inhoud.families.map(({ id, naam }) => {
+          const weg = bezet.includes(id);
+          return (
+            <button key={id} type="button" aria-disabled={weg} className={weg ? "bezet" : gekozen === id ? "gekozen" : ""} aria-pressed={gekozen === id} style={kleur(HUIS[id]!.kleur)} onMouseEnter={() => wijs(id)} onFocus={() => wijs(id)} onClick={() => (wijs(id), weg || kies(id))}>
+              <span className="huisart" style={achter(huisbeeld(naam))} />
+              <i className="zegel"><Icoon naam={HUIS[id]!.symbool} maat={22} /></i>
+              <b>{naam}</b>
+              <small>{weg ? "Al gekozen" : rijen.families[id]!.richting}</small>
+            </button>
+          );
+        })}
+      </div>
+      <Startbord id={wijst ?? gekozen ?? inhoud.families.find((f) => !bezet.includes(f.id))!.id} />
+    </>
   );
 }
 
@@ -193,6 +204,7 @@ function Wachtkamer({ id, ik, namen, haalNamen, speel, terug }: { id: string; ik
   const [partij, zet] = useState<Partijrij | null>(null);
   const [zeker, vraagZeker] = useState(false);
   const [gekopieerd, kopieer] = useState(false);
+  const [getoond, toon] = useState<string | null>(null);
   const mijn = partij?.stoelen.find((s) => s.speler === ik)?.familie;
   const [afgebroken, breekAf] = useState<string | null>(null);
   // De naam van een medespeler zie je pas als die aan tafel zit.
@@ -229,6 +241,8 @@ function Wachtkamer({ id, ik, namen, haalNamen, speel, terug }: { id: string; ik
 
   if (!partij) return <>{afgebroken ? <Fout tekst={afgebroken} /> : <p className="zacht">Even ophalen…</p>}<div className="knoppen"><button className="stil" onClick={terug}>Terug</button></div></>;
   const maker = partij.maker === ik;
+  // Wie net wegging, heeft geen bord meer om te tonen.
+  const bord = partij.stoelen.find((s) => s.familie === getoond)?.familie ?? mijn;
   const over = partij.aantal - partij.stoelen.length;
   const adres = location.protocol.startsWith("http") ? `${location.href.split("#")[0]}${ONLINE}/${partij.code}` : partij.code;
   return (
@@ -239,10 +253,16 @@ function Wachtkamer({ id, ik, namen, haalNamen, speel, terug }: { id: string; ik
       )}
       <ol className="stoelen">
         {partij.stoelen.map((s) => (
-          <li key={s.familie} style={kleur(HUIS[s.familie]!.kleur)}><i className="zegel"><Icoon naam={HUIS[s.familie]!.symbool} maat={16} /></i><b>{huis(inhoud, s.familie)}</b><span>{s.speler === ik ? "jij" : (s.speler && namen[s.speler]) ?? "speler"}{s.speler === partij.maker && ", maakte de partij"}</span></li>
+          <li key={s.familie}>
+            <button className={s.familie === bord ? "getoond" : ""} aria-pressed={s.familie === bord} style={kleur(HUIS[s.familie]!.kleur)} onMouseEnter={() => toon(s.familie)} onFocus={() => toon(s.familie)} onClick={() => toon(s.familie)}>
+              <span className="huisart" style={achter(huisbeeld(huis(inhoud, s.familie)))} />
+              <i className="zegel"><Icoon naam={HUIS[s.familie]!.symbool} maat={19} /></i><b>{huis(inhoud, s.familie)}</b><span>{s.speler === ik ? "jij" : (s.speler && namen[s.speler]) ?? "speler"}{s.speler === partij.maker && ", maakte de partij"}</span>
+            </button>
+          </li>
         ))}
         {Array.from({ length: over }, (_, i) => <li key={i} className="leeg">Nog een vrije plaats</li>)}
       </ol>
+      {bord && <Startbord id={bord} />}
       {partij.status === "open" && <p role="status">{over > 0 ? `Nog ${over} ${over === 1 ? "speler" : "spelers"} nodig.` : maker ? "Iedereen is er. Je kunt beginnen." : "Iedereen is er. Wacht tot de partij begint."}</p>}
       {partij.status === "gestopt" && <p>Deze partij is gestopt.</p>}
       <Fout tekst={fout ?? afgebroken} />
@@ -275,7 +295,7 @@ export function Online({ speel, terug }: { speel(spel: OnlineVerloop): void; ter
   };
   return (
     <main className="begin">
-      <div className="beginkader online">
+      <div className={`beginkader online ${ik && (plek === "nieuw" || plek === "meedoen" || typeof plek === "object") ? "breed" : ""}`}>
         <header>
           <h1>Europa online</h1>
           {ik && <span><b>{namen[ik]}</b><button className="klein" onClick={() => naar("account")}>Account</button><button className="klein" onClick={() => void login.uit().then(lijst)}>Uitloggen</button></span>}

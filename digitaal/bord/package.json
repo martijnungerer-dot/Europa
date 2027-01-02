@@ -9,6 +9,7 @@
     "dev": "vite",
     "build": "vite build",
     "build:3d": "BORD=3d vite build",
+    "build:site": "npm run build && npm run build:3d && mkdir -p dist-site/3d && cp dist/index.html dist-site/index.html && cp dist-3d/drie.html dist-site/3d/index.html",
     "typecheck": "tsc",
     "test": "node --test \"test/*.test.ts\"",
     "controle": "npm run typecheck && npm test && npm run build"
