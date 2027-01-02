@@ -62,22 +62,26 @@ def huis(i,eigen=True,vb=None):
     i_stap=v.get('sporen',{}).get('I',1); munt=f'<i class="mu">{2+sum(i_stap>=d for d in (4,7,10))}</i>'; stap=ULT
     # Een Incentive is een huisfiche van 8 mm. Onder elke plek staat vanaf welke stap op het Invloedspoor je hem hebt (§14).
     inc=''.join(f'<div><i class="{"ult" if n==2 else ""}" data-z="incentive:{n}">'+(f'<u class="hz">{stap if n==2 else munt}</u>' if n<=v.get('incentives',0) else '')+f'</i><small><img class="ze" alt="" src="{Z["I"]}">{d}</small></div>' for n,d in ((1,1),(2,4),(3,7),(4,10)))
-    extra=''
-    if eigen:
-        vak=lambda n,im:f'<div data-z="{n}">{im}<b>{v.get(n,"")}</b></div>'
-        rij=lambda naam,kls,k,sub='',los='':f'<section class="{kls}" data-z="{kls}"><h2>{naam}<small>{sub}</small></h2><div>'+''.join(f'<img alt="" src="{beeld(p)}">' for p in k)+los+'</div></section>'
-        fn=v.get('fiches',[]);fi=''.join(f'<p><i class="tf">{IC["fiche"] if n<len(fn) else ""}</i>{fn[n] if n<len(fn) else ""}</p>' for n in range(3))
-        extra=f'''<aside><div class="mid">{''.join(vak(n,f'<img class="ze" alt="" src="{Z[n]}">') for n in('geld','materiaal','invloed','legitimiteit'))}{vak('VP','<span class="vp"><small>VP</small></span>')}</div>
-{rij('Personages','personages',[f'heel/{k}.jpg' for k in v.get('personages',[])])}<div class="naast">{rij('Upgrades en engine','engine',[],los=''.join(techkaart(*k) for k in v.get('engine',[])))}<section class="tfs" data-z="fiches"><h2>Technologie</h2><div>{fi}</div></section></div>
-{rij('Hand','hand',[f'invloed/{k}.jpg' for k in v.get('hand',[])],'max. 5')}</aside>'''
     sp=''.join(spoor(*q) for q in SPOOR)
     for k,n in v.get('sporen',{}).items():
         for m in range(1,n+1): sp=sp.replace(f'class="hex" data-z="{k}:{m}"',f'class="hex vol" data-z="{k}:{m}"')
     naam=i+('' if eigen else '-tegenstander')+('-voorbeeld' if vb else '')
-    return f'''<div class="bord fb {'eigen' if eigen else ''}" id="{naam}" style="--h:{kl}"><div class="art" style="background-image:url({artp(A/f'huizen/{b}.jpg')});background-position:50% {y}%"></div>
-<header><div class="links"><div class="huis"><i class="hz">{zg}</i><div><h1>{r['naam']}</h1><p>{r['richting']}</p></div></div>
-<div class="een" data-z="eenmalig"><div><b>1× per spel</b><span>{t(e)}</span></div><i></i></div></div><div class="open"><div class="pion" data-z="populatie">{pion}</div><div class="inc" data-z="incentives"><b>Incentives</b><div>{inc}</div></div></div></header>
-<div class="sporen">{sp}</div>{extra}</div>'''
+    kop=f'<div class="huis"><i class="hz">{zg}</i><div><h1>{r["naam"]}</h1><p>{r["richting"]}</p></div></div>'
+    een=f'<div class="een" data-z="eenmalig"><div><b>1× per spel</b><span>{t(e)}</span></div><i></i></div>'
+    open_=f'<div class="open"><div class="pion" data-z="populatie">{pion}</div><div class="inc" data-z="incentives"><b>Incentives</b><div>{inc}</div></div></div>'
+    art=f'<div class="art" style="background-image:url({artp(A/f"huizen/{b}.jpg")});background-position:50% {y}%"></div>'
+    if eigen:
+        # Volgorde van links naar rechts (Martijn, 2-1-2027, 20:50): huis met pionnetjes, middelen onder elkaar, sporen, invloedskaarten, personages, permanente kaarten.
+        vak=lambda n,nl:f'<div data-z="{n}"><img class="ze" alt="" src="{Z[n]}"><span><b>{v.get(n,"")}</b><small>{nl}</small></span></div>'
+        rij=lambda nm,kls,k,sub='',los='':f'<section class="{kls}" data-z="{kls}"><h2>{nm}<small>{sub}</small></h2><div>'+''.join(f'<img alt="" src="{beeld(p)}">' for p in k)+los+'</div></section>'
+        fn=v.get('fiches',[]);fi=''.join(f'<p><i class="tf">{IC["fiche"] if n<len(fn) else ""}</i>{fn[n] if n<len(fn) else ""}</p>' for n in range(5))
+        return f'''<div class="bord balk" id="{naam}" style="--h:{kl}"><div class="thuis">{art}{kop}<div class="pt" data-z="VP"><b>{v.get("VP","")}</b><small>VP</small></div>{open_}{een}</div>
+<div class="mid">{"".join(vak(*q) for q in (("geld","Geld"),("materiaal","Materiaal"),("invloed","Invloed"),("legitimiteit","Legitimiteit")))}</div><div class="sporen">{sp}</div>
+{rij("Invloedskaarten","hand",[f"invloed/{k}.jpg" for k in v.get("hand",[])],"max. 5")}{rij("Personages","personages",[f"heel/{k}.jpg" for k in v.get("personages",[])])}{rij("Upgrades en engine","engine",[],los="".join(techkaart(*k) for k in v.get("engine",[])))}<section class="tfs" data-z="fiches"><h2>Technologie</h2><div>{fi}</div></section></div>'''
+    return f'''<div class="bord fb" id="{naam}" style="--h:{kl}">{art}
+<header><div class="links">{kop}
+{een}</div>{open_}</header>
+<div class="sporen">{sp}</div></div>'''
 # generatieschip: staat waar het onderdeel op het schip zit; lijn loopt van de tegel naar het schip (in % van het schipbeeld)
 GS={r['id']:r for r in csv.DictReader(open(R/'generatieschip.csv',encoding='utf-8'))}
 BEELD={'GS-motor':50,'GS-boerderij':75,'GS-terraformingkamer':60,'GS-generatieraad':50,'GS-roboticsbay':50,'GS-laboratorium':50,'GS-scheeps-ai':35,'GS-brug':60}

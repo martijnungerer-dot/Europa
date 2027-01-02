@@ -1,7 +1,7 @@
 // Maakt uit borden.html de losse beelden op dubbele scherpte en zones-borden.json (vakken als deel van breedte en hoogte). Gebruik: node beelden-borden.js <map>
 const { chromium } = require("playwright"), fs = require("fs"), path = require("path");
 (async () => {
-  const map = path.resolve(process.argv[2]), b = await chromium.launch(), p = await b.newPage({ viewport: { width: 2680, height: 1300 }, deviceScaleFactor: 1.5 });
+  const map = path.resolve(process.argv[2]), b = await chromium.launch(), p = await b.newPage({ viewport: { width: 2960, height: 1300 }, deviceScaleFactor: 1.5 });
   await p.goto("file://" + map + "/borden.html");
   await p.evaluate(() => document.fonts.ready);
   const { zones, fout } = await p.evaluate(() => {
