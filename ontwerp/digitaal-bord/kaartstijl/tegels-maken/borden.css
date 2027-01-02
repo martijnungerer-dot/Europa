@@ -59,3 +59,5 @@ section>div{border:calc(.3*var(--u)) dashed #45606e;border-radius:calc(1.5*var(-
 .inc u i.mu{width:calc(6.2*var(--u));height:calc(6.2*var(--u));border:0;margin:0;font:700 calc(4.8*var(--u))/1 B;color:#331c02;background:radial-gradient(circle at 34% 24%,#fff0b8,#dda03c 46%,#8a5612)}.inc svg.ult{width:calc(6.6*var(--u));height:calc(6.6*var(--u));display:block;border-radius:50%}
 .fiches:after{border-width:calc(.3*var(--u))}.fiches{--u:20px;width:calc(66*var(--u));height:calc(20*var(--u));display:flex;justify-content:center;align-items:center;gap:calc(3*var(--u))}.fiches .inc{border:0;background:none;padding:0;height:auto;display:flex;flex-direction:column;align-items:center}.fiches .inc u.hz{margin:0}.fiches small{font-size:calc(2*var(--u));color:#e8c483}
 .inc .hz svg.ult{width:calc(6.6*var(--u));stroke-width:0;stroke:none}.inc .hz svg.ult path[stroke]{stroke:#f6d58c;stroke-width:3}
+
+.tfs>div{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:calc(.7*var(--u))}.tfs p{display:flex;align-items:center;gap:calc(1.1*var(--u));margin:0;font-size:calc(2.7*var(--u));white-space:nowrap}.tfs .tf{flex:none}

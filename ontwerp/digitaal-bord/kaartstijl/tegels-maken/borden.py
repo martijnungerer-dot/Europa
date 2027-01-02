@@ -40,7 +40,7 @@ def beeld(p,m=420):
     im=Image.open(KS/p).convert('RGB'); im.thumbnail((m,m),Image.LANCZOS); o=io.BytesIO(); im.save(o,'JPEG',quality=88); return 'data:image/jpeg;base64,'+b64(o.getvalue())
 # Voorbeeld van een bord halverwege een partij; zonder voorbeeld zijn alle plekken leeg.
 VB={'geld':18,'materiaal':4,'invloed':3,'legitimiteit':1,'VP':12,'P':2,'incentives':2,'sporen':{'G':3,'T':4,'D':2,'I':5},
-'personages':['OK-commodore-rhea','OK-chef-werktuigbouw','OK-astrofysica-chen','OK-bergingskapitein'],'engine':[('Upgrade','IN-engineering-bay-l1','Railgun-sloten'),('Enginekaart','IN-constructiewerf-l1','Efficiënte Aandrijving'),('Enginekaart','IN-datacentrum-l1','Predictive Analysis')],'fiches':2,'hand':['IK-01','IK-04','IK-09','IK-14']}
+'personages':['OK-commodore-rhea','OK-chef-werktuigbouw','OK-astrofysica-chen','OK-bergingskapitein'],'engine':[('Upgrade','IN-engineering-bay-l1','Railgun-sloten'),('Enginekaart','IN-constructiewerf-l1','Efficiënte Aandrijving'),('Enginekaart','IN-datacentrum-l1','Predictive Analysis')],'fiches':['Dronehangar','Whisperdrive'],'hand':['IK-01','IK-04','IK-09','IK-14']}
 # Ultieme Incentive: een eigen fiche. De vier kleuren van de sporen om een gouden +1: de uitvoerder kiest een spoor en gaat daar 1 stap vooruit.
 ULT='<svg class="ult" viewBox="0 0 100 100"><defs><radialGradient id="ug" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#fff0b8"/><stop offset=".5" stop-color="#dda03c"/><stop offset="1" stop-color="#8a5612"/></radialGradient><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs>'+''.join(f'<path d="M50 50L{a}A48 48 0 0 1 {b}Z" fill="{k}"/>' for a,b,k in (('50 2','98 50','#1c86ae'),('98 50','50 98','#4b5bd0'),('50 98','2 50','#b8407f'),('2 50','50 2','#c8982a')))+'<path d="M50 2V98M2 50H98" stroke="#f6d58c" stroke-width="3"/><circle cx="50" cy="50" r="48" fill="url(#gl)"/><path d="M29 14H71L92 50L71 86H29L8 50Z" transform="translate(50 50) scale(.62) translate(-50 -50)" fill="url(#ug)" stroke="#fff0b8" stroke-width="3"/><text x="49" y="62" text-anchor="middle" font-family="B" font-weight="700" font-size="35" fill="#331c02">+1</text></svg>'
 def incentivefiche(i,wat):
@@ -66,9 +66,9 @@ def huis(i,eigen=True,vb=None):
     if eigen:
         vak=lambda n,im:f'<div data-z="{n}">{im}<b>{v.get(n,"")}</b></div>'
         rij=lambda naam,kls,k,sub='',los='':f'<section class="{kls}" data-z="{kls}"><h2>{naam}<small>{sub}</small></h2><div>'+''.join(f'<img alt="" src="{beeld(p)}">' for p in k)+los+'</div></section>'
-        fi=''.join(f'<i class="tf">{IC["fiche"] if n<v.get("fiches",0) else ""}</i>' for n in range(3))
+        fn=v.get('fiches',[]);fi=''.join(f'<p><i class="tf">{IC["fiche"] if n<len(fn) else ""}</i>{fn[n] if n<len(fn) else ""}</p>' for n in range(3))
         extra=f'''<aside><div class="mid">{''.join(vak(n,f'<img class="ze" alt="" src="{Z[n]}">') for n in('geld','materiaal','invloed','legitimiteit'))}{vak('VP','<span class="vp"><small>VP</small></span>')}</div>
-{rij('Personages','personages',[f'heel/{k}.jpg' for k in v.get('personages',[])])}<div class="naast">{rij('Upgrades en engine','engine',[],los=''.join(techkaart(*k) for k in v.get('engine',[])))}<section class="tfs" data-z="fiches"><h2>Fiches</h2><div>{fi}</div></section></div>
+{rij('Personages','personages',[f'heel/{k}.jpg' for k in v.get('personages',[])])}<div class="naast">{rij('Upgrades en engine','engine',[],los=''.join(techkaart(*k) for k in v.get('engine',[])))}<section class="tfs" data-z="fiches"><h2>Technologie</h2><div>{fi}</div></section></div>
 {rij('Hand','hand',[f'invloed/{k}.jpg' for k in v.get('hand',[])],'max. 5')}</aside>'''
     sp=''.join(spoor(*q) for q in SPOOR)
     for k,n in v.get('sporen',{}).items():
