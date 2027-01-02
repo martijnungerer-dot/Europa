@@ -16,7 +16,7 @@ TESTBASELINE (15-12-2026) — De VP-bronnen en de eindtelling hieronder zijn een
 | **Publieke Werken** (§9) | 1 VP per actie | Direct |
 | **Deep Space** (§11) | Hemellichaam in laag 2: 1 VP (op 11 van de 14 hemellichamen); laag 3: 3 VP (op 5 van de 6); Dokring: 0 VP | In statusfase stap 4: bij een inname (één keer per speler per kaart, ook als je haar van een ander afpakt) en daarna 1, 2 of 3 VP, per kaart verschillend, in elke volgende generatie dat je familiefiche er nog ligt (GEWIJZIGD 31-12-2026, Martijn via chat) |
 | **Politiek** (§19) | +2 VP voor elke speler die op de aangenomen variant van een permanente-wetstemming stemde; +1 VP voor de familie met de meeste stemkracht op die variant, bij een gelijke stand voor niemand (GEWIJZIGD 28-12-2026, TESTBASELINE); bij een herstemming alleen 1 VP voor de grootste steun (GEWIJZIGD 29-12-2026); +2 VP voor de winnaar van de Kolonistenraad | Direct na de stemming; de 2 VP van de Kolonistenraad direct bij de factieresolutie |
-| **Generatieschip** (§9) | Per onderdeel dat je bouwt: 3 of 2 VP, zoals op het onderdeel staat (TOEGEVOEGD 31-12-2026, TESTBASELINE) | Direct, statusfase stap 7c |
+| **Generatieschip** (§9) | Per onderdeel dat je bouwt: 3 of 2 VP, zoals op het onderdeel staat (TOEGEVOEGD 31-12-2026, TESTBASELINE) | Direct |
 | **Infrastructuur** (§9) | Koop je zelf een tegel: 2 VP op level 3, 3 VP op level 4; level 1 en 2 geven niets, en bouwt de pot de tegel, dan krijgt niemand VP (TOEGEVOEGD 31-12-2026, TESTBASELINE) | Direct bij de koop |
 | **Sporen** (familiebord) | Per spoor G, T, D en I: niveau 4 = 1 VP, niveau 6 = 2 VP, niveau 8 = 3 VP, top (G9, T9, D10, I10) = 4 VP. Alleen het hoogste bereikte niveau per spoor telt (niet cumulatief); maximaal 16 VP | Alleen bij de eindtelling |
 | **Facties** (§7) | 1 VP via de Corporatiekaart (Corporatie) en via een claim met een kaart uit de Verkenningsmissie (Prospecteerders); win je zo'n Actie in de laatste generatie, dan krijg je de 1 VP bij de eindtelling (GEWIJZIGD 31-12-2026). Verder geen VP (GEWIJZIGD 20-12-2026, was 0 VP) | Bij het plaatsen of de opbrengst |
@@ -32,7 +32,7 @@ TESTBASELINE (15-12-2026) — De VP-bronnen en de eindtelling hieronder zijn een
 
 GEWIJZIGD (31-12-2026, Martijn via de keuzepagina), TESTBASELINE — *was: het spel eindigt na generatie 5.*
 
-- Haalt iemand **40 VP** op de VP-tracker, dan is dit de laatste generatie. Die speel je helemaal uit, dus iedereen heeft evenveel beurten.
+- Haalt iemand **40 VP** op de VP-tracker, dan is dit de laatste generatie. Die speel je helemaal uit, dus iedereen heeft evenveel beurten. Dat geldt ook als je de 40 pas in de statusfase haalt (bevestigd 2-1-2027, Martijn via de keuzepagina).
 - Het spel duurt minstens 4 en hooguit 6 generaties. Staat iemand al vóór generatie 4 op 40, dan is generatie 4 de laatste. Haalt niemand 40, dan is generatie 6 de laatste.
 - Spoor-VP tellen niet mee voor de grens; die komen er pas bij de eindtelling bij.
 - Ook wie de 40 pas in de statusfase haalt, tot en met de missie-uitkering (stap 8), maakt van deze generatie de laatste.

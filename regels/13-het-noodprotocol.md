@@ -8,7 +8,7 @@ Het Noodprotocol activeert in statusfase stap 6 wanneer de pot het verschuldigde
 
 - **Verschuldigd** = 5 (facties) + 1 per vaste P van alle families + 1 per level van elke **actieve** tegel + verhogingen − verlagingen, met een minimum van 0.
 - Alle verhogingen en verlagingen (wetten, Publieke Werken, Onderhoudscorps, Kelpkoepel, Hoofd Onderhoud, Dietz en andere kaarten) tellen op één hoop. Onderhoud daalt nooit onder 0; onbenutte verlaging wordt geen geld (§9).
-- **Ondergelopen tegels kosten geen onderhoud** zolang ze ondergelopen zijn, ook als ze pas in statusfase stap 5 onderliepen door een restkaart (§14). Nieuwe tegels kosten pas de generatie na aanschaf onderhoud (§5).
+- **Ondergelopen tegels kosten geen onderhoud** zolang ze ondergelopen zijn, ook als ze pas in statusfase stap 5 onderliepen door een restkaart (§14). Nieuwe tegels kosten pas de generatie na aanschaf onderhoud (§5), maar kunnen wel meteen onderlopen (2-1-2027, Martijn via de keuzepagina).
 - **Beschikbaar** = het geld in de pot na stap 5; materialen tellen niet mee (GEWIJZIGD 31-12-2026, Martijn via keuzekaart en chat, §12). Alle inkomsten van deze generatie zitten er dan in: events, missiegeld, afkoop, ruil, de potwaarde in geld van ingenomen hemellichamen (stap 4) en rendabele infrastructuur (stap 5).
 - **Tekort** = verschuldigd − beschikbaar. Is het tekort 0 of minder, dan betaalt de pot het onderhoud en is er geen Noodprotocol (zie *Herstel* voor wat er met het overschot kan gebeuren).
 
@@ -32,11 +32,11 @@ Catastrofe gaat altijd voor: kan de pot geen enkele actieve tegel betalen, dan i
 
 1. **Posities.** Elke familie krijgt hooguit één positie.
    - **1e:** de hoogste bijdragescore (missiekaart-linkerkant, §8). Alleen een familie met minstens één linkerbijdrage in deze generatie komt in aanmerking; anders blijft de plek leeg.
-   - **2e:** de hoogste invloed in het Technisch Gilde (de winnaar van het Technisch Gilde uit stap 2).
+   - **2e:** de hoogste invloed in het Technisch Gilde (de winnaar van het Technisch Gilde uit stap 2). De eindstand telt, na alle kaarten en effecten (§7, 2-1-2027, Martijn via de keuzepagina).
    - **3e:** het hoogste I-spoor.
    - Heeft een familie al een positie, dan gaat het criterium naar de volgende familie. Bij gelijkstand wint de hoogste positie in de beurtvolgorde.
    - Crisismanager Dahl zet zijn eigenaar op de 1e positie; de anderen schuiven één plek op. Had de eigenaar al een positie, dan vervalt die oude plek. Er zijn nooit meer dan drie posities: wie naar een 4e plek zou schuiven, verliest zijn positie.
-2. **Aanwijzen.** De posities wijzen om beurten (1e, 2e, 3e, 1e, …) één actieve tegel aan die onderloopt, tot de aangewezen levels samen het tekort halen. Je moet een tegel kiezen met een level **niet hoger dan het resterende tekort**; bestaat die niet, dan de aanwijsbare tegel met het laagste level. Tegels die deze generatie niet kunnen onderlopen (Pompstation, kaarteffecten), mogen niet worden aangewezen. Lege posities worden overgeslagen.
+2. **Aanwijzen.** De posities wijzen om beurten (1e, 2e, 3e, 1e, …) één actieve tegel aan die onderloopt, tot de aangewezen levels samen het tekort halen. Je moet een tegel kiezen met een level **niet hoger dan het resterende tekort**; bestaat die niet, dan de aanwijsbare tegel met het laagste level. Tegels die deze generatie niet kunnen onderlopen (Pompstation, kaarteffecten), mogen niet worden aangewezen. Zijn alle tegels die overblijven zo beschermd, dan vervalt de rest van het tekort (2-1-2027, Martijn via de keuzepagina). Lege posities worden overgeslagen.
 3. **Gespaard** blijven alle tegels die niet zijn aangewezen.
 
 Terugvalregel: heeft geen enkele familie een positie, dan wijst de familie met de hoogste positie in de beurtvolgorde aan.

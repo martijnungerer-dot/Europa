@@ -7,7 +7,8 @@ import { isBeurteffect } from "../../motor/src/invloedskaarten.ts";
 import { som as voordeel } from "../../motor/src/techniek.ts";
 import { biedtTerug, handelaars, havenruil, haventol, ruilbaar } from "../../motor/src/havenhandel.ts";
 import { incentivebeloning } from "../../motor/src/incentives.ts";
-import type { Conversie, Handelswaar, MogelijkeZet, Vloot, Werkplaats, Zet } from "../../motor/src/index.ts";
+import type { Conversie, Handelswaar, MogelijkeZet, Vloot, Zet } from "../../motor/src/index.ts";
+import { werkplaatstegel } from "../../motor/src/inhoud.ts";
 import { KORTING_VANAF, noemPotdeel, Tafel } from "../../motor/src/tafel.ts";
 import { wetkaart } from "../../motor/src/wetkaarten.ts";
 import { tegelprijs } from "../../motor/src/wetten.ts";
@@ -364,7 +365,7 @@ function Bereik({ id }: { id: string }) {
 
 const GROEPEN: Record<string, string> = {
   bied: "Bieden", "bied-dubbel": "Bieden", "koop-kaart": "Kaarten kopen", "koop-af": "Kaarten afkopen", "missie-links": "Missie", "missie-rechts": "Missie",
-  "koop-techniek": "Techniek", handel: "Ruilen op een Safe Haven", prowess: "Factieacties", brownout: "Factieacties", herstructurering: "Factieacties", "gilde-herstel": "Factieacties", "versnelde-bouw": "Factieacties", corporatiekaart: "Factieacties", speculeer: "Ruilen met de pot", markt: "Ruilen met de pot", afluisteren: "Signaalonderschepping", "publieke-werken": "Publieke Werken", scheepswerf: "Scheepswerf", invloedskaart: "Invloedskaarten", beweeg: "Vloten bewegen", ruil: "Ruilen met de pot",
+  "koop-techniek": "Techniek", handel: "Ruilen op een Safe Haven", prowess: "Factieacties", brownout: "Factieacties", herstructurering: "Factieacties", "gilde-herstel": "Factieacties", "versnelde-bouw": "Factieacties", corporatiekaart: "Factieacties", speculeer: "Ruilen met de pot", markt: "Ruilen met de pot", afluisteren: "Signaalonderschepping", "publieke-werken": "Publieke Werken", schipdeel: "Generatieschip", scheepswerf: "Scheepswerf", invloedskaart: "Invloedskaarten", beweeg: "Vloten bewegen", ruil: "Ruilen met de pot",
 };
 
 /** Voor wie iets niet op het bord kan vinden: alles wat nu mag, per soort. */
@@ -414,7 +415,8 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
   }
   if (inhoud.invloedskaarten.has(sleutel)) return { titel: "Invloedskaart", tint: SPOORKLEUR.I, inhoud: <Invloedskaart id={sleutel} />, eigen: () => false };
   if (inhoud.tegels.has(sleutel)) {
-    const rij = rijen.tegels[sleutel]!;
+    const rij = rijen.tegels[sleutel] ?? {};
+    const werkplaats = zicht.werkplaatsen.find((w) => werkplaatstegel(w.soort) === sleutel);
     const staat = zicht.tegels.find((t) => t.id === sleutel);
     const tegel = inhoud.tegels.get(sleutel)!;
     const schuif = tafel.prijsschuif(sleutel);
@@ -429,7 +431,8 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
           {zicht.brownout.includes(sleutel) && <p>Dicht door een Gerichte Brownout: niemand gebruikt deze tegel in deze biedfase.</p>}
           {schuif !== 0 && <Regel kop="Verplaatst">van level {tegel.level} naar level {tafel.tegel(sleutel).level} met Herstructurering. Wat je hier met geld koopt of activeert, kost {Math.abs(schuif)} geld {schuif < 0 ? "minder" : "meer"} dan hieronder staat. De voorwaarden blijven gelijk.</Regel>}
           {tinker && <Regel kop={`Tinkerwerkplaats van ${huis(inhoud, tinker.eigenaar)}:`}>hier kun je hetzelfde doen, voor 1 geld minder. Is de werkplaats van een ander, dan krijgt die familie 1 geld van de bank.</Regel>}
-          {staat?.koper && <Regel kop="Gekocht door">{huis(inhoud, staat.koper)}</Regel>}
+          {werkplaats && <p>{inhoud.ontwikkelingskaarten.get(WERKPLAATS[werkplaats.soort].kaart)!.effecttekst}</p>}
+          {staat?.koper && <Regel kop={werkplaats ? "Van" : "Gekocht door"}>{huis(inhoud, staat.koper)}</Regel>}
           {!staat && <Regel kop="Prijs">{tegelprijs(tafel, sleutel)} geld en {tegel.aanschafMaterialen} materialen, {voorwaarde(tegel.voorwaarde)}</Regel>}
           {!staat && TEGEL_VP[tegel.level - 1]! > 0 && <Regel kop="Voor de koper">{TEGEL_VP[tegel.level - 1]} VP; bouwt de pot de tegel, dan krijgt niemand die</Regel>}
           {(["upgrade", "technologiefiche", "enginekaart", "actie", "voorwaarde", "systeembreed_effect", "persoonlijke_winst", "activeringsprijs"] as const).map((veld) => {
@@ -485,21 +488,6 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
       return { titel: "Tijdlijn", tint: "#8a651a", inhoud: null };
     case "pot":
       return { titel: `De pot: ${noemPotdeel({ geld: zicht.pot, materialen: zicht.potMaterialen })}`, tint: "#a87a22", inhoud: <><p className="zacht">Het geld betaalt het onderhoud. Een nieuwe tegel kost de pot 2 geld en 1 materiaal per level. Je kunt ook met de pot ruilen.</p><Ruilhulp /></> };
-    case "werkplaats": {
-      const { naam, kaart: van } = WERKPLAATS[id as Werkplaats["soort"]];
-      const ligt = zicht.werkplaatsen.find((w) => w.soort === id);
-      return {
-        titel: naam,
-        tint: "#1e7a58",
-        inhoud: (
-          <>
-            {ligt && <Regel kop="Van">{huis(inhoud, ligt.eigenaar)}</Regel>}
-            <p>{inhoud.ontwikkelingskaarten.get(van)!.effecttekst}</p>
-            {(zicht.bezet[id!] ?? []).length > 0 && <Regel kop="Deze biedfase gebruikt door">{zicht.bezet[id!]!.map((wie) => huis(inhoud, wie)).join(", ")}</Regel>}
-          </>
-        ),
-      };
-    }
     case "facties":
       return { titel: "De vijf facties", tint: "#6d4fa3", inhoud: <Factieoverzicht />, eigen: (z) => plekken(inhoud, z.zet).some((p) => p in FACTIE) };
     case "infra":

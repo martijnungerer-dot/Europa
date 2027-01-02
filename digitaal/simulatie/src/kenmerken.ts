@@ -9,7 +9,7 @@ import { GENERATIES, RACEDOEL, Tafel, TOP } from "../../motor/src/tafel.ts";
 import { subactierecht } from "../../motor/src/techniek.ts";
 
 const INKOMEN = [0, 1, 2, 4, 6, 9, 12, 14, 16, 18];
-const STAPPEN = ["facties", "deep-space", "inkomen", "onderhoud", "aanschaf", "pot-bouwt", "schipbouw", "missie", "generatie-einde"] as const;
+const STAPPEN = ["facties", "deep-space", "inkomen", "onderhoud", "aanschaf", "pot-bouwt", "missie", "generatie-einde"] as const;
 const ACTIES = ["corporatiekaart", "technological-prowess", "deep-space-integratie", "europa-verenigd", "verkenningsmissie-1", "verkenningsmissie-2", "reparatie", "versnelde-bouw", "gerichte-brownout", "herstructurering"];
 
 export const spoorVp = (f: Familie): number =>

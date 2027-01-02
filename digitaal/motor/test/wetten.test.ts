@@ -167,29 +167,33 @@ test("§19.1: wie de wet bracht, heeft +1 stemkracht en beslist bij gelijkspel",
   assert.deepEqual([f(verdeeld, ORSINI).vpPolitiek, f(verdeeld, HALDEN).vpPolitiek], [2, 2], "evenveel steun: niemand krijgt de extra VP");
 });
 
+const VETO = "Juridisch Vetorecht";
 test("Bijlage A Juridisch Vetorecht: na het onthullen telt één variant 3 stemkracht minder", () => {
   const s = stem(stemming((x) => f(x, HALDEN).techniek.push("IN-hooggerechtshof-l3:engine"), "WK-06", HALDEN), {
     [ORSINI]: [op(0)], [HALDEN]: [op(1)], [LINDQVIST]: [op(0)], [SARRA]: [op(0)],
   });
-  assert.deepEqual([s.vraag!.soort, s.vraag!.speler, s.vraag!.opties.length], ["vetorecht", HALDEN, 4]);
+  assert.deepEqual([s.vraag!.soort, s.vraag!.speler, s.vraag!.opties], ["kaartmoment", HALDEN, ["pas", VETO]]);
+  assert.deepEqual([motor.zicht(s, HALDEN).vraag!.speler, motor.zicht(s, ORSINI).vraag!.speler, motor.zicht(s, ORSINI).vraag!.opties], [HALDEN, "", []], "de tafel ziet niet wie er iets kan");
+  const veto = antwoord(s, VETO);
+  assert.deepEqual([veto.vraag!.soort, veto.vraag!.opties], ["vetorecht", [op(0), op(1), op(2)]]);
   // Midden heeft 1 + 1 en rechts 2: zonder links is het gelijk, en Halden beslist.
-  assert.equal(antwoord(s, op(2)).vraag!.soort, "stemuitslag");
-  assert.equal(antwoord(antwoord(s, op(0)), op(2)).wetten.aangenomen[0]!.variant, 2);
+  assert.equal(antwoord(veto, op(2)).vraag!.soort, "stemuitslag");
+  assert.equal(antwoord(antwoord(veto, op(0)), op(2)).wetten.aangenomen[0]!.variant, 2);
 });
 
 test("Bijlage A Juridisch Vetorecht: één keer per generatie, ook bij een herstemming; niet gebruiken bewaart het", () => {
-  const vraagtVeto = (keuze: Keuze) => {
+  const vraagtVeto = (gebruik: boolean) => {
     const s = stem(stemming((x) => {
       f(x, HALDEN).techniek.push("IN-hooggerechtshof-l3:engine");
       x.wetten.aangenomen = [{ wet: "WK-01", variant: 1, vanaf: 1 }];
       x.wetten.herstemmingen = [{ wet: "WK-01", door: SARRA }];
     }, "WK-06", HALDEN), { [ORSINI]: [op(0)], [HALDEN]: [op(0)], [LINDQVIST]: [op(0)], [SARRA]: [op(0)] });
-    assert.equal(s.vraag!.soort, "vetorecht");
-    const tweede = tot(antwoord(s, keuze), "stem");
+    assert.equal(s.vraag!.soort, "kaartmoment");
+    const tweede = tot(gebruik ? antwoord(antwoord(s, VETO), op(2)) : antwoord(s, "pas"), "stem");
     assert.equal(tweede.wetten.stemming!.herstemming, true);
-    return stem(tweede, Object.fromEntries(ALLEN.map((id) => [id, [op(0)]]))).vraag?.soort === "vetorecht";
+    return stem(tweede, Object.fromEntries(ALLEN.map((id) => [id, [op(0)]]))).vraag?.opties.includes(VETO);
   };
-  assert.deepEqual([vraagtVeto(op(2)), vraagtVeto("niet")], [false, true]);
+  assert.deepEqual([vraagtVeto(true), vraagtVeto(false)], [false, true]);
 });
 
 test("§19.1: de pot krijgt eenmalig het bedrag van de variant en de wet geldt direct, ook in generatie 5", () => {
@@ -510,7 +514,7 @@ test("wet 7: niet meedoen kost 2, links bijdragen geeft 1, of rechts geeft 2 en 
   };
   const links: Zet = { soort: "missie-links", speler: ORSINI };
   assert.deepEqual(verschil("Gedeelde verantwoordelijkheid", links), [1, 0, 0]);
-  assert.deepEqual(verschil("Vrijwillig initiatief", links), [-1, 0, 0]);
+  assert.deepEqual(verschil("Vrijwillig initiatief", links), [-1, 0, 1], "ook het extra geld telt voor de barometer");
   const rechts = motor.zetten(beurt()).find((z) => z.zet.soort === "missie-rechts" && !z.reden)!.zet;
   assert.deepEqual(verschil("Vrijwillig initiatief", rechts), [2, 0, 0]);
 });

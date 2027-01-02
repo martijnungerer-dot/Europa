@@ -43,15 +43,13 @@ Kernprincipe: **oogsten → betalen → bouwen → opruimen.**
 
 - 6\. **Onderhoud & Noodprotocol** — de pot betaalt het onderhoud over de actieve infrastructuur die aan het begin van de statusfase stond (ondergelopen tegels kosten geen onderhoud, ook niet als ze pas in stap 5 door een restkaart onderlopen); bij tekort activeert het Noodprotocol (§13). Is er geen tekort, dan herstelt de pot daarna ondergelopen tegels zolang het geld reikt (level + 2 per tegel, §13).
 
-- 7\. Bouw — infrastructuuraanschaf en het generatieschip.
+- 7\. Bouw — infrastructuuraanschaf.
 
 > **a) Persoonlijke aanschaf:** in beurtvolgorde koopt elke speler desgewenst één infrastructuurtegel per beurt (voorwaarden, plekken en kosten volgens §9; betaling met persoonlijk geld; de koper ontvangt de ontwikkelingstokens van de tegel en deze tellen direct). Dit herhaalt in rondes tot alle spelers direct na elkaar passen. **Baseline: maximaal 2 tegels persoonlijke aanschaf per speler per generatie.**
 >
 > **OPEN:** *Deze cap voorkomt dat infrastructuuraanschaf, sinds v19 actieloos, de vermogende speler onbeperkt laat uitbreiden binnen één generatie. Het maximum van 2 is een baseline; specifieke ontwikkelingskaarten, infrastructuurtegels of factie-effecten mogen dit expliciet oprekken (bijv. "+1 persoonlijke aanschaf deze generatie"). Te bevestigen tijdens playtesting.*
 >
 > **b) Collectieve aanschaf:** de winnaar van het Technisch Gilde (1e plaats in stap 2 van deze statusfase) mag met geld en materialen uit de gemeenschapspot tegels bouwen, zoveel als de pot kan betalen (§9). Niemand krijgt daarvoor ontwikkelingstokens (31-12-2026). Won niemand het Gilde, dan bouwt de pot niet. GEWIJZIGD (28-12-2026, Martijn via keuzepagina).
->
-> **c) Generatieschip:** de families bouwen om de beurt aan het generatieschip, hooguit 2 onderdelen per familie per generatie. Wie de minste VP heeft, kiest als eerste (§9). TOEGEVOEGD (31-12-2026, Martijn via de keuzepagina), GEWIJZIGD (31-12-2026, Martijn via chat; was pas vanaf generatie 4), TESTBASELINE.
 >
 > *De wetstemming, vroeger stap 7c, vervalt (29-12-2026, Martijn via keuzepagina). De tafel stemt aan het einde van de ronde waarin de wet op de tijdlijn aan de beurt is (§19).*
 >

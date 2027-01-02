@@ -1,5 +1,6 @@
 import { laagVan } from "./grid.ts";
 import { geldkeuzes, inkoopbaar, kaartmoment, koopInvloed } from "./invloedskaarten.ts";
+import { plaatsVan } from "./bordpersonages.ts";
 import { maakTijdlijn } from "./opzet.ts";
 import type { Afhandeling, StapVan, Stem, Variant } from "./staat.ts";
 import { type Tafel } from "./tafel.ts";
@@ -9,7 +10,6 @@ import { WETTEN, wetkaart, type Variantnaam } from "./wetkaarten.ts";
 const RAAD = "FA-kolonistenraad";
 /** Zoveel wetten trekt de winnaar van de Kolonistenraad om er één uit te kiezen. */
 const TREKKEN = 3;
-const NIET = "niet";
 const LIGGEN = "laten liggen";
 const LEGITIMITEIT = 3;
 /** Zoveel stemkracht heeft Agendazetter extra (Bijlage B). */
@@ -74,7 +74,8 @@ export const tegelprijs = (tafel: Tafel, id: string): number =>
   Math.max(0, tafel.tegel(id).aanschafGeld - (geldt(tafel, "Deregulering van de bouw") ? 2 : 0));
 
 /** Wet 2 en 10: nadat een familie een tegel activeerde en daar iets voor betaalde. */
-export function wetNaActivering(tafel: Tafel, speler: string, tegel: string): void {
+export function wetNaActivering(tafel: Tafel, speler: string, waar: string): void {
+  const tegel = plaatsVan(tafel, waar);
   const { level } = tafel.tegel(tegel);
   if (level >= 2 && geldt(tafel, "Publieke exploitatie")) betaalWet(tafel, speler, 1, "pot", "Publieke exploitatie");
   if (level >= 3 && geldt(tafel, "Gebruikersbijdrage")) betaalWet(tafel, speler, 1, "pot", "Gebruikersbijdrage");
@@ -308,36 +309,26 @@ export const WETSTAPPEN: { [D in Wetstap]: Afhandeling<StapVan<D>> } = {
         familie.legitimiteit -= stem.legitimiteit;
         tafel.meld("stem", `${tafel.huis(speler)} stemt met ${kracht(tafel, speler, stem)} stemkracht op ${kaart.varianten[stem.variant].naam}`, speler);
       }
-      tafel.eerst(kaartmoment("stemmen", beurtvolgorde), { doe: "vetorecht", wachtend: beurtvolgorde, stemmen, minder: [0, 0, 0] });
+      tafel.eerst(kaartmoment("stemmen", beurtvolgorde), { doe: "stemuitslag", stemmen, minder: [0, 0, 0] });
     },
   },
-  /** Juridisch Vetorecht van het Hooggerechtshof werkt na het onthullen (Bijlage A). */
+  /** Juridisch Vetorecht van het Hooggerechtshof werkt na het onthullen, op het moment voor de kaarten (Bijlage A). */
   vetorecht: {
-    voer(tafel, { wachtend, stemmen, minder }) {
-      const speler = wachtend[0];
-      if (!speler) return tafel.eerst({ doe: "stemuitslag", stemmen, minder });
+    voer: (tafel, { speler }) => ({ speler, tekst: `Welke variant telt ${som(tafel, speler, "vetorecht")} stemkracht minder?`, opties: VARIANTEN.map((variant) => ({ variant })) }),
+    antwoord(tafel, { speler }, keuze) {
+      const { variant } = keuze as { variant: Variant };
       const sterkte = som(tafel, speler, "vetorecht");
-      if (sterkte === 0 || tafel.familie(speler).veto) return tafel.eerst({ doe: "vetorecht", wachtend: wachtend.slice(1), stemmen, minder });
-      return { speler, tekst: `Welke variant telt ${sterkte} stemkracht minder?`, opties: [NIET, ...VARIANTEN.map((variant) => ({ variant }))] };
-    },
-    antwoord(tafel, { wachtend, stemmen, minder }, keuze, speler) {
-      const nu = [...minder];
-      if (keuze !== NIET) {
-        const { variant } = keuze as { variant: Variant };
-        const sterkte = som(tafel, speler, "vetorecht");
-        nu[variant]! += sterkte;
-        tafel.familie(speler).veto = true;
-        const { naam } = inStemming(tafel).kaart.varianten[variant];
-        tafel.meld("wet", `Met Juridisch Vetorecht van ${tafel.huis(speler)} telt ${naam} ${sterkte} stemkracht minder`, speler);
-      }
-      tafel.eerst({ doe: "vetorecht", wachtend: wachtend.slice(1), stemmen, minder: nu });
+      const uitslag = tafel.staat.stappen.find((s) => s.doe === "stemuitslag")!;
+      uitslag.minder[variant]! += sterkte;
+      tafel.familie(speler).veto = true;
+      tafel.meld("wet", `Met Juridisch Vetorecht van ${tafel.huis(speler)} telt ${inStemming(tafel).kaart.varianten[variant].naam} ${sterkte} stemkracht minder`, speler);
     },
   },
   stemuitslag: {
     voer(tafel, { stemmen, minder }) {
       const { kaart, door } = inStemming(tafel);
       const { beurtvolgorde } = tafel.staat;
-      // TESTAANNAME: een variant zonder stemmen kan door haar stembonus winnen (README, vraag 50).
+      // Een variant zonder stemmen kan door haar stembonus winnen (§19).
       const totaal = VARIANTEN.map((variant) =>
         beurtvolgorde.filter((id) => stemmen[id]!.variant === variant).reduce((n, id) => n + kracht(tafel, id, stemmen[id]!), kaart.varianten[variant].stembonus - minder[variant]!),
       );

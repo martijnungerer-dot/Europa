@@ -44,7 +44,7 @@ Legitimiteit blijft een afzonderlijk politiek middel en is niet via de pot-ruil 
 
 **Wat er naar de pot gaat**
 
-- Van elk gevuld linkervakje gaat **2 geld naar de gemeenschapspot**; de rest gaat naar de bank (GEWIJZIGD 28-12-2026, Martijn via keuzepagina; was: alles naar de pot). De bijdrager betaalt evenveel, krijgt evenveel VP en de barometer telt het hele bedrag.
+- Van elk gevuld linkervakje gaat **2 geld naar de gemeenschapspot**; de rest gaat naar de bank (GEWIJZIGD 28-12-2026, Martijn via keuzepagina; was: alles naar de pot). De bijdrager betaalt evenveel, krijgt evenveel VP en de barometer telt het hele bedrag, ook geld dat door een wet extra wordt betaald (2-1-2027, Martijn via de keuzepagina).
 
 - Van elke versneller aan de rechterkant gaat ook **2 geld naar de pot**, de rest naar de bank (GEWIJZIGD 28-12-2026, Martijn via keuzekaart; was: alles naar de pot).
 

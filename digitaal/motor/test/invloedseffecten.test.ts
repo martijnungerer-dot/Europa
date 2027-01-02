@@ -417,6 +417,21 @@ test("Motie van orde: jouw variant krijgt 2 stemkracht extra", () => {
   assert.deepEqual(met, [zonder[0], zonder[1], zonder[2]! + 2]);
 });
 
+test("Motie van orde en Juridisch Vetorecht: één voor één in beurtvolgorde, tot iedereen past", () => {
+  const start = eindeBiedfase((x) => {
+    x.tijdlijn = [{ kaart: "EV1-02", plaatser: null }, { kaart: "WK-06", plaatser: ORSINI }];
+    f(x, HALDEN).techniek.push("IN-hooggerechtshof-l3:engine");
+    geef(x, "motie-van-orde", SARRA);
+  });
+  let s = tot(start, "stem");
+  while (s.vraag!.soort === "stem") s = antwoord(s, s.vraag!.opties[0]!);
+  assert.deepEqual([s.vraag!.speler, s.vraag!.opties], [HALDEN, ["pas", "Juridisch Vetorecht"]]);
+  s = antwoord(s, "pas");
+  assert.equal(s.vraag!.speler, SARRA);
+  const motie = antwoord(s, keuzes(s, "motie-van-orde")[0]!);
+  assert.deepEqual([motie.vraag!.speler, motie.vraag!.opties], [HALDEN, ["pas", "Juridisch Vetorecht"]], "na de kaart mag Halden alsnog");
+});
+
 /** Orsini valt Halden aan op rij 3, midden; `gevecht` legt vloten en kaarten neer. */
 function slag(aanvaller: string[], verdediger: string[], vooraf: (s: Staat) => void = () => {}): Staat {
   const s = tafel();

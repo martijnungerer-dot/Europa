@@ -71,7 +71,7 @@ Op de tegels heet het systeembrede effect **Voor de kolonie** en de persoonlijke
 **Punten op tegels.** TOEGEVOEGD (31-12-2026, Martijn via de keuzepagina), TESTBASELINE — Koop je zelf een tegel van level 3, dan krijg je direct 2 VP; bij level 4 zijn dat 3 VP. Level 1 en 2 geven geen VP. Je krijgt ze één keer, bij de koop, ook als je de tegel met een kaart of Actie koopt. Bouwt de pot de tegel, of komt hij gratis op het bord, dan krijgt niemand VP.
 
 ## Het generatieschip
-TOEGEVOEGD (31-12-2026, Martijn via de keuzepagina), TESTBASELINE — De families bouwen samen aan een schip dat Europa verlaat. Dat gebeurt in statusfase stap 7c, na het bouwen met de pot, in elke generatie. GEWIJZIGD (31-12-2026, Martijn via chat), was pas vanaf generatie 4.
+TOEGEVOEGD (31-12-2026, Martijn via de keuzepagina), TESTBASELINE — De families bouwen samen aan een schip dat Europa verlaat. Een onderdeel bouwen is een hoofdactie in je eigen beurt, in elke generatie. GEWIJZIGD (2-1-2027, Martijn via de keuzepagina) — *was: in statusfase stap 7c, wie de minste VP had eerst, hooguit 2 onderdelen per generatie.*
 
 Het schip gaat tweehonderd jaar onderweg zijn. De mensen aan boord weten niet precies waarheen, en maken zich klaar voor een wereld die niemand kent (idee van Martijn).
 
@@ -86,8 +86,6 @@ Het schip gaat tweehonderd jaar onderweg zijn. De mensen aan boord weten niet pr
 - De P gaat aan boord, maar de vaste voorraad blijft gelijk: in stap 9 vul je de beschikbare P gewoon weer aan (§4). Tijdelijke P mag ook.
 - Leg een token van je familie op het onderdeel.
 - Een familie bouwt per spoor hooguit één onderdeel.
-- Je bouwt hooguit 2 onderdelen per generatie, één per beurt. De ronde gaat door tot iedereen na elkaar past.
-- De familie met de minste VP op de tracker kiest als eerste, daarna de volgende. De volgorde ligt vast aan het begin van stap 7c. Bij evenveel VP gaat de beurtvolgorde voor (uitwerking van Claude).
 - Je krijgt de VP direct. Een onderdeel telt niet als infrastructuurtegel en kost geen onderhoud.
 - Een vol schip eindigt het spel niet; dat doet alleen de race tot 40 (§2).
 
@@ -101,6 +99,8 @@ Publieke Werken geeft geen missiepositie, legitimiteit of missiebijdrage. Onderh
 **Onderloop**
 
 Wanneer de gemeenschapspot het onderhoud niet dekt, loopt infrastructuur onder (§13). Ondergelopen tegels zijn onbruikbaar: acties, aankopen en toegang vervallen tot herstel. Ondergelopen tegels kosten geen onderhoud. **Herstellen** is een open actie in de biedfase: betaal level + 2 aan de pot en de tegel werkt direct (TESTBASELINE 15-12-2026, §13).
+
+**Werkplaatsen zijn gewone infrastructuur.** TOEGEVOEGD (2-1-2027, Martijn via de keuzepagina) — De Koeriersdienst, de Vashti Fabriek en de Tinkerwerkplaats (Bijlage C) volgen alle regels voor tegels. Het zijn tegels van level 1: ze kosten 1 onderhoud, kunnen onderlopen en zijn te herstellen voor 3 geld. Alleen nemen ze geen plek in, zoals op de kaart staat. *Level 1 en niet verplaatsbaar met Herstructurering is een uitwerking van Claude.*
 
 Het volledige huidige infrastructuuroverzicht staat in Bijlage A. Alle gewone L3/L4-koopvoorwaarden zijn aangepast naar T6/T9. De lagere voorwaarden voor P-acties, het Hooggerechtshof en de Inlichtingendienst zijn expliciete uitzonderingen. Thematische D-voorwaarden en ketentriggers worden apart geaudit; zij worden niet automatisch verdubbeld.
 

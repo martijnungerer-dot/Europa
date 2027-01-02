@@ -1,4 +1,4 @@
-import { bezet, heropener, isDicht, weigerTegel } from "./bordpersonages.ts";
+import { bezet, heropener, isDicht, plaatsVan, weigerTegel } from "./bordpersonages.ts";
 import { hemellagen } from "./hemel.ts";
 import { vervul } from "./incentives.ts";
 import { betaalInvloed, weigerInvloed } from "./invloedskaarten.ts";
@@ -136,7 +136,7 @@ export function gebruikPTegel(tafel: Tafel, speler: string, tegel: string, grati
   const betaald = [...(prijs.P > 0 ? [`${prijs.P} P`] : []), ...(geld > 0 ? [`${geld} geld`] : []), ...(prijs.invloed > 0 ? [`${prijs.invloed} invloed`] : [])].join(" en ");
   tafel.meld("p-tegel", `${tafel.huis(speler)} gebruikt ${tafel.tegel(tegel).naam}${betaald ? ` voor ${betaald}` : ""}`, speler);
   if (betaald) wetNaActivering(tafel, speler, tegel);
-  vervul(tafel, speler, { soort: "tegel", actie: "gebruiken", tegel });
+  vervul(tafel, speler, { soort: "tegel", actie: "gebruiken", tegel: plaatsVan(tafel, tegel) });
   // Eerst betalen, dan pas zien wat de tegel oplevert.
   if (keuze.length > 0) tafel.eerst(...keuze, { doe: "tegelactie", speler, tegel });
   else voerTegelactie(tafel, speler, tegel);

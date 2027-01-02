@@ -25,7 +25,7 @@ GEWIJZIGD (29-12-2026, Martijn via chat en keuzepagina): wetten liggen op de tij
 
 Een effect dat je zelf mag inzetten, kies je gesloten bij je stem. Hooggerechtshof werkt na het onthullen.
 
-**7. Uitslag.** De variant met de meeste stemkracht is aangenomen. Een meerderheid is niet nodig en de wet afwijzen kan niet. Bij gelijkspel beslist de familie die de wet op de tijdlijn bracht.
+**7. Uitslag.** De variant met de meeste stemkracht is aangenomen. Een meerderheid is niet nodig en de wet afwijzen kan niet. Ook een variant waar niemand op stemt, kan winnen door de stembonus. Extra stemkracht van Motie van orde telt voor de variant, niet voor de steun van een familie (2-1-2027, Martijn via de keuzepagina). Bij gelijkspel beslist de familie die de wet op de tijdlijn bracht.
 
 **8. Geld en ingang.** De pot krijgt eenmalig het bedrag bij de aangenomen variant (§19.3). De wet geldt direct, naast alle andere wetten, tot het einde van het spel of tot iemand haar weghaalt. Staat er "in een generatie" of "deze generatie" in een wet, dan telt de hele generatie mee, ook de rondes vóór de stemming.
 
@@ -72,6 +72,8 @@ TOEGEVOEGD (29-12-2026, Martijn via keuzepagina; uitwerking van Claude).
 **Overige afspraken.** Je mag per wet stemmen wat je wilt; het spel houdt geen politiek profiel bij. Tijdelijke P van de Kolonistenraad en de beloningen van de 2e en 3e plaats staan in §7, de andere functies van legitimiteit in §8. Tijdelijke wetten, Vrienden in het Volk en Wetsblokkade blijven GEPARKEERD.
 
 ## 19.4 De elf wetkaarten
+
+Open protocollen telt alleen bij het kopen van een upgrade, fiche of enginekaart, niet voor het aantal technische subacties (bevestigd 2-1-2027, Martijn via de keuzepagina).
 
 De kolom "Herkenbaar als" is uitleg en komt niet op de kaart. De stembonus telt mee bij de stemkracht van die variant. De stembonussen zijn nog die van vóór 28-12-2026; bedragen en stembonussen blijven testwaarden. "Naar de pot" is het geld dat de pot eenmalig krijgt als de variant bij een gewone stemming wint.
 

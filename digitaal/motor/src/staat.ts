@@ -114,6 +114,8 @@ export type Zet =
   | { soort: "missie-links"; speler: string }
   | { soort: "missie-rechts"; speler: string; versneller: number }
   | { soort: "publieke-werken"; speler: string }
+  /** Een onderdeel van het generatieschip bouwen (§9). */
+  | { soort: "schipdeel"; speler: string; deel: string }
   /** Het familiebord van Huis Sarra: de tafel stemt aan het einde van de ronde opnieuw over deze wet (§4, §19.2). */
   | { soort: "herstemming"; speler: string; wet: string }
   /** Signaalonderschepping: de gesloten biedingen van één tegenstander op één factie (§10). */
@@ -447,14 +449,11 @@ export type Stap =
   | { doe: "basis-ability"; speler: string; geplaatst: string[] }
   | { doe: "pot-bouwt" }
   | { doe: "exclusief"; speler: string; gekozen: string[] }
-  /** `rij`: de volgorde bij het generatieschip, wie de minste VP heeft eerst; leeg tot de stap begint. */
-  | { doe: "schipbouw"; rij: string[]; beurt: number; passen: number; gebouwd: Record<string, number> }
   | ({ doe: "stemming" } & Stemming)
   | { doe: "kies-herstemming" | "kies-weghalen" | "wetsstapel"; speler: string }
   /** `nu` is de stem waar de eerste van `wachtend` mee bezig is. */
   | { doe: "stem"; wachtend: string[]; stemmen: Record<string, Stem>; nu: Partial<Stem> }
   | { doe: "stemmen-open"; stemmen: Record<string, Stem> }
-  | { doe: "vetorecht"; wachtend: string[]; stemmen: Record<string, Stem>; minder: number[] }
   | { doe: "stemuitslag"; stemmen: Record<string, Stem>; minder: number[] }
   | { doe: "bestuurswet"; factie: string }
   /** Een overgebleven event in statusfase stap 5. */
@@ -487,7 +486,7 @@ export type Stap =
   /** De kaart zwerft tot een familie hem neemt. */
   | { doe: "opvang"; kaart: string; wachtend: string[]; prijs: number }
   | { doe: "lading"; kaart: string; wachtend: string[]; geld: number }
-  | { doe: "heel-vloot" | "leg-laag" | "munt-verplaatsen" | "bod-hoger" | "marker-hoger"; speler: string }
+  | { doe: "heel-vloot" | "leg-laag" | "munt-verplaatsen" | "bod-hoger" | "vetorecht" | "marker-hoger"; speler: string }
   /** `aantal`: zoveel materialen in plaats van een herstel. */
   | { doe: "herstel-of-materialen"; speler: string; aantal: number }
   | { doe: "snelle-vloot" | "tegel-beschermen" | "kijk-laag"; speler: string }
@@ -541,6 +540,8 @@ export interface Vraag {
   factie?: string;
   /** Alleen de speler zelf mag de opties zien. */
   geheim?: boolean;
+  /** De vraag zelf verraadt wat je hebt: de tafel ziet dat er gewacht wordt, niet op wie of waarvoor (§14). In haar zicht is `speler` dan leeg. */
+  anoniem?: true;
   /** Deze vloot mag met zoveel stappen reizen, ook met een `Doorreis` langs tussenstops (§11). */
   reis?: { vloot: string; stappen: number };
   /** Dit is een eigen beurt in de statusfase: je mag eerst ook een Incentive plaatsen (§14). */
