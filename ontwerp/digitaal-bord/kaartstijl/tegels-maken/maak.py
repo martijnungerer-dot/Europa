@@ -43,11 +43,10 @@ def regel(fid,plaats,groepen):
     return '<div class="regel">'+''.join(f'<div class="groep {"vast" if w=="vast" else "kies"}">'+('' if w=='vast' else f'<small>{w.capitalize()}</small>')+'<em>of</em>'.join(vak(fid,plaats,v) for v in vs).replace('<em>of</em>','' if w in('vast','kies 3') else '<em>of</em>')+'</div>' for w,vs in groepen)+'</div>'
 # Factiekleuren uit het designsysteem, gelijk aan digitaal/bord/src/spel.ts
 KLEUR={'FA-corporatie':'#c4a455','FA-denktank':'#5c8db0','FA-kolonistenraad':'#6b9e6d','FA-prospecteerders':'#c47a4b','FA-technisch-gilde':'#8c70ad'}
-VARIANT=sys.argv[3] if len(sys.argv)>3 else 'b'
 def tegel(fid):
     naam,beeld,(y,x,g),ab,een,twee,drie=F[fid]
     rijen=[(1,een,''),(2,[twee],f'<span>{t("[3]")}+</span>'),(3,[drie],'')]
-    return f'''<div class="ft {VARIANT}" id="{fid}" style="--fk:{KLEUR[fid]}"><div class="art" style="background-image:url({art(beeld)});--y:{y};--x:{x};--g:{g}"></div>
+    return f'''<div class="ft" id="{fid}" style="--fk:{KLEUR[fid]}"><div class="art" style="background-image:url({art(beeld)});--y:{y};--x:{x};--g:{g}"></div>
 <header><b class="nm">{naam}</b></header><div class="bied" data-z="bied"></div><div class="plekken">{''.join(f'<i data-z="plek:{i}">{i}e</i>' for i in (1,2,3))}</div>
 <div class="lijf"><div class="rij ab"><div class="kk"><img class="ze" alt="" src="{Z[fid]}"></div><div class="kr" data-z="uitleg"><p><b>Ability</b> {t(ab)}</p></div></div>
 {''.join(f'<div class="rij p{n}"><div class="kk"><strong>{n}e</strong>{extra}</div><div class="kr" data-z="{n}">{"".join(regel(fid,n,g) for g in r)}</div></div>' for n,r,extra in rijen)}</div></div>'''

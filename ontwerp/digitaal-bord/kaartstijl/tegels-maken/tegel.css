@@ -34,10 +34,9 @@ header{position:relative;height:calc(18*var(--u));flex:none;background:linear-gr
 .kr>p>b{margin-right:.35em}
 /* Hier leggen de huizen die 1e, 2e en 3e zijn hun fiche neer. */
 .plekken{position:absolute;left:calc(2.2*var(--u));top:calc(8.4*var(--u));display:flex;gap:calc(1.2*var(--u))}.plekken i{width:calc(8*var(--u));height:calc(8*var(--u));border:calc(.32*var(--u)) dashed #e8c483;border-radius:50%;background:#0b151ba6;display:grid;place-items:center;font-weight:700;font-size:calc(3.3*var(--u));line-height:1}
-/* Factiekleur. a: alleen de linkerbalk. b: ook de naambalk en de lijnen, en een zweem in het donker. c: b met de rand in de kleur. */
-.a .kk,.b .kk,.c .kk{background:linear-gradient(90deg,color-mix(in srgb,var(--fk),#101c24 38%),color-mix(in srgb,var(--fk),#101c24 62%))}
-.b,.c{background:color-mix(in srgb,var(--fk),#0a141b 90%)}.b .kr,.c .kr{background:color-mix(in srgb,color-mix(in srgb,var(--fk),#0a141b 88%) 80%,transparent)}
-.b .rij,.c .rij{border-color:color-mix(in srgb,var(--fk),#14232d 35%)}
-.b header,.c header{background:linear-gradient(90deg,color-mix(in srgb,color-mix(in srgb,var(--fk),#0a141b 58%) 92%,transparent) 12%,transparent 58%)}
-.b .kies .vak,.c .kies .vak{background:color-mix(in srgb,var(--fk),#0f1c25 84%)}
-.c:after{border-color:var(--fk);border-width:calc(.7*var(--u))}
+/* Factiekleur (keuze B van Martijn, 2-1-2027): linkerbalk, naambalk, lijnen en een zweem in het donker; de rand blijft goud. */
+.kk{background:linear-gradient(90deg,color-mix(in srgb,var(--fk),#101c24 38%),color-mix(in srgb,var(--fk),#101c24 62%))}
+.ft{background:color-mix(in srgb,var(--fk),#0a141b 90%)}.kr{background:color-mix(in srgb,color-mix(in srgb,var(--fk),#0a141b 88%) 80%,transparent)}
+.rij{border-color:color-mix(in srgb,var(--fk),#14232d 35%)}
+header{background:linear-gradient(90deg,color-mix(in srgb,color-mix(in srgb,var(--fk),#0a141b 58%) 92%,transparent) 12%,transparent 58%)}
+.kies .vak{background:color-mix(in srgb,var(--fk),#0f1c25 84%)}
