@@ -7,7 +7,7 @@ import type { Baat } from "../../../motor/src/opbrengst.ts";
 import type { Gevecht as Strijd, Schip } from "../../../motor/src/staat.ts";
 import { Tafel } from "../../../motor/src/tafel.ts";
 import type { Techniek } from "../../../motor/src/techniek.ts";
-import { beeld, zegel } from "../beelden.ts";
+import { beeld, tegelbeeld, zegel } from "../beelden.ts";
 import { Icoon, Teken, useBlad } from "../Deel.tsx";
 import { HUIS, inhoud } from "../spel.ts";
 import { huis, invloedskaartnaam, keuzetekst, plaatsnaam, techniekdelen } from "../teksten.ts";
@@ -161,7 +161,9 @@ export function Gevecht() {
   const hand = mijn ? zicht.families[mijn.speler]!.invloedskaarten : null;
   const eigenHand = (hand ?? []).filter((k) => k !== null);
   const toonHand = mijn && (mijn.soort === "kaartmoment" || eigenHand.some((k) => groep.has(k))) ? eigenHand : [];
-  const fase = vraag?.soort === "kaartmoment" ? 0 : vraag?.soort === "schade" || vraag?.soort === "evacuatie" ? 1 : vraag?.soort === "terugtocht" ? 2 : -1;
+  const fase = vraag?.soort === "kaartmoment" ? 0 : vraag?.soort === "schade" || vraag?.soort === "evacuatie" ? 1 : vraag?.soort === "terugtocht" || vraag?.soort === "vuur" ? 2 : -1;
+  // De motor telt de ronde al op vóór het terugtrekken (niet bij een patstelling); voor de speler hoort dat nog bij deze ronde.
+  const ronde = gevecht.ronde - (fase === 2 && gevecht.geraakt ? 1 : 0);
   const naam = plaatsnaam(inhoud, zicht, gevecht.vak);
   const aanvaller = zijden[0]!.familie;
   const lanes = buren(gevecht.vak).filter((b) => verbonden(tafel, gevecht.vak, b.vak, b.richting));
@@ -183,7 +185,7 @@ export function Gevecht() {
         </svg>
         <div className="g-kop">
           <h1>{naam}</h1>
-          <div className="g-stappen"><span>Ronde {gevecht.ronde}</span>{["Inzetten", "Schade", "Terugtrekken"].map((t, i) => <span key={t} className={i === fase ? "nu" : ""}>{t}</span>)}</div>
+          <div className="g-stappen"><span>Ronde {ronde}</span>{["Inzetten", "Schade", "Terugtrekken"].map((t, i) => <span key={t} className={i === fase ? "nu" : ""}>{t}</span>)}</div>
           <Tewinnen tafel={tafel} gevecht={gevecht} aanvaller={aanvaller} />
         </div>
         {zijden.map(({ kant, familie, schepen, werk, kleur }) => {
@@ -252,7 +254,7 @@ interface Kaartje { id: string; naam: string; tekst: string; beeld: string | und
 function vlootkaartjes(tafel: Tafel, familie: string | null, schepen: Schip[], groep: Map<string, Keuze[]>): Kaartje[] {
   const maak = (t: Techniek, id: string, keuze: string | null): Kaartje => {
     const [naam, tekst] = techniekdelen(t.tekst);
-    return { id, naam, tekst, beeld: beeld(t.tegel), keuze };
+    return { id, naam, tekst, beeld: beeld(t.tegel) || tegelbeeld(t.tegel), keuze };
   };
   const fiches = schepen.flatMap((s) => { const t = s.fiche ? inhoud.techniek.get(s.fiche) : undefined; return t ? [maak(t, s.id, s.id)] : []; });
   if (!familie || schepen.length === 0) return fiches;

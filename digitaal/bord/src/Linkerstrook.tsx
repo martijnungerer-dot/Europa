@@ -7,6 +7,7 @@ import { achter, huisbeeld } from "./beelden.ts";
 import { Icoon, Incentivestand, kanHier, kleur, Merk, Nat, Pionnen, Teken, useBlad } from "./Deel.tsx";
 import { HUIS, inhoud } from "./spel.ts";
 import { huis, versnellerkopers } from "./teksten.ts";
+import { Familiebord } from "./Familiebord.tsx";
 import { Familiebalk, Inzicht } from "./Venster.tsx";
 import { PubliekeWerken, Wetten } from "./Wetten.tsx";
 import { Generatieschip } from "./Generatieschip.tsx";
@@ -318,7 +319,7 @@ function usePassend(sleutel: unknown) {
 
 /** Alles van de linkerkant tegelijk, uitvergroot naar het midden en passend op het scherm. */
 export function Linksoverzicht({ sluit }: { sluit(): void }) {
-  const { zicht, spel } = useBlad();
+  const { zicht, spel, open, drie } = useBlad();
   const rest = anderen(zicht.beurtvolgorde, spel.kijker);
   const ref = usePassend(`${rest.length}-${zicht.wetten.aangenomen.length}`);
   const families = useRef<HTMLElement>(null);
@@ -352,7 +353,7 @@ export function Linksoverzicht({ sluit }: { sluit(): void }) {
           </section>
           <section ref={families} className="deel deel-families">
             <h3>De andere families</h3>
-            {rest.map((id) => <Familiebalk key={id} id={id} />)}
+            {drie ? <div className="fb-rij">{rest.map((id) => <Familiebord key={id} id={id} onClick={() => open(`familie:${id}`)} />)}</div> : rest.map((id) => <Familiebalk key={id} id={id} />)}
           </section>
         </div></div>
       </div>

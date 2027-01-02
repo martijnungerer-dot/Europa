@@ -28,3 +28,11 @@ export const zegel = (naam: string): string | undefined => zegels[`../../../ontw
 const factietegels = import.meta.glob<string>("../../../ontwerp/digitaal-bord/kaartstijl/factietegels/*.jpg", { query: "?inline", import: "default", eager: true });
 /** De hele factietegel (kaartstijl/factietegels/), goedgekeurd door Martijn op 2-1-2027. */
 export const factietegel = (id: string): string | undefined => factietegels[`../../../ontwerp/digitaal-bord/kaartstijl/factietegels/${id}.jpg`];
+
+const borden = import.meta.glob<string>("../../../ontwerp/digitaal-bord/kaartstijl/{borden/FB-*.jpg,incentives/*.png,pionnen/*.png}", { query: "?inline", import: "default", eager: true });
+const opBord = (pad: string): string | undefined => borden[`../../../ontwerp/digitaal-bord/kaartstijl/${pad}`];
+/** Het lege familiebord (kaartstijl/borden/), goedgekeurd door Martijn op 2-1-2027: `FB-0x` van jezelf, `FB-0x-tegenstander` van een ander. */
+export const familiebord = (naam: string): string | undefined => opBord(`borden/${naam}.jpg`);
+/** Het Incentivefiche van een huis, met wat het oplevert: 2 tot en met 5 geld, of de ultieme. */
+export const incentivefiche = (id: string, wat: number | "ultiem"): string | undefined => opBord(`incentives/${id}-${wat}.png`);
+export const pionbeeld = (id: string): string | undefined => opBord(`pionnen/${id}.png`);

@@ -12,6 +12,7 @@ Verkleinde art voor het speelbare bord in `digitaal/bord/`. Martijn koos op 28-1
 | `hemel/` | De 41 kaarten van de hemellichamen, op hun ID, 920 pixels breed; alleen voor het 3D-bord |
 | `invloed/` | De 24 invloedskaarten en de achterkant (`rug.jpg`), 680 pixels breed, in de gekozen kleuren koper en staalblauw |
 | `invloed-maken/` | Script, sjabloon en Flow-achtergrond waarmee de invloedskaarten uit `data/` worden gemaakt |
+| `pionnen/` | Het pionnetje van elk huis voor op de familieborden, verkleind uit `tegels-maken/pionnen/` |
 | `zegels/` | De glimmende tokens van de kaarten (middelen en sporen), en de metalen logo's van de huizen, de verdedigingswerken, aanval en verdediging voor het gevechtsscherm |
 | `factietegels/` | De vijf factietegels (88 x 63 mm), goedgekeurd op 2-1-2027, met `zones.json`: waar de vakken zitten |
 | `hemelart/` | De hemellichamen zonder kaart eromheen, voor het gevechtsscherm |

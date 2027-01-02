@@ -107,9 +107,13 @@ body:has(.begin3d) #root { min-width: 0; min-height: 0; }
 .stemkaart { display: block; margin: 8px auto 0; max-height: min(42vh, 360px); max-width: 100%; border-radius: 9px; }
 
 /* Invloedskaarten: de gekozen kaart zelf, in je hand en als je kiest. */
-.hand button.metart { padding: 0; border: 0; border-radius: 7px; background: none; } .metart img { display: block; width: 100%; } .hand button.metart.kan { box-shadow: 0 0 0 2px #f6cf7a, 0 0 12px rgba(246, 207, 122, .6); } .hand button.metart.ligtklaar { box-shadow: 0 0 0 2px #6ff0b4; }
 .kaartkeus:has(.metkaart) { display: flex; justify-content: center; gap: 12px; } .kaartkeus .metkaart { flex: 0 1 auto; min-width: 0; padding: 3px; border: 2px solid transparent; border-radius: 12px; background: none; cursor: pointer; } .kaartkeus button.metkaart:hover { background: none; border-color: #f6cf7a; } .kaartkeus .metkaart.gekozen, .kaartkeus .metkaart.gekozen:hover { background: none; border-color: #6ff0b4; }
 
 /* Laag scherm: alles van het beginscherm blijft in beeld zonder schuiven. */
-@media (max-height: 760px) { .begin .familiebord { height: min(330px, 32vh); } .balk.startbord { margin-top: 16px; } }
+@media (max-height: 760px) { .begin .familiebord { height: min(330px, 32vh); } .startbord { margin-top: 16px; } }
 @media (max-height: 680px) { .begin.begin3d { padding: 12px 24px; } .begin3d h1 { font-size: 44px; } .begin .familiebord { height: 28vh; } .beginonder { margin-top: 10px; gap: 8px; } }
+
+/* Het familiebord van Martijns keuze (2-1-2027): je eigen bord als brede balk. */
+.driemidden > .balk.bord { height: auto; margin: 0 auto 8px; width: min(100% - 24px, 1720px); border: 0; border-radius: 14px; background: none; }
+.drie > .achter > .venster.metbord:not(.wijd) { width: min(620px, 50vw); }
+.deel-families .fb-rij { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }

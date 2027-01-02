@@ -17,6 +17,7 @@ import { CATEGORIE, FACTIE, HUIS, inhoud, rijen, SPOORKLEUR } from "./spel.ts";
 import { Icoon, Incentivestand, kleur, Nat, Pionnen, Teken, useBlad } from "./Deel.tsx";
 import { achter, beeld, huisbeeld } from "./beelden.ts";
 import { Eenmalig, enginekaarten, Middelen, Sporen, Stapel } from "./Huisbalk.tsx";
+import { Familiebord } from "./Familiebord.tsx";
 import { Schipvenster } from "./Generatieschip.tsx";
 import { Factieoverzicht, Infraoverzicht, voorwaarde } from "./Kolonie.tsx";
 import { Bonussen } from "./Ruimte.tsx";
@@ -281,9 +282,17 @@ export function Familiebalk({ id }: { id: string }) {
   );
 }
 
+/** Hoe een familie ervoor staat: op de 3D-tafel haar familiebord, op het gewone bord de losse rijen. */
+function Stand({ id }: { id: string }) {
+  const { drie } = useBlad();
+  return <><Middelen id={id} zonderP />{drie ? <Familiebord id={id} /> : <><Sporen id={id} /><Eenmalig id={id} /></>}</>;
+}
+
 /** Wat het venster van een onderdeel vertelt, zonder de acties: voor de uitschuifbladen van de linkerstrook. Met een kaart erin komt die in plaats van de tekst. */
 function Populatie({ id }: { id: string }) {
-  const f = useBlad().zicht.families[id]!;
+  const { zicht, drie } = useBlad();
+  const f = zicht.families[id]!;
+  if (drie) return null; // die staan daar op het familiebord zelf
   return <div className="populatierij"><span>Populatie</span><Pionnen wie={id} P={f.P} vast={f.vasteP} groot /><Incentivestand wie={id} /></div>;
 }
 
@@ -314,7 +323,7 @@ export function Venster({ sleutel, sluit }: { sleutel: string; sluit(): void }) 
   const plaatje = beeld(sleutel);
   return (
     <div className="achter" onClick={sluit}>
-      <div data-onderdeel={sleutel} className={`venster ${sleutel === "facties" || sleutel.startsWith("infra") ? "wijd" : ""}`} role="dialog" aria-label={titel} style={kleur(tint)} onClick={(e) => e.stopPropagation()}>
+      <div data-onderdeel={sleutel} className={`venster ${sleutel === "facties" || sleutel.startsWith("infra") ? "wijd" : sleutel.startsWith("familie:") ? "metbord" : ""}`} role="dialog" aria-label={titel} style={kleur(tint)} onClick={(e) => e.stopPropagation()}>
         <header><b>{titel}</b><button onClick={sluit} aria-label="Sluiten">✕</button></header>
         {plaatje && <div className={`vensterbeeld ${sleutel.startsWith("OK-") ? "portret" : ""}`} style={{ backgroundImage: `url(${plaatje})` }} />}
         <div className="vensterlijf">
@@ -604,9 +613,7 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
         inhoud: (
           <>
             {f.ondergelopen && <Regel kop="Onder water">Op de kolonie kan dit huis alleen leegpompen; een gridactie mag wel. Een ander huis mag het ook leegpompen. Het kost een hoofdactie.</Regel>}
-            <Middelen id={id!} zonderP />
-            <Sporen id={id!} />
-            <Eenmalig id={id!} />
+            <Stand id={id!} />
             <Regel kop="Startbonus">{rij.startbonus}</Regel>
             <Regel kop="Eenmalig">{rij.eenmalig_effect}</Regel>
             <Regel kop="Techniek">{f.techniek.map((t) => techniekdelen(inhoud.techniek.get(t)!.tekst).join(": ")).join(" · ")}</Regel>

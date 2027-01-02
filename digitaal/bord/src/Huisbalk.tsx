@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { HANDLIMIET, TOP } from "../../motor/src/tafel.ts";
+import type { MogelijkeZet, Zicht } from "../../motor/src/index.ts";
+import { EigenFamiliebord } from "./Familiebord.tsx";
 import { achter, huisbeeld } from "./beelden.ts";
 import { CATEGORIE, HUIS, inhoud, rijen, SPOORKLEUR, TEKENS } from "./spel.ts";
 import { Icoon, kanHier, kleur, Nat, Pionnen, Teken, useBlad } from "./Deel.tsx";
@@ -148,19 +150,9 @@ export function Smallebalk({ voorraad }: { voorraad?: ReactNode }) {
   );
 }
 
-export function Huisbalk() {
-  const { spel, zicht, zetten, open, balk, zetBalk, drie } = useBlad();
-  const id = spel.kijker;
-  const f = zicht.families[id]!;
-  const kan = kanHier(zetten);
-  const { kleur: k, symbool } = HUIS[id]!;
-  const personen = [...f.kaarten, ...f.bezoek.map((b) => b.kaart)].map((kaart): Stapelkaart => {
-    const { naam, categorie, effecttekst } = inhoud.ontwikkelingskaarten.get(kaart)!;
-    return { id: kaart, naam, regel: effecttekst, tint: SPOORKLEUR[CATEGORIE[categorie]!.tint], kan: kan.has(kaart), weg: f.getapt.includes(kaart) };
-  });
-  const engine = enginekaarten(id, f, kan.has("bezit"), "bezit");
+/** De invloedskaarten in je hand: welke klaarliggen, welke nu een effect hebben, en of je eenmalige effect nu kan. */
+export function eigenHand(id: string, f: Zicht["families"][string], zicht: Zicht, zetten: MogelijkeZet[]) {
   const eenmaligKan = zetten.some((z) => !z.reden && (z.zet.soort === "herstemming" || (z.zet.soort === "snelheid" && z.zet.bron === "familiebord")));
-  const extra = kan.has("huis");
   // Als middel kan elke kaart altijd; de gouden rand is voor een effect dat nu kan.
   const speelbaar = new Set(zetten.flatMap(({ zet, reden }) => (zet.soort === "invloedskaart" && zet.gebruik !== "middel" && !reden ? [zet.kaart] : [])));
   const klaar = zicht.beurt?.speler === id ? zicht.beurt.klaar.map((k) => k.kaart) : [];
@@ -169,6 +161,28 @@ export function Huisbalk() {
     if (plek >= 0) klaar.splice(plek, 1);
     return { id: kaart, ligtKlaar: plek >= 0 };
   });
+  return { hand, speelbaar, eenmaligKan };
+}
+
+export function Huisbalk() {
+  const { spel, zicht, zetten, open, balk, zetBalk, drie } = useBlad();
+  const id = spel.kijker;
+  const f = zicht.families[id]!;
+  const kan = kanHier(zetten);
+  const { kleur: k, symbool } = HUIS[id]!;
+  // Op de 3D-tafel ligt het goedgekeurde familiebord; het gewone bord houdt zijn eigen balk.
+  if (drie) return (
+    <footer data-onderdeel="SCHERM-huisbalk" className={`balk bord ${balk === "kijk" ? "zweeft" : ""}`} style={kleur(k)}>
+      <EigenFamiliebord id={id} knoppen={balk === "vast" && <button className="balkdicht" title="Je familiebord inklappen" aria-label="Je familiebord inklappen" onClick={() => zetBalk("dicht")}>▾</button>} />
+    </footer>
+  );
+  const personen = [...f.kaarten, ...f.bezoek.map((b) => b.kaart)].map((kaart): Stapelkaart => {
+    const { naam, categorie, effecttekst } = inhoud.ontwikkelingskaarten.get(kaart)!;
+    return { id: kaart, naam, regel: effecttekst, tint: SPOORKLEUR[CATEGORIE[categorie]!.tint], kan: kan.has(kaart), weg: f.getapt.includes(kaart) };
+  });
+  const engine = enginekaarten(id, f, kan.has("bezit"), "bezit");
+  const extra = kan.has("huis");
+  const { hand, speelbaar, eenmaligKan } = eigenHand(id, f, zicht, zetten);
   return (
     <footer data-onderdeel="SCHERM-huisbalk" className={`balk ${balk === "kijk" ? "zweeft" : ""}`} style={kleur(k)}>
       {INKLAPBAAR && balk === "vast" && <button className="balkdicht" title="Je familiebord inklappen" aria-label="Je familiebord inklappen" onClick={() => zetBalk("dicht")}>▾</button>}
@@ -192,10 +206,9 @@ export function Huisbalk() {
         <div className="hand">
           {hand.map(({ id: kaart, ligtKlaar }, i) => {
             const { bord, grid } = inhoud.invloedskaarten.get(kaart)!;
-            const art = drie?.kaartart(kaart);
             return (
-              <button key={i} data-onderdeel={kaart} className={`${speelbaar.has(kaart) ? "kan" : ""} ${art ? "metart" : ""} ${ligtKlaar ? "ligtklaar" : ""}`} style={{ left: `min(${i * 122}px, calc((100% - 116px) * ${i / Math.max(1, hand.length - 1)}))`, zIndex: i }} onClick={() => open(kaart)} title={`Invloedskaart: ${invloedskaartnaam(inhoud, kaart)}${ligtKlaar ? ", ligt klaar" : ""}`}>
-                {art ? <img src={art} alt="" draggable={false} /> : <><b><Icoon naam="invloed" maat={11} /> {ligtKlaar ? "Ligt klaar" : middeltekst(inhoud, kaart)}</b><span /><small>{inhoud.invloedseffecten.get(bord)!.naam}</small><small>{inhoud.invloedseffecten.get(grid)!.naam}</small></>}
+              <button key={i} data-onderdeel={kaart} className={`${speelbaar.has(kaart) ? "kan" : ""} ${ligtKlaar ? "ligtklaar" : ""}`} style={{ left: `min(${i * 122}px, calc((100% - 116px) * ${i / Math.max(1, hand.length - 1)}))`, zIndex: i }} onClick={() => open(kaart)} title={`Invloedskaart: ${invloedskaartnaam(inhoud, kaart)}${ligtKlaar ? ", ligt klaar" : ""}`}>
+                <b><Icoon naam="invloed" maat={11} /> {ligtKlaar ? "Ligt klaar" : middeltekst(inhoud, kaart)}</b><span /><small>{inhoud.invloedseffecten.get(bord)!.naam}</small><small>{inhoud.invloedseffecten.get(grid)!.naam}</small>
               </button>
             );
           })}
