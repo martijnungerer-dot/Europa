@@ -31,7 +31,7 @@ const erbij = (s: Staat, tegel: string) => {
 const blokje = (kaart: string, speler: string = ORSINI): Zet => ({ soort: "blokje", speler, kaart });
 const gebruik = (tegel: string, speler: string = ORSINI): Tegelgebruik => ({ soort: "p-tegel", speler, tegel });
 const upgrade = (tegel: string, speler: string = ORSINI): Tegelgebruik => ({ soort: "koop-techniek", speler, techniek: `${tegel}:upgrade`, schip: null, subactie: false });
-const werf = (koopt: ("2-1" | "2-2")[]): Tegelgebruik => ({ soort: "scheepswerf", speler: ORSINI, vloot: "nieuw", vak: vak(1, 1), koop: koopt });
+const werf = (koopt: ("2-1" | "2-3")[]): Tegelgebruik => ({ soort: "scheepswerf", speler: ORSINI, vloot: "nieuw", vak: vak(1, 1), koop: koopt });
 const aanZet = (s: Staat, speler: string): Staat => ((s.beurt = { speler, hoofdacties: 1, gridacties: 1, snelheid: 0, commando: false, klaar: [], laatsteTegel: null }), s);
 const bied = (s: Staat, id: string, ...biedingen: [string, Munt][]) => (f(s, id).biedingen = biedingen.map(([factie, munt]) => ({ factie, munt })));
 /** Speelt door zonder dat er iets anders gebeurt, tot `klaar`. */
@@ -245,12 +245,13 @@ test("Amara: wie zijn gridactie al gebruikt heeft, krijgt niets op de Scheepswer
 
 test("§9 schepen kopen is één activatie: korting gaat van het hele bedrag af, ook van Kaans geld", () => {
   const chef = [...motor.inhoud.ontwikkelingskaarten.values()].find((k) => /infrastructuuractivaties 2 geld minder/.test(k.effecttekst))!;
-  const betaald = (s: Staat, koop: ("2-1" | "2-2")[]) => {
+  const betaald = (s: Staat, koop: ("2-1" | "2-3")[]) => {
     f(s).kaarten = [chef.id];
+    f(s).sporen.D = 3;
     return f(s).geld - f(doe(s, werf(koop))).geld;
   };
-  assert.deepEqual([betaald(tafel(), ["2-1"]), betaald(tafel(), ["2-1", "2-2", "2-2"])], [0, 8], "één keer korting, niet per schip");
-  assert.equal(betaald(ligt(KAAN, "level 1"), ["2-1", "2-2", "2-2"]), 9);
+  assert.deepEqual([betaald(tafel(), ["2-1"]), betaald(tafel(), ["2-1", "2-3", "2-3"])], [0, 8], "één keer korting, niet per schip");
+  assert.equal(betaald(ligt(KAAN, "level 1"), ["2-1", "2-3", "2-3"]), 9);
 });
 
 test("§9 schepen kopen gebruikt een kaart op je volgende activatie op", () => {
@@ -258,7 +259,8 @@ test("§9 schepen kopen gebruikt een kaart op je volgende activatie op", () => {
   for (const [tekst, prijs] of [[/volgende infrastructuuractivatie kost 4 geld extra/, 10], [/volgende infrastructuuractivatie kost 2 geld minder/, 4]] as const) {
     const s = tafel();
     f(s).bezoek = [{ kaart: kaart(tekst), wacht: true } as never];
-      const na = doe(s, werf(["2-1", "2-2"]));
+    f(s).sporen.D = 3;
+    const na = doe(s, werf(["2-1", "2-3"]));
     assert.deepEqual([f(s).geld - f(na).geld, f(na).bezoek[0]!.wacht], [prijs, false]);
   }
 });

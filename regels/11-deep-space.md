@@ -34,13 +34,15 @@ N = aantal spelers. Het grid heeft **altijd 3 + 6 + 9 = 18 vakjes**, bij elk aan
 
 **Schepen.** Elk schip heeft een **aanval** en een **verdediging**, genoteerd als aanval-verdediging.
 
-| Schip | Aanval-verdediging | Prijs op de Scheepswerf |
-|---|---|---|
-| Aanvaller | **2-1** | 2 geld + 1 materiaal |
-| Verdediger | **1-2** | 2 geld + 1 materiaal |
-| Elite | **2-2** | 4 geld + 1 materiaal |
+| Schip | Aanval-verdediging | Eis | Prijs op de Scheepswerf |
+|---|---|---|---|
+| Aanvaller | **2-1** | geen | 2 geld + 1 materiaal |
+| Verdediger | **1-2** | geen | 2 geld + 1 materiaal |
+| Elite | **2-3** | D ≥ 3 | 4 geld + 1 materiaal |
 
-Bijzondere schepen (zoals 3-1, 1-3, 2-3 en de brute schepen **4-3** en **3-4**) komen alleen via kaarten. De brute schepen zijn alleen via de ontwikkelingslijn te krijgen (prijsband 11–13, §14). Schepen kosten geen onderhoud.
+GEWIJZIGD (2-1-2027, Martijn via keuzekaart): de elite is een 2-3 en vraagt D ≥ 3. *Eerder een 2-2 zonder eis.* De eis geldt bij elke aankoop, ook in de Vashti Fabriek en bij Het Eerste Konvooi (uitwerking van Claude). Zakt je D later, dan houd je het schip. Een schip dat een kaart je geeft, heeft deze eis niet. TESTBASELINE.
+
+Bijzondere schepen (zoals 3-1, 1-3, 2-2 en de brute schepen **4-3** en **3-4**) komen alleen via kaarten. De brute schepen zijn alleen via de ontwikkelingslijn te krijgen (prijsband 11–13, §14). Schepen kosten geen onderhoud.
 
 **Vloten.** Schepen staan altijd in een **vloot** van maximaal **3 schepen**.
 
@@ -148,7 +150,7 @@ Het gevecht eindigt als een kant geen schepen meer heeft of terugtrekt. **Sneuve
 
 **Een schip erbij tijdens het gevecht.** GEWIJZIGD (28-12-2026, Martijn via de keuzepagina). Voegt een effect tijdens een gevecht een schip toe, dan mag je vloot zolang het gevecht duurt groter zijn dan 3 schepen, tenzij het effect zelf plaats in de vloot vraagt (Dronehangar). Heb je na het gevecht nog meer dan 3 schepen, dan gaan er schepen naar jouw keuze kapot tot je er 3 hebt. Alleen een effect dat een schip laat bewegen, kan dat voorkomen; een gewone beweging of terugtocht niet.
 
-**Voorbeeld.** De aanvaller heeft 2-1 en 2-2 (aanval 4); de verdediger heeft twee keer 1-2 (aanval 2). De verdediger krijgt 4 schade: beide 1-2's sneuvelen (2 + 2). De aanvaller krijgt 2 schade en kiest: 1 op de 2-1 (sneuvelt) en 1 op de 2-2 (overleeft met 1 schade). De aanvaller wint met een 2-2 die 1 schade draagt.
+**Voorbeeld.** De aanvaller heeft 2-1 en 2-3 (aanval 4); de verdediger heeft twee keer 1-2 (aanval 2). De verdediger krijgt 4 schade: beide 1-2's sneuvelen (2 + 2). De aanvaller krijgt 2 schade en legt die allebei op de 2-3: die overleeft met 2 schade. De aanvaller wint en verliest geen schip.
 
 **Doorbraak:** wint de aanvaller, dan mag hij na afhandeling van een eventuele terugtochtcascade met de resterende stappen van dezelfde beweging doorreizen of blijven. Eindigt zijn beweging op een hemellichaam, dan kiest hij daar meteen een bonus; de inname volgt in de statusfase.
 

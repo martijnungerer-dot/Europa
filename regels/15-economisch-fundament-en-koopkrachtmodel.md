@@ -36,7 +36,7 @@ Een goedkoop schip (4 geldwaarde, §11) verdient zich daarmee terug in één of 
 | **Upgrade L1–L4** (GEWIJZIGD 31-12-2026) | 1 P + 0 / 7 / 11 / 19 geld | 9–28       |
 | **Enginekaart L1–L4**                  | 8 / 16 / 20 / 28 (Deep Space Raffinage 12) | 8–28 |
 | **Schip 2-1 / 1-2** (GEWIJZIGD 2-11-2026) | 2 geld + 1 materiaal | 4              |
-| **Schip 2-2**                          | 4 geld + 1 materiaal  | 6              |
+| **Schip 2-3**, vanaf D 3 (GEWIJZIGD 2-1-2027) | 4 geld + 1 materiaal | 6       |
 | **Verdedigingswerk 1-3** (NIEUW 28-12-2026) | 1 geld + 1 materiaal | 3 |
 | **Ontwikkelingskaart**                 | 3–10 geld             | 3–10           |
 | **Personage afkopen** (GEWIJZIGD 31-12-2026) | 2 geld zonder opbrengst, anders 3–9 | 2–9 |

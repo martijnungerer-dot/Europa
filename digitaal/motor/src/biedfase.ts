@@ -275,7 +275,11 @@ function meervoud<T>(lijst: T[], aantal: number): T[][] {
 const som = (getallen: number[]) => getallen.reduce((a, b) => a + b, 0);
 
 /** Geldprijs op de Scheepswerf; elk schip kost ook 1 materiaal (§9, §11). */
-export const SCHEEPSPRIJS: Record<Scheepstype, number> = { "2-1": 2, "1-2": 2, "2-2": 4 };
+export const SCHEEPSPRIJS: Record<Scheepstype, number> = { "2-1": 2, "1-2": 2, "2-3": 4 };
+/** Voor een elite heb je D 3 nodig, waar je hem ook koopt (§11). */
+const ELITE: Scheepstype = "2-3";
+const ELITE_EIS = { D: 3 };
+export const weigerSchip = (tafel: Tafel, speler: string, type: Scheepstype): string | null => (type === ELITE ? tafel.tekort(speler, ELITE_EIS) : null);
 const SCHEEPSAANKOPEN = [0, 1, 2, 3].flatMap((aantal) => meervoud(Object.keys(SCHEEPSPRIJS) as Scheepstype[], aantal));
 
 /** Prijs van een verdedigingswerk; het kost ook 1 materiaal (§9, §11). */
@@ -1223,6 +1227,8 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       const alleenWerken = aantal === 0 && werken > 0;
       if ((aantal < 1 && !alleenWerken) || aantal > MAX_SCHEPEN) return "Koop 1 tot en met 3 schepen per gridactie";
       if (!koop.every((type) => Object.hasOwn(SCHEEPSPRIJS, type))) return "Dit schip is niet te koop";
+      const teVroeg = koop.map((type) => weigerSchip(tafel, speler, type)).find((reden) => reden !== null);
+      if (teVroeg) return teVroeg;
       return (
         (alleenWerken ? null : weigerDokplek(tafel, speler, id, vak, aantal)) ??
         genoeg(familie.geld, werfprijs(tafel, speler, koop, werken), "geld") ??

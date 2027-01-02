@@ -47,7 +47,7 @@ Specifieke tegels kunnen aanvullende voorwaarden hebben (bijv. D ≥ 1) of een a
 
 **Scheepswerf (standaardtegel)**
 
-De **Scheepswerf** is een standaard Level 1-tegel die in elk spel aanwezig is. **Gridactie: koop tot 3 schepen voor één vloot** (2-1 en 1-2: 2 geld + 1 materiaal; 2-2: 4 geld + 1 materiaal). De schepen komen in de Dokring. NIEUW (28-12-2026, Martijn via chat; prijs van Claude, TESTBASELINE): koop daarbij ook verdedigingswerken (1-3), met de upgrade Railgun-sloten: 1 geld + 1 materiaal per stuk (§11). Schepen wachten hier niet meer (GEWIJZIGD 2-1-2027, Martijn via chat; *eerder lagen hier de schepen boven je vlootlimiet en haalde je ze gratis terug*). Schepen verkrijgen via eventkaarten, ontwikkelingskaarten of hemellichamen zijn regelbrekende uitzonderingen op dit kanaal. GEWIJZIGD (2 t/m 9-11-2026) — was: één schip voor 4 geld + 2 materialen, één keer per biedfase.
+De **Scheepswerf** is een standaard Level 1-tegel die in elk spel aanwezig is. **Gridactie: koop tot 3 schepen voor één vloot** (2-1 en 1-2: 2 geld + 1 materiaal; 2-3: 4 geld + 1 materiaal, vanaf D 3; GEWIJZIGD 2-1-2027, §11). De schepen komen in de Dokring. NIEUW (28-12-2026, Martijn via chat; prijs van Claude, TESTBASELINE): koop daarbij ook verdedigingswerken (1-3), met de upgrade Railgun-sloten: 1 geld + 1 materiaal per stuk (§11). Schepen wachten hier niet meer (GEWIJZIGD 2-1-2027, Martijn via chat; *eerder lagen hier de schepen boven je vlootlimiet en haalde je ze gratis terug*). Schepen verkrijgen via eventkaarten, ontwikkelingskaarten of hemellichamen zijn regelbrekende uitzonderingen op dit kanaal. GEWIJZIGD (2 t/m 9-11-2026) — was: één schip voor 4 geld + 2 materialen, één keer per biedfase.
 
 **Populatie-acties op infrastructuur**
 

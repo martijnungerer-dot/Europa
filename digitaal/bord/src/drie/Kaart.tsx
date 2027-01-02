@@ -107,17 +107,19 @@ function vakjeProps(blad: Tafelblad, id: string, zone: { sleutel: string; werf?:
   const hand = zone.werf ? werfstap(blad, "", zone.werf) : null;
   const kan = zone.werf ? [] : eenvoudig(hier.filter((z) => !z.reden));
   const gaat = zone.werf ? hand !== null : kan.length > 0;
+  // Op de werf telt de reden van dit schip, niet van het eerste in de lijst.
+  const reden = (hier.find((z) => zone.werf && z.reden && z.zet.soort === "scheepswerf" && (zone.werf === "werk" ? z.zet.werken : z.zet.koop.length === 1 && z.zet.koop[0] === zone.werf)) ?? hier.find((z) => z.reden))?.reden;
   const waarvoor: Zet[] = zone.werf ? (hand ? hier.filter((z) => !z.reden).map((z) => z.zet) : []) : kan.map((z) => z.zet);
   return {
     className: `vakje ${gaat ? "gaat" : "nee"} ${drie.paneel?.id === id && drie.paneel.zone === zone.sleutel ? "open" : ""}`,
-    "aria-label": gaat ? (kan.length === 1 ? [zettekst(inhoud, blad.zicht, kan[0]!.zet), blad.spel.gevolg(kan[0]!.zet)].filter(Boolean).join(": ") : hand?.titel ?? "Kies") : `Kan nu niet: ${hier.find((z) => z.reden)?.reden ?? "niet genoeg middelen"}`,
+    "aria-label": gaat ? (kan.length === 1 ? [zettekst(inhoud, blad.zicht, kan[0]!.zet), blad.spel.gevolg(kan[0]!.zet)].filter(Boolean).join(": ") : hand?.titel ?? "Kies") : `Kan nu niet: ${reden ?? "niet genoeg middelen"}`,
     "data-zone": zone.sleutel,
     onMouseEnter: () => gaat && drie.zetZweef(waarvoor),
     onMouseLeave: () => drie.zetZweef(null),
     onClick: (e: React.MouseEvent) => {
       e.stopPropagation();
       if (hand) return drie.pak(hand);
-      if (!gaat) return drie.zeg(hier.find((z) => z.reden)?.reden ?? "Daar heb je nu niet genoeg voor.");
+      if (!gaat) return drie.zeg(reden ?? "Daar heb je nu niet genoeg voor.");
       if (kan.length === 1 && kan[0]!.zet.soort !== "handel") return blad.doe(kan[0]!.zet);
       if (!drie.vast.includes(id)) blad.open(id);
       drie.zetPaneel(drie.paneel?.id === id && drie.paneel.zone === zone.sleutel ? null : { id, zone: zone.sleutel });

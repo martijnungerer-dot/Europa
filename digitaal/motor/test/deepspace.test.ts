@@ -55,8 +55,8 @@ test("§4: Huis Marek begint met een schip naar keuze in de Dokring", () => {
 
 test("§11 Scheepswerf: tot 3 schepen voor één vloot, met de gridactie en niet met de hoofdactie", () => {
   let s = begin();
-  s.families[ORSINI]!.materialen = 5;
-  const koop = (aantal: number): Zet => ({ soort: "scheepswerf", speler: ORSINI, vloot: "nieuw", vak: 1, koop: Array(aantal).fill("2-2") });
+  Object.assign(s.families[ORSINI]!, { materialen: 5, sporen: { ...s.families[ORSINI]!.sporen, D: 3 } });
+  const koop = (aantal: number): Zet => ({ soort: "scheepswerf", speler: ORSINI, vloot: "nieuw", vak: 1, koop: Array(aantal).fill("2-3") });
   assert.match(reden(s, koop(4))!, /3 schepen/);
   s = doe(s, koop(3));
   const f = s.families[ORSINI]!;
@@ -64,6 +64,21 @@ test("§11 Scheepswerf: tot 3 schepen voor één vloot, met de gridactie en niet
   assert.deepEqual([s.vloten[0]!.vak, s.vloten[0]!.schepen.length], [1, 3]);
   assert.deepEqual([s.beurt!.hoofdacties, s.beurt!.gridacties], [1, 0]);
   assert.match(reden(s, koop(1))!, /gridactie/);
+});
+
+test("§11 de elite is een 2-3 voor 4 geld + 1 materiaal en vraagt D 3; een 2-2 is niet te koop", () => {
+  const s = begin();
+  const koop = (...schepen: string[]) => ({ soort: "scheepswerf", speler: ORSINI, vloot: "nieuw", vak: 0, koop: schepen }) as Zet;
+  const f = s.families[ORSINI]!;
+  f.sporen.D = 2;
+  assert.match(reden(s, koop("2-1", "2-3"))!, /D ≥ 3/);
+  assert.equal(reden(s, koop("2-1")), null);
+  f.sporen.D = 3;
+  assert.match(reden(s, koop("2-2"))!, /niet te koop/);
+  const na = doe(s, koop("2-3"));
+  const schip = na.vloten.find((v) => v.eigenaar === ORSINI)!.schepen[0]!;
+  assert.deepEqual([schip.aanval, schip.verdediging], [2, 3]);
+  assert.deepEqual([f.geld - na.families[ORSINI]!.geld, f.materialen - na.families[ORSINI]!.materialen], [4, 1]);
 });
 
 test("§11 vlootlimiet: een 2e vloot vraagt I ≥ 3 en D ≥ 2; Deep Space Integratie geeft er één extra", () => {

@@ -173,7 +173,7 @@ Het Kredietkantoor staat los van de bank waar alle families aan betalen. Betaal 
 
 | **Naam**        | **Aanschaf & voorwaarde** | **Ontw.token** | **Actie**                                                                                                                                      |
 |-----------------|---------------------------|----------------|------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Scheepswerf** | 2 geld + 1 mat. \| T ≥ 1  | 1 Deep Space   | Gridactie, geen hoofdactie: koop tot 3 schepen voor één vloot (2-1 en 1-2: 2 geld + 1 materiaal; 2-2: 4 geld + 1 materiaal). De schepen komen in de Dokring. Heb je Railgun-sloten, koop dan ook verdedigingswerken (1-3): 1 geld + 1 materiaal per stuk (§11). Geen limiet per biedfase. |
+| **Scheepswerf** | 2 geld + 1 mat. \| T ≥ 1  | 1 Deep Space   | Gridactie, geen hoofdactie: koop tot 3 schepen voor één vloot (2-1 en 1-2: 2 geld + 1 materiaal; 2-3: 4 geld + 1 materiaal, vanaf D 3). De schepen komen in de Dokring. Heb je Railgun-sloten, koop dan ook verdedigingswerken (1-3): 1 geld + 1 materiaal per stuk (§11). Geen limiet per biedfase. |
 
 **LEVEL 2 — Verbeterd (5 plekken bij 4 spelers; 7 ontwerpen — selectie per spel)**
 
