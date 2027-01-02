@@ -101,7 +101,9 @@ export const lobby = {
 };
 
 async function spelserver(verzoek: object): Promise<void> {
-  const { error } = await supabase.functions.invoke("spelserver", { body: verzoek });
+  // Frankfurt, naast de database: elke zet gaat er een paar keer heen en weer. Anders kiest Supabase de plek dicht bij de speler.
+  // In het adres, want de optie `region` stuurt een kop mee die de browser niet doorlaat.
+  const { error } = await supabase.functions.invoke("spelserver?forceFunctionRegion=eu-central-1", { body: verzoek });
   if (!error) return;
   const antwoord = error instanceof FunctionsHttpError ? ((await (error.context as Response).json().catch(() => null)) as { fout?: string } | null) : null;
   throw new Error(antwoord?.fout ?? (error instanceof FunctionsHttpError ? "De spelserver gaf een fout. Probeer het nog een keer." : GEEN_VERBINDING));
