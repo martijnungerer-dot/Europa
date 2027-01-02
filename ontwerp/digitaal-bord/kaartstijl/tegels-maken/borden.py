@@ -9,6 +9,7 @@ import csv,gemeen
 R=HIER.parents[3]/'data'
 def artp(p,m=2400):
     im=Image.open(p).convert('RGB'); im.thumbnail((m,m),Image.LANCZOS); o=io.BytesIO(); im.save(o,'JPEG',quality=90); return 'data:image/jpeg;base64,'+b64(o.getvalue())
+png=lambda p:'data:image/png;base64,'+b64(Path(p).read_bytes())
 A=ART; ROBO=Path(sys.argv[3])
 # symbolen van de huizen, gelijk aan digitaal/bord/src/spel.ts
 SY={'weegschaal':'<path d="M12 3v17M7 20h10M4 7h16M4 7l-2.5 6h5zM20 7l-2.5 6h5z"/>','passer':'<circle cx="12" cy="4.5" r="1.8"/><path d="M11 6L5 21M13 6l6 15M7.5 15h9"/>',
@@ -34,10 +35,14 @@ def spoor(k,naam,kl,top,wat):
         c+=f'<div class="st"><i class="hex" data-z="{k}:{n}"><u class="{lang}">{t(w)}</u></i><em>{n}</em>{VP(v) if v else ""}</div>'
     return f'<div class="spoor" style="--k:{kl}"><div class="sn"><img class="ze" alt="" src="{Z[k]}"><b>{naam}</b></div>{c}</div>'
 HUIS={r['id']:r for r in csv.DictReader(open(R/'familieborden.csv',encoding='utf-8'))}
-def huis(i):
+def huis(i,ander=False,staan=0):
+    # ander: het bord van een tegenstander, met een plek voor de pionnetjes in plaats van de voorraad (Martijn, 2-1-2027); staan: zoveel pionnetjes erop, alleen als voorbeeld
     kl,sy,b,(x,y,g),e=H[i]; r=HUIS[i]
     mid=''.join(f'<div data-z="{n}"><img class="ze" alt="" src="{Z[n]}"></div>' for n in('geld','materiaal','populatie','invloed','legitimiteit'))
-    return f'''<div class="bord fb" id="{i}" style="--h:{kl}"><div class="art" style="background-image:url({artp(A/f'huizen/{b}.jpg')});background-position:50% {y}%"></div>
+    if ander:
+        mid='<div class="pion" data-z="populatie">'+''.join(f'<i class="{"vast" if n<3 else ""}" data-z="populatie:{n}">'+(f'<img alt="" src="{png(HIER/f"pionnen/{i}.png")}">' if n<=staan else '')+'</i>' for n in (1,2,3))+'</div>'
+    naam=i+('-tegenstander' if ander else '')+('-voorbeeld' if staan else '')
+    return f'''<div class="bord fb" id="{naam}" style="--h:{kl}"><div class="art" style="background-image:url({artp(A/f'huizen/{b}.jpg')});background-position:50% {y}%"></div>
 <header><div class="links"><div class="huis"><i class="hz"><svg viewBox="0 0 24 24">{SY[sy]}</svg></i><div><h1>{r['naam']}</h1><p>{r['richting']}</p></div></div>
 <div class="een" data-z="eenmalig"><div><b>1× per spel</b><span>{t(e)}</span></div><i></i></div></div><div class="mid">{mid}</div></header>
 <div class="sporen">{''.join(spoor(*s) for s in SPOOR)}</div></div>'''
@@ -57,4 +62,4 @@ def schip():
 def pw():
     return f'''<div class="bord pw" id="publieke-werken"><div class="art" style="background-image:url({artp(A/'publieke-werken/publieke-werken-a.jpg')})"></div><h1>Publieke Werken</h1>
 <div class="doe" data-z="actie"><div><b>Actie</b><p>{t('Krijg <1 VP> en 1 {materiaal}.')}</p><p>{t('Onderhoud van de pot: −[3] deze generatie.')}</p></div><img class="ze" alt="" src="{Z['populatie']}"></div></div>'''
-(UIT/'borden.html').write_text('<!DOCTYPE html><html lang="nl"><meta charset="utf-8"><title>Borden van Europa</title><style>'+L+(HIER/'borden.css').read_text()+'</style><body>'+''.join(map(huis,H))+schip()+pw()+'</body></html>')
+(UIT/'borden.html').write_text('<!DOCTYPE html><html lang="nl"><meta charset="utf-8"><title>Borden van Europa</title><style>'+L+(HIER/'borden.css').read_text()+'</style><body>'+''.join(map(huis,H))+''.join(huis(i,True) for i in H)+huis('FB-02',True,2)+schip()+pw()+'</body></html>')
