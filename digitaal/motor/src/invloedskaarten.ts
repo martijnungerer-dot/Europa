@@ -1,12 +1,12 @@
 import { koopbareTegels, koopTussendoor, MAX_AANSCHAF } from "./aanschaf.ts";
 import { tegelzetten, voerKoopeffect } from "./biedfase.ts";
 import { eindGevecht, ruimOp, schipplekken, trekTerug, vechtDoor, verdelingen, vlootAan, werkAan, wieVecht, type Kant } from "./deepspace.ts";
-import { bieders } from "./facties.ts";
+import { bieders, plaatsen } from "./facties.ts";
 import { hemelplekken } from "./hemel.ts";
 import { buren, isVrijplaats, kaartOp, laagVan, noem, pastOp, reach, verbonden, vijandOp, vijandigWerk, vlotenVan } from "./grid.ts";
 import { vervul } from "./incentives.ts";
 import { bezoek } from "./lijn.ts";
-import { koopeffect, wachtend } from "./personages.ts";
+import { koopeffect, tapbaar, wachtend } from "./personages.ts";
 import type { Afhandeling, Keuze, Klaar, Moment, Schip, Speelkeuze, StapVan, Zet } from "./staat.ts";
 import { HANDLIMIET, type Tafel } from "./tafel.ts";
 import { som, VERDEDIGINGSWERK, type Techniek } from "./techniek.ts";
@@ -340,7 +340,7 @@ const EFFECTEN: Record<string, Effect> = {
     doelen: () => [undefined],
     // De variant krijgt de stemkracht, niet de familie: voor de grootste steun telt ze niet mee (README, vraag 57).
     voer(tafel, speler) {
-      const { minder, stemmen } = stapVan(tafel, "vetorecht");
+      const { minder, stemmen } = stapVan(tafel, "stemuitslag");
       minder[stemmen[speler]!.variant]! -= 2;
     },
   },
@@ -376,7 +376,7 @@ const EFFECTEN: Record<string, Effect> = {
 };
 export const BEKENDE_EFFECTEN = Object.keys(EFFECTEN);
 
-const stapVan = <D extends "beschermen" | "vetorecht">(tafel: Tafel, doe: D) => tafel.staat.stappen.find((x) => x.doe === doe) as StapVan<D>;
+const stapVan = <D extends "beschermen" | "stemuitslag">(tafel: Tafel, doe: D) => tafel.staat.stappen.find((x) => x.doe === doe) as StapVan<D>;
 
 /** Het effect, of null als de motor de tekst uit `data/` niet kent. */
 export function effectVan(tafel: Tafel, id: string): Effect | null {
@@ -573,14 +573,24 @@ function speelkeuzes(tafel: Tafel, moment: Moment, speler: string): Speelkeuze[]
 const MOMENTVRAAG: Record<Moment, string> = {
   beurtvolgorde: "Speel je een invloedskaart nu iedereen een plek heeft?",
   verval: "Speel je een invloedskaart voordat het personage op plek 6 valt?",
-  onthuld: "Speel je een invloedskaart nu de biedingen open liggen?",
+  onthuld: "Speel je een kaart of effect nu de biedingen open liggen?",
   rangorde: "Speel je een invloedskaart voordat iemand een beloning kiest?",
   aangewezen: "Speel je een invloedskaart voordat de aangewezen tegels onderlopen?",
-  stemmen: "Speel je een invloedskaart nu de stemmen open liggen?",
+  stemmen: "Speel je een kaart of effect nu de stemmen open liggen?",
   gevecht: "Speel je een invloedskaart in deze gevechtsronde?",
 };
 
-/** Vraagt op dit moment om en om wie een kaart speelt, tot iedereen past. Wie niets kan spelen, krijgt geen vraag (README, vraag 55). */
+/** Gekochte effecten die op hetzelfde moment werken als de kaarten: alles gaat één voor één, in beurtvolgorde (§14). */
+const OPEN_EFFECTEN: Record<string, { moment: Moment; doe: "munt-verplaatsen" | "bod-hoger" | "vetorecht"; kan(tafel: Tafel, speler: string): boolean }> = {
+  Dubbelagent: { moment: "onthuld", doe: "munt-verplaatsen", kan: (tafel, speler) => tapbaar(tafel, speler, "munt-verplaatsen").length > 0 && tafel.familie(speler).biedingen.length > 0 },
+  "Livia Castellane": { moment: "onthuld", doe: "bod-hoger", kan: (tafel, speler) => tapbaar(tafel, speler, "bod-hoger").length > 0 && liviafacties(tafel, speler).length > 0 },
+  "Juridisch Vetorecht": { moment: "stemmen", doe: "vetorecht", kan: (tafel, speler) => som(tafel, speler, "vetorecht") > 0 && !tafel.familie(speler).veto },
+};
+/** Waar Livia je bod kan verhogen: een factie waar je 1e, 2e of 3e staat (§7). */
+export const liviafacties = (tafel: Tafel, speler: string) => facties(tafel).filter((id) => plaatsen(bieders(tafel, id)).includes(speler));
+const openEffecten = (tafel: Tafel, moment: Moment, speler: string) => Object.keys(OPEN_EFFECTEN).filter((naam) => OPEN_EFFECTEN[naam]!.moment === moment && OPEN_EFFECTEN[naam]!.kan(tafel, speler));
+
+/** Vraagt op dit moment om en om wie een kaart of effect gebruikt, tot iedereen past. Wie niets kan, krijgt geen vraag; de tafel ziet de vraag niet (§14). */
 export const kaartmoment = (moment: Moment, rij: string[]): StapVan<"kaartmoment"> => ({ doe: "kaartmoment", moment, rij, beurt: 0, passen: 0 });
 
 /** Speelt de familie die bezoek krijgt Asiel onder het ijs, dan koopt zij het personage. Zij moet het echt kunnen kopen. */
@@ -670,13 +680,15 @@ export const INVLOEDSTAPPEN: { [D in Invloedstap]: Afhandeling<StapVan<D>> } = {
       if (passen >= rij.length) return;
       const speler = rij[beurt % rij.length]!;
       const opties = speelkeuzes(tafel, moment, speler);
-      if (opties.length === 0) return tafel.eerst({ ...stap, beurt: beurt + 1, passen: passen + 1 });
-      return { speler, tekst: MOMENTVRAAG[moment], opties: [PAS, ...opties], geheim: true };
+      const open = openEffecten(tafel, moment, speler);
+      if (opties.length + open.length === 0) return tafel.eerst({ ...stap, beurt: beurt + 1, passen: passen + 1 });
+      return { speler, tekst: MOMENTVRAAG[moment], opties: [PAS, ...open, ...opties], geheim: true, anoniem: true };
     },
     antwoord(tafel, stap, keuze, speler) {
       if (keuze === PAS) return tafel.eerst({ ...stap, beurt: stap.beurt + 1, passen: stap.passen + 1 });
-      const { speelt, effect, doel } = keuze as Speelkeuze;
       tafel.eerst({ ...stap, beurt: stap.beurt + 1, passen: 0 });
+      if (typeof keuze === "string") return tafel.eerst({ doe: OPEN_EFFECTEN[keuze]!.doe, speler });
+      const { speelt, effect, doel } = keuze as Speelkeuze;
       speel(tafel, speler, speelt, effect);
       if (stap.moment === "gevecht") tafel.staat.gevecht!.gespeeld.push({ speler, effect });
       (effectVan(tafel, effect) as Momenteffect).voer(tafel, speler, doel);
@@ -689,6 +701,7 @@ export const INVLOEDSTAPPEN: { [D in Invloedstap]: Afhandeling<StapVan<D>> } = {
       tekst: `${tafel.kaart(kaart).naam} komt bij je langs. Speel je een invloedskaart en koop je dit personage voor 1 P?`,
       opties: speelopties(kanAsiel(tafel, speler, kaart), "IE-asiel-onder-het-ijs"),
       geheim: true,
+      anoniem: true,
     }),
     antwoord(tafel, { speler, kaart, onderweg }, keuze) {
       if (keuze === PAS) return onderweg ? undefined : bezoek(tafel, speler, kaart);
@@ -706,7 +719,7 @@ export const INVLOEDSTAPPEN: { [D in Invloedstap]: Afhandeling<StapVan<D>> } = {
     voer(tafel, { kant }) {
       const speler = wieVecht(tafel, ander(kant));
       const kaarten = speler ? metEffect(tafel, speler, "IE-vuur-tijdens-de-terugtocht") : [];
-      if (kaarten.length > 0) return { speler: speler!, tekst: "De vijandelijke vloot trekt terug. Speel je een invloedskaart?", opties: speelopties(kaarten, "IE-vuur-tijdens-de-terugtocht"), geheim: true };
+      if (kaarten.length > 0) return { speler: speler!, tekst: "De vijandelijke vloot trekt terug. Speel je een invloedskaart?", opties: speelopties(kaarten, "IE-vuur-tijdens-de-terugtocht"), geheim: true, anoniem: true };
     },
     antwoord(tafel, { kant }, keuze, speler) {
       if (keuze === PAS) return;

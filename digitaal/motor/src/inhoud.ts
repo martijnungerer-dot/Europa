@@ -252,6 +252,16 @@ function leesKaart(rij: Rij): Ontwikkelingskaart {
   };
 }
 
+/** Renn, Vashti en de Tinkerer leggen een werkplaats neer: gewone infrastructuur van level 1, buiten de plekken per level (§9, Bijlage C). */
+const WERKPLAATSEN = { koeriersdienst: "Koeriersdienst", "vashti-fabriek": "Vashti Fabriek", tinkerwerkplaats: "Tinkerwerkplaats" };
+export function werkplaatstegel(soort: keyof typeof WERKPLAATSEN): string {
+  return `WP-${soort}`;
+}
+const WERKPLAATSTEGELS = Object.entries(WERKPLAATSEN).map(([soort, naam]): Tegel => ({
+  id: werkplaatstegel(soort as keyof typeof WERKPLAATSEN), naam, level: 1, aanschafGeld: 0, aanschafMaterialen: 0, voorwaarde: {}, activering: null, gebruik: null, tokens: [],
+}));
+export const isWerkplaats = (tegel: string): boolean => WERKPLAATSTEGELS.some((t) => t.id === tegel);
+
 function leesTegel(rij: Rij): Tegel {
   const id = rij.id!;
   const level = Number(rij.level);
@@ -412,7 +422,7 @@ export function laadInhoud(bestanden: Record<string, string>): Inhoud {
   const chassis = new Map(rijen("missiechassis.csv").map((r) => [r.id!, r]));
   return {
     ontwikkelingskaarten: opId(kaarten),
-    tegels: opId(rijen("infrastructuur.csv").map(leesTegel)),
+    tegels: opId([...rijen("infrastructuur.csv").map(leesTegel), ...WERKPLAATSTEGELS]),
     techniek: opId([
       ...rijen("infrastructuur.csv").flatMap((r) => [
         ...leesTechniek(r.upgrade!, "upgrade", r.id!, Number(r.level)),

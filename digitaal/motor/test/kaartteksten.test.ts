@@ -376,9 +376,11 @@ test("Dubbelagent: na de onthulling verplaats je één eigen munt, ook naar een 
   let s = koop("OK-dubbelagent");
   f(s).biedingen = [{ factie: DENKTANK, munt: 5 }];
   f(s, HALDEN).biedingen = [{ factie: DENKTANK, munt: 3 }];
-  s = totVraag(s, "munt-verplaatsen");
-  assert.deepEqual([s.vraag!.speler, s.biedingenOpen, s.vraag!.opties.length], [ORSINI, true, 5]);
-  assert.equal(antwoord(s, "niet").rangorde[DENKTANK]![0], ORSINI);
+  s = totVraag(s, "kaartmoment");
+  assert.deepEqual([s.vraag!.speler, s.biedingenOpen, s.vraag!.opties], [ORSINI, true, ["pas", "Dubbelagent"]]);
+  assert.equal(antwoord(s, "pas").rangorde[DENKTANK]![0], ORSINI);
+  s = antwoord(s, "Dubbelagent");
+  assert.deepEqual([s.vraag!.soort, s.vraag!.opties.length], ["munt-verplaatsen", 4]);
   s = antwoord(s, { munt: 5, van: DENKTANK, naar: GILDE });
   assert.deepEqual([s.rangorde[DENKTANK]![0], s.rangorde[GILDE]![0]], [HALDEN, ORSINI]);
 });

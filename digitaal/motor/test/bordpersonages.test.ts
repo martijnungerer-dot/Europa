@@ -294,6 +294,7 @@ test("Noor: wie meer 1e plaatsen heeft, kiest er één; bij de andere krijgt zij
   const voor = s;
   s = antwoord(s, CORPORATIE);
   assert.deepEqual([s.rangorde[CORPORATIE], s.rangorde[GILDE], s.rangorde[RAAD]], [[ORSINI, null, null], [null, HALDEN, SARRA], [HALDEN, null, null]]);
+  assert.deepEqual(s.gildevolgorde, [HALDEN, ORSINI, SARRA], "ook in het Noodprotocol zakt Orsini naar de 2e plaats");
   assert.equal(f(s).geld, geld + 4, "de hele 1e beloning van de Corporatie");
   // In het Gilde kiest de 1e drie acties en de 2e één; Orsini en Halden kiezen er nu allebei één.
   const keuzes: [string, number][] = [];
@@ -396,17 +397,33 @@ test("Livia kopen: één keer +2 op je totaalbod bij een factie waar je 1e, 2e o
     VIER.forEach((id, i) => biedingen[i] && bied(s, id, [GILDE, biedingen[i]!]));
     return s;
   };
-  let s = totVraag(start(3, 3, 1), "bod-hoger");
+  let s = totVraag(start(3, 3, 1), "kaartmoment");
   f(s, HALDEN).invloed = 9;
   bied(s, HALDEN, [GILDE, 3], [GILDE, 1]);
-  assert.deepEqual([s.vraag!.speler, s.vraag!.opties, s.biedingenOpen], [ORSINI, ["niet", GILDE], true]);
-  assert.deepEqual(antwoord(s, "niet").rangorde[GILDE], [HALDEN, ORSINI, SARRA].map((x) => (x === SARRA ? LINDQVIST : x)));
-  s = antwoord(s, GILDE);
+  assert.deepEqual([s.vraag!.speler, s.vraag!.opties, s.biedingenOpen], [ORSINI, ["pas", "Livia Castellane"], true]);
+  assert.deepEqual(antwoord(s, "pas").rangorde[GILDE], [HALDEN, ORSINI, SARRA].map((x) => (x === SARRA ? LINDQVIST : x)));
+  s = antwoord(s, "Livia Castellane");
   assert.deepEqual([s.rangorde[GILDE], f(s).getapt], [[ORSINI, HALDEN, LINDQVIST], [LIVIA]]);
   s = generatie(s, 2);
   assert.equal(f(s).bodbonus, null);
   // 4e, of nergens: geen vraag.
-  for (const x of [start(1, 3, 3, 3), start()]) assert.throws(() => tot(x, (y) => (assert.notEqual(y.vraag?.soort, "aanschaf"), y.vraag?.soort === "bod-hoger")));
+  for (const x of [start(1, 3, 3, 3), start()]) assert.throws(() => tot(x, (y) => (assert.notEqual(y.vraag?.soort, "aanschaf"), y.vraag?.soort === "kaartmoment")));
+});
+
+test("Dubbelagent en Livia: wie eerder aan de beurt is, gaat eerst, en de ander mag daarna nog reageren", () => {
+  const start = (agent: string, livia: string) => {
+    const s = tafel();
+    f(s, agent).kaarten = ["OK-dubbelagent"];
+    f(s, livia).kaarten = [LIVIA];
+    s.ontwikkelstapel = s.ontwikkelstapel.filter((k) => k !== "OK-dubbelagent" && k !== LIVIA);
+    for (const id of [ORSINI, HALDEN]) bied(s, id, [GILDE, 3]);
+    return totVraag(s, "kaartmoment");
+  };
+  assert.deepEqual(start(ORSINI, HALDEN).vraag!.opties, ["pas", "Dubbelagent"]);
+  const s = start(HALDEN, ORSINI);
+  assert.deepEqual(s.vraag!.opties, ["pas", "Livia Castellane"]);
+  const na = antwoord(s, "Livia Castellane");
+  assert.deepEqual([na.vraag!.speler, na.vraag!.opties], [HALDEN, ["pas", "Dubbelagent"]]);
 });
 
 test("Amara kopen: één keer een tegel gebruiken die een ander deze biedfase al gebruikte", () => {

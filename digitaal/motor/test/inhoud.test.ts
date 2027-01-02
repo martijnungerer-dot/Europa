@@ -3,11 +3,12 @@ import { test } from "node:test";
 import { kentAfkoop } from "../src/afkoop.ts";
 import { leesCsv } from "../src/csv.ts";
 import { leesOpbrengst, leesVerval } from "../src/opbrengst.ts";
-import { leesVoorwaarde } from "../src/inhoud.ts";
+import { isWerkplaats, leesVoorwaarde } from "../src/inhoud.ts";
 import { laadVanSchijf } from "../src/schijf.ts";
 import { Toeval } from "../src/toeval.ts";
 
 const inhoud = laadVanSchijf();
+const tegels = [...inhoud.tegels.values()].filter((t) => !isWerkplaats(t.id));
 
 test("csv: velden met komma's, aanhalingstekens en lege velden", () => {
   assert.deepEqual(leesCsv('id,tekst,leeg\r\nA,"een, ""twee""",\nB,"regel\nover",x\n'), [
@@ -18,7 +19,7 @@ test("csv: velden met komma's, aanhalingstekens en lege velden", () => {
 
 test("data/: aantallen kaarten kloppen met data/README.md", () => {
   assert.equal(inhoud.ontwikkelingskaarten.size, 56);
-  assert.equal(inhoud.tegels.size, 28);
+  assert.equal(tegels.length, 28);
   assert.equal(inhoud.facties.length, 5);
   assert.equal(inhoud.families.length, 5);
   assert.equal(inhoud.missies.length, 8);
@@ -42,14 +43,14 @@ test("data/: elke ontwikkelingskaart heeft een prijs, afkoopprijs en leesbare vo
 });
 
 test("§9: een tegel geeft evenveel stappen als zijn level, en één minder als je het spoor zelf kiest", () => {
-  for (const { id, level, tokens } of inhoud.tegels.values()) {
+  for (const { id, level, tokens } of tegels) {
     const stappen = tokens.reduce((som, t) => som + ("aantal" in t ? t.aantal : 0), 0);
     assert.equal(stappen, tokens.some((t) => t.soort === "keuzetoken") ? level - 1 : level, id);
   }
 });
 
 test("§9: aanschafprijzen in data/ zijn gelijk aan de tabel per level", () => {
-  for (const tegel of inhoud.tegels.values()) {
+  for (const tegel of tegels) {
     assert.deepEqual([tegel.aanschafGeld, tegel.aanschafMaterialen], [tegel.level * 2, tegel.level], tegel.id);
   }
 });

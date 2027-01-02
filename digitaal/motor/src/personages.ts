@@ -3,7 +3,7 @@ import { hemelplekken, trekTwee } from "./hemel.ts";
 import { vlotenVan } from "./grid.ts";
 import { gebruikKlaar, techniekkorting } from "./invloedskaarten.ts";
 import { naarLinks, neemBezoek, voerNonKaart } from "./lijn.ts";
-import type { Hemellichaam } from "./inhoud.ts";
+import { isWerkplaats, werkplaatstegel, type Hemellichaam } from "./inhoud.ts";
 import type { Baat } from "./opbrengst.ts";
 import type { Bezoek, Meekomer, Werkplaats } from "./staat.ts";
 import { RONDES, type Tafel } from "./tafel.ts";
@@ -71,14 +71,30 @@ const vastePopulatie: Koop = {
 };
 
 const SPECULATIE = 3;
-// TESTAANNAME: komt de kaart later nog eens langs, dan is hij niet te koop zolang zijn werkplaats er ligt (README, vraag 65).
-const ligtAl = (tafel: Tafel, soort: Werkplaats["soort"]) => (tafel.staat.werkplaatsen.some((w) => w.soort === soort) ? "Deze werkplaats ligt al op het bord" : null);
-export const tinkerplekken = (tafel: Tafel): string[] => tafel.staat.tegels.map((t) => t.id).filter((id) => tafel.tegel(id).level <= 2);
+const werkplaats = (tafel: Tafel, soort: Werkplaats["soort"]) => tafel.staat.werkplaatsen.find((w) => w.soort === soort);
+const isEigen = (tafel: Tafel, speler: string, soort: Werkplaats["soort"]) => (werkplaats(tafel, soort)?.eigenaar === speler ? "Deze werkplaats is al van jou" : null);
+/** Een werkplaats komt als gewone tegel op het bord (§9). */
+export function legWerkplaats(tafel: Tafel, nieuw: Werkplaats): void {
+  const { soort, eigenaar } = nieuw;
+  tafel.staat.werkplaatsen.push(nieuw);
+  tafel.staat.tegels.push({ id: werkplaatstegel(soort), actief: true, koper: eigenaar });
+}
+/** Ligt de werkplaats er al, dan gaat zij naar wie het personage nu koopt (Bijlage C). */
+function neemOver(tafel: Tafel, speler: string, soort: Werkplaats["soort"]): boolean {
+  const ligt = werkplaats(tafel, soort);
+  if (!ligt) return false;
+  ligt.eigenaar = speler;
+  tafel.staat.tegels.find((t) => t.id === werkplaatstegel(soort))!.koper = speler;
+  tafel.meld("werkplaats", `${tafel.huis(speler)} neemt ${WERKPLAATSNAAM[soort]} over`, speler);
+  return true;
+}
+export const tinkerplekken = (tafel: Tafel): string[] => tafel.staat.tegels.map((t) => t.id).filter((id) => tafel.tegel(id).level <= 2 && !isWerkplaats(id));
 export const WERKPLAATSNAAM: Record<Werkplaats["soort"], string> = { koeriersdienst: "de Koeriersdienst", "vashti-fabriek": "de Vashti Fabriek", tinkerwerkplaats: "de Tinkerwerkplaats" };
-const legWerkplaats = (soort: "koeriersdienst" | "vashti-fabriek"): Koop => ({
-  weiger: (tafel) => ligtAl(tafel, soort),
+const geefWerkplaats = (soort: "koeriersdienst" | "vashti-fabriek"): Koop => ({
+  weiger: (tafel, speler) => isEigen(tafel, speler, soort),
   voer(tafel, speler) {
-    tafel.staat.werkplaatsen.push({ soort, eigenaar: speler });
+    if (neemOver(tafel, speler, soort)) return;
+    legWerkplaats(tafel, { soort, eigenaar: speler });
     tafel.meld("werkplaats", `${tafel.huis(speler)} legt ${WERKPLAATSNAAM[soort]} neer`, speler);
   },
 });
@@ -185,12 +201,14 @@ const KOOP: Record<string, Koop> = {
   },
   "Bij de komende resolutie: ontvang de basis ability van één factie naar keuze waarin je níét in de top 3 eindigde (actief in de volgende biedfase)": { tap: "basis-ability" },
   "Legt de infrastructuur Koeriersdienst neer (Level 1, buiten de plekkenformule, permanent, factietoken). 1× per biedfase, first-come, door elke speler te gebruiken: betaal 2 geld aan de eigenaar → trek 1 invloedskaart (§14). De eigenaar betaalt niets. De handlimiet van 5 geldt pas in statusfase stap 9.":
-    legWerkplaats("koeriersdienst"),
+    geefWerkplaats("koeriersdienst"),
   "Legt de Vashti Fabriek neer, een tweede Scheepswerf met het icoontje van de eigenaar (gemeenschappelijk, buiten de plekkenformule). Iedereen mag er als gridactie tot 3 schepen voor één vloot kopen, met 1 geld korting per aankoop; koopt een andere speler er, dan krijgt de eigenaar 1 geld (permanent, factietoken).":
-    legWerkplaats("vashti-fabriek"),
+    geefWerkplaats("vashti-fabriek"),
   "Kies 1 bestaande L1/L2-tegel; leg de Tinkerwerkplaats ernaast (buiten de plekkenformule): zelfde actie, activering 1 goedkoper, voor iedereen — maar elke activering door een ander levert jou 1 geld op (permanent; markeer met factietoken).": {
-    weiger: (tafel) => ligtAl(tafel, "tinkerwerkplaats") ?? (tinkerplekken(tafel).length > 0 ? null : "Er ligt geen tegel van level 1 of 2"),
-    voer: (tafel, speler) => tafel.eerst({ doe: "tinkerplek", speler }),
+    weiger: (tafel, speler) => isEigen(tafel, speler, "tinkerwerkplaats") ?? (tinkerplekken(tafel).length > 0 ? null : "Er ligt geen tegel van level 1 of 2"),
+    voer(tafel, speler) {
+      if (!neemOver(tafel, speler, "tinkerwerkplaats")) tafel.eerst({ doe: "tinkerplek", speler });
+    },
   },
 };
 

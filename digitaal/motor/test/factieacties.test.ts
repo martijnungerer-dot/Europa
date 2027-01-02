@@ -42,7 +42,7 @@ test("§7 Noodreparatie, de basis ability van het Gilde: hetzelfde, één keer p
   assert.deepEqual([f(geleend).gebruikt, f(geleend).invloedskaarten], [[], []]);
 });
 
-test("§7 Versnelde Bouw: koop een tegel volgens de gewone regels en gebruik hem meteen; hij telt mee voor je 2 tegels", () => {
+test("§7 Versnelde Bouw: koop een tegel volgens de gewone regels en gebruik hem meteen; hij komt boven op je 2 tegels", () => {
   const s = met(["versnelde-bouw"], (x) => {
     x.tegels = x.tegels.filter((t) => t.id !== KANTOOR);
     x.aanbod = [KANTOOR, "IN-academie-l3"];
@@ -51,8 +51,11 @@ test("§7 Versnelde Bouw: koop een tegel volgens de gewone regels en gebruik hem
   const zet = (tegel: string): Zet => ({ soort: "versnelde-bouw", speler: ORSINI, tegel });
   assert.match(reden(s, zet("IN-academie-l3"))!, /T ≥ 6/);
   const na = doe(s, zet(KANTOOR));
-  assert.deepEqual([50 - f(na).geld, 9 - f(na).materialen, f(na).extraAanschaf, f(na).sporen.I, na.vraag!.soort], [2, 1, -1, 1, "tegelgebruik"]);
+  assert.deepEqual([50 - f(na).geld, 9 - f(na).materialen, f(na).extraAanschaf, f(na).sporen.I, na.vraag!.soort], [2, 1, 0, 1, "tegelgebruik"]);
   assert.deepEqual(na.tegels.find((t) => t.id === KANTOOR), { id: KANTOOR, actief: true, koper: ORSINI });
+  const vol = structuredClone(s);
+  f(vol).extraAanschaf = -2;
+  assert.equal(reden(vol, zet(KANTOOR)), null, "ook als je er al 2 kocht");
   assert.equal(motor.zetten(met([])).some((z) => z.zet.soort === "versnelde-bouw"), false);
 });
 

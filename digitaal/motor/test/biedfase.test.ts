@@ -185,6 +185,18 @@ test("§12 ruilen: koersen, hooguit 3 conversies en 1 ruilactie per biedfase", (
   assert.throws(() => doe(begin(), { soort: "ruil", speler: ORSINI, conversies: [] }), /1 tot en met 3/);
 });
 
+test("§12 ruilen: is de pot bijna leeg, dan krijg je wat er nog in zit en betaal je de volle prijs", () => {
+  const s = begin();
+  s.pot = 3;
+  Object.assign(s.families[ORSINI]!, { geld: 10, materialen: 3 });
+  const na = doe(s, { soort: "ruil", speler: ORSINI, conversies: ["materiaal-verkopen", "materiaal-verkopen", "materiaal-verkopen"] });
+  assert.deepEqual([na.families[ORSINI]!.geld, na.families[ORSINI]!.materialen, na.pot], [13, 0, 0]);
+  s.pot = 0;
+  assert.throws(() => doe(s, { soort: "ruil", speler: ORSINI, conversies: ["materiaal-verkopen"] }), /De pot is leeg/);
+  const samen = doe(s, { soort: "ruil", speler: ORSINI, conversies: ["materiaal-verkopen", "materiaal-kopen"] });
+  assert.deepEqual([samen.families[ORSINI]!.geld, samen.pot], [9, 1], "eerst wat je aan de pot betaalt");
+});
+
 test("§13 herstellen: level + 2 aan de pot, geen hoofdactie", () => {
   const s = begin();
   s.tegels.find((t) => t.id === "IN-pompstation-l1")!.actief = false;

@@ -1,6 +1,6 @@
 import { tegelplekken } from "./aanschaf.ts";
 import { DOKRING, leegVak, VAKKEN } from "./grid.ts";
-import type { Hemellichaam, Inhoud } from "./inhoud.ts";
+import { isWerkplaats, type Hemellichaam, type Inhoud } from "./inhoud.ts";
 import type { Familie, Staat, Stap } from "./staat.ts";
 import { Regelfout, Tafel } from "./tafel.ts";
 import { legWetten } from "./wetten.ts";
@@ -212,7 +212,7 @@ export function zetOp(inhoud: Inhoud, opties: Spelopties): Tafel {
   const n = families.length;
   tegelplekken(n).forEach((aantal, i) => {
     const plekken = i === 0 ? aantal - ANKERS.length : aantal;
-    const ids = [...inhoud.tegels.values()].filter((t) => t.level === i + 1 && !ANKERS.includes(t.id)).map((t) => t.id);
+    const ids = [...inhoud.tegels.values()].filter((t) => t.level === i + 1 && !ANKERS.includes(t.id) && !isWerkplaats(t.id)).map((t) => t.id);
     staat.aanbod.push(...tafel.schud(ids).slice(0, plekken));
   });
 

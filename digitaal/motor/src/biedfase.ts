@@ -1,5 +1,5 @@
 import { koopbareTegels, koopTussendoor, MAX_AANSCHAF, plekVrij } from "./aanschaf.ts";
-import { bezet, bordregel, heropener, isDicht, legBlokje, weigerBlokje, weigerTegel } from "./bordpersonages.ts";
+import { bezet, bordregel, heropener, isDicht, legBlokje, plaatsVan, weigerBlokje, weigerTegel } from "./bordpersonages.ts";
 import { handelsvoorstellen, weigerHandel } from "./havenhandel.ts";
 import { voerAfkoop } from "./afkoop.ts";
 import { bestemmingen, beweeg, kiesBonus, plaatsWerk, reishulp, teVer, verbruikFiche, vertrekgroepen, viaVan, vlootsnelheid, vrijeBonussen, weigerRoute, weigerWerk } from "./deepspace.ts";
@@ -10,7 +10,7 @@ import { incentivezetten, magOpenBieden, plaatsIncentive, vervul, weigerIncentiv
 import { afkoopkorting, betaalInvloed, gebruikAbility, gebruikKlaar, heeftAbility, kaartzetten, klaarliggend, speelKaart, weigerInvloed, weigerKaart } from "./invloedskaarten.ts";
 import { activeringsprijs, betaalActivering, draaiOm, gratisTechniek, koopeffect, tapbaar, verbruik, wachtend, WERKPLAATSNAAM } from "./personages.ts";
 import { gebruikPTegel, isPTegel, weigerPTegel } from "./ptegels.ts";
-import type { Versnellerstap } from "./inhoud.ts";
+import { isWerkplaats, werkplaatstegel, type Versnellerstap } from "./inhoud.ts";
 import type { Afhandeling, Bod, Conversie, MogelijkeZet, Scheepstype, Schip, StapVan, Tegelgebruik, Tussenstop, Tweelingplaats, Vloot, Werkplaats, Zet } from "./staat.ts";
 import { KORTING_VANAF, Regelfout, type Tafel } from "./tafel.ts";
 import { arbeid, beginHerstemming, herstembaar, kolonistprijs, missietoeslag, techniekprijs, tegelprijs, technischeT, wetNaActivering, wetNaBijdrage, wetNaTechniek } from "./wetten.ts";
@@ -119,7 +119,7 @@ export function barometerdrempel(tafel: Tafel): number {
 
 /** Wat de volgende bijdrage links kost; met Dubbele bijdrage zijn het er twee na elkaar. */
 const bijdragen = (tafel: Tafel, speler: string): number[] =>
-  Array.from({ length: klaarliggend(tafel, speler, DUBBEL) ? 2 : 1 }, (_, i) => prijsOpPositie(tafel, tafel.staat.missie.links.length + i));
+  Array.from({ length: klaarliggend(tafel, speler, DUBBEL) ? 2 : 1 }, (_, i) => prijsOpPositie(tafel, tafel.staat.missie.links.length + i) + missietoeslag(tafel));
 
 const DUBBEL = "IE-dubbele-bijdrage";
 /** Publieke garantie schuift de barometer verder zonder dat het geld kost (§14). */
@@ -261,6 +261,7 @@ export const SPECULATIEPRIJS = 3;
 export const MARKTPRIJS = 2;
 const KOERIERSLOON = 2;
 const KOERIER = "koeriersdienst";
+const KOERIERTEGEL = werkplaatstegel("koeriersdienst");
 const PROWESS = "technological-prowess";
 const HERSTRUCTURERING = "herstructurering";
 const HOOGSTE_LEVEL = 4;
@@ -566,7 +567,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       if (tafel.staat.missie.links.length >= tafel.staat.beurtvolgorde.length - 1) return "Alle vakjes aan de linkerkant zijn gevuld";
       const nu = bijdragen(tafel, speler);
       if (tafel.staat.missie.links.length + nu.length > tafel.staat.beurtvolgorde.length - 1) return "Voor Dubbele bijdrage zijn er twee lege vakjes links nodig";
-      return genoeg(tafel.familie(speler).geld, som(nu) + nu.length * missietoeslag(tafel), "geld");
+      return genoeg(tafel.familie(speler).geld, som(nu), "geld");
     },
     voer(tafel, { speler }) {
       const nu = bijdragen(tafel, speler);
@@ -574,7 +575,6 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       for (const bedrag of nu) {
         const familie = tafel.familie(speler);
         betaalMissie(tafel, speler, bedrag);
-        familie.geld -= missietoeslag(tafel);
         familie.bijdrage += bedrag;
         familie.legitimiteit += missieVan(tafel).legitimiteit;
         tafel.staat.missie.links.push(speler);
@@ -669,18 +669,20 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
         genoeg(familie.geld, kosten("geld"), "geld") ??
         genoeg(familie.materialen, kosten("materialen"), "materialen") ??
         genoeg(familie.invloed, kosten("invloed"), "losse invloed") ??
-        // TESTAANNAME: §12 zegt niet wat er gebeurt als de pot te weinig heeft (README, vraag 7).
-        (tafel.staat.pot < uitPot ? `De pot heeft maar ${tafel.staat.pot} geld` : null)
+        // Is er te weinig, dan krijg je wat er nog in zit; een ruil die niets oplevert, biedt de motor niet aan (§12).
+        (uitPot > 0 && tafel.staat.pot + kosten("geld") === 0 ? "De pot is leeg" : null)
       );
     },
     voer(tafel, { speler, conversies }) {
       const familie = tafel.familie(speler);
-      for (const c of conversies) {
+      // Eerst wat de pot krijgt, dan wat zij uitbetaalt.
+      for (const c of [...conversies].sort((a, b) => ruilkoersen(tafel, speler)[a].geld - ruilkoersen(tafel, speler)[b].geld)) {
         const koers = ruilkoersen(tafel, speler)[c];
-        familie.geld += koers.geld;
+        const geld = Math.min(koers.geld, tafel.staat.pot);
+        familie.geld += geld;
         familie.materialen += koers.materialen;
         familie.invloed += koers.invloed;
-        tafel.staat.pot -= koers.geld;
+        tafel.staat.pot -= geld;
       }
       // Het bord van Huis Orsini gaat pas open als de gewone ruilactie op is (§4).
       if (familie.ruilacties < 1 + voordeel(tafel, speler, "ruilacties")) familie.ruilacties += 1;
@@ -698,12 +700,11 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       const { speculatie, materialen } = tafel.familie(speler);
       if (speculatie === 0) return "Dit kan alleen met de Marktspeculant, voor hooguit 3 materialen";
       if (!Number.isInteger(aantal) || aantal < 1 || aantal > speculatie) return `Je mag er nog ${speculatie} verkopen`;
-      const opbrengst = aantal * SPECULATIEPRIJS;
-      return genoeg(materialen, aantal, "materialen") ?? (tafel.staat.pot < opbrengst ? `De pot heeft maar ${tafel.staat.pot} geld` : null);
+      return genoeg(materialen, aantal, "materialen") ?? (tafel.staat.pot === 0 ? "De pot is leeg" : null);
     },
     voer(tafel, { speler, aantal }) {
       const familie = tafel.familie(speler);
-      const opbrengst = aantal * SPECULATIEPRIJS;
+      const opbrengst = Math.min(aantal * SPECULATIEPRIJS, tafel.staat.pot);
       familie.speculatie -= aantal;
       familie.materialen -= aantal;
       familie.geld += opbrengst;
@@ -749,7 +750,9 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     weiger(tafel, { speler }) {
       const dienst = tafel.staat.werkplaatsen.find((w) => w.soort === KOERIER);
       if (!dienst) return "De Koeriersdienst ligt niet op het bord";
-      if (tafel.staat.bezet[KOERIER]) return "De Koeriersdienst is deze biedfase al gebruikt";
+      const dicht = weigerTegel(tafel, speler, KOERIERTEGEL);
+      if (dicht) return dicht;
+      if (isDicht(tafel, KOERIERTEGEL, KOERIERTEGEL)) return "De Koeriersdienst is deze biedfase al gebruikt";
       return dienst.eigenaar === speler ? null : genoeg(tafel.familie(speler).geld, KOERIERSLOON, "geld");
     },
     voer(tafel, { speler }) {
@@ -758,9 +761,10 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
         tafel.familie(speler).geld -= KOERIERSLOON;
         tafel.familie(eigenaar).geld += KOERIERSLOON;
       }
-      bezet(tafel, speler, KOERIER);
+      bezet(tafel, speler, KOERIERTEGEL);
       tafel.meld("werkplaats", `${tafel.huis(speler)} gebruikt de Koeriersdienst${eigenaar === speler ? "" : ` voor ${KOERIERSLOON} geld aan ${tafel.huis(eigenaar)}`}`, speler);
       tafel.geef(speler, [{ soort: "invloedskaarten", aantal: 1 }], "de Koeriersdienst");
+      vervul(tafel, speler, { soort: "tegel", actie: "gebruiken", tegel: KOERIERTEGEL });
     },
   },
 
@@ -816,7 +820,6 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       const { voorwaarde, level, aanschafMaterialen } = tafel.tegel(id);
       const familie = tafel.familie(speler);
       return (
-        weigerMaximum(tafel, speler) ??
         tafel.tekort(speler, voorwaarde) ??
         (plekVrij(tafel, level) ? null : `Er is geen plek meer op level ${level}`) ??
         genoeg(familie.geld, tegelprijs(tafel, id), "geld") ??
@@ -826,7 +829,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     voer(tafel, { speler, tegel }) {
       verbruikActie(tafel, speler, "versnelde-bouw");
       tafel.eerst({ doe: "tegelgebruik", speler, tegel });
-      koopTussendoor(tafel, speler, tegel, false);
+      koopTussendoor(tafel, speler, tegel, false, true);
     },
   },
 
@@ -850,7 +853,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
   herstructurering: {
     paragraaf: "§7",
     kost: () => "hoofdactie",
-    kandidaten: (tafel, speler) => (heeftActie(tafel, speler, HERSTRUCTURERING) ? tafel.staat.tegels.filter((t) => t.id !== WERF).flatMap(({ id }) =>
+    kandidaten: (tafel, speler) => (heeftActie(tafel, speler, HERSTRUCTURERING) ? tafel.staat.tegels.filter((t) => t.id !== WERF && !isWerkplaats(t.id)).flatMap(({ id }) =>
       [-1, 1].map((stap) => tafel.tegel(id).level + stap).filter((naar) => naar >= 1 && naar <= HOOGSTE_LEVEL).map((naar) => ({ soort: HERSTRUCTURERING, speler, tegel: id, naar }))) : []),
     weiger(tafel, { speler, tegel, naar }) {
       if (!heeftActie(tafel, speler, HERSTRUCTURERING)) return "Je hebt de Actie Herstructurering niet gewonnen";
@@ -985,7 +988,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       tafel.meld("techniek", `${tafel.huis(speler)} koopt voor ${[...(P > 0 ? [`${P} P`] : []), ...(betaald > 0 || P === 0 ? [`${betaald} geld`] : [])].join(" en ")}: ${tekst}`, speler);
       if (betaald > 0 || P > 0) wetNaActivering(tafel, speler, tegel);
       wetNaTechniek(tafel, speler);
-      vervul(tafel, speler, { soort: "tegel", actie: "gebruiken", tegel });
+      vervul(tafel, speler, { soort: "tegel", actie: "gebruiken", tegel: plaatsVan(tafel, tegel) });
     },
   }),
 
@@ -1203,9 +1206,8 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     weiger(tafel, { speler, vloot: id, vak, koop, terug, werken = 0 }) {
       const familie = tafel.familie(speler);
       const inFabriek = tafel.werkplaats?.soort === "vashti-fabriek";
-      if (!inFabriek && !tafel.staat.tegels.some((t) => t.id === WERF && t.actief)) return "De Scheepswerf is ondergelopen";
-      const amara = inFabriek ? null : weigerTegel(tafel, speler, WERF);
-      if (amara) return amara;
+      const dicht = weigerTegel(tafel, speler, WERF);
+      if (dicht) return dicht;
       if (inFabriek && (terug.length > 0 || werken > 0)) return "In de Vashti Fabriek koop je alleen schepen";
       if (!Array.isArray(koop) || !Array.isArray(terug) || !Number.isInteger(werken) || werken < 0) return "Onbekende aankoop";
       if (werken > 0 && !kanWerkKopen(tafel, speler)) return `Voor een verdedigingswerk heb je de upgrade ${WERKUPGRADE} nodig`;
@@ -1223,6 +1225,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     voer(tafel, { speler, vloot: id, vak, koop, terug, werken = 0 }) {
       const familie = tafel.familie(speler);
       if (koop.length + werken > 0) betaalActivering(tafel, speler, WERF, scheepsprijs(tafel, speler, koop, werken), null);
+      if (tafel.werkplaats) vervul(tafel, speler, { soort: "tegel", actie: "gebruiken", tegel: plaatsVan(tafel, WERF) });
       familie.materialen -= koop.length + werken;
       if (werken > 0) {
         familie.fiches.push(...Array<string>(werken).fill(VERDEDIGINGSWERK));
