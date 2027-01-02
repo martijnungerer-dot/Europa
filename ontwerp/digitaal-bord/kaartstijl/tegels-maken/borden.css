@@ -64,3 +64,4 @@ h1{font-weight:700;font-size:calc(8*var(--u));line-height:1;text-shadow:0 1px 6p
 /* Incentives staan onder de pionnetjes (Martijn, 2-1-2027, 20:50) */
 .balk{width:calc(574*var(--u))}.thuis{width:calc(88*var(--u))}.thuis .open{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:calc(1.6*var(--u));margin-bottom:calc(1.8*var(--u))}.thuis .pion,.thuis .inc{width:calc(49*var(--u));height:calc(19.5*var(--u))}.thuis .pion{justify-content:space-between;padding-inline:calc(3*var(--u))}.thuis .inc>div{justify-content:space-between}.thuis .een{padding:calc(1.2*var(--u)) calc(2*var(--u));font-size:calc(3.4*var(--u));line-height:1.12;min-height:calc(13*var(--u))}
 .thuis h1{font-size:calc(7.4*var(--u))}.balk section img{object-position:top}
+/* lege vakken houden ruimte vrij voor het getal */.pt b:empty,.mid b:empty{display:block;height:.95em}
