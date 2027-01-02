@@ -143,8 +143,8 @@ export class Kenmerken {
     z("pot", s.pot / 20);
     z("tekort", Math.max(0, tekort) / 10);
     z("overschot", Math.max(0, -tekort) / 20);
-    z("noodtoestand", s.noodtoestand ? 1 : 0);
-    z("noodtekort", s.noodtoestand && tekort >= levels ? 1 : 0);
+    z("huisOnder", f.ondergelopen ? 1 : 0);
+    z("anderHuisOnder", Object.values(s.families).filter((x) => x.id !== wie && x.ondergelopen).length);
     z("ondergelopen", s.tegels.filter((t) => !t.actief).length / 5);
     z("levels", levels / 20);
     z("tegels", s.tegels.length / 15);

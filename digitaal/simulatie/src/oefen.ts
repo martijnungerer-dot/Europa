@@ -13,8 +13,6 @@ import { speel } from "./spel.ts";
 import { Denker, geleerd, vuistregel } from "./speler.ts";
 
 export const LAMBDA = 0.96;
-/** Verliest de hele tafel, dan is dat voor iedereen erger dan ruim verliezen. */
-const VERLOREN = -20;
 const WINST = 6;
 const FAMILIES = ["FB-01", "FB-02", "FB-03", "FB-04", "FB-05"];
 
@@ -35,7 +33,7 @@ kenmerken.vastleggen(JSON.parse(readFileSync(namen, "utf8")));
 const net = gewichten && gewichten !== "-" ? leesNet(gewichten) : null;
 const oordeel = net ? geleerd(net, kenmerken) : vuistregel(motor);
 const bestand = openSync(uit, "w");
-const som = { partijen: 0, fouten: 0, verloren: 0, vp: 0, winst: 0, spelers: 0 };
+const som = { partijen: 0, fouten: 0, vp: 0, winst: 0, spelers: 0 };
 
 for (let i = Number(van); i < Number(tot); i++) {
   const toeval = new Toeval(Toeval.begin(`oefen-${i}`));
@@ -49,12 +47,11 @@ for (let i = Number(van); i < Number(tot); i++) {
         rijen[zet.speler]!.push(zet.soort === "beeindig-beurt" ? kenmerken.lees(voor, zet.speler, true) : kenmerken.lees(na, zet.speler));
       },
     });
-    const verloren = staat.uitslag!.verloren;
     const vp = Object.fromEntries(families.map((f) => [f, staat.families[f]!.vp + spoorVp(staat.families[f]!)]));
     for (const f of families) {
       const anderen = families.filter((x) => x !== f);
       const winnaar = staat.uitslag!.winnaars.includes(f);
-      let doel = verloren ? VERLOREN : vp[f]! - anderen.reduce((n, x) => n + vp[x]!, 0) / anderen.length + (winnaar ? WINST : 0);
+      let doel = vp[f]! - anderen.reduce((n, x) => n + vp[x]!, 0) / anderen.length + (winnaar ? WINST : 0);
       const lijst = rijen[f]!;
       const w = kenmerken.aantal;
       for (let t = lijst.length - 1; t >= 0; t--) {
@@ -71,7 +68,6 @@ for (let i = Number(van); i < Number(tot); i++) {
       som.spelers++;
     }
     som.partijen++;
-    if (verloren) som.verloren++;
   } catch (fout) {
     som.fouten++;
     const { log = [], message, stack } = fout as Error & { log?: unknown[] };

@@ -50,7 +50,7 @@ GEWIJZIGD (31-12-2026, Martijn via de keuzepagina), TESTBASELINE — *was: het s
 
 **Eindtelling**
 
-De eindtelling volgt na stap 8 van de laatste statusfase (inclusief Noodprotocol, §13). Is Europa collectief verloren, dan wint niemand. Anders:
+De eindtelling volgt na stap 8 van de laatste statusfase (inclusief Noodprotocol, §13).
 
 1. Won je in deze generatie een Actie met een VP-haak (§7), dan krijg je daar nu 1 VP voor.
 2. Tel voor elke speler de spoor-VP op (per spoor het hoogste bereikte drempelniveau) en tel ze bij zijn stand op de VP-tracker.
@@ -59,4 +59,4 @@ De eindtelling volgt na stap 8 van de laatste statusfase (inclusief Noodprotocol
 
 **Meten in de playtest:** *of de diplomatieke route (invloed en stemmen) een sterkere eigen VP-bron nodig heeft: in het rekenmodel wint zij ≈ 8% tegen ≈ 25–35% voor de andere routes. Of de winnende score van ≈ 30 VP naar 35 VP moet; dan eerst de politieke bron verhogen. Beide meten in de playtest.*
 
-Europa kan ook **collectief verloren** worden: na een Catastrofe in het Noodprotocol ligt de Noodtoestand-marker open; volgt er een tweede Catastrofe voordat een generatie zonder tekort de marker weghaalt, dan is de kolonie niet langer levensvatbaar en wint niemand (§13).
+Samen verliezen bestaat niet meer: er is altijd een winnaar (GEWIJZIGD 2-1-2027, Martijn via chat). Een groot tekort in de pot zet in plaats daarvan een huis onder water (§13).

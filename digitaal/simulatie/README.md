@@ -31,4 +31,4 @@ De laatste speler in de lijst vult de tafel: `"zonder personages,geleerd"` zet ร
 
 De geleerde speler kent alleen het spel waarop zij oefende (`geleerd/gewichten.bin`, kenmerken in `geleerd/kenmerken.json`). Komen er kaarten bij of verandert er veel, laat haar dan opnieuw oefenen met `./oefen.sh`. Dat duurt op vier kernen een paar uur.
 
-Laatst geoefend op 31-12-2026 op `main` met PR 113: vier rondes op bijna dezelfde regels en daarna nog twee, telkens 520 partijen.
+Laatst geoefend op 31-12-2026 op `main` met PR 113: vier rondes op bijna dezelfde regels en daarna nog twee, telkens 520 partijen. De regels van 2-1-2027 over een huis onder water (ยง13) kent zij nog niet. Tot de volgende oefenronde pompt elke slimme speler daarom vast eerst het eigen huis leeg, en staan de twee kenmerken daarover (`huisOnder`, `anderHuisOnder`) in de gewichten op 0.

@@ -29,6 +29,12 @@ export const useBlad = () => useContext(Blad)!;
 export const kanHier = (zetten: MogelijkeZet[]): Set<string> =>
   new Set(zetten.filter((z) => !z.reden && z.zet.soort !== "incentive").flatMap((z) => plekken(inhoud, z.zet)));
 
+/** Dit huis is ondergelopen en moet eerst leegpompen (§13). */
+export function Nat({ id, kort = false }: { id: string; kort?: boolean }) {
+  if (!useBlad().zicht.families[id]!.ondergelopen) return null;
+  return <i className="nat" title="Dit huis staat onder water: op de kolonie kan het alleen leegpompen, een gridactie mag wel">{kort ? "≈" : "Onder water"}</i>;
+}
+
 /** Hier ligt een Incentive: wie dit doet, krijgt een beloning. */
 export function Merk({ plek }: { plek: string }) {
   const { zicht } = useBlad();

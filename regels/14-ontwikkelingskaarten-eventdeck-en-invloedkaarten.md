@@ -64,7 +64,7 @@ GEWIJZIGD (30-12-2026, Martijn via chat) — TESTBASELINE. *Was: 9 kaarten, waar
   - **Een basisschip** (Rhea, Osei): volgens de gewone vlootregels (§11).
   - **Reserveer de bovenste ontwikkelingskaart** (Aldric): je neemt de kaart ongezien van de trekstapel. Daarna gelden de gewone regels voor reserveren.
   - **Bekijk de bovenste 2 kaarten van laag 2 of 3** (Solveig): alleen jij ziet ze.
-  - **Kies 1 tegel die niet kan onderlopen** (Dahl): een actieve tegel, ook de Scheepswerf.
+  - **Kies 1 tegel die niet kan onderlopen** (Dahl): een actieve tegel, niet het Pompstation of de Scheepswerf, want die lopen nooit onder (§13; GEWIJZIGD 2-1-2027, Martijn via chat).
   - **Repareer één vloot** (Pioniersfamilie): haal alle schade van één van je vloten.
 
 - **Gating werkt asymmetrisch:** een kaart met een spoorvoorwaarde die je niet haalt kun je niet kopen, maar wél afkopen — denial blijft altijd beschikbaar.
@@ -138,7 +138,7 @@ TOEGEVOEGD (27-12-2026) — TESTBASELINE. Vijf personages bezoeken geen familie,
 | **Ingenieurs**          | Upgrades & techs | Brengt een vlootbrede upgrade mee (buiten voorraad en blokkering om), of plaatst gratis een basistech op een schip               | 6–9           |
 | **Kapiteins & Piraten** | Deep Space       | Leg een hemellichaam over een hemellichaam zonder vloot, mét schip; blokkade-brekers, verwilderende kapers, premiejagers | 5–8; met een brute schip 11–13 |
 | **Diplomaten**          | Facties          | +1 biedingstier op één factie (2e telt als 1e); tiebreak-winst; gratis factie-ability                                            | 5–9           |
-| **Politici**            | Wetten & bestuur | Verandert de wetsagenda of geeft stemkracht; Noodprotocol-manipulatie; missiekaart-interactie                                                      | 5–8           |
+| **Politici**            | Wetten & bestuur | Verandert de wetsagenda of geeft stemkracht; missiekaart-interactie                                                      | 5–8           |
 | **Magnaten**            | Economie         | Een unieke infrastructuur die beter is dan de standaardtegels én waar de eigenaar aan verdient — de kaart mág die regel breken   | 6–9           |
 | **Wetenschappers**      | Sporen           | 2–3 tokens naar keuze; tijdelijke drempelverlaging (koop alsof T + 1)                                                            | 4–6           |
 | **Commandanten**        | Combat           | Aanval voor je vloten deze generatie; extra aanval in één gevechtsronde; schade negeren; een tech op een schip | 5–9 |
@@ -182,7 +182,7 @@ TESTBASELINE (15-12-2026) — Het eventdeck groeit mee met de kolonie. De kaarte
 - **Het Eerste Konvooi.** De gewone regels voor vloten gelden (§11). Kopen is geen gridactie. Je betaalt het materiaal van het schip gewoon.
 - **De Bodem Scheurt en Het IJs Breekt.**
   - Bij gelijk level kiest de eerste familie in beurtvolgorde de tegels.
-  - Een tegel die deze generatie niet kan onderlopen, telt niet mee; neem dan de volgende tegel.
+  - Het Pompstation, de Scheepswerf en een tegel die deze generatie niet kan onderlopen, tellen niet mee; neem dan de volgende tegel (§13).
   - De families leggen in beurtvolgorde materialen in. Is het level van een tegel gehaald, dan blijft hij werken.
   - Een ondergelopen tegel kost geen onderhoud, ook niet als hij als gevolg van een restkaart pas in stap 5 onderloopt (§13).
   - Herstellen gaat zoals in §13.

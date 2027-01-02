@@ -31,7 +31,7 @@ test("één familie zelf, de rest automatisch: een hele partij tot de uitslag", 
       if (v.concept) v.volgende();
     }
   }
-  assert.equal(v.staat.uitslag.verloren || v.staat.uitslag.stand.length === 4, true);
+  assert.equal(v.staat.uitslag.stand.length, 4);
 });
 
 test("een bewaarde partij onthoudt wie je zelf speelt", () => {

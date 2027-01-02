@@ -1,5 +1,6 @@
 import { Motor } from "../../motor/src/motor.ts";
 import type { Gebeurtenis, Staat, Zet } from "../../motor/src/staat.ts";
+import { HUISTEKORT } from "../../motor/src/stappen.ts";
 import { spoorVp } from "./kenmerken.ts";
 import type { Speler } from "./speler.ts";
 
@@ -35,11 +36,10 @@ export interface Deelname {
 
 export interface Verslag {
   zaad: string;
-  verloren: boolean;
   n: number;
   zetten: number;
   spelers: Deelname[];
-  kolonie: { g: number; pot: number; nood: string | null; tekort: number; tegels: number; onder: number; levels: number }[];
+  kolonie: { g: number; pot: number; nood: "tegels" | "huis" | null; tekort: number; tegels: number; onder: number; levels: number }[];
   gevechten: number;
   waarschuwingen: string[];
   /** Elke tegel die op het bord kwam: generatie, id, level en wie hem kocht (null is de pot of de opzet). */
@@ -75,7 +75,7 @@ export function speel(motor: Motor, zaad: string, families: string[], spelers: R
   for (const id of families) {
     d[id] = { id, speler: spelers[id]!.naam, plek: 0, vp: 0, spoorVp: 0, eind: 0, bronnen: {}, zetten: {}, gekocht: [], afgekocht: [], techniek: [], tegels: [], tegelacties: [], versnellers: [], invloedskaarten: [], facties: [], perGeneratie: [], volgorde: [] };
   }
-  const verslag: Verslag = { zaad, verloren: false, n: families.length, zetten: 0, spelers: Object.values(d), kolonie: [], gevechten: 0, waarschuwingen: [], bord: s.tegels.map((t) => [0, t.id, motor.inhoud.tegels.get(t.id)!.level, null]), bezetting: [], schip: [] };
+  const verslag: Verslag = { zaad, n: families.length, zetten: 0, spelers: Object.values(d), kolonie: [], gevechten: 0, waarschuwingen: [], bord: s.tegels.map((t) => [0, t.id, motor.inhoud.tegels.get(t.id)!.level, null]), bezetting: [], schip: [] };
   while (s.fase !== "einde") {
     if (log.length > 6000) throw Object.assign(new Error("partij eindigt niet"), { log });
     const mag = motor.zetten(s).filter((z) => z.reden === null).map((z) => z.zet);
@@ -92,7 +92,6 @@ export function speel(motor: Motor, zaad: string, families: string[], spelers: R
     }
   }
   verslag.zetten = log.length;
-  verslag.verloren = s.uitslag!.verloren;
   for (const x of verslag.spelers) {
     const plaats = s.uitslag!.stand.findIndex((y) => y.speler === x.id);
     x.eind = s.uitslag!.winnaars.includes(x.id) ? 1 : plaats + 1;
@@ -149,8 +148,8 @@ function noteer(motor: Motor, voor: Staat, zet: Zet, na: Staat, gebeurd: Gebeurt
     if (e.soort === "gevecht") verslag.gevechten += 1;
     if (e.soort === "open-effect") verslag.waarschuwingen.push(e.tekst);
     if (e.soort === "noodprotocol") {
-      const m = /: (\d+) geld tekort \((\w+)\)/.exec(e.tekst)!;
-      verslag.kolonie.push({ g, pot: 0, nood: m[2]!, tekort: Number(m[1]), tegels: na.tegels.length, onder: 0, levels: 0 });
+      const tekort = Number(/: (\d+) geld tekort/.exec(e.tekst)![1]);
+      verslag.kolonie.push({ g, pot: 0, nood: tekort >= HUISTEKORT ? "huis" : "tegels", tekort, tegels: na.tegels.length, onder: 0, levels: 0 });
     }
     if (e.soort === "onderhoud") verslag.kolonie.push({ g, pot: na.pot, nood: null, tekort: 0, tegels: na.tegels.length, onder: 0, levels: 0 });
   }

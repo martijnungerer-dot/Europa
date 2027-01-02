@@ -67,7 +67,7 @@ export const AFKOOPSTAPPEN: { [D in Afkoopstap]: Afhandeling<StapVan<D>> } = {
   },
   "tegel-beschermen": {
     voer(tafel, { speler }) {
-      const opties = tafel.staat.tegels.filter((t) => t.actief && !tafel.staat.beschermd.includes(t.id)).map((t) => t.id);
+      const opties = tafel.kanOnderlopen();
       if (opties.length > 0) return { speler, tekst: "Welke tegel kan deze generatie niet onderlopen?", opties };
     },
     antwoord(tafel, { speler }, keuze) {

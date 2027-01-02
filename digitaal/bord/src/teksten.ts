@@ -4,7 +4,8 @@ import { laagVan } from "../../motor/src/grid.ts";
 import { GELD_PER_INVLOED, isKlaarlegger } from "../../motor/src/invloedskaarten.ts";
 import type { Conversie, Familie, Gebeurtenis, Handelswaar, Incentive, Incentivedoel, Keuze, Schip, Staat, Tegelgebruik, Tussenstop, Vloot, Werkplaats, Zet } from "../../motor/src/index.ts";
 import { werkplaatstegel, type Inhoud, type Potdeel } from "../../motor/src/inhoud.ts";
-import { isLaatsteGeneratie, RACEDOEL } from "../../motor/src/tafel.ts";
+import { onderhoudNu } from "../../motor/src/stappen.ts";
+import { isLaatsteGeneratie, POMPSTATION, RACEDOEL, Tafel } from "../../motor/src/tafel.ts";
 import { isWet, WETTEN, wetkaart } from "../../motor/src/wetkaarten.ts";
 
 /** Wat het scherm nodig heeft van de staat om namen te maken; ook het zicht van één speler past. */
@@ -210,6 +211,8 @@ export function zettekst(inhoud: Inhoud, stand: Stand, zet: Zet): string {
     }
     case "publieke-werken":
       return `Publieke Werken: ${W.P} P voor ${W.vp} VP, ${W.materialen} materiaal en ${W.onderhoud} geld minder onderhoud`;
+    case "leegpompen":
+      return zet.huis === zet.speler ? "Pomp je huis leeg" : `Pomp ${huis(inhoud, zet.huis)} leeg`;
     case "schipdeel": {
       const { naam, geld, P, vp } = inhoud.generatieschip.get(zet.deel)!;
       return `Bouw aan het generatieschip: ${naam} voor ${[geld && `${geld} geld`, P && `${P} P`].filter(Boolean).join(" en ")}, ${vp} VP`;
@@ -371,6 +374,13 @@ function woordkeuze(inhoud: Inhoud, stand: Stand, keuze: string): string {
 export const doelplek = (doel: Incentivedoel): string =>
   doel.soort === "tegel" ? doel.tegel : doel.soort === "kaart" ? doel.kaart : doel.soort === "missie" ? "missie" : doel.soort === "factie" ? doel.factie : `vak:${doel.vak}`;
 
+/** Wat de pot aan het einde van deze generatie overhoudt of tekortkomt, als er verder niets verandert (§13). */
+export function potverwachting(inhoud: Inhoud, staat: Staat): { onderhoud: number; events: number; over: number } {
+  const onderhoud = onderhoudNu(new Tafel(staat, inhoud));
+  const events = staat.tijdlijn.reduce((som, k) => som + (inhoud.events.get(k.kaart)?.waarde.geld ?? 0), 0);
+  return { onderhoud, events, over: staat.pot + events - onderhoud };
+}
+
 /** Hoe ver de race naar het einde is (§2). */
 export const racetekst = (staat: Pick<Staat, "generatie" | "families">): string =>
   isLaatsteGeneratie(staat) ? "Laatste generatie" : `Race ${Math.max(...Object.values(staat.families).map((f) => f.vp))}/${RACEDOEL} VP`;
@@ -394,6 +404,8 @@ export function plekken(inhoud: Inhoud, zet: Zet): string[] {
       return ["missie"];
     case "publieke-werken":
       return ["publieke-werken"];
+    case "leegpompen":
+      return [POMPSTATION, zet.huis === zet.speler ? "huis" : `familie:${zet.huis}`];
     case "schipdeel":
       return ["generatieschip"];
     case "herstemming":
