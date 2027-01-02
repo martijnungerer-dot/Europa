@@ -107,7 +107,7 @@ export function App({ weergave }: { weergave?: Weergave }) {
   }} />;
 }
 
-function Bord({ spel, stop, weergave }: { spel: Spel; stop(): void; weergave?: Weergave }) {
+export function Bord({ spel, stop, weergave }: { spel: Spel; stop(): void; weergave?: Weergave }) {
   const [getekend, teken] = useState(0);
   const [venster, zetVenster] = useState<string | null>(null);
   // Op de 3D-tafel staan kaarten groot vast, met hooguit drie naast elkaar; al het andere opent in een venster.
