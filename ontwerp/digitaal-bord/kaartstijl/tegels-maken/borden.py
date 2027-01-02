@@ -41,6 +41,10 @@ def beeld(p,m=420):
 # Voorbeeld van een bord halverwege een partij; zonder voorbeeld zijn alle plekken leeg.
 VB={'geld':18,'materiaal':4,'invloed':3,'legitimiteit':1,'VP':12,'P':2,'incentives':2,'sporen':{'G':3,'T':4,'D':2,'I':5},
 'personages':['OK-commodore-rhea','OK-chef-werktuigbouw','OK-astrofysica-chen','OK-bergingskapitein'],'engine':[('Upgrade','IN-engineering-bay-l1','Railgun-sloten'),('Enginekaart','IN-constructiewerf-l1','Efficiënte Aandrijving'),('Enginekaart','IN-datacentrum-l1','Predictive Analysis')],'fiches':2,'hand':['IK-01','IK-04','IK-09','IK-14']}
+# Ultieme Incentive: een eigen fiche. De vier kleuren van de sporen om een gouden +1: de uitvoerder kiest een spoor en gaat daar 1 stap vooruit.
+ULT='<svg class="ult" viewBox="0 0 100 100"><defs><radialGradient id="ug" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#fff0b8"/><stop offset=".5" stop-color="#dda03c"/><stop offset="1" stop-color="#8a5612"/></radialGradient><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs>'+''.join(f'<path d="M50 50L{a}A48 48 0 0 1 {b}Z" fill="{k}"/>' for a,b,k in (('50 2','98 50','#1c86ae'),('98 50','50 98','#4b5bd0'),('50 98','2 50','#b8407f'),('2 50','50 2','#c8982a')))+'<path d="M50 2V98M2 50H98" stroke="#f6d58c" stroke-width="3"/><circle cx="50" cy="50" r="48" fill="url(#gl)"/><path d="M29 14H71L92 50L71 86H29L8 50Z" transform="translate(50 50) scale(.62) translate(-50 -50)" fill="url(#ug)" stroke="#fff0b8" stroke-width="3"/><text x="49" y="62" text-anchor="middle" font-family="B" font-weight="700" font-size="35" fill="#331c02">+1</text></svg>'
+def incentivefiche(i,wat):
+    return f'<u class="hz" style="--h:{H[i][0]}">{ULT if wat=="ult" else f"<i class=mu>{wat}</i>"}</u>'
 # Infrastructuurtegels zijn gemeengoed (§9) en komen nooit op een familiebord. Wat je er koopt wel: losse upgrade- en enginekaarten (§10).
 TT={(r['id'],r['onderdeel']):r['tekst'] for r in csv.DictReader(open(R/'tegelteksten.csv',encoding='utf-8'))}
 TECH={r['id']:r for r in csv.DictReader(open(R/'infrastructuur.csv',encoding='utf-8'))}
@@ -55,9 +59,9 @@ def huis(i,eigen=True,vb=None):
     zg=f'<svg viewBox="0 0 24 24">{SY[sy]}</svg>'
     pion=''.join(f'<i class="{"vast" if n<3 else ""}" data-z="populatie:{n}">'+(f'<img alt="" src="{png(HIER/f"pionnen/{i}.png")}">' if n<=v.get('P',0) else '')+'</i>' for n in (1,2,3))
     # Op het fiche staat wat de uitvoerder krijgt: 2, 3, 4 of 5 geld bij stap 1, 4, 7 en 10; bij de ultieme een stap op een spoor naar keuze (Martijn, 2-1-2027).
-    i_stap=v.get('sporen',{}).get('I',1); munt=f'<i class="mu">{2+sum(i_stap>=d for d in (4,7,10))}</i>'; stap=f'<b class="stap"><img alt="" src="{zegel(B/"kaartstijl/zegels/keuze.png")}"></b>'
-    # Een Incentive is een huisfiche van 8 mm. Onder elke plek staat vanaf welke stap op het Invloedspoor je hem hebt (§14); de tweede is de ultieme.
-    inc=''.join(f'<div><i class="{"ult" if n==2 else ""}" data-z="incentive:{n}">'+(f'<u class="hz">{stap if n==2 else munt}</u>' if n<=v.get('incentives',0) else '')+f'</i><small><img class="ze" alt="" src="{Z["I"]}">{d}{" ★" if n==2 else ""}</small></div>' for n,d in ((1,1),(2,4),(3,7),(4,10)))
+    i_stap=v.get('sporen',{}).get('I',1); munt=f'<i class="mu">{2+sum(i_stap>=d for d in (4,7,10))}</i>'; stap=ULT
+    # Een Incentive is een huisfiche van 8 mm. Onder elke plek staat vanaf welke stap op het Invloedspoor je hem hebt (§14).
+    inc=''.join(f'<div><i class="{"ult" if n==2 else ""}" data-z="incentive:{n}">'+(f'<u class="hz">{stap if n==2 else munt}</u>' if n<=v.get('incentives',0) else '')+f'</i><small><img class="ze" alt="" src="{Z["I"]}">{d}</small></div>' for n,d in ((1,1),(2,4),(3,7),(4,10)))
     extra=''
     if eigen:
         vak=lambda n,im:f'<div data-z="{n}">{im}<b>{v.get(n,"")}</b></div>'
@@ -90,4 +94,4 @@ def schip():
 def pw():
     return f'''<div class="bord pw" id="publieke-werken"><div class="art" style="background-image:url({artp(A/'publieke-werken/publieke-werken-a.jpg')})"></div><h1>Publieke Werken</h1>
 <div class="doe" data-z="actie"><div><b>Actie</b><p>{t('Krijg <1 VP> en 1 {materiaal}.')}</p><p>{t('Onderhoud van de pot: −[3] deze generatie.')}</p></div><img class="ze" alt="" src="{Z['populatie']}"></div></div>'''
-(UIT/'borden.html').write_text('<!DOCTYPE html><html lang="nl"><meta charset="utf-8"><title>Borden van Europa</title><style>'+L+(HIER/'borden.css').read_text()+'</style><body>'+(huis('FB-02',True,VB)+huis('FB-02',False,VB) if 'voorbeeld' in sys.argv else ''.join(huis(i,e) for e in (True,False) for i in H)+schip()+pw())+'</body></html>')
+(UIT/'borden.html').write_text('<!DOCTYPE html><html lang="nl"><meta charset="utf-8"><title>Borden van Europa</title><style>'+L+(HIER/'borden.css').read_text()+'</style><body>'+('<div class="bord fiches" id="incentives">'+''.join(f'<div class="inc">{incentivefiche("FB-02",w)}<small>{n}</small></div>' for w,n in ((2,'stap 1'),(3,'stap 4'),(4,'stap 7'),(5,'stap 10'),('ult','ultieme')))+'</div>'+huis('FB-02',True,VB)+huis('FB-02',False,VB) if 'voorbeeld' in sys.argv else ''.join(huis(i,e) for e in (True,False) for i in H)+schip()+pw())+'</body></html>')
