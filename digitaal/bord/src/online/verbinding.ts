@@ -34,7 +34,10 @@ function uitleg({ message, code, status }: { message: string; code?: string | un
   if (code === "same_password") return "Kies een ander wachtwoord dan je huidige.";
   if (code === "weak_password") return `Dit wachtwoord is te makkelijk. Neem minstens ${WACHTWOORD_MINIMAAL} tekens.`;
   if (code === "reauthentication_needed") return "Log eerst opnieuw in en wijzig dan je wachtwoord.";
-  if (code === "P0001") return message;
+  if (code === "P0001" || /uitnodiging/i.test(message)) return message;
+  if (code === "user_already_exists" || code === "email_exists") return "Er is al een account met dit e-mailadres. Kies Inloggen.";
+  if (code === "email_address_invalid" || code === "validation_failed") return "Dit e-mailadres klopt niet.";
+  if (code === "signup_disabled") return "Inschrijven staat op dit moment uit.";
   if (code === "23514") return "Deze gegevens kloppen niet. Kijk de naam en de familie na.";
   if (/fetch|network|load failed/i.test(message)) return GEEN_VERBINDING;
   return `Dat lukte niet (${message}).`;
@@ -52,6 +55,11 @@ export const login = {
   },
   async in(email: string, password: string): Promise<void> {
     goed(await supabase.auth.signInWithPassword({ email, password }));
+  },
+  /** Een nieuw account. `uitnodiging` is de code van een partij met een vrije plaats; de database kijkt die na. */
+  async schrijfIn(email: string, password: string, naam: string, uitnodiging: string): Promise<void> {
+    const { session } = goed(await supabase.auth.signUp({ email, password, options: { data: { naam, uitnodiging } } })) as { session: Session | null };
+    if (!session) throw new Error("Je account is gemaakt, maar je bent nog niet ingelogd. Kies Inloggen.");
   },
   async uit(): Promise<void> {
     // Alleen op dit apparaat; lukt het afmelden bij de server niet, dan is de login hier toch weg.

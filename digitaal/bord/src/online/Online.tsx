@@ -38,18 +38,37 @@ function Formulier({ stuur, children }: { stuur(velden: Record<string, string>):
   return <form className="onlineform" onSubmit={klaar}>{children}</form>;
 }
 
-function Inloggen() {
+function Inloggen({ nieuw }: { nieuw(code: string): void }) {
   const { bezig, fout, doe } = useDoen();
+  const code = uitnodiging();
+  const [inschrijven, schrijfIn] = useState(code !== "");
+  const wissel = <div className="zelfkeus">{[false, true].map((x) => <button key={String(x)} type="button" className={x === inschrijven ? "gekozen" : ""} aria-pressed={x === inschrijven} onClick={() => schrijfIn(x)}>{x ? "Nieuw account" : "Inloggen"}</button>)}</div>;
+  if (inschrijven) return (
+    <>
+      <h2>{code ? "Je bent uitgenodigd" : "Nieuw account"}</h2>
+      {wissel}
+      <Formulier key="nieuw" stuur={(v) => void doe(() => (nieuw(v.code!.trim().toUpperCase()), login.schrijfIn(v.email!.trim(), v.wachtwoord!, v.naam!.trim(), v.code!.trim())))}>
+        <label>Code van je uitnodiging<input name="code" className="code" defaultValue={code} maxLength={12} required autoComplete="off" spellCheck={false} /></label>
+        <label>Naam aan tafel<input name="naam" maxLength={40} required pattern=".*\S.*" autoComplete="nickname" autoFocus /></label>
+        <label>E-mailadres<input name="email" type="email" autoComplete="username" required /></label>
+        <label>Wachtwoord, minstens {WACHTWOORD_MINIMAAL} tekens<input name="wachtwoord" type="password" autoComplete="new-password" minLength={WACHTWOORD_MINIMAAL} required /></label>
+        <Fout tekst={fout} />
+        <div className="knoppen"><button className="goud" disabled={bezig}>{bezig ? "Even wachten…" : "Account maken"}</button></div>
+      </Formulier>
+      <p className="zacht">Je medespelers zien alleen je naam, niet je e-mailadres.</p>
+    </>
+  );
   return (
     <>
       <h2>Inloggen</h2>
-      <Formulier stuur={({ email, wachtwoord }) => void doe(() => login.in(email!.trim(), wachtwoord!))}>
+      {wissel}
+      <Formulier key="in" stuur={({ email, wachtwoord }) => void doe(() => login.in(email!.trim(), wachtwoord!))}>
         <label>E-mailadres<input name="email" type="email" autoComplete="username" required autoFocus /></label>
         <label>Wachtwoord<input name="wachtwoord" type="password" autoComplete="current-password" required /></label>
         <Fout tekst={fout} />
         <div className="knoppen"><button className="goud" disabled={bezig}>{bezig ? "Even wachten…" : "Inloggen"}</button></div>
       </Formulier>
-      <p className="zacht">Je account krijg je van wie je uitnodigt. Ben je je wachtwoord kwijt, vraag dan om een nieuw.</p>
+      <p className="zacht">Nog geen account? Dat maak je zelf met de uitnodiging voor een partij. Ben je je wachtwoord kwijt, vraag dan om een nieuw bij wie je uitnodigde.</p>
     </>
   );
 }
@@ -301,7 +320,7 @@ export function Online({ speel, terug }: { speel(spel: OnlineVerloop): void; ter
           {ik && <span><b>{namen[ik]}</b><button className="klein" onClick={() => naar("account")}>Account</button><button className="klein" onClick={() => void login.uit().then(lijst)}>Uitloggen</button></span>}
         </header>
         {ik === undefined ? <p className="zacht">Even kijken of je bent ingelogd…</p>
-          : ik === null ? <Inloggen />
+          : ik === null ? <Inloggen nieuw={(code) => (history.replaceState(null, "", `${ONLINE}/${code}`), naar("meedoen"))} />
           : plek === "partijen" ? <Partijen ik={ik} naar={naar} />
           : plek === "nieuw" ? <NieuwePartij klaar={(partij) => naar({ partij })} terug={lijst} />
           : plek === "meedoen" ? <Meedoen begincode={uitnodiging()} klaar={(partij) => naar({ partij })} terug={lijst} />

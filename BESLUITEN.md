@@ -4,6 +4,7 @@ Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovena
 
 ## 2027-01-02
 
+- **Spelers schrijven zichzelf in, alleen met een uitnodiging.** Martijn via chat: "Ik heb toch liever dat ze zichzelf inschrijven", en via keuzekaart: alleen met een uitnodiging. Wie de link of code heeft van een partij met een vrije plaats, maakt zelf een account. Vervangt: Martijn maakt de accounts (29-12-2026). Uitwerking in `ontwerp/digitaal-bord/online/voorstel.md`.
 - **Schepen wachten niet: geen basis, geen wachtplek.** Een nieuw schip ligt meteen in de Dokring. Lanceren en terughalen vervallen; "naar de basis" wordt "naar de Dokring". Een fiche of verdedigingswerk van je familiebord gaat alleen op een schip in de Dokring, tenzij een kaart dat breekt. Besluiten van Martijn via chat (1-1-2027), uitwerking van Claude goedgekeurd via keuzekaart. Verwerkt in §9, §10, §11, Bijlage A t/m D, de regelmotor en het bord.
 - **Boven de vlootlimiet vernietig je meteen schepen naar keuze (TESTBASELINE).** Martijn: "iets naar keuze vernietigen tot weer voldoen aan de vlootlimiet. Dit is duur." Geldt ook in de Dokring. Kaarten die zelf boven de limiet toestaan, blijven een uitzondering. Verwerkt in §11.
 - **Alle schepen in de Dokring zijn aan het begin van je beurt hersteld.** Besluit van Martijn via chat. Verwerkt in §11.
