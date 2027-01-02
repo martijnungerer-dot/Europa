@@ -11,7 +11,7 @@ export type Beweging = Extract<Zet, { soort: "beweeg" }>;
 export interface Reis {
   vloot: string;
   route: Tussenstop[];
-  hier: number | null;
+  hier: number;
   /** De schepen die hier aankwamen. */
   aan: string[];
   /** De schepen die straks verder vliegen. */
@@ -46,7 +46,7 @@ const routeVan = ({ route, hier, aan, mee }: Reis): Tussenstop[] => (gelijk(aan,
 
 export const stop = (reis: Reis, vak: number): Reis => ({ ...reis, route: routeVan(reis), hier: vak, aan: reis.mee });
 
-const eigenIn = (staat: Staat, id: string, vak: number | null) =>
+const eigenIn = (staat: Staat, id: string, vak: number) =>
   magLos(vak) ? staat.vloten.filter((v) => v.eigenaar === vlootVan(staat, id)!.eigenaar && v.vak === vak && v.id !== id).map((v) => v.id) : [];
 
 /** Bij een vraag over doorreizen: alle manieren waarop deze reis hier vandaan kan eindigen. */
@@ -55,8 +55,8 @@ export function doorreizen(inhoud: Inhoud, staat: Staat, reis: Reis): Doorreis[]
   if (vraag?.vloot !== reis.vloot || reis.mee.length === 0) return [];
   const tafel = new Tafel(staat, inhoud);
   const route = routeVan(reis);
-  return (["basis", ...Array(VAKKEN).keys()] as const)
-    .flatMap((doel) => [undefined, ...eigenIn(staat, reis.vloot, doel === "basis" ? null : doel)].map((bij): Doorreis => ({ doel, route, ...(bij && { bij }) })))
+  return [...Array(VAKKEN).keys()]
+    .flatMap((doel) => [undefined, ...eigenIn(staat, reis.vloot, doel)].map((bij): Doorreis => ({ doel, route, ...(bij && { bij }) })))
     .filter((keuze) => weigerDoorreis(tafel, vraag, keuze) === null);
 }
 
@@ -71,8 +71,8 @@ export function eindes(inhoud: Inhoud, staat: Staat, reis: Reis): Beweging[] {
   const vertrek = route[0] && route[0].vak === vloot.vak ? route[0].mee : vloot.schepen.map((s) => s.id);
   const metFiche = staat.vloten.flatMap((v) => v.schepen).filter((s) => s.fiche && vertrek.includes(s.id)).map((s) => s.id);
   const fiches = metFiche.reduce<string[][]>((uit, x) => [...uit, ...uit.map((g) => [...g, x])], [[]]);
-  return (["basis", ...Array(VAKKEN).keys()] as const).flatMap((doel) => {
-    return [undefined, ...eigenIn(staat, vloot.id, doel === "basis" ? null : doel)].flatMap((b) =>
+  return [...Array(VAKKEN).keys()].flatMap((doel) => {
+    return [undefined, ...eigenIn(staat, vloot.id, doel)].flatMap((b) =>
       fiches.map((f): Beweging => ({
         soort: "beweeg", speler, vloot: vloot.id, doel, ...(f.length > 0 && { fiches: f }), ...(route.length > 0 && { route }), ...(b && { bij: b }),
       })),
@@ -83,7 +83,7 @@ export function eindes(inhoud: Inhoud, staat: Staat, reis: Reis): Beweging[] {
 /** Waarom deze indeling van je schepen niet mag, bijvoorbeeld door de vlootlimiet, of null. */
 export function bezwaar(inhoud: Inhoud, staat: Staat, reis: Reis): string | null {
   const vloot = vlootVan(staat, reis.vloot);
-  return vloot && reis.mee.length > 0 ? weigerIndeling(new Tafel(staat, inhoud), vloot, "basis", routeVan(reis)) : null;
+  return vloot && reis.mee.length > 0 ? weigerIndeling(new Tafel(staat, inhoud), vloot, vloot.vak, routeVan(reis)) : null;
 }
 
 /** De vakjes waar deze vloot onderweg schepen kan achterlaten of oppikken en daarna nog verder kan. */

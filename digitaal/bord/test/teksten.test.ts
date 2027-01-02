@@ -110,7 +110,7 @@ test("de werkplaatsen, de factieacties en de markt hebben een eigen tekst en een
   const { staat } = Partij.nieuw(motor, { zaad: "nieuw", families: ["FB-01", "FB-02", "FB-03"] });
   const speler = "FB-01";
   const tegel = "IN-scheepswerf-l1";
-  const werf: Extract<Zet, { soort: "scheepswerf" }> = { soort: "scheepswerf", speler, vloot: "nieuw", vak: null, koop: ["2-1"], terug: [] };
+  const werf: Extract<Zet, { soort: "scheepswerf" }> = { soort: "scheepswerf", speler, vloot: "nieuw", vak: 0, koop: ["2-1"] };
   const verwacht: [Zet, string, string[]][] = [
     [{ soort: "koeriersdienst", speler }, "Koeriersdienst: trek 1 invloedskaart", ["WP-koeriersdienst"]],
     [{ soort: "speculeer", speler, aantal: 1 }, "Marktspeculant: verkoop 1 materiaal aan de pot voor 3 geld", ["pot"]],
@@ -121,8 +121,8 @@ test("de werkplaatsen, de factieacties en de markt hebben een eigen tekst en een
     [{ soort: "versnelde-bouw", speler, tegel }, "Versnelde Bouw: koop Scheepswerf L1 en gebruik hem meteen", [tegel]],
     [{ soort: "brownout", speler, tegel }, "Gerichte Brownout: niemand gebruikt Scheepswerf L1 in deze biedfase", [tegel]],
     [{ soort: "prowess", speler, kaart: "OK-de-tinkerer" }, "Technological Prowess: koop De Tinkerer voor 0 geld", ["OK-de-tinkerer"]],
-    [{ ...werf, werkplaats: "vashti-fabriek" }, "Vashti Fabriek: 1× 2-1 nieuw, naar nieuwe vloot bij de basis", ["WP-vashti-fabriek"]],
-    [{ ...werf, werkplaats: "tinkerwerkplaats" }, "Scheepswerf, in de Tinkerwerkplaats: 1× 2-1 nieuw, naar nieuwe vloot bij de basis", [tegel, "WP-tinkerwerkplaats"]],
+    [{ ...werf, werkplaats: "vashti-fabriek" }, "Vashti Fabriek: 1× 2-1 nieuw, naar nieuwe vloot bij Bergingsveld Adrastea", ["WP-vashti-fabriek"]],
+    [{ ...werf, werkplaats: "tinkerwerkplaats" }, "Scheepswerf, in de Tinkerwerkplaats: 1× 2-1 nieuw, naar nieuwe vloot bij Bergingsveld Adrastea", [tegel, "WP-tinkerwerkplaats"]],
     [{ soort: "p-tegel", speler, tegel, werkplaats: "tinkerwerkplaats" }, "Gebruik Scheepswerf L1 in de Tinkerwerkplaats", [tegel, "WP-tinkerwerkplaats"]],
   ];
   staat.vloten = [{ id: "V1", eigenaar: speler, vak: 4, tot: null, extra: false, schepen: [{ id: "S1", aanval: 2, verdediging: 1, schade: 0, fiche: null, drone: false }] }];

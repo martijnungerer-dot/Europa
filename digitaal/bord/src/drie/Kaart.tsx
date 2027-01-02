@@ -312,18 +312,19 @@ export function Voorraad() {
   const { zicht, spel, zetten, drie } = blad;
   const id = spel.kijker;
   const f = zicht.families[id]!;
+  const P = f.P ?? 0;
   const { hand, pak } = drie!;
   const neem = (nieuw: Hand) => pak(hand?.titel === nieuw.titel ? null : nieuw);
   const pion = pionhand(blad);
   const incentive = incentivehand(blad);
   const nietIncentive = zetten.find((z) => z.zet.soort === "incentive" && z.reden)?.reden ?? "Een Incentive plaats je in je eigen beurt, vanaf I 1.";
-  const plekken = Math.max(3, f.vasteP, f.P);
+  const plekken = Math.max(3, f.vasteP, P);
   return (
     <span className="voorraad">
-      <span className="pionrij" aria-label={`Populatie: ${f.P} beschikbaar`}>
+      <span className="pionrij" aria-label={`Populatie: ${P} beschikbaar`}>
         {Array.from({ length: plekken }, (_, i) => (
-          <button key={i} data-hand className={`pionplek ${i < f.P ? "staat" : i < f.vasteP ? "leeg" : "extra"} ${pion && i < f.P ? "pak" : ""}`} disabled={i >= f.P} aria-label="Pak een populatie" onClick={() => (pion ? neem(pion) : drie!.zeg("Je kunt nu nergens populatie gebruiken."))}>
-            {i < f.P && !(hand?.vast && hand.vorm.soort === "pion" && i === f.P - 1) && <Stukplaatje stuk={{ soort: "pion", kleur: HUIS[id]!.kleur }} breed={54} />}
+          <button key={i} data-hand className={`pionplek ${i < P ? "staat" : i < f.vasteP ? "leeg" : "extra"} ${pion && i < P ? "pak" : ""}`} disabled={i >= P} aria-label="Pak een populatie" onClick={() => (pion ? neem(pion) : drie!.zeg("Je kunt nu nergens populatie gebruiken."))}>
+            {i < P && !(hand?.vast && hand.vorm.soort === "pion" && i === P - 1) && <Stukplaatje stuk={{ soort: "pion", kleur: HUIS[id]!.kleur }} breed={54} />}
           </button>
         ))}
       </span>

@@ -1,6 +1,6 @@
 import {
   bereik, deelIn, DOKRING, isBewaakt, isSafeHaven, kaartOp, laagVan, leegVak, magLos, maakSchip, maakVloot, maximum, MAX_SCHEPEN, MAX_VLOTEN, neemSchip, noem, omgedraaid, pastOp, reach,
-  sluitAan, tegenstanderOp, terugwegen, verwijderVloot, vlotenVan, vlootlimiet, vlootVan, voegSamen, weigerStop, type Reishulp,
+  dichtstbijOpen, sluitAan, tegenstanderOp, terugwegen, verwijderVloot, vlotenVan, vlootlimiet, vlootVan, voegSamen, weigerStop, type Reishulp,
 } from "./grid.ts";
 import { vrijeRoute } from "./hemel.ts";
 import type { Laagbonus } from "./inhoud.ts";
@@ -710,8 +710,8 @@ export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
       if (!vloot?.eigenaar || (gevecht.afgesneden.includes(kant) && !patstelling)) return vechtDoor(tafel, kant);
       const wegen = [...terugwegen(tafel, vloot, gevecht.terug[kant]).keys()];
       const sprongen = noodsprongen(tafel, kant, wegen);
-      // Kan niemand elkaar raken en is er geen weg terug, dan gaat de aanvaller naar de Dokring.
-      if (patstelling && wegen.length === 0) wegen.push(...DOKRING);
+      // Kan niemand elkaar raken en is er geen weg terug, dan gaat de aanvaller naar de dichtstbijzijnde open tegel.
+      if (patstelling && wegen.length === 0) wegen.push(...dichtstbijOpen(tafel, vloot));
       if (wegen.length + sprongen.length === 0) return vechtDoor(tafel, kant);
       const opties = [...wegen.map((vak) => ({ vak })), ...sprongen];
       // Een Noodsprong hoeft nooit: zonder gewone weg terug mag je ook doorvechten.

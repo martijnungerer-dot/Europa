@@ -18,7 +18,7 @@ export interface Hand {
   moet: boolean;
   opGrid: boolean;
   /** Een aankoop op de Scheepswerf waar nog iets bij kan. */
-  werf?: { waar: string; koop: string[]; terug: string[]; werken: number };
+  werf?: { waar: string; koop: string[]; werken: number };
   /** Het hoeft nergens heen: een klik is genoeg. */
   klaar?(): void;
 }

@@ -222,6 +222,16 @@ export function terugwegen(tafel: Tafel, vloot: Vloot, stappen: number): Map<num
   return new Map([...uit].sort(([a], [b]) => a - b));
 }
 
+/** De dichtstbijzijnde vakjes richting de Dokring met een kaart, zonder vijand en met plaats; hyperlanes en snelheid tellen niet (§11). */
+export function dichtstbijOpen(tafel: Tafel, vloot: Vloot): number[] {
+  const [rij, kolom] = [Math.floor(vloot.vak / BREEDTE), vloot.vak % BREEDTE];
+  const afstand = (vak: number) => Math.max(rij - Math.floor(vak / BREEDTE), Math.abs(kolom - (vak % BREEDTE)));
+  const open = Array.from({ length: rij * BREEDTE }, (_, vak) => vak)
+    .filter((vak) => kaartOp(tafel, vak) && !tegenstanderOp(tafel, vak, vloot.eigenaar) && !vijandigWerk(tafel, vak, vloot.eigenaar) && pastOp(tafel, vloot, vak));
+  const kortste = Math.min(...open.map(afstand));
+  return open.length > 0 ? open.filter((vak) => afstand(vak) === kortste) : DOKRING;
+}
+
 export function maakSchip(tafel: Tafel, waarden: string): Schip {
   const [aanval, verdediging] = waarden.split("-").map(Number);
   return { id: `S${tafel.staat.teller++}`, aanval: aanval!, verdediging: verdediging!, schade: 0, fiche: null, drone: false };

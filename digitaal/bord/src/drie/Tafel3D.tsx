@@ -491,7 +491,7 @@ function Koloniedeel() {
     leg(id, id, P.factie(id, factienaam(inhoud, id).replace(/^(De|Het) /, ""), FACTIE[id]!.kleur, beeld(id), zegel(SPOORTEKEN[FACTIE[id]!.spoor]!), volgorde.map((w) => HUIS[w]!.kleur), FAC.b, FAC.h), maat, factienaam(inhoud, id), { d: 2.2, rand: "karton" });
     volgorde.forEach((wie, j) => {
       const [bx, bz] = P.biedplek(j, volgorde.length, FAC.b, FAC.h);
-      zicht.families[wie]!.biedingen.filter((b) => b.factie === id).forEach((b, k) => stukken.push({ id: `bod:${id}:${wie}:${k}`, soort: "munt", waarde: b.munt, x: maat.x - FAC.b / 2 + bx, z: maat.z - FAC.h / 2 + bz - k * 1.5, y: 2.2 + k * 1.9, maat: 0.92 }));
+      zicht.families[wie]!.biedingen.filter((b) => b.factie === id).forEach((b, k) => stukken.push({ id: `bod:${id}:${wie}:${k}`, soort: "munt", waarde: b.munt ?? "?", x: maat.x - FAC.b / 2 + bx, z: maat.z - FAC.h / 2 + bz - k * 1.5, y: 2.2 + k * 1.9, maat: 0.92 }));
     });
   });
 
@@ -555,7 +555,7 @@ const KLAARPLEK = { x: -47, z: 200, b: 284.6, h: 46 };
 /** Waar de vloten op een vakje staan: naast elkaar, en kleiner als het er veel zijn. */
 const vlootplek = (i: number, n: number) => ({ dx: (i - (n - 1) / 2) * Math.min(38, 78 / n) + (n === 1 ? 4 : 0), maat: n > 2 ? 0.7 : n === 2 ? 0.98 : 1.3 });
 
-function Griddeel({ klik, isDoel, kanHier: kanVak, gekozenVak, gekozen, kanVliegen, klikVloot, naarBasis }: Gridbeeld) {
+function Griddeel({ klik, isDoel, kanHier: kanVak, gekozenVak, gekozen, kanVliegen, klikVloot }: Gridbeeld) {
   const blad = useBlad();
   const { zicht, open, spel } = blad;
   const { toneel, licht } = useTafel();
@@ -598,10 +598,9 @@ function Griddeel({ klik, isDoel, kanHier: kanVak, gekozenVak, gekozen, kanVlieg
         }}
         onPointerUp={(e) => {
           if (!sleep.current?.bezig) return;
-          const op = document.elementsFromPoint(e.clientX, e.clientY).map((el) => el.getAttribute("data-onderdeel") ?? "").find((o) => o.startsWith("vak:") || o === "SCHERM-basis");
+          const op = document.elementsFromPoint(e.clientX, e.clientY).map((el) => el.getAttribute("data-onderdeel") ?? "").find((o) => o.startsWith("vak:"));
           toneel.loslaten();
-          if (op === "SCHERM-basis") naarBasis?.();
-          else if (op && isDoel(Number(op.slice(4)))) klik(Number(op.slice(4)));
+          if (op && isDoel(Number(op.slice(4)))) klik(Number(op.slice(4)));
         }}
         onPointerCancel={() => { sleep.current = null; toneel.loslaten(); }}
       >
@@ -634,7 +633,7 @@ function Griddeel({ klik, isDoel, kanHier: kanVak, gekozenVak, gekozen, kanVlieg
     if (los) { const { dx, maat } = vlootplek(hier.length, hoeveel); stukken.push({ id: "vloot:concept", soort: "vloot", kleur: HUIS[spel.kijker]!.kleur, x: p.x + dx, z: p.z + 3, y: 1.1, maat, gloed: "gekozen", schepen: [{ t: scheepsvorm(nieuw.aanval, nieuw.verdediging) }] }); }
   });
 
-  // Rechts van het grid: de stapels van laag 2 en 3, en de basis naast de Dokring.
+  // Rechts van het grid: de stapels van laag 2 en 3.
   for (const laag of [2, 3] as const) {
     const vakken = zicht.grid.map((_, v) => v).filter((v) => laagVan(v) === laag);
     const z = vakken.reduce((a, v) => a + celplek(v).z, 0) / vakken.length;
@@ -642,18 +641,16 @@ function Griddeel({ klik, isDoel, kanHier: kanVak, gekozenVak, gekozen, kanVlieg
     platen.push({ id, x: ZIJ, z, b: 68, h: 44, d: 1 + zicht.laagdecks[laag] * 0.5, beeld: P.achterkant(`Laag ${laag}`, `${zicht.laagdecks[laag]} kaarten`, 68, 44), ...licht(id) });
     vlakken.push(<Vlak key={id} bord="grid" id={id} wijst={null} maat={{ x: ZIJ, z, b: 68, h: 44, y: 1 + zicht.laagdecks[laag] * 0.5 }} titel={`Stapel van laag ${laag}`} onClick={() => open(id)} />);
   }
-  // Onder de Dokring: eerst de vloten die nog in hun basis liggen, dan alles wat je nog moet neerleggen.
-  const basis = zicht.vloten.filter((v) => v.vak === null && v.schepen.length > 0);
+  // Onder de Dokring: alles wat je nog moet neerleggen.
   const klaar = klaarstukken(blad);
   const kp = KLAARPLEK;
-  platen.push({ id: "basis", ...kp, d: 0.4, beeld: P.leegvak("", kp.b, kp.h, "#f6cf7a66"), gloed: naarBasis ? "doel" : undefined });
-  vlakken.push(<Vlak key="basis" bord="grid" id="SCHERM-basis" wijst={null} maat={kp} titel={naarBasis ? "Terug naar de basis" : "Hier ligt wat nog op het grid moet"} onClick={() => naarBasis?.()} />);
-  const ruimte = Math.min(56, (kp.b - 12) / (basis.length + klaar.length));
+  platen.push({ id: "klaarplek", ...kp, d: 0.4, beeld: P.leegvak("", kp.b, kp.h, "#f6cf7a66") });
+  vlakken.push(<Vlak key="klaarplek" bord="grid" id="SCHERM-klaarplek" wijst={null} maat={kp} titel="Hier ligt wat nog op het grid moet" onClick={() => {}} />);
+  const ruimte = Math.min(56, (kp.b - 12) / Math.max(1, klaar.length));
   const klaarplek = (i: number) => kp.x - kp.b / 2 + 6 + ruimte * (i + 0.5);
   const klein = Math.min(1, ruimte / 40);
-  basis.forEach((v, i) => zetVloot(v, klaarplek(i), kp.z, klein));
   klaar.forEach(({ sleutel, vorm, titel, hand, weg }, i) => {
-    const x = klaarplek(basis.length + i);
+    const x = klaarplek(i);
     const maat = (vorm.soort === "techfiche" ? 1.9 : vorm.soort === "vloot" && vorm.schepen.length > 1 ? 1 : 1.35) * klein;
     if (!weg) stukken.push({ id: `klaar:${sleutel}`, ...vorm, x, z: kp.z, y: 1.1, maat, gloed: hand ? "kan" : undefined });
     const d = Math.min(ruimte, 40);

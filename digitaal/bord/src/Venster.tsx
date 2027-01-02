@@ -61,7 +61,7 @@ function Scheepswerf({ zetten, waar }: { zetten: MogelijkeZet[]; waar: string })
       <div className="keuzes">
         {[...doelen].map(([sleutel, { vloot, vak }]) => (
           <button key={sleutel} className={`klein ${sleutel === nu ? "gekozen" : ""}`} onClick={() => kies(sleutel)}>
-            {vloot === "geen" ? "Alleen verdedigingswerken" : vloot === "nieuw" ? `Nieuwe vloot bij ${plaatsnaam(inhoud, zicht, vak)}` : vlootnaam(inhoud, zicht, vloot)}
+            {vloot === "geen" ? "Alleen verdedigingswerken" : vloot === "nieuw" ? `Nieuwe vloot bij ${plaatsnaam(inhoud, zicht, vak!)}` : vlootnaam(inhoud, zicht, vloot)}
           </button>
         ))}
       </div>
@@ -72,8 +72,8 @@ function Scheepswerf({ zetten, waar }: { zetten: MogelijkeZet[]; waar: string })
         </div>
       )}
       {lijst.map((z, i) => {
-        const { koop, terug, werken: erbij } = z.zet as Werfzet;
-        return <Zetknop key={i} mogelijk={z} tekst={levering(zicht, koop, terug, erbij)} />;
+        const { koop, werken: erbij } = z.zet as Werfzet;
+        return <Zetknop key={i} mogelijk={z} tekst={levering(koop, erbij)} />;
       })}
       {lijst.length === 0 && <p className="zacht">Zoveel verdedigingswerken kun je hier niet bij betalen.</p>}
       {!metWerk && los[0] && <p className="zacht">Verdedigingswerken: {los[0].reden}.</p>}

@@ -394,7 +394,7 @@ test("§11: een leeg vakje is geen weg terug; dan gaat het gevecht door tot een 
 });
 
 /** Twee 1-2's met Reactive Armor: in de eerste ronde krijgt niemand schade. De aanval komt van opzij, uit dezelfde rij. */
-function patstelling(terugweg: boolean, afgesneden = false) {
+function patstelling(terugweg: boolean, afgesneden = false, zet?: (s: Staat) => void) {
   const s = begin();
   for (const f of [ORSINI, HALDEN]) {
     sporen(s, f, 3, 2);
@@ -403,16 +403,27 @@ function patstelling(terugweg: boolean, afgesneden = false) {
   leg(s, vak(3, 2), "H2-06");
   if (terugweg) leg(s, vak(2, 2), "H2-02");
   if (afgesneden) s.families[HALDEN]!.invloedskaarten = ["IK-05"];
+  zet?.(s);
   const a = vloot(s, ORSINI, vak(3, 1), "1-2");
   const v = vloot(s, HALDEN, vak(3, 2), "1-2");
   return { s: ga(s, a, vak(3, 2)), a, v };
 }
 
-test("§11 niemand raakt iemand: zonder weg terug kiest de aanvaller een vakje in de Dokring", () => {
+test("§11 niemand raakt iemand: zonder weg terug en zonder open tegel gaat de aanvaller naar de Dokring", () => {
   const { s, a, v } = patstelling(false);
+  // Vanaf het middelste vakje is elk vakje van de Dokring even ver.
   assert.deepEqual([s.vraag!.soort, s.vraag!.speler, s.vraag!.opties], ["terugtocht", ORSINI, vakken(0, 1, 2)]);
   const na = beantwoord(antwoord(s, { vak: 1 }));
   assert.deepEqual([na.gevecht, van(na, a)!.vak, van(na, v)!.vak], [null, 1, vak(3, 2)]);
+});
+
+test("§11 niemand raakt iemand: zonder weg terug gaat de aanvaller naar de dichtstbijzijnde open tegel", () => {
+  const { s, a, v } = patstelling(false, false, (s) => {
+    leg(s, vak(2, 1), "H2-03"); // geen hyperlane naar het gevecht, geen vijand
+    leg(s, vak(2, 3), "H2-01"); // ook geen hyperlane, en bezet
+    vloot(s, HALDEN, vak(2, 3), "1-2");
+  });
+  assert.deepEqual([s.gevecht, s.vraag, van(s, a)!.vak, van(s, v)!.vak], [null, null, vak(2, 1), vak(3, 2)]);
 });
 
 test("§11 niemand raakt iemand: met een weg terug gaat de aanvaller een rij richting de Dokring, net als de verdediger", () => {
