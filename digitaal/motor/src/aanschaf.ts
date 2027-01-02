@@ -3,7 +3,7 @@ import { isWerkplaats } from "./inhoud.ts";
 import type { Tafel } from "./tafel.ts";
 import { tegelprijs } from "./wetten.ts";
 
-/** Per beurtvolgorde in stap 7a, plus wat Bouwploeg al gebruikte of een laagbonus erbij gaf (§5). */
+/** Per beurtvolgorde in stap 7a, plus wat een laagbonus erbij gaf (§5). */
 export const MAX_AANSCHAF = 2;
 
 /** Zoveel VP krijgt wie zelf een tegel van level 1, 2, 3 of 4 koopt; de pot geeft niemand VP (§9). */
@@ -51,11 +51,10 @@ export function koopTegel(tafel: Tafel, speler: string, id: string, nieuw = fals
   tafel.meld("vp", `${tafel.huis(speler)} krijgt ${vp} VP voor ${naam}`, speler);
 }
 
-/** Een tegel buiten de bouwstap van de statusfase; hij telt mee voor het maximum per generatie (§14, Bijlage B), behalve met Versnelde Bouw (§7). */
-export function koopTussendoor(tafel: Tafel, speler: string, id: string, nieuw: boolean, bovenop = false): void {
+/** Een tegel buiten de bouwstap van de statusfase; hij telt niet mee voor het maximum en kost pas de volgende generatie onderhoud (§5). */
+export function koopTussendoor(tafel: Tafel, speler: string, id: string): void {
   const { naam, tokens } = tafel.tegel(id);
-  koopTegel(tafel, speler, id, nieuw);
-  if (!bovenop) tafel.familie(speler).extraAanschaf -= 1;
+  koopTegel(tafel, speler, id, true);
   if (tokens.length > 0) tafel.geef(speler, tokens, naam);
   vervul(tafel, speler, { soort: "tegel", actie: "kopen", tegel: id });
 }

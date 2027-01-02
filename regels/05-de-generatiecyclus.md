@@ -16,7 +16,7 @@ BESLOTEN (14-12-2026, via chat) — De beurtvolgordeprocedure hieronder blijft z
 
 GEWIJZIGD (28-12-2026, Martijn via de keuzepagina) — **Losse invloed inzetten.** Iedereen neemt tegelijk losse invloed in de gesloten vuist (0 mag) en opent die tegelijk. Je totale invloed is je I-spoor plus deze inzet: 2 losse invloed en I 3 is samen 5. Ingezette invloed ben je altijd kwijt. Met de basis ability van de Corporatie mag je ook geld in je vuist nemen: 3 geld telt als 1 invloed (§7; GEWIJZIGD 29-12-2026, Martijn via de keuzepagina).
 
-Beurtvolgorde wordt bepaald door deze totale invloed. Spelers claimen hun plek in oplopende volgorde van totale invloed: de speler met de minste invloed kiest als eerste, de speler met de meeste invloed kiest als laatste en heeft daardoor volledig overzicht. Een speler mag zijn marker op elke plek zetten, ook een bezette — de zittende speler(en) schuiven dan door naar de dichtstbijzijnde lege plek (bij gelijke afstand kiest de plaatsende speler de richting), wat een kettingreactie van meerdere spelers kan veroorzaken. Bij gelijke totale invloed wint de speler die het hoogst staat op het I-spoor; is dat ook gelijk, dan de speler met de hoogste beurtvolgordepositie van de vorige generatie (GEWIJZIGD 28-12-2026). Wie wint, kiest later. In generatie 1 wordt die vorige volgorde blind getrokken. Deze beurtvolgorde ligt vervolgens vast voor de gehele biedfase.
+Beurtvolgorde wordt bepaald door deze totale invloed. Spelers claimen hun plek in oplopende volgorde van totale invloed: de speler met de minste invloed kiest als eerste, de speler met de meeste invloed kiest als laatste en heeft daardoor volledig overzicht. Een speler mag zijn marker op elke plek zetten, ook een bezette — de zittende speler(en) schuiven dan door naar de dichtstbijzijnde lege plek (bij gelijke afstand kiest de plaatsende speler de richting), wat een kettingreactie van meerdere spelers kan veroorzaken. Bij gelijke totale invloed wint de speler met de hoogste beurtvolgordepositie van de vorige generatie (GEWIJZIGD 2-1-2027, Martijn via de keuzepagina; was: eerst het I-spoor). Wie wint, kiest later. In generatie 1 wordt die vorige volgorde blind getrokken. Deze beurtvolgorde ligt vervolgens vast voor de gehele biedfase.
 
 **Biedfase — 5 rondes; per beurt 1 hoofdactie en 1 gridactie**
 
@@ -45,7 +45,7 @@ Kernprincipe: **oogsten → betalen → bouwen → opruimen.**
 
 - 7\. Bouw — infrastructuuraanschaf.
 
-> **a) Persoonlijke aanschaf:** in beurtvolgorde koopt elke speler desgewenst één infrastructuurtegel per beurt (voorwaarden, plekken en kosten volgens §9; betaling met persoonlijk geld; de koper ontvangt de ontwikkelingstokens van de tegel en deze tellen direct). Dit herhaalt in rondes tot alle spelers direct na elkaar passen. **Baseline: maximaal 2 tegels persoonlijke aanschaf per speler per generatie.**
+> **a) Persoonlijke aanschaf:** in beurtvolgorde koopt elke speler desgewenst één infrastructuurtegel per beurt (voorwaarden, plekken en kosten volgens §9; betaling met persoonlijk geld; de koper ontvangt de ontwikkelingstokens van de tegel en deze tellen direct). Dit herhaalt in rondes tot alle spelers direct na elkaar passen. **Baseline: maximaal 2 tegels persoonlijke aanschaf per speler per generatie.** Dit maximum geldt alleen in deze stap: een tegel die je in de biedfase koopt, telt nooit mee (2-1-2027, Martijn via de keuzepagina).
 >
 > **OPEN:** *Deze cap voorkomt dat infrastructuuraanschaf, sinds v19 actieloos, de vermogende speler onbeperkt laat uitbreiden binnen één generatie. Het maximum van 2 is een baseline; specifieke ontwikkelingskaarten, infrastructuurtegels of factie-effecten mogen dit expliciet oprekken (bijv. "+1 persoonlijke aanschaf deze generatie"). Te bevestigen tijdens playtesting.*
 >
@@ -53,7 +53,7 @@ Kernprincipe: **oogsten → betalen → bouwen → opruimen.**
 >
 > *De wetstemming, vroeger stap 7c, vervalt (29-12-2026, Martijn via keuzepagina). De tafel stemt aan het einde van de ronde waarin de wet op de tijdlijn aan de beurt is (§19).*
 >
-> *Nieuwe tegels kosten pas onderhoud vanaf de volgende generatie (zie Ontwerprationale hieronder).*
+> *Een nieuwe tegel kost altijd pas onderhoud vanaf de volgende generatie, hoe je hem ook koopt (zie Ontwerprationale hieronder; 2-1-2027, Martijn via de keuzepagina).*
 
 - 8\. **Missie-uitkering** — VP volgens de barometer; daarna het resultaat van de missie, als de kaart er een heeft (§8, TOEGEVOEGD 28-12-2026).
 

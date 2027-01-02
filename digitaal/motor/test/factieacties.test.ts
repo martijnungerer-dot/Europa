@@ -52,7 +52,7 @@ test("§7 Versnelde Bouw: koop een tegel volgens de gewone regels en gebruik hem
   assert.match(reden(s, zet("IN-academie-l3"))!, /T ≥ 6/);
   const na = doe(s, zet(KANTOOR));
   assert.deepEqual([50 - f(na).geld, 9 - f(na).materialen, f(na).extraAanschaf, f(na).sporen.G, na.vraag!.soort], [2, 1, 0, 1, "tegelgebruik"]);
-  assert.deepEqual(na.tegels.find((t) => t.id === KANTOOR), { id: KANTOOR, actief: true, koper: ORSINI });
+  assert.deepEqual(na.tegels.find((t) => t.id === KANTOOR), { id: KANTOOR, actief: true, nieuw: true, koper: ORSINI });
   const vol = structuredClone(s);
   f(vol).extraAanschaf = -2;
   assert.equal(reden(vol, zet(KANTOOR)), null, "ook als je er al 2 kocht");

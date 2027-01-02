@@ -177,7 +177,7 @@ GEWIJZIGD (24-12-2026, Martijn via chat) — TESTBASELINE. Elk personage heeft n
 | **Commodore Rhea**, de beschermvrouwe | Rood | D achteraan | Ze zamelt in voor de konvooien. Betaal 2 geld aan de pot. |
 | **Smokkelaarsloods**, de gids | Groen | D achteraan | In je volgende gridactie heeft je vloot +1 snelheid. |
 | **Bergingskapitein**, de aasgier | Rood | D vooraan | Verlies 2 materialen. |
-| **De Zwarte Kaper**, de kaper | Rood | I vooraan kiest | Trek de bovenste laag-2-kaart. De speler die vooraan staat op het I-spoor (bij gelijke stand wie het eerst komt in de beurtvolgorde; losse invloed telt niet mee) legt die op een leeg vakje naar keuze in laag 2, mét piratenschip. Is er in laag 2 geen plaats meer voor een kaart, trek dan geen kaart: die speler plaatst het piratenschip op een vakje naar keuze in laag 2 waar geen vloot staat. Piratenschip: 4-3. |
+| **De Zwarte Kaper**, de kaper | Rood | I vooraan kiest | Trek de bovenste laag-2-kaart. De speler die vooraan staat op het I-spoor legt die op een leeg vakje naar keuze in laag 2, mét piratenschip. Is er in laag 2 geen plaats meer voor een kaart, trek dan geen kaart: die speler plaatst het piratenschip op een vakje naar keuze in laag 2 waar geen vloot staat. Piratenschip: 4-3. |
 | **Premiejager Onyx**, de sluipmoordenaar | Rood | Laatste Politicus of Magnaat op de lijn | Dat personage gaat naar de aflegstapel, zonder eigen verval. Ligt er geen op de lijn, dan mist Onyx. |
 | **Verkenner Solveig**, de ontdekker | Groen | D achteraan | Trek de bovenste laag-3-kaart en leg die op een leeg vakje naar keuze in laag 3, zonder schip. Is laag 3 vol, dan gebeurt er niets. |
 

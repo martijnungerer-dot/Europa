@@ -36,7 +36,7 @@ TOEGEVOEGD (28-12-2026, Martijn via keuzepagina) — TESTBASELINE. Alleen deze t
 **Bij de versnellers**
 
 - **Konvooischeepsbouw.** Een basisschip is een schip 2-1 of 1-2; je kiest zelf welk. Het komt in de Dokring in een vloot volgens de gewone vlootregels (§11). Past het daar niet, dan gaat het naar de Scheepswerf. GEWIJZIGD (30-12-2026, Martijn: korte kaarttekst "Plaats 1 basisschip naar keuze in de Dokring"; het effect is niet veranderd).
-- **Bouwploeg.** De gewone prijs, voorwaarden, plekken en tokens gelden (§9), en de tegel telt mee voor de 2 tegels per generatie (§5). Hij werkt meteen, maar kost pas vanaf de volgende generatie onderhoud.
+- **Bouwploeg.** De gewone prijs, voorwaarden, plekken en tokens gelden (§9). De tegel werkt meteen. Hij telt niet mee voor de 2 tegels per generatie en kost pas vanaf de volgende generatie onderhoud, zoals elke tegel uit de biedfase (§5; GEWIJZIGD 2-1-2027, Martijn via de keuzepagina).
 - **Investeringsfonds, Restwarmtecontract en Onderzoeksconsortium.** Je kiest een enginekaart of upgrade van level 1 die je nog niet hebt. Een T-voorwaarde geldt niet. Heb je ze allemaal, dan kun je deze versneller niet kopen.
 - **Headhunter.** Je koopt meteen, zonder extra hoofdactie. De gewone voorwaarden van de kaart gelden. De korting komt in plaats van de korting van de plek op de lijn (§14). Kun je daarna geen enkele kaart van de lijn betalen, dan kun je deze versneller niet kopen.
 - **Talentscout.** Alleen jij ziet de drie kaarten. Je koopt er meteen hooguit één, zonder extra hoofdactie en volgens de gewone voorwaarden. De andere gaan in dezelfde volgorde terug op de stapel. Liggen er minder dan drie kaarten, schud dan eerst de aflegstapel eronder.

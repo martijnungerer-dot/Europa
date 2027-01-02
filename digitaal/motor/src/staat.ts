@@ -75,7 +75,7 @@ export interface Stem {
   legitimiteit: number;
 }
 
-/** Een stemming over een wet. `door`: wie haar op de tijdlijn legde of de herstemming begon; die beslist bij gelijkspel (§19). */
+/** Een stemming over een wet. `door`: wie haar op de tijdlijn legde of de herstemming begon (§19). */
 export interface Stemming {
   wet: string;
   door: string;

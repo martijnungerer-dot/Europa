@@ -25,15 +25,15 @@ GEWIJZIGD (29-12-2026, Martijn via chat en keuzepagina): wetten liggen op de tij
 
 Een effect dat je zelf mag inzetten, kies je gesloten bij je stem. Hooggerechtshof werkt na het onthullen.
 
-**7. Uitslag.** De variant met de meeste stemkracht is aangenomen. Een meerderheid is niet nodig en de wet afwijzen kan niet. Ook een variant waar niemand op stemt, kan winnen door de stembonus. Extra stemkracht van Motie van orde telt voor de variant, niet voor de steun van een familie (2-1-2027, Martijn via de keuzepagina). Bij gelijkspel beslist de familie die de wet op de tijdlijn bracht.
+**7. Uitslag.** De variant met de meeste stemkracht is aangenomen. Een meerderheid is niet nodig en de wet afwijzen kan niet. Ook een variant waar niemand op stemt, kan winnen door de stembonus. Extra stemkracht van Motie van orde telt voor de variant, niet voor de steun van een familie (2-1-2027, Martijn via de keuzepagina). Bij gelijkspel kiest de familie met de meeste invloed op dat moment, daarna de beurtvolgorde (§2; GEWIJZIGD 2-1-2027, Martijn via de keuzepagina; was: wie de wet bracht).
 
 **8. Geld en ingang.** De pot krijgt eenmalig het bedrag bij de aangenomen variant (§19.3). De wet geldt direct, naast alle andere wetten, tot het einde van het spel of tot iemand haar weghaalt. Staat er "in een generatie" of "deze generatie" in een wet, dan telt de hele generatie mee, ook de rondes vóór de stemming.
 
 **9. Inzet is weg.** Alle ingezette losse invloed en legitimiteit is uitgegeven, ook als je variant verliest.
 
-**10. Punten.** Elke familie die op de aangenomen variant stemde, krijgt 2 VP. De familie die daar de meeste stemkracht op legde, krijgt 1 VP extra; bij een gelijke stand krijgt niemand die (testregel). Wie de Kolonistenraad wint, krijgt daar bij de factieresolutie altijd 2 VP voor.
+**10. Punten.** Elke familie die op de aangenomen variant stemde, krijgt 2 VP. De familie die daar de meeste stemkracht op legde, krijgt 1 VP extra; bij een gelijke stand geldt de basisregel (§2; GEWIJZIGD 2-1-2027, was: niemand). Wie de Kolonistenraad wint, krijgt daar bij de factieresolutie altijd 2 VP voor.
 
-**11. Niet genoeg geld.** Kun je een betaling uit een wet niet helemaal doen, dan betaal je wat je hebt.
+**11. Niet genoeg geld.** Hier geldt de basisregel: je betaalt wat je hebt (§2).
 
 ## 19.2 Opnieuw stemmen en weghalen
 
@@ -42,10 +42,10 @@ TOEGEVOEGD (29-12-2026, Martijn via keuzepagina; uitwerking van Claude).
 **Herstemming.** Sommige kaarten, één familiebord en de versneller Agendazetter (Bijlage B, TOEGEVOEGD 31-12-2026) laten de tafel opnieuw stemmen. Wie dat begint, wijst meteen een geldende wet aan.
 
 - De tafel stemt aan het einde van deze ronde, na de tijdlijn, over de drie varianten van die wet. Stemmen en tellen gaat zoals in §19.1.
-- Wie de herstemming begon, beslist bij gelijkspel. De +1 stemkracht voor het brengen van de wet geldt niet. Wie met Agendazetter begon, heeft bij deze stemming 3 stemkracht extra.
+- Bij gelijkspel geldt dezelfde regel als in §19.1. De +1 stemkracht voor het brengen van de wet geldt niet. Wie met Agendazetter begon, heeft bij deze stemming 3 stemkracht extra.
 - De nieuwe uitslag vervangt de oude en geldt direct. Dezelfde variant mag weer winnen.
 - De pot krijgt niets.
-- Alleen de familie met de meeste stemkracht op de aangenomen variant krijgt VP: 1. Bij een gelijke stand krijgt niemand die.
+- Alleen de familie met de meeste stemkracht op de aangenomen variant krijgt VP: 1. Bij een gelijke stand geldt de basisregel (§2).
 - Over dezelfde wet is er hooguit één herstemming per generatie. Zijn er in één ronde meer herstemmingen, over verschillende wetten, doe ze dan in de volgorde waarin ze begonnen.
 - Is de wet weggehaald voordat er is gestemd, dan vervalt de herstemming.
 
@@ -85,7 +85,7 @@ De kolom "Herkenbaar als" is uitleg en komt niet op de kaart. De stembonus telt 
 |---|---|---|---|---|---|
 | Links | **Progressieve herverdeling** | Herverdelen: de rijkste deelt met de armste | Heeft één familie de hoogste G en één de laagste, dan geeft de hoogste bij de inkomensstap 4 geld aan de laagste. | −1 | 4 |
 | Midden | **Koloniale reservebijdrage** | Iedereen dezelfde belasting, voor een buffer | Elke familie betaalt 1 geld van haar inkomen aan de pot. | +1 | 2 |
-| Rechts | **Burgerdividend** | Kleinere overheid: geld terug naar de burger | Na het onderhoud krijgt elke familie 1 geld uit de pot, als er genoeg is voor iedereen. | +2 | 6 |
+| Rechts | **Burgerdividend** | Kleinere overheid: geld terug naar de burger | Na het onderhoud krijgt elke familie 1 geld uit de pot. | +2 | 6 |
 
 ### 2. Handvest voor infrastructuur
 
@@ -190,9 +190,9 @@ De kolom "Herkenbaar als" is uitleg en komt niet op de kaart. De stembonus telt 
 **Uitleg bij de kaarten**
 
 - **Technische aankoop** (wet 4): een upgrade, technologiefiche of enginekaart.
-- **Patentrechten** (wet 4): hebben twee families samen de hoogste T, dan betaalt niemand. De hoogste T betaalt zelf niets.
-- **Gelijke G** (wet 1): hebben twee families samen de hoogste of samen de laagste G, dan gebeurt er bij Progressieve herverdeling niets.
-- **Burgerdividend** (wet 1): is er niet genoeg geld voor elke familie, dan krijgt niemand iets.
+- **Patentrechten** (wet 4): hebben twee families samen de hoogste T, dan krijgt één familie het geld, volgens de basisregel voor een gelijke stand (§2; GEWIJZIGD 2-1-2027). De hoogste T betaalt zelf niets.
+- **Gelijke G** (wet 1): hebben twee families samen de hoogste of samen de laagste G, dan wijst de basisregel voor een gelijke stand er één aan (§2; GEWIJZIGD 2-1-2027). Staat iedereen gelijk, dan gebeurt er niets.
+- **Burgerdividend** (wet 1): is er niet genoeg geld voor elke familie, dan betaalt de pot in beurtvolgorde tot hij leeg is (§2; GEWIJZIGD 2-1-2027, was: niemand iets).
 - **Deregulering van de bouw** (wet 2): de prijs in geld daalt nooit onder 0. Materiaal betaal je gewoon. Het geldt niet voor tegels die de pot betaalt.
 - **Demilitarisering** (wet 6): de aanval daalt nooit onder 0.
 - **Bestuursstatuut** (wet 8): geldt per factie. Is er geen 2e plaats, dan gebeurt er bij Coalitiebestuur en Consultatierecht niets.
