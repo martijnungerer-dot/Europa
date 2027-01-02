@@ -271,7 +271,7 @@ const VERVAL: Record<string, Verval> = {
   "Trek de bovenste laag-3-kaart en leg die op een leeg vakje naar keuze in laag 3, zonder schip. Is laag 3 vol, dan gebeurt er niets.": {
     voer: (tafel, speler) => legBovenste(tafel, speler, 3),
   },
-  "Trek de bovenste laag-2-kaart. De speler die vooraan staat op het I-spoor (bij gelijke stand wie het eerst komt in de beurtvolgorde; losse invloed telt niet mee) legt die op een leeg vakje naar keuze in laag 2, mét piratenschip. Is er in laag 2 geen plaats meer voor een kaart, trek dan geen kaart: die speler plaatst het piratenschip op een vakje naar keuze in laag 2 waar geen vloot staat. Piratenschip: 4-3.": {
+  "Trek de bovenste laag-2-kaart. De speler die vooraan staat op het I-spoor legt die op een leeg vakje naar keuze in laag 2, mét piratenschip. Is er in laag 2 geen plaats meer voor een kaart, trek dan geen kaart: die speler plaatst het piratenschip op een vakje naar keuze in laag 2 waar geen vloot staat. Piratenschip: 4-3.": {
     voer(tafel, speler) {
       const deck = tafel.staat.laagdecks[2];
       if (deck.length === 0 || hemelplekken(tafel, 2, "leeg").length === 0) return tafel.eerst({ doe: "piraat-plek", speler, leeg: false });

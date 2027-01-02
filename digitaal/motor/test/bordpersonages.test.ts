@@ -323,7 +323,7 @@ test("Noor kijkt naar de rangorde na Gezant Mira", () => {
   s.ontwikkelstapel = s.ontwikkelstapel.filter((k) => k !== "OK-gezant-mira");
   bied(s, ORSINI, [CORPORATIE, 5], [GILDE, 3]);
   bied(s, HALDEN, [GILDE, 5]);
-  const na = antwoord(totVraag(s, "marker-hoger"), GILDE);
+  const na = antwoord(totVraag(s, "kaartmoment"), "Gezant Mira");
   assert.deepEqual([na.vraag!.soort, na.vraag!.opties], ["een-winst", [CORPORATIE, GILDE]]);
 });
 

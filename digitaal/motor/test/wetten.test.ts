@@ -157,14 +157,14 @@ test("§19.1 stemmen: gesloten, met inzet die je altijd kwijt bent; punten voor 
   assert.deepEqual([na.wetten.stemming, na.wetten.aangenomen], [null, [{ wet: "WK-06", variant: 1, vanaf: 1 }]]);
 });
 
-test("§19.1: wie de wet bracht, heeft +1 stemkracht en beslist bij gelijkspel", () => {
-  const s = stemming(undefined, "WK-06", SARRA);
+test("§19.1: wie de wet bracht, heeft +1 stemkracht maar bij gelijkspel beslist de meeste invloed", () => {
+  const s = stemming((x) => (f(x, LINDQVIST).invloed = 3), "WK-06", SARRA);
   // Links 2, midden 1 + 1 van Sarra = 2, rechts 2.
-  const gelijk = stem(s, { [ORSINI]: [op(0)], [HALDEN]: [op(0)], [LINDQVIST]: [op(2)], [SARRA]: [op(1)] });
-  assert.deepEqual([gelijk.vraag!.soort, gelijk.vraag!.speler, gelijk.vraag!.opties], ["stemuitslag", SARRA, [op(0), op(1), op(2)]]);
+  const gelijk = stem(s, { [ORSINI]: [op(0)], [HALDEN]: [op(0)], [LINDQVIST]: [op(2), { invloed: 0 }], [SARRA]: [op(1)] });
+  assert.deepEqual([gelijk.vraag!.soort, gelijk.vraag!.speler, gelijk.vraag!.opties], ["stemuitslag", LINDQVIST, [op(0), op(1), op(2)]]);
   assert.deepEqual([0, 1].map((v) => f(antwoord(gelijk, op(v as Variant)), SARRA).vpPolitiek), [0, 3]);
   const verdeeld = antwoord(gelijk, op(0));
-  assert.deepEqual([f(verdeeld, ORSINI).vpPolitiek, f(verdeeld, HALDEN).vpPolitiek], [2, 2], "evenveel steun: niemand krijgt de extra VP");
+  assert.deepEqual([f(verdeeld, ORSINI).vpPolitiek, f(verdeeld, HALDEN).vpPolitiek], [3, 2], "evenveel steun en invloed: de beurtvolgorde beslist over de extra VP");
 });
 
 const VETO = "Juridisch Vetorecht";
@@ -176,7 +176,7 @@ test("Bijlage A Juridisch Vetorecht: na het onthullen telt één variant 3 stemk
   assert.deepEqual([motor.zicht(s, HALDEN).vraag!.speler, motor.zicht(s, ORSINI).vraag!.speler, motor.zicht(s, ORSINI).vraag!.opties], [HALDEN, "", []], "de tafel ziet niet wie er iets kan");
   const veto = antwoord(s, VETO);
   assert.deepEqual([veto.vraag!.soort, veto.vraag!.opties], ["vetorecht", [op(0), op(1), op(2)]]);
-  // Midden heeft 1 + 1 en rechts 2: zonder links is het gelijk, en Halden beslist.
+  // Midden heeft 1 + 1 en rechts 2: zonder links is het gelijk, en de voorrang beslist.
   assert.equal(antwoord(veto, op(2)).vraag!.soort, "stemuitslag");
   assert.equal(antwoord(antwoord(veto, op(0)), op(2)).wetten.aangenomen[0]!.variant, 2);
 });
@@ -256,7 +256,7 @@ test("§4, §19.2 Huis Sarra: één keer per spel vanaf generatie 3 een herstemm
 
   const s = naarStem(begonnen);
   assert.deepEqual([s.ronde, s.wetten.stemming], [1, { wet: "WK-06", door: SARRA, herstemming: true }]);
-  // Links 2, midden 1, rechts 2: Sarra beslist, maar haar stem telt niet 1 extra.
+  // Links 2, midden 1, rechts 2: Sarra heeft de meeste invloed en beslist, maar haar stem telt niet 1 extra.
   const voor = { pot: s.pot, vp: ALLEN.map((id) => f(s, id).vp) };
   const gelijk = stem(s, { [ORSINI]: [op(0)], [HALDEN]: [op(0)], [LINDQVIST]: [op(0)], [SARRA]: [op(1)] });
   assert.deepEqual([gelijk.vraag!.soort, gelijk.vraag!.speler, gelijk.vraag!.opties], ["stemuitslag", SARRA, [op(0), op(2)]]);
@@ -383,13 +383,13 @@ function voorLaatsteStemVan(s: Staat): Staat {
 test("wet 1: herverdeling van de hoogste naar de laagste G, een bijdrage uit inkomen, of dividend uit de pot", () => {
   const G = (s: Staat) => ALLEN.forEach((id, i) => (f(s, id).sporen.G = [3, 2, 2, 1][i]!));
   assert.deepEqual(statusfase("Progressieve herverdeling", "aanschaf", G).geld, [-4, 0, 0, 4]);
-  assert.deepEqual(statusfase("Progressieve herverdeling", "aanschaf", (s) => { G(s); f(s, SARRA).sporen.G = 2; }).geld, [0, 0, 0, 0], "geen enkele laagste");
+  assert.deepEqual(statusfase("Progressieve herverdeling", "aanschaf", (s) => { G(s); f(s, SARRA).sporen.G = 2; }).geld, [-4, 4, 0, 0], "gelijke laagste: de voorrang beslist");
   const bijdrage = statusfase("Koloniale reservebijdrage", "aanschaf", (s) => { G(s); f(s, SARRA).sporen.G = 0; });
   assert.deepEqual([bijdrage.geld, bijdrage.pot], [[-1, -1, -1, 0], 3]);
   const dividend = statusfase("Burgerdividend", "aanschaf");
   assert.deepEqual([dividend.geld, dividend.pot], [[1, 1, 1, 1], -4]);
   const over = statusfase("Burgerdividend", "aanschaf").zonder.pot;
-  assert.deepEqual(statusfase("Burgerdividend", "aanschaf", (s) => (s.pot -= over - 3)).geld, [0, 0, 0, 0], "niet genoeg voor iedereen");
+  assert.deepEqual(statusfase("Burgerdividend", "aanschaf", (s) => (s.pot -= over - 3)).geld, [1, 1, 1, 0], "de pot betaalt in beurtvolgorde tot hij leeg is");
 });
 
 const gebruik = (tegel: string): Zet => ({ soort: "p-tegel", speler: ORSINI, tegel });
@@ -445,20 +445,20 @@ test("wet 3 en 11: een claim in de Dokring telt meteen, een inname in laag 2 in 
   assert.deepEqual(effect("Volledige robotisering"), [[3, 0], [3, 0]]);
 });
 
-test("wet 4: T telt 1 hoger maar 1 geld duurder, korting bij een hogere T, of betalen aan de hoogste T", () => {
+test("wet 4: de eis 1 lager maar 1 geld duurder, korting als je boven de eis staat, ook bij de D van een fiche, of betalen aan de hoogste T", () => {
   const fiche = [...inhoud.techniek.values()].find((t) => t.tegel === "IN-engineering-bay-l1" && t.soort === "fiche")!;
   const zet: Zet = { soort: "koop-techniek", speler: ORSINI, techniek: fiche.id, schip: null, subactie: false };
   const kost = (naam: Variantnaam, T: number, haldenT = 1) => {
     const s = beurt(naam);
-    f(s, ORSINI).sporen.T = T;
+    Object.assign(f(s, ORSINI).sporen, { T, D: T });
     f(s, HALDEN).sporen.T = haldenT;
     const na = doe(s, zet);
     return [f(s, ORSINI).geld - f(na, ORSINI).geld - fiche.prijs, f(na, HALDEN).geld - f(s, HALDEN).geld];
   };
   assert.deepEqual(kost("Open protocollen", 0), [1, 0]);
   const zonder = beurt();
-  f(zonder, ORSINI).sporen.T = 0;
-  assert.match(reden(zonder, zet)!, /T ≥ 1/);
+  f(zonder, ORSINI).sporen.D = 0;
+  assert.match(reden(zonder, zet)!, /D ≥ 1/);
   assert.deepEqual([kost("Publieke certificering", 1), kost("Publieke certificering", 2)], [[0, 0], [-1, 0]]);
   assert.deepEqual(kost("Patentrechten", 1, 3), [1, 1]);
   assert.deepEqual(kost("Patentrechten", 3, 1), [0, 0], "de hoogste T betaalt niets");

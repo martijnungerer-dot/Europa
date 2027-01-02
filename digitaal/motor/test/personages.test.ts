@@ -258,7 +258,7 @@ test("Prototype-Navigator en Onderzoeksdirecteur Holm: Reach +1 en voorwaarden 1
   assert.equal(reden(s, { soort: "beweeg", speler: ORSINI, vloot: id, doel: vak(4, 1) }), null);
   s = koop("OK-onderzoeksdirecteur-holm");
   s.beurt!.hoofdacties = 1;
-  f(s).sporen = { G: 0, T: 2, D: 0, I: 0 };
+  f(s).sporen = { G: 0, T: 2, D: 1, I: 0 };
   s.tegels.push({ id: "IN-wapendepot-l2", actief: true });
   const schip = schipVan(s, vloot(s, ORSINI, 0, "2-1")).id;
   assert.equal(reden(s, { soort: "koop-techniek", speler: ORSINI, techniek: "IN-wapendepot-l2:fiche", schip, subactie: false }), null);

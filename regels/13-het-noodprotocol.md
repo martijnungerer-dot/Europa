@@ -34,7 +34,7 @@ Catastrofe gaat altijd voor: kan de pot geen enkele actieve tegel betalen, dan i
    - **1e:** de hoogste bijdragescore (missiekaart-linkerkant, §8). Alleen een familie met minstens één linkerbijdrage in deze generatie komt in aanmerking; anders blijft de plek leeg.
    - **2e:** de hoogste invloed in het Technisch Gilde (de winnaar van het Technisch Gilde uit stap 2). De eindstand telt, na alle kaarten en effecten (§7, 2-1-2027, Martijn via de keuzepagina).
    - **3e:** het hoogste I-spoor.
-   - Heeft een familie al een positie, dan gaat het criterium naar de volgende familie. Bij gelijkstand wint de hoogste positie in de beurtvolgorde.
+   - Heeft een familie al een positie, dan gaat het criterium naar de volgende familie. Bij een gelijke stand geldt de basisregel: de meeste invloed, dan de beurtvolgorde (§2; GEWIJZIGD 2-1-2027, Martijn via de keuzepagina).
    - Crisismanager Dahl zet zijn eigenaar op de 1e positie; de anderen schuiven één plek op. Had de eigenaar al een positie, dan vervalt die oude plek. Er zijn nooit meer dan drie posities: wie naar een 4e plek zou schuiven, verliest zijn positie.
 2. **Aanwijzen.** De posities wijzen om beurten (1e, 2e, 3e, 1e, …) één actieve tegel aan die onderloopt, tot de aangewezen levels samen het tekort halen. Je moet een tegel kiezen met een level **niet hoger dan het resterende tekort**; bestaat die niet, dan de aanwijsbare tegel met het laagste level. Tegels die deze generatie niet kunnen onderlopen (Pompstation, kaarteffecten), mogen niet worden aangewezen. Zijn alle tegels die overblijven zo beschermd, dan vervalt de rest van het tekort (2-1-2027, Martijn via de keuzepagina). Lege posities worden overgeslagen.
 3. **Gespaard** blijven alle tegels die niet zijn aangewezen.
@@ -43,10 +43,9 @@ Terugvalregel: heeft geen enkele familie een positie, dan wijst de familie met d
 
 ## Beschermen
 
-Na het aanwijzen mag **iedere familie**, in beurtvolgorde, een of meer aangewezen tegels beschermen. Per tegel betaal je **het level aan de pot en 1 geld aan de winnaar van het Technisch Gilde**.
+Na het aanwijzen mag **iedere familie**, in beurtvolgorde, een of meer aangewezen tegels beschermen. Per tegel betaal je **het level plus 1 geld aan de pot** (GEWIJZIGD 2-1-2027, Martijn via de keuzepagina; was: 1 geld aan de winnaar van het Technisch Gilde).
 
-- Het level dekt het onderhoud van die tegel: de tegel blijft draaien en er wordt geen vervangende tegel aangewezen. Het levelgeld wordt direct als onderhoud betaald en blijft dus niet in de pot.
-- Is de beschermer zelf de winnaar van het Technisch Gilde, of is er geen winnaar, dan gaat die 1 geld ook naar de pot.
+- Het level dekt het onderhoud van die tegel: de tegel blijft draaien en er wordt geen vervangende tegel aangewezen. Het levelgeld wordt direct als onderhoud betaald; alleen de extra 1 geld blijft in de pot.
 - Elke tegel mag worden beschermd, ook die van een concurrent; bescherming is een politiek instrument. Het is een vaste prijs, geen veiling.
 - Bescherming verandert het niveau niet: het niveau beoordeelt de kolonie, niet de reddingsactie.
 
@@ -57,7 +56,7 @@ Na het aanwijzen mag **iedere familie**, in beurtvolgorde, een of meer aangeweze
 | **Moment** | **Prijs per tegel** | **Naar** |
 |---|---|---|
 | Voorkomen (vooraf in de pot, bijvoorbeeld via missie of ruil) | level | pot |
-| Beschermen in stap 6 | level + 1 | level naar de pot, 1 naar de winnaar van het Technisch Gilde |
+| Beschermen in stap 6 | level + 1 | pot |
 | Herstellen na onderloop | level + 2 | pot |
 
 - **In de biedfase:** herstellen is een **open actie** in je eigen beurt (geen hoofdactie). Betaal level + 2 aan de pot; de tegel werkt direct. Kaarteffecten (Noodherstel, Crisisorganisator) werken zoals ze zijn geschreven.
@@ -98,7 +97,7 @@ stap6(spel):
   voor speler in beurtvolgorde:        # beschermen, vaste prijs
       voor t in speler.kies_bescherming(aangewezen):
           betaal(speler, onderhoud, level(t))   # direct als onderhoud betaald, niet in de pot
-          betaal(speler, gilde_of_pot, 1)
+          betaal(speler, pot, 1)
           aangewezen -= t
   zet_ondergelopen(aangewezen)
   als niveau == 3:

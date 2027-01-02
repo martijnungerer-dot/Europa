@@ -89,29 +89,27 @@ Elke kaart op de lijn kent drie uitkomsten: **gekocht** (de koper krijgt het eff
 
 - **Pijl omhoog:** zoekt de familie die vooraan staat op dat spoor. Dit verval is meestal rood; bij Consul Baret, Handelsmagnaat Kesh en Wapeningenieur Baas is het groen.
 - **Pijl omlaag:** zoekt de familie die achteraan staat op dat spoor. Dit verval is meestal groen; bij de Pioniersfamilie, Commodore Rhea en de Ceremoniemeester is het rood.
-- **Gelijke stand:** de familie die het eerst komt in de beurtvolgorde, bij rood én bij groen verval. Er zijn geen andere regels per generatie.
+- **Gelijke stand:** de familie met de meeste invloed, daarna de beurtvolgorde (§2), bij rood én bij groen verval (GEWIJZIGD 2-1-2027, Martijn via de keuzepagina). Er zijn geen andere regels per generatie.
 - **Een andere zoekregel** op de kaart gaat voor: de Verstekelingen zoeken de familie met de minste beschikbare P, De Zwarte Kaper laat de familie die vooraan staat op het I-spoor kiezen (GEWIJZIGD 24-12-2026: losse invloed telt niet meer mee), en Premiejager Onyx zoekt een personage op de lijn.
 
 **Zo werkt het bezoek**
 
 - **De kaart ligt bij je** tot het einde van de generatie (statusfase stap 9), zodat niemand een effect voor later vergeet. Een kaart uit ronde 5 blijft de hele volgende generatie liggen. Is de kaart weg, dan vervalt een effect dat nog niet is gebruikt.
 - **Direct uitvoeren,** tenzij de kaart een later moment noemt ("je volgende …", "in de komende statusfase", "zet hem één keer in"). "Geen gridactie" op Kapitein Voss geldt alleen voor je eerstvolgende gridactie; daarna is het uitgewerkt.
-- **Kun je niet alles betalen,** dan geef je wat je hebt. Geld gaat naar de bank, tenzij de kaart "aan de pot" zegt.
-- **Bij een keuze** kiest de bezochte familie. Zij mag niets kiezen wat zij niet kan betalen; kan zij geen van beide betalen, dan geeft zij het geld dat zij heeft.
+- **Bij een keuze** kiest de bezochte familie. Voor betalen en te weinig hebben gelden de basisregels (§2).
 - **Intrekken.** Trekt een personage bij je in, dan betaal je vanaf het einde van de volgende ronde elke ronde 1 geld. Dat gaat vanzelf en kost geen actie. Hij blijft tot je hem met een hoofdactie wegstuurt of tot zijn kaart wordt opgeruimd. Er kunnen er meer tegelijk bij je zijn; elk personage wegsturen kost een eigen hoofdactie. Dat staat ook op de kaart.
 - **Doorsturen** (Verstekelingen en Handelsraad-lid). Je geeft de kaart door naar links (GEWIJZIGD 27-12-2026; de Verstekelingen gingen in beurtvolgorde, het Handelsraad-lid naar een familie naar keuze). Bij de Verstekelingen geldt: elke familie krijgt ze hooguit één keer aangeboden en betaalt 1 geld minder dan de vorige: 5, 4, 3, 2 (bij vijf families daarna 1). Vallen ze in ronde 5, dan komt de tijdelijke P in statusfase stap 9, na de reset. Het Handelsraad-lid gaat hooguit één keer rond: heeft iedereen hem gehad, dan houdt de laatste familie hem.
 - **Sabotage** (Vray): het gekozen schip krijgt 2 schade en kan daardoor sneuvelen. Heb je geen schip, dan gebeurt er niets (Martijn, 30-12-2026).
 - **Premiejager Onyx** raakt de Politicus of Magnaat op de hoogste plek van de lijn. Die kaart gaat naar de aflegstapel zonder verval, daarna wordt de lijn aangevuld tot 6. Ligt er geen, dan mist Onyx.
 - **Rechter Sebe** gekocht: alle rood verval slaat jouw familie deze generatie over, ook bij doorsturen; het zoekt de volgende familie op dat spoor. Groen verval komt gewoon bij je langs. Personages die al bij je waren ingetrokken, blijven. GEWIJZIGD (27-12-2026): was "alle ratten". Consul Baret, Kesh en Baas komen dus nu wel langs, en de Pioniersfamilie, Rhea en de Ceremoniemeester niet meer. De Zwarte Kaper bezoekt geen familie en valt hier dus buiten.
-- **Laatste ronde van het spel:** een verval dat pas na het spel zou werken, mist.
 
 **Personages die op het bord blijven liggen**
 
 TOEGEVOEGD (27-12-2026) — TESTBASELINE. Vijf personages bezoeken geen familie, maar gaan op het bord liggen: Noor Haddad, Livia Castellane, Amara Diallo, Sluismeester Kaan en Ploegbaas Mei Tanaka. Zij raken iedereen. Net als De Zwarte Kaper zijn zij een uitzondering op de regel dat verval één familie raakt.
 
 - **Waar?** Noor ligt bij de facties en geldt voor alle vijf. Livia ligt bij één factie, Amara en Mei op een actieve tegel, Kaan bij level 1 of 2. Er ligt hooguit één personage per tegel. Kaan mag alleen naar een level waar een tegel ligt.
-- **Wie kiest de plek?** De familie bij "Zoekt". Bij een gelijke stand geldt de beurtvolgorde. Rechter Sebe verandert hier niets aan.
-- **Hoe lang?** Een personage met rood verval blijft liggen tot het is opgelost, ook over generaties heen. **Mei** (groen verval) blijft tot het einde van de generatie; valt zij in ronde 5, dan de hele volgende generatie.
+- **Wie kiest de plek?** De familie bij "Zoekt". Bij een gelijke stand geldt de basisregel (§2). Rechter Sebe verandert hier niets aan.
+- **Hoe lang?** Een personage met rood verval blijft liggen tot het is opgelost, ook over generaties heen. **Mei** (groen verval) blijft tot het einde van de generatie; valt zij in ronde 5, dan tot het einde van de volgende generatie.
 - **Oplossen met blokjes.** Elke familie mag als hoofdactie één eigen blokje op het personage leggen. Bij het laatste blokje gaat de kaart weg, naar de aflegstapel, en krijgen de families met een blokje één keer de beloning op de kaart. Blokjes blijven liggen tussen generaties.
 
 | **Personage** | **Blokjes** | **Van wie** | **Beloning** |
@@ -171,26 +169,28 @@ TESTBASELINE (15-12-2026) — Het eventdeck groeit mee met de kolonie. De kaarte
 - **Gebruikte eventkaarten** gaan uit het spel; er is geen herhaling binnen een partij.
 - **Extra eventkaart** (bijvoorbeeld Noodsignaal N3-01, §11): trek de bovenste kaart van het hoogste fasedeck dat deze generatie op de tijdlijn ligt. Is dat deck leeg, neem dan het eerstvolgende lagere deck.
 - **Leeg fasedeck bij de voorbereiding:** trek de ontbrekende kaarten uit het eerstvolgende hogere deck, of als dat er niet is, uit het eerstvolgende lagere deck.
-- **Restkaarten.** Liggen er aan het einde van ronde 5 nog eventkaarten op de tijdlijn (doordat er kaarten zijn toegevoegd), dan worden ze in statusfase stap 5 in volgorde alsnog afgehandeld: waarde naar de pot, effect uitvoeren. Zo staat hun geld in de pot vóór het onderhoud. Een effect dat alleen in de biedfase iets doet (een effect op de ontwikkelingslijn, of een voordeel "tot het einde van de volgende ronde"), vervalt bij een restkaart; dan telt alleen de waarde.
+- **Restkaarten.** Liggen er aan het einde van ronde 5 nog eventkaarten op de tijdlijn (doordat er kaarten zijn toegevoegd), dan worden ze in statusfase stap 5 in volgorde alsnog afgehandeld: waarde naar de pot, effect uitvoeren. Zo staat hun geld in de pot vóór het onderhoud. Een restkaart werkt alsof hij in ronde 5 viel.
+- **Na ronde 5.** GEWIJZIGD (2-1-2027, Martijn via de keuzepagina). Dit geldt voor elke kaart die in ronde 5 valt, ook voor verval en Corporatiekaarten:
+  1. Wat meteen kan, doe je meteen.
+  2. Gaat de kaart over beurten die al voorbij zijn, dan geldt hij voor de volgende generatie. "De volgende ronde" is dan ronde 1. "Deze generatie" is dan de hele volgende generatie. Tijdelijke P krijg je na de reset (statusfase stap 9).
+  3. Is dit de laatste generatie, dan doet dat deel niets.
+  - De kaart blijft open liggen tot hij is uitgewerkt.
 - **Effecten.** GEWIJZIGD (28-12-2026) — TESTBASELINE. Veertien kaarten zijn een **grote gebeurtenis** die alle families raakt: zes goede en acht slechte. Elf kaarten hebben een klein effect, een kleine prikkel om te bijdragen, te ontdekken of te herstellen. De andere negen geven alleen hun waarde. Vervallen: "effecten raken nooit het onderhoud of het Noodprotocol". De Bodem Scheurt en Het IJs Breekt laten wel tegels onderlopen.
 
 **Grote gebeurtenissen: bijzondere gevallen** (TOEGEVOEGD 28-12-2026, TESTBASELINE)
 
-- **Niet genoeg.** Kun je niet alles betalen, dan geef je wat je hebt. Wat je betaalt of inlevert, gaat naar de bank, niet naar de pot. Bij De Lange Verduistering moet je de keuze nemen die je helemaal kunt betalen. Kun je geen van beide betalen, dan kies je welke van de twee je zo ver mogelijk inlevert.
-- **Restkaart.** Ook als restkaart werkt een grote gebeurtenis, alsof zij in ronde 5 viel. Bij In de Greep van Jupiter is er dan al ingenomen (stap 4).
 - **Het Eerste Konvooi.** De gewone regels voor vloten gelden (§11). Kopen is geen gridactie. Je betaalt het materiaal van het schip gewoon.
-- **De Grote Zonnevlam.** Valt de kaart in ronde 5, dan geldt hij voor ronde 1 van de volgende generatie. In de laatste ronde van het spel doet hij niets.
 - **De Bodem Scheurt en Het IJs Breekt.**
   - Bij gelijk level kiest de eerste familie in beurtvolgorde de tegels.
   - Een tegel die deze generatie niet kan onderlopen, telt niet mee; neem dan de volgende tegel.
   - De families leggen in beurtvolgorde materialen in. Is het level van een tegel gehaald, dan blijft hij werken.
   - Een ondergelopen tegel kost geen onderhoud, ook niet als hij als gevolg van een restkaart pas in stap 5 onderloopt (§13).
   - Herstellen gaat zoals in §13.
-- **De Ark Arriveert.** Valt de kaart in ronde 5, dan krijg je de tijdelijke P in statusfase stap 9, na de reset. In de laatste generatie vervalt stap 9; dan doet de kaart niets.
-- **In de Greep van Jupiter.** De beweging volgt de gewone regels van §11 en kost geen gridactie. In ronde 5 is dit de laatste beweging voordat er wordt ingenomen.
+- **De Ark Arriveert.** In ronde 5 betaal je meteen en krijg je de P na de reset. In de laatste generatie doet de kaart dan niets, dus betaal je ook niet.
+- **In de Greep van Jupiter.** De beweging volgt de gewone regels van §11 en kost geen gridactie. In ronde 5 is dit de laatste beweging voordat er wordt ingenomen; bij een restkaart is er al ingenomen (stap 4).
 - **De Beurskrach.** Elke aankoop telt, ook twee keer dezelfde versneller. Eén linkerbijdrage in deze generatie is genoeg om niets te betalen.
 - **Iets Leeft onder het IJs.** Staan meer sporen even laag, dan kies je zelf welk spoor beide tokens krijgt.
-- **De Dag van Vrijheid.** De aangevulde P kun je deze generatie nog gebruiken. In ronde 5 doet die P niets meer; de 2 invloed houd je.
+- **De Dag van Vrijheid.** De aangevulde P kun je deze generatie nog gebruiken.
 
 **Corporatiekaarten.** De winnaar van de Corporatie mag als Actie (§7) een Corporatiekaart in de tijdlijn leggen, direct achter de actieve eventkaart. Trek de bovenste van het Corporatiestapeltje (4 kaarten); de waarde gaat naar de pot zodra de kaart actief wordt, en het effect wordt dan uitgevoerd. Een gebruikte Corporatiekaart gaat terug onder het stapeltje. GEWIJZIGD (20-12-2026): wie de kaart legt, krijgt direct 1 VP (§7).
 
@@ -205,10 +205,8 @@ GEWIJZIGD (31-12-2026, Martijn via chat) — TESTBASELINE. De vier kaarten zijn 
 
 Bijzondere gevallen (uitwerking van Claude):
 
-- **Niet genoeg in de pot.** De plaatser krijgt wat er ligt, ook als dat minder is dan 2 materialen of 4 geld.
-- **Tol op de Hyperlanes.** De tol gaat naar de bank en geldt omhoog en omlaag. De basis en de Dokring tellen samen als één laag. Heb je te weinig geld, dan betaal je wat je hebt. Terugtrekken en teruggestuurd worden kost geen tol.
+- **Tol op de Hyperlanes.** De tol geldt omhoog en omlaag. De basis en de Dokring tellen samen als één laag. Terugtrekken en teruggestuurd worden kost geen tol.
 - **Exclusieve Rechten.** De plaatser kiest zodra de kaart actief wordt, uit de tegels die niet zijn ondergelopen. De Scheepswerf mag ook. De pot betaalt het onderhoud van deze tegels gewoon door. De werkplaatsen naast een tegel (Bijlage C) blijven open voor iedereen.
-- **Restkaart.** Tol op de Hyperlanes en Exclusieve Rechten doen dan niets meer; alleen hun geld gaat naar de pot.
 
 Te meten in de playtest: of de pot bij een gemiddelde tafel in ongeveer de helft van de generaties tekortkomt (§12), en of het tekort vanaf generatie 3 spannend blijft zonder dat tafels die veel investeren structureel onderlopen.
 
@@ -269,7 +267,7 @@ GEWIJZIGD (28-12-2026), Martijn via de keuzepagina — TESTBASELINE. *Eerder gol
 
 - **Twee keer dezelfde kaart.** Een kaart met dezelfde naam werkt maar één keer op dezelfde aankoop of in dezelfde gevechtsronde. Verschillende kaarten mag je altijd rijgen. Bij twee kortingen op één aankoop kies je zelf de volgorde.
 - **Middelen** (3 geld, 1 invloed of 1 materiaal) neem je in je eigen beurt. GEWIJZIGD (2-1-2027, Martijn via de keuzepagina), was 2 materialen.
-- **Meer families tegelijk.** Willen in de statusfase meer families op hetzelfde moment een kaart spelen, dan gaat het om en om in beurtvolgorde, tot iedereen past (uitwerking van Claude, naar het voorbeeld van het gevecht). Gekochte effecten op dat moment doen gewoon mee: Dubbelagent, Livia Castellane en Juridisch Vetorecht. Elk effect werkt meteen (2-1-2027, Martijn via de keuzepagina).
+- **Meer families tegelijk.** Willen in de statusfase meer families op hetzelfde moment een kaart spelen, dan gaat het om en om in beurtvolgorde, tot iedereen past (uitwerking van Claude, naar het voorbeeld van het gevecht). Gekochte effecten op dat moment doen gewoon mee: Gezant Mira, Dubbelagent, Livia Castellane en Juridisch Vetorecht. Elk effect werkt meteen (2-1-2027, Martijn via de keuzepagina).
 - **De vraag is anoniem.** In de digitale versie krijgt alleen wie iets kan spelen een vraag. De tafel ziet dat er gewacht wordt, niet op wie en niet waarvoor (2-1-2027, Martijn via de keuzepagina).
 - **Losse kaarten.** Publieke garantie werkt ook bij een versneller: dat is ook bijdragen. De Meteorenstorm raakt alleen vloten, geen verdedigingswerken (bevestigd 2-1-2027, Martijn via de keuzepagina).
 
@@ -301,7 +299,7 @@ Uitwerking per kaart (van Claude, TESTBASELINE):
 
 - **Dubbele bijdrage** is samen één hoofdactie. Elk vakje geeft zijn eigen VP en legitimiteit.
 - **Nog een keer** heft alleen het sluiten van de tegel op. Voorraad, voorwaarden en alle andere kosten gelden opnieuw.
-- **Voldongen feit** en **Achterkamertje** speel je voordat iemand een beloning kiest, na Gezant Mira. De families die je voorbijgaat, zakken één plaats.
+- **Voldongen feit** en **Achterkamertje** speel je voordat iemand een beloning kiest, op hetzelfde moment als Gezant Mira (§7). De families die je voorbijgaat, zakken één plaats.
 - **Achterkamertje:** je stijgt altijd precies 1 plaats. Is de plaats boven je leeg, dan schuif je erin. Staat Livia Castellane er, dan wissel je met haar. Je kunt zo dus 2e worden met een bod van minder dan 3 (GEWIJZIGD 29-12-2026, Martijn via de keuzepagina).
 - **Asiel onder het ijs:** elke familie waar het personage aankomt, mag de kaart spelen, ook als een ander het doorgeeft. Geld dat al op het personage ligt, gaat naar de bank (GEWIJZIGD 29-12-2026, Martijn via de keuzepagina).
 - **Tweede oogst:** je krijgt de VP die je bij de eerste inname krijgt (3 in laag 3), niet de VP per generatie voor bezit (31-12-2026, akkoord van Martijn via chat, §11).

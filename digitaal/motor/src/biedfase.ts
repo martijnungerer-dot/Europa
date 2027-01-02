@@ -1,4 +1,4 @@
-import { koopbareTegels, koopTussendoor, MAX_AANSCHAF, plekVrij } from "./aanschaf.ts";
+import { koopbareTegels, koopTussendoor, plekVrij } from "./aanschaf.ts";
 import { bezet, bordregel, heropener, isDicht, legBlokje, plaatsVan, weigerBlokje, weigerTegel } from "./bordpersonages.ts";
 import { handelsvoorstellen, weigerHandel } from "./havenhandel.ts";
 import { voerAfkoop } from "./afkoop.ts";
@@ -13,9 +13,9 @@ import { gebruikPTegel, isPTegel, weigerPTegel } from "./ptegels.ts";
 import { isWerkplaats, werkplaatstegel, type Versnellerstap } from "./inhoud.ts";
 import type { Afhandeling, Bod, Conversie, MogelijkeZet, Scheepstype, Schip, StapVan, Tegelgebruik, Tussenstop, Tweelingplaats, Vloot, Werkplaats, Zet } from "./staat.ts";
 import { KORTING_VANAF, Regelfout, type Tafel } from "./tafel.ts";
-import { arbeid, beginHerstemming, herstembaar, kolonistprijs, missietoeslag, techniekprijs, tegelprijs, technischeT, wetNaActivering, wetNaBijdrage, wetNaTechniek } from "./wetten.ts";
+import { arbeid, beginHerstemming, herstembaar, kolonistprijs, missietoeslag, techniekprijs, tegelprijs, technischeKorting, wetNaActivering, wetNaBijdrage, wetNaTechniek } from "./wetten.ts";
 import { bouwSchipdeel, weigerDeel } from "./generatieschip.ts";
-import { alleSchepen, eigenSchepen, ficheVan, legFiche, LEVELDREMPEL, som as voordeel, subactierecht, VERDEDIGINGSWERK, voorraad, type Techniek } from "./techniek.ts";
+import { alleSchepen, eigenSchepen, ficheVan, legFiche, som as voordeel, subactierecht, VERDEDIGINGSWERK, voorraad, type Techniek } from "./techniek.ts";
 
 type Beurtzet = Exclude<Zet, { soort: "antwoord" }>;
 type ZetVan<S extends Beurtzet["soort"]> = Extract<Beurtzet, { soort: S }>;
@@ -129,12 +129,8 @@ function geefGarantie(tafel: Tafel, speler: string): void {
   if (gebruikKlaar(tafel, speler, "IE-publieke-garantie")) tafel.staat.missie.barometer += GARANTIE;
 }
 
-const weigerMaximum = (tafel: Tafel, speler: string) =>
-  MAX_AANSCHAF + tafel.familie(speler).extraAanschaf <= 0 ? `Je kocht deze generatie al ${MAX_AANSCHAF} tegels` : null;
-
-/** Bouwploeg telt mee voor de tegels die je per generatie mag kopen (Bijlage B). */
 function weigerBouwploeg(tafel: Tafel, speler: string): string | null {
-  return weigerMaximum(tafel, speler) ?? (koopbareTegels(tafel, speler).length > 0 ? null : "Er is geen tegel die je daarna nog kunt kopen");
+  return koopbareTegels(tafel, speler).length > 0 ? null : "Er is geen tegel die je daarna nog kunt kopen";
 }
 
 const HEADHUNTERKORTING = 4;
@@ -335,7 +331,7 @@ function kanDenktank(tafel: Tafel, speler: string): boolean {
 }
 
 /** De drempel blijft die van de kaart; de prijs schuift mee als de tegel is verplaatst (§7, Herstructurering). TESTAANNAME: ook in de Tinkerwerkplaats (README, vraag 78). */
-const prijsVan = (tafel: Tafel, speler: string, { prijs, level, tegel }: Techniek) => techniekprijs(tafel, speler, prijs + tafel.prijsschuif(tegel), LEVELDREMPEL[level - 1]!);
+const prijsVan = (tafel: Tafel, speler: string, { prijs, eis, tegel }: Techniek) => techniekprijs(tafel, speler, prijs + tafel.prijsschuif(tegel), eis);
 
 /** Een upgrade kost ook P, maar niet via de Getijdencentrale; een korting of toeslag verandert de P niet (§10). */
 const populatieVoor = (tafel: Tafel, { P }: Techniek) => (tafel.zonderP ? 0 : P);
@@ -838,7 +834,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     voer(tafel, { speler, tegel }) {
       verbruikActie(tafel, speler, "versnelde-bouw");
       tafel.eerst({ doe: "tegelgebruik", speler, tegel });
-      koopTussendoor(tafel, speler, tegel, false, true);
+      koopTussendoor(tafel, speler, tegel);
     },
   },
 
@@ -953,10 +949,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
       if (!tegel) return "Deze tegel is niet in het spel";
       const dicht = weigerTegel(tafel, speler, tegel.id);
       if (dicht) return dicht;
-      // Vraagt de tegel zelf geen T, dan geldt haar I-eis (§10). TESTAANNAME: een D-eis van de tegel telt hier niet mee (README, vraag 17).
-      const { voorwaarde } = tafel.tegel(tegel.id);
-      const eis = voorwaarde.T === undefined ? { I: voorwaarde.I } : { T: LEVELDREMPEL[techniek.level - 1]! - technischeT(tafel) };
-      const tekort = tafel.tekort(speler, eis, techniek.soort === "fiche" ? voordeel(tafel, speler, "voorwaardekorting") : 0);
+      const tekort = tafel.tekort(speler, techniek.eis, technischeKorting(tafel) + (techniek.soort === "fiche" ? voordeel(tafel, speler, "voorwaardekorting") : 0));
       if (tekort) return tekort;
       if (!techniek.werking) return "De motor kan het effect van deze aankoop nog niet uitvoeren";
       if (subactie) {

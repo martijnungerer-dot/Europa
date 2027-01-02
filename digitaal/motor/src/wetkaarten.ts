@@ -10,7 +10,7 @@ export const WETTEN = [
     varianten: [
       { naam: "Progressieve herverdeling", tekst: "Heeft één familie de hoogste G en één de laagste, dan geeft de hoogste bij de inkomensstap 4 geld aan de laagste.", stembonus: -1, pot: 4 },
       { naam: "Koloniale reservebijdrage", tekst: "Elke familie betaalt 1 geld van haar inkomen aan de pot.", stembonus: 1, pot: 2 },
-      { naam: "Burgerdividend", tekst: "Na het onderhoud krijgt elke familie 1 geld uit de pot, als er genoeg is voor iedereen.", stembonus: 2, pot: 6 },
+      { naam: "Burgerdividend", tekst: "Na het onderhoud krijgt elke familie 1 geld uit de pot.", stembonus: 2, pot: 6 },
     ],
   },
   {

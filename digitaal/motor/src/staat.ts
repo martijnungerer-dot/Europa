@@ -75,7 +75,7 @@ export interface Stem {
   legitimiteit: number;
 }
 
-/** Een stemming over een wet. `door`: wie haar op de tijdlijn legde of de herstemming begon; die beslist bij gelijkspel (§19). */
+/** Een stemming over een wet. `door`: wie haar op de tijdlijn legde of de herstemming begon (§19). */
 export interface Stemming {
   wet: string;
   door: string;
@@ -550,7 +550,10 @@ export interface Vraag {
 
 export interface Uitslag {
   verloren: boolean;
-  stand: { speler: string; vp: number; spoorVp: number }[];
+  /** Meer dan één bij een volledig gelijke stand (§2); leeg als de kolonie verloren is. */
+  winnaars: string[];
+  /** `delen`: onderdelen van het generatieschip; `stappen`: alle vier de sporen samen. Samen beslissen ze een gelijke stand. */
+  stand: { speler: string; vp: number; spoorVp: number; delen: number; stappen: number }[];
 }
 
 export interface Staat {
@@ -636,6 +639,8 @@ export interface Staat {
   exclusief: { speler: string; tegels: string[] } | null;
   /** De Markt op het IJs of De Grote Veiling: in deze ronde mogen deze families nog 1 materiaal voor 2 geld kopen. */
   markt: { ronde: number; open: string[] } | null;
+  /** Viel zo'n kaart na de laatste beurt van een generatie, dan geldt hij vanaf de volgende (§14). */
+  straks: Pick<Staat, "tol" | "exclusief" | "markt">;
   /** Personages die op het bord liggen. */
   opBord: Bordpersonage[];
   /** Hoeveel er van elke upgrade en enginekaart uit de voorraad weg zijn. */

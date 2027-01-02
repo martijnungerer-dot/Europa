@@ -133,7 +133,7 @@ test("§13 crisis: hoogste bijdrage, Gilde en I-spoor wijzen om beurten aan; bes
   const gilde = na.families[HALDEN]!.geld;
   na = antwoord(na, "IN-wapendepot-l2");
   assert.equal(na.families[ORSINI]!.geld, 10 - 3);
-  assert.equal(na.families[HALDEN]!.geld, gilde + 1);
+  assert.deepEqual([na.families[HALDEN]!.geld, na.pot], [gilde, 1], "de 1 geld gaat naar de pot");
   na = tot(na, "aanschaf");
   assert.deepEqual(na.tegels.filter((t) => !t.actief).map((t) => t.id).sort(), ["IN-datacentrum-l1", "IN-pompstation-l1", "IN-scheepswerf-l1"]);
   assert.equal(na.noodtoestand, false);
@@ -153,7 +153,7 @@ test("§13 catastrofe: alles loopt onder en de marker ligt; een tweede keer is c
   assert.ok(eerste.tegels.every((t) => !t.actief));
   const tweede = tot(naarStatusfase(laatsteBeurt((x) => { x.noodtoestand = true; })), "aanschaf");
   assert.equal(tweede.fase, "einde");
-  assert.deepEqual(tweede.uitslag, { verloren: true, stand: [] });
+  assert.deepEqual(tweede.uitslag, { verloren: true, winnaars: [], stand: [] });
   assert.deepEqual(motor.zetten(tweede), []);
 });
 
@@ -376,14 +376,22 @@ test("§9 punten op tegels: 2 VP op level 3 en 3 VP op level 4 voor de koper, ni
   assert.equal(s.families[HALDEN]!.vp, 0);
 });
 
-test("§2 gelijkspel: eerst de meeste VP uit politiek, dan pas de spoor-VP", () => {
-  const na = beantwoord(naarStatusfase(laatsteBeurt((x) => {
-    x.generatie = 6;
-    x.pot = 60;
-    x.families[ORSINI]!.sporen.G = 4; // 1 spoor-VP
-    Object.assign(x.families[SARRA]!, { vp: 1, vpPolitiek: 1 });
-  })), (x) => (x.vraag!.opties.includes("pas") ? "pas" : x.vraag!.opties[0]!));
-  assert.deepEqual(na.uitslag!.stand.slice(0, 2).map((r) => r.speler), [SARRA, ORSINI]);
+test("§2 gelijkspel: eerst onderdelen van het generatieschip, dan alle sporen samen, dan samen winnen", () => {
+  const einde = (pas: (s: Staat) => void) => race(6, 1, (x) => {
+    x.families[SARRA]!.vp = 1;
+    pas(x);
+  }).uitslag!;
+  const [deel] = [...inhoud.generatieschip.keys()];
+  const samen = einde(() => {});
+  assert.deepEqual([...samen.winnaars].sort(), [HALDEN, SARRA].sort());
+  const metStappen = (x: Staat) => void (x.families[SARRA]!.sporen = { G: 3, T: 0, D: 2, I: 0 });
+  assert.deepEqual(einde(metStappen).winnaars, [SARRA], "de meeste stappen samen, ook zonder spoor-VP");
+  const metDeel = einde((x) => {
+    metStappen(x);
+    x.generatieschip = [{ deel: deel!, familie: HALDEN }];
+  });
+  assert.deepEqual(metDeel.winnaars, [HALDEN], "een onderdeel gaat voor de sporen");
+  assert.deepEqual(metDeel.stand.slice(0, 2).map((r) => [r.speler, r.delen, r.stappen]), [[HALDEN, 1, 2], [SARRA, 0, 5]]);
 });
 
 test("§13 beschermen: beschermt de winnaar van het Gilde zelf, dan gaat zijn extra geld naar de pot", () => {

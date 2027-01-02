@@ -5,13 +5,8 @@ import type { Spoor } from "./opbrengst.ts";
 import { vervaleffect } from "./personages.ts";
 import type { StapVan } from "./staat.ts";
 import type { Tafel } from "./tafel.ts";
-import { som } from "./techniek.ts";
+import { eerste, som, voorrang } from "./techniek.ts";
 import { geldt } from "./wetten.ts";
-
-/** De familie met de hoogste waarde; bij gelijke stand de eerste in de beurtvolgorde (§14). */
-function eerste(volgorde: string[], waarde: (id: string) => number): string {
-  return volgorde.reduce((beste, id) => (waarde(id) > waarde(beste) ? id : beste));
-}
 
 /** Wie van deze families vooraan of achteraan staat op een spoor, of null als dat er niet staat. */
 function opSpoor(tafel: Tafel, volgorde: string[], waar: string): string | null {
@@ -24,7 +19,7 @@ function opSpoor(tafel: Tafel, volgorde: string[], waar: string): string | null 
 /** Wie krijgt bezoek van dit personage? null als de kaart een eigen regel heeft. */
 export function zoekFamilie(tafel: Tafel, kaart: Ontwikkelingskaart): string | null {
   // Wie Rechter Sebe kocht, krijgt deze generatie geen rood verval.
-  const volgorde = tafel.staat.beurtvolgorde.filter((id) => kaart.kleur !== "rood" || som(tafel, id, "zonderRood") === 0);
+  const volgorde = voorrang(tafel).filter((id) => kaart.kleur !== "rood" || som(tafel, id, "zonderRood") === 0);
   if (kaart.zoekt === "minste beschikbare P") return eerste(volgorde, (id) => -tafel.familie(id).P);
   return opSpoor(tafel, volgorde, kaart.zoekt);
 }
@@ -80,9 +75,9 @@ export function laatVallen(tafel: Tafel): void {
     return tafel.meld("verval", `${kaart.naam} valt en haalt ${tafel.kaart(geraakt).naam} van de lijn`);
   }
 
-  // Rechter Sebe verandert niets aan wie een plek kiest, en losse invloed telt niet mee (§14, Bijlage C).
+  // Rechter Sebe verandert niets aan wie een plek kiest, en losse invloed telt alleen bij een gelijke stand (§14, Bijlage C).
   const kiest = /^([GTDI] (?:vooraan|achteraan)) kiest$/.exec(kaart.zoekt)?.[1];
-  const kiezer = opSpoor(tafel, s.beurtvolgorde, kiest ?? "");
+  const kiezer = opSpoor(tafel, voorrang(tafel), kiest ?? "");
   const effect = vervaleffect(tafel, id);
   if (effect?.bord) {
     tafel.meld("verval", `${kaart.naam} valt en gaat op het bord liggen${kiezer ? `; ${tafel.huis(kiezer)} kiest waar` : ""}`, kiezer ?? undefined);

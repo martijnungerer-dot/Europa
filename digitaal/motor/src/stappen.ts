@@ -11,7 +11,7 @@ import { DOKRING, neemSchip, vlotenVan, vlootVan } from "./grid.ts";
 import { eventeffect, EVENTSTAPPEN } from "./gebeurtenissen.ts";
 import { HEMELSTAPPEN } from "./hemel.ts";
 import { HANDELSTAP } from "./havenhandel.ts";
-import { CORPORATIE, geldkeuzes, inkoopbaar, INVLOEDSTAPPEN, kaartmoment, koopInvloed, liviafacties } from "./invloedskaarten.ts";
+import { CORPORATIE, geldkeuzes, inkoopbaar, INVLOEDSTAPPEN, kaartmoment, koopInvloed, liviafacties, markerfacties } from "./invloedskaarten.ts";
 import { kanPlaatsen, vervul } from "./incentives.ts";
 import {
   draaiOm, draaiTerug, gratisTechniek, laatGridactieVervallen, legBovenste, legWerkplaats, neemOp, tapbaar, tinkerplekken, verbruik, wachtend,
@@ -22,7 +22,7 @@ import { beurtvolgordeStap, onthulMissie } from "./opzet.ts";
 import { andereTegels, gebruikPTegel, isPTegel, voerTegelactie, weigerPTegel } from "./ptegels.ts";
 import type { Afhandeling, Keuze, Plekkeuze, Stap, StapVan, Tegelgebruik } from "./staat.ts";
 import { beschrijf, BORD, isLaatsteGeneratie, noemPotdeel, RONDES, TOP, type Tafel } from "./tafel.ts";
-import { eigenSchepen, legFiche, som, voorraad } from "./techniek.ts";
+import { eigenSchepen, legFiche, som, voorraad, voorrang } from "./techniek.ts";
 import { betaalWet, geldt, onderhoudDoorWetten, potkorting, tegelprijs, wetBijInkomen, wetBijMissie, WETSTAPPEN, wetVoorOnderhoud } from "./wetten.ts";
 
 const GILDE = "FA-technisch-gilde";
@@ -90,7 +90,7 @@ function handelEventAf(tafel: Tafel): void {
 /** Wie beslist er in het Noodprotocol mee, hooguit één positie per familie (§13). */
 function noodposities(tafel: Tafel): string[] {
   const { beurtvolgorde, gildevolgorde } = tafel.staat;
-  const hoogste = (waarde: (id: string) => number) => [...beurtvolgorde].sort((a, b) => waarde(b) - waarde(a));
+  const hoogste = (waarde: (id: string) => number) => voorrang(tafel).sort((a, b) => waarde(b) - waarde(a));
   const criteria = [
     hoogste((id) => tafel.familie(id).bijdrage).filter((id) => tafel.familie(id).bijdrage > 0).slice(0, 1),
     gildevolgorde,
@@ -166,19 +166,28 @@ function eindig(tafel: Tafel, verloren: boolean): void {
   s.fase = "einde";
   s.stappen = [];
   if (verloren) {
-    s.uitslag = { verloren, stand: [] };
+    s.uitslag = { verloren, winnaars: [], stand: [] };
     return tafel.meld("einde", "Tweede Catastrofe: Europa is collectief verloren en niemand wint");
   }
   verzilverActies(tafel);
   const stand = s.beurtvolgorde.map((speler) => {
     const familie = tafel.familie(speler);
     const vpSporen = spoorVp(familie.sporen);
-    return { speler, vp: familie.vp + vpSporen, spoorVp: vpSporen, politiek: familie.vpPolitiek };
+    return {
+      speler,
+      vp: familie.vp + vpSporen,
+      spoorVp: vpSporen,
+      delen: s.generatieschip.filter((x) => x.familie === speler).length,
+      stappen: SPOREN.reduce((n, spoor) => n + familie.sporen[spoor], 0),
+    };
   });
-  // Sorteren is stabiel, dus de beurtvolgorde beslist als laatste (§2).
-  stand.sort((a, b) => b.vp - a.vp || b.politiek - a.politiek || b.spoorVp - a.spoorVp);
-  s.uitslag = { verloren, stand: stand.map(({ speler, vp, spoorVp }) => ({ speler, vp, spoorVp })) };
-  tafel.meld("einde", `${tafel.huis(stand[0]!.speler)} wint met ${stand[0]!.vp} VP`);
+  type Regel = (typeof stand)[number];
+  // Gelijk in VP: de meeste onderdelen van het generatieschip, dan de meeste stappen op alle sporen samen, dan samen winnen (§2).
+  const verschil = (a: Regel, b: Regel) => b.vp - a.vp || b.delen - a.delen || b.stappen - a.stappen;
+  stand.sort(verschil);
+  const winnaars = stand.filter((x) => verschil(stand[0]!, x) === 0).map((x) => x.speler);
+  s.uitslag = { verloren, winnaars, stand };
+  tafel.meld("einde", `${winnaars.map((id) => tafel.huis(id)).join(" en ")} ${winnaars.length > 1 ? "winnen samen" : "wint"} met ${stand[0]!.vp} VP`);
 }
 
 /** Eén tegel in stap 7a, met de korting van het bord van Huis Halden als zij die gebruikt. */
@@ -333,7 +342,6 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       // Eerst alle rangordes, dan pas uitbetalen (§7). Samen kiezen gaat op één scherm na elkaar.
       for (const { id } of tafel.inhoud.facties) bepaalRangorde(tafel, id);
       tafel.eerst(
-        ...s.beurtvolgorde.map((speler): Stap => ({ doe: "marker-hoger", speler })),
         kaartmoment("rangorde", s.beurtvolgorde),
         { doe: "een-winst", wachtend: heeftEenWinst(tafel) ? s.beurtvolgorde : [], alsTweede: [] },
       );
@@ -426,12 +434,9 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
   /** Gezant Mira: alleen op een factie waar je zelf 2e of 3e staat (§7). */
   "marker-hoger": {
     voer(tafel, { speler }) {
-      if (tapbaar(tafel, speler, "marker-hoger").length === 0) return;
-      const opties = tafel.inhoud.facties.map((f) => f.id).filter((id) => tafel.staat.rangorde[id]!.indexOf(speler) > 0);
-      return { speler, tekst: "Op welke factie gaat je marker 1 plaats hoger?", opties: [NIET, ...opties] };
+      return { speler, tekst: "Op welke factie gaat je marker 1 plaats hoger?", opties: markerfacties(tafel, speler) };
     },
     antwoord(tafel, { speler }, keuze) {
-      if (keuze === NIET) return;
       draaiOm(tafel, speler, tapbaar(tafel, speler, "marker-hoger")[0]!);
       schuifMarkerOp(tafel, speler, keuze as string);
     },
@@ -587,11 +592,9 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
     antwoord(tafel, { wachtend, aangewezen }, keuze, speler) {
       if (keuze === PAS) return tafel.eerst({ doe: "beschermen", wachtend: wachtend.slice(1), aangewezen });
       const { naam, level } = tafel.tegel(keuze as string);
-      const gilde = tafel.staat.rangorde[GILDE]?.[0];
       // Het level betaalt direct het onderhoud van de tegel en komt dus niet in de pot (§13).
       tafel.familie(speler).geld -= level + 1;
-      if (gilde && gilde !== speler) tafel.familie(gilde).geld += 1;
-      else tafel.staat.pot += 1;
+      tafel.staat.pot += 1;
       tafel.meld("bescherming", `${tafel.huis(speler)} beschermt ${naam} voor ${level + 1} geld`, speler);
       tafel.eerst({ doe: "beschermen", wachtend, aangewezen: aangewezen.filter((id) => id !== keuze) });
     },
@@ -621,11 +624,11 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
     }),
     antwoord: (tafel, { tegel, beurt, gekocht }, keuze, speler) => koopInStap7(tafel, speler, tegel, beurt, gekocht, keuze === BORD),
   },
-  /** Bouwploeg: telt mee voor de tegels per generatie en kost pas vanaf de volgende onderhoud (Bijlage B). */
+  /** Bouwploeg (Bijlage B). */
   bouwploeg: {
     voer: (tafel, { speler }) => ({ speler, tekst: "Welke tegel koop je met Bouwploeg?", opties: koopbareTegels(tafel, speler) }),
     antwoord(tafel, _, keuze, speler) {
-      koopTussendoor(tafel, speler, keuze as string, true);
+      koopTussendoor(tafel, speler, keuze as string);
     },
   },
   /** Achterkamerpolitiek: hetzelfde als Onderonsje (Bijlage B). */
@@ -742,10 +745,9 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       s.tegels = s.tegels.map(({ nieuw: _, ...tegel }) => tegel);
       for (const vak of DOKRING) s.grid[vak]!.gebruikt = [];
       s.bezet = {};
-      s.markt = null;
       s.brownout = [];
-      s.tol = null;
-      s.exclusief = null;
+      Object.assign(s, s.straks);
+      s.straks = { tol: null, exclusief: null, markt: null };
       s.onderhoudsverlaging = 0;
       s.populatieGratis = false;
       s.snelheid = 0;

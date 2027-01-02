@@ -32,7 +32,14 @@ Infrastructuur is de toegangspoort tot onderstaande drie aanschafsoorten. Normaa
   - Koop je een upgrade via de Getijdencentrale, dan betaal je geen P (Bijlage A).
   - Krijg je een upgrade gratis van een kaart, dan betaal je ook geen P.
 
-- **Voorwaarde bij een aankoop.** TOEGEVOEGD (31-12-2026, uitwerking van Claude): vraagt de tegel zelf geen T, zoals het Hooggerechtshof en de Inlichtingendienst, dan geldt bij een aankoop daar de I-eis van de tegel en niet de T-drempel van het level: I 3 voor Signaalonderschepping en I 5 voor Juridisch Vetorecht. GEWIJZIGD (2-1-2027, Martijn via de keuzepagina): de eis van G 1 bij Juridisch Vetorecht vervalt, zodat elke enginekaart precies één eis heeft.
+- **Eén eis per aankoop.** GEWIJZIGD (2-1-2027, Martijn via de keuzepagina), TESTBASELINE — Elk fiche, elke upgrade en elke enginekaart heeft precies één eis. Die staat op de tegel bij de prijs. De eis om de tegel te bouwen telt bij een aankoop niet mee. *Was: T 1, 3, 6 of 9 voor alles.*
+
+| **Level van de tegel** | **Technologiefiche** | **Upgrade** | **Enginekaart** |
+|---|---|---|---|
+| 1 | D 1 | T 1 | T 1 |
+| 2 | D 2 | T 3 | T 3, maar I 3 voor Signaalonderschepping |
+| 3 | D 3 | T 5 | I 5 voor Juridisch Vetorecht |
+| 4 | D 4 | T 7 | T 9 |
 
 - **Voorraad technologiefiches.** TOEGEVOEGD (2-1-2027, Martijn via de keuzepagina): van elk technologiefiche zijn er N − level, minstens 1, net als bij upgrades. Een gekocht fiche mag op elk eigen schip zonder tech, waar het ook ligt.
 

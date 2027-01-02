@@ -1,4 +1,5 @@
 import { koopeffect } from "./personages.ts";
+import type { Spoor } from "./opbrengst.ts";
 import type { Schip, Staat } from "./staat.ts";
 import type { Tafel } from "./tafel.ts";
 
@@ -50,6 +51,8 @@ export interface Techniek {
   soort: "upgrade" | "fiche" | "engine";
   tegel: string;
   level: number;
+  /** Precies één spoor: wat je moet hebben om dit te kopen (§10). */
+  eis: Partial<Record<Spoor, number>>;
   tekst: string;
   /** De prijs in geld; een upgrade kost ook `P` (§10). */
   prijs: number;
@@ -115,9 +118,15 @@ export const LOSSE_FICHES: Techniek[] = [
   { id: RICHTLASER, tekst: "Richtlaser Eenmalig: +1 aanval in één gevechtsronde", werking: fiche("torpedo") },
   { id: NOODSCHILD, tekst: "Noodschild Eenmalig: negeer 1 schade", werking: fiche("noodschild") },
   { id: VERDEDIGINGSWERK, tekst: "Verdedigingswerk 1-3", werking: fiche("verdedigingswerk") },
-].map((x) => ({ ...x, soort: "fiche", tegel: "", level: 0, prijs: 0, P: 0 }));
+].map((x) => ({ ...x, soort: "fiche", tegel: "", level: 0, eis: {}, prijs: 0, P: 0 }));
 
-export function leesTechniek(veld: string, soort: Techniek["soort"], tegel: string, level: number): Techniek[] {
+const UPGRADE_T = [1, 3, 5, 7];
+const ENGINE_T = [1, 3, 6, 9];
+/** Een fiche vraagt D gelijk aan het level, een upgrade en een enginekaart T; een enginekaart op een tegel zonder T-eis vraagt de I van die tegel (§10). */
+const eisVan = (soort: Techniek["soort"], level: number, tegel: Partial<Record<Spoor, number>>): Techniek["eis"] =>
+  soort === "fiche" ? { D: level } : soort === "upgrade" ? { T: UPGRADE_T[level - 1]! } : tegel.T === undefined ? { I: tegel.I! } : { T: ENGINE_T[level - 1]! };
+
+export function leesTechniek(veld: string, soort: Techniek["soort"], tegel: string, level: number, tegeleis: Partial<Record<Spoor, number>>): Techniek[] {
   if (veld === "" || veld === "—") return [];
   const gelezen = /^(.+?) (?:(\d+) P)?(?: \+ )?(?:(\d+) geld)?$/.exec(veld);
   if (!gelezen || !(gelezen[2] ?? gelezen[3])) throw new Error(`Onleesbare prijs bij ${tegel}: "${veld}"`);
@@ -127,7 +136,7 @@ export function leesTechniek(veld: string, soort: Techniek["soort"], tegel: stri
     const [, een, twee, drie] = patroon.exec(tekst) ?? [null];
     if (patroon.test(tekst)) werking = maak(Number(een), Number(twee), Number(drie));
   }
-  return [{ id: `${tegel}:${soort}`, soort, tegel, level, tekst, prijs: Number(gelezen[3] ?? 0), P: Number(gelezen[2] ?? 0), werking }];
+  return [{ id: `${tegel}:${soort}`, soort, tegel, level, eis: eisVan(soort, level, tegeleis), tekst, prijs: Number(gelezen[3] ?? 0), P: Number(gelezen[2] ?? 0), werking }];
 }
 
 /** De som van een blijvend voordeel over alle upgrades, enginekaarten en gekochte personages van deze familie. */
@@ -140,6 +149,19 @@ export function som(tafel: Tafel, speler: string | null, wat: keyof Doorlopend):
   });
   return [...vanTechniek, ...kaarten.map((id) => koopeffect(tafel, id)?.geeft?.[wat])].reduce<number>((totaal, n) => totaal + (n ?? 0), 0);
 }
+
+/**
+ * De vaste volgorde bij elke gelijke stand: de meeste invloed (I-spoor plus losse invloed, met de
+ * Ceremoniemeester), daarna de beurtvolgorde (§2). Sorteren is stabiel. De einduitslag heeft een eigen regel.
+ */
+export function voorrang(tafel: Tafel): string[] {
+  const invloed = (id: string) => tafel.familie(id).sporen.I + tafel.familie(id).invloed + som(tafel, id, "gelijkspel");
+  return [...tafel.staat.beurtvolgorde].sort((a, b) => invloed(b) - invloed(a));
+}
+
+/** De familie met de hoogste waarde; bij een gelijke stand de eerste in deze volgorde. */
+export const eerste = (volgorde: string[], waarde: (id: string) => number): string =>
+  volgorde.reduce((beste, id) => (waarde(id) > waarde(beste) ? id : beste));
 
 /** Wat het ongebruikte fiche op dit schip kan, of null. */
 export function ficheVan(tafel: Tafel, schip: Schip): Extract<Werking, { soort: "fiche" }> | null {
@@ -178,5 +200,3 @@ export function subactierecht(T: number): { aantal: number; alleenFiches: boolea
   return { aantal: T >= 8 ? 2 : T >= 2 ? 1 : 0, alleenFiches: T < 5 };
 }
 
-/** De T-drempel die toegang geeft tot een level (§10). */
-export const LEVELDREMPEL = [1, 3, 6, 9] as const;

@@ -4,7 +4,8 @@ import { plaatsVan } from "./bordpersonages.ts";
 import { maakTijdlijn } from "./opzet.ts";
 import type { Afhandeling, StapVan, Stem, Variant } from "./staat.ts";
 import { type Tafel } from "./tafel.ts";
-import { som } from "./techniek.ts";
+import { SPOREN } from "./opbrengst.ts";
+import { eerste, som, voorrang, type Techniek } from "./techniek.ts";
 import { WETTEN, wetkaart, type Variantnaam } from "./wetkaarten.ts";
 
 const RAAD = "FA-kolonistenraad";
@@ -40,12 +41,8 @@ function krijg(tafel: Tafel, speler: string, soort: "geld" | "invloed", aantal: 
   tafel.geef(speler, [{ soort, aantal }], naam);
 }
 
-/** De enige familie met de hoogste (of laagste) stand op een spoor, of null bij een gelijke stand. */
-function alleen(tafel: Tafel, spoor: "G" | "T", richting: 1 | -1): string | null {
-  const stand = (id: string) => richting * tafel.familie(id).sporen[spoor];
-  const [eerste, tweede] = [...tafel.staat.beurtvolgorde].sort((a, b) => stand(b) - stand(a));
-  return stand(eerste!) > stand(tweede!) ? eerste! : null;
-}
+/** De familie met de hoogste (of laagste) stand op een spoor; bij een gelijke stand geldt de voorrang (§2). */
+const uiterste = (tafel: Tafel, spoor: "G" | "T", richting: 1 | -1): string => eerste(voorrang(tafel), (id) => richting * tafel.familie(id).sporen[spoor]);
 
 /** Wet 1, bij het inkomen. */
 export function wetBijInkomen(tafel: Tafel, inkomen: Record<string, number>): void {
@@ -53,8 +50,8 @@ export function wetBijInkomen(tafel: Tafel, inkomen: Record<string, number>): vo
     for (const id of tafel.staat.beurtvolgorde) betaalWet(tafel, id, Math.min(1, inkomen[id]!), "pot", "Koloniale reservebijdrage");
   }
   if (!geldt(tafel, "Progressieve herverdeling")) return;
-  const [rijk, arm] = [alleen(tafel, "G", 1), alleen(tafel, "G", -1)];
-  if (rijk && arm) betaalWet(tafel, rijk, 4, arm, "Progressieve herverdeling");
+  const [rijk, arm] = [uiterste(tafel, "G", 1), uiterste(tafel, "G", -1)];
+  if (rijk !== arm) betaalWet(tafel, rijk, 4, arm, "Progressieve herverdeling");
 }
 
 /** Wet 5 links: vlak voor het onderhoud, zodat de pot het geld al heeft. */
@@ -103,17 +100,17 @@ export function wetNaClaim(tafel: Tafel, speler: string, vak: number): void {
   if (familie.claims > 1 && geldt(tafel, "Exploratievergunningen")) betaalWet(tafel, speler, 1, "pot", "Exploratievergunningen");
 }
 
-/** Wet 4 links: je T telt 1 hoger voor de voorwaarde. */
-export const technischeT = (tafel: Tafel): number => (geldt(tafel, "Open protocollen") ? 1 : 0);
+/** Wet 4 links: de eis van een technische aankoop is 1 lager. TESTAANNAME: dat geldt voor elk spoor dat de aankoop vraagt (README, vraag 94). */
+export const technischeKorting = (tafel: Tafel): number => (geldt(tafel, "Open protocollen") ? 1 : 0);
 
 /** Wet 4: de prijs van een upgrade, technologiefiche of enginekaart. */
-export function techniekprijs(tafel: Tafel, speler: string, prijs: number, drempel: number): number {
+export function techniekprijs(tafel: Tafel, speler: string, prijs: number, eis: Techniek["eis"]): number {
   if (geldt(tafel, "Open protocollen")) return prijs + 1;
-  return prijs - (geldt(tafel, "Publieke certificering") && tafel.familie(speler).sporen.T > drempel ? 1 : 0);
+  return prijs - (geldt(tafel, "Publieke certificering") && SPOREN.some((sp) => eis[sp] !== undefined && tafel.familie(speler).sporen[sp] > eis[sp]) ? 1 : 0);
 }
 
 export function wetNaTechniek(tafel: Tafel, speler: string): void {
-  const uitvinder = geldt(tafel, "Patentrechten") ? alleen(tafel, "T", 1) : null;
+  const uitvinder = geldt(tafel, "Patentrechten") ? uiterste(tafel, "T", 1) : null;
   if (uitvinder && uitvinder !== speler) betaalWet(tafel, speler, 1, uitvinder, "Patentrechten");
 }
 
@@ -326,7 +323,7 @@ export const WETSTAPPEN: { [D in Wetstap]: Afhandeling<StapVan<D>> } = {
   },
   stemuitslag: {
     voer(tafel, { stemmen, minder }) {
-      const { kaart, door } = inStemming(tafel);
+      const { kaart } = inStemming(tafel);
       const { beurtvolgorde } = tafel.staat;
       // Een variant zonder stemmen kan door haar stembonus winnen (§19).
       const totaal = VARIANTEN.map((variant) =>
@@ -334,7 +331,7 @@ export const WETSTAPPEN: { [D in Wetstap]: Afhandeling<StapVan<D>> } = {
       );
       tafel.meld("wet", `Stemkracht met de bonus op de kaart: ${VARIANTEN.map((v) => `${kaart.varianten[v].naam} ${totaal[v]}`).join(", ")}`);
       const opties = VARIANTEN.filter((v) => totaal[v] === Math.max(...totaal)).map((variant) => ({ variant }));
-      return { speler: door, tekst: "Gelijke stand. Welke variant wordt aangenomen?", opties };
+      return { speler: voorrang(tafel)[0]!, tekst: "Gelijke stand. Welke variant wordt aangenomen?", opties };
     },
     antwoord(tafel, { stemmen }, keuze) {
       const s = tafel.staat;
@@ -350,9 +347,8 @@ export const WETSTAPPEN: { [D in Wetstap]: Afhandeling<StapVan<D>> } = {
       verplaatsSectoren(tafel);
       const voor = s.beurtvolgorde.filter((id) => stemmen[id]!.variant === variant);
       if (!herstemming) for (const id of voor) geefVp(tafel, id, VP.voor, `voor een stem op ${naam}`);
-      const hoogste = Math.max(...voor.map((id) => kracht(tafel, id, stemmen[id]!)));
-      const grootste = voor.filter((id) => kracht(tafel, id, stemmen[id]!) === hoogste);
-      if (grootste.length === 1) geefVp(tafel, grootste[0]!, VP.grootste, "voor de grootste steun");
+      const grootste = voor.length > 0 ? eerste(voorrang(tafel).filter((id) => voor.includes(id)), (id) => kracht(tafel, id, stemmen[id]!)) : null;
+      if (grootste) geefVp(tafel, grootste, VP.grootste, "voor de grootste steun");
       s.wetten.stemming = null;
     },
   },
@@ -368,9 +364,11 @@ export const WETSTAPPEN: { [D in Wetstap]: Afhandeling<StapVan<D>> } = {
   dividend: {
     voer(tafel) {
       const s = tafel.staat;
-      if (!geldt(tafel, "Burgerdividend") || s.pot < s.beurtvolgorde.length) return;
-      s.pot -= s.beurtvolgorde.length;
-      for (const id of s.beurtvolgorde) krijg(tafel, id, "geld", 1, "Burgerdividend");
+      if (!geldt(tafel, "Burgerdividend")) return;
+      for (const id of s.beurtvolgorde.slice(0, s.pot)) {
+        s.pot -= 1;
+        krijg(tafel, id, "geld", 1, "Burgerdividend");
+      }
     },
   },
   /** De Volksraadpleging (Bijlage B). */
