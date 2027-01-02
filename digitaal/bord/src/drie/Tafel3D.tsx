@@ -92,6 +92,9 @@ export function Tafel3D({ scherm, schuif, vloot, kiesVloot, venster, kijkhoek }:
   const kan = kanHier(zetten);
   const vraag = spel.bedekt || spel.automaat ? null : zicht.vraag;
   const opties = new Map((vraag?.opties ?? []).flatMap((o) => { const p = plekVan(o); return p ? [[p, o] as const] : []; }));
+  // Gaat de vraag over tegels onderaan, dan staat hij bovenaan, zodat je ze kunt zien en aanklikken.
+  const tegelvraag = (vraag?.soort === "aanschaf") || [...opties.keys()].some((id) => inhoud.tegels.has(id));
+  useLayoutEffect(() => { vak.current!.closest<HTMLElement>(".drie")!.dataset.vraag = tegelvraag ? "boven" : "onder"; }, [tegelvraag]);
   // Waar je nu mee werkt: het onderdeel zelf wit, alles waar je het voor kunt gebruiken groen, de rest donkerder.
   const hier = venster ? zetten.filter((z) => !z.reden && z.zet.soort !== "incentive" && plekken(inhoud, z.zet).includes(venster)) : [];
   const doelen = new Set(hier.flatMap((z) => doelwitten(z.zet)));

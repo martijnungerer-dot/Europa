@@ -44,3 +44,4 @@
 .vlak.dof > .nuprijs, .vlak.dof > .merk { opacity: .3; }
 .drie:has(> .vraag) > .nieuws { top: 10px; bottom: auto; }
 body:has(.driebord) #root { min-width: 1000px; min-height: 620px; }
+.drie.op-0[data-vraag="boven"] > .vraag { top: 6px; bottom: auto; } .drie.op-0[data-vraag="boven"]:has(> .vraag) > .nieuws { top: auto; bottom: 92px; }
