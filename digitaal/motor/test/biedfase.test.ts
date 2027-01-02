@@ -107,7 +107,7 @@ test("zicht: geen zaad, toeval of volgorde van stapels", () => {
   const zicht = motor.zicht(begin(), HALDEN) as unknown as Record<string, unknown>;
   for (const veld of ["zaad", "toeval", "stappen"]) assert.ok(!(veld in zicht), veld);
   assert.equal(zicht.ontwikkelstapel, 50);
-  assert.deepEqual(zicht.eventdecks, { "Fase I": 7, "Fase II": 12, "Fase III": 10, Corporatie: 4 });
+  assert.deepEqual(zicht.eventdecks, { Gebeurtenissen: 29, Corporatie: 4 });
   assert.equal(zicht.missiestapel, 7);
 });
 

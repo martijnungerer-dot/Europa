@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { HANDLIMIET, TOP } from "../../motor/src/tafel.ts";
 import { achter, huisbeeld } from "./beelden.ts";
 import { CATEGORIE, HUIS, inhoud, rijen, SPOORKLEUR, TEKENS } from "./spel.ts";
@@ -67,11 +67,12 @@ export function Sporen({ id }: { id: string }) {
 
 /** Beëindigen en ongedaan maken staan op beide schermen rechtsonder. */
 export function Beurtknoppen() {
-  const { spel, volgende, terug } = useBlad();
+  const { spel, volgende, terug, drie } = useBlad();
+  const ligt = drie?.hand ?? null;
   return (
     <div className="beurt" data-onderdeel="SCHERM-beurtknoppen">
-      <button className="goud" disabled={!spel.kanVolgende} onClick={volgende} title={spel.staat.vraag ? "Volgende" : "Beurt beëindigen"} aria-label={spel.staat.vraag ? "Volgende" : "Beurt beëindigen"}><i className="sym" aria-hidden>▶</i><span className="woord">{spel.staat.vraag ? "Volgende" : "Beurt beëindigen"}</span></button>
-      <button className="stil" disabled={!spel.kanTerug} onClick={terug} title="Ongedaan maken" aria-label="Ongedaan maken"><i className="sym" aria-hidden>↶</i><span className="woord"> Ongedaan maken</span></button>
+      <button className="goud" disabled={!spel.kanVolgende || ligt?.moet === true} onClick={volgende} title={spel.staat.vraag ? "Volgende" : "Beurt beëindigen"} aria-label={spel.staat.vraag ? "Volgende" : "Beurt beëindigen"}><i className="sym" aria-hidden>▶</i><span className="woord">{spel.staat.vraag ? "Volgende" : "Beurt beëindigen"}</span></button>
+      <button className="stil" disabled={!spel.kanTerug && !ligt} onClick={terug} title="Ongedaan maken" aria-label="Ongedaan maken"><i className="sym" aria-hidden>↶</i><span className="woord"> Ongedaan maken</span></button>
     </div>
   );
 }
@@ -126,7 +127,7 @@ export function enginekaarten(_id: string, f: { techniek: string[]; fiches: (str
 export const INKLAPBAAR = true;
 
 /** De smalle regel onderaan als je familiebord dicht is: wie je bent, en de knoppen die altijd in beeld moeten zijn. */
-export function Smallebalk() {
+export function Smallebalk({ voorraad }: { voorraad?: ReactNode }) {
   const { spel, zicht, zetBalk, zetten } = useBlad();
   const id = spel.kijker;
   const f = zicht.families[id]!;
@@ -138,13 +139,14 @@ export function Smallebalk() {
       <button data-onderdeel="SCHERM-huisbalk" className={hier ? "balkopen kan" : "balkopen"} onClick={() => zetBalk("vast")} title={hier ? "Je familiebord openen: daar kun je nu iets doen" : "Je familiebord openen"}>
         <i className="zegel"><Icoon naam={HUIS[id]!.symbool} maat={13} /></i><b>{huis(inhoud, id)}</b><Nat id={id} /><span>{f.invloedskaarten.filter((x) => x !== null).length} kaarten in de hand</span><em>familiebord openen ▴</em>
       </button>
+      {voorraad && <span className="voorraadwrap" onClick={(e) => e.stopPropagation()}>{voorraad}</span>}
       <span className="knopwrap" onClick={(e) => e.stopPropagation()}><Beurtknoppen /></span>
     </footer>
   );
 }
 
 export function Huisbalk() {
-  const { spel, zicht, zetten, open, balk, zetBalk } = useBlad();
+  const { spel, zicht, zetten, open, balk, zetBalk, drie } = useBlad();
   const id = spel.kijker;
   const f = zicht.families[id]!;
   const kan = kanHier(zetten);
@@ -187,9 +189,10 @@ export function Huisbalk() {
         <div className="hand">
           {hand.map(({ id: kaart, ligtKlaar }, i) => {
             const { bord, grid } = inhoud.invloedskaarten.get(kaart)!;
+            const art = drie?.kaartart(kaart);
             return (
-              <button key={i} data-onderdeel={kaart} className={speelbaar.has(kaart) ? "kan" : ""} style={{ left: `min(${i * 122}px, calc((100% - 116px) * ${i / Math.max(1, hand.length - 1)}))`, zIndex: i }} onClick={() => open(kaart)} title={`Invloedskaart: ${invloedskaartnaam(inhoud, kaart)}`}>
-                <b><Icoon naam="invloed" maat={11} /> {ligtKlaar ? "Ligt klaar" : middeltekst(inhoud, kaart)}</b><span /><small>{inhoud.invloedseffecten.get(bord)!.naam}</small><small>{inhoud.invloedseffecten.get(grid)!.naam}</small>
+              <button key={i} data-onderdeel={kaart} className={`${speelbaar.has(kaart) ? "kan" : ""} ${art ? "metart" : ""} ${ligtKlaar ? "ligtklaar" : ""}`} style={{ left: `min(${i * 122}px, calc((100% - 116px) * ${i / Math.max(1, hand.length - 1)}))`, zIndex: i }} onClick={() => open(kaart)} title={`Invloedskaart: ${invloedskaartnaam(inhoud, kaart)}${ligtKlaar ? ", ligt klaar" : ""}`}>
+                {art ? <img src={art} alt="" draggable={false} /> : <><b><Icoon naam="invloed" maat={11} /> {ligtKlaar ? "Ligt klaar" : middeltekst(inhoud, kaart)}</b><span /><small>{inhoud.invloedseffecten.get(bord)!.naam}</small><small>{inhoud.invloedseffecten.get(grid)!.naam}</small></>}
               </button>
             );
           })}

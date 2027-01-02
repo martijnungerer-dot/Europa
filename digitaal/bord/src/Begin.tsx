@@ -3,10 +3,12 @@ import { HUIS, inhoud, rijen } from "./spel.ts";
 import { Icoon, kleur } from "./Deel.tsx";
 
 export const NOG_NIET = [
-  "Deep Space heeft nog de eerste opmaak, en de hemellichamen hebben daar nog geen beeld",
+  "Op het gewone bord heeft Deep Space nog de eerste opmaak, zonder beeld van de hemellichamen",
 ];
 
-export function Begin({ start, verder }: { start(families: string[], afdekken: boolean, zelf: string | null): void; verder: (() => void) | null }) {
+export interface Beginkeuze { start(families: string[], afdekken: boolean, zelf: string | null): void; verder: (() => void) | null }
+
+export function Begin({ start, verder }: Beginkeuze) {
   const [gekozen, kies] = useState(["FB-02", "FB-01", "FB-03"]);
   const [afdekken, dek] = useState(false);
   const [alleen, zetAlleen] = useState<string | null>(null);

@@ -20,6 +20,7 @@ import { Eenmalig, enginekaarten, Middelen, Sporen, Stapel } from "./Huisbalk.ts
 import { Schipvenster } from "./Generatieschip.tsx";
 import { Factieoverzicht, Infraoverzicht, voorwaarde } from "./Kolonie.tsx";
 import { Bonussen } from "./Ruimte.tsx";
+import { Werfknoppen } from "./drie/Werf.tsx";
 import { actienaam, CONVERSIE, doelplek, factienaam, fichenaam, huis, kaartactie, levering, middeltekst, openIncentive, plaatsnaam, plekken, potverwachting, schipkort, tegelnaam, vlootnaam, waartekst, WERKPLAATS, zettekst } from "./teksten.ts";
 
 type Kaartzet = Extract<Zet, { soort: "invloedskaart" }>;
@@ -167,7 +168,7 @@ function Havenhandel({ vak }: { vak: number }) {
 type Incentivezet = Extract<Zet, { soort: "incentive" }>;
 
 /** Je kiest eerst wie er mee mag doen, minstens 2 andere families, en dan wat je vraagt (§14). */
-function Incentives({ zetten }: { zetten: MogelijkeZet[] }) {
+export function Incentives({ zetten }: { zetten: MogelijkeZet[] }) {
   const { zicht } = useBlad();
   const alles = (zetten[0]!.zet as Incentivezet).deelnemers;
   const [weg, zetWeg] = useState<string[]>([]);
@@ -222,6 +223,7 @@ function Invloedskaart({ id }: { id: string }) {
 
 /** Alle zetten die bij dit onderdeel horen: wat mag, wat niet mag met de reden, en Incentives apart. */
 export function Acties({ zetten }: { zetten: MogelijkeZet[] }) {
+  const { drie } = useBlad();
   const werf = zetten.filter((z) => z.zet.soort === "scheepswerf");
   const incentives = zetten.filter((z) => z.zet.soort === "incentive");
   // Vertrekken met een deel van de vloot kies je op het grid; hier zou elke combinatie een eigen regel zijn.
@@ -235,7 +237,7 @@ export function Acties({ zetten }: { zetten: MogelijkeZet[] }) {
     <div className="acties">
       {mag.map((z, i) => <Zetknop key={`m${i}`} mogelijk={z} />)}
       {nee.map((z, i) => <Zetknop key={`n${i}`} mogelijk={z} />)}
-      {[...Map.groupBy(werf, (z) => (z.zet as Werfzet).werkplaats ?? "")].map(([waar, lijst]) => <Scheepswerf key={waar} zetten={lijst} waar={waar && ` in de ${WERKPLAATS[waar].naam}`} />)}
+      {[...Map.groupBy(werf, (z) => (z.zet as Werfzet).werkplaats ?? "")].map(([waar, lijst]) => drie ? <Werfknoppen key={waar} waar={waar} reden={lijst.every((z) => z.reden) ? lijst[0]!.reden : null} /> : <Scheepswerf key={waar} zetten={lijst} waar={waar && ` in de ${WERKPLAATS[waar].naam}`} />)}
       {havens.map((vak) => <Havenhandel key={vak} vak={vak} />)}
       {incentives.length > 0 && (
         <details>
@@ -322,7 +324,8 @@ export function Venster({ sleutel, sluit }: { sleutel: string; sluit(): void }) 
           {zicht.incentives.filter((i) => doelplek(i.doel) === sleutel || sleutel === `familie:${i.eigenaar}`).map((i) => <Regel key={i.id} kop={`Incentive van ${huis(inhoud, i.eigenaar)}:`}>{openIncentive(inhoud, zicht, i)}</Regel>)}
           {afgeluisterd?.factie === sleutel && <Regel kop="Onderschept:">{huis(inhoud, afgeluisterd.familie)} {afgeluisterd.munten.length > 0 ? `had hier gesloten liggen: ${afgeluisterd.munten.join(" + ")}` : "had hier geen gesloten bod"}</Regel>}
           {spel.actief && zicht.families[spel.kijker]!.ingezien.filter((x) => x.factie === sleutel).map((x, i) => <Regel key={i} kop="Afgeluisterd, gesloten:">{gesloten(x.biedingen)}</Regel>)}
-          {sleutel === "alles" ? <Alles /> : <Acties zetten={hier} />}
+          {sleutel.startsWith("incentive:") && <Incentives zetten={hier} />}
+          {sleutel === "alles" ? <Alles /> : !sleutel.startsWith("incentive:") && <Acties zetten={hier} />}
         </div>
       </div>
     </div>
@@ -501,6 +504,10 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
       return { titel: "Tijdlijn", tint: "#8a651a", inhoud: null };
     case "pot":
       return { titel: `De pot: ${noemPotdeel({ geld: zicht.pot, materialen: zicht.potMaterialen })}`, tint: "#a87a22", inhoud: <><Potverwachting /><p className="zacht">Het geld betaalt het onderhoud. Een nieuwe tegel kost de pot 2 geld en 1 materiaal per level. Je kunt ook met de pot ruilen.</p><Ruilhulp /></> };
+    case "incentive": {
+      const plek = sleutel.slice(10);
+      return { titel: "Incentive plaatsen", tint: "#b03a7a", inhoud: null, eigen: ({ zet, reden }) => !reden && zet.soort === "incentive" && doelplek(zet.doel) === plek };
+    }
     case "facties":
       return { titel: "De vijf facties", tint: "#6d4fa3", inhoud: <Factieoverzicht />, eigen: (z) => plekken(inhoud, z.zet).some((p) => p in FACTIE) };
     case "infra":
