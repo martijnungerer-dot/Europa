@@ -96,6 +96,12 @@ function Bord({ spel, stop, weergave }: { spel: Verloop; stop(): void; weergave?
   // Op de 3D-tafel staan kaarten groot vast, met hooguit drie naast elkaar; al het andere opent in een venster.
   const [vast, zetVast] = useState<string[]>([]);
   const [hand, pak] = useState<Hand | null>(null);
+  const [wachtend, laatWachten] = useState<Hand["werf"] | null>(null);
+  /** Pak je iets anders terwijl er een gekocht schip ligt, dan blijft dat schip klaarliggen. */
+  const neem = (nieuw: Hand | null) => {
+    laatWachten(nieuw && !nieuw.werf ? hand?.werf ?? wachtend : null);
+    pak(nieuw);
+  };
   const [zweef, zetZweef] = useState<Zet[] | null>(null);
   const [kaartpaneel, zetKaartpaneel] = useState<Drieblad["paneel"]>(null);
   const laatste = useRef(0);
@@ -137,7 +143,7 @@ function Bord({ spel, stop, weergave }: { spel: Verloop; stop(): void; weergave?
   }, [ruimtevraag]);
   // Een nieuwe vraag of een andere familie: wat groot stond, maakt plaats.
   const moment = `${spel.kijker}|${staat.vraag ? `${staat.vraag.speler}${staat.vraag.soort}${staat.vraag.tekst}` : ""}`;
-  useEffect(() => { zetVast([]); pak(null); zetZweef(null); }, [moment]);
+  useEffect(() => { zetVast([]); pak(null); laatWachten(null); zetZweef(null); }, [moment]);
   useEffect(() => {
     const toets = (e: KeyboardEvent) => {
       if (e.target instanceof Element && e.target.closest("input, textarea")) return;
@@ -252,10 +258,10 @@ function Bord({ spel, stop, weergave }: { spel: Verloop; stop(): void; weergave?
     antwoord: (keuze) => voer(() => spel.kies({ soort: "antwoord", speler: staat.vraag!.speler, keuze })),
     open,
     volgende: () => voer(() => { spel.volgende(); zetVast([]); }),
-    terug: () => (hand ? pak(null) : voer(() => spel.terug())),
+    terug: () => (hand ? neem(null) : voer(() => spel.terug())),
     balk,
     zetBalk,
-    ...(weergave && { drie: { vast, zetVast, hand, pak, zweef, zetZweef, paneel: kaartpaneel, zetPaneel: zetKaartpaneel, zeg: toonMelding, kaartart: (id: string) => weergave.kaartart(blad, id), laatste } }),
+    ...(weergave && { drie: { vast, zetVast, hand, pak: neem, wacht: wachtend, laatWachten, zweef, zetZweef, paneel: kaartpaneel, zetPaneel: zetKaartpaneel, zeg: toonMelding, kaartart: (id: string) => weergave.kaartart(blad, id), laatste } }),
   };
   const fasenaam = { voorbereiding: "Voorbereiding", biedfase: "Biedfase", statusfase: "Statusfase", einde: "Einde" }[staat.fase];
   const wie = spel.actief && huis(inhoud, spel.actief);
@@ -435,7 +441,7 @@ function Hulp({ alles, stop, opTafel }: { alles(): void; stop(): void; opTafel: 
           <h4>De muis</h4>
           <p>Zweef over een kaart en hij komt omhoog. Houd je muis stil op een kader en je ziet alles wat erin ligt. Links klikken zet een kaart groot vast, hooguit drie naast elkaar. Rechts klikken haalt weg of legt terug. Met het muiswiel schuif je langs de tafel.</p>
           <p>De vakjes op een grote kaart zijn de knoppen. Zweef erover en op het bord wordt groen waar ze voor zijn. Eén klik doet de actie, een dubbelklik bevestigt hem meteen.</p>
-          <p>Pionnen, technologiefiches en Incentives pak je onderaan. Een gekocht schip ligt rechts klaar: klik erop, en daarna op een groene plek.</p>
+          <p>Pionnen, technologiefiches en Incentives pak je onderaan. Wat op het grid moet, licht op: rechts bij de kolonie, en onder de Dokring als je op het grid bent. Klik erop, en daarna op een groene plek.</p>
         </>
       )}
       <h4>Je beurt</h4>

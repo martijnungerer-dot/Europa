@@ -12,9 +12,11 @@ export type Werfkeus = "2-1" | "1-2" | "2-2" | "werk" | "terug";
 const zelfde = (a: readonly string[], b: readonly string[]) => [...a].sort().join() === [...b].sort().join();
 const vormVan = (type: string) => { const [a, v] = type.split("-").map(Number); return { t: scheepsvorm(a!, v!) }; };
 
+const magWerf = (zetten: MogelijkeZet[], waar: string) => zetten.flatMap(({ zet, reden }) => (zet.soort === "scheepswerf" && !reden && (zet.werkplaats ?? "") === waar ? [zet] : []));
 /** Wat er in je hand komt als je hier op de werf nog een schip (of verdedigingswerk) bij neemt; null als dat niet kan. */
-export function werfstap({ zetten, drie, spel, zicht, doe }: Tafelblad, waar: string, wat: Werfkeus): Hand | null {
-  const mag = zetten.flatMap(({ zet, reden }) => (zet.soort === "scheepswerf" && !reden && (zet.werkplaats ?? "") === waar ? [zet] : []));
+export function werfstap(blad: Tafelblad, waar: string, wat: Werfkeus): Hand | null {
+  const { zetten, drie } = blad;
+  const mag = magWerf(zetten, waar);
   const nu = drie!.hand?.werf?.waar === waar ? drie!.hand.werf : { waar, koop: [], terug: [], werken: 0 };
   let straks = { ...nu };
   if (wat === "werk") straks.werken += 1;
@@ -24,7 +26,13 @@ export function werfstap({ zetten, drie, spel, zicht, doe }: Tafelblad, waar: st
     if (!verder) return null;
     straks = { ...nu, terug: verder.terug };
   }
+  return werfhand(blad, straks);
+}
+
+/** Een aankoop op de werf als iets om neer te leggen: waar hij heen kan, en wat er dan gebeurt. */
+export function werfhand({ zetten, spel, zicht, doe }: Tafelblad, straks: NonNullable<Hand["werf"]>): Hand | null {
   const { koop, terug, werken } = straks;
+  const mag = magWerf(zetten, straks.waar);
   const tafel = new Tafel(spel.staat, inhoud);
   const leeg = koop.length + terug.length === 0;
   const kan: Werfzet[] = leeg

@@ -520,7 +520,7 @@ export class Toneel {
 }
 
 /** Het gridbord zelf, in mm (voor de schaal). */
-export const GRIDBORD = { b: 392, h: 424 };
+export const GRIDBORD = { b: 392, h: 476 };
 
 /** De ruimte om de tafel heen: het tafelblad, sterren en Jupiter. */
 function omgeving(): T.Object3D[] {
