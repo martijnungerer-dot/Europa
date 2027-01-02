@@ -2,6 +2,12 @@
 
 Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovenaan. Voorstellen die nog niet zijn bevestigd staan onder "Openstaande voorstellen".
 
+## 2027-01-02
+
+- **Het I-spoor groeit vooral via facties en missies (TESTBASELINE).** Van de tegels geeft alleen het Mediastation nog een stap Invloed. Het Diplomatiek Kantoor geeft 1 Geld, de Inlichtingendienst 1 Deep Space en 1 Tech, het Hooggerechtshof 2 Geld en 1 Tech, het Commandocentrum 3 Deep Space en 1 Geld, Het Conglomeraat 3 Geld en 1 Deep Space. Het Rekruteringscentrum en de Getijdencentrale laten je kiezen uit Tech, Deep Space en Geld; de Academie geeft op elk van die drie 1 stap. Het Onderhoudscorps mag nog wel Invloed geven. Het idee is van Martijn via chat (1-1-2027), de verdeling een voorstel van Claude, gekozen door Martijn op de keuzepagina. Verwerkt in §9, Bijlage A, `data/infrastructuur.csv`, `data/tegelteksten.csv`, de tegelbeelden en de regelmotor.
+- **Wie het Technisch Gilde wint, krijgt ook een stap Invloed (TESTBASELINE).** Direct wordt 1 technologieontwikkeling, 1 invloedontwikkeling en 1 invloedskaart. Gekozen door Martijn op de keuzepagina: "naar mijn idee is het technische gilde gewoon nog niet zo sterk dus kan de extra bonus geen kwaad". Verwerkt in §7 en de regelmotor.
+- **Materialen komen vooral uit Deep Space (TESTBASELINE).** Publieke Werken geeft 1 materiaal in plaats van 3; de 1 VP en het lagere onderhoud blijven. Elke bonus met materialen op een hemellichaam geeft er 1 meer (veertien kaarten). De acht invloedskaarten met 2 materialen geven er 1. Ontwikkelingskaarten veranderen niet. Het idee is van Martijn via chat (1-1-2027), de bedragen zijn een voorstel van Claude, gekozen door Martijn op de keuzepagina. Verwerkt in §9, §11, §14, §15, `data/hemellichamen.csv`, `data/invloedskaarten.csv` en de regelmotor.
+
 ## 2027-01-01
 
 - **Op de populatietegels staat "Voor de kolonie" en "Voor de familie".** Was "Voor iedereen" en "Voor jou". Elke tegel is gemeengoed; "de familie" is de familie die de populatie inzet. Geldt voor het Pompstation, het Diepteboorstation, het Onderhoudscorps, het Rekruteringscentrum, de Kelpkoepel en De Grote Sluis. Besluit van Martijn via chat (1-1-2027). Verwerkt in §9, `data/tegelteksten.csv`, de tegelbeelden en het bord. De regel zelf verandert niet.

@@ -267,7 +267,7 @@ GEWIJZIGD (28-12-2026), Martijn via de keuzepagina — TESTBASELINE. *Eerder gol
 - **Aflegstapel.** Een gespeelde kaart gaat open op de aflegstapel. Is de trekstapel leeg, dan schud je de aflegstapel tot nieuwe trekstapel. Een kaart die op het bord blijft liggen, gaat naar de aflegstapel zodra hij daar verdwijnt.
 
 - **Twee keer dezelfde kaart.** Een kaart met dezelfde naam werkt maar één keer op dezelfde aankoop of in dezelfde gevechtsronde. Verschillende kaarten mag je altijd rijgen. Bij twee kortingen op één aankoop kies je zelf de volgorde.
-- **Middelen** (3 geld, 1 invloed of 2 materialen) neem je in je eigen beurt.
+- **Middelen** (3 geld, 1 invloed of 1 materiaal) neem je in je eigen beurt. GEWIJZIGD (2-1-2027, Martijn via de keuzepagina), was 2 materialen.
 - **Meer families tegelijk.** Willen in de statusfase meer families op hetzelfde moment een kaart spelen, dan gaat het om en om in beurtvolgorde, tot iedereen past (uitwerking van Claude, naar het voorbeeld van het gevecht).
 
 **De kaarten**

@@ -24,7 +24,7 @@ export function PubliekeWerken() {
       data-onderdeel="publieke-werken"
       className={`werken ${kan.has("publieke-werken") ? "kan" : ""}`}
       onClick={() => open("publieke-werken")}
-      title={`Publieke Werken: betaal ${W.P} P en je hoofdactie. Je krijgt ${W.vp} VP en ${W.materialen} materialen, en het onderhoud daalt ${W.onderhoud} geld.`}
+      title={`Publieke Werken: betaal ${W.P} P en je hoofdactie. Je krijgt ${W.vp} VP en ${W.materialen} materiaal, en het onderhoud daalt ${W.onderhoud} geld.`}
     >
       <span className="art" style={achter("publieke-werken")} /><span className="sluier" />
       <small>Publieke Werken</small>

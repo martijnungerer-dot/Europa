@@ -51,7 +51,7 @@ test("§7 Versnelde Bouw: koop een tegel volgens de gewone regels en gebruik hem
   const zet = (tegel: string): Zet => ({ soort: "versnelde-bouw", speler: ORSINI, tegel });
   assert.match(reden(s, zet("IN-academie-l3"))!, /T ≥ 6/);
   const na = doe(s, zet(KANTOOR));
-  assert.deepEqual([50 - f(na).geld, 9 - f(na).materialen, f(na).extraAanschaf, f(na).sporen.I, na.vraag!.soort], [2, 1, -1, 1, "tegelgebruik"]);
+  assert.deepEqual([50 - f(na).geld, 9 - f(na).materialen, f(na).extraAanschaf, f(na).sporen.G, na.vraag!.soort], [2, 1, -1, 1, "tegelgebruik"]);
   assert.deepEqual(na.tegels.find((t) => t.id === KANTOOR), { id: KANTOOR, actief: true, koper: ORSINI });
   assert.equal(motor.zetten(met([])).some((z) => z.zet.soort === "versnelde-bouw"), false);
 });
