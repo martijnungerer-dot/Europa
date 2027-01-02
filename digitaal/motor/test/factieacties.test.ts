@@ -161,8 +161,8 @@ test("§7 Herstructurering: kopen op de tegel en activeren met geld schuift 2 ge
     s.beurt!.hoofdacties = 1;
     return f(s).geld - f(doe(s, zet)).geld;
   };
-  const s = metHof((x) => (Object.assign(f(x), { geld: 60 }), (f(x).sporen.G = 1)));
-  assert.equal(kost(structuredClone(s), koop), 20);
+  const s = metHof((x) => (Object.assign(f(x), { geld: 60 }), (f(x).sporen.G = 0)));
+  assert.equal(kost(structuredClone(s), koop), 20, "de enginekaart vraagt alleen I 5");
   const laag = doe(s, verplaats(HOF, 2));
   assert.equal(kost(structuredClone(laag), koop), 18);
   assert.equal(new Tafel(s, inhoud).actieveLevels() - new Tafel(laag, inhoud).actieveLevels(), 1);
