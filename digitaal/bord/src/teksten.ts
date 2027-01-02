@@ -149,6 +149,12 @@ export function techniektekst(inhoud: Inhoud, id: string): string {
   return `${TECHNIEKSOORT[t.soort]} L${t.level}: ${t.tekst}`;
 }
 
+/** De naam van een upgrade, technologiefiche of enginekaart, en wat hij doet: "Railgun-sloten" en "+1 aanval ...". */
+export function techniekdelen(tekst: string): [naam: string, effect: string] {
+  const i = tekst.search(/ (?=[+]\d|1×|\d+ geld|Eenmalig|Elke? |Nog |Wint |Beweeg |Personages |Betaal |De onderste )/);
+  return i < 0 ? [tekst, ""] : [tekst.slice(0, i), tekst.slice(i + 1).replace(/ \(.*?\)/g, "")];
+}
+
 /** Een technologiefiche of verdedigingswerk, zonder de soort en het level ervoor. */
 export const fichenaam = (inhoud: Inhoud, id: string) => inhoud.techniek.get(id)!.tekst;
 const fichedoel = (stand: Stand, isFiche: boolean, schip: string | null) => (!isFiche ? "" : schip ? `, op ${schipnaam(stand, schip)}` : ", gesloten op je familiebord");

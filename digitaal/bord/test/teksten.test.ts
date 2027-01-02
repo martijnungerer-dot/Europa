@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Partij, type Staat, type Zet } from "../../motor/src/index.ts";
-import { actienaam, keuzetekst, plekken, potverwachting, versnellerkopers, voorbijeEvents, zettekst } from "../src/teksten.ts";
+import { actienaam, keuzetekst, plekken, potverwachting, techniekdelen, versnellerkopers, voorbijeEvents, zettekst } from "../src/teksten.ts";
 import { dobbel, motor } from "./hulp.ts";
 
 const { inhoud } = motor;
@@ -196,4 +196,12 @@ test("§13 de pot toont het tekort dat eraan komt, en dat is het tekort waarmee 
     }
   }
   assert.ok(vergeleken > 0, "minstens één tekort vergeleken");
+});
+
+test("een upgrade, fiche of enginekaart toont zijn eigen naam, niet die van de tegel", () => {
+  assert.deepEqual(techniekdelen("Railgun-sloten +1 aanval voor elk van je vloten"), ["Railgun-sloten", "+1 aanval voor elk van je vloten"]);
+  for (const { id, tekst, soort } of inhoud.techniek.values()) {
+    const [naam, effect] = techniekdelen(tekst);
+    if (id !== "verdedigingswerk") assert.ok(effect !== "" && naam.length < 30, `${soort}: ${tekst}`);
+  }
 });

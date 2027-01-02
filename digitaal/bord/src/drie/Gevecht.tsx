@@ -10,7 +10,7 @@ import type { Techniek } from "../../../motor/src/techniek.ts";
 import { beeld, zegel } from "../beelden.ts";
 import { Icoon, Teken, useBlad } from "../Deel.tsx";
 import { HUIS, inhoud } from "../spel.ts";
-import { huis, invloedskaartnaam, keuzetekst, plaatsnaam } from "../teksten.ts";
+import { huis, invloedskaartnaam, keuzetekst, plaatsnaam, techniekdelen } from "../teksten.ts";
 import { scheepsvorm } from "./doelwitten.ts";
 import { hemelbeeld, kaartart } from "./Kaart.tsx";
 import { verdeelstand, type Verdeling } from "./schade.ts";
@@ -40,12 +40,6 @@ const BAAT: Partial<Record<Baat["soort"], string>> = { materialen: "materiaal" }
 
 /** Upgrades die in een gevecht tellen. */
 const telt = ({ werking }: Techniek) => werking?.soort === "doorlopend" && (["aanval", "aanvalBijDrie", "negeer", "negeerEersteRonde"] as const).some((w) => werking.geeft[w]);
-/** De naam van een fiche of upgrade staat voorop in de tekst; daarna volgt wat het doet. */
-function deelTekst(tekst: string): [string, string] {
-  const i = tekst.search(/ (?=[+]\d|Eenmalig|Elk |Nog |Wint )/);
-  return i < 0 ? [tekst, ""] : [tekst.slice(0, i), tekst.slice(i + 1).replace(/ \(.*?\)/g, "")];
-}
-
 /** Eén bonus van het hemellichaam, met de tekens van de kaart. */
 function Bonus({ bonus: { tekst, baten, fiche } }: { bonus: Hemellichaam["keuzes"][number] }) {
   if (fiche) return <span title={tekst}>fiche L{fiche}</span>;
@@ -257,7 +251,7 @@ interface Kaartje { id: string; naam: string; tekst: string; beeld: string | und
 /** Alles wat deze kant in het gevecht meebrengt: fiches op de schepen, upgrades die tellen en personages die je kunt omdraaien. */
 function vlootkaartjes(tafel: Tafel, familie: string | null, schepen: Schip[], groep: Map<string, Keuze[]>): Kaartje[] {
   const maak = (t: Techniek, id: string, keuze: string | null): Kaartje => {
-    const [naam, tekst] = deelTekst(t.tekst);
+    const [naam, tekst] = techniekdelen(t.tekst);
     return { id, naam, tekst, beeld: beeld(t.tegel), keuze };
   };
   const fiches = schepen.flatMap((s) => { const t = s.fiche ? inhoud.techniek.get(s.fiche) : undefined; return t ? [maak(t, s.id, s.id)] : []; });
