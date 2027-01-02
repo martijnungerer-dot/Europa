@@ -3,7 +3,7 @@ import { BELONINGEN, weggeefbaar } from "../../motor/src/facties.ts";
 import { laagVan } from "../../motor/src/grid.ts";
 import { GELD_PER_INVLOED, isKlaarlegger } from "../../motor/src/invloedskaarten.ts";
 import type { Conversie, Familie, Gebeurtenis, Handelswaar, Incentive, Incentivedoel, Keuze, Schip, Staat, Tegelgebruik, Tussenstop, Vloot, Werkplaats, Zet } from "../../motor/src/index.ts";
-import type { Inhoud, Potdeel } from "../../motor/src/inhoud.ts";
+import { werkplaatstegel, type Inhoud, type Potdeel } from "../../motor/src/inhoud.ts";
 import { isLaatsteGeneratie, RACEDOEL } from "../../motor/src/tafel.ts";
 import { isWet, WETTEN, wetkaart } from "../../motor/src/wetkaarten.ts";
 
@@ -54,7 +54,7 @@ export function invloedskaartnaam(inhoud: Inhoud, id: string): string {
 }
 export const middeltekst = (inhoud: Inhoud, id: string) => {
   const { soort, aantal } = inhoud.invloedskaarten.get(id)!.middel;
-  return `${aantal} ${soort}`;
+  return `${aantal} ${soort === "materialen" && aantal === 1 ? "materiaal" : soort}`;
 };
 /** Het effect, met het andere effect op de kaart erbij: hetzelfde effect staat soms op meer kaarten. */
 function effectnaam(inhoud: Inhoud, id: string, effect: string): string {
@@ -178,6 +178,7 @@ export const WERKPLAATS: Record<Werkplaats["soort"], { naam: string; kaart: stri
   "vashti-fabriek": { naam: "Vashti Fabriek", kaart: "OK-tycoon-vashti" },
   tinkerwerkplaats: { naam: "Tinkerwerkplaats", kaart: "OK-de-tinkerer" },
 };
+const werkplek = (zet: Tegelgebruik) => (zet.werkplaats ? [werkplaatstegel(zet.werkplaats)] : []);
 const inWerkplaats = (zet: Tegelgebruik, ervoor = " ") => (zet.werkplaats === "tinkerwerkplaats" ? `${ervoor}in de Tinkerwerkplaats` : "");
 
 /** De versnellers van een missie op het bord. */
@@ -208,7 +209,11 @@ export function zettekst(inhoud: Inhoud, stand: Stand, zet: Zet): string {
       return `Koop versneller ${v.naam}: ${v.effecttekst}`;
     }
     case "publieke-werken":
-      return `Publieke Werken: ${W.P} P voor ${W.vp} VP, ${W.materialen} materialen en ${W.onderhoud} geld minder onderhoud`;
+      return `Publieke Werken: ${W.P} P voor ${W.vp} VP, ${W.materialen} materiaal en ${W.onderhoud} geld minder onderhoud`;
+    case "schipdeel": {
+      const { naam, geld, P, vp } = inhoud.generatieschip.get(zet.deel)!;
+      return `Bouw aan het generatieschip: ${naam} voor ${[geld && `${geld} geld`, P && `${P} P`].filter(Boolean).join(" en ")}, ${vp} VP`;
+    }
     case "herstemming":
       return `Laat de tafel opnieuw stemmen over ${wetkaart(zet.wet).naam}, met je familiebord`;
     case "arbeid":
@@ -353,8 +358,6 @@ function woordkeuze(inhoud: Inhoud, stand: Stand, keuze: string): string {
     inhoud.families.find((f) => f.id === keuze)?.naam ??
     WETTEN.find((w) => w.id === keuze)?.naam;
   if (naam) return naam;
-  const deel = inhoud.generatieschip.get(keuze);
-  if (deel) return deel.naam;
   if (inhoud.invloedskaarten.has(keuze)) return invloedskaartnaam(inhoud, keuze);
   if (inhoud.techniek.has(keuze)) return techniektekst(inhoud, keuze);
   if (stand.vloten.some((v) => v.id === keuze)) return vlootnaam(inhoud, stand, keuze);
@@ -391,6 +394,8 @@ export function plekken(inhoud: Inhoud, zet: Zet): string[] {
       return ["missie"];
     case "publieke-werken":
       return ["publieke-werken"];
+    case "schipdeel":
+      return ["generatieschip"];
     case "herstemming":
       return [`wet:${zet.wet}`, "huis"];
     case "arbeid":
@@ -405,26 +410,27 @@ export function plekken(inhoud: Inhoud, zet: Zet): string[] {
     case "activeer":
       return [`vak:${zet.vak}`];
     case "koeriersdienst":
-      return ["werkplaats:koeriersdienst"];
+      return [werkplaatstegel("koeriersdienst")];
     case "prowess":
       return [zet.kaart];
     case "corporatiekaart":
       return ["tijdlijn"];
-    case "herstel":
     case "p-tegel":
+      return [zet.tegel, ...werkplek(zet)];
+    case "herstel":
     case "gilde-herstel":
     case "versnelde-bouw":
     case "brownout":
     case "herstructurering":
       return [zet.tegel];
     case "koop-techniek":
-      return [inhoud.techniek.get(zet.techniek)!.tegel];
+      return [inhoud.techniek.get(zet.techniek)!.tegel, ...werkplek(zet)];
     case "laad-fiche":
       return ["bezit"];
     case "plaats-werk":
       return [`werk:${zet.schip}`];
     case "scheepswerf":
-      return [zet.werkplaats === "vashti-fabriek" ? "werkplaats:vashti-fabriek" : "IN-scheepswerf-l1"];
+      return zet.werkplaats === "vashti-fabriek" ? werkplek(zet) : ["IN-scheepswerf-l1", ...werkplek(zet)];
     case "beweeg":
       return [`vloot:${zet.vloot}`];
     case "verkenningsmissie":

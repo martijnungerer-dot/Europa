@@ -15,6 +15,7 @@ import { CATEGORIE, FACTIE, HUIS, inhoud, SPOORKLEUR } from "../spel.ts";
 import { factienaam, huis, kortPotdeel, plekken, schipkort, tijdlijnnaam, voorbijeEvents } from "../teksten.ts";
 import { doelwitten, munten, plekVan, scheepsvorm } from "./doelwitten.ts";
 import * as P from "./platen.ts";
+import { isWerkplaats } from "../../../motor/src/inhoud.ts";
 import schipbestand from "./schip.bin?inline";
 import { GRIDBORD, Toneel, VLAK, type Bord, type Gloed, type Plaat, type Stuk } from "./toneel.ts";
 
@@ -268,10 +269,11 @@ function Koloniedeel() {
   // Infrastructuur: kartonnen tegels, lege plekken als uitsparing.
   const tegels = bordtegels(zicht, tafel);
   for (const level of [1, 2, 3, 4]) {
-    const hier = tegels.filter((t) => tafel.tegel(t.id).level === level);
-    hier.forEach(({ id, actief, gebouwd }, i) => {
+    const hier = tegels.filter((t) => tafel.tegel(t.id).level === level && !isWerkplaats(t.id));
+    // Werkplaatsen nemen geen plek in: die liggen in de vrije ruimte naast laag 2.
+    [...hier, ...(level === 1 ? tegels.filter((t) => isWerkplaats(t.id)) : [])].forEach(({ id, actief, gebouwd }, i) => {
       const t = inhoud.tegels.get(id)!;
-      const p = tegelplek(level, i);
+      const p = i < hier.length ? tegelplek(level, i) : tegelplek(2, tegelplekken(5)[1]! + i - hier.length);
       const gast = zicht.opBord.find((q) => q.plek === id);
       const regels = [
         ...(gast ? [inhoud.ontwikkelingskaarten.get(gast.kaart)!.naam] : []),

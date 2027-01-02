@@ -28,8 +28,8 @@ const kijk = async (partij: string, wie: Account): Promise<Zicht> =>
   (await o.als<Zicht & Record<string, unknown>>(wie.id, "select stand, zicht, zetten, kan_terug from public.zichten where partij = $1", [partij]))[0]!;
 const volleStaat = async (partij: string): Promise<Staat> =>
   JSON.parse((await o.beheer.query("select staat from geheim.standen where partij = $1", [partij])).rows[0].staat.json);
-const wieIsAanZet = async (partij: string, wie: Account): Promise<string> =>
-  (await o.als<{ aan_zet: string }>(wie.id, "select aan_zet from public.partijen where id = $1", [partij]))[0]!.aan_zet;
+const wieIsAanZet = async (partij: string, wie: Account): Promise<string | null> =>
+  (await o.als<{ aan_zet: string | null }>(wie.id, "select aan_zet from public.partijen where id = $1", [partij]))[0]!.aan_zet;
 
 test("zonder geldige login kan er niets", async () => {
   const { partij, spelers } = await tafel("login");
@@ -45,7 +45,7 @@ test("alleen wie meespeelt en aan zet is, kan een zet doen", async () => {
   assert.equal((await o.stuur(spelers["FB-01"]!.bewijs, { doe: "begin", partij })).antwoord.stand, 1);
   assert.match((await o.stuur(spelers["FB-01"]!.bewijs, { doe: "begin", partij })).antwoord.fout!, /al begonnen/);
 
-  const nu = await wieIsAanZet(partij, spelers["FB-01"]!);
+  const nu = (await wieIsAanZet(partij, spelers["FB-01"]!))!;
   const ander = FAMILIES.find((f) => f !== nu)!;
   const { zetten } = await kijk(partij, spelers[nu]!);
   const zet = zetten.find((z) => z.reden === null)!.zet;
@@ -68,8 +68,13 @@ test("een hele partij: geheimen blijven geheim, terugnemen werkt en de opslag kl
   const zaad = (await volleStaat(partij)).zaad;
   let zetten = 0;
   let terug = 0;
+  let anoniem = 0;
   for (;;) {
-    const nu = await wieIsAanZet(partij, spelers["FB-01"]!);
+    const echt = await volleStaat(partij);
+    const nu = aanZet(echt);
+    // Bij een anonieme vraag ziet niemand aan de partij op wie er gewacht wordt (§14).
+    if (echt.vraag?.anoniem) anoniem++;
+    assert.equal(await wieIsAanZet(partij, spelers["FB-01"]!), echt.vraag?.anoniem ? null : nu);
     if (!nu) break;
     const mijn = await kijk(partij, spelers[nu]!);
     assert.equal(mijn.stand, stand);
@@ -98,7 +103,7 @@ test("een hele partij: geheimen blijven geheim, terugnemen werkt en de opslag kl
       assert.deepEqual(zicht, JSON.parse(JSON.stringify(motor.zicht(staat, familie))));
     }
   }
-  assert.ok(zetten > 100 && terug > 0, `${zetten} zetten, ${terug} terug`);
+  assert.ok(zetten > 100 && terug > 0 && anoniem > 0, `${zetten} zetten, ${terug} terug, ${anoniem} anoniem`);
   const [{ status }] = (await o.als<{ status: string }>(spelers["FB-02"]!.id, "select status from public.partijen where id = $1", [partij])) as [{ status: string }];
   assert.equal(status, "klaar");
 

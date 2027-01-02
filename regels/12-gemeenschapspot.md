@@ -39,3 +39,5 @@ Ruilen is een open actie, maximaal 1× per biedfase en **maximaal 3 conversies p
 | Materiaal kopen van de pot    | 3 geld → 1 materiaal (1 geld opslag)                                            |
 | Invloed inleveren             | 1 invloed → 2 geld óf 1 materiaal (onder tabelwaarde; de invloed gaat verloren) |
 | Invloed kopen                 | Niet mogelijk — invloed is nergens te koop                                      |
+
+**Te weinig in de pot.** TOEGEVOEGD (2-1-2027, Martijn via de keuzepagina) — Je krijgt wat er nog in de pot zit en betaalt de volle prijs. Doe eerst de conversies waarbij jij geld aan de pot betaalt. Dit geldt ook voor de Marktspeculant.

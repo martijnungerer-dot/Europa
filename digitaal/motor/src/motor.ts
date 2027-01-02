@@ -3,7 +3,7 @@ import { weigerDoorreis } from "./deepspace.ts";
 import { plaatsIncentive, weigerIncentive } from "./incentives.ts";
 import type { Inhoud } from "./inhoud.ts";
 import { zetOp, type Spelopties } from "./opzet.ts";
-import type { Keuze, MogelijkeZet, Staat, Uitkomst, Zet, Zicht } from "./staat.ts";
+import type { Keuze, MogelijkeZet, Staat, Uitkomst, Vraag, Zet, Zicht } from "./staat.ts";
 import { beantwoordVraag, gaVerder } from "./stappen.ts";
 import { Regelfout, Tafel } from "./tafel.ts";
 import { Toeval } from "./toeval.ts";
@@ -76,7 +76,7 @@ export class Motor {
       invloedstapel: invloedstapel.length,
       wetten: { ...wetten, stapel: wetten.stapel.length },
       laagdecks: { "2": laagdecks["2"].length, "3": laagdecks["3"].length },
-      vraag: vraag?.geheim && vraag.speler !== kijker ? { ...vraag, opties: [] } : vraag,
+      vraag: vraagVoor(vraag, kijker),
       families: Object.fromEntries(
         Object.entries(families).map(([id, familie]) => {
           const geheim = id !== kijker && !staat.biedingenOpen;
@@ -102,6 +102,11 @@ export class Motor {
     gaVerder(tafel);
     return { staat: tafel.staat, gebeurtenissen: tafel.gebeurtenissen, onthuld: tafel.onthuld };
   }
+}
+
+function vraagVoor(vraag: Vraag | null, kijker: string): Zicht["vraag"] {
+  if (!vraag?.geheim || vraag.speler === kijker) return vraag;
+  return vraag.anoniem ? { soort: vraag.soort, speler: "", tekst: "Er wordt gewacht op een keuze", opties: [], geheim: true, anoniem: true } : { ...vraag, opties: [] };
 }
 
 function zelfde(a: unknown, b: unknown): boolean {

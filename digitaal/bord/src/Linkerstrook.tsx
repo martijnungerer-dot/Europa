@@ -220,7 +220,7 @@ export function Linkerstrook() {
       )}
 
       {breed ? <Generatieschip /> : (
-        <button data-onderdeel="generatieschip" className="tab tab-schip kader" title="" aria-label="Het generatieschip" {...toon("generatieschip")} onClick={() => { weg(); open("generatieschip"); }}>
+        <button data-onderdeel="generatieschip" className={`tab tab-schip kader ${kan.has("generatieschip") ? "kan" : ""}`} title="" aria-label="Het generatieschip" {...toon("generatieschip")} onClick={() => { weg(); open("generatieschip"); }}>
           <span className="art" style={achter("schip")} />
           <small>{zicht.generatieschip.length}/{inhoud.generatieschip.size}</small>
         </button>

@@ -8,7 +8,8 @@ import { BELONINGEN } from "../../motor/src/facties.ts";
 import { tegelplekken } from "../../motor/src/aanschaf.ts";
 import { CATEGORIE, FACTIE, HUIS, inhoud, SPOORKLEUR } from "./spel.ts";
 import { Icoon, kanHier, Merk, kleur, Kop, useBlad, Pionnen, Teken } from "./Deel.tsx";
-import { factienaam, huis, kortPotdeel, tijdlijnnaam, voorbijeEvents, WERKPLAATS } from "./teksten.ts";
+import { factienaam, huis, kortPotdeel, tijdlijnnaam, voorbijeEvents } from "./teksten.ts";
+import { isWerkplaats } from "../../motor/src/inhoud.ts";
 
 export const tijdlijnplek = (kaart: string) => `${isWet(kaart) ? "wet" : "event"}:${kaart}`;
 const kort = (wie: string) => huis(inhoud, wie).replace("Huis ", "");
@@ -156,7 +157,7 @@ export function Kolonie() {
             {[1, 2, 3, 4].map((level) => {
               const rij = bordtegels(zicht, tafel).filter((t) => tafel.tegel(t.id).level === level);
               const spelers = Object.keys(zicht.families).length;
-              const over = Math.max(0, tegelplekken(5)[level - 1]! - Math.max(rij.length, tegelplekken(spelers)[level - 1]!));
+              const over = Math.max(0, tegelplekken(5)[level - 1]! - Math.max(rij.filter((t) => !isWerkplaats(t.id)).length, tegelplekken(spelers)[level - 1]!));
               return (
                 <div key={level} className={`lijnkader tegelkader laag laag-${level}`} role="button" tabIndex={0} title={`Klik op het kader: alle tegels van level ${level} groot, met wat je er kunt doen`} onClick={() => open(`infra:${level}`)}>
                   <span className="level" title={`Level ${level}`}>{level}</span>
@@ -196,13 +197,12 @@ export function Kolonie() {
   );
 }
 
-/** Personages en werkplaatsen die op het bord liggen, maar niet op een tegel. */
+/** Personages die op het bord liggen, maar niet op een tegel. */
 export function LosOpBord() {
   const { zicht, zetten, open } = useBlad();
   const kan = kanHier(zetten);
   const los = [
     ...zicht.opBord.filter((p) => !inhoud.tegels.has(p.plek)).map((p) => [p.kaart, inhoud.ontwikkelingskaarten.get(p.kaart)!.naam] as const),
-    ...zicht.werkplaatsen.filter((w) => w.soort !== "tinkerwerkplaats").map((w) => [`werkplaats:${w.soort}`, WERKPLAATS[w.soort].naam] as const),
   ];
   if (los.length === 0) return null;
   return <>Op het bord: {los.map(([sleutel, naam], i) => <Fragment key={sleutel}>{i > 0 && " · "}<button data-onderdeel={sleutel} className={kan.has(sleutel) ? "kan" : ""} onClick={() => open(sleutel)}>{naam}</button></Fragment>)}</>;

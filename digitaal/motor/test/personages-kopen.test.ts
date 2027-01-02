@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Staat, Zet } from "../src/staat.ts";
+import { tegelplekken } from "../src/aanschaf.ts";
+import { isWerkplaats } from "../src/inhoud.ts";
 import { antwoord, doe, HALDEN, inhoud, LINDQVIST, motor, naarStatusfase, ORSINI, reden, SARRA, sporen } from "./hulp.ts";
 import { f, koop, tafel } from "./personagehulp.ts";
 
@@ -26,7 +28,9 @@ test("Marktspeculant: tot 3 materialen aan de pot voor 3 geld elk, zonder ruilac
   s = doe(s, zet(2));
   assert.deepEqual([f(s).geld, f(s).materialen, s.pot, f(s).ruilacties], [geld + 6, 7, 14, 0]);
   assert.match(reden(s, zet(2))!, /nog 1/);
-  assert.match(reden({ ...s, pot: 2 }, zet(1))!, /De pot heeft/);
+  const krap = doe({ ...structuredClone(s), pot: 2 }, zet(1));
+  assert.deepEqual([f(krap).geld - f(s).geld, f(krap).materialen, krap.pot], [2, 6, 0], "je krijgt wat er nog in de pot zit");
+  assert.match(reden({ ...s, pot: 0 }, zet(1))!, /De pot is leeg/);
   s = doe(s, zet(1));
   assert.match(reden(s, zet(1))!, /Marktspeculant/);
   assert.match(reden(tafel(), zet(1))!, /Marktspeculant/);
@@ -105,6 +109,58 @@ test("Tycoon Vashti: tweede Scheepswerf, 1 geld korting per aankoop en 1 geld vo
 });
 
 const KANTOOR = "IN-diplomatiek-kantoor-l1";
+const onderhoud = (s: Staat) => {
+  s.pot = 90;
+  return 90 - tot(naarStatusfase(s), (x) => x.vraag!.soort === "aanschaf").pot;
+};
+test("een werkplaats is gewone infrastructuur: level 1, 1 onderhoud, buiten de plekken", () => {
+  const s = koop("OK-koerier-renn");
+  const tegel = s.tegels.at(-1)!;
+  assert.deepEqual(tegel, { id: "WP-koeriersdienst", actief: true, koper: ORSINI });
+  const zonder = structuredClone(s);
+  zonder.tegels.pop();
+  assert.equal(onderhoud(structuredClone(s)) - onderhoud(structuredClone(zonder)), 1);
+  const vrij = (x: Staat) => tegelplekken(4)[0]! - x.tegels.filter((t) => inhoud.tegels.get(t.id)!.level === 1 && !isWerkplaats(t.id)).length;
+  assert.equal(vrij(s), vrij(zonder));
+});
+
+test("een werkplaats kan onderlopen; herstellen kost 3 en dan werkt zij weer", () => {
+  const s = nieuweActie(koop("OK-koerier-renn"));
+  s.tegels.at(-1)!.actief = false;
+  assert.match(reden(s, dienst(ORSINI))!, /ondergelopen/);
+  const na = doe(s, { soort: "herstel", speler: ORSINI, tegel: "WP-koeriersdienst" });
+  assert.deepEqual([f(s).geld - f(na).geld, na.pot - s.pot, reden(na, dienst(ORSINI))], [3, 3, null]);
+  const fabriek = nieuweActie(koop("OK-tycoon-vashti"));
+  fabriek.tegels.at(-1)!.actief = false;
+  assert.match(reden(fabriek, { soort: "scheepswerf", speler: ORSINI, vloot: "nieuw", vak: 0, koop: ["2-1"], terug: [], werkplaats: "vashti-fabriek" })!, /ondergelopen/);
+});
+
+test("een werkplaats krijgt een Incentive zoals elke tegel", () => {
+  for (const [kaart, zet] of [
+    ["OK-koerier-renn", dienst(ORSINI)],
+    ["OK-tycoon-vashti", { soort: "scheepswerf", speler: ORSINI, vloot: "nieuw", vak: 0, koop: ["2-1"], terug: [], werkplaats: "vashti-fabriek" }],
+  ] as [string, Zet][]) {
+    const s = nieuweActie(koop(kaart));
+    const tegel = s.tegels.at(-1)!.id;
+    const doel = { soort: "tegel", actie: "gebruiken", tegel } as const;
+    assert.ok(motor.zetten(aanBeurt(structuredClone(s), HALDEN)).some((z) => z.zet.soort === "incentive" && "tegel" in z.zet.doel! && z.zet.doel.tegel === tegel), kaart);
+    s.incentives = [{ eigenaar: HALDEN, doel, beloning: 3, deelnemers: [ORSINI] } as never];
+    assert.deepEqual(doe(s, zet).incentives, [], kaart);
+  }
+});
+
+test("koopt een ander het personage later, dan neemt die familie de werkplaats over", () => {
+  for (const kaart of ["OK-koerier-renn", "OK-tycoon-vashti", "OK-de-tinkerer"]) {
+    const s = koop(kaart, (x) => {
+      const soort = { "OK-koerier-renn": "koeriersdienst", "OK-tycoon-vashti": "vashti-fabriek", "OK-de-tinkerer": "tinkerwerkplaats" }[kaart]!;
+      x.werkplaatsen = [{ soort, eigenaar: HALDEN, ...(soort === "tinkerwerkplaats" && { tegel: "IN-engineering-bay-l1" }) } as never];
+      x.tegels.push({ id: `WP-${soort}`, actief: false, koper: HALDEN });
+    });
+    assert.equal(s.vraag, null);
+    assert.deepEqual([s.werkplaatsen.map((w) => w.eigenaar), s.tegels.at(-1)!.koper, s.tegels.at(-1)!.actief], [[ORSINI], ORSINI, false], kaart);
+  }
+});
+
 test("De Tinkerer: een werkplaats naast een tegel van level 1 of 2, met een eigen gebruik per biedfase", () => {
   let s = koop("OK-de-tinkerer", (x) => x.tegels.push({ id: KANTOOR, actief: true }, { id: "IN-academie-l3", actief: true }));
   assert.equal(s.vraag!.soort, "tinkerplek");

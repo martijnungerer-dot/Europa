@@ -1,3 +1,4 @@
+import { isWerkplaats } from "./inhoud.ts";
 import { noem } from "./grid.ts";
 import type { Incentivedoel, Zet } from "./staat.ts";
 import type { Tafel } from "./tafel.ts";
@@ -20,7 +21,7 @@ const zelfde = (a: Incentivedoel, b: Incentivedoel) =>
   a.soort === b.soort && Object.entries(a).every(([sleutel, waarde]) => (b as Record<string, unknown>)[sleutel] === waarde);
 
 const heeftGebruik = (tafel: Tafel, tegel: string) =>
-  tafel.tegel(tegel).gebruik !== null || (["upgrade", "fiche", "engine"] as const).some((soort) => tafel.inhoud.techniek.has(`${tegel}:${soort}`));
+  isWerkplaats(tegel) || tafel.tegel(tegel).gebruik !== null || (["upgrade", "fiche", "engine"] as const).some((soort) => tafel.inhoud.techniek.has(`${tegel}:${soort}`));
 
 /** Ligt dit doel nu op het gezamenlijke bord? */
 function opBord(tafel: Tafel, doel: Incentivedoel): boolean {

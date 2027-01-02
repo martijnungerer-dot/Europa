@@ -1,6 +1,6 @@
 import { leesCsv, type Rij } from "./csv.ts";
 import { leesTechniek, LOSSE_FICHES, type Techniek } from "./techniek.ts";
-import { leesBaat, leesOpbrengst, leesVerval, SPOREN, type Baat, type Spoor, type Verval } from "./opbrengst.ts";
+import { leesBaat, leesOpbrengst, leesVerval, type Baat, type Spoor, type Verval } from "./opbrengst.ts";
 
 export type Voorwaarde = Partial<Record<Spoor | "legitimiteit", number>>;
 
@@ -252,6 +252,16 @@ function leesKaart(rij: Rij): Ontwikkelingskaart {
   };
 }
 
+/** Renn, Vashti en de Tinkerer leggen een werkplaats neer: gewone infrastructuur van level 1, buiten de plekken per level (§9, Bijlage C). */
+const WERKPLAATSEN = { koeriersdienst: "Koeriersdienst", "vashti-fabriek": "Vashti Fabriek", tinkerwerkplaats: "Tinkerwerkplaats" };
+export function werkplaatstegel(soort: keyof typeof WERKPLAATSEN): string {
+  return `WP-${soort}`;
+}
+const WERKPLAATSTEGELS = Object.entries(WERKPLAATSEN).map(([soort, naam]): Tegel => ({
+  id: werkplaatstegel(soort as keyof typeof WERKPLAATSEN), naam, level: 1, aanschafGeld: 0, aanschafMaterialen: 0, voorwaarde: {}, activering: null, gebruik: null, tokens: [],
+}));
+export const isWerkplaats = (tegel: string): boolean => WERKPLAATSTEGELS.some((t) => t.id === tegel);
+
 function leesTegel(rij: Rij): Tegel {
   const id = rij.id!;
   const level = Number(rij.level);
@@ -260,8 +270,8 @@ function leesTegel(rij: Rij): Tegel {
   const voorwaarde = leesVoorwaarde(rij.koopvoorwaarde!);
   const tokens = rij.ontw_token
     ? rij.ontw_token.split(" + ").map((deel): Baat => {
-        const [, aantal, naam] = lees(/^(\d+) (Tech|Deep Space|Invloed|Geld|naar keuze)$/, deel, id);
-        if (naam === "naar keuze") return { soort: "keuzetoken", uit: [...SPOREN], aantal: Number(aantal) };
+        const [, aantal, naam] = lees(/^(\d+) (Tech|Deep Space|Invloed|Geld|Tech, Deep Space of Geld naar keuze)$/, deel, id);
+        if (naam!.endsWith("naar keuze")) return { soort: "keuzetoken", uit: ["T", "D", "G"], aantal: Number(aantal) };
         const spoor = ({ Tech: "T", "Deep Space": "D", Invloed: "I", Geld: "G" } as const)[naam as "Tech"];
         return { soort: "token", spoor, aantal: Number(aantal) };
       })
@@ -412,7 +422,7 @@ export function laadInhoud(bestanden: Record<string, string>): Inhoud {
   const chassis = new Map(rijen("missiechassis.csv").map((r) => [r.id!, r]));
   return {
     ontwikkelingskaarten: opId(kaarten),
-    tegels: opId(rijen("infrastructuur.csv").map(leesTegel)),
+    tegels: opId([...rijen("infrastructuur.csv").map(leesTegel), ...WERKPLAATSTEGELS]),
     techniek: opId([
       ...rijen("infrastructuur.csv").flatMap((r) => [
         ...leesTechniek(r.upgrade!, "upgrade", r.id!, Number(r.level)),

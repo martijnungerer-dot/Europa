@@ -1,10 +1,9 @@
-import { bezet, heropener, isDicht, weigerTegel } from "./bordpersonages.ts";
+import { bezet, heropener, isDicht, plaatsVan, weigerTegel } from "./bordpersonages.ts";
 import { hemellagen } from "./hemel.ts";
 import { vervul } from "./incentives.ts";
 import { betaalInvloed, weigerInvloed } from "./invloedskaarten.ts";
 import { tol } from "./bordpersonages.ts";
 import { activeringsprijs, betaalActivering, draaiOm } from "./personages.ts";
-import { SPOREN } from "./opbrengst.ts";
 import { kaartOp, laagVan, MAX_VLOTEN, reach, vlotenVan } from "./grid.ts";
 import { Tafel } from "./tafel.ts";
 import { tegelzetten } from "./biedfase.ts";
@@ -57,7 +56,7 @@ const ACTIES: Record<string, Actie> = {
   },
   "IN-diplomatiek-kantoor-l1": { voer: (tafel, speler) => tafel.geef(speler, [{ soort: "invloedskaarten", aantal: 2 }], "Diplomatiek Kantoor") },
   "IN-inlichtingendienst-l2": { voer: (tafel, speler) => tafel.geef(speler, [{ soort: "invloedskaarten", aantal: 3 }], "Inlichtingendienst") },
-  "IN-academie-l3": { voer: (tafel, speler) => tafel.eerst({ doe: "kies-token", speler, uit: [...SPOREN], aantal: 3, hooguit: 1 }) },
+  "IN-academie-l3": { voer: (tafel, speler) => tafel.geef(speler, (["T", "D", "G"] as const).map((spoor) => ({ soort: "token", spoor, aantal: 1 })), "Academie") },
   [KREDIETKANTOOR]: { voer: (tafel, speler) => tafel.geef(speler, [{ soort: "token", spoor: "G", aantal: 1 }], "Kredietkantoor") },
   "IN-kelpkoepel-l3": {
     voer(tafel, speler) {
@@ -137,7 +136,7 @@ export function gebruikPTegel(tafel: Tafel, speler: string, tegel: string, grati
   const betaald = [...(prijs.P > 0 ? [`${prijs.P} P`] : []), ...(geld > 0 ? [`${geld} geld`] : []), ...(prijs.invloed > 0 ? [`${prijs.invloed} invloed`] : [])].join(" en ");
   tafel.meld("p-tegel", `${tafel.huis(speler)} gebruikt ${tafel.tegel(tegel).naam}${betaald ? ` voor ${betaald}` : ""}`, speler);
   if (betaald) wetNaActivering(tafel, speler, tegel);
-  vervul(tafel, speler, { soort: "tegel", actie: "gebruiken", tegel });
+  vervul(tafel, speler, { soort: "tegel", actie: "gebruiken", tegel: plaatsVan(tafel, tegel) });
   // Eerst betalen, dan pas zien wat de tegel oplevert.
   if (keuze.length > 0) tafel.eerst(...keuze, { doe: "tegelactie", speler, tegel });
   else voerTegelactie(tafel, speler, tegel);

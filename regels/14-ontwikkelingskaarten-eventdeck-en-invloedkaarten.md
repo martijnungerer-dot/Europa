@@ -124,6 +124,7 @@ TOEGEVOEGD (27-12-2026) — TESTBASELINE. Vijf personages bezoeken geen familie,
 - **De Zwarte Kaper** krijgt geen blokjes: zijn piratenschip blijft liggen tot een vloot het verslaat (Bijlage C).
 - **Noor en Livia in ronde 5:** zij tellen pas mee bij de factieresolutie van de volgende generatie, zodat biedingen die al liggen niet veranderen.
 - **Noor:** eerst wordt de rangorde bepaald, met alle kaarteffecten zoals Gezant Mira. Heeft een familie meer dan één 1e plaats, dan kiest zij welke factie zij wint. Bij haar andere 1e plaatsen krijgt zij de beloning van de 2e plaats, en die factie heeft geen winnaar. Voor de andere families verandert er niets.
+  Zij telt dan overal als 2e, ook in het Noodprotocol (§7, 2-1-2027, Martijn via de keuzepagina).
 - **Livia:** haar bod van 6 telt mee in de rangorde. Bij een gelijk bod gaat de familie voor. De beloning van haar plaats wordt niet uitgekeerd; wordt zij eerste, dan heeft de factie geen winnaar. Wie haar neerlegt, hoeft zelf niet op die factie te staan: dit is verval.
 - **Amara:** zij mag op elke actieve tegel liggen, ook op de Scheepswerf. De tegel blijft actief en kost onderhoud, maar niemand kan hem gebruiken: niet activeren, niets kopen en geen schepen terughalen, ook niet via een kaart of factie. Wie het laatste blokje legt, mag de tegel direct gebruiken, ook als hij deze biedfase al gebruikt is. De gewone kosten en voorwaarden blijven gelden. Bij de Scheepswerf kost dat je gridactie; heb je die al gebruikt, dan krijg je niets (GEWIJZIGD 28-12-2026, Martijn via de keuzepagina).
 - **Kaan:** het extra geld geldt per activatie en per aankoop, ook bij een aankoop op de Scheepswerf. Schepen terughalen blijft gratis. Een korting, zoals die van Hoofd Onderhoud, gaat van het hele bedrag af, dus ook van het extra geld; de pot krijgt wat daarvan overblijft (28-12-2026, Martijn via de keuzepagina).
@@ -267,8 +268,10 @@ GEWIJZIGD (28-12-2026), Martijn via de keuzepagina — TESTBASELINE. *Eerder gol
 - **Aflegstapel.** Een gespeelde kaart gaat open op de aflegstapel. Is de trekstapel leeg, dan schud je de aflegstapel tot nieuwe trekstapel. Een kaart die op het bord blijft liggen, gaat naar de aflegstapel zodra hij daar verdwijnt.
 
 - **Twee keer dezelfde kaart.** Een kaart met dezelfde naam werkt maar één keer op dezelfde aankoop of in dezelfde gevechtsronde. Verschillende kaarten mag je altijd rijgen. Bij twee kortingen op één aankoop kies je zelf de volgorde.
-- **Middelen** (3 geld, 1 invloed of 2 materialen) neem je in je eigen beurt.
-- **Meer families tegelijk.** Willen in de statusfase meer families op hetzelfde moment een kaart spelen, dan gaat het om en om in beurtvolgorde, tot iedereen past (uitwerking van Claude, naar het voorbeeld van het gevecht).
+- **Middelen** (3 geld, 1 invloed of 1 materiaal) neem je in je eigen beurt. GEWIJZIGD (2-1-2027, Martijn via de keuzepagina), was 2 materialen.
+- **Meer families tegelijk.** Willen in de statusfase meer families op hetzelfde moment een kaart spelen, dan gaat het om en om in beurtvolgorde, tot iedereen past (uitwerking van Claude, naar het voorbeeld van het gevecht). Gekochte effecten op dat moment doen gewoon mee: Dubbelagent, Livia Castellane en Juridisch Vetorecht. Elk effect werkt meteen (2-1-2027, Martijn via de keuzepagina).
+- **De vraag is anoniem.** In de digitale versie krijgt alleen wie iets kan spelen een vraag. De tafel ziet dat er gewacht wordt, niet op wie en niet waarvoor (2-1-2027, Martijn via de keuzepagina).
+- **Losse kaarten.** Publieke garantie werkt ook bij een versneller: dat is ook bijdragen. De Meteorenstorm raakt alleen vloten, geen verdedigingswerken (bevestigd 2-1-2027, Martijn via de keuzepagina).
 
 **De kaarten**
 
