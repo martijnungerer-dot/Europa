@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import zones from "../../../ontwerp/digitaal-bord/kaartstijl/borden/zones-borden.json" with { type: "json" };
 import { incentivebeloning, incentivevoorraad } from "../../motor/src/incentives.ts";
 import { HANDLIMIET, TOP } from "../../motor/src/tafel.ts";
-import { familiebord, incentivefiche, kaartbeeld, pionbeeld } from "./beelden.ts";
+import { bordbeeld, incentivefiche, kaartbeeld, pionbeeld } from "./beelden.ts";
 import { Icoon, kanHier, kleur, Nat, useBlad } from "./Deel.tsx";
 import { EENMALIG, eigenHand } from "./Huisbalk.tsx";
 import { HUIS, inhoud, rijen, TEKENS } from "./spel.ts";
@@ -67,7 +67,7 @@ export function Familiebord({ id, onClick }: { id: string; onClick?(): void }) {
   const f = useBlad().zicht.families[id]!;
   const naam = huis(inhoud, id);
   return (
-    <div className="fb fb-ander" data-onderdeel={`familie:${id}`} style={{ ...kleur(HUIS[id]!.kleur), backgroundImage: `url(${familiebord(`${id}-tegenstander`)})` }}>
+    <div className="fb fb-ander" data-onderdeel={`familie:${id}`} style={{ ...kleur(HUIS[id]!.kleur), backgroundImage: `url(${bordbeeld(`${id}-tegenstander`)})` }}>
       {onClick && <button className="fb-open" onClick={onClick} aria-label={`Open het familiebord van ${naam}`} />}
       <span className="fb-vp" aria-label={`${f.vp} VP`}><b>{f.vp}</b><small>VP</small></span>
       <span className="fb-nat"><Nat id={id} /></span>
@@ -82,7 +82,7 @@ export function EigenFamiliebord({ id, rechts, knoppen }: { id: string; rechts?:
   const f = blad.zicht.families[id]!;
   const z = (zones as Record<string, Zones>)[id]!;
   return (
-    <div className="fb fb-eigen" style={{ ...kleur(HUIS[id]!.kleur), backgroundImage: `url(${familiebord(id)})` }}>
+    <div className="fb fb-eigen" style={{ ...kleur(HUIS[id]!.kleur), backgroundImage: `url(${bordbeeld(id)})` }}>
       {knoppen}
       <b className="fb-getal fb-vpgetal" style={plek(z.VP!)} aria-label={`${f.vp} VP`}>{f.vp}</b>
       <span className="fb-nat"><Nat id={id} /></span>
@@ -139,5 +139,42 @@ function Kaarten({ id, z }: { id: string; z: Zones }) {
       </section>
       <button className="fb-alles" onClick={() => open("bezit")}>alles bekijken ›</button>
     </>
+  );
+}
+
+const Fiche = ({ wie }: { wie: string }) => <i className="fb-huisfiche" style={kleur(HUIS[wie]!.kleur)}><Icoon naam={HUIS[wie]!.symbool} /></i>;
+
+/** Het generatieschip: een onderdeel dat je nu kunt bouwen licht goud op en is zelf de knop. */
+export function Schipbord() {
+  const { zicht, zetten, doe } = useBlad();
+  const z = (zones as Record<string, Zones>).generatieschip!;
+  return (
+    <div className="fb fb-ander fb-schip" style={{ backgroundImage: `url(${bordbeeld("generatieschip")})` }}>
+      {[...inhoud.generatieschip].map(([id, { naam, spoor, P }]) => {
+        const wie = zicht.generatieschip.find((g) => g.deel === id)?.familie;
+        const bouw = zetten.find((m) => !m.reden && m.zet.soort === "schipdeel" && m.zet.deel === id);
+        return (
+          <div key={id}>
+            <button data-onderdeel={id} className={`fb-deel ${bouw ? "kan" : ""}`} style={plek(z[id]!)} disabled={!bouw} onClick={() => bouw && doe(bouw.zet)} aria-label={`${naam}: ${wie ? `gebouwd door ${huis(inhoud, wie)}` : bouw ? "bouwen" : "nog niet gebouwd"}`}>
+              <i data-symbool={spoor} /><i data-symbool={P > 0 ? "populatie" : "geld"} />
+            </button>
+            {wie && <span className="fb-vak" style={plek(z[`${id}:token`]!)}><Fiche wie={wie} /></span>}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Publieke Werken, zo groot als een tegel. Kun je het nu doen, dan is het onderste vak de knop. */
+export function Werkenbord() {
+  const { zetten, doe } = useBlad();
+  const kan = zetten.find((m) => !m.reden && m.zet.soort === "publieke-werken");
+  return (
+    <div className="fb fb-werken" style={{ backgroundImage: `url(${bordbeeld("publieke-werken")})` }}>
+      <button className={`fb-deel ${kan ? "kan" : ""}`} style={plek((zones as Record<string, Zones>)["publieke-werken"]!.actie!)} disabled={!kan} onClick={() => kan && doe(kan.zet)} aria-label="Publieke Werken doen">
+        <i data-symbool="materiaal" /><i data-symbool="geld" /><i data-symbool="populatie" />
+      </button>
+    </div>
   );
 }

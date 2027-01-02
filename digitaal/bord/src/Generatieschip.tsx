@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { beeld, zegel } from "./beelden.ts";
 import { Icoon, kanHier, useBlad } from "./Deel.tsx";
+import { Schipbord } from "./Familiebord.tsx";
 import { HUIS, inhoud } from "./spel.ts";
 import { huis, SPOORNAAM } from "./teksten.ts";
 
@@ -86,7 +87,8 @@ export function Schipprijs({ deel }: { deel: string }) {
 const Huisfiche = ({ wie }: { wie: string }) => <i className="huisfiche" style={{ background: HUIS[wie]!.kleur }}><Icoon naam={HUIS[wie]!.symbool} maat={15} /></i>;
 
 export function Schipvenster() {
-  const { zicht } = useBlad();
+  const { zicht, drie } = useBlad();
+  if (drie) return <Schipbord />;
   return (
     <>
       <Schip genummerd />

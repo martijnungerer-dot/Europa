@@ -57,6 +57,7 @@ Deze afspraken gelden voor iedereen die aan Europa werkt: Martijn, Claude, ChatG
 - **ID's in `data/` veranderen nooit.** Een kaart mag van naam veranderen; het ID blijft.
 - **Leeswijzer-labels uit v22 blijven in gebruik:** GEWIJZIGD, TESTBASELINE, OPEN, GEPARKEERD.
 - **Het Word-archief in `export/` is nooit leidend.**
+- **Infrastructuur is gemeengoed** (§9). Een infrastructuurtegel ligt in de kolonie en nooit bij een familie, ook niet in een ontwerp of op een scherm. Wat een familie er koopt, is van haar: upgradekaarten, enginekaarten en technologiefiches (§10).
 - **Regels staan op één plek.** `CLAUDE.md`, `AGENTS.md` en `GEMINI.md` verwijzen naar dit bestand en herhalen de regels niet, op hooguit een korte samenvatting na. Zeggen ze iets anders dan dit bestand, werk ze dan bij.
 
 ## Kruisreview

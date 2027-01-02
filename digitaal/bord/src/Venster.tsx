@@ -17,7 +17,7 @@ import { CATEGORIE, FACTIE, HUIS, inhoud, rijen, SPOORKLEUR } from "./spel.ts";
 import { Icoon, Incentivestand, kleur, Nat, Pionnen, Teken, useBlad } from "./Deel.tsx";
 import { achter, beeld, huisbeeld } from "./beelden.ts";
 import { Eenmalig, enginekaarten, Middelen, Sporen, Stapel } from "./Huisbalk.tsx";
-import { Familiebord } from "./Familiebord.tsx";
+import { Familiebord, Werkenbord } from "./Familiebord.tsx";
 import { Schipvenster } from "./Generatieschip.tsx";
 import { Factieoverzicht, Infraoverzicht, voorwaarde } from "./Kolonie.tsx";
 import { Bonussen } from "./Ruimte.tsx";
@@ -282,6 +282,20 @@ export function Familiebalk({ id }: { id: string }) {
   );
 }
 
+/** Publieke Werken: op de 3D-tafel het goedgekeurde bordje, op het gewone bord de losse regels. */
+function Werken() {
+  const { zicht, drie } = useBlad();
+  const verlaagd = zicht.onderhoudsverlaging;
+  if (drie) return <><Werkenbord />{verlaagd > 0 && <p>Het onderhoud is deze generatie al {verlaagd} lager.</p>}</>;
+  return (
+    <>
+      <Regel kop="Je betaalt"><span className="tekenrij">{W.P}<Teken naam="populatie" maat={22} uitleg="populatie" /> en je hoofdactie</span></Regel>
+      <Regel kop="Je krijgt"><span className="tekenrij"><b className="vpteken">{W.vp} VP</b> en {W.materialen}<Teken naam="materiaal" maat={22} uitleg="materialen" /></span></Regel>
+      <Regel kop="Voor de kolonie"><span className="tekenrij">onderhoud −<i className="munt">{W.onderhoud}</i></span>{verlaagd > 0 && ` (deze generatie al ${verlaagd} lager)`}</Regel>
+    </>
+  );
+}
+
 /** Hoe een familie ervoor staat: op de 3D-tafel haar familiebord, op het gewone bord de losse rijen. */
 function Stand({ id }: { id: string }) {
   const { drie } = useBlad();
@@ -297,9 +311,9 @@ function Populatie({ id }: { id: string }) {
 }
 
 export function Inzicht({ sleutel, children }: { sleutel: string; children?: ReactNode }) {
-  const { zicht, spel, open } = useBlad();
+  const { zicht, spel, open, drie } = useBlad();
   const { titel, tint, inhoud: tekst } = beschrijf(sleutel, zicht, new Tafel(spel.staat, inhoud));
-  const plaatje = beeld(sleutel);
+  const plaatje = drie && sleutel === "publieke-werken" ? undefined : beeld(sleutel); // daar staat de art al op het bordje
   return (
     <section className="inzicht" data-onderdeel={sleutel} style={kleur(tint)}>
       <button className="inzichtkop" onClick={() => open(sleutel)} title="Openen om hier iets te doen"><b>{titel}</b><span>openen ›</span></button>
@@ -316,14 +330,14 @@ export function Inzicht({ sleutel, children }: { sleutel: string; children?: Rea
 }
 
 export function Venster({ sleutel, sluit }: { sleutel: string; sluit(): void }) {
-  const { zetten, zicht, spel } = useBlad();
+  const { zetten, zicht, spel, drie } = useBlad();
   const afgeluisterd = spel.actief ? zicht.families[spel.actief]!.afgeluisterd : null;
   const { titel, tint, inhoud: tekst, eigen } = beschrijf(sleutel, zicht, new Tafel(spel.staat, inhoud));
   const hier = eigen ? zetten.filter(eigen) : zetten.filter((z) => plekken(inhoud, z.zet).includes(sleutel));
-  const plaatje = beeld(sleutel);
+  const plaatje = drie && sleutel === "publieke-werken" ? undefined : beeld(sleutel); // daar staat de art al op het bordje
   return (
     <div className="achter" onClick={sluit}>
-      <div data-onderdeel={sleutel} className={`venster ${sleutel === "facties" || sleutel.startsWith("infra") ? "wijd" : sleutel.startsWith("familie:") ? "metbord" : ""}`} role="dialog" aria-label={titel} style={kleur(tint)} onClick={(e) => e.stopPropagation()}>
+      <div data-onderdeel={sleutel} className={`venster ${sleutel === "facties" || sleutel.startsWith("infra") ? "wijd" : sleutel.startsWith("familie:") ? "metbord" : sleutel === "generatieschip" ? "metbord metschip" : ""}`} role="dialog" aria-label={titel} style={kleur(tint)} onClick={(e) => e.stopPropagation()}>
         <header><b>{titel}</b><button onClick={sluit} aria-label="Sluiten">✕</button></header>
         {plaatje && <div className={`vensterbeeld ${sleutel.startsWith("OK-") ? "portret" : ""}`} style={{ backgroundImage: `url(${plaatje})` }} />}
         <div className="vensterlijf">
@@ -524,17 +538,7 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
     case "generatieschip":
       return { titel: "Het generatieschip", tint: "#3c4bb4", inhoud: <Schipvenster /> };
     case "publieke-werken":
-      return {
-        titel: "Publieke Werken",
-        tint: "#a87a22",
-        inhoud: (
-          <>
-            <Regel kop="Je betaalt"><span className="tekenrij">{W.P}<Teken naam="populatie" maat={22} uitleg="populatie" /> en je hoofdactie</span></Regel>
-            <Regel kop="Je krijgt"><span className="tekenrij"><b className="vpteken">{W.vp} VP</b> en {W.materialen}<Teken naam="materiaal" maat={22} uitleg="materialen" /></span></Regel>
-            <Regel kop="Voor de kolonie"><span className="tekenrij">onderhoud −<i className="munt">{W.onderhoud}</i></span>{zicht.onderhoudsverlaging > 0 && ` (deze generatie al ${zicht.onderhoudsverlaging} lager)`}</Regel>
-          </>
-        ),
-      };
+      return { titel: "Publieke Werken", tint: "#a87a22", inhoud: <Werken /> };
     case "wet": {
       const wet = wetkaart(id!);
       const besluit = zicht.wetten.aangenomen.find((w) => w.wet === id);
