@@ -69,15 +69,14 @@ De motor doet nooit alsof: een kaart of versneller waarvan hij het effect niet k
 
 ## Vragen voor Martijn
 
-Martijn beantwoordde op 2-1-2027 de 27 vragen die je aan tafel merkt (keuzepagina, "Regels voor de testpartij"). De antwoorden staan in `BESLUITEN.md`. Van vraag 17 en 88 staat een voorstel op de keuzepagina, onder "Twee regels simpeler". Vragen over de grid gaan mee in het stappenplan voor de grid.
+Martijn beantwoordde op 2-1-2027 de 27 vragen die je aan tafel merkt (keuzepagina, "Regels voor de testpartij"). De antwoorden staan in `BESLUITEN.md`. Vragen over de grid gaan mee in het stappenplan voor de grid.
 
-Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze; dat is geen besluit. Vraag 1, 2, 3, 4, 5, 8, 9, 11, 12, 13, 15, 23, 25, 26, 27, 31, 33, 36, 38, 39, 54, 61, 63, 66 t/m 70, 73, 75 t/m 77, 81 en 82 zijn beantwoord en staan nu in §5, §7, §8, §9, §11, §14, §19 en Bijlage A en C. Vraag 48 (Loodsen) is vervallen met het nieuwe effect van die versneller.
+Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze; dat is geen besluit. Vraag 1, 2, 3, 4, 5, 8, 9, 11, 12, 13, 15, 17, 23, 25, 26, 27, 31, 33, 36, 38, 39, 54, 61, 63, 66 t/m 70, 73, 75 t/m 77, 81 en 82 zijn beantwoord en staan nu in §5, §7, §8, §9, §10, §11, §14, §19 en Bijlage A en C. Vraag 48 (Loodsen) is vervallen met het nieuwe effect van die versneller.
 
 | Nr. | Vraag | Voorlopig in de motor |
 |---|---|---|
 | 10 | Liggen de tegels die in dit spel te koop zijn vanaf het begin open (§9)? | Ja, geloot bij de opzet |
 | 14 | Geeft terugtrekken naar een Safe Haven ook de extra hoofdactie (§11)? | Nee |
-| 17 | Geldt voor een aankoop op een tegel ook de D-voorwaarde van die tegel (§10)? | Nee, alleen de T-drempel van het level: 1, 3, 6 of 9. Heeft de tegel een voorwaarde zonder T, zoals G ≥ 2 bij het Onderhoudscorps, dan geldt die in plaats van de drempel |
 | 18 | Wie zet in een gevechtsronde het eerst technologiefiches in (§10, §11)? | Eerst de aanvaller, dan de verdediger |
 | 19 | Decoy Suite geeft extra verdediging in één gevecht. Wat gebeurt er daarna met schade die het schip dan te veel heeft? | Die vervalt; het schip overleeft |
 | 22 | Geldt korting op de Scheepswerf per schip of per aankoop (§10)? | Per aankoop, dus één keer per gridactie |
@@ -105,3 +104,4 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 89 | Je kocht een kaart af voor "je volgende aankoop op een tegel kost 4 geld minder" en neemt daarna een upgrade van level 1, die geen geld kost (§14). Ben je de korting dan kwijt? | Nee, je bewaart haar tot een aankoop die wel geld kost, uiterlijk tot het einde van de generatie |
 | 90 | Een vloot met +1 snelheid van het afkopen splitst zich of gaat samen met een andere vloot (§14). Welke vloot houdt de bonus? | Schepen die je afsplitst verliezen hem; na samenvoegen heeft de hele vloot hem |
 | 93 | Mag je een werkplaats met Herstructurering naar een ander level verplaatsen (§7, §9)? | Nee, een werkplaats neemt geen plek in |
+| 94 | Open protocollen en Publieke certificering (§19) noemen je T, maar een technologiefiche vraagt D en twee enginekaarten vragen I. Gelden ze daar ook? | Ja: de eis van de aankoop is 1 lager, of je krijgt de korting als je spoor hoger is dan de eis, welk spoor het ook is |

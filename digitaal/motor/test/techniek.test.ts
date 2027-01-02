@@ -72,6 +72,20 @@ test("§10 upgrade kopen: prijs, hoofdactie, één verkoop per biedfase, niet tw
   assert.match(reden(s, { ...koop(`${BAY}:upgrade`), speler: HALDEN } as Zet)!, /voorraad/);
 });
 
+test("§10: elke aankoop heeft precies één eis: een fiche D gelijk aan het level, een upgrade T 1, 3, 5 of 7, een enginekaart T 1, 3, 6 of 9 of de I-eis van de tegel", () => {
+  const eisen = (soort: string) => Object.fromEntries([...inhoud.techniek.values()].filter((t) => t.soort === soort && t.level > 0).map((t) => [t.level, t.eis]).sort(([a], [b]) => Number(a) - Number(b)));
+  assert.deepEqual(eisen("fiche"), { 1: { D: 1 }, 2: { D: 2 }, 3: { D: 3 }, 4: { D: 4 } });
+  assert.deepEqual(eisen("upgrade"), { 1: { T: 1 }, 2: { T: 3 }, 3: { T: 5 }, 4: { T: 7 } });
+  const engine = (id: string) => inhoud.techniek.get(`${id}:engine`)!.eis;
+  assert.deepEqual(["IN-datacentrum-l1", "IN-raffinaderij-l2", "IN-het-conglomeraat-l4", "IN-inlichtingendienst-l2", "IN-hooggerechtshof-l3"].map(engine), [{ T: 1 }, { T: 3 }, { T: 9 }, { I: 3 }, { I: 5 }]);
+  const s = tafel("IN-wapendepot-l2");
+  const fiche = koop("IN-wapendepot-l2:fiche");
+  sporen(s, ORSINI, 9, 1);
+  assert.match(reden(s, fiche)!, /D ≥ 2/);
+  sporen(s, ORSINI, 0, 2);
+  assert.equal(reden(s, fiche), null, "een fiche vraagt geen T");
+});
+
 test("§10: kopen kan alleen bij een werkende tegel in het spel, met T voor dat level", () => {
   const s = tafel("IN-wapendepot-l2");
   assert.match(reden(s, koop("IN-wapendepot-l2:upgrade"))!, /T ≥ 3/);
