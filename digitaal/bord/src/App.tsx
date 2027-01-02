@@ -69,6 +69,8 @@ function download(spel: Verloop): void {
 export interface Weergave {
   Tafel: ComponentType<{ scherm: 0 | 1; schuif(naar: 0 | 1): void; vloot: string | null; kiesVloot(id: string | null): void; venster: string | null }>;
   Gridhuizen: ComponentType;
+  /** Het gevecht, groot in beeld. */
+  Gevecht: ComponentType;
   /** Je pionnen, fiches en Incentives, om te pakken en neer te leggen. */
   Voorraad: ComponentType;
   Begin: ComponentType<Beginkeuze>;
@@ -426,6 +428,7 @@ function Bord({ spel, stop, weergave }: { spel: Spel; stop(): void; weergave?: W
             <ol>{spel.nieuws.slice(-14).map((g, i) => <li key={i}>{g.tekst}</li>)}</ol>
           </aside>
         )}
+        {weergave && <weergave.Gevecht />}
         <Vraag {...(weergave && { inHand: (schip: string) => weergave.pakSchip(blad, schip), kaartart: (id: string) => weergave.kaartart(blad, id) })} />
         {venster === "links" ? <Linksoverzicht sluit={() => open(null)} /> : venster && !weergave?.isOverzicht(venster) && <Venster key={venster} sleutel={venster} sluit={() => open(null)} />}
         {paneel && (

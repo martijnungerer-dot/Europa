@@ -306,7 +306,7 @@ function schaad(tafel: Tafel, kant: Kant, schade: Record<string, number>): void 
 }
 
 /** De aanval van een kant in deze ronde; upgrades en inzet tellen niet voor het verdedigingswerk (§11). */
-const aanval = (tafel: Tafel, gevecht: Gevecht, kant: Kant): number =>
+export const aanval = (tafel: Tafel, gevecht: Gevecht, kant: Kant): number =>
   vlootaanval(tafel, gevecht, kant) + (werkAan(tafel, gevecht, kant)?.aanval ?? 0);
 
 /** De aanval van een vloot in deze ronde; een schip met een schild doet niet mee (§10, §11). */

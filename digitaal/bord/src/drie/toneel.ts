@@ -40,7 +40,8 @@ export type Soort =
   | { soort: "blok" }
   | { soort: "techfiche"; level: number }
   | { soort: "familiefiche"; huis: Huisfiche }
-  | { soort: "vloot"; kleur: string; schepen: Schipvorm[] };
+  /** `hoek`: alleen voor een los plaatje, groot en in radialen gedraaid. */
+  | { soort: "vloot"; kleur: string; schepen: Schipvorm[]; hoek?: number };
 export type Stuk = Soort & { id: string; x: number; z: number; y?: number; maat?: number; gloed?: Gloed | undefined; dof?: boolean };
 
 const GLOED: Record<Gloed, string> = { kan: "#f6cf7a", doel: "#6ff0b4", gekozen: "#ffffff" };
@@ -428,7 +429,7 @@ export class Toneel {
     const g = new T.Group();
     if (stuk.soort === "vloot") bouwVloot(g, { kleur: stuk.kleur, schepen: stuk.schepen });
     else g.add(stuk.soort === "pion" ? pion(stuk.kleur) : stuk.soort === "munt" ? munt(stuk.waarde) : stuk.soort === "familiefiche" ? familiefiche(stuk.huis) : stuk.soort === "techfiche" ? fiche(stuk.level) : blok("#9aa9b8"));
-    const mm = stuk.soort === "vloot" ? (stuk.schepen.length > 1 ? 52 : 34) : 24;
+    const mm = stuk.soort === "vloot" ? (stuk.hoek !== undefined ? 24 : stuk.schepen.length > 1 ? 52 : 34) : stuk.soort === "familiefiche" ? 10 : 24;
     const s = new T.Scene();
     s.environment = this.#s.environment;
     s.environmentIntensity = 0.5;
@@ -437,12 +438,13 @@ export class Toneel {
     s.add(g, zon);
     const c = new T.OrthographicCamera(-mm / 2, mm / 2, mm / 2, -mm / 2, 1, 400);
     const hoek = ((stuk.soort === "pion" ? 28 : stuk.soort === "vloot" ? 38 : 60) * Math.PI) / 180;
-    if (stuk.soort === "vloot") g.rotation.y = -0.6;
+    if (stuk.soort === "vloot") g.rotation.y = stuk.hoek ?? -0.6;
     c.position.set(0, 200 * Math.sin(hoek), 200 * Math.cos(hoek));
     c.lookAt(0, mm * 0.2, 0);
     const schaduw = this.#r.shadowMap.enabled;
     this.#r.setPixelRatio(1);
-    this.#r.setSize(256, 256, false);
+    const maat = stuk.soort === "vloot" && stuk.hoek !== undefined ? 512 : 256;
+    this.#r.setSize(maat, maat, false);
     this.#r.setClearColor(0, 0);
     this.#r.shadowMap.enabled = false;
     this.#r.render(s, c);

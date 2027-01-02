@@ -1,5 +1,6 @@
 import type { MogelijkeZet } from "../../../motor/src/index.ts";
 import type { Werfkeus } from "./Werf.tsx";
+import factievakken from "../../../../ontwerp/digitaal-bord/kaartstijl/factietegels/zones.json" with { type: "json" };
 
 /**
  * De vakjes op de goedgekeurde kaarten die knoppen zijn, als deel van de breedte en hoogte van het beeld.
@@ -14,6 +15,8 @@ export interface Zone {
   hoort(z: MogelijkeZet): boolean;
   werf?: Werfkeus;
 }
+/** De vakken op de factietegels, uit hetzelfde bestand als de tegels zelf: een plaats ("1"), een beloning ("2:direct") of een rondje ("plek:1"). */
+export const factiezones = (id: string): Record<string, { x: number; y: number; b: number; h: number }> => (factievakken as Record<string, Record<string, { x: number; y: number; b: number; h: number }>>)[id] ?? {};
 const L = 0.18;
 /** Van elke tegel: de onderdelen van boven naar beneden, waar het ene ophoudt en het andere begint, en de hoogte van het rondje. */
 type Deel = "actie" | "upgrade" | "fiche" | "engine";

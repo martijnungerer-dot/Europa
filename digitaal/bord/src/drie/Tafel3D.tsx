@@ -8,19 +8,21 @@ import { HUISTEKORT } from "../../../motor/src/stappen.ts";
 import { Tafel } from "../../../motor/src/tafel.ts";
 import { isWet } from "../../../motor/src/wetkaarten.ts";
 import { tegelprijs } from "../../../motor/src/wetten.ts";
-import { beeld, eventbeeld, kaartbeeld, tegelbeeld, zegel } from "../beelden.ts";
+import { beeld, eventbeeld, kaartbeeld, tegelbeeld } from "../beelden.ts";
 import { Icoon, kanHier, kleur, Merk, useBlad } from "../Deel.tsx";
 import { fichehand, hemelbeeld, huisfiche, Inhand, isKaart, isOverzicht, muis, Overzicht, Vastgezet, vraaghand, Zweefkaart } from "./Kaart.tsx";
 import { zetMaker } from "./stukbeeld.tsx";
-import { bordtegels, SPOORTEKEN, tijdlijnplek, voorwaarde } from "../Kolonie.tsx";
+import { bordtegels, tijdlijnplek, voorwaarde } from "../Kolonie.tsx";
 import { Ruimte, type Gridbeeld } from "../Ruimte.tsx";
-import { FACTIE, HUIS, inhoud } from "../spel.ts";
+import { HUIS, inhoud } from "../spel.ts";
 import { doelplek, factienaam, huis, potverwachting, schipkort, tijdlijnnaam, voorbijeEvents, WERKPLAATS } from "../teksten.ts";
 import { doelwitten, munten, plekVan, scheepsvorm } from "./doelwitten.ts";
 import { klaarstukken } from "./Klaar.tsx";
 import { werfhand } from "./Werf.tsx";
 import * as P from "./platen.ts";
-import { BOUWPLEK, rondje } from "./zones.ts";
+import { BOUWPLEK, factiezones, rondje } from "./zones.ts";
+import { factietegel } from "../beelden.ts";
+import { bieders, plaatsen } from "../../../motor/src/facties.ts";
 import { isWerkplaats } from "../../../motor/src/inhoud.ts";
 import schipbestand from "./schip.bin?inline";
 import { GRIDBORD, Toneel, VLAK, type Bord, type Gloed, type Plaat, type Stuk } from "./toneel.ts";
@@ -390,7 +392,9 @@ const BOVEN = -VLAK.h / 2 + 7;
 const TEGEL = { b: 74, h: 47.9 };
 const KAART = { b: 73, h: 102 };
 const EVENT = { b: 88, h: 62.9 };
-const FAC = { b: 142, h: 72 };
+/** De factietegel is 88 x 63 mm; rechts ernaast liggen de munten van elke familie. */
+const FAC = { b: 100.6, h: 72 };
+const BOD = { b: 42, h: 72 };
 const rij = (boven: number, h: number) => ({ z: boven, h: h + RAND * 2, midden: boven + RAND + h / 2 });
 const R1 = rij(BOVEN, EVENT.h);
 const R2 = rij(R1.z + R1.h + 5, KAART.h);
@@ -434,7 +438,7 @@ function Koloniedeel() {
   const leg = (id: string, sleutel: string, beeldje: Plaat["beeld"], maat: { x: number; z: number; b: number; h: number }, titel: string, meer: Partial<Plaat> = {}, binnen?: ReactNode) => {
     platen.push({ id: sleutel, ...maat, beeld: beeldje, ...licht(id), ...meer });
     vlakken.push(<Vlak key={sleutel} bord="kolonie" id={id} til={sleutel} maat={{ ...maat, y: (meer.d ?? 0.9) + (meer.y ?? 0) }} titel={titel} onClick={klik(id)}>{binnen}<Merk plek={id} /></Vlak>);
-    incentives.get(id)?.forEach((n, i) => stukken.push({ id: `op:${sleutel}:incentive${n.id}`, ...huisfiche(n.eigenaar), x: maat.x - maat.b / 2 + 6 + i * 9, z: maat.z - maat.h / 2 + 5, y: (meer.d ?? 0.9) + (meer.y ?? 0), maat: 0.75 }));
+    incentives.get(id)?.forEach((n, i) => stukken.push({ id: `op:${sleutel}:incentive${n.id}`, ...huisfiche(n.eigenaar), x: maat.x - maat.b / 2 + 6 + i * 9, z: maat.z - maat.h / 2 + 5, y: (meer.d ?? 0.9) + (meer.y ?? 0) }));
   };
 
   // Kaders: sta je er stil boven, of klik je erop, dan zie je alles wat erin ligt groot.
@@ -453,7 +457,7 @@ function Koloniedeel() {
     const url = isWet(kaart) ? beeld(kaart) : eventbeeld(kaart);
     const maat = { ...EVENT, x: opRij(n - 1 - i, n, EVENT.b, EVENT.b * 5 + GAT * 4, inRij(1) - EVENT.b / 2), z: R1.midden };
     leg(tijdlijnplek(kaart), kaart, url ? P.heel(kaart, url, EVENT.b, EVENT.h) : P.naamkaart(kaart, naam, beeld(kaart), EVENT.b, EVENT.h), maat, naam, { y: i * 0.05, rand: i === 0 ? "goud" : "donker" });
-    if (plaatser) stukken.push({ id: `op:${kaart}:plaatser`, ...huisfiche(plaatser), x: maat.x + EVENT.b / 2 - 8, z: maat.z - EVENT.h / 2 + 8, y: 1 + i * 0.05, maat: 0.75 });
+    if (plaatser) stukken.push({ id: `op:${kaart}:plaatser`, ...huisfiche(plaatser), x: maat.x + EVENT.b / 2 - 8, z: maat.z - EVENT.h / 2 + 8, y: 1 + i * 0.05 });
   });
   const voorbij = voorbijeEvents(inhoud, spel.logboek);
   const laatste = voorbij.at(-1);
@@ -487,11 +491,21 @@ function Koloniedeel() {
   // Facties met de biedingen.
   const volgorde = zicht.beurtvolgorde;
   inhoud.facties.forEach(({ id }, i) => {
-    const maat = { ...FAC, x: opRij(i, 5, FAC.b), z: R3.midden };
-    leg(id, id, P.factie(id, factienaam(inhoud, id).replace(/^(De|Het) /, ""), FACTIE[id]!.kleur, beeld(id), zegel(SPOORTEKEN[FACTIE[id]!.spoor]!), volgorde.map((w) => HUIS[w]!.kleur), FAC.b, FAC.h), maat, factienaam(inhoud, id), { d: 2.2, rand: "karton" });
+    const samen = FAC.b + 2 + BOD.b;
+    const links = opRij(i, 5, samen) - samen / 2;
+    const maat = { ...FAC, x: links + FAC.b / 2, z: R3.midden };
+    const bodvak = { ...BOD, x: links + samen - BOD.b / 2, z: R3.midden };
+    leg(id, id, P.heel(id, factietegel(id)!, FAC.b, FAC.h), maat, factienaam(inhoud, id), { d: 2.2, rand: "karton" });
+    platen.push({ id: `bod:${id}`, ...bodvak, d: 0.4, ...licht(id), beeld: P.bodvak(volgorde.map((w) => HUIS[w]!), BOD.b, BOD.h) });
+    vlakken.push(<Vlak key={`bod:${id}`} bord="kolonie" id={id} til={id} maat={{ ...bodvak, y: 0.4 }} titel={`${factienaam(inhoud, id)}: de munten die open liggen`} onClick={klik(id)} />);
     volgorde.forEach((wie, j) => {
-      const [bx, bz] = P.biedplek(j, volgorde.length, FAC.b, FAC.h);
-      zicht.families[wie]!.biedingen.filter((b) => b.factie === id).forEach((b, k) => stukken.push({ id: `bod:${id}:${wie}:${k}`, soort: "munt", waarde: b.munt ?? "?", x: maat.x - FAC.b / 2 + bx, z: maat.z - FAC.h / 2 + bz - k * 1.5, y: 2.2 + k * 1.9, maat: 0.92 }));
+      const [bx, bz] = P.biedplek(j, volgorde.length, BOD.b, BOD.h);
+      zicht.families[wie]!.biedingen.filter((b) => b.factie === id).forEach((b, k) => stukken.push({ id: `bod:${id}:${wie}:${k}`, soort: "munt", waarde: b.munt ?? "?", x: bodvak.x - BOD.b / 2 + bx, z: bodvak.z - BOD.h / 2 + bz - k * 1.5, y: 0.4 + k * 1.9, maat: 0.92 }));
+    });
+    // Liggen de biedingen open, dan staat op de tegel wie er 1e, 2e en 3e is (§7).
+    if (zicht.biedingenOpen) plaatsen(bieders(tafel, id)).forEach((wie, j) => {
+      const plek = factiezones(id)[`plek:${j + 1}`];
+      if (wie && plek && HUIS[wie]) stukken.push({ id: `op:${id}:plek${j}`, ...huisfiche(wie), x: maat.x + (plek.x + plek.b / 2 - 0.5) * FAC.b, z: maat.z + (plek.y + plek.h / 2 - 0.5) * FAC.h, y: 2.2 });
     });
   });
 
@@ -521,12 +535,12 @@ function Koloniedeel() {
       });
       // Het fiche van wie de tegel bouwde, en op elk gebruikt onderdeel een pion of fiche.
       const koper = zicht.tegels.find((q) => q.id === id)?.koper;
-      if (koper) stukken.push({ id: `op:${id}:koper`, ...huisfiche(koper), x: p.x + (BOUWPLEK.x - 0.5) * TEGEL.b, z: p.z + (BOUWPLEK.y - 0.5) * TEGEL.h, y: hoog, maat: 0.72 });
+      if (koper) stukken.push({ id: `op:${id}:koper`, ...huisfiche(koper), x: p.x + (BOUWPLEK.x - 0.5) * TEGEL.b, z: p.z + (BOUWPLEK.y - 0.5) * TEGEL.h, y: hoog });
       for (const deel of ["", ":upgrade", ":engine"] as const) (zicht.bezet[id + deel] ?? []).forEach((wie, k) => {
         const q = rondje(id, deel);
         const plek = { id: `op:${id}:${deel}${k}`, x: p.x + (q.x - 0.5 - k * 0.14) * TEGEL.b, z: p.z + (q.y - 0.5) * TEGEL.h, y: hoog };
         const pion = deel === ":upgrade" || (deel === "" && (t.activering?.P ?? 0) > 0);
-        stukken.push(pion ? { ...plek, soort: "pion", kleur: HUIS[wie]!.kleur, maat: 0.95 } : { ...plek, ...huisfiche(wie), maat: 0.72 });
+        stukken.push(pion ? { ...plek, soort: "pion", kleur: HUIS[wie]!.kleur, maat: 0.95 } : { ...plek, ...huisfiche(wie) });
       });
     });
     const spelers = volgorde.length;
@@ -620,7 +634,7 @@ function Griddeel({ klik, isDoel, kanHier: kanVak, gekozenVak, gekozen, kanVlieg
     else if (gloed) platen.push({ id: `leeg:${vak}`, ...p, b: 90.6, h: 58.6, d: 0.3, gloed, beeld: P.leegvak("", 90.6, 58.6, "#a8bdd888") });
     vlakken.push(<Vlak key={id} bord="grid" id={id} wijst={kaart ? id : null} til={kaart} maat={{ ...p, b: 90.6, h: 58.6, y: 1.1 }} titel={hemel?.naam ?? "Nog niet ontdekt"} onClick={() => klik(vak)}><Merk plek={id} /></Vlak>);
     const fiches = [...(bezetter ? [bezetter] : []), ...ingenomen.filter((f) => f !== bezetter)];
-    fiches.forEach((wie, i) => stukken.push({ id: `fiche:${vak}:${wie}`, ...huisfiche(wie), x: p.x - 36 + i * 9, z: p.z + 20, y: 1.1, maat: i === 0 && bezetter ? 1.05 : 0.6 }));
+    fiches.forEach((wie, i) => stukken.push({ id: `fiche:${vak}:${wie}`, ...huisfiche(wie), x: p.x - 36 + i * 9, z: p.z + 20, y: 1.1, dof: wie !== bezetter }));
     if (werk && bezetter) platen.push({ id: `werk:${vak}`, x: p.x + 36, z: p.z + 20, b: 13, h: 13, d: 3, y: 1.1, rand: "goud", beeld: P.schild(HUIS[bezetter]!.kleur, HUIS[bezetter]!.symbool) });
   });
   // Vloten na de vakjes, zodat hun klikvlak erboven ligt.
