@@ -54,8 +54,10 @@ def huis(i,eigen=True,vb=None):
     kl,sy,b,(x,y,g),e=H[i]; r=HUIS[i]; v=vb or {}
     zg=f'<svg viewBox="0 0 24 24">{SY[sy]}</svg>'
     pion=''.join(f'<i class="{"vast" if n<3 else ""}" data-z="populatie:{n}">'+(f'<img alt="" src="{png(HIER/f"pionnen/{i}.png")}">' if n<=v.get('P',0) else '')+'</i>' for n in (1,2,3))
+    # Op het fiche staat wat de uitvoerder krijgt: 2, 3, 4 of 5 geld bij stap 1, 4, 7 en 10; bij de ultieme een stap op een spoor naar keuze (Martijn, 2-1-2027).
+    i_stap=v.get('sporen',{}).get('I',1); munt=f'<i class="mu">{2+sum(i_stap>=d for d in (4,7,10))}</i>'; stap=f'<b class="stap"><img alt="" src="{zegel(B/"kaartstijl/zegels/keuze.png")}"></b>'
     # Een Incentive is een huisfiche van 8 mm. Onder elke plek staat vanaf welke stap op het Invloedspoor je hem hebt (§14); de tweede is de ultieme.
-    inc=''.join(f'<div><i class="{"ult" if n==2 else ""}" data-z="incentive:{n}">'+(f'<u class="hz">{zg}</u>' if n<=v.get('incentives',0) else '')+f'</i><small><img class="ze" alt="" src="{Z["I"]}">{d}{" ★" if n==2 else ""}</small></div>' for n,d in ((1,1),(2,4),(3,7),(4,10)))
+    inc=''.join(f'<div><i class="{"ult" if n==2 else ""}" data-z="incentive:{n}">'+(f'<u class="hz">{stap if n==2 else munt}</u>' if n<=v.get('incentives',0) else '')+f'</i><small><img class="ze" alt="" src="{Z["I"]}">{d}{" ★" if n==2 else ""}</small></div>' for n,d in ((1,1),(2,4),(3,7),(4,10)))
     extra=''
     if eigen:
         vak=lambda n,im:f'<div data-z="{n}">{im}<b>{v.get(n,"")}</b></div>'
