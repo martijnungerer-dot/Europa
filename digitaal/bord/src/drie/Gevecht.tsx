@@ -231,7 +231,7 @@ export function Gevecht() {
             })}
             {toonHand.map((id, i) => {
               const kan = groep.has(id);
-              return <button key={i} className={`g-invloed ${kan ? "kan" : "niet"} ${aan(id) ? "gekozen" : ""}`} aria-disabled={!kan} aria-label={invloedskaartnaam(inhoud, id)} onClick={() => kan && pak(id)}><img src={kaartart(blad, id)} alt="" /></button>;
+              return <button key={i} className={`g-invloed ${kan ? "kan" : "niet"} ${aan(id) ? "gekozen" : ""}`} aria-disabled={!kan} data-beeld={`invloed/${id}`} aria-label={invloedskaartnaam(inhoud, id)} onClick={() => kan && pak(id)}><img src={kaartart(blad, id)} alt="" /></button>;
             })}
             {rest.length > 0 && <div className="g-lijst los">{rest.map((o) => <button key={JSON.stringify(o)} className={isGekozen(o) ? "gekozen" : ""} onClick={() => antwoord(o)}>{keuzetekst(inhoud, zicht, o)}</button>)}</div>}
           </div>

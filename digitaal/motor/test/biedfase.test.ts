@@ -77,7 +77,8 @@ test("§6 blind bieden: een ander ziet alleen dát er geboden is, niet waar en n
   const openbaar = uit.gebeurtenissen.filter((g) => !g.alleenVoor);
   assert.ok(openbaar.some((g) => g.tekst.endsWith("doet een blind bod")));
   assert.ok(!openbaar.some((g) => /denktank|[135] geld/i.test(JSON.stringify(g))));
-  assert.deepEqual([ander.materialen, ander.invloed, ander.legitimiteit, ander.P], [null, null, null, null]);
+  assert.deepEqual([ander.materialen, ander.invloed, ander.legitimiteit], [null, null, null]);
+  assert.equal(ander.P, uit.staat.families[ORSINI]!.P, "de pionnetjes zijn open");
   uit.staat.biedingenOpen = true;
   const open = motor.zicht(uit.staat, HALDEN).families[ORSINI]!;
   assert.deepEqual([open.biedingen[0]!.munt, open.geld], [5, null], "de biedingen gaan open, de voorraad niet");

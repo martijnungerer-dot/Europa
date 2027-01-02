@@ -148,7 +148,7 @@ export function Ruimte({ gekozen: aangeklikt, kiesVloot, Beeld }: { gekozen: str
           </span>
         )}
         <span className="rand">{ingenomen.filter((f) => f !== bezetter).map((f) => <i key={f} className="stip" style={{ background: HUIS[f]!.kleur }} title={`${huis(inhoud, f)} kreeg hier de VP al; telt niet als bezet`} />)}
-          {werk && <i className="werkmarker" style={{ background: HUIS[bezetter!]!.kleur }} title={`Verdedigingswerk van ${huis(inhoud, bezetter)}: ${schipkort(werk)}${werk.schade > 0 ? `, ${werk.schade} schade` : ""}`}><Icoon naam="schild" maat={10} /></i>}
+          {werk && <i className="werkmarker" style={{ background: HUIS[bezetter!]!.kleur }} title={`Verdedigingswerk van ${huis(inhoud, bezetter)}: ${schipkort(werk)}${werk.schade > 0 ? `, ${werk.schade} schade` : ""}`}><Icoon naam="schild" maat={10} symbool="verdediging" /></i>}
         </span>
         <Merk plek={`vak:${vak}`} />
         <span className="vloten">{zicht.vloten.filter((v) => v.vak === vak).map(fiche)}</span>

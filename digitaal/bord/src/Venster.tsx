@@ -14,7 +14,7 @@ import { KORTING_VANAF, noemPotdeel, Tafel } from "../../motor/src/tafel.ts";
 import { wetkaart } from "../../motor/src/wetkaarten.ts";
 import { tegelprijs } from "../../motor/src/wetten.ts";
 import { CATEGORIE, FACTIE, HUIS, inhoud, rijen, SPOORKLEUR } from "./spel.ts";
-import { Icoon, kleur, Nat, Pionnen, Teken, useBlad } from "./Deel.tsx";
+import { Icoon, Incentivestand, kleur, Nat, Pionnen, Teken, useBlad } from "./Deel.tsx";
 import { achter, beeld, huisbeeld } from "./beelden.ts";
 import { Eenmalig, enginekaarten, Middelen, Sporen, Stapel } from "./Huisbalk.tsx";
 import { Schipvenster } from "./Generatieschip.tsx";
@@ -268,11 +268,11 @@ export function Familiebalk({ id }: { id: string }) {
         <small>Plaats {zicht.beurtvolgorde.indexOf(id) + 1}</small>
         <b>{huis(inhoud, id)}</b><Nat id={id} />
         <span className="rol"><Icoon naam={HUIS[id]!.symbool} maat={12} /> {rij.richting}</span>
-        <Pionnen wie={id} P={f.P} vast={f.vasteP} groot />
+        <Pionnen wie={id} P={f.P} vast={f.vasteP} groot /><Incentivestand wie={id} />
         <span className="fichevak"><Eenmalig id={id} /></span>
         <em>VP {f.vp}</em>
       </button>
-      <div className="vak vak-middelen"><Middelen id={id} zonderP /></div>
+      {f.geld !== null && <div className="vak vak-middelen"><Middelen id={id} zonderP /></div>}
       <div className="vak vak-sporen"><Sporen id={id} /></div>
       <div className="vak vak-eigen vak-engine">
         <div className="stapels"><Stapel titel="Engine" kaarten={enginekaarten(id, f, false, `familie:${id}`)} /></div>
@@ -284,7 +284,7 @@ export function Familiebalk({ id }: { id: string }) {
 /** Wat het venster van een onderdeel vertelt, zonder de acties: voor de uitschuifbladen van de linkerstrook. Met een kaart erin komt die in plaats van de tekst. */
 function Populatie({ id }: { id: string }) {
   const f = useBlad().zicht.families[id]!;
-  return <div className="populatierij"><span>Populatie</span><Pionnen wie={id} P={f.P} vast={f.vasteP} groot /></div>;
+  return <div className="populatierij"><span>Populatie</span><Pionnen wie={id} P={f.P} vast={f.vasteP} groot /><Incentivestand wie={id} /></div>;
 }
 
 export function Inzicht({ sleutel, children }: { sleutel: string; children?: ReactNode }) {

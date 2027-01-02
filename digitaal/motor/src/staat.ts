@@ -680,8 +680,8 @@ export interface Uitkomst {
   onthuld: boolean;
 }
 
-/** Wat een familie in voorraad heeft, is altijd geheim: een ander ziet `null` (§3). De vaste populatie en de sporen zijn openbaar. */
-export const MIDDELEN = ["geld", "materialen", "invloed", "legitimiteit", "P"] as const;
+/** Wat een familie hiervan in voorraad heeft, is altijd geheim: een ander ziet `null` (§3). Haar pionnetjes, Incentives en sporen zijn openbaar. */
+export const MIDDELEN = ["geld", "materialen", "invloed", "legitimiteit"] as const;
 export type Middel = (typeof MIDDELEN)[number];
 
 /** Een factie van een tegenstander is null zolang de biedingen geheim zijn. */

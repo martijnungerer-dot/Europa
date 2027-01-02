@@ -1,5 +1,5 @@
 import { klaarstukken } from "./Klaar.tsx";
-import { useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { MogelijkeZet, Zet } from "../../../motor/src/index.ts";
 import { isWerkplaats } from "../../../motor/src/inhoud.ts";
 import { bieders, plaatsen } from "../../../motor/src/facties.ts";
@@ -15,6 +15,7 @@ import { Acties, Incentives } from "../Venster.tsx";
 import { scheepsvorm } from "./doelwitten.ts";
 import { Stukplaatje, useStukbeeld } from "./stukbeeld.tsx";
 import type { Soort, Toneel } from "./toneel.ts";
+import { betekenis, symboolOp, type Plek } from "../symbolen.ts";
 import { werfstap } from "./Werf.tsx";
 import { BOUWPLEK, factiezones, missiezone, rondje, zonesVan, type Zone } from "./zones.ts";
 
@@ -39,6 +40,15 @@ function beeldVan(id: string, blad: Tafelblad): string | undefined {
   if (id.startsWith("event:")) return eventbeeld(id.slice(6));
   if (id.startsWith("wet:")) return beeld(id.slice(4));
   return factietegel(id) ?? kaartbeeld(id) ?? tegelbeeld(id) ?? invloedbeeld(id);
+}
+/** Waar dit beeld staat in kaartstijl/, zoals symbolen.json het noemt. */
+export function beeldnaam(id: string, blad: Tafelblad): string | undefined {
+  const [soort, wat] = id.split(":") as [string, string];
+  if (soort === "vak") return `hemel/${blad.zicht.grid[Number(wat)]!.kaart}`;
+  if (soort === "event") return `gebeurtenissen/${wat}`;
+  if (soort === "wet") return `wetten/${wat}`;
+  const map = id in FACTIE ? "factietegels" : inhoud.tegels.has(id) ? "tegels" : inhoud.invloedskaarten.has(id) ? "invloed" : inhoud.ontwikkelingskaarten.has(id) ? "heel" : null;
+  return map ? `${map}/${id}` : undefined;
 }
 const naamVan = (id: string, blad: Tafelblad): string => {
   const [soort, wat] = id.split(":") as [string, string];
@@ -139,7 +149,7 @@ export function Kaartzicht({ id, breed, actief }: { id: string; breed: number; a
     );
   }
   return (
-    <div className={`kaartzicht ${gebouwd ? "" : "nog-niet"}`} style={maat} data-onderdeel={id}>
+    <div className={`kaartzicht ${gebouwd ? "" : "nog-niet"}`} style={maat} data-onderdeel={id} data-beeld={beeldnaam(id, blad)}>
       {lijf}
       {optie !== undefined && <button className="vakje gaat heel" aria-label={`Kies ${naamVan(id, blad)}`} onClick={(e) => { e.stopPropagation(); antwoord(optie); }} />}
     </div>
@@ -265,7 +275,21 @@ export function Zweefkaart({ id, bij, breed, hoog, om }: { id: string; bij: DOMR
   const x = Math.max(8, Math.min(breed - b - 8, rechts ? bij.right + 14 - om.left : bij.left - 14 - b - om.left));
   const y = Math.max(8, Math.min(hoog - h - 8, bij.top + bij.height / 2 - h / 2 - om.top));
   const stijl = { left: x, top: y, "--vx": `${bij.left + bij.width / 2 - om.left - x - b / 2}px`, "--vy": `${bij.top + bij.height / 2 - om.top - y - h / 2}px`, "--vs": bij.width / b } as CSSProperties;
-  return <div className="zweefkaart" style={stijl}><Kaartzicht id={id} breed={b} actief={false} /></div>;
+  // Je muis ligt op de kleine kaart op tafel; het symbool daaronder licht op de grote kaart op, met wat het betekent.
+  const naam = beeldnaam(id, useBlad());
+  const [plek, zetPlek] = useState<Plek | null>(null);
+  useEffect(() => {
+    const kijk = (e: PointerEvent) => zetPlek(naam ? symboolOp(naam, (e.clientX - bij.left) / bij.width, (e.clientY - bij.top) / bij.height, 0.014) : null);
+    document.addEventListener("pointermove", kijk, { passive: true });
+    return () => document.removeEventListener("pointermove", kijk);
+  }, [naam, bij.left, bij.top, bij.width, bij.height]);
+  const tekst = plek && betekenis(plek[0]);
+  return (
+    <div className="zweefkaart" style={stijl}>
+      <Kaartzicht id={id} breed={b} actief={false} />
+      {tekst && <><i className="symboolring" style={{ left: `${plek[1] * 100}%`, top: `${plek[2] * 100}%`, width: `${plek[3] * 100}%`, height: `${plek[4] * 100}%` }} /><div className="symbooluitleg opkaart" style={plek[2] * h > 130 ? { bottom: h - plek[2] * h + 10 } : { top: (plek[2] + plek[4]) * h + 10 }}><b>{tekst[0]}</b><span>{tekst[1]}</span></div></>}
+    </div>
+  );
 }
 
 /* ---------- wat je in je hand hebt ---------- */
@@ -323,7 +347,7 @@ export function Voorraad() {
   const { zicht, spel, zetten, drie } = blad;
   const id = spel.kijker;
   const f = zicht.families[id]!;
-  const P = f.P ?? 0;
+  const P = f.P;
   const { hand, pak } = drie!;
   const neem = (nieuw: Hand) => pak(hand?.titel === nieuw.titel ? null : nieuw);
   const pion = pionhand(blad);

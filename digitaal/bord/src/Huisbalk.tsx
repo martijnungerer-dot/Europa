@@ -39,14 +39,14 @@ export function Eenmalig({ id, tekst, kan = false, onClick }: { id: string; teks
 export function Middelen({ id, zonderP = false }: { id: string; zonderP?: boolean }) {
   const { zicht } = useBlad();
   const f = zicht.families[id]!;
-  if (f.geld === null) return <div className="middelen"><span className="gesloten"><b>Gesloten</b><small>Middelen</small></span></div>;
+  if (f.geld === null) return null; // van een ander geheim (§3); haar pionnetjes en Incentives staan bij haar naam
   return (
     <div className="middelen">
-      <span title={`${f.geld} geld`}><i className="munt groot">{f.geld}</i><small>Geld</small></span>
-      <span title={`${f.materialen} materialen`}><b><Teken naam="materiaal" maat={22} />{f.materialen}</b><small>Mat.</small></span>
+      <span data-symbool="geld"><i className="munt groot">{f.geld}</i><small>Geld</small></span>
+      <span><b><Teken naam="materiaal" maat={22} />{f.materialen}</b><small>Mat.</small></span>
       {!zonderP && <span className="pop"><Pionnen wie={id} P={f.P} vast={f.vasteP} /><small>Pop.</small></span>}
-      <span title={`${f.invloed} invloed`}><b><Teken naam="invloed" maat={22} />{f.invloed}</b><small>Invl.</small></span>
-      <span title={`${f.legitimiteit} legitimiteit`}><b><Teken naam="legitimiteit" maat={22} />{f.legitimiteit}</b><small>Leg.</small></span>
+      <span><b><Teken naam="invloed" maat={22} />{f.invloed}</b><small>Invl.</small></span>
+      <span><b><Teken naam="legitimiteit" maat={22} />{f.legitimiteit}</b><small>Leg.</small></span>
     </div>
   );
 }

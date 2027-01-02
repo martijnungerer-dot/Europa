@@ -17,6 +17,7 @@ import { naarCsv } from "../../logboek/src/csv.ts";
 import { logregels } from "../../logboek/src/logregels.ts";
 import { HUIS, inhoud, motor } from "./spel.ts";
 import { huis, kortPotdeel, racetekst } from "./teksten.ts";
+import { Uitleg } from "./Uitleg.tsx";
 import { Venster } from "./Venster.tsx";
 import { Online, ONLINE } from "./online/Online.tsx";
 import { OnlineVerloop } from "./online/onlineverloop.ts";
@@ -456,6 +457,7 @@ function Bord({ spel, stop, weergave }: { spel: Spel; stop(): void; weergave?: W
       {wijst && <Aanwijzen zicht={blad.zicht} stop={() => zetWijst(false)} klaar={(a) => (zetWijst(false), zetMelding(nieuweMelding(a)))} />}
       {melding && <Meldingvenster key={melding.id} melding={melding} families={spel.afdekken ? [spel.kijker] : staat.beurtvolgorde} sluit={() => zetMelding(null)} bewaar={(m) => (bewaarFeedback(bewaarMelding(feedback, m)), zetMelding(null), toonMelding("Bewaard. Dank je!"))} />}
       {vragenronde}
+      <Uitleg />
     </BladAanbieder>
   );
 }

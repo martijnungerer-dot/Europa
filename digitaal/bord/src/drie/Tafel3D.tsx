@@ -721,8 +721,8 @@ export function Gridhuizen() {
       {volgorde.map((id) => (
         <button key={id} data-onderdeel={`familie:${id}`} className={`gridhuis kader ${id === spel.kijker ? "eigen" : ""} ${id === spel.actief ? "aan-zet" : ""}`} style={kleur(HUIS[id]!.kleur)} aria-label={`${huis(inhoud, id)}: Reach ${reach(tafel, id)}, snelheid ${snelheid(id)}`} onMouseEnter={() => wijs(id)} onFocus={() => wijs(id)} onClick={() => open(`familie:${id}`)}>
           <i className="zegel"><Icoon naam={HUIS[id]!.symbool} maat={15} /></i>
-          <span title="Reach"><Icoon naam="kompas" maat={13} />{reach(tafel, id)}</span>
-          <span title="Snelheid"><Icoon naam="komeet" maat={13} />{snelheid(id)}</span>
+          <span data-symbool="reach"><Icoon naam="reach" maat={13} />{reach(tafel, id)}</span>
+          <span data-symbool="snelheid"><Icoon naam="snelheid" maat={13} />{snelheid(id)}</span>
         </button>
       ))}
       {wie && <Gridblad id={wie} zicht={zicht} reikt={reach(tafel, wie)} snel={snelheid(wie)} limiet={vlootlimiet(tafel, wie)} />}
