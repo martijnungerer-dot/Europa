@@ -6,6 +6,7 @@ Verkleinde art voor het speelbare bord in `digitaal/bord/`. Martijn koos op 28-1
 |---|---|
 | `kaarten/` | De achttien portretten die Martijn koos, zonder de tekstvakken van de kaart |
 | `infra/`, `facties/`, `huizen/` | Art per tegel, factie en huis |
+| `huizen/groot/` | **Standaard voor nieuw werk (Martijn, 2-1-2027):** de art per huis, scherp en 1600 pixels breed. `huis-orsini`, `huis-halden`, `huis-marek`, `huis-lindqvist` en `huis-sarra`. De kleine versie in `huizen/` is hetzelfde beeld voor het bord |
 | `schip/` | Het generatieschip van opzij (`schip.jpg`) en een beeld per onderdeel, verkleind uit de schermbeelden uit Flow van 31-12-2026 |
 | `heel/`, `tegels/` | De 56 ontwikkelingskaarten en 28 tegels, precies zoals goedgekeurd |
 | `gebeurtenissen/`, `missies/`, `wetten/` | De hele event-, Corporatie-, missie- en wetkaarten; `gebeurtenissen/` is alleen voor het 3D-bord |
