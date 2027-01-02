@@ -3,7 +3,7 @@ import type { Keuze, MogelijkeZet, Zet, Zicht } from "../../motor/src/index.ts";
 import { HUIS, ICONEN, inhoud, TEKENS } from "./spel.ts";
 import { zegel } from "./beelden.ts";
 import { doelplek, plekken } from "./teksten.ts";
-import type { Verloop } from "./verloop.ts";
+import type { Spel } from "./verloop.ts";
 import type { Soort } from "./drie/toneel.ts";
 
 /** Iets dat je in je hand hebt en nog ergens neerlegt: een gekocht schip, een pion, een fiche of een Incentive. */
@@ -28,6 +28,9 @@ export interface Drieblad {
   zetVast(ids: string[]): void;
   hand: Hand | null;
   pak(hand: Hand | null): void;
+  /** Een aankoop op de Scheepswerf die wacht terwijl je eerst iets anders neerlegt. */
+  wacht: Hand["werf"] | null;
+  laatWachten(werf: Hand["werf"] | null): void;
   /** De zetten van het vakje waar je boven zweeft: daarvoor licht het bord groen op. */
   zweef: Zet[] | null;
   zetZweef(zetten: Zet[] | null): void;
@@ -43,7 +46,7 @@ export interface Drieblad {
 
 /** Wat elk onderdeel van het bord nodig heeft. */
 export interface Tafelblad {
-  spel: Verloop;
+  spel: Spel;
   zicht: Zicht;
   zetten: MogelijkeZet[];
   doe(zet: Zet): void;
