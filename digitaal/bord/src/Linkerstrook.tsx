@@ -38,17 +38,19 @@ export function Barometer({ cijfers = false, kaal = false }: { cijfers?: boolean
 }
 
 /** De missiekaart met art, met de stand van het spel in het vak onderaan, in de stijl van de wetkaarten. */
-export function Missiekaart() {
+export function Missiekaart({ vakje }: { vakje?(zone: string): { className: string } & Record<string, unknown> }) {
   const { zicht, spel, open } = useBlad();
   const missie = inhoud.missies.find((m) => m.id === zicht.missie.id)!;
   const vakjes = zicht.beurtvolgorde.length - 1; // §8
   const kopers = versnellerkopers(spel.logboek, missie.versnellers);
   const vp = (i: number) => missie.vpPerPositie[i] ?? missie.vpPerPositie.at(-1)!;
+  const Om = vakje ? "div" : "button";
+  const zone = (naam: string) => vakje?.(naam) ?? { className: "" };
   return (
-    <button data-onderdeel="missie" className="speelkaart missiekaart" style={achter(missie.id)} onClick={() => open("missie")} title="Openen om bij te dragen of een versneller te kopen">
+    <Om data-onderdeel="missie" className="speelkaart missiekaart" style={achter(missie.id)} {...(!vakje && { onClick: () => open("missie"), title: "Openen om bij te dragen of een versneller te kopen" })}>
       {!achter(missie.id) && <span className="kaartnaam">{missie.naam}</span>}
       <span className="missievoet">
-        <span className="kaartvak">
+        <span {...zone("links")} className={`kaartvak ${zone("links").className}`}>
           <b>Bijdragen</b>
           <span className="bijdragen">
             {Array.from({ length: vakjes }, (_, i) => {
@@ -63,7 +65,7 @@ export function Missiekaart() {
           </span>
         </span>
         {missie.versnellers.map((v, nr) => (
-          <span key={v.naam} className="kaartvak">
+          <span key={v.naam} {...zone(`rechts${nr}`)} className={`kaartvak ${zone(`rechts${nr}`).className}`}>
             <b>{v.naam}</b>
             <span>{v.effecttekst[0]!.toUpperCase() + v.effecttekst.slice(1)}</span>
             <em><i className="munt">{v.prijs}</i>{kopers[nr]!.map((wie, i) => <Fiche key={i} wie={wie} />)}</em>
@@ -71,7 +73,7 @@ export function Missiekaart() {
         ))}
         <Barometer cijfers />
       </span>
-    </button>
+    </Om>
   );
 }
 

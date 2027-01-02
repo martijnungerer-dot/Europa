@@ -1,4 +1,4 @@
-import { Fragment, useState } from "react";
+import { Fragment, useState, type ComponentType } from "react";
 import { buren, laagVan, omgedraaid } from "../../motor/src/grid.ts";
 import type { Hemellichaam, Vloot, Zet, Zicht } from "../../motor/src/index.ts";
 import { achter } from "./beelden.ts";
@@ -27,7 +27,21 @@ export function Bonussen({ hemel, gebruikt }: { hemel: Hemellichaam; gebruikt: n
 const hemeltekst = ({ keuzes }: Hemellichaam, gebruikt: number[]) =>
   keuzes.length === 0 ? undefined : `Kies 1 bonus bij aankomst: ${keuzes.map(({ tekst }, i) => `${tekst}${gebruikt.includes(i) ? " (al gekozen)" : ""}`).join(" / ")}`;
 
-export function Ruimte({ gekozen: aangeklikt, kiesVloot }: { gekozen: string | null; kiesVloot(id: string | null): void }) {
+/** Wat een andere weergave van het grid nodig heeft; de reis, de vragen en wat er mag, blijven hier. */
+export interface Gridbeeld {
+  klik(vak: number): void;
+  isDoel(vak: number): boolean;
+  kanHier(vak: number): boolean;
+  gekozenVak: number | "basis" | null;
+  /** De vloot die je nu laat vliegen. */
+  gekozen: string | null;
+  kanVliegen(vloot: Vloot): boolean;
+  klikVloot(vloot: Vloot): void;
+  /** Je vloot of je keuze kan naar de basis. */
+  naarBasis: (() => void) | null;
+}
+
+export function Ruimte({ gekozen: aangeklikt, kiesVloot, Beeld }: { gekozen: string | null; kiesVloot(id: string | null): void; Beeld?: ComponentType<Gridbeeld> }) {
   const { zicht, zetten, doe, antwoord, open, spel } = useBlad();
   const kan = kanHier(zetten);
   /** Vakjes waar een schip van jou nu zijn verdedigingswerk kan neerzetten. */
@@ -83,8 +97,17 @@ export function Ruimte({ gekozen: aangeklikt, kiesVloot }: { gekozen: string | n
     else if (vakopties.has(vak) && !door) antwoord({ vak });
     else open(`vak:${vak}`);
   };
+  const kanVliegen = (vloot: Vloot) => vloot.eigenaar === spel.actief && kan.has(`vloot:${vloot.id}`);
+  const klikVloot = (vloot: Vloot) => {
+    if (kanVliegen(vloot) && gekozen !== vloot.id) kies(vloot.id);
+    else {
+      kies(null);
+      open(`vloot:${vloot.id}`);
+    }
+  };
+  const isDoel = (vak: number) => doelen.has(vak) || (vakopties.has(vak) && !door);
   const fiche = (vloot: Vloot) => {
-    const eigen = vloot.eigenaar === spel.actief && kan.has(`vloot:${vloot.id}`);
+    const eigen = kanVliegen(vloot);
     const kleur = vloot.eigenaar ? HUIS[vloot.eigenaar]!.kleur : "#1a1a1a";
     return (
       <span
@@ -97,11 +120,7 @@ export function Ruimte({ gekozen: aangeklikt, kiesVloot }: { gekozen: string | n
         title={`${huis(inhoud, vloot.eigenaar)}: ${vloot.schepen.map(schipkort).join(", ") || "leeg"}${eigen ? ". Klik om te bewegen" : ""}`}
         onClick={(e) => {
           e.stopPropagation();
-          if (eigen && gekozen !== vloot.id) kies(vloot.id);
-          else {
-            kies(null);
-            open(`vloot:${vloot.id}`);
-          }
+          klikVloot(vloot);
         }}
       >
         {vloot.eigenaar ? huis(inhoud, vloot.eigenaar).replace("Huis ", "")[0] : "☠"}
@@ -114,7 +133,7 @@ export function Ruimte({ gekozen: aangeklikt, kiesVloot }: { gekozen: string | n
   const vakje = (vak: number) => {
     const { kaart, bezetter, ingenomen, werk, gebruikt } = zicht.grid[vak]!;
     const hemel = kaart ? inhoud.hemellichamen.get(kaart)! : null;
-    const doel = doelen.has(vak) || (vakopties.has(vak) && !door);
+    const doel = isDoel(vak);
     return (
       <div key={vak} data-onderdeel={`vak:${vak}`} role="button" tabIndex={0} className={`cel ${hemel ? "" : "onbekend"} ${hemel?.soort === "safe haven" ? "haven" : ""} ${werkhier.has(vak) || activeerbaar.has(vak) ? "kan" : ""} ${doel ? "doel" : ""} ${gekozenVak === vak ? "gekozen" : ""} ${zicht.gevecht?.vak === vak ? "gevecht" : ""}`} onClick={() => klik(vak)}>
         <svg className="lanes" viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -141,9 +160,9 @@ export function Ruimte({ gekozen: aangeklikt, kiesVloot }: { gekozen: string | n
 
   const basis = zicht.vloten.filter((v) => v.vak === null && v.schepen.length > 0);
   const naarBasis = doelen.has("basis") || (opties.includes("basis") && !door);
-  return (
-    <div className="ruimte" data-onderdeel="SCHERM-deep-space" style={achter("grid-europa-jupiter")}>
-      <Sterren />
+  const klikBasis = () => (doelen.has("basis") ? naar("basis") : opties.includes("basis") && antwoord("basis"));
+  const balken = (
+    <>
       {reis && keuzes.length > 0 && (
         <div className="vraag" role="dialog" aria-label="Hoe ga je erheen?">
           <div className="vraagkop"><b>Hoe ga je erheen?</b></div>
@@ -171,6 +190,20 @@ export function Ruimte({ gekozen: aangeklikt, kiesVloot }: { gekozen: string | n
           <button className="klein" onClick={() => kies(null)}>{door ? "Opnieuw" : "Annuleren"}</button>
         </div>
       )}
+    </>
+  );
+  if (Beeld) {
+    return (
+      <>
+        {balken}
+        <Beeld klik={klik} isDoel={isDoel} kanHier={(vak) => werkhier.has(vak) || activeerbaar.has(vak)} gekozenVak={typeof gekozenVak === "number" ? gekozenVak : gekozenVak === "basis" ? "basis" : null} gekozen={gekozen} kanVliegen={kanVliegen} klikVloot={klikVloot} naarBasis={naarBasis ? klikBasis : null} />
+      </>
+    );
+  }
+  return (
+    <div className="ruimte" data-onderdeel="SCHERM-deep-space" style={achter("grid-europa-jupiter")}>
+      <Sterren />
+      {balken}
       {([3, 2, 1] as const).map((laag) => (
         <section key={laag} className={`zone zone-${laag}`}>
           <Kop rechts={["", "Neutraal terrein · alle 8 routes open", "5–8 routes", "Blauwe lijnen = aangesloten route · klik een tegel voor details"][laag]}>
@@ -187,7 +220,7 @@ export function Ruimte({ gekozen: aangeklikt, kiesVloot }: { gekozen: string | n
                   <span><b>Deck</b><small>{zicht.laagdecks[laag as 2 | 3]} kaarten</small></span>
                 </button>
               ) : basis.length > 0 || naarBasis ? (
-                <button className={`deck ${naarBasis ? "doel" : ""}`} onClick={() => (doelen.has("basis") ? naar("basis") : opties.includes("basis") && antwoord("basis"))}>
+                <button className={`deck ${naarBasis ? "doel" : ""}`} onClick={klikBasis}>
                   <small>Basis</small>
                   <span className="vloten">{basis.map(fiche)}</span>
                 </button>

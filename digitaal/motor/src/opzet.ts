@@ -13,24 +13,18 @@ export interface Spelopties {
 
 const ANKERS = ["IN-engineering-bay-l1", "IN-pompstation-l1", "IN-scheepswerf-l1"];
 
-/** Hoeveel kaarten elke generatie uit Fase I, II en III op de tijdlijn komen (§14). */
-const TIJDLIJN = [
+/** Hoeveel kaarten elk stapeltje van vijf uit Fase I, II en III bevat, voor generatie 1 tot en met 6 (§14). */
+const STAPELTJES = [
   [5, 0, 0],
   [3, 2, 0],
   [1, 3, 1],
   [0, 3, 2],
   [0, 1, 4],
-  [0, 1, 4],
+  [0, 2, 3],
 ];
-/** Hetzelfde als er een wet op de tijdlijn ligt: die neemt de plaats van één eventkaart in (§14). Generatie 1 heeft geen wet. */
-const TIJDLIJN_MET_WET = [
-  TIJDLIJN[0]!,
-  [2, 2, 0],
-  [0, 3, 1],
-  [0, 2, 2],
-  [0, 0, 4],
-  [0, 0, 4],
-];
+const KAARTEN_PER_GENERATIE = 5;
+/** De sleutel van de ene stapel gebeurtenissen in `eventdecks`; daarnaast is er alleen nog het deck Corporatie. */
+export const STAPEL = "Gebeurtenissen";
 /** Hieruit kiest elke familie er 2 (§14). */
 const STARTKAARTEN = 4;
 const FASEN = ["Fase I", "Fase II", "Fase III"];
@@ -87,29 +81,29 @@ export function nieuweFamilie(id: string): Familie {
   };
 }
 
-/** Vult de tijdlijn; een leeg fasedeck wordt vervangen door het hogere, anders het lagere deck (§14). Een wet wordt met de eventkaarten geschud. */
+/**
+ * Bouwt de ene stapel gebeurtenissen (§14): per generatie een stapeltje van vijf met de laagste fase bovenop,
+ * generatie 1 bovenop, en de kaarten die overblijven onderop.
+ */
+function bouwStapel(tafel: Tafel): string[] {
+  const fasen = FASEN.map((fase) => tafel.schud([...tafel.inhoud.events.values()].filter((e) => e.deck === fase).map((e) => e.id)));
+  const stapel = STAPELTJES.flatMap((aantallen) => aantallen.flatMap((aantal, fase) => fasen[fase]!.splice(0, aantal)));
+  return [...stapel, ...new Toeval(Toeval.begin(`${tafel.staat.zaad}-restkaarten`)).schud(fasen.flat())];
+}
+
+/** Vult de tijdlijn met de bovenste vijf van de stapel. Ligt er een wet, dan gaat de bovenste van die vijf ongezien weg (§14). */
 export function maakTijdlijn(tafel: Tafel, wet?: Staat["tijdlijn"][number]): void {
   const s = tafel.staat;
-  const getrokken: string[] = [];
-  (wet ? TIJDLIJN_MET_WET : TIJDLIJN)[s.generatie - 1]!.forEach((aantal, fase) => {
-    const volgorde = [fase, ...[...FASEN.keys()].filter((f) => f > fase), ...[...FASEN.keys()].filter((f) => f < fase).reverse()];
-    for (let i = 0; i < aantal; i++) {
-      const deck = volgorde.map((f) => s.eventdecks[FASEN[f]!]!).find((d) => d.length > 0);
-      if (!deck) throw new Error("De eventkaarten zijn op");
-      getrokken.push(deck.shift()!);
-    }
-  });
+  const getrokken = s.eventdecks[STAPEL]!.splice(0, KAARTEN_PER_GENERATIE).slice(wet ? 1 : 0);
   s.tijdlijn = tafel.schud([...getrokken.map((kaart) => ({ kaart, plaatser: null })), ...(wet ? [wet] : [])]);
   tafel.onthuld = true;
 }
 
-/** Een extra event komt uit het hoogste fasedeck van deze generatie, anders het eerstvolgende lagere (§14). */
+/** Een extra event is de onderste kaart van de stapel (§14). */
 export function trekExtraEvent(tafel: Tafel): void {
   const s = tafel.staat;
-  const hoogste = TIJDLIJN[s.generatie - 1]!.findLastIndex((aantal) => aantal > 0);
-  const deck = FASEN.slice(0, hoogste + 1).reverse().map((fase) => s.eventdecks[fase]!).find((d) => d.length > 0);
-  if (!deck) return;
-  const kaart = deck.shift()!;
+  const kaart = s.eventdecks[STAPEL]!.pop();
+  if (!kaart) return;
   s.tijdlijn.splice(1, 0, { kaart, plaatser: null });
   tafel.meld("event", `${tafel.inhoud.events.get(kaart)!.naam} komt op de tijdlijn`);
 }
@@ -195,9 +189,10 @@ export function zetOp(inhoud: Inhoud, opties: Spelopties): Tafel {
 
   staat.ontwikkelstapel = tafel.schud([...inhoud.ontwikkelingskaarten.keys()]);
   tafel.vulLijnAan();
-  for (const deck of [...FASEN, "Corporatie"]) {
-    staat.eventdecks[deck] = tafel.schud([...inhoud.events.values()].filter((e) => e.deck === deck).map((e) => e.id));
-  }
+  staat.eventdecks = {
+    [STAPEL]: bouwStapel(tafel),
+    Corporatie: tafel.schud([...inhoud.events.values()].filter((e) => e.deck === "Corporatie").map((e) => e.id)),
+  };
   maakTijdlijn(tafel);
   staat.missiestapel = tafel.schud(inhoud.missies.map((m) => m.id));
   onthulMissie(tafel);

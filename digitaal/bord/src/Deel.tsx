@@ -4,6 +4,42 @@ import { HUIS, ICONEN, inhoud, TEKENS } from "./spel.ts";
 import { zegel } from "./beelden.ts";
 import { doelplek, plekken } from "./teksten.ts";
 import type { Verloop } from "./verloop.ts";
+import type { Soort } from "./drie/toneel.ts";
+
+/** Iets dat je in je hand hebt en nog ergens neerlegt: een gekocht schip, een pion, een fiche of een Incentive. */
+export interface Hand {
+  vorm: Soort;
+  titel: string;
+  /** Waar het heen kan, op de naam van het onderdeel, en wat er dan gebeurt. */
+  opties: Map<string, () => void>;
+  /** Het hangt aan de cursor. Anders ligt het rechts in beeld klaar. */
+  vast: boolean;
+  /** Je kunt je beurt pas afmaken als het ligt. */
+  moet: boolean;
+  opGrid: boolean;
+  /** Een aankoop op de Scheepswerf waar nog iets bij kan. */
+  werf?: { waar: string; koop: string[]; terug: string[]; werken: number };
+  /** Het hoeft nergens heen: een klik is genoeg. */
+  klaar?(): void;
+}
+/** Wat alleen de 3D-tafel gebruikt: de kaarten die groot vaststaan en wat je in je hand hebt. */
+export interface Drieblad {
+  vast: string[];
+  zetVast(ids: string[]): void;
+  hand: Hand | null;
+  pak(hand: Hand | null): void;
+  /** De zetten van het vakje waar je boven zweeft: daarvoor licht het bord groen op. */
+  zweef: Zet[] | null;
+  zetZweef(zetten: Zet[] | null): void;
+  /** Bij welke kaart de keuzes openstaan, en voor welk vakje. */
+  paneel: { id: string; zone: string } | null;
+  zetPaneel(paneel: { id: string; zone: string } | null): void;
+  zeg(tekst: string): void;
+  /** Het beeld van een kaart die niet op tafel ligt, zoals een invloedskaart in je hand. */
+  kaartart(id: string): string | undefined;
+  /** Wanneer de laatste zet gedaan is, om een dubbelklik te herkennen. */
+  laatste: { current: number };
+}
 
 /** Wat elk onderdeel van het bord nodig heeft. */
 export interface Tafelblad {
@@ -12,13 +48,14 @@ export interface Tafelblad {
   zetten: MogelijkeZet[];
   doe(zet: Zet): void;
   antwoord(keuze: Keuze): void;
-  open(venster: string): void;
+  open(venster: string | null): void;
   /** Beurt beëindigen of een gemaakte keuze vastleggen. */
   volgende(): void;
   terug(): void;
   /** De informatiebalk van je eigen familie onderaan: dicht, even kijken (zweven) of vast open. */
   balk: Balkstand;
   zetBalk(stand: Balkstand): void;
+  drie?: Drieblad;
 }
 export type Balkstand = "dicht" | "kijk" | "vast";
 const Blad = createContext<Tafelblad | null>(null);

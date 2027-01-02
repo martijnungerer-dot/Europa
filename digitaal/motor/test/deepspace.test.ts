@@ -324,12 +324,12 @@ test("§11, §14 non-kaart Verdwaalde koerier: het vakje blijft leeg en plek 6 v
   assert.ok(!s.lijn.includes(lijn[5]!));
 });
 
-test("§14 non-kaart Noodsignaal: een kaart van het hoogste fasedeck van deze generatie, achter het actieve event", () => {
+test("§14 non-kaart Noodsignaal: de onderste kaart van de stapel, achter het actieve event", () => {
   let s = begin();
   sporen(s, ORSINI, 6, 4);
   s.generatie = 2;
   s.laagdecks["3"] = ["N3-01", ...s.laagdecks["3"].filter((k) => k !== "N3-01")];
-  const verwacht = s.eventdecks["Fase II"]![0]!;
+  const verwacht = s.eventdecks.Gebeurtenissen!.at(-1)!;
   const v = vloot(s, ORSINI, vak(3, 1), "2-1");
   s = beantwoord(ga(s, v, vak(4, 1)));
   assert.equal(s.tijdlijn[1]!.kaart, verwacht);
