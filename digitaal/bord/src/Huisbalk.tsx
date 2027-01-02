@@ -133,11 +133,12 @@ export const INKLAPBAAR = true;
 
 /** De smalle regel onderaan als je familiebord dicht is: wie je bent, en de knoppen die altijd in beeld moeten zijn. */
 export function Smallebalk({ voorraad }: { voorraad?: ReactNode }) {
-  const { spel, zicht, zetBalk, zetten } = useBlad();
+  const { spel, zicht, balk, zetBalk, zetten, drie } = useBlad();
   const id = spel.kijker;
   const f = zicht.families[id]!;
   // Kun je iets doen dat op je dichte familiebord ligt, dan licht de regel goud op, net als elke andere plek op het bord.
   const kan = kanHier(zetten);
+  if (balk === "weg") return <footer className="balk smal weg"><Beurtknoppen /></footer>;
   const hier = kan.has("huis") || kan.has("bezit") || f.invloedskaarten.some((x) => x !== null && kan.has(x));
   return (
     <footer className="balk smal" style={kleur(HUIS[id]!.kleur)} onClick={() => zetBalk("vast")} title="Klik om je familiebord te openen">
@@ -146,6 +147,7 @@ export function Smallebalk({ voorraad }: { voorraad?: ReactNode }) {
       </button>
       {voorraad && <span className="voorraadwrap" onClick={(e) => e.stopPropagation()}>{voorraad}</span>}
       <span className="knopwrap" onClick={(e) => e.stopPropagation()}><Beurtknoppen /></span>
+      {drie && <button className="balkweg" title="Helemaal weg. Via je huisteken links haal je hem terug" aria-label="Je familiebord helemaal wegklikken" onClick={(e) => { e.stopPropagation(); zetBalk("weg"); }}>✕</button>}
     </footer>
   );
 }
@@ -173,7 +175,7 @@ export function Huisbalk() {
   // Op de 3D-tafel ligt het goedgekeurde familiebord; het gewone bord houdt zijn eigen balk.
   if (drie) return (
     <footer data-onderdeel="SCHERM-huisbalk" className={`balk bord ${balk === "kijk" ? "zweeft" : ""}`} style={kleur(k)}>
-      <EigenFamiliebord id={id} knoppen={balk === "vast" && <button className="balkdicht" title="Je familiebord inklappen" aria-label="Je familiebord inklappen" onClick={() => zetBalk("dicht")}>▾</button>} />
+      <EigenFamiliebord id={id} knoppen={balk === "vast" && <button className="balkdicht" title="Je familiebord inklappen" aria-label="Je familiebord wegklikken" onClick={() => zetBalk("dicht")}>✕</button>} />
     </footer>
   );
   const personen = [...f.kaarten, ...f.bezoek.map((b) => b.kaart)].map((kaart): Stapelkaart => {

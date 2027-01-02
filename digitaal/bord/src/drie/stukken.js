@@ -1,6 +1,7 @@
 // De losse stukken: schepen, spiraalstandaard, fiches, munten, pionnen. Maten in mm.
 import * as T from 'three';
 import {mergeGeometries,toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
+import {TECHTEKENS} from '../techtekens.ts';
 
 export function doek(b,h,teken){const c=document.createElement('canvas');c.width=b;c.height=h;teken(c.getContext('2d'),b,h);return textuur(c)}
 export function textuur(bron){const t=new T.Texture(bron);t.flipY=false;t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.needsUpdate=true;return t}
@@ -71,7 +72,9 @@ export function rond(sleutel,r,h,teken,rand='#e8dcc0',metaal=false){
   const m=schaduw(new T.Mesh(...s));m.rotation.y=Math.PI/2;const g=new T.Group();m.position.y=h/2;g.add(m);return g}
 // Bovenkant van een cilinder: in three staat het beeld gespiegeld zonder flipY, dus tekenen we het om.
 const om=f=>(x,n)=>{x.translate(0,n);x.scale(1,-1);f(x,n)};
-export const fiche=niv=>rond('t'+niv,4.3,1.3,om((x,n)=>{x.fillStyle='#1c86ae';x.fillRect(0,0,n,n);x.strokeStyle='#fff';x.lineWidth=n*.04;x.beginPath();x.arc(n/2,n/2,n*.41,0,7);x.stroke();x.fillStyle='#fff';x.font=`800 ${n*.5}px Barlow,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(niv,n/2,n*.53)}));
+export const fiche=naam=>rond('t'+naam,4.3,1.3,om((x,n)=>{const {lijn,getal}=TECHTEKENS[naam]??TECHTEKENS.werk,m=n*.6;x.fillStyle='#1c86ae';x.fillRect(0,0,n,n);x.strokeStyle='#fff';x.lineWidth=n*.035;x.beginPath();x.arc(n/2,n/2,n*.43,0,7);x.stroke();
+  x.save();x.translate((n-m)/2,(n-m)/2);x.scale(m/24,m/24);x.lineWidth=2.1;x.lineCap=x.lineJoin='round';x.stroke(new Path2D(lijn));x.restore();
+  if(getal){x.fillStyle='#fff';x.font=`800 ${n*.36}px Barlow,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(getal,n/2,n*.38)}}));
 export const munt=w=>rond('m'+w,w==10?8:w==5?7:6,1.8,om((x,n)=>{const g=x.createRadialGradient(n*.4,n*.35,5,n/2,n/2,n*.55);g.addColorStop(0,'#ffe9a8');g.addColorStop(.6,'#e0a93a');g.addColorStop(1,'#8f5f12');x.fillStyle=g;x.fillRect(0,0,n,n);x.strokeStyle='#7a4f0c';x.lineWidth=n*.035;x.beginPath();x.arc(n/2,n/2,n*.38,0,7);x.stroke();x.fillStyle='#4a2f05';x.font=`800 ${n*.46}px Barlow,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(w,n/2,n*.53)}),'#c8912c',true);
 export const SYMBOOL={passer:'M12 2.7a1.8 1.8 0 1 0 0 3.6a1.8 1.8 0 1 0 0-3.6M11 6L5 21M13 6l6 15M7.5 15h9',weegschaal:'M12 3v17M7 20h10M4 7h16M4 7l-2.5 6h5zM20 7l-2.5 6h5z',komeet:'M16.5 4a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7M14 10L3 21M12 8L5 15M16 12l-7 7',duif:'M3 14c4 0 7-2 9-6 1 3 4 5 9 5-3 4-7 6-12 6l-3 3v-4c-2-1-3-2-3-4z',zuil:'M4 5h16M5 21h14M7 5v16M12 5v16M17 5v16M3 3h18'};
 export function symbool(x,naam,cx,cy,maat,kleur='#fff'){x.save();x.translate(cx-maat/2,cy-maat/2);x.scale(maat/24,maat/24);x.strokeStyle=kleur;x.lineWidth=2;x.lineCap=x.lineJoin='round';x.stroke(new Path2D(SYMBOOL[naam]));x.restore()}

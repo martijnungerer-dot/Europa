@@ -381,7 +381,7 @@ function Bord({ spel, stop, weergave }: { spel: Spel; stop(): void; weergave?: W
                   <weergave.Gridhuizen />
                 </div>
               )}
-              {balk !== "dicht" && <Huisbalk />}
+              {balk !== "dicht" && balk !== "weg" && <Huisbalk />}
             </div>
             <Smallebalk voorraad={<weergave.Voorraad />} />
             <div className="feedbackrij">{feedbackknoppen}</div>
@@ -479,7 +479,7 @@ function Hulp({ alles, stop, opTafel, online }: { alles(): void; stop(): void; o
       {opTafel && (
         <>
           <h4>De muis</h4>
-          <p>Zweef over een kaart en hij komt omhoog. Houd je muis stil op een kader en je ziet alles wat erin ligt. Links klikken zet een kaart groot vast, hooguit drie naast elkaar. Rechts klikken haalt weg of legt terug. Met het muiswiel schuif je langs de tafel.</p>
+          <p>Zweef over een kaart en hij komt omhoog. Houd je muis stil op een kader en je ziet alles wat erin ligt. Links klikken zet een kaart, een vloot of een deel van een familiebord groot vast, hooguit drie naast elkaar. Rechts klikken haalt weg of legt terug. Met het muiswiel schuif je langs de tafel.</p>
           <p>De vakjes op een grote kaart zijn de knoppen. Zweef erover en op het bord wordt groen waar ze voor zijn. Eén klik doet de actie, een dubbelklik bevestigt hem meteen.</p>
           <p>Pionnen, technologiefiches en Incentives pak je onderaan. Wat op het grid moet, licht op: rechts bij de kolonie, en onder de Dokring als je op het grid bent. Klik erop, en daarna op een groene plek.</p>
         </>

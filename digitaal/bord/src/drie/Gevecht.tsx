@@ -8,7 +8,7 @@ import type { Gevecht as Strijd, Schip } from "../../../motor/src/staat.ts";
 import { Tafel } from "../../../motor/src/tafel.ts";
 import type { Techniek } from "../../../motor/src/techniek.ts";
 import { beeld, tegelbeeld, zegel } from "../beelden.ts";
-import { Icoon, Teken, useBlad } from "../Deel.tsx";
+import { Ficheteken, Icoon, Teken, useBlad } from "../Deel.tsx";
 import { HUIS, inhoud } from "../spel.ts";
 import { huis, invloedskaartnaam, keuzetekst, plaatsnaam, techniekdelen } from "../teksten.ts";
 import { scheepsvorm } from "./doelwitten.ts";
@@ -77,7 +77,6 @@ function Vechtschip({ schip, kant, kleur, familie, werk, plek, gevecht, extra, k
   const pantser = schip.verdediging + (gevecht.decoy[schip.id] ?? 0);
   const schade = schip.schade + extra;
   const fiche = schip.fiche ? inhoud.techniek.get(schip.fiche) : undefined;
-  const level = fiche?.level ? `L${fiche.level}` : null;
   return (
     <button className={`g-schip ${klik ? "kan" : ""} ${keuze ? "gekozen" : ""} ${schade >= pantser ? "dood" : ""}`} style={{ [kant === "aanvaller" ? "left" : "right"]: plek.x, top: plek.y, width: plek.b }} disabled={!klik} onClick={klik}
       aria-label={`${werk ? "Verdedigingswerk" : "Schip"} ${schip.aanval}-${schip.verdediging}, ${schade} schade`}>
@@ -85,7 +84,7 @@ function Vechtschip({ schip, kant, kleur, familie, werk, plek, gevecht, extra, k
       <span className="g-stand">
         <Teken naam="aanval" maat={24} uitleg={`Aanval ${schip.aanval}`} />{schip.aanval}
         <span title={`Verdediging ${pantser}, ${schade} schade`}>{Array.from({ length: pantser }, (_, i) => <i key={i} className={i < schade ? "raak" : ""} />)}</span>
-        {fiche && <em title={fiche.tekst} className={gevecht.emp.includes(schip.id) ? "uit" : ""}>{level ?? "fiche"}</em>}
+        {fiche && <em title={fiche.tekst} className={gevecht.emp.includes(schip.id) ? "uit" : ""}><Ficheteken fiche={schip.fiche!} /></em>}
       </span>
       {gevecht.schild.includes(schip.id) && <small className="g-schild">Schild: geen schade deze ronde</small>}
     </button>

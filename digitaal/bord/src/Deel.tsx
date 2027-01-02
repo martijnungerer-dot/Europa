@@ -1,4 +1,5 @@
 import { createContext, useContext, type ReactNode } from "react";
+import { TECHTEKENS, techteken } from "./techtekens.ts";
 import type { Keuze, MogelijkeZet, Zet, Zicht } from "../../motor/src/index.ts";
 import { incentivevoorraad } from "../../motor/src/incentives.ts";
 import { HUIS, ICONEN, inhoud, TEKENS } from "./spel.ts";
@@ -62,7 +63,7 @@ export interface Tafelblad {
   zetBalk(stand: Balkstand): void;
   drie?: Drieblad;
 }
-export type Balkstand = "dicht" | "kijk" | "vast";
+export type Balkstand = "weg" | "dicht" | "kijk" | "vast";
 const Blad = createContext<Tafelblad | null>(null);
 export const BladAanbieder = Blad.Provider;
 export const useBlad = () => useContext(Blad)!;
@@ -92,6 +93,19 @@ export function Icoon({ naam, maat = 14, uitleg, symbool = symboolVan(naam) }: {
       {uitleg && !symbool && <title>{uitleg}</title>}
       <rect width={24} height={24} stroke="none" fill="transparent" />
       <g dangerouslySetInnerHTML={{ __html: ICONEN[naam] ?? "" }} />
+    </svg>
+  );
+}
+
+/** Het eigen symbool van een technologiefiche. */
+export function Ficheteken({ fiche }: { fiche: string | null }) {
+  const sleutel = (fiche && techteken(inhoud.techniek.get(fiche)?.tekst)) || null;
+  if (!sleutel) return <Icoon naam="fiche" symbool="fiche" />;
+  const { lijn, getal, naam } = TECHTEKENS[sleutel]!;
+  return (
+    <svg className="icoon" data-symbool={`tech:${sleutel}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" role="img" aria-label={naam}>
+      <rect width={24} height={24} stroke="none" fill="transparent" /><path d={lijn} />
+      {getal && <text x={12} y={12.5} textAnchor="middle" fontSize={14} fontWeight={800} fontFamily="Barlow, sans-serif" fill="currentColor" stroke="none">{getal}</text>}
     </svg>
   );
 }

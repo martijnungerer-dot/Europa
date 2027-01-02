@@ -3,7 +3,7 @@ import zones from "../../../ontwerp/digitaal-bord/kaartstijl/borden/zones-borden
 import { incentivebeloning, incentivevoorraad } from "../../motor/src/incentives.ts";
 import { HANDLIMIET, TOP } from "../../motor/src/tafel.ts";
 import { bordbeeld, incentivefiche, kaartbeeld, pionbeeld } from "./beelden.ts";
-import { Icoon, kanHier, kleur, Nat, useBlad } from "./Deel.tsx";
+import { Ficheteken, Icoon, kanHier, kleur, Nat, useBlad } from "./Deel.tsx";
 import { EENMALIG, eigenHand } from "./Huisbalk.tsx";
 import { HUIS, inhoud, rijen, TEKENS } from "./spel.ts";
 import { fichenaam, huis, invloedskaartnaam, SPOORNAAM, techniekdelen } from "./teksten.ts";
@@ -24,6 +24,25 @@ const INVAK: Record<string, string> = {
   "I:3": "vloot", "I:6": "vloot", "I:8": "vloot", "I:10": "vloot",
 };
 
+export type Huisdeelnaam = "populatie" | "incentives" | "eenmalig" | "middelen" | "sporen" | "hand" | "personages" | "techniek" | "fiches";
+/** Een deel van het bord dat je in zijn geheel groot kunt vastzetten, los van de rest. */
+function Pak({ id, deel, naam, vak, children }: { id: string; deel: Huisdeelnaam; naam: string; vak: Zone; children?: ReactNode }) {
+  const { open, drie } = useBlad();
+  const sleutel = `deel:${id}:${deel}`;
+  // Op het beginscherm ligt er nog geen tafel om iets op vast te zetten.
+  return (
+    <div className={`fb-pak ${drie?.vast.includes(sleutel) ? "aan" : ""}`} aria-label={naam} {...(drie ? { role: "button", tabIndex: 0, onClick: () => open(sleutel) } : { role: "img" })}>
+      <span className="fb-vak fb-greep" style={plek(vak)} />
+      {children}
+    </div>
+  );
+}
+/** Het vak om een paar vakken heen. */
+const om = (...z: Zone[]): Zone => {
+  const x = Math.min(...z.map((q) => q.x)), y = Math.min(...z.map((q) => q.y));
+  return { x, y, b: Math.max(...z.map((q) => q.x + q.b)) - x, h: Math.max(...z.map((q) => q.y + q.h)) - y };
+};
+
 /** Wat op elk familiebord open ligt: sporen, pionnetjes, Incentives en het eenmalige effect. */
 function Open({ id, z, onEenmalig, kan = false }: { id: string; z: Zones; onEenmalig?(): void; kan?: boolean }) {
   const { zicht } = useBlad();
@@ -36,17 +55,18 @@ function Open({ id, z, onEenmalig, kan = false }: { id: string; z: Zones; onEenm
   const ligt = [gewoon > 0, ultiem > 0, gewoon > 1, gewoon > 2];
   return (
     <>
+      <Pak id={id} deel="sporen" naam="De sporen groot" vak={om(...SPOREN.flatMap((s) => [z[`${s}:1`]!, z[`${s}:${TOP[s]}`]!]))}>
       {SPOREN.map((s) => (
         <div key={s} role="img" aria-label={`Spoor ${SPOORNAAM[s]}: ${f.sporen[s]}`} style={kleur(TEKENS.zeshoek[s]!.kleur)}>
           {Array.from({ length: TOP[s] }, (_, i) => `${s}:${i + 1}`).map((vak, i) => <i key={vak} className={`fb-stap ${i < f.sporen[s] ? "vol" : ""}`} data-symbool={INVAK[vak] ?? s} style={plek(z[vak]!)} />)}
         </div>
       ))}
-      <div role="img" aria-label={`Populatie: ${f.P} beschikbaar, vaste voorraad ${f.vasteP}`}>
-        <span className="fb-vak" data-symbool="populatie" style={plek(z.populatie!)} />
+      </Pak>
+      <Pak id={id} deel="populatie" naam={`Populatie: ${f.P} beschikbaar, vaste voorraad ${f.vasteP}`} vak={z.populatie!}>
         {[1, 2, 3].map((n) => n <= f.P && <img key={n} className="fb-pion" src={pionbeeld(id)} alt="" draggable={false} data-symbool="populatie" style={plek(z[`populatie:${n}`]!)} />)}
         {f.P > 3 && <b className="fb-meer" style={plek(z["populatie:3"]!)}>+{f.P - 3}</b>}
-      </div>
-      <div role="img" aria-label={`Nog ${gewoon} gewone ${gewoon === 1 ? "Incentive" : "Incentives"}${ultiem ? " en 1 ultieme" : ""}`}>
+      </Pak>
+      <Pak id={id} deel="incentives" naam={`Nog ${gewoon} gewone ${gewoon === 1 ? "Incentive" : "Incentives"}${ultiem ? " en 1 ultieme" : ""}`} vak={z.incentives!}>
         {ligt.map((daar, i) => {
           const symbool = i === 1 ? "ultieme-incentive" : "incentive";
           const stijl = plek(z[`incentive:${i + 1}`]!);
@@ -54,10 +74,10 @@ function Open({ id, z, onEenmalig, kan = false }: { id: string; z: Zones; onEenm
             ? <img key={i} className="fb-incentive" src={incentivefiche(id, i === 1 ? "ultiem" : incentivebeloning(f.sporen.I))} alt="" draggable={false} data-symbool={symbool} style={stijl} />
             : <span key={i} className="fb-vak" data-symbool={symbool} style={stijl} />;
         })}
-      </div>
+      </Pak>
       {onEenmalig
         ? <button className={`fb-eenmalig ${kan ? "kan" : ""}`} style={plek(z.eenmalig!)} title={titel} aria-label={`Eenmalig: ${EENMALIG[id]}`} onClick={onEenmalig}>{token}</button>
-        : <span className="fb-eenmalig" style={plek(z.eenmalig!)} title={titel}>{token}</span>}
+        : <Pak id={id} deel="eenmalig" naam={titel} vak={z.eenmalig!}><span className="fb-eenmalig" style={plek(z.eenmalig!)} title={titel}>{token}</span></Pak>}
     </>
   );
 }
@@ -105,7 +125,8 @@ function Kaarten({ id, z }: { id: string; z: Zones }) {
   return (
     <>
       <button className="fb-open" style={{ width: `${z.geld!.x * 100}%` }} onClick={() => open(`familie:${id}`)} aria-label="Open je familiebord" />
-      <Open id={id} z={z} kan={extra || eenmaligKan} onEenmalig={() => open(extra ? "huis" : `familie:${id}`)} />
+      <Open id={id} z={z} kan={extra || eenmaligKan} onEenmalig={() => { open(`deel:${id}:eenmalig`); if (extra) drie?.zetPaneel({ id: `deel:${id}:eenmalig`, zone: "rest" }); }} />
+      <Pak id={id} deel="middelen" naam="Je middelen groot" vak={om(z.geld!, z.legitimiteit!)} />
       <section className="fb-kaarten" data-onderdeel="SCHERM-hand" style={plek(z.hand!)} aria-label={`Invloedskaarten: ${hand.length} van ${HANDLIMIET}`}>
         {hand.map(({ id: kaart, ligtKlaar }, i) => (
           <button key={i} data-onderdeel={kaart} className={`${speelbaar.has(kaart) ? "kan" : ""} ${ligtKlaar ? "ligtklaar" : ""}`} onClick={() => open(kaart)} aria-label={`Invloedskaart: ${invloedskaartnaam(inhoud, kaart)}${ligtKlaar ? ", ligt klaar" : ""}`}>
@@ -134,9 +155,10 @@ function Kaarten({ id, z }: { id: string; z: Zones }) {
       </section>
       <section className="fb-fiches" style={plek(z.fiches!)} aria-label={`Technologiefiches: ${f.fiches.length}`}>
         {f.fiches.map((fiche, i) => (
-          <button key={i} className={bezit ? "kan" : ""} onClick={() => open("bezit")} title={fiche ? fichenaam(inhoud, fiche) : "Fiche"}><i data-symbool="fiche"><Icoon naam="fiche" symbool="fiche" /></i><span>{fiche && techniekdelen(fichenaam(inhoud, fiche))[0]}</span></button>
+          <button key={i} className={bezit ? "kan" : ""} onClick={() => open(`deel:${id}:fiches`)} title={fiche ? fichenaam(inhoud, fiche) : "Fiche"}><i><Ficheteken fiche={fiche} /></i><span>{fiche && techniekdelen(fichenaam(inhoud, fiche))[0]}</span></button>
         ))}
       </section>
+      {([["hand", "hand", "Al je invloedskaarten groot"], ["personages", "personages", "Al je personages groot"], ["techniek", "engine", "Al je upgrades en enginekaarten groot"], ["fiches", "fiches", "Al je technologiefiches groot"]] as const).map(([deel, zone, naam]) => <Pak key={deel} id={id} deel={deel} naam={naam} vak={{ ...z[zone]!, h: 0.105 }} />)}
       <button className="fb-alles" onClick={() => open("bezit")}>alles bekijken ›</button>
     </>
   );

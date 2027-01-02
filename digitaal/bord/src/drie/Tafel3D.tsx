@@ -1,3 +1,4 @@
+import { techteken } from "../techtekens.ts";
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { tegelplekken } from "../../../motor/src/aanschaf.ts";
 import { koopprijs } from "../../../motor/src/biedfase.ts";
@@ -298,7 +299,7 @@ export function Tafel3D({ scherm, schuif, vloot, kiesVloot, venster }: Tafelstan
           {overzicht && <Overzicht id={overzicht} breed={maat.b} hoog={maat.h} vast />}
           {!overzicht && kader && vast.length === 0 && !venster && <Overzicht id={kader} breed={maat.b} hoog={maat.h} vast={false} />}
           <Vastgezet breed={maat.b} hoog={maat.h} opGrid={scherm === 1} />
-          {wijst && !venster && !vast.includes(wijst.id) && (isKaart(wijst.id)
+          {wijst && !venster && !vast.includes(wijst.id) && (isKaart(wijst.id) && !wijst.id.startsWith("vloot:")
             ? <Zweefkaart key={wijst.id} id={wijst.id} bij={wijst.r} breed={maat.b} hoog={maat.h} om={vak.current!.getBoundingClientRect()} />
             : <Voorbeeld key={wijst.id} id={wijst.id} bij={wijst.r} />)}
           <Inhand toneel={ctx.toneel} opGrid={scherm === 1} naarGrid={(open) => { viaHand.current = open; schuif(open ? 1 : 0); }} />
@@ -588,7 +589,7 @@ function Griddeel({ klik, isDoel, kanHier: kanVak, gekozenVak, gekozen, kanVlieg
     const gloed: Gloed | undefined = gekozen === v.id ? "gekozen" : l.gloed ?? (eigen ? "kan" : undefined);
     stukken.push({
       id: `vloot:${v.id}`, soort: "vloot", kleur: v.eigenaar ? HUIS[v.eigenaar]!.kleur : "#23262c", x, z, y: 1.1, maat, gloed,
-      schepen: v.schepen.slice(0, 3).map((s) => ({ t: scheepsvorm(s.aanval, s.verdediging), ...(s.fiche && { tech: inhoud.techniek.get(s.fiche)?.level ?? 1 }) })).concat(neer?.vloot === v.id && nieuw ? [{ t: scheepsvorm(nieuw.aanval, nieuw.verdediging) }] : []),
+      schepen: v.schepen.slice(0, 3).map((s) => ({ t: scheepsvorm(s.aanval, s.verdediging), ...(s.fiche && { tech: techteken(inhoud.techniek.get(s.fiche)?.tekst) ?? "werk" }) })).concat(neer?.vloot === v.id && nieuw ? [{ t: scheepsvorm(nieuw.aanval, nieuw.verdediging) }] : []),
     });
     const schade = v.schepen.reduce((a, s) => a + s.schade, 0);
     const d = (v.schepen.length > 1 ? 36 : 22) * maat;

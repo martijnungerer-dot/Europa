@@ -1,4 +1,5 @@
 import plekken from "../../../ontwerp/digitaal-bord/kaartstijl/symbolen.json" with { type: "json" };
+import { TECHTEKENS } from "./techtekens.ts";
 
 /**
  * Eén vaste betekenis per symbool, op elke kaart en overal op het scherm. Wens van Martijn (2-1-2027): "bij zweven
@@ -69,7 +70,11 @@ const SYMBOOL: Record<string, [naam: string, betekenis: string]> = {
 const ANDERS: Record<string, string> = { "?": "keuze", vizier: "aanval", schild: "haven", tech: "T", deepspace: "D", raad: "wet", geschenk: "incentive" };
 /** De sleutel van een teken of icoon op het scherm, als het een vaste betekenis heeft. */
 export const symboolVan = (naam: string): string | undefined => (ANDERS[naam] ?? naam) in SYMBOOL ? ANDERS[naam] ?? naam : undefined;
-export const betekenis = (symbool: string) => SYMBOOL[symbool];
+/** `tech:` ervoor: het symbool van één technologiefiche. */
+export const betekenis = (symbool: string): [naam: string, betekenis: string] | undefined => {
+  const fiche = symbool.startsWith("tech:") ? TECHTEKENS[symbool.slice(5)] : undefined;
+  return fiche ? [fiche.naam, fiche.uitleg] : SYMBOOL[symbool];
+};
 
 export type Plek = [symbool: string, x: number, y: number, b: number, h: number];
 const PLEKKEN = plekken as unknown as Record<string, Plek[]>;

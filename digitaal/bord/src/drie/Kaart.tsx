@@ -13,10 +13,12 @@ import { FACTIE, HUIS, inhoud } from "../spel.ts";
 import { doelplek, factienaam, huis, kaartactie, invloedskaartnaam, keuzetekst, openIncentive, plekken, zettekst } from "../teksten.ts";
 import { Acties, Incentives } from "../Venster.tsx";
 import { scheepsvorm } from "./doelwitten.ts";
+import { deelmaat, Huisdeel, isDeel } from "./Huisdeel.tsx";
 import { Stukplaatje, useStukbeeld } from "./stukbeeld.tsx";
 import type { Soort, Toneel } from "./toneel.ts";
 import { betekenis, symboolOp, type Plek } from "../symbolen.ts";
 import { werfstap } from "./Werf.tsx";
+import { techteken } from "../techtekens.ts";
 import { BOUWPLEK, factiezones, missiezone, rondje, zonesVan, type Zone } from "./zones.ts";
 
 const hemelbeelden = import.meta.glob<string>("../../../../ontwerp/digitaal-bord/kaartstijl/hemel/*.jpg", { query: "?inline", import: "default", eager: true });
@@ -25,9 +27,9 @@ const invloedbeelden = import.meta.glob<string>("../../../../ontwerp/digitaal-bo
 const invloedbeeld = (id: string): string | undefined => invloedbeelden[`../../../../ontwerp/digitaal-bord/kaartstijl/invloed/${id}.jpg`];
 export const huisfiche = (id: string): Soort => ({ soort: "familiefiche", huis: { id, kleur: HUIS[id]!.kleur, symbool: HUIS[id]!.symbool } });
 
-/** Alles wat als kaart of tegel bestaat, zet je groot vast. De rest (de pot, een familiebord, een vloot) houdt zijn venster. */
+/** Alles wat als kaart of tegel bestaat, zet je groot vast. Ook een vloot of een deel van een familiebord. De rest (de pot, een heel familiebord) houdt zijn venster. */
 export const isKaart = (id: string): boolean =>
-  inhoud.ontwikkelingskaarten.has(id) || inhoud.tegels.has(id) || inhoud.invloedskaarten.has(id) || id in FACTIE || id === "missie" || /^(event|wet|vak):/.test(id);
+  inhoud.ontwikkelingskaarten.has(id) || inhoud.tegels.has(id) || inhoud.invloedskaarten.has(id) || id in FACTIE || id === "missie" || /^(event|wet|vak):/.test(id) || isDeel(id);
 export const isOverzicht = (id: string): boolean => /^(facties|infra|lijn|rij)(:|$)/.test(id);
 
 /** Breedte gedeeld door hoogte. */
@@ -57,7 +59,7 @@ const naamVan = (id: string, blad: Tafelblad): string => {
 };
 
 /** De zetten die bij een kaart horen. */
-export const hierbij = (id: string, blad: Tafelblad): MogelijkeZet[] => blad.zetten.filter(({ zet }) => plekken(inhoud, zet).includes(id) || (id.startsWith("vak:") && zet.soort === "plaats-werk" && blad.zicht.vloten.some((v) => `vak:${v.vak}` === id && v.schepen.some((s) => s.id === zet.schip))));
+export const hierbij = (id: string, blad: Tafelblad): MogelijkeZet[] => blad.zetten.filter(({ zet }) => plekken(inhoud, zet).includes(id.endsWith(":eenmalig") && id.split(":")[1] === blad.spel.kijker ? "huis" : id) || (id.startsWith("vloot:") && (zet.soort === "laad-fiche" || zet.soort === "plaats-werk") && blad.zicht.vloten.some((v) => `vloot:${v.id}` === id && v.schepen.some((s) => s.id === zet.schip))) || (id.startsWith("vak:") && zet.soort === "plaats-werk" && blad.zicht.vloten.some((v) => `vak:${v.vak}` === id && v.schepen.some((s) => s.id === zet.schip))));
 /** Kun je een fiche meteen op een schip leggen of eerst op je familiebord, dan gaat het eerst naar je familiebord; daarna pak je het op. */
 const eenvoudig = (kan: MogelijkeZet[]): MogelijkeZet[] => {
   const opBord = kan.filter(({ zet }) => zet.soort === "koop-techniek" && zet.schip === null);
@@ -128,6 +130,7 @@ function vakjeProps(blad: Tafelblad, id: string, zone: { sleutel: string; werf?:
 /** Eén kaart groot. `actief`: met de vakjes als knoppen. */
 export function Kaartzicht({ id, breed, actief }: { id: string; breed: number; actief: boolean }) {
   const blad = useBlad();
+  if (isDeel(id)) return <Huisdeel id={id} breed={breed} />;
   const url = beeldVan(id, blad);
   const hier = actief ? hierbij(id, blad).filter((z) => z.zet.soort !== "incentive") : [];
   const maat = { width: breed, height: breed / verhouding(id), ...(inhoud.tegels.has(id) && { borderRadius: "3.8% / 5.9%" }) };
@@ -183,16 +186,17 @@ export function Vastgezet({ breed, hoog: heel, opGrid }: { breed: number; hoog: 
   const blad = useBlad();
   const { vast: alle, zetVast, paneel } = blad.drie!;
   // Ligt je familiebord open, dan blijven de kaarten erboven, zodat elk vakje te klikken is.
-  const onder = blad.balk === "dicht" ? 0 : 186;
+  const onder = blad.balk === "dicht" || blad.balk === "weg" ? 0 : (Math.min(breed + 104, 1720) * 98) / 574 + 20;
   const hoog = heel - onder;
-  const vast = alle.filter((x) => x.startsWith("vak:") === opGrid);
+  const vast = alle.filter((x) => isDeel(x) || x.startsWith("vak:") === opGrid);
   if (vast.length === 0) return null;
   const ruimte = (breed * 0.86 - (paneel ? PANEEL : 0) - 16 * vast.length) / vast.length;
   return (
     <div className="vastgezet" style={{ bottom: onder }}>
       {vast.map((id) => {
-        const v = verhouding(id);
-        return <Vastekaart key={id} id={id} breed={Math.min(ruimte, v < 1 ? 440 : 620, hoog * 0.9 * v)} weg={() => zetVast(alle.filter((x) => x !== id))} />;
+        const deel = isDeel(id) ? deelmaat(id, blad.zicht) : null;
+        const v = deel ? deel.breed / deel.hoog : verhouding(id);
+        return <Vastekaart key={id} id={id} breed={Math.min(ruimte, deel?.breed ?? (v < 1 ? 440 : 620), hoog * 0.9 * v)} weg={() => zetVast(alle.filter((x) => x !== id))} />;
       })}
     </div>
   );
@@ -366,7 +370,7 @@ export function Voorraad() {
       {f.fiches.map((fiche, i) => {
         if (!fiche) return null;
         const h = fichehand(blad, fiche);
-        return <button key={`${fiche}${i}`} data-hand className={`fichepak ${h ? "pak" : ""}`} aria-label={`Technologiefiche: ${inhoud.techniek.get(fiche)!.tekst}`} title={inhoud.techniek.get(fiche)!.tekst} onClick={() => (h ? neem(h) : drie!.zeg("Dit fiche kan nu op geen schip."))}><Stukplaatje stuk={{ soort: "techfiche", level: inhoud.techniek.get(fiche)!.level }} breed={54} /></button>;
+        return <button key={`${fiche}${i}`} data-hand className={`fichepak ${h ? "pak" : ""}`} aria-label={`Technologiefiche: ${inhoud.techniek.get(fiche)!.tekst}`} title={inhoud.techniek.get(fiche)!.tekst} onClick={() => (h ? neem(h) : drie!.zeg("Dit fiche kan nu op geen schip."))}><Stukplaatje stuk={{ soort: "techfiche", teken: techteken(inhoud.techniek.get(fiche)!.tekst) ?? "werk" }} breed={54} /></button>;
       })}
       <button data-hand className={`incentivepak ${incentive ? "pak" : ""}`} title={incentive ? "Incentive plaatsen" : `Incentive: ${nietIncentive}`} aria-label={incentive ? "Pak een Incentive" : `Incentive plaatsen kan nu niet: ${nietIncentive}`} onClick={() => (incentive ? neem(incentive) : drie!.zeg(nietIncentive))}><Icoon naam="geschenk" maat={20} /><span>Incentive</span></button>
     </span>
@@ -374,7 +378,7 @@ export function Voorraad() {
 }
 
 /** Alles waar je nu een pion voor kunt gebruiken. */
-function pionhand(blad: Tafelblad): Hand | null {
+export function pionhand(blad: Tafelblad): Hand | null {
   const { zetten, doe, open, spel, drie } = blad;
   const metP = ({ zet }: MogelijkeZet) =>
     zet.soort === "publieke-werken" || (zet.soort === "p-tegel" && (inhoud.tegels.get(zet.tegel)!.activering?.P ?? 0) > 0) || (zet.soort === "koop-techniek" && inhoud.techniek.get(zet.techniek)!.P > 0) ||
@@ -400,13 +404,14 @@ export function fichehand({ zetten, zicht, doe, open, drie }: Tafelblad, fiche: 
       if (gelijk) return doe(kan[0]!.zet);
       drie!.pak(null);
       open(`vloot:${v.id}`);
+      drie!.zetPaneel({ id: `vloot:${v.id}`, zone: "rest" });
     });
   }
-  return opties.size === 0 ? null : { vorm: { soort: "techfiche", level: inhoud.techniek.get(fiche)!.level }, titel: `fiche ${fiche}`, opties, vast: true, moet: false, opGrid: true };
+  return opties.size === 0 ? null : { vorm: { soort: "techfiche", teken: techteken(inhoud.techniek.get(fiche)!.tekst) ?? "werk" }, titel: `fiche ${fiche}`, opties, vast: true, moet: false, opGrid: true };
 }
 
 /** Een Incentive: waar hij kan, en daarna kies je wie er mee mag doen. */
-function incentivehand({ zetten, spel, open, drie }: Tafelblad): Hand | null {
+export function incentivehand({ zetten, spel, open, drie }: Tafelblad): Hand | null {
   const plaatsen = new Set(zetten.flatMap(({ zet, reden }) => (zet.soort === "incentive" && !reden ? [doelplek(zet.doel)] : [])));
   if (plaatsen.size === 0) return null;
   const opties = new Map([...plaatsen].map((plek) => [plek, () => {

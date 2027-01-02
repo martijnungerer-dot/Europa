@@ -120,6 +120,8 @@ export function Linkerstrook() {
   const { zicht, zetten, open, spel, balk, zetBalk } = useBlad();
   const [tab, wijs] = useState<string | null>(null);
   const [vast, zetVast] = useState(false);
+  /** Hoe je familiebord lag voordat je er even naar keek. */
+  const rust = useRef<"dicht" | "weg">("dicht");
   const [plek, zetPlek] = useState(0);
   const [breed, zetBreed] = useState(false);
   const strook = useRef<HTMLElement>(null);
@@ -159,8 +161,8 @@ export function Linkerstrook() {
 
   // Het informatiebalkje van je eigen huis: aanwijzen laat je familiebord zien, een klik zet het vast of klapt het weer in.
   const eigenbalk = {
-    onMouseEnter: () => balk === "dicht" && zetBalk("kijk"),
-    onMouseLeave: () => balk === "kijk" && zetBalk("dicht"),
+    onMouseEnter: () => { if (balk === "dicht" || balk === "weg") { rust.current = balk; zetBalk("kijk"); } },
+    onMouseLeave: () => balk === "kijk" && zetBalk(rust.current),
     onClick: () => zetBalk(balk === "vast" ? "dicht" : "vast"),
   };
   const stap = () => { weg(); if (breed) open("links"); else zetBreed(true); };
