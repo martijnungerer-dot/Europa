@@ -18,7 +18,9 @@ import { logregels } from "../../logboek/src/logregels.ts";
 import { HUIS, inhoud, motor } from "./spel.ts";
 import { huis, kortPotdeel, racetekst } from "./teksten.ts";
 import { Venster } from "./Venster.tsx";
-import { Verloop } from "./verloop.ts";
+import { Online, ONLINE } from "./online/Online.tsx";
+import { OnlineVerloop } from "./online/onlineverloop.ts";
+import { type Spel, Verloop } from "./verloop.ts";
 import { Vraag } from "./Vraag.tsx";
 import { Linkerstrook, Linksoverzicht } from "./Linkerstrook.tsx";
 
@@ -33,7 +35,9 @@ function lees(): Verloop | null {
     return null;
   }
 }
-function bewaar(spel: Verloop): void {
+function bewaar(spel: Spel): void {
+  // Online bewaart de server de partij.
+  if (!(spel instanceof Verloop)) return;
   try {
     localStorage.setItem(OPSLAG, JSON.stringify(spel.opslaan()));
   } catch {
@@ -79,18 +83,28 @@ export interface Weergave {
 }
 
 export function App({ weergave }: { weergave?: Weergave }) {
-  const [spel, zetSpel] = useState<Verloop | null>(null);
+  const [spel, zetSpel] = useState<Spel | null>(null);
+  const [online, zetOnline] = useState(() => location.hash.startsWith(ONLINE));
+  const gaOnline = (aan: boolean) => {
+    // Wie de pagina vernieuwt of een uitnodiging opent, komt zo weer bij het online deel uit.
+    history.replaceState(null, "", aan ? ONLINE : location.pathname + location.search);
+    zetOnline(aan);
+  };
   // De partij die je net stopte gaat voor op wat er bij het openen bewaard was.
   const [vorige, zetVorige] = useState(lees);
+  if (!spel && online) return <Online speel={zetSpel} terug={() => gaOnline(false)} />;
   if (!spel) {
     const start = (families: string[], afdekken: boolean, zelf: string | null) => zetSpel(Verloop.nieuw(motor, { zaad: crypto.randomUUID(), families }, afdekken, zelf));
     const Kies = weergave?.Begin ?? Begin;
-    return <Kies start={start} verder={vorige && (() => zetSpel(vorige))} />;
+    return <Kies start={start} verder={vorige && (() => zetSpel(vorige))} online={() => gaOnline(true)} />;
   }
-  return <Bord {...(weergave && { weergave })} spel={spel} stop={() => (zetVorige(spel.staat.uitslag ? null : spel), zetSpel(null))} />;
+  return <Bord {...(weergave && { weergave })} spel={spel} stop={() => {
+    if (spel instanceof Verloop) zetVorige(spel.staat.uitslag ? null : spel);
+    zetSpel(null);
+  }} />;
 }
 
-function Bord({ spel, stop, weergave }: { spel: Verloop; stop(): void; weergave?: Weergave }) {
+function Bord({ spel, stop, weergave }: { spel: Spel; stop(): void; weergave?: Weergave }) {
   const [getekend, teken] = useState(0);
   const [venster, zetVenster] = useState<string | null>(null);
   // Op de 3D-tafel staan kaarten groot vast, met hooguit drie naast elkaar; al het andere opent in een venster.
@@ -111,7 +125,11 @@ function Bord({ spel, stop, weergave }: { spel: Verloop; stop(): void; weergave?
     }
   };
   const [paneel, zetPaneel] = useState<"logboek" | "hulp" | "feedback" | null>(null);
-  const [feedback, zetFeedback] = useState(() => leesFeedback(spel.opslaan().partij.opties.zaad));
+  const [feedback, zetFeedback] = useState(() => {
+    const f = leesFeedback(spel.id);
+    // Een online partij die je opnieuw opent, kent je eerdere zetten niet meer.
+    return { ...f, gevraagdTot: Math.min(f.gevraagdTot, spel.gedaan.length) };
+  });
   const [wijst, zetWijst] = useState(false);
   const [melding, zetMelding] = useState<Melding | null>(null);
   const [scherm, schuif] = useState<0 | 1>(0);
@@ -186,6 +204,23 @@ function Bord({ spel, stop, weergave }: { spel: Verloop; stop(): void; weergave?
     teken((n) => n + 1);
   };
 
+  // Online verandert het bord ook door wat een ander doet, en komt een fout pas na het antwoord van de server.
+  const online = spel instanceof OnlineVerloop ? spel : null;
+  const klokstand = useRef({ generatie: staat.generatie, ronde: staat.ronde, fase: staat.fase });
+  const verwerkOnline = useRef<(fout: string | null) => void>(() => undefined);
+  verwerkOnline.current = (fout) => {
+    const { generatie, ronde, fase } = spel.staat;
+    if (feedback.vragenrondes && rondeVoorbij(klokstand.current, { generatie, ronde, fase })) {
+      bewaarFeedback({ ...feedback, nogVragen: [spel.kijker], over: { generatie: klokstand.current.generatie, ronde: klokstand.current.ronde } });
+    }
+    klokstand.current = { generatie, ronde, fase };
+    if (fout) toonMelding(fout);
+    else if (spel.nieuweInformatie) toonMelding("Er is nieuwe informatie: wat je hiervoor deed, staat nu vast.");
+    sluitNieuws(false);
+    teken((n) => n + 1);
+  };
+  useEffect(() => online?.volg((fout) => verwerkOnline.current(fout)), [online]);
+
   const bewaarFeedback = (nieuw: Feedback) => {
     zetFeedback(nieuw);
     try {
@@ -205,7 +240,7 @@ function Bord({ spel, stop, weergave }: { spel: Verloop; stop(): void; weergave?
       generatie: staat.generatie,
       ronde: staat.ronde,
       fase: staat.fase,
-      zetten: spel.opslaan().partij.zetten.length,
+      zetten: spel.gedaan.length,
       scherm: scherm === 0 ? "kolonie" : "ruimte",
       venster: { b: innerWidth, h: innerHeight },
       laatste: spel.logboek.slice(-3).map((g) => g.tekst),
@@ -217,11 +252,11 @@ function Bord({ spel, stop, weergave }: { spel: Verloop; stop(): void; weergave?
   });
   const [vraagt, ...daarna] = feedback.nogVragen;
   // De automatische families zetten één voor één, met een korte pauze, zodat je kunt volgen wat er gebeurt.
-  const [automaat] = useState(() => maakAutomaat(spel.opslaan().partij.opties.zaad));
-  const wacht = spel.automaat && !vraagt && !melding && !wijst;
+  const [automaat] = useState(() => maakAutomaat(spel.id));
+  const wacht = spel instanceof Verloop && spel.automaat && !vraagt && !melding && !wijst;
   useEffect(() => {
     if (!wacht) return;
-    const klokje = window.setTimeout(() => voer(() => spel.speelAutomaat(automaat), true), 450);
+    const klokje = window.setTimeout(() => voer(() => spel instanceof Verloop && spel.speelAutomaat(automaat), true), 450);
     return () => window.clearTimeout(klokje);
   }, [wacht, getekend]);
   const vragenronde = vraagt && !melding && !wijst && (
@@ -231,11 +266,11 @@ function Bord({ spel, stop, weergave }: { spel: Verloop; stop(): void; weergave?
       nog={daarna.length}
       ronde={`Ronde ${feedback.over.ronde} van generatie ${feedback.over.generatie}`}
       open={feedback.meldingen.filter((m) => m.familie === vraagt && isOpen(m))}
-      onderdelen={teWaarderen(inhoud, feedback, spel.opslaan().partij.zetten, vraagt)}
+      onderdelen={teWaarderen(inhoud, feedback, spel.gedaan, vraagt)}
       klaar={(meldingen, cijfers) => {
         let nieuw = meldingen.reduce((f, m) => bewaarMelding(f, m.id ? m : { ...nieuweMelding({ ...m, familie: vraagt, soort: "opmerking" }), moment: { ...nieuweMelding({}).moment, ...feedback.over, fase: "biedfase" } }), feedback);
         nieuw = cijfers.reduce((f, c) => bewaarWaardering(f, { ...c, familie: vraagt, tijd: new Date().toISOString(), ...feedback.over }), nieuw);
-        bewaarFeedback({ ...nieuw, nogVragen: daarna, gevraagdTot: daarna.length > 0 ? nieuw.gevraagdTot : spel.opslaan().partij.zetten.length });
+        bewaarFeedback({ ...nieuw, nogVragen: daarna, gevraagdTot: daarna.length > 0 ? nieuw.gevraagdTot : spel.gedaan.length });
       }}
     />
   );
@@ -304,7 +339,7 @@ function Bord({ spel, stop, weergave }: { spel: Verloop; stop(): void; weergave?
           <b>Generatie {staat.generatie} · Ronde {staat.ronde}</b>
           <span title={`Haalt iemand ${RACEDOEL} VP op het scorespoor, dan is dat de laatste generatie. Het spel duurt ${GENERATIES.minstens} tot ${GENERATIES.hooguit} generaties.`}>{racetekst(staat)}</span>
           <s />
-          <span className="fase">{fasenaam}{wie && (spel.automaat ? ` — ${wie} is aan zet (automatisch)` : ` — ${wie}: ${opdracht(staat)}`)}</span>
+          <span className="fase">{fasenaam}{online && spel.automaat ? ` — ${online.gestopt ? "de partij is gestopt" : online.bezig ? "je zet gaat naar de server…" : wie ? `${wie} is aan zet` : "er wordt gewacht op een keuze"}` : wie && (spel.automaat ? ` — ${wie} is aan zet (automatisch)` : ` — ${wie}: ${opdracht(staat)}`)}</span>
         </span>
         <span className="knoppen">
           {!weergave && feedbackknoppen}
@@ -390,7 +425,7 @@ function Bord({ spel, stop, weergave }: { spel: Verloop; stop(): void; weergave?
         {paneel && (
           <aside className="paneel" data-onderdeel={`SCHERM-${paneel}`}>
             <header><b>{{ logboek: "Logboek", hulp: "Speelhulp", feedback: "Mijn feedback" }[paneel]}</b><button onClick={() => zetPaneel(null)} aria-label="Sluiten">✕</button></header>
-            {paneel === "logboek" && spel.allesOpen && <p className="knoppen"><button className="klein" onClick={() => download(spel)}>Download alle acties</button></p>}
+            {paneel === "logboek" && spel instanceof Verloop && spel.allesOpen && <p className="knoppen"><button className="klein" onClick={() => download(spel)}>Download alle acties</button></p>}
             {paneel === "logboek" ? <ol>{spel.logboek.toReversed().slice(0, 200).map((g, i) => <li key={i}>{g.tekst}</li>)}</ol> : paneel === "feedback" ? (
               <>
                 <label className="aanuit"><input type="checkbox" checked={feedback.vragenrondes} onChange={(e) => bewaarFeedback({ ...feedback, vragenrondes: e.target.checked })} /> Vragenronde na elke ronde</label>
@@ -399,11 +434,11 @@ function Bord({ spel, stop, weergave }: { spel: Verloop; stop(): void; weergave?
                   mag={(familie) => spel.allesOpen || familie === spel.kijker}
                   bewerk={zetMelding}
                   wis={(id) => bewaarFeedback(wisMelding(feedback, id))}
-                  download={() => geefBestand(JSON.stringify(uitvoer(feedback, spel.opslaan().partij)), "application/json", `europa-feedback-${feedback.partij.slice(0, 8)}.json`)}
+                  download={() => geefBestand(JSON.stringify(uitvoer(feedback, spel instanceof Verloop ? spel.opslaan().partij : { online: spel.id })), "application/json", `europa-feedback-${feedback.partij.slice(0, 8)}.json`)}
                 />
-                {!spel.allesOpen && <p className="hulp zacht">In de download staan ook de geheime biedingen.</p>}
+                {!spel.allesOpen && spel instanceof Verloop && <p className="hulp zacht">In de download staan ook de geheime biedingen.</p>}
               </>
-            ) : <Hulp opTafel={weergave !== undefined} alles={() => (zetPaneel(null), open("alles"))} stop={stop} />}
+            ) : <Hulp opTafel={weergave !== undefined} alles={() => (zetPaneel(null), open("alles"))} stop={stop} online={online !== null} />}
           </aside>
         )}
         {staat.uitslag && <Uitslag spel={spel} stop={stop} />}
@@ -426,10 +461,10 @@ function opdracht({ beurt, vraag }: Staat): string {
   return over.length > 0 ? `kies ${over.join(" of ")}` : "je acties zijn op, beëindig je beurt";
 }
 
-function Hulp({ alles, stop, opTafel }: { alles(): void; stop(): void; opTafel: boolean }) {
+function Hulp({ alles, stop, opTafel, online }: { alles(): void; stop(): void; opTafel: boolean; online: boolean }) {
   return (
     <div className="hulp">
-      <p className="knoppen"><button className="klein" onClick={alles}>Alles wat je nu kunt doen</button><button className="klein" onClick={stop}>Partij stoppen</button></p>
+      <p className="knoppen"><button className="klein" onClick={alles}>Alles wat je nu kunt doen</button><button className="klein" onClick={stop}>{online ? "Terug naar mijn partijen" : "Partij stoppen"}</button></p>
       {opTafel && (
         <>
           <h4>De muis</h4>
@@ -454,7 +489,7 @@ function Hulp({ alles, stop, opTafel }: { alles(): void; stop(): void; opTafel: 
   );
 }
 
-function Uitslag({ spel, stop }: { spel: Verloop; stop(): void }) {
+function Uitslag({ spel, stop }: { spel: Spel; stop(): void }) {
   const { winnaars, stand } = spel.staat.uitslag!;
   const gelijk = stand.filter((x) => x.vp === stand[0]!.vp).length > 1;
   return (

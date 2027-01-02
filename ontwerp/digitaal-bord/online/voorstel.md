@@ -1,6 +1,6 @@
 # Online spelen: Supabase met een login per speler
 
-**Status:** voorstel van Claude (28-12-2026), op verzoek van Martijn. Sinds 29-12-2026 staan de tabellen en de spelserver in het gratis Supabase-project "Europa bordspel" (Frankfurt). Het bord gebruikt ze nog niet. Het spelen aan één scherm blijft gewoon werken.
+**Status:** voorstel van Claude (28-12-2026), op verzoek van Martijn. Sinds 29-12-2026 staan de tabellen en de spelserver in het gratis Supabase-project "Europa bordspel" (Frankfurt). Het bord gebruikt ze via `Online spelen`. Het spelen aan één scherm blijft gewoon werken.
 
 **Vraag van Martijn:** "Er moet ook een ruimte worden ingericht in supabase, een login voor meerdere personen met Authentication en dat soort zaken."
 
@@ -100,9 +100,11 @@ Op het echte Supabase gecontroleerd op 29-12-2026, met vier proefaccounts: inlog
 |---|---|---|
 | 1 | Supabase-account koppelen aan Claude (gedaan) | Martijn |
 | 2 | Project in Frankfurt (gedaan), `schema.sql` erin (gedaan), zelf aanmelden uit, openbare seintjes uit | Martijn, in het dashboard |
-| 3 | Spelserver op Supabase (gedaan, met de oude motor); opnieuw zetten nu PR 81 op `main` staat, samen met `wijzigingen/` | Claude |
-| 4 | Inlogscherm en wachtkamer op het bord | Claude, samen met het werk aan het bord |
+| 3 | Spelserver op Supabase (gedaan); opnieuw zetten bij elke nieuwe motorversie | Claude |
+| 4 | Inlogscherm en wachtkamer op het bord (gebouwd; nog live te testen) | Claude |
 | 5 | Accounts voor de medespelers | Martijn |
+| 6 | Eigen website op GitHub Pages | Claude, na akkoord van Martijn |
+| Later | Bij uitrol naar betalende spelers: zelf aanmelden, betalen, passkeys, CAPTCHA en controle op gelekte wachtwoorden | Martijn beslist |
 
 ## Gekozen
 
