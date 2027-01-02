@@ -10,7 +10,8 @@ Verkleinde art voor het speelbare bord in `digitaal/bord/`. Martijn koos op 28-1
 | `invloed/` | De 24 invloedskaarten en de achterkant (`rug.jpg`), 680 pixels breed, in de gekozen kleuren koper en staalblauw |
 | `invloed-maken/` | Script, sjabloon en Flow-achtergrond waarmee de invloedskaarten uit `data/` worden gemaakt |
 | `factietegels/` | Voorstel: de vijf factietegels (88 x 63 mm) met tekst, en `zones.json` met de plaats van elk vak (deel van breedte en hoogte; sleutels zoals in de regelmotor) |
-| `factietegels-maken/` | Script en opmaak voor de factietegels; verandert §7, pas dan `F` in `maak.py` aan |
+| `borden/` | Voorstel: vijf familieborden (A5), het generatieschip en Publieke Werken met art en regels in één beeld, en `zones-borden.json` |
+| `tegels-maken/` | `maak.py` maakt de factietegels (inhoud uit §7 staat in `F`), `borden.py` de borden |
 | `zegels/` | De glimmende tokens van de kaarten: geld, materiaal, populatie en de vier sporen |
 | `achtergronden/` | Europa van boven voor de kolonie, en Europa met Jupiter voor het grid |
 

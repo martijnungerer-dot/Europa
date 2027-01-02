@@ -4,26 +4,7 @@ de losse beelden en zones.json met de plaats van elk vak.
 Gebruik: python3 maak.py <map met de art in 2K> <map voor het resultaat> && node beelden.js <map voor het resultaat>
 De inhoud volgt regels/07-facties.md. Verandert daar een beloning, pas dan F hieronder aan.
 """
-import base64,io,re,sys
-from pathlib import Path
-from PIL import Image
-HIER=Path(__file__).resolve().parent; B=HIER.parents[1]; ART=Path(sys.argv[1]); UIT=Path(sys.argv[2])
-b64=lambda b:base64.b64encode(b).decode()
-def zegel(p):
-    im=Image.open(p).convert('RGBA'); im=im.crop(im.split()[3].point(lambda v:255 if v>150 else 0).getbbox()); im.thumbnail((190,190),Image.LANCZOS)
-    o=io.BytesIO(); im.save(o,'WEBP',quality=92); return 'data:image/webp;base64,'+b64(o.getvalue())
-def art(n):
-    im=Image.open(ART/f'{n}.jpg').convert('RGB'); im.thumbnail((2000,2000),Image.LANCZOS); o=io.BytesIO(); im.save(o,'JPEG',quality=90); return 'data:image/jpeg;base64,'+b64(o.getvalue())
-Z={n:zegel(B/f'kaartstijl/zegels/{n}.png') for n in ['G','T','D','I','invloed','materiaal','populatie']}
-Z|={n:zegel(HIER/f'zegels/{n}.png') for n in ['FA-corporatie','FA-denktank','FA-kolonistenraad','FA-prospecteerders','FA-technisch-gilde']}
-ic=lambda n:re.sub(r' xmlns="[^"]+"',' class="ic"',(B/f'iconen/{n}.svg').read_text().strip())
-IC={n:ic(n) for n in ['invloedskaart','upgrade','engine','fiche','vloot']}
-def t(s):
-    """[n] = munt, {x} = zegel of teken, <n VP> = ring met VP. Een getal blijft bij zijn teken."""
-    s=re.sub(r'<(\d) VP>',r'<span class="vp"><b>\1</b><small>VP</small></span>',s)
-    s=re.sub(r'\[(\d+)\]',r'<i class="mu">\1</i>',s)
-    s=re.sub(r'\{([\w-]+)\}',lambda m:f'<img class="ze" alt="" src="{Z[m[1]]}">' if m[1] in Z else IC[m[1]],s)
-    return re.sub(r'(?<![\w>])(\+?\d) ?(<img[^>]*>|<svg.*?</svg>)([.,:]?)',r'<span class="nw">\1\2\3</span>',s)
+from gemeen import *
 # Een vak: (sleutel zoals in de motor, kop, tekst). Een rij: lijst van ('vast'|'kies n', [vakken]).
 AB=('ability',None,None)
 GILDE=[('reparatie','Reparatie','Herstel 1 tegel en gebruik hem meteen.'),('versnelde-bouw','Versnelde Bouw','Bouw 1 tegel en gebruik hem meteen.'),
@@ -37,7 +18,7 @@ F={
   [[('vast',[AB,('direct',None,'[4] 2 {invloed}'),('indirect',None,'{G}')])],[('vast',[('actie','Corporatiekaart','Leg de bovenste Corporatiekaart in de tijdlijn.<1 VP>')])]],
   [('kies 1',[('direct',None,'[4] 2 {invloed}'),('indirect',None,'{G}'),('actie','Corporatiekaart',None),AB])],
   [('vast',[AB])]),
-'FA-denktank':('De Denktank','factie-denktank',(13,0,1),'1× per generatie: koop een {upgrade}, {fiche} of {engine} die een ander al blokkeerde.',
+'FA-denktank':('De Denktank','factie-denktank',(18,0,1),'1× per generatie: koop een {upgrade}, {fiche} of {engine} die een ander al blokkeerde.',
   [[('vast',[AB,('direct',None,'{T} {I}'),('indirect',None,'1 {invloed} 1 {invloedskaart}')])],[('kies 1',DT)]],
   [('kies 1',[('direct',None,'{T} {I}'),('indirect',None,'1 {invloed} 1 {invloedskaart}'),*kort(DT),AB])],
   [('vast',[AB])]),
@@ -64,9 +45,8 @@ def tegel(fid):
     naam,beeld,(y,x,g),ab,een,twee,drie=F[fid]
     rijen=[(1,een,''),(2,[twee],f'<span>{t("[3]")}+</span>'),(3,[drie],'')]
     return f'''<div class="ft" id="{fid}"><div class="art" style="background-image:url({art(beeld)});--y:{y};--x:{x};--g:{g}"></div>
-<header><b class="nm">{naam}</b><div class="bied" data-z="bied">{''.join(f'<i data-z="bied:{i}"></i>' for i in range(1,6))}</div></header>
+<header><b class="nm">{naam}</b></header><div class="bied" data-z="bied"></div>
 <div class="lijf"><div class="rij ab"><div class="kk"><img class="ze" alt="" src="{Z[fid]}"></div><div class="kr" data-z="uitleg"><p><b>Ability</b> {t(ab)}</p></div></div>
 {''.join(f'<div class="rij p{n}"><div class="kk"><strong>{n}e</strong>{extra}</div><div class="kr" data-z="{n}">{"".join(regel(fid,n,g) for g in r)}</div></div>' for n,r,extra in rijen)}</div></div>'''
-L=''.join(f"@font-face{{font-family:B;font-weight:{w};src:url(data:font/woff2;base64,{b64((B/f'kaarten/letters/barlow-semi-condensed-latin-{w}-normal.woff2').read_bytes())})}}" for w in(500,600,700))
 UIT.mkdir(parents=True,exist_ok=True)
 (UIT/'pagina.html').write_text('<!DOCTYPE html><html lang="nl"><meta charset="utf-8"><title>Factietegels van Europa</title><style>'+L+(HIER/'tegel.css').read_text()+'</style><body>'+''.join(map(tegel,F))+'</body></html>')
