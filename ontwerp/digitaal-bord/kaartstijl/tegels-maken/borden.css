@@ -1,5 +1,5 @@
 /* 1u = 1 mm. Kleuren, letters en randen van de infrastructuurtegels. */
-*{box-sizing:border-box;margin:0}body{--u:8px;background:#dfe7e4;padding:20px;display:flex;flex-direction:column;gap:20px;width:1800px}i,em{font-style:normal}
+*{box-sizing:border-box;margin:0}body{--u:8px;background:#dfe7e4;padding:20px;display:flex;flex-direction:column;gap:20px;width:2680px}i,em{font-style:normal}
 .bord{width:calc(210*var(--u));height:calc(148*var(--u));border-radius:calc(3*var(--u));overflow:hidden;position:relative;background:#0d1a22;color:#f3f0e6;font:500 calc(3.4*var(--u))/1.2 B,sans-serif}
 .bord:after{content:"";position:absolute;inset:0;border:calc(.7*var(--u)) solid #b98a45;border-radius:inherit;pointer-events:none}
 h1{font-weight:700;font-size:calc(8*var(--u));line-height:1;text-shadow:0 1px 6px #000}.art{background-size:cover;position:absolute}
@@ -36,7 +36,20 @@ h1{font-weight:700;font-size:calc(8*var(--u));line-height:1;text-shadow:0 1px 6p
 .doe{position:absolute;inset:auto 0 0;height:calc(15.5*var(--u));background:#0d1a22d9;border-top:calc(.2*var(--u)) solid #45606e;display:flex;align-items:center;justify-content:space-between;padding:0 calc(2.6*var(--u)) 0 calc(2.2*var(--u))}.doe b{color:#e8c483;font-weight:700}.doe .vp b{color:#f3f0e6}.doe p{line-height:1.45}.doe .vp{--v:calc(4.2*var(--u));margin:-.5em .1em}.doe>.ze{height:calc(7*var(--u));margin:0}
 .hex u.lang:has(.nw~.nw){font-size:calc(3.1*var(--u));gap:.3em}.nw .ze{margin-left:.14em}.pw .art{height:calc(48*var(--u))}
 .st{padding-bottom:calc(5.2*var(--u))}.st .vp{bottom:calc(1.3*var(--u))}.st em{bottom:calc(2.1*var(--u))}
-/* Bord van een tegenstander: plekken voor de pionnetjes. Vol rondje = vaste populatie bij het begin, gestippeld = nog te krijgen. */
-.mid .pion{width:auto;height:calc(19*var(--u));display:flex;align-items:flex-end;gap:calc(3*var(--u));padding:0 calc(4*var(--u)) calc(2.5*var(--u))}
-.pion i{width:calc(13*var(--u));height:calc(7.5*var(--u));border:calc(.45*var(--u)) dashed #e8c483;border-radius:50%;background:#0b151b90;position:relative}.pion i.vast{border-style:solid}
-.pion img{position:absolute;left:50%;bottom:calc(1*var(--u));height:calc(19*var(--u));transform:translateX(-50%);filter:drop-shadow(0 calc(.6*var(--u)) calc(.8*var(--u)) #000a)}
+/* Familiebord: pionnetjes en Incentives staan open, dus ook bij een tegenstander. Vol rondje = vaste populatie bij het begin, gestippeld = nog te krijgen. */
+.open{align-self:flex-end;display:flex;gap:calc(2*var(--u))}.pion,.inc{border:calc(.3*var(--u)) solid #b98a45;border-radius:calc(1.5*var(--u));background:#0d1a22c8;height:calc(20*var(--u))}
+.pion{display:flex;align-items:flex-end;gap:calc(1.6*var(--u));padding:0 calc(2.2*var(--u)) calc(2.5*var(--u))}
+.pion i{width:calc(11.4*var(--u));height:calc(6.8*var(--u));border:calc(.45*var(--u)) dashed #e8c483;border-radius:50%;background:#0b151b90;position:relative}.pion i.vast{border-style:solid}
+.pion img{position:absolute;left:50%;bottom:calc(1*var(--u));height:calc(17.5*var(--u));transform:translateX(-50%);filter:drop-shadow(0 calc(.6*var(--u)) calc(.8*var(--u)) #000a)}
+.inc{padding:calc(1.2*var(--u)) calc(2.2*var(--u));text-align:center}.inc>b{display:block;color:#e8c483;font-weight:700;font-size:calc(3.4*var(--u));line-height:1;text-align:left;margin-bottom:calc(.9*var(--u))}.inc>div{display:flex;gap:calc(2*var(--u))}
+.inc i{display:grid;place-items:center;width:calc(8.6*var(--u));height:calc(8.6*var(--u));border:calc(.4*var(--u)) dashed #e8c483;border-radius:50%;background:#0b151b90;color:#e8c483;font-size:calc(4*var(--u));line-height:1}.inc i.ult{border-style:double;border-width:calc(.9*var(--u));width:calc(9.6*var(--u));height:calc(9.6*var(--u));margin:calc(-.5*var(--u))}
+.inc u.hz{width:calc(8*var(--u));height:calc(8*var(--u));margin:calc(-1*var(--u));text-decoration:none}.inc small{display:flex;align-items:center;justify-content:center;gap:calc(.4*var(--u));font:700 calc(3.3*var(--u))/1 B;margin-top:calc(1*var(--u))}.inc .ze{height:calc(4*var(--u));margin:0}
+.hex.vol u{background:linear-gradient(160deg,color-mix(in srgb,var(--k),#fff 12%),color-mix(in srgb,var(--k),#0d1a22 22%))}
+/* Eigen bord: rechts wat alleen jij ziet of van jou is */
+.eigen{width:calc(330*var(--u))}.eigen header,.eigen .sporen,.eigen>.art{right:calc(120*var(--u))}
+aside{position:absolute;inset:0 0 0 calc(210*var(--u));border-left:calc(.5*var(--u)) solid #b98a45;background:#101f29;padding:calc(4*var(--u));display:flex;flex-direction:column;gap:calc(3.4*var(--u))}
+aside .mid{align-self:stretch;gap:calc(2*var(--u))}aside .mid div{flex:1;width:auto;height:calc(18.5*var(--u));padding-top:calc(1.1*var(--u));display:flex;flex-direction:column;align-items:center;gap:calc(.6*var(--u))}aside .mid .ze,aside .mid .vp{--v:calc(6.6*var(--u));height:calc(6.6*var(--u))}aside .mid b{font-size:calc(6*var(--u));line-height:1;font-weight:700}aside .mid .vp small{font-size:calc(2.9*var(--u))}
+h2{font:700 calc(3.6*var(--u))/1 B;color:#e8c483;display:flex;justify-content:space-between;margin-bottom:calc(1.2*var(--u))}h2 small{font:600 calc(3*var(--u))/1 B;color:#c3ced3}
+section>div{border:calc(.3*var(--u)) dashed #45606e;border-radius:calc(1.5*var(--u));display:flex;gap:calc(1.6*var(--u));padding:calc(1.2*var(--u));overflow:hidden}section img{height:100%;border-radius:calc(.8*var(--u));flex:none}
+.personages>div{gap:calc(1.1*var(--u));height:calc(38.6*var(--u))}.hand>div{gap:calc(.9*var(--u));height:calc(35*var(--u))}.naast{display:flex;gap:calc(2.4*var(--u))}.engine{flex:1;min-width:0}.engine>div,.tfs>div{height:calc(19*var(--u))}.engine>div{gap:calc(.8*var(--u))}.engine img{width:calc(23.6*var(--u));object-fit:cover;height:100%}
+.tfs>div{align-items:center}.tf{width:calc(8.6*var(--u));height:calc(8.6*var(--u));border-radius:50%;border:calc(.4*var(--u)) dashed #45606e;display:grid;place-items:center}.tf:has(svg){background:#1c86ae;border:calc(.4*var(--u)) solid #fff}.tf .ic{margin:0;width:70%;height:70%}

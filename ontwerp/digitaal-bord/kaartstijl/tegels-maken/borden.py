@@ -1,7 +1,7 @@
 """Bouwt borden.html: de vijf familieborden (A5, 210 x 148 mm), het generatieschip (210 x 148 mm) en Publieke Werken (68 x 44 mm),
 in de stijl van de infrastructuurtegels. Daarna maakt beelden-borden.js de losse beelden en zones-borden.json.
 
-Gebruik: python3 borden.py <map art-scherp> <map voor het resultaat> <beeld van de Roboticsbay> && node beelden-borden.js <map voor het resultaat>
+Gebruik: python3 borden.py <map art-scherp> <map voor het resultaat> <beeld van de Roboticsbay>  [voorbeeld] && node beelden-borden.js <map voor het resultaat>
 De indeling van het familiebord is die van familiebord-simpel-5 (besproken met Martijn, 23-12-2026). Bronnen: regels §2, §4, §9, §10, §11, §15 en data/.
 """
 from gemeen import *
@@ -35,17 +35,36 @@ def spoor(k,naam,kl,top,wat):
         c+=f'<div class="st"><i class="hex" data-z="{k}:{n}"><u class="{lang}">{t(w)}</u></i><em>{n}</em>{VP(v) if v else ""}</div>'
     return f'<div class="spoor" style="--k:{kl}"><div class="sn"><img class="ze" alt="" src="{Z[k]}"><b>{naam}</b></div>{c}</div>'
 HUIS={r['id']:r for r in csv.DictReader(open(R/'familieborden.csv',encoding='utf-8'))}
-def huis(i,ander=False,staan=0):
-    # ander: het bord van een tegenstander, met een plek voor de pionnetjes in plaats van de voorraad (Martijn, 2-1-2027); staan: zoveel pionnetjes erop, alleen als voorbeeld
-    kl,sy,b,(x,y,g),e=H[i]; r=HUIS[i]
-    mid=''.join(f'<div data-z="{n}"><img class="ze" alt="" src="{Z[n]}"></div>' for n in('geld','materiaal','populatie','invloed','legitimiteit'))
-    if ander:
-        mid='<div class="pion" data-z="populatie">'+''.join(f'<i class="{"vast" if n<3 else ""}" data-z="populatie:{n}">'+(f'<img alt="" src="{png(HIER/f"pionnen/{i}.png")}">' if n<=staan else '')+'</i>' for n in (1,2,3))+'</div>'
-    naam=i+('-tegenstander' if ander else '')+('-voorbeeld' if staan else '')
-    return f'''<div class="bord fb" id="{naam}" style="--h:{kl}"><div class="art" style="background-image:url({artp(A/f'huizen/{b}.jpg')});background-position:50% {y}%"></div>
-<header><div class="links"><div class="huis"><i class="hz"><svg viewBox="0 0 24 24">{SY[sy]}</svg></i><div><h1>{r['naam']}</h1><p>{r['richting']}</p></div></div>
-<div class="een" data-z="eenmalig"><div><b>1× per spel</b><span>{t(e)}</span></div><i></i></div></div><div class="mid">{mid}</div></header>
-<div class="sporen">{''.join(spoor(*s) for s in SPOOR)}</div></div>'''
+KS=HIER.parent
+def beeld(p,m=420):
+    im=Image.open(KS/p).convert('RGB'); im.thumbnail((m,m),Image.LANCZOS); o=io.BytesIO(); im.save(o,'JPEG',quality=88); return 'data:image/jpeg;base64,'+b64(o.getvalue())
+# Voorbeeld van een bord halverwege een partij; zonder voorbeeld zijn alle plekken leeg.
+VB={'geld':18,'materiaal':4,'invloed':3,'legitimiteit':1,'VP':12,'P':2,'incentives':2,'sporen':{'G':3,'T':4,'D':2,'I':5},
+'personages':['OK-commodore-rhea','OK-chef-werktuigbouw','OK-astrofysica-chen','OK-bergingskapitein'],'engine':['IN-constructiewerf-l1','IN-datacentrum-l1','IN-raffinaderij-l2'],'fiches':2,'hand':['IK-01','IK-04','IK-09','IK-14']}
+def huis(i,eigen=True,vb=None):
+    """eigen: je eigen bord, met rechts je voorraad en kaarten. Anders het bord van een tegenstander: zonder voorraad en hand.
+    Op allebei staan de pionnetjes en de Incentives (Martijn, 2-1-2027)."""
+    kl,sy,b,(x,y,g),e=H[i]; r=HUIS[i]; v=vb or {}
+    zg=f'<svg viewBox="0 0 24 24">{SY[sy]}</svg>'
+    pion=''.join(f'<i class="{"vast" if n<3 else ""}" data-z="populatie:{n}">'+(f'<img alt="" src="{png(HIER/f"pionnen/{i}.png")}">' if n<=v.get('P',0) else '')+'</i>' for n in (1,2,3))
+    # Een Incentive is een huisfiche van 8 mm. Onder elke plek staat vanaf welke stap op het Invloedspoor je hem hebt (§14); de tweede is de ultieme.
+    inc=''.join(f'<div><i class="{"ult" if n==2 else ""}" data-z="incentive:{n}">'+(f'<u class="hz">{zg}</u>' if n<=v.get('incentives',0) else '')+f'</i><small><img class="ze" alt="" src="{Z["I"]}">{d}{" ★" if n==2 else ""}</small></div>' for n,d in ((1,1),(2,4),(3,7),(4,10)))
+    extra=''
+    if eigen:
+        vak=lambda n,im:f'<div data-z="{n}">{im}<b>{v.get(n,"")}</b></div>'
+        rij=lambda naam,kls,k,sub='':f'<section class="{kls}" data-z="{kls}"><h2>{naam}<small>{sub}</small></h2><div>'+''.join(f'<img alt="" src="{beeld(p)}">' for p in k)+'</div></section>'
+        fi=''.join(f'<i class="tf">{IC["fiche"] if n<v.get("fiches",0) else ""}</i>' for n in range(3))
+        extra=f'''<aside><div class="mid">{''.join(vak(n,f'<img class="ze" alt="" src="{Z[n]}">') for n in('geld','materiaal','invloed','legitimiteit'))}{vak('VP','<span class="vp"><small>VP</small></span>')}</div>
+{rij('Personages','personages',[f'heel/{k}.jpg' for k in v.get('personages',[])])}<div class="naast">{rij('Engine','engine',[f'tegels/{k}.jpg' for k in v.get('engine',[])])}<section class="tfs" data-z="fiches"><h2>Fiches</h2><div>{fi}</div></section></div>
+{rij('Hand','hand',[f'invloed/{k}.jpg' for k in v.get('hand',[])],'max. 5')}</aside>'''
+    sp=''.join(spoor(*q) for q in SPOOR)
+    for k,n in v.get('sporen',{}).items():
+        for m in range(1,n+1): sp=sp.replace(f'class="hex" data-z="{k}:{m}"',f'class="hex vol" data-z="{k}:{m}"')
+    naam=i+('' if eigen else '-tegenstander')+('-voorbeeld' if vb else '')
+    return f'''<div class="bord fb {'eigen' if eigen else ''}" id="{naam}" style="--h:{kl}"><div class="art" style="background-image:url({artp(A/f'huizen/{b}.jpg')});background-position:50% {y}%"></div>
+<header><div class="links"><div class="huis"><i class="hz">{zg}</i><div><h1>{r['naam']}</h1><p>{r['richting']}</p></div></div>
+<div class="een" data-z="eenmalig"><div><b>1× per spel</b><span>{t(e)}</span></div><i></i></div></div><div class="open"><div class="pion" data-z="populatie">{pion}</div><div class="inc" data-z="incentives"><b>Incentives</b><div>{inc}</div></div></div></header>
+<div class="sporen">{sp}</div>{extra}</div>'''
 # generatieschip: staat waar het onderdeel op het schip zit; lijn loopt van de tegel naar het schip (in % van het schipbeeld)
 GS={r['id']:r for r in csv.DictReader(open(R/'generatieschip.csv',encoding='utf-8'))}
 BEELD={'GS-motor':50,'GS-boerderij':75,'GS-terraformingkamer':60,'GS-generatieraad':50,'GS-roboticsbay':50,'GS-laboratorium':50,'GS-scheeps-ai':35,'GS-brug':60}
@@ -62,4 +81,4 @@ def schip():
 def pw():
     return f'''<div class="bord pw" id="publieke-werken"><div class="art" style="background-image:url({artp(A/'publieke-werken/publieke-werken-a.jpg')})"></div><h1>Publieke Werken</h1>
 <div class="doe" data-z="actie"><div><b>Actie</b><p>{t('Krijg <1 VP> en 1 {materiaal}.')}</p><p>{t('Onderhoud van de pot: −[3] deze generatie.')}</p></div><img class="ze" alt="" src="{Z['populatie']}"></div></div>'''
-(UIT/'borden.html').write_text('<!DOCTYPE html><html lang="nl"><meta charset="utf-8"><title>Borden van Europa</title><style>'+L+(HIER/'borden.css').read_text()+'</style><body>'+''.join(map(huis,H))+''.join(huis(i,True) for i in H)+huis('FB-02',True,2)+schip()+pw()+'</body></html>')
+(UIT/'borden.html').write_text('<!DOCTYPE html><html lang="nl"><meta charset="utf-8"><title>Borden van Europa</title><style>'+L+(HIER/'borden.css').read_text()+'</style><body>'+(huis('FB-02',True,VB)+huis('FB-02',False,VB) if 'voorbeeld' in sys.argv else ''.join(huis(i,e) for e in (True,False) for i in H)+schip()+pw())+'</body></html>')
