@@ -1,4 +1,4 @@
-import { buren, DOKRING, kaartOp, laagVan, leegVak, maakSchip, maakVloot, maximum, MAX_VLOTEN, neemSchip, noem, tegenstanderOp, verbonden, vlotenVan } from "./grid.ts";
+import { buren, DOKRING, kaartOp, laagVan, leegVak, maakSchip, maakVloot, maximum, neemSchip, noem, tegenstanderOp, verbonden } from "./grid.ts";
 import { kiesBonus } from "./deepspace.ts";
 import { boorschepen } from "./ptegels.ts";
 import type { Afhandeling, Meekomer, Plaatswijze, Schip, StapVan, Vloot } from "./staat.ts";
@@ -72,8 +72,11 @@ const meegekomen = (tafel: Tafel, { waarden, fiche }: Meevlieger): Schip => ({
   fiche: fiche && voorraad(tafel, tafel.inhoud.techniek.get(fiche)!) > 0 ? fiche : null,
 });
 
-const zetNeer = (tafel: Tafel, speler: string, vak: number, schip: Meevlieger) =>
+/** Heeft de familie al 5 vloten, dan vernietigt zij daarna schepen tot het weer klopt (§11). */
+const zetNeer = (tafel: Tafel, speler: string, vak: number, schip: Meevlieger) => {
+  tafel.eerst({ doe: "vloot-weg", speler });
   land(tafel, speler, vak, maakVloot(tafel, speler, vak, [meegekomen(tafel, schip)]));
+};
 
 /** Een piratenschip blokkeert zijn vakje tot het einde van generatie `tot`, of tot het verslagen is (Bijlage C). */
 export function plaatsPiraat(tafel: Tafel, vak: number, waarden: string, tot: number | null): void {
@@ -92,7 +95,7 @@ export const HEMELSTAPPEN: { [D in Hemelstap]: Afhandeling<StapVan<D>> } = {
     antwoord(tafel, { speler }, keuze) {
       const { laag } = keuze as { laag: 2 | 3 };
       const kaarten = trekTwee(tafel, speler, laag);
-      if (kaarten.length > 0) tafel.eerst({ doe: "kies-hemel", speler, laag, kaarten, wijze: "leeg-anders-over", schip: "basis" });
+      if (kaarten.length > 0) tafel.eerst({ doe: "kies-hemel", speler, laag, kaarten, wijze: "leeg-anders-over", schip: "dokring" });
     },
   },
   "kies-hemel": {
@@ -152,13 +155,9 @@ export const HEMELSTAPPEN: { [D in Hemelstap]: Afhandeling<StapVan<D>> } = {
   land: {
     voer(tafel, { speler, vak, schip }) {
       if (schip === "piraat") return plaatsPiraat(tafel, vak, KAPERSCHIP, null);
-      if (schip === "basis") return { speler, tekst: "Welk schip uit de basis komt hier?", opties: boorschepen(tafel, speler) };
-      if (vlotenVan(tafel, speler).length < MAX_VLOTEN) {
-        if (vrijeRoute(tafel, speler, vak)) return zetNeer(tafel, speler, vak, schip);
-        return { speler, tekst: "Er is geen vrije route. Waar in de Dokring blijft het schip?", opties: DOKRING.map((plek) => ({ vak: plek })) };
-      }
-      tafel.familie(speler).werf.push(meegekomen(tafel, schip));
-      tafel.meld("scheepswerf", `${tafel.huis(speler)} heeft al ${MAX_VLOTEN} vloten; het schip gaat naar de Scheepswerf`, speler);
+      if (schip === "dokring") return { speler, tekst: "Welk schip uit de Dokring komt hier?", opties: boorschepen(tafel, speler) };
+      if (vrijeRoute(tafel, speler, vak)) return zetNeer(tafel, speler, vak, schip);
+      return { speler, tekst: "Er is geen vrije route. Waar in de Dokring blijft het schip?", opties: DOKRING.map((plek) => ({ vak: plek })) };
     },
     antwoord(tafel, { speler, vak, schip: mee }, keuze) {
       if (vliegt(mee)) return zetNeer(tafel, speler, (keuze as { vak: number }).vak, mee);

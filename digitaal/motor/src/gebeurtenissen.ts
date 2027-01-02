@@ -78,7 +78,7 @@ const EFFECTEN: Record<string, (tafel: Tafel, naam: string, plaatser: string | n
   "In beurtvolgorde mag iedere familie één vloot gratis bewegen.": volgorde("jupiter-vloot"),
   "Iedere familie betaalt geld gelijk aan haar geldspoor.": perFamilie((tafel, speler, naam) => betaal(tafel, speler, tafel.familie(speler).sporen.G, naam)),
   "Elke vloot in laag 2 en 3 krijgt 2 schade. De eigenaar verdeelt de schade.": (tafel) =>
-    tafel.eerst(...tafel.staat.vloten.filter((v) => v.vak !== null && laagVan(v.vak) > 1).map((v): Stap => ({ doe: "meteoor", vloot: v.id }))),
+    tafel.eerst(...tafel.staat.vloten.filter((v) => laagVan(v.vak) > 1).map((v): Stap => ({ doe: "meteoor", vloot: v.id }))),
   "Betaal 5 geld voor elke keer dat je deze generatie een versneller kocht. Droeg je links aan de missie bij? Dan betaal je niets.": perFamilie((tafel, speler, naam) => {
     if (!tafel.staat.missie.links.includes(speler)) betaal(tafel, speler, KRACHPRIJS * tafel.familie(speler).versnellers, naam);
   }),
@@ -145,8 +145,8 @@ export const EVENTSTAPPEN: { [D in Eventstap]: Afhandeling<StapVan<D>> } = {
       const { geld, materialen } = tafel.familie(speler);
       const vloten = vlotenVan(tafel, speler);
       const plekken = vloten
-        .filter((v) => v.vak !== null && laagVan(v.vak) === 1 && v.schepen.length < MAX_SCHEPEN)
-        .map((v) => ({ vloot: v.id, vak: v.vak! }));
+        .filter((v) => laagVan(v.vak) === 1 && v.schepen.length < MAX_SCHEPEN)
+        .map((v) => ({ vloot: v.id, vak: v.vak }));
       if (vloten.length < vlootlimiet(tafel, speler)) plekken.push(...DOKRING.map((vak) => ({ vloot: "nieuw", vak })));
       const typen = (Object.keys(SCHEEPSPRIJS) as Scheepstype[]).filter((t) => geld >= SCHEEPSPRIJS[t] - KONVOOIKORTING && materialen >= SCHIPMATERIAAL);
       const opties: Keuze[] = typen.flatMap((schip) => plekken.map((p) => ({ schip, ...p })));

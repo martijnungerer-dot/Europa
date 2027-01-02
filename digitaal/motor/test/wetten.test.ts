@@ -425,7 +425,7 @@ test("wet 3 en 11: een claim in de Dokring telt meteen, een inname in laag 2 in 
   const dokring = (naam: Variantnaam) => {
     const na = (s: Staat) => {
       leg(s, 0, "HD-01"); // 3 materialen
-      return ga(s, vloot(s, ORSINI, null, "2-1"), 0);
+      return ga(s, vloot(s, ORSINI, 1, "2-1"), 0);
     };
     const [zonder, met] = [na(beurt()), na(beurt(naam))];
     return [f(met, ORSINI).geld - f(zonder, ORSINI).geld, met.pot - zonder.pot];
@@ -497,7 +497,7 @@ test("wet 6: aanvallers zwakker, betalen voor een gevecht, of alle vloten sterke
   assert.deepEqual(vecht("Inzetregels"), [2, 2, -2, 2]);
   assert.deepEqual(vecht("Gemilitariseerde grens"), [3, 3, 0, 0]);
   const s = wet(begin(), "Gemilitariseerde grens");
-  vloot(s, ORSINI, null, "2-1");
+  vloot(s, ORSINI, 0, "2-1");
   vloot(s, HALDEN, 0, "2-1");
   vloot(s, null, vak(2, 1), "4-3");
   assert.equal(onderhoudDoorWetten(new Tafel(s, inhoud)), 2, "een piratenschip kost geen onderhoud");

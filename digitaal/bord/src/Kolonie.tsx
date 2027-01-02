@@ -30,7 +30,7 @@ export function Tegenstanders() {
           <button key={id} data-onderdeel={`familie:${id}`} className={`familie kader ${id === spel.actief ? "aan-zet" : ""}`} style={kleur(k)} onClick={() => open(`familie:${id}`)} title={`${huis(inhoud, id)}, plaats ${zicht.beurtvolgorde.indexOf(id) + 1} in de beurtvolgorde`}>
             <span className="art" style={achter(huisbeeld(huis(inhoud, id)))} /><span className="sluier" />
             <span className="familiekop"><i className="zegel"><Icoon naam={symbool} maat={11} /></i><b>{kort(id)}</b><em>{f.vp} VP</em></span>
-            <span className="familievoet"><span className="bezit"><i className="munt">{f.geld}</i><Teken naam="materiaal" maat={18} />{f.materialen}</span><Pionnen wie={id} P={f.P} vast={f.vasteP} /></span>
+            <span className="familievoet">{f.geld !== null && <span className="bezit"><i className="munt">{f.geld}</i><Teken naam="materiaal" maat={18} />{f.materialen}</span>}<Pionnen wie={id} P={f.P} vast={f.vasteP} /></span>
           </button>
         );
       })}

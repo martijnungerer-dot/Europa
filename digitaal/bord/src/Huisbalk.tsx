@@ -39,6 +39,7 @@ export function Eenmalig({ id, tekst, kan = false, onClick }: { id: string; teks
 export function Middelen({ id, zonderP = false }: { id: string; zonderP?: boolean }) {
   const { zicht } = useBlad();
   const f = zicht.families[id]!;
+  if (f.geld === null) return <div className="middelen"><span className="gesloten"><b>Gesloten</b><small>Middelen</small></span></div>;
   return (
     <div className="middelen">
       <span title={`${f.geld} geld`}><i className="munt groot">{f.geld}</i><small>Geld</small></span>

@@ -109,7 +109,9 @@ export function Kop({ children, rechts, tint = "" }: { children: ReactNode; rech
  * populatie; een gebruikt pionnetje is weg en laat een leeg rondje achter. Gestippelde rondjes zijn
  * plekken die de familie nog kan krijgen (de vaste voorraad gaat tot 3).
  */
-export function Pionnen({ wie, P, vast, groot }: { wie: string; P: number; vast: number; groot?: boolean }) {
+/** Hoeveel populatie een ander nog heeft, is geheim (§3): dan staat er niets. */
+export function Pionnen({ wie, P, vast, groot }: { wie: string; P: number | null; vast: number; groot?: boolean }) {
+  if (P === null) return null;
   const plekken = Math.max(3, vast, P);
   const gebruikt = Math.max(0, vast - P);
   const tekst = `Populatie: ${P} beschikbaar${gebruikt ? `, ${gebruikt} gebruikt` : ""}, vaste voorraad ${vast} van hoogstens 3`;

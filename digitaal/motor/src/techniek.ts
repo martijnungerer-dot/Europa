@@ -1,3 +1,4 @@
+import { laagVan } from "./grid.ts";
 import { koopeffect } from "./personages.ts";
 import type { Spoor } from "./opbrengst.ts";
 import type { Schip, Staat } from "./staat.ts";
@@ -171,13 +172,15 @@ export function ficheVan(tafel: Tafel, schip: Schip): Extract<Werking, { soort: 
 
 export const alleSchepen = (staat: Staat): Schip[] => [
   ...staat.vloten.flatMap((v) => v.schepen),
-  ...Object.values(staat.families).flatMap((f) => f.werf),
 ];
 
 export const eigenSchepen = (tafel: Tafel, speler: string): Schip[] => [
   ...tafel.staat.vloten.filter((v) => v.eigenaar === speler).flatMap((v) => v.schepen),
-  ...tafel.familie(speler).werf,
 ];
+
+/** De eigen schepen in de Dokring: alleen daar gaat een fiche op een schip (§10). */
+export const dokschepen = (tafel: Tafel, speler: string): Schip[] =>
+  tafel.staat.vloten.filter((v) => v.eigenaar === speler && laagVan(v.vak) === 1).flatMap((v) => v.schepen);
 
 /** Legt een fiche op een eigen schip, of gesloten op het familiebord als `schip` null is (§10). */
 export function legFiche(tafel: Tafel, speler: string, fiche: string, schip: string | null): void {

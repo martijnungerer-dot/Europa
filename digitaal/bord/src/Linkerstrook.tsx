@@ -273,7 +273,7 @@ function Huistab({ id, breed }: { id: string; breed: boolean }) {
         <>
           <span className="familiekop"><i className="zegel"><Icoon naam={HUIS[id]!.symbool} maat={11} /></i><b>{huis(inhoud, id).replace("Huis ", "")}</b><Nat id={id} /></span>
           <span className="familievoet"><em>{f.vp} VP</em><Pionnen wie={id} P={f.P} vast={f.vasteP} /></span>
-          <span className="familievoet"><span className="bezit"><i className="munt">{f.geld}</i><Teken naam="materiaal" maat={18} />{f.materialen}</span></span>
+          {f.geld !== null && <span className="familievoet"><span className="bezit"><i className="munt">{f.geld}</i><Teken naam="materiaal" maat={18} />{f.materialen}</span></span>}
         </>
       ) : <><i className="zegel"><Icoon naam={HUIS[id]!.symbool} maat={22} /></i><Nat id={id} kort /></>}
     </>

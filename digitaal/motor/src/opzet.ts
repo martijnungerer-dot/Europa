@@ -51,7 +51,6 @@ export function nieuweFamilie(id: string): Familie {
     bijdrage: 0,
     ruilacties: 0,
     latereP: 0,
-    werf: [],
     fiches: [],
     verkenning: [],
     gebruikt: [],

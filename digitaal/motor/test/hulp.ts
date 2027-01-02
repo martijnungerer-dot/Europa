@@ -69,7 +69,7 @@ export function leg(s: Staat, plek: number, kaart: string, gedraaid = false): vo
 }
 
 /** Zet een vloot neer; schepen als "2-1". Geeft het ID van de vloot. */
-export function vloot(s: Staat, eigenaar: string | null, plek: number | null, ...schepen: string[]): string {
+export function vloot(s: Staat, eigenaar: string | null, plek: number, ...schepen: string[]): string {
   const id = `V${s.teller++}`;
   s.vloten.push({
     id,
@@ -90,7 +90,7 @@ export function sporen(s: Staat, speler: string, T: number, D: number, I = 0): v
   Object.assign(s.families[speler]!.sporen, { T, D, I });
 }
 export const van = (s: Staat, id: string) => s.vloten.find((v) => v.id === id);
-export const ga = (s: Staat, id: string, doel: number | "basis") =>
+export const ga = (s: Staat, id: string, doel: number) =>
   motor.doe(s, { soort: "beweeg", speler: s.beurt!.speler, vloot: id, doel }).staat;
 export const antwoord = (s: Staat, keuze: Keuze) => motor.doe(s, { soort: "antwoord", speler: s.vraag!.speler, keuze }).staat;
 export const reden = (s: Staat, zet: Zet) => {

@@ -152,7 +152,7 @@ const KOOP: Record<string, Koop> = {
   "Deze generatie, 1× per ronde: één van je vloten passeert één blokkade zonder te vechten.": { tap: "blokkade", perRonde: true },
   "Deze generatie, 1× per ronde, na een gevecht: krijg 1 materiaal per schip dat daarin is gesneuveld (van elke speler).": { tap: "berging", perRonde: true },
   "1×: +2 aanval voor één schip in één gevechtsronde.": { tap: "aanval" },
-  "1×, tijdens een gevecht, vóór het verdelen van de schade: verplaats één van je schepen van de grid naar de basis.": { tap: "evacuatie" },
+  "1×, tijdens een gevecht, vóór het verdelen van de schade: verplaats één van je schepen van de grid naar de Dokring.": { tap: "evacuatie" },
   "1×: plaats in één biedactie twee munten, op twee verschillende facties. Je betaalt beide munten.": { tap: "twee-munten" },
   "1×, na de onthulling en vóór de factieresolutie: verplaats één van je eigen geplaatste munten naar een andere factie.": { tap: "munt-verplaatsen" },
   "Bij de komende factieresolutie: kies één factie waar je 2e of 3e staat en plaats je marker daar 1 plaats hoger (2e telt als 1e, 3e als 2e).": { tap: "marker-hoger" },

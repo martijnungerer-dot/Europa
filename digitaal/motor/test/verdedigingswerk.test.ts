@@ -30,7 +30,7 @@ function bewaak(s: Staat, plek: number, eigenaar: string = HALDEN): void {
   });
 }
 const werf = (extra: Partial<Extract<Zet, { soort: "scheepswerf" }>>): Zet => ({
-  soort: "scheepswerf", speler: ORSINI, vloot: "geen", vak: null, koop: [], terug: [], ...extra,
+  soort: "scheepswerf", speler: ORSINI, vloot: "geen", vak: null, koop: [], ...extra,
 });
 const laad = (s: Staat, fiche: string, naar: string): Zet => ({ soort: "laad-fiche", speler: s.beurt!.speler, fiche, schip: naar });
 const plaats = (id: string): Zet => ({ soort: "plaats-werk", speler: ORSINI, schip: id });
@@ -49,13 +49,13 @@ test("§10 een bewaard fiche telt mee voor de voorraad", () => {
   assert.match(reden(s, { soort: "koop-techniek", speler: ORSINI, techniek: STUWERS, schip: null, subactie: false })!, /voorraad/);
 });
 
-test("§10 laden: gratis, op een schip zonder fiche in de basis, de Dokring of op de Scheepswerf", () => {
+test("§10 laden: gratis, alleen op een schip zonder fiche in de Dokring", () => {
   let s = tafel();
   leg(s, vak(2, 1), MAAN);
-  const thuis = vloot(s, ORSINI, null, "2-1");
+  const thuis = vloot(s, ORSINI, 0, "2-1");
   const ver = vloot(s, ORSINI, vak(2, 1), "2-1");
   f(s).fiches = [STUWERS, VERDEDIGINGSWERK];
-  assert.match(reden(s, laad(s, STUWERS, schip(s, ver).id))!, /basis, de Dokring/);
+  assert.match(reden(s, laad(s, STUWERS, schip(s, ver).id))!, /schip in de Dokring/);
   s = doe(s, laad(s, STUWERS, schip(s, thuis).id));
   assert.deepEqual([schip(s, thuis).fiche, f(s).fiches, s.beurt!.hoofdacties, s.beurt!.gridacties], [STUWERS, [VERDEDIGINGSWERK], 1, 1]);
   assert.match(reden(s, laad(s, VERDEDIGINGSWERK, schip(s, thuis).id))!, /al een fiche/);

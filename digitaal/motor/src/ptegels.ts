@@ -18,11 +18,11 @@ interface Actie {
 /** De lagen waar het Diepteboorstation nu een kaart kan leggen. */
 const boorlagen = (tafel: Tafel, speler: string) => hemellagen(tafel).filter((laag) => laag <= reach(tafel, speler));
 
-/** Schepen in de basis; een schip uit een grotere vloot wordt een nieuwe vloot. */
+/** Schepen in de Dokring; een schip uit een grotere vloot wordt een nieuwe vloot. */
 export const boorschepen = (tafel: Tafel, speler: string) => {
   const vloten = vlotenVan(tafel, speler);
   return vloten
-    .filter((v) => v.vak === null && (v.schepen.length === 1 || vloten.length < MAX_VLOTEN))
+    .filter((v) => laagVan(v.vak) === 1 && (v.schepen.length === 1 || vloten.length < MAX_VLOTEN))
     .flatMap((v) => v.schepen.map((x) => x.id));
 };
 
@@ -44,7 +44,7 @@ const ACTIES: Record<string, Actie> = {
   "IN-diepteboorstation-l1": {
     weiger(tafel, speler) {
       if (boorlagen(tafel, speler).length === 0) return "Er is geen laag binnen je Reach waar een hemellichaam bij kan";
-      return boorschepen(tafel, speler).length === 0 ? "Je hebt geen schip in de basis dat hierheen kan" : null;
+      return boorschepen(tafel, speler).length === 0 ? "Je hebt geen schip in de Dokring dat hierheen kan" : null;
     },
     voer: (tafel, speler) => tafel.eerst({ doe: "boorlaag", speler, lagen: boorlagen(tafel, speler) }),
   },

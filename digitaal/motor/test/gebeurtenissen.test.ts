@@ -24,7 +24,7 @@ const alle = (s: Staat, keuze: (s: Staat) => Keuze): Staat => {
   return s;
 };
 const schip = (id: string, waarden = [2, 2]) => ({ id, aanval: waarden[0]!, verdediging: waarden[1]!, schade: 0, fiche: null, drone: false });
-const legVloot = (s: Staat, id: string, eigenaar: string | null, vak: number | null, ...schepen: ReturnType<typeof schip>[]) =>
+const legVloot = (s: Staat, id: string, eigenaar: string | null, vak: number, ...schepen: ReturnType<typeof schip>[]) =>
   s.vloten.push({ id, eigenaar, vak, tot: null, extra: false, schepen });
 
 test("§14: de motor kent alle eventteksten", () => {
@@ -89,10 +89,9 @@ test("§14 De Ark Arriveert: 1 P voor 5 geld; in ronde 5 pas na de reset, in de 
 });
 
 test("§14 In de Greep van Jupiter: iedere familie beweegt één vloot gratis", () => {
-  let s = valt("EV2-05", (x) => legVloot(x, "V90", HALDEN, null, schip("S90")));
+  let s = valt("EV2-05", (x) => legVloot(x, "V90", HALDEN, 0, schip("S90")));
   assert.deepEqual([s.vraag!.speler, s.vraag!.opties], [HALDEN, ["niet", "V90"]]);
-  s = antwoord(s, "V90");
-  s = antwoord(s, { vak: 1 });
+  s = antwoord(s, "V90"); // er is maar één vakje waar ze heen kan
   assert.equal(s.vloten[0]!.vak, 1);
   assert.notEqual(s.vraag?.soort, "jupiter-vloot");
 });
@@ -281,7 +280,7 @@ const metTol = (geld = 20) => {
   for (const plek of [0, 1, 3, 4, 5]) leg(s, plek, "H2-02");
   return s;
 };
-const reis = (s: Staat, speler: string, vloot: string, doel: number | "basis") => doe(aanZet(s, speler), { soort: "beweeg", speler, vloot, doel });
+const reis = (s: Staat, speler: string, vloot: string, doel: number) => doe(aanZet(s, speler), { soort: "beweeg", speler, vloot, doel });
 
 test("§14 Tol op de Hyperlanes: 2 geld aan de bank per laaggrens, omhoog en omlaag; de plaatser betaalt niets", () => {
   let s = metTol();
