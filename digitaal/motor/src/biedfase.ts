@@ -849,7 +849,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     },
   },
 
-  /** TESTAANNAME: een ondergelopen tegel mag ook (README, vraag 79). */
+  /** TESTAANNAME: een ondergelopen tegel mag ook, een werkplaats niet (README, vraag 79 en 93). */
   herstructurering: {
     paragraaf: "§7",
     kost: () => "hoofdactie",
@@ -858,7 +858,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     weiger(tafel, { speler, tegel, naar }) {
       if (!heeftActie(tafel, speler, HERSTRUCTURERING)) return "Je hebt de Actie Herstructurering niet gewonnen";
       if (!tafel.staat.tegels.some((t) => t.id === tegel)) return "Deze tegel is niet in het spel";
-      if (tegel === WERF) return "De Scheepswerf kun je niet verplaatsen";
+      if (tegel === WERF || isWerkplaats(tegel)) return `${tafel.tegel(tegel).naam} kun je niet verplaatsen`;
       if (![1, 2, 3, 4].includes(naar) || Math.abs(naar - tafel.tegel(tegel).level) !== 1) return "Een tegel gaat precies 1 level omhoog of omlaag";
       return plekVrij(tafel, naar) ? null : `Er is geen plek meer op level ${naar}`;
     },
@@ -1407,7 +1407,7 @@ export function voerBeurtzetUit(tafel: Tafel, zet: Beurtzet): void {
   if (kost === "gridactie" || zet.soort === "beweeg") verbruik(tafel, zet.speler, "grid-sneller");
 }
 
-/** Wie in de statusfase aan de beurt is, mag er ook een Incentive plaatsen (§14; README, vraag 24). */
+/** Wie in de statusfase aan de beurt is, mag er ook een Incentive plaatsen (§14). */
 export function statusIncentives(tafel: Tafel): MogelijkeZet[] {
   const { speler, incentive } = tafel.staat.vraag!;
   if (!incentive) return [];

@@ -107,7 +107,7 @@ function noodposities(tafel: Tafel): string[] {
   return dahl ? [dahl, ...posities.filter((id) => id !== dahl)].slice(0, criteria.length) : posities;
 }
 
-// TESTAANNAME: een tegel van Bouwploeg kan dezelfde generatie al onderlopen (README, vraag 46).
+// Een tegel van Bouwploeg kan dezelfde generatie al onderlopen (§13).
 function aanwijsbaar(tafel: Tafel, rest: number, aangewezen: string[]): string[] {
   const over = tafel.staat.tegels.filter((t) => t.actief && !aangewezen.includes(t.id) && !tafel.staat.beschermd.includes(t.id)).map((t) => t.id);
   const level = (id: string) => tafel.tegel(id).level;
@@ -560,7 +560,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
   aanwijzen: {
     voer(tafel, { posities, beurt, rest, aangewezen }) {
       const opties = aanwijsbaar(tafel, rest, aangewezen);
-      // Is alles wat over is beschermd door het Pompstation, dan blijft de rest van het tekort liggen (README, vraag 20).
+      // Is alles wat over is beschermd door het Pompstation, dan blijft de rest van het tekort liggen (§13).
       if (opties.length === 0) return wijsAan(tafel, aangewezen);
       return { speler: posities[beurt % posities.length]!, tekst: `Wijs een tegel aan die onderloopt (nog ${rest} geld tekort)`, opties };
     },
@@ -1021,7 +1021,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
     },
     antwoord: (tafel, { speler }, keuze) => legBovenste(tafel, speler, (keuze as { laag: 2 | 3 }).laag),
   },
-  /** Onderhandelingsmandaat: de factie wordt gekozen aan het einde van de biedfase (README, vraag 21). */
+  /** Onderhandelingsmandaat: de factie wordt gekozen aan het einde van de biedfase (Bijlage A). */
   mandaat: {
     voer(tafel, { speler }) {
       const opties = [...new Set(tafel.familie(speler).biedingen.map((b) => b.factie))];

@@ -9,6 +9,10 @@ GEWIJZIGD (31-10-2026) — De biedfase heeft **5 rondes** (was 7). Bewegen en la
 
 De speler kiest of hij eerst de hoofdactie of eerst de gridactie doet. De gridactie is niet verplicht. Technische subacties, Incentives en kaarttriggers volgen hun eigen expliciete rechten; zij voegen niet vanzelf extra hoofdacties of gridacties toe. Gevechten volgen de procedure in §11.
 
+**Overslaan mag.** Je mag je hoofdactie of je hele beurt overslaan; die beurt ben je dan wel kwijt (bevestigd 2-1-2027, Martijn via de keuzepagina).
+
+**Doen wat kan.** Je betaalt altijd de volle prijs en doet wat kan; wat niet kan, vervalt. Lukt het doel van een kaart of actie niet, dan ben je de kaart of actie toch kwijt (2-1-2027, Martijn via de keuzepagina). De digitale versie biedt een zet die helemaal niets doet niet aan.
+
 **Gesloten acties (verborgen tot de statusfase)**
 
 - Bieden op een factie (één muntje van 1, 3 of 5 per actie).

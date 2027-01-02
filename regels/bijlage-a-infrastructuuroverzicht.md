@@ -128,7 +128,7 @@ GEWIJZIGD (31-12-2026, Martijn via de nalooppagina) — TESTBASELINE. De koper k
 <td>—</td>
 <td>—</td>
 <td><p>Onderhandelingsmandaat</p>
-<p>+1 invloed bij gelijke stand op 1 factie naar keuze per biedfase</p>
+<p>+1 invloed bij gelijke stand op 1 factie naar keuze per biedfase. Je kiest de factie geheim aan het einde van de biedfase (2-1-2027, Martijn via de keuzepagina).</p>
 <p><em>8 geld</em></p></td>
 </tr>
 <tr class="even">

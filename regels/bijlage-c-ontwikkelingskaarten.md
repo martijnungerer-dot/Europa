@@ -135,6 +135,10 @@ GEWIJZIGD (27-12-2026) — TESTBASELINE. De kaart zegt alleen wat je plaatst; de
 
 Noodschild en Richtlaser zijn niet te koop. Ze volgen de regels voor technologiefiches (§10): hooguit één per schip en weg na gebruik. Heb je geen schip zonder tech, dan leg je het fiche gesloten op je familiebord (GEWIJZIGD 28-12-2026, was: dan mis je het).
 
+**Werkplaatsen.** TOEGEVOEGD (2-1-2027, Martijn via de keuzepagina) — Ze volgen de gewone regels voor infrastructuur (§9). Ligt de tegel naast de Tinkerwerkplaats onder water, dan werkt de werkplaats nog wel; loopt de werkplaats zelf onder, dan werkt zij niet. Koopt een andere familie later hetzelfde personage, dan neemt zij de werkplaats over, op de plek waar die ligt.
+
+**Consul Baret en Magistraat Corwin.** TOEGEVOEGD (2-1-2027, Martijn via de keuzepagina) — Baret mag ook een factie kiezen waar je niet op bood. Is er geen wet om opnieuw over te stemmen, dan geeft Corwin alleen de +2 stemkracht.
+
 Veteraan Kade (besloten 27-12-2026): je haalt het schip weg vóór stap 4 van de gevechtsronde (§11), dus vóór het verdelen van de schade. Het moet een schip uit dit gevecht zijn, en zijn aanval telt deze ronde nog mee (besloten 28-12-2026). Schade die al op het schip lag, blijft liggen. De Zwarte Kaper en Kolonel Reyk hebben hetzelfde effect; hun prijs verschilt (8 en 5).
 
 **De cast: wat gebeurt er als niemand hen koopt**

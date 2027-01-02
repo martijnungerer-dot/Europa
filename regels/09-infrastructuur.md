@@ -102,6 +102,8 @@ Publieke Werken geeft geen missiepositie, legitimiteit of missiebijdrage. Onderh
 
 Wanneer de gemeenschapspot het onderhoud niet dekt, loopt infrastructuur onder (§13). Ondergelopen tegels zijn onbruikbaar: acties, aankopen en toegang vervallen tot herstel. Ondergelopen tegels kosten geen onderhoud. **Herstellen** is een open actie in de biedfase: betaal level + 2 aan de pot en de tegel werkt direct (TESTBASELINE 15-12-2026, §13).
 
+**Werkplaatsen zijn gewone infrastructuur.** TOEGEVOEGD (2-1-2027, Martijn via de keuzepagina) — De Koeriersdienst, de Vashti Fabriek en de Tinkerwerkplaats (Bijlage C) volgen alle regels voor tegels. Het zijn tegels van level 1: ze kosten 1 onderhoud, kunnen onderlopen en zijn te herstellen voor 3 geld. Alleen nemen ze geen plek in, zoals op de kaart staat. *Level 1 en niet verplaatsbaar met Herstructurering is een uitwerking van Claude.*
+
 Het volledige huidige infrastructuuroverzicht staat in Bijlage A. Alle gewone L3/L4-koopvoorwaarden zijn aangepast naar T6/T9. De lagere voorwaarden voor P-acties, het Hooggerechtshof en de Inlichtingendienst zijn expliciete uitzonderingen. Thematische D-voorwaarden en ketentriggers worden apart geaudit; zij worden niet automatisch verdubbeld.
 
 **Variabele opstelling (vastgesteld):** er zijn per level meer ontworpen tegels dan plekken; per spel wordt een selectie gebruikt, zodat geen twee spellen hetzelfde zijn. Drie tegels liggen als **anker** standaard in elk spel op Level 1: de **Scheepswerf** (toegang tot Deep Space), het **Pompstation** (bescherming tegen het Noodprotocol) en de **Engineering Bay** (startpunt van de wapenwedloop). Vaste ankers geven spelers zekerheid om tactieken op te bouwen; de wisselende rest zorgt voor variatie.

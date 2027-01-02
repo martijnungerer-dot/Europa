@@ -176,7 +176,7 @@ export function schuifMarkerOp(tafel: Tafel, speler: string, factie: string): vo
   const ander = rangorde[plaats - 1]!;
   rangorde[plaats - 1] = speler;
   rangorde[plaats] = ander;
-  // TESTAANNAME: ook in het Noodprotocol telt de nieuwe plaats in het Technisch Gilde (README, vraag 34).
+  // Ook in het Noodprotocol telt de nieuwe plaats in het Technisch Gilde (§7).
   if (factie === "FA-technisch-gilde" && ander) {
     s.gildevolgorde = s.gildevolgorde.map((id) => (id === speler ? ander : id === ander ? speler : id));
   }

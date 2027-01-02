@@ -166,7 +166,7 @@ export function legFiche(tafel: Tafel, speler: string, fiche: string, schip: str
 /** N − level, minstens 1 (§10). */
 export function voorraad(tafel: Tafel, techniek: Techniek): number {
   const begin = Math.max(1, tafel.staat.beurtvolgorde.length - techniek.level);
-  // TESTAANNAME: het aantal fiches staat niet in §10; de motor rekent met dezelfde formule (README, vraag 16).
+  // Voorraad technologiefiches: dezelfde formule als bij upgrades (§10).
   const weg = techniek.soort === "fiche"
     ? [...alleSchepen(tafel.staat).map((x) => x.fiche), ...Object.values(tafel.staat.families).flatMap((f) => f.fiches)].filter((x) => x === techniek.id).length
     : (tafel.staat.verkocht[techniek.id] ?? 0);

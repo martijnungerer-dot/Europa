@@ -68,65 +68,41 @@ De motor doet nooit alsof: een kaart of versneller waarvan hij het effect niet k
 
 ## Vragen voor Martijn
 
-De vragen die je aan tafel merkt (6, 7, 16, 17, 20, 21, 24, 34, 41, 42, 43, 46, 50, 51, 52, 55, 57, 60, 65, 71, 72, 74, 85, 86, 88, 91 en 92) staan sinds 1-1-2027 op de keuzepagina, onder "Regels voor de testpartij". Vragen over de grid gaan mee in het stappenplan voor de grid.
+Martijn beantwoordde op 2-1-2027 de 27 vragen die je aan tafel merkt (keuzepagina, "Regels voor de testpartij"). De antwoorden staan in `BESLUITEN.md`. Van vraag 17 en 88 staat een voorstel op de keuzepagina, onder "Twee regels simpeler". Vragen over de grid gaan mee in het stappenplan voor de grid.
 
 Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze; dat is geen besluit. Vraag 1, 2, 3, 4, 5, 8, 9, 11, 12, 13, 15, 23, 25, 26, 27, 31, 33, 36, 38, 39, 54, 61, 63, 66 t/m 70, 73, 75 t/m 77, 81 en 82 zijn beantwoord en staan nu in §5, §7, §8, §9, §11, §14, §19 en Bijlage A en C. Vraag 48 (Loodsen) is vervallen met het nieuwe effect van die versneller.
 
 | Nr. | Vraag | Voorlopig in de motor |
 |---|---|---|
-| 6 | Mag je je hoofdactie overslaan (§6)? | Ja |
-| 7 | Wat gebeurt er bij ruilen als de pot te weinig geld heeft (§12)? | Die ruil kan dan niet |
 | 10 | Liggen de tegels die in dit spel te koop zijn vanaf het begin open (§9)? | Ja, geloot bij de opzet |
 | 14 | Geeft terugtrekken naar een Safe Haven ook de extra hoofdactie (§11)? | Nee |
-| 16 | Hoeveel technologiefiches van elke soort zijn er (§10)? En mag een gekocht fiche op elk eigen schip, waar het ook ligt? | N − level, minstens 1, net als bij upgrades; ja, op elk schip. Een bewaard fiche alleen op een schip in de basis, de Dokring of op de Scheepswerf (§10) |
 | 17 | Geldt voor een aankoop op een tegel ook de D-voorwaarde van die tegel (§10)? | Nee, alleen de T-drempel van het level: 1, 3, 6 of 9. Heeft de tegel een voorwaarde zonder T, zoals G ≥ 2 bij het Onderhoudscorps, dan geldt die in plaats van de drempel |
 | 18 | Wie zet in een gevechtsronde het eerst technologiefiches in (§10, §11)? | Eerst de aanvaller, dan de verdediger |
 | 19 | Decoy Suite geeft extra verdediging in één gevecht. Wat gebeurt er daarna met schade die het schip dan te veel heeft? | Die vervalt; het schip overleeft |
-| 20 | Het Noodprotocol wijst tegels aan, maar alle tegels die nog over zijn, zijn beschermd door het Pompstation (§9, §13). Wat gebeurt er met de rest van het tekort? | Die vervalt |
-| 21 | Wanneer kies je de factie voor het Onderhandelingsmandaat (§10)? | Geheim, aan het einde van de biedfase |
 | 22 | Geldt korting op de Scheepswerf per schip of per aankoop (§10)? | Per aankoop, dus één keer per gridactie |
-| 24 | Welke acties mag je met een Incentive vragen, en wanneer in de statusfase is het je beurt om er een te plaatsen (§14)? | Tegel kopen, gebruiken of herstellen, kaart kopen of afkopen, missie links of rechts, open bod van 5, vloot op een vakje; in de statusfase kan het als jij aan de beurt bent bij de aanschaf van tegels (stap 7) |
 | 28 | Verkenner Solveig brengt een schip met RCS Stuwers mee (Bijlage C). En als die fiches op zijn? | Het schip komt zonder fiche |
 | 29 | Senator Voran rekent als je vloot "vanuit een lagere laag" in laag 2 of 3 komt (Bijlage C). Telt een schip dat door een kaart of tegel daar wordt neergezet? | Nee, alleen een beweging |
 | 30 | De Smokkelaarsloods laat 1× per ronde één vloot één blokkade passeren (Bijlage C). Wanneer draait de kaart om? | Vanzelf, zodra je vloot er zonder de kaart niet kan komen. Zet je een Whisperdrive in, dan gaat die voor |
 | 32 | De Zwarte Kaper valt en de getrokken laag-2-kaart is geen hemellichaam (Bijlage C). Waar komt het piratenschip? | Op een vakje naar keuze in laag 2 zonder hemellichaam en zonder vloot; de getrokken kaart doet gewoon haar werk |
-| 34 | Gezant Mira maakt je 2e in het Technisch Gilde 1e. Telt dat ook in het Noodprotocol (§13)? | Ja |
 | 35 | Je volgende factiebod ligt open door de Dubbelagent, en je legt met de Protocolchef twee munten. Liggen ze allebei open? | Ja |
 | 37 | Geldt de Bergingskapitein ook na een gevecht waar je zelf niet bij was (Bijlage C)? | Ja, na elk gevecht |
 | 40 | Amara of Kaan ligt op een tegel en je krijgt via een ander personage gratis een upgrade of fiche (§9, Bijlage C). Telt dat als de tegel gebruiken? | Gratis upgrades, fiches en enginekaarten van een personage gaan altijd door, zonder geld voor Kaan. |
-| 41 | Na de onthulling mag de ene familie een munt verplaatsen (Dubbelagent) en een andere haar bod met 2 verhogen (Livia, gekocht). Wie gaat eerst? | Eerst de munt, dan het hogere bod |
-| 42 | Met Noor wint een familie hooguit één factie (§14). Blijft zij in het Technisch Gilde wel de hoogste bieder voor het Noodprotocol (§13)? | Ja; alleen de 1e plaats vervalt, en het geld voor beschermen gaat dan naar de pot |
-| 43 | Je kocht Amara en hebt ook de ability van de Denktank. Welke gebruik je bij een upgrade die al verkocht is? | Eerst de Denktank; Amara blijft dan over voor later |
 | 44 | Moet je voor het gebruiken van de Academie en de Getijdencentrale ook de T-eis van de koop halen (§9, Bijlage A)? | Ja: T ≥ 6 en T ≥ 9, net als bij een upgrade van dat level |
 | 45 | De Grote Sluis kan in één generatie twee keer worden gebruikt, bijvoorbeeld via de Getijdencentrale. Hebben alle vloten dan +2 snelheid? | Nee, het blijft +1; de verplaatsing krijg je wel twee keer |
-| 46 | Kan een tegel die je met Bouwploeg koopt dezelfde generatie al onderlopen (Bijlage B, §13)? | Ja; hij kost alleen nog geen onderhoud |
 | 47 | In de Greep van Jupiter beweegt een vloot buiten een beurt (§14). Geeft een Safe Haven dan een extra hoofdactie, en werkt Strategisch Commando? | Nee, allebei niet |
 | 49 | Heeft een piratenschip met Gemilitariseerde grens ook +1 aanval (§19)? | Ja; het kost alleen geen onderhoud |
-| 50 | Kan een variant zonder stemmen winnen door de stembonus op de kaart (§19)? | Ja |
-| 51 | Geldt Open protocollen (je T telt 1 hoger) ook voor technische subacties (§19)? | Nee, alleen voor het kopen van een upgrade, fiche of enginekaart |
-| 52 | Links bijdragen kost met Vrijwillig initiatief 1 geld extra (§19). Telt dat geld mee voor de barometer? | Nee, het gaat naar de bank |
 | 53 | Telt een tegel van Bouwploeg mee als eerste tegel bij Gereguleerde aanbesteding (§19)? | Nee, alleen tegels uit de bouwstap van de statusfase |
-| 55 | Sommige kaarten speel je buiten je beurt (§14). Vraagt het bord iedereen, of alleen wie zo'n kaart heeft? | Alleen wie een kaart heeft die nu kan. Aan de vraag kan de tafel dus merken dat iemand iets in de hand heeft |
 | 56 | Betaalt een tegel van Bouwvergunning dezelfde generatie al onderhoud (§13, §14)? | Ja, anders dan bij Bouwploeg |
-| 57 | Telt de extra stemkracht van Motie van orde mee voor de grootste steun (§14, §19)? | Nee, alleen voor de variant |
 | 58 | Slagorde telt de aanval van naburige vloten mee (§14). Ook hun bonussen? | Nee, alleen de aanval op de schepen zelf |
 | 59 | Geeft Vuur tijdens de terugtocht schade door een schild of Verstevigde Romp heen (§14)? | Ja, die golden voor de ronde die voorbij is |
-| 60 | Werkt Publieke garantie ook als je een versneller koopt (§8, §14)? | Ja, dat is ook bijdragen |
 | 62 | Leg je een kaart klaar en gebruik je hem niet: ben je hem kwijt (§14)? | Nee, hij blijft in je hand |
 | 64 | Kost het materiaal van De Markt op het IJs of De Grote Veiling je hoofdactie (§14)? | Nee |
-| 65 | Een personage met een werkplaats komt later weer op de lijn, terwijl zijn werkplaats er nog ligt (Bijlage C). Is hij te koop? | Nee, alleen af te kopen |
-| 71 | Kosten de Koeriersdienst, de Vashti Fabriek en de Tinkerwerkplaats onderhoud, en kunnen ze onderlopen (§13, Bijlage C)? | Nee, allebei niet |
-| 72 | Mag Consul Baret een factie kiezen waar je niet op bood (Bijlage C)? | Ja; in de laatste generatie doet hij niets meer |
-| 74 | Telt een tegel van Versnelde Bouw mee voor de 2 tegels per generatie (§7, §9)? | Ja, en hij betaalt gewoon onderhoud |
 | 78 | De tegel naast de Tinkerwerkplaats is verplaatst met Herstructurering (§7, Bijlage C). Schuift de prijs in de werkplaats mee? | Ja, het is dezelfde actie |
 | 79 | Kun je met Herstructurering ook een ondergelopen tegel verplaatsen (§7)? | Ja; hij blijft ondergelopen |
 | 80 | Vanaf wanneer werkt de ability van de Corporatie in de statusfase (§7)? | Vanaf het moment dat je haar wint, tot de beloningen van de volgende factieresolutie |
 | 83 | Je plaatst met Havenrechten een schip op een Safe Haven (Bijlage B). Krijg je de extra hoofdactie van een aankomst, en mag het op elke Safe Haven? | Nee, neerzetten is geen aankomst; alleen op een Safe Haven binnen je Reach waar geen vloot van een ander ligt |
-| 85 | Je koopt Magistraat Corwin en er is geen wet om opnieuw over te stemmen (§19, Bijlage C). Mag dat? | Ja; je krijgt dan alleen de +2 stemkracht |
-| 86 | Iemand haalt de 40 VP pas in de statusfase, bijvoorbeeld bij de missie (§2). Eindigt het spel dan al? | Ja, deze generatie is dan de laatste |
 | 87 | Je wint een Actie met een VP-haak, maar pas later in die statusfase blijkt het de laatste generatie (§2, §7). Krijg je de 1 VP? | Ja, altijd bij de eindtelling |
 | 88 | Twee families hebben evenveel VP bij het generatieschip (§9). Wie kiest eerst? | Wie eerder in de beurtvolgorde staat |
 | 89 | Je kocht een kaart af voor "je volgende aankoop op een tegel kost 4 geld minder" en neemt daarna een upgrade van level 1, die geen geld kost (§14). Ben je de korting dan kwijt? | Nee, je bewaart haar tot een aankoop die wel geld kost, uiterlijk tot het einde van de generatie |
 | 90 | Een vloot met +1 snelheid van het afkopen splitst zich of gaat samen met een andere vloot (§14). Welke vloot houdt de bonus? | Schepen die je afsplitst verliezen hem; na samenvoegen heeft de hele vloot hem |
-| 91 | Bij een wetstemming heeft de ene familie Motie van orde en de andere Juridisch Vetorecht (§14, Bijlage A). Wie gaat eerst? | Eerst alle invloedskaarten, daarna het Vetorecht |
-| 92 | De Meteorenstorm geeft elke vloot in laag 2 en 3 schade (§14). Ook een verdedigingswerk? | Nee, alleen vloten |
+| 93 | Mag je een werkplaats met Herstructurering naar een ander level verplaatsen (§7, §9)? | Nee, een werkplaats neemt geen plek in |

@@ -81,7 +81,7 @@ function slagorde(tafel: Tafel, speler: string): number {
 const plaatsBij = (tafel: Tafel, speler: string, factie: string) => tafel.staat.rangorde[factie]!.indexOf(speler);
 const facties = (tafel: Tafel) => tafel.inhoud.facties.map((f) => f.id);
 
-/** Zet deze familie op een hogere plaats. Ook het Noodprotocol gebruikt de nieuwe volgorde van het Technisch Gilde (README, vraag 34). */
+/** Zet deze familie op een hogere plaats. Ook het Noodprotocol gebruikt de nieuwe volgorde van het Technisch Gilde (§7). */
 function meldPlaats(tafel: Tafel, speler: string, factie: string, van: number, naar: number): void {
   tafel.meld("factie", `${tafel.huis(speler)} gaat bij ${tafel.factie(factie)} van plaats ${van + 1} naar ${naar + 1}`, speler);
 }
@@ -338,7 +338,7 @@ const EFFECTEN: Record<string, Effect> = {
     tekst: "De variant waarop jij stemt, krijgt 2 stemkracht extra.",
     moment: "stemmen",
     doelen: () => [undefined],
-    // De variant krijgt de stemkracht, niet de familie: voor de grootste steun telt ze niet mee (README, vraag 57).
+    // De variant krijgt de stemkracht, niet de familie: voor de grootste steun telt ze niet mee (§19).
     voer(tafel, speler) {
       const { minder, stemmen } = stapVan(tafel, "stemuitslag");
       minder[stemmen[speler]!.variant]! -= 2;

@@ -34,6 +34,8 @@ Infrastructuur is de toegangspoort tot onderstaande drie aanschafsoorten. Normaa
 
 - **Voorwaarde bij een aankoop.** TOEGEVOEGD (31-12-2026, uitwerking van Claude): vraagt de tegel zelf geen T, zoals het Hooggerechtshof en de Inlichtingendienst, dan geldt bij een aankoop daar de voorwaarde van de tegel en niet de T-drempel van het level.
 
+- **Voorraad technologiefiches.** TOEGEVOEGD (2-1-2027, Martijn via de keuzepagina): van elk technologiefiche zijn er N − level, minstens 1, net als bij upgrades. Een gekocht fiche mag op elk eigen schip zonder tech, waar het ook ligt.
+
 - **Progressief principe:** verschijnt hetzelfde infrastructuurtype op meerdere levels, dan blijft de upgrade gelijk maar wordt het technologiefiche per level sterker (bijv. Phase Navigator: 1 → 2 → 3).
 
 - **Fiches bewaren (NIEUW 28-12-2026, Martijn via chat).** *Van Martijn: een technologiefiche dat je nog niet op een schip kwijt kunt, ligt gesloten op je familiebord; anderen zien hoeveel er liggen, maar niet welke. De rest is uitwerking van Claude.* TESTBASELINE.

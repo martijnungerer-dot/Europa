@@ -2,6 +2,18 @@
 
 Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovenaan. Voorstellen die nog niet zijn bevestigd staan onder "Openstaande voorstellen".
 
+## 2027-01-02
+
+- **Zo min mogelijk uitzonderingen.** "Laten we zoveel mogelijk algemene, eenduidige regels met weinig ruimte voor uitzonderingen maken." Ontwerpregel van Martijn via chat. De 27 regelvragen van de regelmotor zijn daarmee beantwoord op de keuzepagina; hieronder staan de antwoorden die iets veranderen of vastleggen.
+- **Eén voor één, in beurtvolgorde.** Alles wat op hetzelfde moment werkt, gaat om en om in beurtvolgorde en werkt meteen, tot iedereen past. Martijn: "dit spel gaat chronologisch en wordt een voor een afgehandeld." Daarmee vervallen aparte volgordes voor de Dubbelagent, Livia Castellane, Motie van orde en Juridisch Vetorecht. Verwerkt in §7 en §14.
+- **Je betaalt de volle prijs en doet wat kan.** Zit er te weinig in de pot bij een ruil, dan krijg je wat er nog in zit. Martijn: "het kost hetzelfde". Verwerkt in §6 en §12.
+- **De eindstand van een factie telt overal.** Wie door Gezant Mira 1e wordt of door Noor Haddad 2e, is dat ook in het Noodprotocol. Martijn vroeg bij Noor om "de meest simpele versie"; deze versie is gekozen door Claude. Verwerkt in §7, §13 en §14.
+- **Werkplaatsen zijn gewone infrastructuur (TESTBASELINE).** De Koeriersdienst, de Vashti Fabriek en de Tinkerwerkplaats kosten onderhoud en kunnen onderlopen. Level 1 (1 onderhoud, 3 geld om te herstellen) is een uitwerking van Claude; ze nemen nog steeds geen plek in. Koopt een ander later hetzelfde personage, dan neemt die familie de werkplaats over. Verwerkt in §9 en Bijlage C.
+- **Versnelde Bouw telt niet mee voor de 2 tegels per generatie.** Martijn: "regelbrekende effecten mogen, dus 3". Verwerkt in §7.
+- **Het extra geld van Vrijwillig initiatief telt mee voor de barometer.** Geen uitzondering. Verwerkt in §8.
+- **Een vraag die verraadt wat je hebt, is anoniem.** De tafel ziet dat er gewacht wordt, niet op wie. Verwerkt in §14 en de spelserver.
+- **Bevestigd zoals het was:** beurt overslaan mag en kost je de beurt; van elk technologiefiche zijn er N − level; een rest van het tekort vervalt als alles beschermd is; een nieuwe tegel kan meteen onderlopen; een variant zonder stemmen kan winnen; Open protocollen geldt niet voor subacties; Publieke garantie geldt ook bij versnellers; Baret mag elke factie kiezen waar je niet in de top 3 staat; Corwin mag ook zonder wet; de factie voor het Onderhandelingsmandaat kies je geheim aan het einde van de biedfase; de Meteorenstorm raakt geen verdedigingswerken; 40 VP in de statusfase telt. Verwerkt in §2, §6, §9, §10, §13, §14, §19 en Bijlage A en C.
+
 ## 2027-01-01
 
 - **Op de populatietegels staat "Voor de kolonie" en "Voor de familie".** Was "Voor iedereen" en "Voor jou". Elke tegel is gemeengoed; "de familie" is de familie die de populatie inzet. Geldt voor het Pompstation, het Diepteboorstation, het Onderhoudscorps, het Rekruteringscentrum, de Kelpkoepel en De Grote Sluis. Besluit van Martijn via chat (1-1-2027). Verwerkt in §9, `data/tegelteksten.csv`, de tegelbeelden en het bord. De regel zelf verandert niet.

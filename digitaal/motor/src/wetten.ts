@@ -328,7 +328,7 @@ export const WETSTAPPEN: { [D in Wetstap]: Afhandeling<StapVan<D>> } = {
     voer(tafel, { stemmen, minder }) {
       const { kaart, door } = inStemming(tafel);
       const { beurtvolgorde } = tafel.staat;
-      // TESTAANNAME: een variant zonder stemmen kan door haar stembonus winnen (README, vraag 50).
+      // Een variant zonder stemmen kan door haar stembonus winnen (§19).
       const totaal = VARIANTEN.map((variant) =>
         beurtvolgorde.filter((id) => stemmen[id]!.variant === variant).reduce((n, id) => n + kracht(tafel, id, stemmen[id]!), kaart.varianten[variant].stembonus - minder[variant]!),
       );

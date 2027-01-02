@@ -32,7 +32,7 @@ TESTBASELINE (15-12-2026) — De VP-bronnen en de eindtelling hieronder zijn een
 
 GEWIJZIGD (31-12-2026, Martijn via de keuzepagina), TESTBASELINE — *was: het spel eindigt na generatie 5.*
 
-- Haalt iemand **40 VP** op de VP-tracker, dan is dit de laatste generatie. Die speel je helemaal uit, dus iedereen heeft evenveel beurten.
+- Haalt iemand **40 VP** op de VP-tracker, dan is dit de laatste generatie. Die speel je helemaal uit, dus iedereen heeft evenveel beurten. Dat geldt ook als je de 40 pas in de statusfase haalt (bevestigd 2-1-2027, Martijn via de keuzepagina).
 - Het spel duurt minstens 4 en hooguit 6 generaties. Staat iemand al vóór generatie 4 op 40, dan is generatie 4 de laatste. Haalt niemand 40, dan is generatie 6 de laatste.
 - Spoor-VP tellen niet mee voor de grens; die komen er pas bij de eindtelling bij.
 - Ook wie de 40 pas in de statusfase haalt, tot en met de missie-uitkering (stap 8), maakt van deze generatie de laatste.

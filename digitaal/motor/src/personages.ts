@@ -165,7 +165,7 @@ const KOOP: Record<string, Koop> = {
   "Deze generatie tel je +3 invloed bij elke gelijke stand die met invloed wordt beslist": { geeft: { gelijkspel: 3 } },
   "Wijs een geldende wet aan. Aan het einde van deze ronde stemt de tafel er opnieuw over. +2 stemkracht bij elke wetstemming deze generatie.": {
     geeft: { stemkracht: 2 },
-    // TESTAANNAME: is er geen wet om opnieuw over te stemmen, dan geeft Corwin alleen de stemkracht (README, vraag 85).
+    // Is er geen wet om opnieuw over te stemmen, dan geeft Corwin alleen de stemkracht (Bijlage C).
     voer(tafel, speler) {
       if (herstembaar(tafel).length > 0) tafel.eerst({ doe: "kies-herstemming", speler });
     },
