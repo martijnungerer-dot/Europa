@@ -23,7 +23,7 @@ H={'FB-01':('#c74b85','weegschaal','huis-orsini-2',(0,30,1),'Ruil met de pot zon
 'FB-05':('#6b7a90','duif','huis-sarra',(0,42,1),'Vanaf generatie 3, in je beurt: laat opnieuw stemmen over 1 wet.')}
 SPOOR=[('G','Geld','#b98a22',9,{1:'+1',2:'+2',3:'+4',4:'+6',5:'+9',6:'+12',7:'+14',8:'+16',9:'+18'}),
 ('T','Technologie','#1c86ae',9,{1:'L1',2:'{fiche}',3:'L2 {reach}2',5:'{upgrade}',6:'L3 {reach}3',8:'2× {upgrade}',9:'L4'}),
-('D','Deep Space','#4b5bd0',10,{2:'{reach}2 {vloot}2',4:'{reach}3 {vloot}3',7:'{vloot}4',10:'{vloot}5'}),
+('D','Deep Space','#4b5bd0',10,{2:'{reach} {vloot}2',4:'{reach} {vloot}3',7:'{vloot}4',10:'{vloot}5'}),
 ('I','Invloed','#b8407f',10,{3:'{vloot}2',6:'{vloot}3',8:'{vloot}4',10:'{vloot}5'})]
 VP=lambda n:f'<span class="vp"><b>{n}</b><small>VP</small></span>'
 def spoor(k,naam,kl,top,wat):
