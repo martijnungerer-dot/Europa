@@ -1,6 +1,6 @@
 import { leesCsv, type Rij } from "./csv.ts";
 import { leesTechniek, LOSSE_FICHES, type Techniek } from "./techniek.ts";
-import { leesBaat, leesOpbrengst, leesVerval, SPOREN, type Baat, type Spoor, type Verval } from "./opbrengst.ts";
+import { leesBaat, leesOpbrengst, leesVerval, type Baat, type Spoor, type Verval } from "./opbrengst.ts";
 
 export type Voorwaarde = Partial<Record<Spoor | "legitimiteit", number>>;
 
@@ -260,8 +260,8 @@ function leesTegel(rij: Rij): Tegel {
   const voorwaarde = leesVoorwaarde(rij.koopvoorwaarde!);
   const tokens = rij.ontw_token
     ? rij.ontw_token.split(" + ").map((deel): Baat => {
-        const [, aantal, naam] = lees(/^(\d+) (Tech|Deep Space|Invloed|Geld|naar keuze)$/, deel, id);
-        if (naam === "naar keuze") return { soort: "keuzetoken", uit: [...SPOREN], aantal: Number(aantal) };
+        const [, aantal, naam] = lees(/^(\d+) (Tech|Deep Space|Invloed|Geld|Tech, Deep Space of Geld naar keuze)$/, deel, id);
+        if (naam!.endsWith("naar keuze")) return { soort: "keuzetoken", uit: ["T", "D", "G"], aantal: Number(aantal) };
         const spoor = ({ Tech: "T", "Deep Space": "D", Invloed: "I", Geld: "G" } as const)[naam as "Tech"];
         return { soort: "token", spoor, aantal: Number(aantal) };
       })

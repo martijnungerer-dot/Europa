@@ -48,6 +48,11 @@ test("§9: een tegel geeft evenveel stappen als zijn level, en één minder als 
   }
 });
 
+test("§9: alleen het Mediastation geeft een stap Invloed; een vraagteken op een tegel is T, D of G", () => {
+  const metInvloed = [...inhoud.tegels.values()].filter((t) => t.tokens.some((b) => (b.soort === "token" && b.spoor === "I") || (b.soort === "keuzetoken" && b.uit.includes("I"))));
+  assert.deepEqual(metInvloed.map((t) => t.id), ["IN-mediastation-l1"]);
+});
+
 test("§9: aanschafprijzen in data/ zijn gelijk aan de tabel per level", () => {
   for (const tegel of inhoud.tegels.values()) {
     assert.deepEqual([tegel.aanschafGeld, tegel.aanschafMaterialen], [tegel.level * 2, tegel.level], tegel.id);

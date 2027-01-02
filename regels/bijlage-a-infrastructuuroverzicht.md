@@ -6,6 +6,8 @@ Categoriekleuren: **Combat** **Economisch** **Manipulatie (concepten)** **Popula
 
 GEWIJZIGD (31-12-2026, Martijn via de nalooppagina) — TESTBASELINE. De koper krijgt nu evenveel spoorstappen als het level van de tegel, en één minder als hij het spoor zelf kiest (Rekruteringscentrum en Getijdencentrale). Een upgrade kost 1 P, en vanaf level 2 ook geld. Alle tegels hebben een prijs. Zes tegels kregen een andere voorwaarde of prijs: Hooggerechtshof, Inlichtingendienst, Kelpkoepel, Onderhoudscorps, Raffinaderij en Rekruteringscentrum. De Academie zet geen spoor meer terug. Het Kredietkantoor is nieuw. InterJovian heet op level 2 Motion Works en op level 3 Motion Prime.
 
+GEWIJZIGD (2-1-2027, Martijn via de keuzepagina) — TESTBASELINE. Alleen het Mediastation geeft nog een stap Invloed. Het Diplomatiek Kantoor, de Inlichtingendienst, het Hooggerechtshof, het Commandocentrum en Het Conglomeraat geven een ander spoor. Kies je het spoor zelf, of gebruik je de Academie, dan gaat het om Tech, Deep Space en Geld. Uitzondering: de actie van het Onderhoudscorps mag ook Invloed geven.
+
 *Koop je zelf een tegel van level 3 of 4, dan krijg je direct 2 of 3 VP (§9; TOEGEVOEGD 31-12-2026).*
 
 **LEVEL 1 — Basis (8 plekken bij 4 spelers; ankers: Scheepswerf, Pompstation, Engineering Bay — overige plekken wisselen per spel)**
@@ -124,7 +126,7 @@ GEWIJZIGD (31-12-2026, Martijn via de nalooppagina) — TESTBASELINE. De koper k
 <td>1</td>
 <td>2 geld + 1 mat.</td>
 <td>T ≥ 1</td>
-<td>1 Invloed</td>
+<td>1 Geld</td>
 <td>—</td>
 <td>—</td>
 <td><p>Onderhandelingsmandaat</p>
@@ -261,7 +263,7 @@ Het Kredietkantoor staat los van de bank waar alle families aan betalen. Betaal 
 <td>2</td>
 <td>4 geld + 2 mat.</td>
 <td>I ≥ 3</td>
-<td>1 Invloed + 1 Tech</td>
+<td>1 Deep Space + 1 Tech</td>
 <td>—</td>
 <td>—</td>
 <td><p>Signaalonderschepping</p>
@@ -282,7 +284,7 @@ Het Kredietkantoor staat los van de bank waar alle families aan betalen. Betaal 
 | **Naam** | **Aanschaf & voorwaarde** | **Ontw.token** | **Systeembreed effect**                                                       | **Persoonlijke winst**                                                                                  |
 |---|---|---|-------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------|
 | **Onderhoudscorps** | 4 geld + 2 mat. \| G ≥ 2 | 1 Tech + 1 Geld | Verlaag de onderhoudskosten van de gemeenschapspot deze generatie met 4 geld. | Ontvang 2 non-populatietokens naar keuze. Geeft géén bijdragescore of missiepositie.                    |
-| **Rekruteringscentrum** | 4 geld + 2 mat. \| I ≥ 2 | 1 naar keuze | Leg tot 3 ontwikkelingskaarten van de lijn op de aflegstapel, zonder verval; de lijn schuift door en wordt aangevuld.  | Reserveer 1 kaart van de nieuwe lijn: alleen jij mag deze kopen tot het einde van de generatie, met 2 geld korting. |
+| **Rekruteringscentrum** | 4 geld + 2 mat. \| I ≥ 2 | 1 Tech, Deep Space of Geld naar keuze | Leg tot 3 ontwikkelingskaarten van de lijn op de aflegstapel, zonder verval; de lijn schuift door en wordt aangevuld.  | Reserveer 1 kaart van de nieuwe lijn: alleen jij mag deze kopen tot het einde van de generatie, met 2 geld korting. |
 
 T-toegang hieronder volgt de levels. GEWIJZIGD (27-12-2026, Martijn via chat): de D ≥ 3 op L3- en L4-tegels blijft. Die eis geldt voor het kopen van de tegel en staat los van Reach 3 (T ≥ 6 en D ≥ 4). InterJovian Motion Prime geeft zelf 3 D-stappen, zodat een koper met D3 meteen op D6 komt (GEWIJZIGD 31-12-2026).
 
@@ -348,7 +350,7 @@ D ≥ 3</td>
 <td>6 geld + 3 mat.</td>
 <td>I ≥ 5<br />
 G ≥ 1</td>
-<td>1 Geld + 1 Invloed + 1 Tech</td>
+<td>2 Geld + 1 Tech</td>
 <td>—</td>
 <td>—</td>
 <td><p>Juridisch Vetorecht</p>
@@ -362,7 +364,7 @@ G ≥ 1</td>
 
 | **Naam** | **Aanschaf & voorwaarde** | **Ontw.token** | **Activeren** | **Actie** |
 |---|---|---|---|---|
-| **Academie** | 6 geld + 3 mat. \| T ≥ 6 | 3 Tech | 6 geld en een hoofdactie | Zet samen 3 stappen vooruit, hooguit 1 per spoor. |
+| **Academie** | 6 geld + 3 mat. \| T ≥ 6 | 3 Tech | 6 geld en een hoofdactie | Zet 1 stap op Tech, Deep Space en Geld. |
 
 Sporen zijn hier G, T, D en I. Een spoor dat op zijn hoogste stand staat, kun je niet kiezen; kun je minder dan drie sporen kiezen, dan vervallen de stappen die overblijven. GEWIJZIGD (31-12-2026, Martijn via de nalooppagina): eerst moest één spoor 1 stap terug en mochten er 2 stappen op hetzelfde spoor.
 
@@ -408,7 +410,7 @@ De koper van een level 4-tegel met T ≥ 9 staat al op T9, het maximum. Deze teg
 <td>8 geld + 4 mat.</td>
 <td>T ≥ 9<br />
 D ≥ 3</td>
-<td>3 Deep Space + 1 Invloed</td>
+<td>3 Deep Space + 1 Geld</td>
 <td><p>Gevechtscoördinatie AI II</p>
 <p>Nog eens +1 aanval voor elke vloot met 3 schepen (stapelt met AI: samen +2)</p>
 <p><em>1 P + 19 geld</em></p></td>
@@ -424,7 +426,7 @@ D ≥ 3</td>
 <td>4</td>
 <td>8 geld + 4 mat.</td>
 <td>T ≥ 9</td>
-<td>3 Geld + 1 Invloed</td>
+<td>3 Geld + 1 Deep Space</td>
 <td><p>Fabricator Unit</p>
 <p>De onderste balk van een hemellichaam in laag 3 krijg je twee keer</p>
 <p><em>1 P + 19 geld</em></p></td>
@@ -440,7 +442,7 @@ D ≥ 3</td>
 
 | **Naam** | **Aanschaf & voorwaarde** | **Ontw.token** | **Activeren** | **Actie** |
 |---|---|---|---|---|
-| **Getijdencentrale** | 8 geld + 4 mat. \| T ≥ 9 | 3 naar keuze | 8 geld en een hoofdactie | Gebruik twee andere tegels na elkaar (niet het Pompstation of de Scheepswerf), ook als ze deze biedfase al gebruikt zijn. Je betaalt daarbij geen P, wel alle andere kosten. |
+| **Getijdencentrale** | 8 geld + 4 mat. \| T ≥ 9 | 3 Tech, Deep Space of Geld naar keuze | 8 geld en een hoofdactie | Gebruik twee andere tegels na elkaar (niet het Pompstation of de Scheepswerf), ook als ze deze biedfase al gebruikt zijn. Je betaalt daarbij geen P, wel alle andere kosten. |
 
 Een tegel gebruiken is de actie van die tegel uitvoeren of er één upgrade, technologiefiche of enginekaart kopen. Dat kost geen extra hoofdactie. Voorwaarden, geld, materialen en voorraad blijven gelden. Het Pompstation, de Scheepswerf, de Getijdencentrale zelf en ondergelopen tegels mag je niet kiezen. Een tegel die nog open was, is daarna gebruikt.
 
