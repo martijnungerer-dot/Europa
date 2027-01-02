@@ -102,7 +102,6 @@ Elke kaart op de lijn kent drie uitkomsten: **gekocht** (de koper krijgt het eff
 - **Sabotage** (Vray): het gekozen schip krijgt 2 schade en kan daardoor sneuvelen. Heb je geen schip, dan gebeurt er niets (Martijn, 30-12-2026).
 - **Premiejager Onyx** raakt de Politicus of Magnaat op de hoogste plek van de lijn. Die kaart gaat naar de aflegstapel zonder verval, daarna wordt de lijn aangevuld tot 6. Ligt er geen, dan mist Onyx.
 - **Rechter Sebe** gekocht: alle rood verval slaat jouw familie deze generatie over, ook bij doorsturen; het zoekt de volgende familie op dat spoor. Groen verval komt gewoon bij je langs. Personages die al bij je waren ingetrokken, blijven. GEWIJZIGD (27-12-2026): was "alle ratten". Consul Baret, Kesh en Baas komen dus nu wel langs, en de Pioniersfamilie, Rhea en de Ceremoniemeester niet meer. De Zwarte Kaper bezoekt geen familie en valt hier dus buiten.
-- **Laatste ronde van het spel:** een verval dat pas na het spel zou werken, mist.
 
 **Personages die op het bord blijven liggen**
 
@@ -110,7 +109,7 @@ TOEGEVOEGD (27-12-2026) — TESTBASELINE. Vijf personages bezoeken geen familie,
 
 - **Waar?** Noor ligt bij de facties en geldt voor alle vijf. Livia ligt bij één factie, Amara en Mei op een actieve tegel, Kaan bij level 1 of 2. Er ligt hooguit één personage per tegel. Kaan mag alleen naar een level waar een tegel ligt.
 - **Wie kiest de plek?** De familie bij "Zoekt". Bij een gelijke stand geldt de basisregel (§2). Rechter Sebe verandert hier niets aan.
-- **Hoe lang?** Een personage met rood verval blijft liggen tot het is opgelost, ook over generaties heen. **Mei** (groen verval) blijft tot het einde van de generatie; valt zij in ronde 5, dan de hele volgende generatie.
+- **Hoe lang?** Een personage met rood verval blijft liggen tot het is opgelost, ook over generaties heen. **Mei** (groen verval) blijft tot het einde van de generatie; valt zij in ronde 5, dan tot het einde van de volgende generatie.
 - **Oplossen met blokjes.** Elke familie mag als hoofdactie één eigen blokje op het personage leggen. Bij het laatste blokje gaat de kaart weg, naar de aflegstapel, en krijgen de families met een blokje één keer de beloning op de kaart. Blokjes blijven liggen tussen generaties.
 
 | **Personage** | **Blokjes** | **Van wie** | **Beloning** |
@@ -170,25 +169,28 @@ TESTBASELINE (15-12-2026) — Het eventdeck groeit mee met de kolonie. De kaarte
 - **Gebruikte eventkaarten** gaan uit het spel; er is geen herhaling binnen een partij.
 - **Extra eventkaart** (bijvoorbeeld Noodsignaal N3-01, §11): trek de bovenste kaart van het hoogste fasedeck dat deze generatie op de tijdlijn ligt. Is dat deck leeg, neem dan het eerstvolgende lagere deck.
 - **Leeg fasedeck bij de voorbereiding:** trek de ontbrekende kaarten uit het eerstvolgende hogere deck, of als dat er niet is, uit het eerstvolgende lagere deck.
-- **Restkaarten.** Liggen er aan het einde van ronde 5 nog eventkaarten op de tijdlijn (doordat er kaarten zijn toegevoegd), dan worden ze in statusfase stap 5 in volgorde alsnog afgehandeld: waarde naar de pot, effect uitvoeren. Zo staat hun geld in de pot vóór het onderhoud. Een effect dat alleen in de biedfase iets doet (een effect op de ontwikkelingslijn, of een voordeel "tot het einde van de volgende ronde"), vervalt bij een restkaart; dan telt alleen de waarde.
+- **Restkaarten.** Liggen er aan het einde van ronde 5 nog eventkaarten op de tijdlijn (doordat er kaarten zijn toegevoegd), dan worden ze in statusfase stap 5 in volgorde alsnog afgehandeld: waarde naar de pot, effect uitvoeren. Zo staat hun geld in de pot vóór het onderhoud. Een restkaart werkt alsof hij in ronde 5 viel.
+- **Na ronde 5.** GEWIJZIGD (2-1-2027, Martijn via de keuzepagina). Dit geldt voor elke kaart die in ronde 5 valt, ook voor verval en Corporatiekaarten:
+  1. Wat meteen kan, doe je meteen.
+  2. Gaat de kaart over beurten die al voorbij zijn, dan geldt hij voor de volgende generatie. "De volgende ronde" is dan ronde 1. "Deze generatie" is dan de hele volgende generatie. Tijdelijke P krijg je na de reset (statusfase stap 9).
+  3. Is dit de laatste generatie, dan doet dat deel niets.
+  - De kaart blijft open liggen tot hij is uitgewerkt.
 - **Effecten.** GEWIJZIGD (28-12-2026) — TESTBASELINE. Veertien kaarten zijn een **grote gebeurtenis** die alle families raakt: zes goede en acht slechte. Elf kaarten hebben een klein effect, een kleine prikkel om te bijdragen, te ontdekken of te herstellen. De andere negen geven alleen hun waarde. Vervallen: "effecten raken nooit het onderhoud of het Noodprotocol". De Bodem Scheurt en Het IJs Breekt laten wel tegels onderlopen.
 
 **Grote gebeurtenissen: bijzondere gevallen** (TOEGEVOEGD 28-12-2026, TESTBASELINE)
 
-- **Restkaart.** Ook als restkaart werkt een grote gebeurtenis, alsof zij in ronde 5 viel. Bij In de Greep van Jupiter is er dan al ingenomen (stap 4).
 - **Het Eerste Konvooi.** De gewone regels voor vloten gelden (§11). Kopen is geen gridactie. Je betaalt het materiaal van het schip gewoon.
-- **De Grote Zonnevlam.** Valt de kaart in ronde 5, dan geldt hij voor ronde 1 van de volgende generatie. In de laatste ronde van het spel doet hij niets.
 - **De Bodem Scheurt en Het IJs Breekt.**
   - Bij gelijk level kiest de eerste familie in beurtvolgorde de tegels.
   - Een tegel die deze generatie niet kan onderlopen, telt niet mee; neem dan de volgende tegel.
   - De families leggen in beurtvolgorde materialen in. Is het level van een tegel gehaald, dan blijft hij werken.
   - Een ondergelopen tegel kost geen onderhoud, ook niet als hij als gevolg van een restkaart pas in stap 5 onderloopt (§13).
   - Herstellen gaat zoals in §13.
-- **De Ark Arriveert.** Valt de kaart in ronde 5, dan krijg je de tijdelijke P in statusfase stap 9, na de reset. In de laatste generatie vervalt stap 9; dan doet de kaart niets.
-- **In de Greep van Jupiter.** De beweging volgt de gewone regels van §11 en kost geen gridactie. In ronde 5 is dit de laatste beweging voordat er wordt ingenomen.
+- **De Ark Arriveert.** In ronde 5 betaal je meteen en krijg je de P na de reset. In de laatste generatie doet de kaart dan niets, dus betaal je ook niet.
+- **In de Greep van Jupiter.** De beweging volgt de gewone regels van §11 en kost geen gridactie. In ronde 5 is dit de laatste beweging voordat er wordt ingenomen; bij een restkaart is er al ingenomen (stap 4).
 - **De Beurskrach.** Elke aankoop telt, ook twee keer dezelfde versneller. Eén linkerbijdrage in deze generatie is genoeg om niets te betalen.
 - **Iets Leeft onder het IJs.** Staan meer sporen even laag, dan kies je zelf welk spoor beide tokens krijgt.
-- **De Dag van Vrijheid.** De aangevulde P kun je deze generatie nog gebruiken. In ronde 5 doet die P niets meer; de 2 invloed houd je.
+- **De Dag van Vrijheid.** De aangevulde P kun je deze generatie nog gebruiken.
 
 **Corporatiekaarten.** De winnaar van de Corporatie mag als Actie (§7) een Corporatiekaart in de tijdlijn leggen, direct achter de actieve eventkaart. Trek de bovenste van het Corporatiestapeltje (4 kaarten); de waarde gaat naar de pot zodra de kaart actief wordt, en het effect wordt dan uitgevoerd. Een gebruikte Corporatiekaart gaat terug onder het stapeltje. GEWIJZIGD (20-12-2026): wie de kaart legt, krijgt direct 1 VP (§7).
 
@@ -205,7 +207,6 @@ Bijzondere gevallen (uitwerking van Claude):
 
 - **Tol op de Hyperlanes.** De tol geldt omhoog en omlaag. De basis en de Dokring tellen samen als één laag. Terugtrekken en teruggestuurd worden kost geen tol.
 - **Exclusieve Rechten.** De plaatser kiest zodra de kaart actief wordt, uit de tegels die niet zijn ondergelopen. De Scheepswerf mag ook. De pot betaalt het onderhoud van deze tegels gewoon door. De werkplaatsen naast een tegel (Bijlage C) blijven open voor iedereen.
-- **Restkaart.** Tol op de Hyperlanes en Exclusieve Rechten doen dan niets meer; alleen hun geld gaat naar de pot.
 
 Te meten in de playtest: of de pot bij een gemiddelde tafel in ongeveer de helft van de generaties tekortkomt (§12), en of het tekort vanaf generatie 3 spannend blijft zonder dat tafels die veel investeren structureel onderlopen.
 

@@ -118,7 +118,7 @@ export function logregels(motor: Motor, opslag: OpgeslagenPartij, naam: string, 
       Gespeeld: gespeeld.toISOString(),
       Families: opslag.opties.families.map(familienaam),
       Status: !uitslag ? "Gestopt" : uitslag.verloren ? "Verloren" : "Uitgespeeld",
-      Winnaar: uitslag && !uitslag.verloren ? familienaam(uitslag.stand[0]!.speler) : "",
+      Winnaar: uitslag ? uitslag.winnaars.map(familienaam).join(" en ") : "",
       Uitslag: (uitslag?.stand ?? Object.values(partij.staat.families).map(({ id, vp }) => ({ speler: id, vp })))
         .map(({ speler, vp }) => `${familienaam(speler)} ${vp}`)
         .join(", "),

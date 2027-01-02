@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Keuze, Staat } from "../src/staat.ts";
 import { eventeffect } from "../src/gebeurtenissen.ts";
-import { Tafel } from "../src/tafel.ts";
 import { antwoord, begin, doe, HALDEN, inhoud, leg, LINDQVIST, motor, naarStatusfase, ORSINI, pas, reden, SARRA, volgendeBeurt } from "./hulp.ts";
 
 const RIJ = [ORSINI, HALDEN, LINDQVIST, SARRA];
@@ -205,7 +204,7 @@ test("§14 restkaart: alle overgebleven events werken in stap 5, na elkaar en v�
   assert.deepEqual([s.pot, s.potMaterialen], [100 + 3 + 4 - onderhoud - (2 + 2) - (3 + 2), 2]);
 });
 
-test("§14 restkaart: Roep om Pioniers laat de ontwikkelingslijn dan liggen", () => {
+test("§14 restkaart: Roep om Pioniers legt ook dan twee kaarten van de lijn af (§2)", () => {
   let s = begin();
   while (s.ronde < 5 || s.beurt!.speler !== s.beurtvolgorde.at(-1)) {
     s = pas(s).staat;
@@ -217,7 +216,7 @@ test("§14 restkaart: Roep om Pioniers laat de ontwikkelingslijn dan liggen", ()
   s.tijdlijn = ["EV1-02", "EV1-09"].map((kaart) => ({ kaart, plaatser: null }));
   s = naarStatusfase(s);
   while (s.vraag && s.vraag.soort !== "aanschaf") s = antwoord(s, s.vraag.opties[0]!);
-  assert.ok(s.lijn.includes(plek5!), "de kaart op plek 5 schuift alleen door");
+  assert.ok(!s.lijn.includes(plek5!) && s.aflegstapel.includes(plek5!));
 });
 
 const markt = (speler: string) => ({ soort: "markt", speler }) as const;
@@ -317,12 +316,33 @@ test("§14 Tol op de Hyperlanes en Exclusieve Rechten gelden één generatie", (
   assert.deepEqual([s.generatie, s.tol, s.exclusief], [2, null, null]);
 });
 
-test("§14 restkaart: Tol op de Hyperlanes en Exclusieve Rechten geven dan alleen hun waarde", () => {
-  for (const kaart of ["EC-02", "EC-03"]) {
-    const s = begin();
-    const uit = { ...s, fase: "statusfase" as const, beurt: null, stappen: [{ doe: "restkaart" as const }], tijdlijn: [{ kaart, plaatser: ORSINI }], vraag: null };
-    const tafel = new Tafel(uit, inhoud);
-    eventeffect(inhoud.events.get(kaart)!.effecttekst)!(tafel, kaart, ORSINI);
-    assert.deepEqual([uit.tol, uit.exclusief, uit.stappen], [null, null, [{ doe: "restkaart" }]]);
-  }
+/** Van een kaart die in ronde 5 valt tot de eerste beurt van de volgende generatie. */
+const naarVolgende = (s: Staat): Staat => {
+  s.pot = 90;
+  while (s.generatie === 1 || s.fase !== "biedfase" || s.vraag) s = s.vraag ? antwoord(s, s.vraag.opties[0]!) : volgendeBeurt(s);
+  return s;
+};
+const inRonde5 = (x: Staat) => void (x.ronde = 5);
+
+test("§2, §14 na ronde 5: Tol, Exclusieve Rechten en De Markt gelden de volgende generatie", () => {
+  let s = corporatie("EC-02", inRonde5);
+  assert.deepEqual([s.tol, s.straks.tol], [null, { vrij: ORSINI }]);
+  s = naarVolgende(s);
+  assert.deepEqual([s.generatie, s.ronde, s.tol, s.straks.tol], [2, 1, { vrij: ORSINI }, null]);
+
+  s = corporatie("EC-03", (x) => {
+    inRonde5(x);
+    x.tegels.push({ id: KANTOOR, actief: true });
+  });
+  s = antwoord(antwoord(s, KANTOOR), WERF);
+  assert.equal(s.exclusief, null);
+  assert.deepEqual(naarVolgende(s).exclusief, { speler: ORSINI, tegels: [KANTOOR, WERF] });
+
+  s = naarVolgende(valt("EV1-08", inRonde5));
+  assert.equal(reden(s, markt(s.beurt!.speler)), null);
+});
+
+test("§2, §14 na ronde 5 in de laatste generatie doet Exclusieve Rechten niets", () => {
+  const s = corporatie("EC-03", (x) => Object.assign(x, { ronde: 5, generatie: 6 }));
+  assert.ok(!/alleen jij/.test(s.vraag?.tekst ?? ""));
 });
