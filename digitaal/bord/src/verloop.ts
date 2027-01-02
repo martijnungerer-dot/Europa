@@ -20,6 +20,22 @@ const MIDDELEN = [
 /** Bij deze zetten komt er een kaart bij op de lijn, maar de eigen kosten staan gewoon op de kaart. */
 const KOSTEN_BEKEND = ["koop-kaart", "koop-af"];
 
+/** Wat een zet je direct kost of oplevert. Null als daar nieuwe informatie voor nodig is. */
+export function gevolgVan(motor: Motor, oudeStaat: Staat, zet: Zet): string | null {
+  const { staat, onthuld } = motor.doe(oudeStaat, zet);
+  if (onthuld && !KOSTEN_BEKEND.includes(zet.soort)) return null;
+  const [oud, nieuw] = [oudeStaat.families[zet.speler]!, staat.families[zet.speler]!];
+  const verschillen = [
+    ...MIDDELEN.map(([veld, naam]) => [nieuw[veld] - oud[veld], naam] as const),
+    [nieuw.invloedskaarten.length - oud.invloedskaarten.length, "invloedskaart"] as const,
+    ...(["G", "T", "D", "I"] as const).map((spoor) => [nieuw.sporen[spoor] - oud.sporen[spoor], `${spoor}-spoor`] as const),
+  ];
+  return verschillen.flatMap(([n, naam]) => (n === 0 ? [] : [`${n > 0 ? "+" : "−"}${Math.abs(n)} ${naam}`])).join(" · ") || null;
+}
+
+/** Wat het bord van een partij nodig heeft, of die nu aan één scherm is of online. */
+export type Spel = { [K in Exclude<keyof Verloop, "opslaan" | "speelAutomaat">]: Verloop[K] };
+
 /**
  * Een partij aan één scherm. Binnen je beurt is alles terug te nemen tot je op Volgende drukt, behalve als er
  * nieuwe informatie vrijkwam (Martijn, 28-12-2026). Een keuze buiten je eigen beurt staat pas vast na Volgende.
@@ -57,6 +73,16 @@ export class Verloop {
 
   opslaan(): Opslag {
     return { afdekken: this.afdekken, zelf: this.zelf, partij: this.#partij.opslaan() };
+  }
+
+  /** Kenmerk van deze partij, om feedback bij te bewaren. */
+  get id(): string {
+    return this.#partij.opslaan().opties.zaad;
+  }
+
+  /** De zetten tot nu toe. */
+  get gedaan(): readonly Zet[] {
+    return this.#partij.opslaan().zetten;
   }
 
   get staat(): Staat {
@@ -178,16 +204,7 @@ export class Verloop {
     if (!this.afdekken) this.toon();
   }
 
-  /** Wat een zet je direct kost of oplevert. Null als daar nieuwe informatie voor nodig is. */
   gevolg(zet: Zet): string | null {
-    const { staat, onthuld } = this.motor.doe(this.staat, zet);
-    if (onthuld && !KOSTEN_BEKEND.includes(zet.soort)) return null;
-    const [oud, nieuw] = [this.staat.families[zet.speler]!, staat.families[zet.speler]!];
-    const verschillen = [
-      ...MIDDELEN.map(([veld, naam]) => [nieuw[veld] - oud[veld], naam] as const),
-      [nieuw.invloedskaarten.length - oud.invloedskaarten.length, "invloedskaart"] as const,
-      ...(["G", "T", "D", "I"] as const).map((spoor) => [nieuw.sporen[spoor] - oud.sporen[spoor], `${spoor}-spoor`] as const),
-    ];
-    return verschillen.flatMap(([n, naam]) => (n === 0 ? [] : [`${n > 0 ? "+" : "−"}${Math.abs(n)} ${naam}`])).join(" · ") || null;
+    return gevolgVan(this.motor, this.staat, zet);
   }
 }

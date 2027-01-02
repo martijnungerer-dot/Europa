@@ -163,4 +163,4 @@ export function teWaarderen(inhoud: Inhoud, f: Feedback, zetten: readonly Zet[],
 type OpgeslagenPartij = ReturnType<Partij["opslaan"]>;
 
 /** Alles voor de regisseur in één bestand: de feedback en de partij waarmee elk moment na te spelen is. */
-export const uitvoer = ({ partij: _, gevraagdTot: __, nogVragen: ___, over: ____, vragenrondes: _____, ...feedback }: Feedback, partij: OpgeslagenPartij) => ({ soort: "europa-feedback", versie: 1, ...feedback, partij });
+export const uitvoer = ({ partij: _, gevraagdTot: __, nogVragen: ___, over: ____, vragenrondes: _____, ...feedback }: Feedback, partij: OpgeslagenPartij | { online: string }) => ({ soort: "europa-feedback", versie: 1, ...feedback, partij });

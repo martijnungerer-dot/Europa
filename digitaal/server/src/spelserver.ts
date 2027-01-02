@@ -54,13 +54,13 @@ export const aanZet = (staat: Staat): string | null => staat.vraag?.speler ?? st
 /** Wat de hele tafel ziet: bij een anonieme vraag niet op wie er gewacht wordt (§14). */
 const toonAanZet = (staat: Staat): string | null => (staat.vraag?.anoniem ? null : aanZet(staat));
 
-/** Per familie wat zij mag zien. De mogelijke zetten gaan alleen naar wie aan zet is. */
+/** Per familie wat zij mag zien. Wie een ruilvraag krijgt, ziet het hele bod (§11). De mogelijke zetten gaan alleen naar wie aan zet is. */
 export function zichten(motor: Motor, staat: Staat, terug: Staat[]): Record<string, unknown> {
   const nu = aanZet(staat);
   return Object.fromEntries(
     Object.keys(staat.families).map((familie) => [
       familie,
-      { zicht: motor.zicht(staat, familie), zetten: familie === nu ? motor.zetten(staat) : [], kan_terug: familie === nu && familie === staat.beurt?.speler && terug.length > 0 },
+      { zicht: { ...motor.zicht(staat, familie), ...(familie === nu && staat.stappen[0]?.doe === "handel" && { bod: staat.stappen[0] }) }, zetten: familie === nu ? motor.zetten(staat) : [], kan_terug: familie === nu && familie === staat.beurt?.speler && terug.length > 0 },
     ]),
   );
 }

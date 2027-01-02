@@ -1,6 +1,6 @@
 # Speelbaar bord
 
-Eerste speelbare versie van Europa: het goedgekeurde bord met twee schermen (`ontwerp/digitaal-bord/tweeschermen/`), aangesloten op de regelmotor in [`../motor/`](../motor/README.md). Je speelt met 3 tot 5 families aan één scherm.
+Eerste speelbare versie van Europa: het goedgekeurde bord met twee schermen (`ontwerp/digitaal-bord/tweeschermen/`), aangesloten op de regelmotor in [`../motor/`](../motor/README.md). Je speelt met 3 tot 5 families aan één scherm, of online ieder op een eigen apparaat.
 
 ## Gebruiken
 
@@ -81,11 +81,24 @@ Een onderdeel op het bord is aan te wijzen als het `data-onderdeel` heeft. Kaart
 
 Op het beginscherm kies je onder "Wie speel je zelf?" één familie. De andere families doen hun zetten dan automatisch, één zet per halve seconde, en het scherm blijft van jou. Wat zij deden, lees je in "Sinds je laatste actie" en in het logboek. De automatische families zijn de vuistregelspelers van de testpartijen (`digitaal/simulatie/`): ze kijken één zet vooruit en zien geen verborgen kaarten of geheime biedingen. Het zijn oefentegenstanders, geen sterke spelers. Verzoek van Martijn (2-1-2027).
 
+## Online spelen
+
+`Online spelen` op het beginscherm werkt op het gewone bord en op het bord in 3D. Je logt in met e-mail en wachtwoord, maakt een partij of doet mee met een code of uitnodigingslink (`#online/CODE`), en wacht in de wachtkamer tot alle plaatsen bezet zijn. Wie de partij maakte, begint. Onder `Account` wijzig je je naam en wachtwoord (minstens 12 tekens, keuze van Claude). Zelf een account maken kan niet: dat doet Martijn in Supabase.
+
+- De spelregels draaien op de server ([`../server/`](../server/README.md)). Het bord krijgt alleen wat jouw familie mag zien. Waar het bord een volledige stand verwacht, vult `vulAan` het verborgen deel met vaste opvulling; daar valt niets uit af te leiden.
+- Terugnemen werkt zoals aan één scherm. Hangt het gevolg van een zet af van iets wat je niet mag weten, dan toont het bord dat gevolg niet.
+- Na een zet krijgen de anderen een seintje. Valt dat weg, dan kijkt het bord zelf elke paar seconden.
+- Het bord en de server moeten dezelfde `MOTORVERSIE` hebben. Is dat niet zo, dan zegt het bord dat en gaat de partij niet open.
+- Feedback blijft in de eigen browser van elke speler.
+- Adres en openbare sleutel staan in `src/online/verbinding.ts`. Met `VITE_SUPABASE_URL` en `VITE_SUPABASE_KEY` test je tegen een andere server.
+
+Als pagina op claude.ai werkt online spelen niet, omdat zo'n pagina geen andere servers mag aanroepen. Daarvoor is de eigen website nodig (GitHub Pages, besluit K1).
+
 ## Wat nog niet werkt
 
 - Alles wat de motor nog niet kan (zie zijn README). Het bord doet nooit alsof: een effect dat ontbreekt, staat in het logboek.
 - Deep Space heeft nog de eerste opmaak, en de hemellichamen hebben daar nog geen beeld (wacht op het stappenplan voor de grid). De beelden die er zijn, staan in `ontwerp/digitaal-bord/kaartstijl/`.
-- Op afstand spelen, computertegenstanders en een indeling voor telefoons. Het bord is bedoeld voor een scherm van minstens 1080 punten breed.
+- Online met automatische families spelen, en een indeling voor telefoons. Het bord is bedoeld voor een scherm van minstens 1080 punten breed.
 
 De speler ziet deze lijst op het startscherm en in de Speelhulp (`NOG_NIET` in `src/Begin.tsx`).
 
@@ -103,6 +116,9 @@ De donkere stijl volgt het voorstel in kaartstijl. Die vervangt het gewone bord 
 | `src/reis.ts` | De route die je op het grid samenstelt; de motor keurt elke zet |
 | `src/Linkerstrook.tsx`, `src/Wetten.tsx` | De linkerstrook met tabjes, uitschuifbladen en het overzicht; de wetten en Publieke Werken |
 | `src/Huisbalk.tsx` | De onderbalk van je eigen huis |
+| `src/online/Online.tsx` | Inloggen, partijen, wachtkamer en account |
+| `src/online/onlineverloop.ts` | Een partij op de server, voor het bord net zo te gebruiken als `verloop.ts`. Zonder scherm te testen. |
+| `src/online/verbinding.ts` | Alles wat met Supabase praat |
 | `src/feedback.ts` | Meldingen, cijfers en wat er na een ronde gevraagd wordt. Zonder scherm te testen. |
 | `src/Aanwijzen.tsx`, `src/Feedbackvensters.tsx` | Tikken en slepen op het bord, en de vensters voor feedback |
 | `src/beelden.ts` | De art en de achtergronden |

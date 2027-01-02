@@ -548,3 +548,15 @@ details { margin-top: 8px; } details .zet { margin-top: 5px; } summary { cursor:
 .nat { padding: 1px 7px; border-radius: 5px; background: #0f5f8c; color: #e4f6ff; font: 700 12px/17px Barlow, sans-serif; white-space: nowrap; box-shadow: 0 0 0 1px rgba(143, 220, 247, .6); }
 .links:not(.breed) .tab.familie .nat { position: absolute; right: 2px; bottom: 2px; padding: 0 5px; font-size: 14px; line-height: 15px; }
 .pot em { display: block; font-style: normal; font-size: 12px; font-weight: 800; line-height: 13px; color: #8a2b12; } .pot em.erg { padding: 1px 5px; border-radius: 4px; background: #8a2b12; color: #fff; }
+
+/* Online: inloggen, mijn partijen en de wachtkamer (src/online/). */
+.online { width: min(680px, 100%); } .online header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; } .online header span { display: flex; align-items: center; gap: 8px; }
+.onlineform { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; } .onlineform .knoppen { margin: 6px 0; }
+.onlineform input, .onlineform select { display: block; width: 100%; margin-top: 4px; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--koper-rand); background: #0b151e; color: inherit; font: inherit; font-size: 16px; }
+.online .code { font-family: ui-monospace, monospace; letter-spacing: .12em; font-size: 18px; }
+.onlinefout { padding: 8px 12px; border-radius: 8px; border: 1px solid #d9705f; background: rgba(160, 45, 30, .35); }
+.online .huizen button:disabled { opacity: .3; filter: grayscale(.8); }
+.partijlijst, .stoelen { list-style: none; margin: 8px 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.partijlijst button { width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--koper-rand); background: rgba(255, 255, 255, .05); } .partijlijst button:hover { background: rgba(255, 255, 255, .12); }
+.stoelen li { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--k); background: color-mix(in srgb, var(--k) 20%, transparent); } .stoelen .zegel { width: 30px; height: 30px; } .stoelen .leeg { border: 1px dashed rgba(255, 255, 255, .3); background: none; color: var(--zacht); }
+.online .gevaar { border-color: #d9705f; background: rgba(160, 45, 30, .5); }
