@@ -10,7 +10,7 @@ import { useBlad } from "./Deel.tsx";
 import { huis, invloedskaartnaam, keuzetekst, middeltekst, plaatsnaam, schipkort, zettekst } from "./teksten.ts";
 
 /** Bij de opzet en bij de handlimiet klik je de invloedskaarten zelf aan, met hun hele tekst. */
-function Kaartkeus({ opties, gekozen, antwoord }: { opties: Keuze[]; gekozen: string | null; antwoord(keuze: Keuze): void }) {
+function Kaartkeus({ opties, gekozen, antwoord, kaartart }: { kaartart: ((id: string) => string | undefined) | undefined; opties: Keuze[]; gekozen: string | null; antwoord(keuze: Keuze): void }) {
   const [aan, zetAan] = useState<number[]>([]);
   const sets = opties.map((o) => (typeof o === "object" && "kaarten" in o ? o.kaarten : [o as string]));
   const nodig = sets[0]!.length;
@@ -27,10 +27,11 @@ function Kaartkeus({ opties, gekozen, antwoord }: { opties: Keuze[]; gekozen: st
     <div className="kaartkeus">
       {kaarten.map((id, i) => {
         const { bord, grid } = inhoud.invloedskaarten.get(id)!;
+        const art = kaartart?.(id);
         return (
-          <button key={i} className={aan.includes(i) && (gekozen !== null || aan.length < nodig) ? "gekozen" : ""} aria-pressed={aan.includes(i)} onClick={() => kies(i)}>
-            <b>{middeltekst(inhoud, id)}</b>
-            {[bord, grid].map((e) => <span key={e}><strong>{inhoud.invloedseffecten.get(e)!.naam}.</strong> {inhoud.invloedseffecten.get(e)!.tekst}</span>)}
+          <button key={i} aria-label={art && invloedskaartnaam(inhoud, id)} className={(art ? "metkaart " : "") + (aan.includes(i) && (gekozen !== null || aan.length < nodig) ? "gekozen" : "")} aria-pressed={aan.includes(i)} onClick={() => kies(i)}>
+            {art ? <img src={art} alt="" /> : <><b>{middeltekst(inhoud, id)}</b>
+            {[bord, grid].map((e) => <span key={e}><strong>{inhoud.invloedseffecten.get(e)!.naam}.</strong> {inhoud.invloedseffecten.get(e)!.tekst}</span>)}</>}
           </button>
         );
       })}
@@ -95,9 +96,9 @@ export function Vraag({ inHand, kaartart }: { inHand?(schip: string): void; kaar
           }).concat(werk ? [`verdedigingswerk van ${huis(inhoud, bezetter)} (${schipkort(werk)}${werk.schade > 0 ? `, ${werk.schade} schade` : ""})`] : []).join(" tegen ")}
         </p>
       )}
-      {bod.map((id) => <p key={id}><b>{invloedskaartnaam(inhoud, id)}.</b> {kaarttekst(id)}</p>)}
+      {bod.length > 0 && kaartart ? <div className="kaartkeus">{bod.map((id) => <span key={id} className="metkaart"><img src={kaartart(id)} alt={invloedskaartnaam(inhoud, id)} /></span>)}</div> : bod.map((id) => <p key={id}><b>{invloedskaartnaam(inhoud, id)}.</b> {kaarttekst(id)}</p>)}
       {vraag.soort === "stem" && kaartart && <img className="stemkaart" src={kaartart(zicht.wetten.stemming!.wet)} alt="" />}
-      {opGrid ? <p>Klik een oplichtend vakje aan.</p> : vraag.soort === "startkaarten" || vraag.soort === "handlimiet" ? <Kaartkeus key={vraag.speler + JSON.stringify(vraag.opties)} opties={vraag.opties} gekozen={gekozen} antwoord={antwoord} /> : <div className="antwoorden">
+      {opGrid ? <p>Klik een oplichtend vakje aan.</p> : vraag.soort === "startkaarten" || vraag.soort === "handlimiet" ? <Kaartkeus kaartart={kaartart} key={vraag.speler + JSON.stringify(vraag.opties)} opties={vraag.opties} gekozen={gekozen} antwoord={antwoord} /> : <div className="antwoorden">
         {schepen.map((id) => <button key={id} onClick={() => inHand!(id)}>{/^\d-\d$/.test(id) ? `Een ${id}` : keuzetekst(inhoud, zicht, id)}</button>)}
         {keuzes.map((keuze) => {
           const sleutel = JSON.stringify(keuze);

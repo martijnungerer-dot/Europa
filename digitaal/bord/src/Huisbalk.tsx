@@ -146,7 +146,7 @@ export function Smallebalk({ voorraad }: { voorraad?: ReactNode }) {
 }
 
 export function Huisbalk() {
-  const { spel, zicht, zetten, open, balk, zetBalk } = useBlad();
+  const { spel, zicht, zetten, open, balk, zetBalk, drie } = useBlad();
   const id = spel.kijker;
   const f = zicht.families[id]!;
   const kan = kanHier(zetten);
@@ -189,9 +189,10 @@ export function Huisbalk() {
         <div className="hand">
           {hand.map(({ id: kaart, ligtKlaar }, i) => {
             const { bord, grid } = inhoud.invloedskaarten.get(kaart)!;
+            const art = drie?.kaartart(kaart);
             return (
-              <button key={i} data-onderdeel={kaart} className={speelbaar.has(kaart) ? "kan" : ""} style={{ left: `min(${i * 122}px, calc((100% - 116px) * ${i / Math.max(1, hand.length - 1)}))`, zIndex: i }} onClick={() => open(kaart)} title={`Invloedskaart: ${invloedskaartnaam(inhoud, kaart)}`}>
-                <b><Icoon naam="invloed" maat={11} /> {ligtKlaar ? "Ligt klaar" : middeltekst(inhoud, kaart)}</b><span /><small>{inhoud.invloedseffecten.get(bord)!.naam}</small><small>{inhoud.invloedseffecten.get(grid)!.naam}</small>
+              <button key={i} data-onderdeel={kaart} className={`${speelbaar.has(kaart) ? "kan" : ""} ${art ? "metart" : ""} ${ligtKlaar ? "ligtklaar" : ""}`} style={{ left: `min(${i * 122}px, calc((100% - 116px) * ${i / Math.max(1, hand.length - 1)}))`, zIndex: i }} onClick={() => open(kaart)} title={`Invloedskaart: ${invloedskaartnaam(inhoud, kaart)}${ligtKlaar ? ", ligt klaar" : ""}`}>
+                {art ? <img src={art} alt="" draggable={false} /> : <><b><Icoon naam="invloed" maat={11} /> {ligtKlaar ? "Ligt klaar" : middeltekst(inhoud, kaart)}</b><span /><small>{inhoud.invloedseffecten.get(bord)!.naam}</small><small>{inhoud.invloedseffecten.get(grid)!.naam}</small></>}
               </button>
             );
           })}

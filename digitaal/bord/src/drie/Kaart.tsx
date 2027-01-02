@@ -8,7 +8,7 @@ import { Icoon, useBlad, type Hand, type Tafelblad } from "../Deel.tsx";
 import { bordtegels, Factiegroot } from "../Kolonie.tsx";
 import { Missiekaart } from "../Linkerstrook.tsx";
 import { FACTIE, HUIS, inhoud } from "../spel.ts";
-import { doelplek, huis, kaartactie, middeltekst, openIncentive, plekken, zettekst } from "../teksten.ts";
+import { doelplek, huis, kaartactie, invloedskaartnaam, openIncentive, plekken, zettekst } from "../teksten.ts";
 import { Acties, Incentives } from "../Venster.tsx";
 import { scheepsvorm } from "./doelwitten.ts";
 import { Stukplaatje, useStukbeeld } from "./stukbeeld.tsx";
@@ -18,6 +18,8 @@ import { BOUWPLEK, missiezone, rondje, zonesVan, type Zone } from "./zones.ts";
 
 const hemelbeelden = import.meta.glob<string>("../../../../ontwerp/digitaal-bord/kaartstijl/hemel/*.jpg", { query: "?inline", import: "default", eager: true });
 export const hemelbeeld = (id: string): string | undefined => hemelbeelden[`../../../../ontwerp/digitaal-bord/kaartstijl/hemel/${id}.jpg`];
+const invloedbeelden = import.meta.glob<string>("../../../../ontwerp/digitaal-bord/kaartstijl/invloed/IK-*.jpg", { query: "?inline", import: "default", eager: true });
+const invloedbeeld = (id: string): string | undefined => invloedbeelden[`../../../../ontwerp/digitaal-bord/kaartstijl/invloed/${id}.jpg`];
 export const huisfiche = (id: string): Soort => ({ soort: "familiefiche", huis: { id, kleur: HUIS[id]!.kleur, symbool: HUIS[id]!.symbool } });
 
 /** Alles wat als kaart of tegel bestaat, zet je groot vast. De rest (de pot, een familiebord, een vloot) houdt zijn venster. */
@@ -27,19 +29,19 @@ export const isOverzicht = (id: string): boolean => /^(facties|infra|lijn|rij)(:
 
 /** Breedte gedeeld door hoogte. */
 const verhouding = (id: string): number =>
-  id.startsWith("OK-") ? 1480 / 2072 : inhoud.tegels.has(id) ? 920 / 596 : id in FACTIE ? 0.8 : inhoud.invloedskaarten.has(id) ? 0.78 : id.startsWith("vak:") ? 920 / 595 : 940 / 671;
+  id.startsWith("OK-") ? 1480 / 2072 : inhoud.tegels.has(id) ? 920 / 596 : id in FACTIE ? 0.8 : inhoud.invloedskaarten.has(id) ? 680 / 1051 : id.startsWith("vak:") ? 920 / 595 : 940 / 671;
 
 /** Het beeld van een kaart, precies zoals hij is goedgekeurd. */
 function beeldVan(id: string, blad: Tafelblad): string | undefined {
   if (id.startsWith("vak:")) { const k = blad.zicht.grid[Number(id.slice(4))]!.kaart; return k ? hemelbeeld(k) : undefined; }
   if (id.startsWith("event:")) return eventbeeld(id.slice(6));
   if (id.startsWith("wet:")) return beeld(id.slice(4));
-  return kaartbeeld(id) ?? tegelbeeld(id);
+  return kaartbeeld(id) ?? tegelbeeld(id) ?? invloedbeeld(id);
 }
 const naamVan = (id: string, blad: Tafelblad): string => {
   const [soort, wat] = id.split(":") as [string, string];
   const hemel = soort === "vak" ? blad.zicht.grid[Number(wat)]!.kaart : null;
-  return inhoud.ontwikkelingskaarten.get(id)?.naam ?? inhoud.tegels.get(id)?.naam ?? inhoud.events.get(wat)?.naam ?? (hemel ? inhoud.hemellichamen.get(hemel)!.naam : soort === "vak" ? "Nog niet ontdekt" : inhoud.facties.find((f) => f.id === id)?.naam ?? "Kaart");
+  return inhoud.ontwikkelingskaarten.get(id)?.naam ?? inhoud.tegels.get(id)?.naam ?? (inhoud.invloedskaarten.has(id) ? invloedskaartnaam(inhoud, id) : undefined) ?? inhoud.events.get(wat)?.naam ?? (hemel ? inhoud.hemellichamen.get(hemel)!.naam : soort === "vak" ? "Nog niet ontdekt" : inhoud.facties.find((f) => f.id === id)?.naam ?? "Kaart");
 };
 
 /** De zetten die bij een kaart horen. */
@@ -123,7 +125,6 @@ export function Kaartzicht({ id, breed, actief }: { id: string; breed: number; a
   let lijf: ReactNode;
   if (id === "missie") lijf = <Missiekaart {...(actief && { vakje: (zone: string) => ({ className: "", ...vakjeProps(blad, id, { sleutel: zone }, hier.filter(missiezone(zone))) }) })} />;
   else if (id in FACTIE) lijf = <Factiekaart id={id} hier={hier} />;
-  else if (inhoud.invloedskaarten.has(id)) lijf = <Invloedkaart id={id} hier={hier} />;
   else {
     lijf = (
       <>
@@ -152,36 +153,21 @@ function Factiekaart({ id, hier }: { id: string; hier: MogelijkeZet[] }) {
   );
 }
 
-/** Een invloedskaart in het huidige ontwerp, met alleen de vastgestelde tekst: het middel, het bord en het grid, elk als vakje. */
-function Invloedkaart({ id, hier }: { id: string; hier: MogelijkeZet[] }) {
-  const kaart = inhoud.invloedskaarten.get(id)!;
-  const deel = (gebruik: "middel" | "bord" | "grid", binnen: ReactNode) => {
-    const lijst = hier.filter(({ zet }) => zet.soort === "invloedskaart" && zet.gebruik === gebruik);
-    return <span className={`ikdeel ik-${gebruik}`}><Vakje id={id} zone={{ sleutel: gebruik }} hier={lijst} klasse="heel" />{binnen}</span>;
-  };
-  return (
-    <span className="invloedkaart">
-      {deel("middel", <b><Icoon naam="invloed" maat={22} /> {middeltekst(inhoud, id)}</b>)}
-      {(["bord", "grid"] as const).map((plek) => {
-        const e = inhoud.invloedseffecten.get(kaart[plek])!;
-        return <span key={plek} className="ikom">{deel(plek, <><b>{e.naam}</b><span>{e.tekst}</span>{e.voorwaarde && <small>{e.voorwaarde}</small>}</>)}</span>;
-      })}
-    </span>
-  );
-}
-
 /* ---------- groot vastgezet ---------- */
 
 const PANEEL = 300;
 /** Ligt het grid open, dan staan alleen de kaarten van het grid groot; de andere wachten tot je terug bent. */
-export function Vastgezet({ breed, hoog, opGrid }: { breed: number; hoog: number; opGrid: boolean }) {
+export function Vastgezet({ breed, hoog: heel, opGrid }: { breed: number; hoog: number; opGrid: boolean }) {
   const blad = useBlad();
   const { vast: alle, zetVast, paneel } = blad.drie!;
+  // Ligt je familiebord open, dan blijven de kaarten erboven, zodat elk vakje te klikken is.
+  const onder = blad.balk === "dicht" ? 0 : 186;
+  const hoog = heel - onder;
   const vast = alle.filter((x) => x.startsWith("vak:") === opGrid);
   if (vast.length === 0) return null;
   const ruimte = (breed * 0.86 - (paneel ? PANEEL : 0) - 16 * vast.length) / vast.length;
   return (
-    <div className="vastgezet">
+    <div className="vastgezet" style={{ bottom: onder }}>
       {vast.map((id) => {
         const v = verhouding(id);
         return <Vastekaart key={id} id={id} breed={Math.min(ruimte, v < 1 ? 440 : 620, hoog * 0.9 * v)} weg={() => zetVast(alle.filter((x) => x !== id))} />;
@@ -199,10 +185,10 @@ function Vastekaart({ id, breed, weg }: { id: string; breed: number; weg(): void
   const incentives = hier.filter((z) => z.zet.soort === "incentive" && !z.reden);
   const ligt = zicht.incentives.filter((i) => doelplek(i.doel) === id);
   const zones = zonesVan(id);
-  const inVak = (z: MogelijkeZet) => z.zet.soort === "bied" || z.zet.soort === "invloedskaart" || /^missie-/.test(z.zet.soort) || zones.some((q) => q.hoort(z));
+  const inVak = (z: MogelijkeZet) => z.zet.soort === "bied" || /^missie-/.test(z.zet.soort) || zones.some((q) => q.hoort(z));
   const rest = gewoon.filter((z) => !z.reden && !inVak(z));
   const open = paneel?.id === id ? paneel.zone : null;
-  const lijst = open === "rest" ? rest : open === "incentive" ? incentives : gewoon.filter((z) => (open?.startsWith("bied") ? z.zet.soort === "bied" && `bied${z.zet.munt}` === open : id === "missie" ? missiezone(open ?? "")(z) : inhoud.invloedskaarten.has(id) ? z.zet.soort === "invloedskaart" && z.zet.gebruik === open : zones.some((q) => q.sleutel === open && q.hoort(z))));
+  const lijst = open === "rest" ? rest : open === "incentive" ? incentives : gewoon.filter((z) => (open?.startsWith("bied") ? z.zet.soort === "bied" && `bied${z.zet.munt}` === open : id === "missie" ? missiezone(open ?? "")(z) : zones.some((q) => q.sleutel === open && q.hoort(z))));
   const wissel = (zone: string) => zetPaneel(open === zone ? null : { id, zone });
   return (
     <div className="vastekaart" data-vast={id}>
@@ -396,5 +382,5 @@ export function vraaghand({ zicht, antwoord, spel }: Tafelblad, schip: string): 
 /** Ligt een kaart waar je uit kiest niet op tafel, dan zie je hem in de vraag zelf. */
 export function kaartart({ zicht }: Tafelblad, id: string): string | undefined {
   if (zicht.lijn.includes(id) || zicht.tijdlijn.some((k) => k.kaart === id)) return undefined;
-  return inhoud.hemellichamen.has(id) ? hemelbeeld(id) : inhoud.events.has(id) ? eventbeeld(id) : inhoud.ontwikkelingskaarten.has(id) ? kaartbeeld(id) : isWet(id) ? beeld(id) : undefined;
+  return inhoud.invloedskaarten.has(id) ? invloedbeeld(id) : inhoud.hemellichamen.has(id) ? hemelbeeld(id) : inhoud.events.has(id) ? eventbeeld(id) : inhoud.ontwikkelingskaarten.has(id) ? kaartbeeld(id) : isWet(id) ? beeld(id) : undefined;
 }

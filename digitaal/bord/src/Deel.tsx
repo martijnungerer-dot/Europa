@@ -35,6 +35,8 @@ export interface Drieblad {
   paneel: { id: string; zone: string } | null;
   zetPaneel(paneel: { id: string; zone: string } | null): void;
   zeg(tekst: string): void;
+  /** Het beeld van een kaart die niet op tafel ligt, zoals een invloedskaart in je hand. */
+  kaartart(id: string): string | undefined;
   /** Wanneer de laatste zet gedaan is, om een dubbelklik te herkennen. */
   laatste: { current: number };
 }

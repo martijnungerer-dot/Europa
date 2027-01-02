@@ -255,7 +255,7 @@ function Bord({ spel, stop, weergave }: { spel: Verloop; stop(): void; weergave?
     terug: () => (hand ? pak(null) : voer(() => spel.terug())),
     balk,
     zetBalk,
-    ...(weergave && { drie: { vast, zetVast, hand, pak, zweef, zetZweef, paneel: kaartpaneel, zetPaneel: zetKaartpaneel, zeg: toonMelding, laatste } }),
+    ...(weergave && { drie: { vast, zetVast, hand, pak, zweef, zetZweef, paneel: kaartpaneel, zetPaneel: zetKaartpaneel, zeg: toonMelding, kaartart: (id: string) => weergave.kaartart(blad, id), laatste } }),
   };
   const fasenaam = { voorbereiding: "Voorbereiding", biedfase: "Biedfase", statusfase: "Statusfase", einde: "Einde" }[staat.fase];
   const wie = spel.actief && huis(inhoud, spel.actief);

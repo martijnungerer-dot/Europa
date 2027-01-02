@@ -19,7 +19,8 @@ Een partij wordt in de browser bewaard. Op het startscherm kun je verder spelen.
 
 - **Camera:** vaste stand van 76 graden, door Martijn gekozen. Hij beweegt alleen als je schuift (muiswiel, pijltjes, Page Up en Down, de koperen balk) of als je iets aanklikt dat half buiten beeld ligt. Wie op zijn computer "minder beweging" aanzet, ziet geen beweging.
 - **Muis:** zweven tilt een kaart op en toont hem groot, stilstaan op een kader toont alles wat erin ligt. Links klikken zet vast (hooguit drie), rechts klikken haalt weg. Eén klik op een vakje doet de actie, een dubbelklik bevestigt alleen die actie.
-- **Kaarten:** de goedgekeurde beelden zonder extra tekst. De vakjes op de kaart zijn de knoppen; waar ze zitten staat in `drie/zones.ts`. Invloedskaarten en facties hebben nog geen goedgekeurd kaartontwerp en tonen het huidige ontwerp.
+- **Kaarten:** de goedgekeurde beelden zonder extra tekst. De vakjes op de kaart zijn de knoppen; waar ze zitten staat in `drie/zones.ts`. Ook de 24 invloedskaarten tonen hun goedgekeurde beeld (`kaartstijl/invloed/`), in je hand, bij een keuze en groot. Facties hebben nog geen goedgekeurd kaartontwerp en tonen het huidige ontwerp.
+- **Beginscherm:** zweef over een familie of tik haar aan en je ziet haar familiebord, met de startbonus en de eenmalige actie uit `data/familieborden.csv`.
 - **In je hand:** pionnen, technologiefiches, Incentives en gekochte schepen hangen aan de cursor en gaan naar een groene plek (`Hand` in `Deel.tsx`). Slepen kan ook.
 - **Kleuren:** goud = hier kun je nu iets mee, wit = hier werk je mee, groen = hier kun je het voor gebruiken. De rest wordt donkerder.
 - **Deep Space** schuift naar het midden, met de kolonie donker aan beide kanten. Klik ernaast om terug te gaan. Een vloot kun je slepen, of aanklikken en dan een groen vakje kiezen.

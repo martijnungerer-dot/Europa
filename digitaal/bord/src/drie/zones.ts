@@ -62,6 +62,9 @@ const opSoort = (...soorten: string[]) => ({ zet }: MogelijkeZet) => soorten.inc
 const TEGELZELF = ["herstel", "gilde-herstel", "versnelde-bouw", "brownout", "herstructurering"];
 
 export function zonesVan(id: string): Zone[] {
+  if (id.startsWith("IK-")) return ([["bord", 0.035, 0.385], ["grid", 0.46, 0.375], ["middel", 0.875, 0.09]] as const).map(([gebruik, y, h]) => (
+    { sleutel: gebruik, x: 0.055, y, b: 0.89, h, hoort: ({ zet }) => zet.soort === "invloedskaart" && zet.gebruik === gebruik }
+  ));
   if (id.startsWith("OK-")) return [
     { sleutel: "koop", x: 0.05, y: 0.045, b: 0.9, h: 0.095, hoort: opSoort("koop-kaart", "prowess") },
     { sleutel: "af", x: 0.045, y: 0.855, b: 0.3, h: 0.125, hoort: opSoort("koop-af") },
