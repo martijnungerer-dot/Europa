@@ -1,5 +1,6 @@
 import type { Hand, Tafelblad } from "../Deel.tsx";
 import { inhoud } from "../spel.ts";
+import { techteken } from "../techtekens.ts";
 import { fichehand, vraaghand } from "./Kaart.tsx";
 import type { Soort } from "./toneel.ts";
 import { werfhand } from "./Werf.tsx";
@@ -37,7 +38,7 @@ export function klaarstukken(blad: Tafelblad): Klaarstuk[] {
     const techniek = inhoud.techniek.get(fiche)!;
     const weg = !gepakt && hand?.vast === true && hand.titel === `fiche ${fiche}`;
     gepakt ||= weg;
-    uit.push({ sleutel: `fiche:${i}`, vorm: { soort: "techfiche", level: techniek.level }, titel: techniek.tekst, hand: fichehand(blad, fiche), weg, voorraad: true });
+    uit.push({ sleutel: `fiche:${i}`, vorm: { soort: "techfiche", teken: techteken(techniek.tekst) ?? "werk" }, titel: techniek.tekst, hand: fichehand(blad, fiche), weg, voorraad: true });
   });
   return uit;
 }

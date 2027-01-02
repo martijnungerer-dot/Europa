@@ -4,13 +4,13 @@ TESTBASELINE (15-12-2026) — Uitgewerkt volgens `ontwerp/noodprotocol/voorstel.
 
 GEWIJZIGD (2-1-2027, Martijn via chat) — Bij een groot tekort loopt er ook een huis onder, het Pompstation en de Scheepswerf lopen nooit onder, en beschermen gaat om en om. Vervallen: de niveaus Spanning, Crisis en Catastrofe, de Noodtoestand-marker en het collectieve verlies. De oude tekst staat in de geschiedenis van dit bestand.
 
-Het Noodprotocol activeert in statusfase stap 6 wanneer de pot het verschuldigde onderhoud niet volledig dekt. Uitgevallen tegels heten **ondergelopen** (§9): acties, aankopen en toegang vervallen tot herstel.
+Het Noodprotocol activeert in generatiewissel stap 6 wanneer de pot het verschuldigde onderhoud niet volledig dekt. Uitgevallen tegels heten **ondergelopen** (§9): acties, aankopen en toegang vervallen tot herstel.
 
 ## Dekking: de rekensom
 
 - **Verschuldigd** = 5 (facties) + 1 per vaste P van alle families + 1 per level van elke **actieve** tegel die geen nieuwe tegel is + verhogingen − verlagingen, met een minimum van 0.
 - Alle verhogingen en verlagingen (wetten, Publieke Werken, het Onderhoudscorps, de Kelpkoepel) tellen op één hoop. Onderhoud daalt nooit onder 0; onbenutte verlaging wordt geen geld (§9).
-- **Ondergelopen tegels kosten geen onderhoud** zolang ze ondergelopen zijn, ook als ze pas in statusfase stap 5 onderliepen door een restkaart (§14). Nieuwe tegels, ook die uit de biedfase, kosten pas de generatie na aanschaf onderhoud (§5), maar kunnen wel meteen onderlopen (2-1-2027, Martijn via de keuzepagina).
+- **Ondergelopen tegels kosten geen onderhoud** zolang ze ondergelopen zijn, ook als ze pas in generatiewissel stap 5 onderliepen door een restkaart (§14). Nieuwe tegels, ook die uit de biedfase, kosten pas de generatie na aanschaf onderhoud (§5), maar kunnen wel meteen onderlopen (2-1-2027, Martijn via de keuzepagina).
 - **Beschikbaar** = het geld in de pot na stap 5; materialen tellen niet mee (GEWIJZIGD 31-12-2026, Martijn via keuzekaart en chat, §12). Alle inkomsten van deze generatie zitten er dan in: events, missiegeld, afkoop, ruil, de potwaarde in geld van ingenomen hemellichamen (stap 4) en rendabele infrastructuur (stap 5).
 - **Tekort** = verschuldigd − beschikbaar. Is het tekort 0 of minder, dan betaalt de pot het onderhoud en is er geen Noodprotocol (zie *Herstel* voor wat er met het overschot kan gebeuren).
 

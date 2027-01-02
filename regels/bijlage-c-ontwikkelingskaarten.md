@@ -11,7 +11,7 @@ Concrete kaarten per categorie, ontworpen binnen het koopkrachtmodel (§15) en d
 | **Pioniersfamilie** | 9 | — | Verhoog je vaste P-voorraad met 1, tot maximaal 3. | — | 3 → 1 materiaal, en repareer één vloot |
 | **Cryo-transport 'Aurora'** | 10 | — | +2 tijdelijke P, direct. Geen overbevolkingsstraf. | — | 8 → 1 D-token + 1 invloedskaart |
 | **Raadsdelegatie** | 10 | — | Verhoog je vaste P-voorraad met 1, tot maximaal 3. | +1 invloedontwikkeling | 2 → niets |
-| **Gouverneur van de Instroom** | 10 | Legitimiteit ≥ 2 | Direct +1 tijdelijke P en +1 invloed (resource). In statusfase stap 9, na de reset, nog eens +1 tijdelijke P voor de volgende biedfase. | — | 5 → 1 G-token |
+| **Gouverneur van de Instroom** | 10 | Legitimiteit ≥ 2 | Direct +1 tijdelijke P en +1 invloed (resource). In generatiewissel stap 9, na de reset, nog eens +1 tijdelijke P voor de volgende biedfase. | — | 5 → 1 G-token |
 
 V21 — Structurele P betekent vaste voorraad, maximaal 3; tijdelijke P mag daar gedurende de generatie boven komen en wordt bij reset verwijderd. Verstekelingen en Gouverneur hebben in plaats van hun oude veilige-grensvoordeel een nieuw effect (GEWIJZIGD 22-12-2026); Aurora blijft een dubbele tijdelijke instroom. Prijzen blijven herkenbare oude baselines. Potonderhoud telt de vaste populatiebasis (§12); de afstemming met nieuwe P-effecten blijft een testpunt.
 
@@ -41,7 +41,7 @@ V21 — Structurele P betekent vaste voorraad, maximaal 3; tijdelijke P mag daar
 | **De Zwarte Kaper** | 8 | — | 1×: +2 aanval voor één schip in één gevechtsronde. | 4-3 | 8 → 1 I-token |
 | **Premiejager Onyx** | 6 | — | Reserveer 1 kaart van de ontwikkelingslijn; alleen jij mag hem later deze generatie kopen, met 2 geld korting | — | 3 → 1 invloedskaart |
 
-Piratenschip (baseline, GEWIJZIGD 10-11-2026): een 4-3, blokkeert zijn vak voor iedereen en verdedigt tegen elke aanvaller, behalve op een Safe Haven: daar doet het niets (§11, GEWIJZIGD 27-12-2026). Wie het verslaat, ligt op het hemellichaam eronder. Wie blijft, kiest er meteen een bonus (GEWIJZIGD 31-12-2026); de inname volgt in statusfase stap 4 (§11). GEWIJZIGD (27-12-2026, Martijn via chat): eerder claimde je het direct. TESTBASELINE (27-12-2026, Martijn via chat): zolang er een piratenschip op een hemellichaam ligt, keert het aan niemand uit; een familiefiche blijft liggen. GEWIJZIGD (27-12-2026): het piratenschip van de Kaper blijft liggen tot een vloot het verslaat (was: tot het einde van de generatie). Wegsturen met blokjes kan niet. Spelersschepen blijven na de generatie in bezit, zoals gekochte schepen (§11).
+Piratenschip (baseline, GEWIJZIGD 10-11-2026): een 4-3, blokkeert zijn vak voor iedereen en verdedigt tegen elke aanvaller, behalve op een Safe Haven: daar doet het niets (§11, GEWIJZIGD 27-12-2026). Wie het verslaat, ligt op het hemellichaam eronder. Wie blijft, kiest er meteen een bonus (GEWIJZIGD 31-12-2026); de inname volgt in generatiewissel stap 4 (§11). GEWIJZIGD (27-12-2026, Martijn via chat): eerder claimde je het direct. TESTBASELINE (27-12-2026, Martijn via chat): zolang er een piratenschip op een hemellichaam ligt, keert het aan niemand uit; een familiefiche blijft liggen. GEWIJZIGD (27-12-2026): het piratenschip van de Kaper blijft liggen tot een vloot het verslaat (was: tot het einde van de generatie). Wegsturen met blokjes kan niet. Spelersschepen blijven na de generatie in bezit, zoals gekochte schepen (§11).
 
 Politici — Senator Voran; nog vijf ontwerpen staan verderop. GEWIJZIGD (22-12-2026): Corwin, Voran en Malbrec zijn aangepast aan §19. GEWIJZIGD (30-12-2026, Martijn via de nalooppagina): Corwin laat opnieuw stemmen en Malbrec haalt een wet weg (§19.2); Malbrec kost nu 8 geld met I ≥ 4, was 6 geld zonder voorwaarde. Het verval van Voran en Malbrec is een kaarteffect voor één familie, geen wet en zonder stemming (GEWIJZIGD 24-12-2026).
 
@@ -70,7 +70,7 @@ Politici — Senator Voran; nog vijf ontwerpen staan verderop. GEWIJZIGD (22-12-
 | **Monopolist Vance** | 7 | — | Deze generatie zijn jouw ruilacties margevrij en onbeperkt in volume: materialen kopen voor 2 (i.p.v. 3), invloed inleveren voor 3 (i.p.v. 2), geen conversielimiet. De actielimiet (1 ruilactie per biedfase) blijft gelden | 5 → 1 G-token |
 | **Tycoon Vashti** | 9 | — | Legt de Vashti Fabriek neer, een tweede Scheepswerf met het icoontje van de eigenaar (gemeenschappelijk, buiten de plekkenformule). Iedereen mag er als gridactie tot 3 schepen voor één vloot kopen, met 1 geld korting per aankoop; koopt een andere speler er, dan krijgt de eigenaar 1 geld (permanent, factietoken). | 5 → 1 D-token |
 | **Handelsraad-lid** | 6 | — | Deze generatie een 2e ruilactie met de pot toegestaan. | 2 → niets |
-| **Koerier Renn** | 9 | — | Legt de infrastructuur Koeriersdienst neer (Level 1, buiten de plekkenformule, permanent, factietoken). 1× per biedfase, first-come, door elke speler te gebruiken: betaal 2 geld aan de eigenaar → trek 1 invloedskaart (§14). De eigenaar betaalt niets. De handlimiet van 5 geldt pas in statusfase stap 9. | 3 → 1 invloedskaart |
+| **Koerier Renn** | 9 | — | Legt de infrastructuur Koeriersdienst neer (Level 1, buiten de plekkenformule, permanent, factietoken). 1× per biedfase, first-come, door elke speler te gebruiken: betaal 2 geld aan de eigenaar → trek 1 invloedskaart (§14). De eigenaar betaalt niets. De handlimiet van 5 geldt pas in generatiewissel stap 9. | 3 → 1 invloedskaart |
 
 **Wetenschappers (vastgesteld 6-7-2026) — Ontwikkelingssporen**
 
@@ -167,7 +167,7 @@ GEWIJZIGD (24-12-2026, Martijn via chat) — TESTBASELINE. Elk personage heeft n
 | **Hoofd Onderhoud**, de reparateur | Groen | T achteraan | Haal alle schade van één van je vloten. Heb je geen schade, krijg dan 2 geld. |
 | **Prototype-Navigator**, de testpiloot | Groen | T achteraan | Leg de bovenste kaart van het deck van laag 2 of laag 3 op een leeg vakje naar keuze in die laag. Is die laag vol, dan gebeurt er niets. |
 | **De Tinkerer**, de prutser | Rood | T vooraan | Je volgende upgrade, technologiefiche of enginekaart kost 2 geld extra. |
-| **Crisismanager Dahl**, de paniekzaaier | Rood | I vooraan | In de komende statusfase mag jij geen tegels beschermen tegen onderlopen. |
+| **Crisismanager Dahl**, de paniekzaaier | Rood | I vooraan | In de komende generatiewissel mag jij geen tegels beschermen tegen onderlopen. |
 
 *Kapiteins & Piraten*
 

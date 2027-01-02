@@ -13,7 +13,7 @@ De speler kiest of hij eerst de hoofdactie of eerst de gridactie doet. De gridac
 
 **Doen wat kan.** Je betaalt altijd de volle prijs en doet wat kan; wat niet kan, vervalt. Lukt het doel van een kaart of actie niet, dan ben je de kaart of actie toch kwijt (2-1-2027, Martijn via de keuzepagina). De digitale versie biedt een zet die helemaal niets doet niet aan.
 
-**Gesloten acties (verborgen tot de statusfase)**
+**Gesloten acties (verborgen tot de generatiewissel)**
 
 - Bieden op een factie (één muntje van 1, 3 of 5 per actie).
 
@@ -35,7 +35,7 @@ GEPARKEERD — Gesloten factie-acties uitvoeren: een aparte, verborgen hoofdacti
 
 - Bijdragen aan de missiekaart — linkerkant of rechterkant (§8).
 
-- Open factie-acties uitvoeren: de Acties die je bij de factieresolutie hebt gewonnen (§7), zoals de Gilde-acties, Verkenningsmissie, de Corporatiekaart of Technological Prowess. TESTBASELINE (15-12-2026): elke gewonnen Actie gebruik je één keer, als open hoofdactie in de volgende biedfase, tenzij §7 een ander moment noemt (Europa Verenigd volgt §5 stap 2 en 9 en §19; Deep Space Integratie geldt zonder hoofdactie tot de volgende statusfase). Niet gebruikt vóór de volgende statusfase, dan vervalt hij.
+- Open factie-acties uitvoeren: de Acties die je bij de factieresolutie hebt gewonnen (§7), zoals de Gilde-acties, Verkenningsmissie, de Corporatiekaart of Technological Prowess. TESTBASELINE (15-12-2026): elke gewonnen Actie gebruik je één keer, als open hoofdactie in de volgende biedfase, tenzij §7 een ander moment noemt (Europa Verenigd volgt §5 stap 2 en 9 en §19; Deep Space Integratie geldt zonder hoofdactie tot de volgende generatiewissel). Niet gebruikt vóór de volgende generatiewissel, dan vervalt hij.
 
 - Ruilen met de gemeenschapspot (vaste conversie, geeft geen bijdragescore).
 
@@ -60,7 +60,7 @@ Zonder hoofdactie: technische subacties volgens T (§10), herstel van ondergelop
 
 **Dicht bieden in de digitale versie — TESTBASELINE (15-12-2026)**
 
-De digitale versie komt eerst (besluit 2026-10). Daar is geen biedkoker nodig: wie biedt, kiest in zijn eigen beurt factie en munt (1, 3 of 5) verborgen in de app. Het bedrag gaat direct van zijn geld af. De tafel ziet alleen dát hij blind biedt (GEWIJZIGD 2-1-2027, zie hieronder). In statusfase stap 1 onthult de app alle biedingen tegelijk.
+De digitale versie komt eerst (besluit 2026-10). Daar is geen biedkoker nodig: wie biedt, kiest in zijn eigen beurt factie en munt (1, 3 of 5) verborgen in de app. Het bedrag gaat direct van zijn geld af. De tafel ziet alleen dát hij blind biedt (GEWIJZIGD 2-1-2027, zie hieronder). In generatiewissel stap 1 onthult de app alle biedingen tegelijk.
 
 - **Wie niet op tijd is:** elke beurt heeft een bedenktijd die de tafel bij de start instelt (bijvoorbeeld 2 minuten aan tafel, 24 uur bij een partij op afstand). Is de tijd om, dan eindigt zijn beurt: wat hij die beurt al heeft gedaan (bijvoorbeeld een gridactie met een ontdekking of gevecht) blijft staan, en de hoofdactie of gridactie die hij nog niet heeft gedaan, vervalt. Er wordt nooit automatisch een bod voor iemand geplaatst. Biedingen die hij eerder heeft gedaan, blijven gewoon staan.
 
@@ -68,4 +68,4 @@ De digitale versie komt eerst (besluit 2026-10). Daar is geen biedkoker nodig: w
 
 GEWIJZIGD (2-1-2027, Martijn via chat). **Een bod op een factie is helemaal geheim.** De tafel hoort alleen dát een huis een blind bod deed, niet hoeveel en niet op welke factie. Een open bod van 5 voor een Incentive blijft wel zichtbaar. Al je voorraad is altijd geheim (§3), dus anderen zien het bedrag ook niet aan je geld. *Eerder zag de tafel wel hoeveel je bood (variant C).*
 
-Fysiek: je legt de munt van 1, 3 of 5 dicht in de sleuf van de factie in je eigen biedkoker. In stap 1 van de statusfase tilt iedereen tegelijk de koker op. De vorm van de koker is nog niet definitief; zonder biedteller moet het prototype laten zien hoe je controleert dat iedereen betaalt (uitwerking van Claude).
+Fysiek: je legt de munt van 1, 3 of 5 dicht in de sleuf van de factie in je eigen biedkoker. In stap 1 van de generatiewissel tilt iedereen tegelijk de koker op. De vorm van de koker is nog niet definitief; zonder biedteller moet het prototype laten zien hoe je controleert dat iedereen betaalt (uitwerking van Claude).

@@ -94,7 +94,7 @@ const RICHTINGEN: Richting[] = ["N", "NO", "O", "ZO", "Z", "ZW", "W", "NW"];
 /** De unieke bonus van een hemellichaam in laag 3. */
 export type Laagbonus = "aanschaf" | "bod" | "gridactie" | "invloedskaart" | "schip";
 const LAAGBONUS: Record<string, Laagbonus> = {
-  "Je mag deze statusfase 1 infrastructuurtegel kopen": "aanschaf",
+  "Je mag deze generatiewissel 1 infrastructuurtegel kopen": "aanschaf",
   "volgende generatie één factiebod van 1 zonder hoofdactie": "bod",
   "volgende generatie één extra gridactie in ronde 1": "gridactie",
   "trek direct 1 extra invloedskaart (handlimiet 5 blijft)": "invloedskaart",
@@ -303,7 +303,7 @@ function leesEvent(rij: Rij): Event {
 /** De eenmalige effecten van de familieborden (§4), letterlijk uit `data/`. */
 const BORDEFFECT: Record<string, Bordeffect> = {
   "Eén keer per spel: doe een ruil met de pot zonder dat het je ruilactie van die biedfase kost.": "ruil",
-  "Eén keer per spel: 2 geld korting op een persoonlijke infrastructuuraanschaf in statusfase stap 7a.": "aanschafkorting",
+  "Eén keer per spel: 2 geld korting op een persoonlijke infrastructuuraanschaf in generatiewissel stap 7a.": "aanschafkorting",
   "Eén keer per spel: één gridactie geeft je vloot +1 snelheid.": "snelheid",
   "Eén keer per spel: win één gelijke stand bij de factieresolutie (na kaarteffecten, vóór de invloedsvergelijking).": "gelijke-stand",
   "Eén keer per spel, vanaf generatie 3, in je eigen beurt: laat de tafel aan het einde van de ronde opnieuw stemmen over één geldende wet.": "herstemming",

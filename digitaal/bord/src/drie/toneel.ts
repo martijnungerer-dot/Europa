@@ -38,7 +38,7 @@ export type Soort =
   | { soort: "munt"; waarde: number | string }
   | { soort: "pion"; kleur: string }
   | { soort: "blok" }
-  | { soort: "techfiche"; level: number }
+  | { soort: "techfiche"; teken: string }
   | { soort: "familiefiche"; huis: Huisfiche }
   /** `hoek`: alleen voor een los plaatje, groot en in radialen gedraaid. */
   | { soort: "vloot"; kleur: string; schepen: Schipvorm[]; hoek?: number };
@@ -369,7 +369,7 @@ export class Toneel {
       const vorm = JSON.stringify([soort, maat, "waarde" in q && q.waarde, "kleur" in q && q.kleur, "level" in q && q.level, "huis" in q && q.huis.id, "schepen" in q && q.schepen]);
       const ding = plaats(`s:${q.id}`, vorm, plek, () => {
         const o = new T.Group();
-        const g = soort === "munt" ? munt(q.waarde) : soort === "pion" ? pion(q.kleur) : soort === "blok" ? blok("#9aa9b8") : soort === "techfiche" ? fiche(q.level) : soort === "familiefiche" ? familiefiche(q.huis) : new T.Group();
+        const g = soort === "munt" ? munt(q.waarde) : soort === "pion" ? pion(q.kleur) : soort === "blok" ? blok("#9aa9b8") : soort === "techfiche" ? fiche(q.teken) : soort === "familiefiche" ? familiefiche(q.huis) : new T.Group();
         if (soort === "vloot") bouwVloot(g, { kleur: q.kleur, schepen: q.schepen });
         g.scale.setScalar(maat);
         o.add(g);
@@ -428,7 +428,7 @@ export class Toneel {
   plaatje(stuk: Soort): { url: string; mm: number } {
     const g = new T.Group();
     if (stuk.soort === "vloot") bouwVloot(g, { kleur: stuk.kleur, schepen: stuk.schepen });
-    else g.add(stuk.soort === "pion" ? pion(stuk.kleur) : stuk.soort === "munt" ? munt(stuk.waarde) : stuk.soort === "familiefiche" ? familiefiche(stuk.huis) : stuk.soort === "techfiche" ? fiche(stuk.level) : blok("#9aa9b8"));
+    else g.add(stuk.soort === "pion" ? pion(stuk.kleur) : stuk.soort === "munt" ? munt(stuk.waarde) : stuk.soort === "familiefiche" ? familiefiche(stuk.huis) : stuk.soort === "techfiche" ? fiche(stuk.teken) : blok("#9aa9b8"));
     const mm = stuk.soort === "vloot" ? (stuk.hoek !== undefined ? 24 : stuk.schepen.length > 1 ? 52 : 34) : stuk.soort === "familiefiche" ? 10 : 24;
     const s = new T.Scene();
     s.environment = this.#s.environment;

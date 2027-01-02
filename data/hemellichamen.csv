@@ -24,12 +24,12 @@ S2-03,Laag 2,safe haven,Schuilhaven Hermippe,,0,0,—,"NO, O, ZO, ZW, W, NW",Inv
 S2-04,Laag 2,safe haven,Werfhaven Aitne,,0,0,—,"N, NO, O, Z, ZW",Schepen 1 tegen 1 tussen vloten hier (zonder tech; schade gaat mee),geen,,,Extra hoofdactie bij aankomst (§11),test,§11
 N2-01,Laag 2,non-kaart,Verdwaalde koerier,,0,0,—,,,,,,"Leg de bovenste ontwikkelingskaart van de stapel op plek 1 van de ontwikkelingslijn. Alles schuift één plek op en de kaart op plek 6 valt meteen, met verval (§14).",test,§11
 N2-02,Laag 2,non-kaart,Lege baan,,0,0,—,,,,,,Blanco.,test,§11
-H3-01,Laag 3,hemellichaam,Diepkern Sponde,1 ontwikkelingstoken naar keuze / 4 materialen; bonus: Je mag deze statusfase 1 infrastructuurtegel kopen,3,2,1 materiaal,"Z, ZW, W, O",,,,,,test,§11
+H3-01,Laag 3,hemellichaam,Diepkern Sponde,1 ontwikkelingstoken naar keuze / 4 materialen; bonus: Je mag deze generatiewissel 1 infrastructuurtegel kopen,3,2,1 materiaal,"Z, ZW, W, O",,,,,,test,§11
 H3-02,Laag 3,hemellichaam,IJsreus Kore,4 materialen / 5 geld; bonus: volgende generatie één factiebod van 1 zonder hoofdactie,3,2,1 materiaal,"Z, ZO, ZW, O, W",,,,,,test,§11
 H3-03,Laag 3,hemellichaam,Vergeten Station Eurydome,1 T-token / 1 L1-technologiefiche naar keuze uit de voorraad; bonus: volgende generatie één extra gridactie in ronde 1,3,1,2 geld,Z,,,,,,test,§11
 H3-04,Laag 3,hemellichaam,Poolwrak Cyllene,5 geld / 4 materialen; bonus: trek direct 1 extra invloedskaart (handlimiet 5 blijft),3,1,1 materiaal,"Z, ZW, ZO",,,,,,test,§11
 H3-05,Laag 3,hemellichaam,Stormoog Autonoe,"1 D-token / 5 geld; bonus: neem gratis 1 basisschip (2-1 of 1-2), dat de volgende generatie in de Dokring komt",3,3,2 geld,Alle 8,,,,,,test,§11
-H3-06,Laag 3,hemellichaam,Moederader Megaclite,6 geld / 4 materialen / 1 ontwikkelingstoken naar keuze; bonus: Je mag deze statusfase 1 infrastructuurtegel kopen,0,1,2 materialen,"Z, ZO",,,,,,test,§11
+H3-06,Laag 3,hemellichaam,Moederader Megaclite,6 geld / 4 materialen / 1 ontwikkelingstoken naar keuze; bonus: Je mag deze generatiewissel 1 infrastructuurtegel kopen,0,1,2 materialen,"Z, ZO",,,,,,test,§11
 S3-01,Laag 3,safe haven,Zwarte Markt van Kalyke,,0,0,—,"Z, ZW, ZO, W, O","Technologiefiches 1 tegen 1, plus bij dezelfde ruil tot 3 geld bijbetalen",geen,,,Extra hoofdactie bij aankomst (§11),test,§11
 S3-02,Laag 3,safe haven,Observatorium Herse,,0,0,—,"N, NW, W, ZW, Z, ZO, O",Gekochte ontwikkelingskaarten 1 tegen 1 (geen personen met een schip),geen,,,Extra hoofdactie bij aankomst (§11),test,§11
 N3-01,Laag 3,non-kaart,Noodsignaal,,0,0,—,,,,,,"Voeg de bovenste eventkaart toe aan de tijdlijn, direct achter de actieve eventkaart.",test,§11

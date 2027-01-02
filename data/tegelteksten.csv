@@ -19,7 +19,7 @@ IN-interjovian-motion-systems-l2,Upgrade,+1 snelheid per vloot. Stapelt tot snel
 IN-interjovian-motion-systems-l2,Technologiefiche,Beweeg via 2 ontbrekende hyperlanes.
 IN-schildfaciliteit-l2,Upgrade,Elke vloot negeert 1 schade in de eerste gevechtsronde.
 IN-schildfaciliteit-l2,Technologiefiche,"Dit schip negeert één gevechtsronde alle schade, maar doet dan zelf geen schade."
-IN-raffinaderij-l2,Enginekaart,Statusfase: +2 geld per hemellichaam in laag 2 dat je inneemt of bezet houdt.
+IN-raffinaderij-l2,Enginekaart,Generatiewissel: +2 geld per hemellichaam in laag 2 dat je inneemt of bezet houdt.
 IN-inlichtingendienst-l2,Actie,Trek 3 invloedskaarten.
 IN-inlichtingendienst-l2,Enginekaart,"1× per generatie, in je beurt: bekijk de gesloten biedingen van 1 tegenstander op 1 factie."
 IN-interjovian-motion-systems-l3,Upgrade,+1 snelheid per vloot. Stapelt tot snelheid 4.
@@ -31,7 +31,7 @@ IN-commandocentrum-l4,Upgrade,Nog +1 aanval per vloot met 3 schepen.
 IN-commandocentrum-l4,Technologiefiche,De tech van 1 vijandelijk schip werkt dit gevecht niet.
 IN-commandocentrum-l4,Enginekaart,Wint je vloot als aanvaller? Direct een extra gridactie: beweeg die vloot. Hooguit 1× per beurt.
 IN-het-conglomeraat-l4,Upgrade,De onderste balk van een hemellichaam in laag 3 krijg je twee keer.
-IN-het-conglomeraat-l4,Enginekaart,Scheepswerf: 1 geld korting per aankoop. / Statusfase: +2 geld per hemellichaam in laag 2 of 3 dat je inneemt of bezet houdt. / Afkopen: 2 geld korting.
+IN-het-conglomeraat-l4,Enginekaart,Scheepswerf: 1 geld korting per aankoop. / Generatiewissel: +2 geld per hemellichaam in laag 2 of 3 dat je inneemt of bezet houdt. / Afkopen: 2 geld korting.
 IN-pompstation-l1,Voor de kolonie,"Kies een andere tegel, niet de Scheepswerf. Die tegel kan deze generatie niet onderlopen."
 IN-pompstation-l1,Voor de familie,Doe gratis de actie van die tegel.
 IN-diepteboorstation-l1,Voor de kolonie,"Kies een laag binnen je Reach. Leg er een nieuw hemellichaam op een leeg vakje naar keuze. Is de laag vol, bedek er dan een zonder vloot."

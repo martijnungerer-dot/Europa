@@ -6,7 +6,7 @@ BESLOTEN RICHTING / VOORSTELLEN — Meer krachtige P-bestedingen en militaire ke
 | **Persoon**            | **Voorstel bij aanschaf voor 1 P**                                                                                           |
 |------------------------|------------------------------------------------------------------------------------------------------------------------------|
 | Vakbondsleider         | Voer twee verschillende beschikbare infrastructuuracties uit zonder hun activeringskosten in geld te betalen.                |
-| Bouwcoördinator        | Bouw één infrastructuur buiten de statusfase tegen normale kosten; activeer die direct zonder activeringskosten in geld.     |
+| Bouwcoördinator        | Bouw één infrastructuur buiten de generatiewissel tegen normale kosten; activeer die direct zonder activeringskosten in geld.     |
 | Expeditieleider | Koop tot 3 schepen voor één vloot tegen normale kosten en voer direct een extra gridactie uit met die vloot (GEWIJZIGD 10-11-2026). |
 | Crisisorganisator      | Herstel één ondergelopen infrastructuur en activeer die direct zonder activeringskosten in geld.                             |
 | Volksvertegenwoordiger | Richting: bevolking mobiliseren voor een wetgevingshandeling. Exact effect volgt uit de wetten; geen automatische stemwinst. |

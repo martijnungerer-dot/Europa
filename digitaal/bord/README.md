@@ -23,6 +23,7 @@ Een partij wordt in de browser bewaard. Op het startscherm kun je verder spelen.
 - **Gevecht:** een uitvergroting met het hemellichaam, de hyperlanes, beide vloten, wat er te winnen is en de kaarten die je kunt inzetten (`drie/Gevecht.tsx`). Met Bord bekijken leg je het even weg.
 - **Klaarplek:** alles wat je kocht of kreeg en wat nog op het grid moet, ligt op één vaste plek onder de Dokring: schepen, technologiefiches en verdedigingswerken. Wat nu ergens heen kan, licht op. Klik aan wat je wilt neerleggen; rechts klikken legt het terug. Bij de kolonie licht een aankoop rechts in beeld op (`drie/Klaar.tsx`).
 - **Beginscherm:** zweef over een familie of tik haar aan en je ziet haar familiebord, met de startbonus en de eenmalige actie uit `data/familieborden.csv`.
+- **Familieborden:** de goedgekeurde beelden uit `kaartstijl/borden/` (Martijn, 2-1-2027). Je eigen bord is een brede balk; zweef over een kaart en je leest hem. Het bord van een ander toont geen voorraad en hand. Wat erop ligt, tekent `Familiebord.tsx` op de plekken uit `zones-borden.json`. Het groene fiche bij 1× per spel ligt er zolang het effect nog kan. Het generatieschip en Publieke Werken liggen in dezelfde stijl; wat je nu kunt doen licht op en is zelf de knop. Elk deel van een familiebord (populatie, Incentives, middelen, sporen, de kopjes boven je kaarten) en elke vloot zet je met een klik groot vast, naast tegels en andere kaarten (`src/drie/Huisdeel.tsx`). Het kruisje op de regel onderaan haalt je familiebord helemaal weg; je huisteken links haalt het terug. Elk technologiefiche heeft zijn eigen symbool (`src/techtekens.ts`). Het gewone bord houdt zijn eigen balk en vensters.
 - **In je hand:** pionnen, technologiefiches, Incentives en gekochte schepen hangen aan de cursor en gaan naar een groene plek (`Hand` in `Deel.tsx`). Slepen kan ook.
 - **Kleuren:** goud = hier kun je nu iets mee, wit = hier werk je mee, groen = hier kun je het voor gebruiken. De rest wordt donkerder.
 - **Deep Space** schuift naar het midden, met de kolonie donker aan beide kanten. Klik ernaast om terug te gaan. Een vloot kun je slepen, of aanklikken en dan een groen vakje kiezen.
@@ -124,7 +125,7 @@ De donkere stijl volgt het voorstel in kaartstijl. Die vervangt het gewone bord 
 | `src/Kolonie.tsx`, `src/Ruimte.tsx` | De twee schermen |
 | `src/reis.ts` | De route die je op het grid samenstelt; de motor keurt elke zet |
 | `src/Linkerstrook.tsx`, `src/Wetten.tsx` | De linkerstrook met tabjes, uitschuifbladen en het overzicht; de wetten en Publieke Werken |
-| `src/Huisbalk.tsx` | De onderbalk van je eigen huis |
+| `src/Huisbalk.tsx`, `src/Familiebord.tsx` | De onderbalk van je eigen huis; de goedgekeurde familieborden op de 3D-tafel en het beginscherm |
 | `src/online/Online.tsx` | Inloggen, partijen, wachtkamer en account |
 | `src/online/onlineverloop.ts` | Een partij op de server, voor het bord net zo te gebruiken als `verloop.ts`. Zonder scherm te testen. |
 | `src/online/verbinding.ts` | Alles wat met Supabase praat |

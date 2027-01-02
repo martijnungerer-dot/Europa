@@ -13,6 +13,7 @@ Verkleinde art voor het speelbare bord in `digitaal/bord/`. Martijn koos op 28-1
 | `hemel/` | De 41 kaarten van de hemellichamen, op hun ID, 920 pixels breed; alleen voor het 3D-bord |
 | `invloed/` | De 24 invloedskaarten en de achterkant (`rug.jpg`), 680 pixels breed, in de gekozen kleuren koper en staalblauw |
 | `invloed-maken/` | Script, sjabloon en Flow-achtergrond waarmee de invloedskaarten uit `data/` worden gemaakt |
+| `pionnen/` | Het pionnetje van elk huis voor op de familieborden, verkleind uit `tegels-maken/pionnen/` |
 | `factietegels/` | De vijf factietegels (88 x 63 mm) met tekst en de factiekleur, gekozen door Martijn op 2-1-2027, en `zones.json` met de plaats van elk vak (deel van breedte en hoogte; sleutels zoals in de regelmotor) |
 | `borden/` | Familieborden, goedgekeurd door Martijn op 2-1-2027: `FB-0x.jpg` is je eigen bord (brede balk), `FB-0x-tegenstander.jpg` het bord van een ander (zonder voorraad en hand). Plaats van elk vak in `zones-borden.json`. Ook het generatieschip en Publieke Werken (goedgekeurd op 2-1-2027) |
 | `incentives/` | De Incentivefiches per huis: 2, 3, 4 of 5 geld (stap 1, 4, 7 en 10 op Invloed) en de ultieme met een eigen ontwerp |

@@ -42,7 +42,7 @@ export function werfhand({ zetten, spel, zicht, doe }: Tafelblad, straks: NonNul
   }
   const schepen = koop.map(vormVan);
   return {
-    vorm: schepen.length > 0 ? { soort: "vloot", kleur: HUIS[spel.kijker]!.kleur, schepen } : { soort: "techfiche", level: 1 },
+    vorm: schepen.length > 0 ? { soort: "vloot", kleur: HUIS[spel.kijker]!.kleur, schepen } : { soort: "techfiche", teken: "werk" },
     titel: levering(koop, werken), opties, vast: false, moet: true, opGrid: true, werf: straks,
     ...(leeg && { klaar: () => doe(kan[0]!) }),
   };
@@ -59,7 +59,7 @@ export function Werfknoppen({ waar, reden }: { waar: string; reden: string | nul
         if (!hand && wat === "werk") return null;
         return (
           <button key={wat} disabled={!hand} onClick={() => hand && blad.drie!.pak(hand)} aria-label={wat === "werk" ? "Verdedigingswerk 1-3" : `Schip ${wat}`}>
-            <Stukplaatje stuk={wat === "werk" ? { soort: "techfiche", level: 1 } : { soort: "vloot", kleur: HUIS[blad.spel.kijker]!.kleur, schepen: [vormVan(wat)] }} breed={84} />
+            <Stukplaatje stuk={wat === "werk" ? { soort: "techfiche", teken: "werk" } : { soort: "vloot", kleur: HUIS[blad.spel.kijker]!.kleur, schepen: [vormVan(wat)] }} breed={84} />
             <b>{wat === "werk" ? "1-3" : wat}</b>
           </button>
         );

@@ -1,5 +1,7 @@
 # 5. De generatiecyclus
 
+GEWIJZIGD (2-1-2027, Martijn via chat) — De **generatiewissel** heette eerder statusfase. Alleen de naam is nieuw; de stappen zijn gelijk.
+
 **Opzet**
 
 - 5 kaarten worden open op de tijdlijn geplaatst: 5 eventkaarten, of 4 eventkaarten en 1 wetkaart als iemand vorige generatie de Kolonistenraad won (§14, §19; GEWIJZIGD 29-12-2026); de volgorde ligt vast voor de hele generatie. GEWIJZIGD (2-11-2026) — was 7. GEWIJZIGD (15-12-2026) — De kaarten komen van de ene stapel gebeurtenissen die je bij de voorbereiding bouwt (§14; GEWIJZIGD 2-1-2027); de opbrengst voor de pot groeit van ±14 geldwaarde in generatie 1 naar ±23 in generatie 5 en 6, de wet meegerekend. Een deel daarvan komt in materialen (GEWIJZIGD 31-12-2026, Martijn via keuzekaart en chat, §14).
@@ -27,7 +29,7 @@ Zie §6. GEWIJZIGD (31-10-2026) — was 7 rondes met 1 hoofdactie. Aan het einde
 3. **Verval** — de ontwikkelingskaart op plek 6 valt en doet zijn verval (§14).
 4. **Lijn** — alle ontwikkelingskaarten schuiven op en de lijn wordt vanaf plek 1 aangevuld tot 6.
 
-**Statusfase — resolutievolgorde**
+**Generatiewissel — resolutievolgorde**
 
 Kernprincipe: **oogsten → betalen → bouwen → opruimen.**
 
@@ -49,7 +51,7 @@ Kernprincipe: **oogsten → betalen → bouwen → opruimen.**
 >
 > **OPEN:** *Deze cap voorkomt dat infrastructuuraanschaf, sinds v19 actieloos, de vermogende speler onbeperkt laat uitbreiden binnen één generatie. Het maximum van 2 is een baseline; specifieke ontwikkelingskaarten, infrastructuurtegels of factie-effecten mogen dit expliciet oprekken (bijv. "+1 persoonlijke aanschaf deze generatie"). Te bevestigen tijdens playtesting.*
 >
-> **b) Collectieve aanschaf:** de winnaar van het Technisch Gilde (1e plaats in stap 2 van deze statusfase) mag met geld en materialen uit de gemeenschapspot tegels bouwen, zoveel als de pot kan betalen (§9). Niemand krijgt daarvoor ontwikkelingstokens (31-12-2026). Won niemand het Gilde, dan bouwt de pot niet. GEWIJZIGD (28-12-2026, Martijn via keuzepagina).
+> **b) Collectieve aanschaf:** de winnaar van het Technisch Gilde (1e plaats in stap 2 van deze generatiewissel) mag met geld en materialen uit de gemeenschapspot tegels bouwen, zoveel als de pot kan betalen (§9). Niemand krijgt daarvoor ontwikkelingstokens (31-12-2026). Won niemand het Gilde, dan bouwt de pot niet. GEWIJZIGD (28-12-2026, Martijn via keuzepagina).
 >
 > *De wetstemming, vroeger stap 7c, vervalt (29-12-2026, Martijn via keuzepagina). De tafel stemt aan het einde van de ronde waarin de wet op de tijdlijn aan de beurt is (§19).*
 >
@@ -57,7 +59,7 @@ Kernprincipe: **oogsten → betalen → bouwen → opruimen.**
 
 - 8\. **Missie-uitkering** — VP volgens de barometer; daarna het resultaat van de missie, als de kaart er een heeft (§8, TOEGEVOEGD 28-12-2026).
 
-- 9\. Reset en voorbereiding — in de laatste generatie vervalt deze stap: na stap 8 volgt direct de eindtelling (§2; GEWIJZIGD 31-12-2026, was: in generatie 5). In de andere generaties: beschikbare P eerst precies naar de vaste voorraad; daarna ontvangt de winnaar van de Kolonistenraad +1 tijdelijke P voor de volgende biedfase. Vloten blijven op het grid staan; elke speler mag elk van zijn vloten gratis naar een vakje in de Dokring halen (GEWIJZIGD 2-1-2027). De neutrale fiches op de hemellichamen in de Dokring gaan weg: die bonussen zijn weer vrij (§11, GEWIJZIGD 31-12-2026). Alle resterende schade verdwijnt, ook bij vloten die blijven staan; bijdragescores en missiekaart worden opgeruimd; de gekochte ontwikkelingskaarten van deze generatie en de niet-gekochte reserveringen verlopen (GEWIJZIGD 28-12-2026; was stap 3); gevallen personages die bij een familie liggen gaan naar de aflegstapel, behalve die uit ronde 5 van deze generatie: die blijven nog één generatie liggen (§14, GEWIJZIGD 24-12-2026); hetzelfde geldt voor Ploegbaas Mei op het bord; de andere personages op het bord blijven met hun blokjes liggen tot ze zijn opgelost (§14, TOEGEVOEGD 27-12-2026); een nieuwe tijdlijn wordt voorbereid; won iemand de Kolonistenraad, dan trekt hij eerst drie wetten en kiest er één voor deze tijdlijn (§19.1, GEWIJZIGD 29-12-2026); de ontwikkelingslijn blijft liggen; beurtvolgorde wordt bepaald. Iedere familie trekt 2 invloedskaarten (§14, GEWIJZIGD 28-12-2026, was 1), plus eventuele extra kaarten door speciale effecten. Handhaaf daarna de handlimiet van 5. Incentives vervallen niet; iedere speler mag eigen onvervulde Incentives nu weghalen, zonder het betaalde geld terug te krijgen, en mag de ultieme Incentive daarna weer één keer per generatie plaatsen (§14, GEWIJZIGD 28-12-2026).
+- 9\. Reset en voorbereiding — in de laatste generatie vervalt deze stap: na stap 8 volgt direct de eindtelling (§2; GEWIJZIGD 31-12-2026, was: in generatie 5). In de andere generaties: beschikbare P eerst precies naar de vaste voorraad; daarna ontvangt de winnaar van de Kolonistenraad +1 tijdelijke P voor de volgende biedfase. Vloten blijven op het grid staan; elke speler mag elk van zijn vloten gratis naar een vakje in de Dokring halen (GEWIJZIGD 2-1-2027). De huisfiches op de hemellichamen in de Dokring gaan weg: die bonussen zijn weer vrij (§11, GEWIJZIGD 31-12-2026). Alle resterende schade verdwijnt, ook bij vloten die blijven staan; bijdragescores en missiekaart worden opgeruimd; de gekochte ontwikkelingskaarten van deze generatie en de niet-gekochte reserveringen verlopen (GEWIJZIGD 28-12-2026; was stap 3); gevallen personages die bij een familie liggen gaan naar de aflegstapel, behalve die uit ronde 5 van deze generatie: die blijven nog één generatie liggen (§14, GEWIJZIGD 24-12-2026); hetzelfde geldt voor Ploegbaas Mei op het bord; de andere personages op het bord blijven met hun blokjes liggen tot ze zijn opgelost (§14, TOEGEVOEGD 27-12-2026); een nieuwe tijdlijn wordt voorbereid; won iemand de Kolonistenraad, dan trekt hij eerst drie wetten en kiest er één voor deze tijdlijn (§19.1, GEWIJZIGD 29-12-2026); de ontwikkelingslijn blijft liggen; beurtvolgorde wordt bepaald. Iedere familie trekt 2 invloedskaarten (§14, GEWIJZIGD 28-12-2026, was 1), plus eventuele extra kaarten door speciale effecten. Handhaaf daarna de handlimiet van 5. Incentives vervallen niet; iedere speler mag eigen onvervulde Incentives nu weghalen, zonder het betaalde geld terug te krijgen, en mag de ultieme Incentive daarna weer één keer per generatie plaatsen (§14, GEWIJZIGD 28-12-2026).
 
 **Ontwerprationale**
 
@@ -65,6 +67,6 @@ Kernprincipe: **oogsten → betalen → bouwen → opruimen.**
 
 - Onderhoud vóór aanschaf: spelers investeren met volledige informatie over welke tegels werken en hoe gezond de kolonie is; doordat nieuwe bouw pas de volgende generatie onderhoud kost, is bouwen nooit direct zelfdestructief en groeit de onderhoudsdruk voorspelbaar.
 
-- Tokens tellen direct (§4): wie in een bouwbeurt een drempel haalt, kan die gebruiken bij een volgende legale handeling in dezelfde statusfase. De resterende kosten, beurtvolgorde en aanschaflimiet blijven gelden.
+- Tokens tellen direct (§4): wie in een bouwbeurt een drempel haalt, kan die gebruiken bij een volgende legale handeling in dezelfde generatiewissel. De resterende kosten, beurtvolgorde en aanschaflimiet blijven gelden.
 
 - VP-uitkering ná het onderhoud: eerst blijkt wat er onderloopt, dan wordt de eer verdeeld.

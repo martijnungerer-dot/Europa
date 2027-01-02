@@ -255,7 +255,7 @@ Het Kredietkantoor staat los van de bank waar alle families aan betalen. Betaal 
 <td>—</td>
 <td>—</td>
 <td><p>Deep Space Raffinage</p>
-<p>Elk hemellichaam in laag 2 dat je in statusfase stap 4 inneemt of bezet houdt, levert jou 2 geld extra</p>
+<p>Elk hemellichaam in laag 2 dat je in generatiewissel stap 4 inneemt of bezet houdt, levert jou 2 geld extra</p>
 <p><em>12 geld</em></p></td>
 </tr>
 <tr class="odd">
@@ -432,7 +432,7 @@ D ≥ 3</td>
 <p><em>1 P + 19 geld</em></p></td>
 <td>—</td>
 <td><p>Monopolie-positie</p>
-<p>1 geld korting per aankoop op de Scheepswerf. Elk hemellichaam in laag 2 of 3 dat je in statusfase stap 4 inneemt of bezet houdt, levert jou 2 geld extra (stapelt met Deep Space Raffinage). Een ontwikkelingskaart afkopen kost jou 2 geld minder</p>
+<p>1 geld korting per aankoop op de Scheepswerf. Elk hemellichaam in laag 2 of 3 dat je in generatiewissel stap 4 inneemt of bezet houdt, levert jou 2 geld extra (stapelt met Deep Space Raffinage). Een ontwikkelingskaart afkopen kost jou 2 geld minder</p>
 <p><em>28 geld</em></p></td>
 </tr>
 </tbody>

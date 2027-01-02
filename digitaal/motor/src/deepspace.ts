@@ -482,6 +482,7 @@ function keerBalkUit(tafel: Tafel, plek: number): void {
   const speler = tafel.staat.vloten.find((v) => v.vak === plek)?.eigenaar;
   if (!balk || vak.balkOp || !speler) return;
   vak.balkOp = true;
+  vak.balkDoor = speler;
   tafel.meld("balk", `${tafel.huis(speler)} krijgt de onderste balk van ${naam}`, speler);
   for (let i = 0; i <= som(tafel, speler, "laag3Bonus"); i++) geefBalk(tafel, speler, balk);
 }
@@ -543,7 +544,9 @@ export const RUIMTESTAPPEN: { [D in Ruimtestap]: Afhandeling<StapVan<D>> } = {
       const { keuzes, naam } = kaartOp(tafel, vak)!;
       const plek = vrijeBonussen(tafel, vak).find((i) => keuzes[i]!.tekst === keuze)!;
       const { tekst, baten, fiche } = keuzes[plek]!;
-      tafel.staat.grid[vak]!.gebruikt.push(plek);
+      const hier = tafel.staat.grid[vak]!;
+      hier.gebruikt.push(plek);
+      hier.gebruiktDoor = { ...hier.gebruiktDoor, [plek]: speler };
       tafel.meld("bonus", `${tafel.huis(speler)} kiest op ${naam}: ${tekst}`, speler);
       if (laagVan(vak) === 1) {
         tafel.meld("claim", `${tafel.huis(speler)} claimt ${naam}`, speler);

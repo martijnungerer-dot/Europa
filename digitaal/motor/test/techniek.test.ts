@@ -567,3 +567,14 @@ test("schade verdelen: een schip dat door EMP is geraakt is een andere keuze dan
   assert.equal(s.vraag!.soort, "schade");
   assert.equal(s.vraag!.opties.length, 3);
 });
+
+test("§10 zicht: hoeveel er nog te koop is, ook als een ander een fiche gesloten op haar familiebord heeft", () => {
+  const s = tafel(BAY);
+  const voor = motor.zicht(s, ORSINI).voorraad[`${BAY}:fiche`]!;
+  f(s, HALDEN).fiches.push(`${BAY}:fiche`);
+  s.verkocht[`${BAY}:upgrade`] = 1;
+  for (const kijker of [ORSINI, HALDEN]) {
+    const { voorraad } = motor.zicht(s, kijker);
+    assert.deepEqual([voorraad[`${BAY}:fiche`], voorraad[`${BAY}:upgrade`]], [voor - 1, voor - 1]);
+  }
+});

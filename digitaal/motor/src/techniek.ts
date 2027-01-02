@@ -83,7 +83,7 @@ const TEKSTEN: [RegExp, (getal: number, tweede: number, derde: number) => Werkin
   [/^Onderhandelingsmandaat \+(\d) invloed bij gelijke stand op 1 factie naar keuze per biedfase$/, (n) => geeft({ mandaat: n })],
   [/^Propaganda-array Betaal (\d) geld minder bij afkopen ontwikkelingskaart$/, (n) => geeft({ afkoopkorting: n })],
   [
-    /^Deep Space Raffinage Elk hemellichaam in laag 2 dat je in statusfase stap 4 inneemt of bezet houdt, levert jou (\d) geld extra$/,
+    /^Deep Space Raffinage Elk hemellichaam in laag 2 dat je in generatiewissel stap 4 inneemt of bezet houdt, levert jou (\d) geld extra$/,
     (n) => geeft({ laag2Geld: n }),
   ],
   [
@@ -91,7 +91,7 @@ const TEKSTEN: [RegExp, (getal: number, tweede: number, derde: number) => Werkin
     () => geeft({ naWinst: 1 }),
   ],
   [
-    /^Monopolie-positie (\d) geld korting per aankoop op de Scheepswerf\. Elk hemellichaam in laag 2 of 3 dat je in statusfase stap 4 inneemt of bezet houdt, levert jou (\d) geld extra \(stapelt met Deep Space Raffinage\)\. Een ontwikkelingskaart afkopen kost jou (\d) geld minder$/,
+    /^Monopolie-positie (\d) geld korting per aankoop op de Scheepswerf\. Elk hemellichaam in laag 2 of 3 dat je in generatiewissel stap 4 inneemt of bezet houdt, levert jou (\d) geld extra \(stapelt met Deep Space Raffinage\)\. Een ontwikkelingskaart afkopen kost jou (\d) geld minder$/,
     (werf, laag, afkoop) => geeft({ werfkorting: werf, laag2Geld: laag, laag3Geld: laag, afkoopkorting: afkoop }),
   ],
   [/^RCS Stuwers Eenmalig: de vloot van dit schip doet direct een extra gridactie om te bewegen$/, () => fiche("stuwers")],

@@ -847,6 +847,7 @@ test("§11 aankomen en activeren: kies telkens één bonus die nog vrij is, tot 
   s = ga(s, v, vak(2, 1));
   assert.deepEqual(s.vraag!.opties, ["4 geld", "3 materialen"]);
   s = antwoord(s, "3 materialen");
+  assert.deepEqual(s.grid[vak(2, 1)]!.gebruiktDoor, { 1: ORSINI }, "op de gekozen bonus ligt het huisfiche");
   assert.deepEqual([s.families[ORSINI]!.materialen - materialen, s.grid[vak(2, 1)]!.gebruikt, s.families[ORSINI]!.claims], [3, [1], 0], "in laag 2 is pas de inname een claim");
   assert.match(reden(s, activeer)!, /gridactie/);
   s.beurt!.gridacties = 1;
@@ -920,6 +921,7 @@ test("§11 onderste balk: voor wie er in stap 4 met een schip ligt, ook als het 
   const h = vloot(s, HALDEN, plek, "2-1");
   s = volgendeGeneratie(s);
   assert.deepEqual([bonussen(s), s.grid[plek]!.balkOp], [[[], ["gridactie"]], true]);
+  assert.equal(s.grid[plek]!.balkDoor, HALDEN, "haar huisfiche ligt op de balk");
   van(s, h)!.vak = 0;
   vloot(s, ORSINI, plek, "2-1");
   s = volgendeGeneratie(s);

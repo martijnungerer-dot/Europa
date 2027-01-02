@@ -7,8 +7,8 @@ import type { Baat } from "../../../motor/src/opbrengst.ts";
 import type { Gevecht as Strijd, Schip } from "../../../motor/src/staat.ts";
 import { Tafel } from "../../../motor/src/tafel.ts";
 import type { Techniek } from "../../../motor/src/techniek.ts";
-import { beeld, zegel } from "../beelden.ts";
-import { Icoon, Teken, useBlad } from "../Deel.tsx";
+import { beeld, tegelbeeld, zegel } from "../beelden.ts";
+import { Ficheteken, Icoon, Teken, useBlad } from "../Deel.tsx";
 import { HUIS, inhoud } from "../spel.ts";
 import { huis, invloedskaartnaam, keuzetekst, plaatsnaam, techniekdelen } from "../teksten.ts";
 import { scheepsvorm } from "./doelwitten.ts";
@@ -35,7 +35,7 @@ const LANES = {
 } as const;
 const WIT = "#9aa4ae";
 const VASTE_KNOP: Record<string, string> = { pas: "Passen", niet: "Niet doen", doorvechten: "Doorvechten" };
-const BALK: Record<Laagbonus, string> = { aanschaf: "een tegel kopen in de statusfase", bod: "volgende generatie een bod van 1", gridactie: "volgende generatie een gridactie extra", invloedskaart: "een invloedskaart", schip: "een schip 2-1 of 1-2" };
+const BALK: Record<Laagbonus, string> = { aanschaf: "een tegel kopen in de generatiewissel", bod: "volgende generatie een bod van 1", gridactie: "volgende generatie een gridactie extra", invloedskaart: "een invloedskaart", schip: "een schip 2-1 of 1-2" };
 const BAAT: Partial<Record<Baat["soort"], string>> = { materialen: "materiaal" };
 
 /** Upgrades die in een gevecht tellen. */
@@ -62,7 +62,7 @@ function Tewinnen({ tafel, gevecht, aanvaller }: { tafel: Tafel; gevecht: Strijd
   const inname = aanvaller && vak.bezetter !== aanvaller ? (vak.ingenomen.includes(aanvaller) ? 0 : kaart.vp) + (vak.verkend === aanvaller ? 1 : 0) : 0;
   const delen = [
     vrij.length > 0 && <div key="bonus" title="Wint de aanvaller en blijft hij, dan kiest hij meteen één bonus die nog vrij is"><small>{vrij.length > 1 ? "Kies 1" : "Bonus"}</small>{vrij.map((i) => <Bonus key={i} bonus={kaart.keuzes[i]!} />)}</div>,
-    inname > 0 && <div key="vp" title="Ligt de vloot hier nog in de statusfase, dan is het hemellichaam van dit huis"><small>Inname</small><span><b>{inname} VP</b></span></div>,
+    inname > 0 && <div key="vp" title="Ligt de vloot hier nog in de generatiewissel, dan is het hemellichaam van dit huis"><small>Inname</small><span><b>{inname} VP</b></span></div>,
     kaart.vpBezit > 0 && <div key="bezit" title="Elke generatie dat je het daarna bezet houdt"><small>Per generatie</small><span><b>{kaart.vpBezit} VP</b></span></div>,
     kaart.balk && !vak.balkOp && <div key="balk" title={BALK[kaart.balk]}><small>Onderste balk</small><span>{BALK[kaart.balk]}</span></div>,
     (kaart.potwaarde.geld > 0 || kaart.potwaarde.materialen > 0) && <div key="pot" title="Gaat bij inname naar de gemeenschapspot"><small>Naar de pot</small><span>{kaart.potwaarde.geld > 0 && <i>{kaart.potwaarde.geld}<Teken naam="geld" maat={26} /></i>}{kaart.potwaarde.materialen > 0 && <i>{kaart.potwaarde.materialen}<Teken naam="materiaal" maat={26} /></i>}</span></div>,
@@ -77,7 +77,6 @@ function Vechtschip({ schip, kant, kleur, familie, werk, plek, gevecht, extra, k
   const pantser = schip.verdediging + (gevecht.decoy[schip.id] ?? 0);
   const schade = schip.schade + extra;
   const fiche = schip.fiche ? inhoud.techniek.get(schip.fiche) : undefined;
-  const level = fiche?.level ? `L${fiche.level}` : null;
   return (
     <button className={`g-schip ${klik ? "kan" : ""} ${keuze ? "gekozen" : ""} ${schade >= pantser ? "dood" : ""}`} style={{ [kant === "aanvaller" ? "left" : "right"]: plek.x, top: plek.y, width: plek.b }} disabled={!klik} onClick={klik}
       aria-label={`${werk ? "Verdedigingswerk" : "Schip"} ${schip.aanval}-${schip.verdediging}, ${schade} schade`}>
@@ -85,7 +84,7 @@ function Vechtschip({ schip, kant, kleur, familie, werk, plek, gevecht, extra, k
       <span className="g-stand">
         <Teken naam="aanval" maat={24} uitleg={`Aanval ${schip.aanval}`} />{schip.aanval}
         <span title={`Verdediging ${pantser}, ${schade} schade`}>{Array.from({ length: pantser }, (_, i) => <i key={i} className={i < schade ? "raak" : ""} />)}</span>
-        {fiche && <em title={fiche.tekst} className={gevecht.emp.includes(schip.id) ? "uit" : ""}>{level ?? "fiche"}</em>}
+        {fiche && <em title={fiche.tekst} className={gevecht.emp.includes(schip.id) ? "uit" : ""}><Ficheteken fiche={schip.fiche!} /></em>}
       </span>
       {gevecht.schild.includes(schip.id) && <small className="g-schild">Schild: geen schade deze ronde</small>}
     </button>
@@ -161,7 +160,9 @@ export function Gevecht() {
   const hand = mijn ? zicht.families[mijn.speler]!.invloedskaarten : null;
   const eigenHand = (hand ?? []).filter((k) => k !== null);
   const toonHand = mijn && (mijn.soort === "kaartmoment" || eigenHand.some((k) => groep.has(k))) ? eigenHand : [];
-  const fase = vraag?.soort === "kaartmoment" ? 0 : vraag?.soort === "schade" || vraag?.soort === "evacuatie" ? 1 : vraag?.soort === "terugtocht" ? 2 : -1;
+  const fase = vraag?.soort === "kaartmoment" ? 0 : vraag?.soort === "schade" || vraag?.soort === "evacuatie" ? 1 : vraag?.soort === "terugtocht" || vraag?.soort === "vuur" ? 2 : -1;
+  // De motor telt de ronde al op vóór het terugtrekken (niet bij een patstelling); voor de speler hoort dat nog bij deze ronde.
+  const ronde = gevecht.ronde - (fase === 2 && gevecht.geraakt ? 1 : 0);
   const naam = plaatsnaam(inhoud, zicht, gevecht.vak);
   const aanvaller = zijden[0]!.familie;
   const lanes = buren(gevecht.vak).filter((b) => verbonden(tafel, gevecht.vak, b.vak, b.richting));
@@ -183,7 +184,7 @@ export function Gevecht() {
         </svg>
         <div className="g-kop">
           <h1>{naam}</h1>
-          <div className="g-stappen"><span>Ronde {gevecht.ronde}</span>{["Inzetten", "Schade", "Terugtrekken"].map((t, i) => <span key={t} className={i === fase ? "nu" : ""}>{t}</span>)}</div>
+          <div className="g-stappen"><span>Ronde {ronde}</span>{["Inzetten", "Schade", "Terugtrekken"].map((t, i) => <span key={t} className={i === fase ? "nu" : ""}>{t}</span>)}</div>
           <Tewinnen tafel={tafel} gevecht={gevecht} aanvaller={aanvaller} />
         </div>
         {zijden.map(({ kant, familie, schepen, werk, kleur }) => {
@@ -252,7 +253,7 @@ interface Kaartje { id: string; naam: string; tekst: string; beeld: string | und
 function vlootkaartjes(tafel: Tafel, familie: string | null, schepen: Schip[], groep: Map<string, Keuze[]>): Kaartje[] {
   const maak = (t: Techniek, id: string, keuze: string | null): Kaartje => {
     const [naam, tekst] = techniekdelen(t.tekst);
-    return { id, naam, tekst, beeld: beeld(t.tegel), keuze };
+    return { id, naam, tekst, beeld: beeld(t.tegel) || tegelbeeld(t.tegel), keuze };
   };
   const fiches = schepen.flatMap((s) => { const t = s.fiche ? inhoud.techniek.get(s.fiche) : undefined; return t ? [maak(t, s.id, s.id)] : []; });
   if (!familie || schepen.length === 0) return fiches;

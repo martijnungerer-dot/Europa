@@ -83,7 +83,7 @@ test("opbrengst: losse invloed en invloedontwikkeling zijn verschillende dingen"
 
 test("opbrengst: een tekst die maar half te lezen is, geldt als onleesbaar", () => {
   assert.equal(leesOpbrengst("3 non-populatietokens naar keuze (max 2 op hetzelfde spoor)."), null);
-  assert.equal(leesOpbrengst("Direct +1 tijdelijke P en +1 invloed (resource). In statusfase stap 9, na de reset, nog eens +1 tijdelijke P."), null);
+  assert.equal(leesOpbrengst("Direct +1 tijdelijke P en +1 invloed (resource). In generatiewissel stap 9, na de reset, nog eens +1 tijdelijke P."), null);
 });
 
 test("verval: geven, verliezen, aan de pot, intrekken en kiezen", () => {

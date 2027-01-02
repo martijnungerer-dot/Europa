@@ -48,7 +48,7 @@ Historische routebudgetten — alleen vergelijkingsbron, niet gevalideerd voor v
 
 | **Route**                                                | **Gen 1** | **Gen 2** | **Gen 3** | **Motor**                                                                                                           |
 |----------------------------------------------------------|-----------|-----------|-----------|---------------------------------------------------------------------------------------------------------------------|
-| **Econoom (geldspoor, Corporatie, economische kaarten)** | 22        | ±16       | ±22       | Spoor naar 5–6 tokens → 9–12 inkomen per statusfase; vanaf gen 3 stabiel rijk                                       |
+| **Econoom (geldspoor, Corporatie, economische kaarten)** | 22        | ±16       | ±22       | Spoor naar 5–6 tokens → 9–12 inkomen per generatiewissel; vanaf gen 3 stabiel rijk                                       |
 | **Expansionist (schepen, claims)**                       | 22        | ±13       | ±16       | Gen 1–2 is een bewust investeringsdal; vanaf Reach 2 kantelt het: 2 schepen × laag-2-bonussen = 8–12 per generatie, plus een bonus per activering   |
 | **Institutionalist (missie links, facties)**             | 22        | ±7        | ±8        | Geen geldmotor — de motor is legitimiteit (§8): structurele invloed, stemmingsdominantie en exclusieve kaarttoegang |
 

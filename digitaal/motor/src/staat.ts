@@ -282,10 +282,14 @@ export interface Vak {
   verkend: string | null;
   /** Het verdedigingswerk van de bezetter. Het is geen schip, maar vecht en krijgt schade zoals een 1-3 (§11). */
   werk: Schip | null;
-  /** De bonussen waar een neutraal fiche op ligt, als plaats in de rij op de kaart. In de Dokring gaan de fiches elke generatie weg (§11). */
+  /** De bonussen waar een huisfiche op ligt, als plaats in de rij op de kaart. In de Dokring gaan de fiches elke generatie weg (§11). */
   gebruikt: number[];
+  /** Wiens huisfiche op een bonus ligt, per plaats in de rij op de kaart. */
+  gebruiktDoor?: Record<number, string>;
   /** De onderste balk is op, voor de rest van het spel. */
   balkOp: boolean;
+  /** Wiens huisfiche op de onderste balk ligt. */
+  balkDoor?: string;
 }
 
 export interface Gevecht {
@@ -691,6 +695,8 @@ export type Zicht = Omit<
 > & {
   wetten: Omit<Staat["wetten"], "stapel"> & { stapel: number };
   invloedstapel: number;
+  /** Hoeveel er van elke upgrade, elk technologiefiche en elke enginekaart nog te koop is (§10). */
+  voorraad: Record<string, number>;
   ontwikkelstapel: number;
   eventdecks: Record<string, number>;
   missiestapel: number;
