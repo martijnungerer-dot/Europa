@@ -133,7 +133,7 @@ test("§13 crisis: hoogste bijdrage, Gilde en I-spoor wijzen om beurten aan; bes
   const gilde = na.families[HALDEN]!.geld;
   na = antwoord(na, "IN-wapendepot-l2");
   assert.equal(na.families[ORSINI]!.geld, 10 - 3);
-  assert.equal(na.families[HALDEN]!.geld, gilde + 1);
+  assert.deepEqual([na.families[HALDEN]!.geld, na.pot], [gilde, 1], "de 1 geld gaat naar de pot");
   na = tot(na, "aanschaf");
   assert.deepEqual(na.tegels.filter((t) => !t.actief).map((t) => t.id).sort(), ["IN-datacentrum-l1", "IN-pompstation-l1", "IN-scheepswerf-l1"]);
   assert.equal(na.noodtoestand, false);

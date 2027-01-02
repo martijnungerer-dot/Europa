@@ -5,6 +5,7 @@ import type { Boete, Spoor } from "./opbrengst.ts";
 import { SPOREN } from "./opbrengst.ts";
 import type { Afhandeling, Keuze, Scheepstype, Stap, StapVan } from "./staat.ts";
 import { isLaatsteGeneratie, RONDES, type Tafel } from "./tafel.ts";
+import { eerste, voorrang } from "./techniek.ts";
 
 const PAS = "pas";
 const NIET = "niet";
@@ -95,10 +96,9 @@ const EFFECTEN: Record<string, (tafel: Tafel, naam: string, plaatser: string | n
   },
   "Draai de bovenste kaart van het laag-2-deck open en leg hem terug bovenop het deck. Wie daar als eerste ontdekt, weet wat er ligt.": toonBovenste(2),
   "Draai de bovenste kaart van het laag-3-deck open en leg hem terug bovenop het deck. Wie daar als eerste ontdekt, weet wat er ligt.": toonBovenste(3),
-  "De speler met het hoogste D-spoor bekijkt de bovenste 2 kaarten van het laag-2-deck en legt ze in zelfgekozen volgorde terug. Bij gelijke stand: de eerste in beurtvolgorde.": (tafel) => {
-    const { beurtvolgorde } = tafel.staat;
+  "De speler met het hoogste D-spoor bekijkt de bovenste 2 kaarten van het laag-2-deck en legt ze in zelfgekozen volgorde terug.": (tafel) => {
     const D = (id: string) => tafel.familie(id).sporen.D;
-    tafel.eerst({ doe: "komeet", speler: beurtvolgorde.reduce((a, b) => (D(b) > D(a) ? b : a)) });
+    tafel.eerst({ doe: "komeet", speler: eerste(voorrang(tafel), D) });
   },
   "Herstel kosteloos één ondergelopen infrastructuurtegel met het laagste level (bij keuze: de eerste in beurtvolgorde kiest). Ligt er geen ondergelopen tegel, dan geen effect.": (tafel) =>
     tafel.eerst({ doe: "gratis-herstel", aantal: 1 }),

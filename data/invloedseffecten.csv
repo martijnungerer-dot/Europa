@@ -2,7 +2,7 @@ id,naam,plek,soort,spelmoment,voorwaarde,effect,status
 IE-achterkamertje,Achterkamertje,bord,gewoon,"Factieresolutie, na het onthullen",—,Betaal 2 invloed. Kies een factie waar je 2e of 3e staat en ga daar 1 plaats omhoog. Wie daar stond schuift 1 plaats terug.,test
 IE-afluisteren,Afluisteren,bord,gewoon,Je eigen beurt in de biedfase,—,Kies 1 factie. Bekijk alle gesloten biedingen die daar nu liggen.,test
 IE-asiel-onder-het-ijs,Asiel onder het ijs,bord,topeffect,Als rood verval bij jou komt,—,Koop dat personage voor 1 populatie en sla zijn verval over. De voorwaarde van het personage geldt.,test
-IE-bouwvergunning,Bouwvergunning,bord,gewoon,Je eigen beurt in de biedfase,—,Koop direct 1 infrastructuurtegel volgens de normale regels en kosten. Hij telt mee voor je maximum van 2 per generatie.,test
+IE-bouwvergunning,Bouwvergunning,bord,gewoon,Je eigen beurt in de biedfase,—,Koop direct 1 infrastructuurtegel volgens de normale regels en kosten.,test
 IE-doorbraak,Doorbraak,bord,topeffect,Als je een upgrade of enginekaart koopt,T ≥ 6,"Betaal de helft van de prijs, naar boven afgerond.",test
 IE-doorgestreepte-rekening,Doorgestreepte rekening,bord,gewoon,Als je een personage afkoopt,—,"Betaal 4 geld minder, met een minimum van 2 geld.",test
 IE-dubbele-bijdrage,Dubbele bijdrage,bord,topeffect,Als je links bijdraagt aan de missie,G ≥ 6 of een Magnaat in je huis,Vul meteen ook het volgende linkervakje. Betaal beide.,test

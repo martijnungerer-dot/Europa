@@ -1,4 +1,4 @@
-import { koopbareTegels, koopTussendoor, MAX_AANSCHAF, plekVrij } from "./aanschaf.ts";
+import { koopbareTegels, koopTussendoor, plekVrij } from "./aanschaf.ts";
 import { bezet, bordregel, heropener, isDicht, legBlokje, plaatsVan, weigerBlokje, weigerTegel } from "./bordpersonages.ts";
 import { handelsvoorstellen, weigerHandel } from "./havenhandel.ts";
 import { voerAfkoop } from "./afkoop.ts";
@@ -128,12 +128,8 @@ function geefGarantie(tafel: Tafel, speler: string): void {
   if (gebruikKlaar(tafel, speler, "IE-publieke-garantie")) tafel.staat.missie.barometer += GARANTIE;
 }
 
-const weigerMaximum = (tafel: Tafel, speler: string) =>
-  MAX_AANSCHAF + tafel.familie(speler).extraAanschaf <= 0 ? `Je kocht deze generatie al ${MAX_AANSCHAF} tegels` : null;
-
-/** Bouwploeg telt mee voor de tegels die je per generatie mag kopen (Bijlage B). */
 function weigerBouwploeg(tafel: Tafel, speler: string): string | null {
-  return weigerMaximum(tafel, speler) ?? (koopbareTegels(tafel, speler).length > 0 ? null : "Er is geen tegel die je daarna nog kunt kopen");
+  return koopbareTegels(tafel, speler).length > 0 ? null : "Er is geen tegel die je daarna nog kunt kopen";
 }
 
 const HEADHUNTERKORTING = 4;
@@ -829,7 +825,7 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     voer(tafel, { speler, tegel }) {
       verbruikActie(tafel, speler, "versnelde-bouw");
       tafel.eerst({ doe: "tegelgebruik", speler, tegel });
-      koopTussendoor(tafel, speler, tegel, false, true);
+      koopTussendoor(tafel, speler, tegel);
     },
   },
 

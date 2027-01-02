@@ -141,6 +141,19 @@ export function som(tafel: Tafel, speler: string | null, wat: keyof Doorlopend):
   return [...vanTechniek, ...kaarten.map((id) => koopeffect(tafel, id)?.geeft?.[wat])].reduce<number>((totaal, n) => totaal + (n ?? 0), 0);
 }
 
+/**
+ * De vaste volgorde bij elke gelijke stand: de meeste invloed (I-spoor plus losse invloed, met de
+ * Ceremoniemeester), daarna de beurtvolgorde (§2). Sorteren is stabiel. De einduitslag heeft een eigen regel.
+ */
+export function voorrang(tafel: Tafel): string[] {
+  const invloed = (id: string) => tafel.familie(id).sporen.I + tafel.familie(id).invloed + som(tafel, id, "gelijkspel");
+  return [...tafel.staat.beurtvolgorde].sort((a, b) => invloed(b) - invloed(a));
+}
+
+/** De familie met de hoogste waarde; bij een gelijke stand de eerste in deze volgorde. */
+export const eerste = (volgorde: string[], waarde: (id: string) => number): string =>
+  volgorde.reduce((beste, id) => (waarde(id) > waarde(beste) ? id : beste));
+
 /** Wat het ongebruikte fiche op dit schip kan, of null. */
 export function ficheVan(tafel: Tafel, schip: Schip): Extract<Werking, { soort: "fiche" }> | null {
   const werking = schip.fiche ? tafel.inhoud.techniek.get(schip.fiche)!.werking : null;

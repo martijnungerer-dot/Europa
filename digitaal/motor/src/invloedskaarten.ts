@@ -1,4 +1,4 @@
-import { koopbareTegels, koopTussendoor, MAX_AANSCHAF } from "./aanschaf.ts";
+import { koopbareTegels, koopTussendoor } from "./aanschaf.ts";
 import { tegelzetten, voerKoopeffect } from "./biedfase.ts";
 import { eindGevecht, ruimOp, schipplekken, trekTerug, vechtDoor, verdelingen, vlootAan, werkAan, wieVecht, type Kant } from "./deepspace.ts";
 import { bieders, plaatsen } from "./facties.ts";
@@ -124,9 +124,8 @@ const EFFECTEN: Record<string, Effect> = {
     voer: (tafel, speler) => nieuweStap(tafel, speler, "inzien"),
   },
   "IE-bouwvergunning": {
-    tekst: "Koop direct 1 infrastructuurtegel volgens de normale regels en kosten. Hij telt mee voor je maximum van 2 per generatie.",
+    tekst: "Koop direct 1 infrastructuurtegel volgens de normale regels en kosten.",
     weiger(tafel, speler) {
-      if (MAX_AANSCHAF + tafel.familie(speler).extraAanschaf <= 0) return `Je kocht deze generatie al ${MAX_AANSCHAF} tegels`;
       return koopbareTegels(tafel, speler).length > 0 ? null : "Er is geen tegel die je nu kunt kopen";
     },
     voer: (tafel, speler) => nieuweStap(tafel, speler, "bouwvergunning"),
@@ -574,20 +573,23 @@ const MOMENTVRAAG: Record<Moment, string> = {
   beurtvolgorde: "Speel je een invloedskaart nu iedereen een plek heeft?",
   verval: "Speel je een invloedskaart voordat het personage op plek 6 valt?",
   onthuld: "Speel je een kaart of effect nu de biedingen open liggen?",
-  rangorde: "Speel je een invloedskaart voordat iemand een beloning kiest?",
+  rangorde: "Speel je een kaart of effect voordat iemand een beloning kiest?",
   aangewezen: "Speel je een invloedskaart voordat de aangewezen tegels onderlopen?",
   stemmen: "Speel je een kaart of effect nu de stemmen open liggen?",
   gevecht: "Speel je een invloedskaart in deze gevechtsronde?",
 };
 
 /** Gekochte effecten die op hetzelfde moment werken als de kaarten: alles gaat één voor één, in beurtvolgorde (§14). */
-const OPEN_EFFECTEN: Record<string, { moment: Moment; doe: "munt-verplaatsen" | "bod-hoger" | "vetorecht"; kan(tafel: Tafel, speler: string): boolean }> = {
+const OPEN_EFFECTEN: Record<string, { moment: Moment; doe: "munt-verplaatsen" | "bod-hoger" | "marker-hoger" | "vetorecht"; kan(tafel: Tafel, speler: string): boolean }> = {
   Dubbelagent: { moment: "onthuld", doe: "munt-verplaatsen", kan: (tafel, speler) => tapbaar(tafel, speler, "munt-verplaatsen").length > 0 && tafel.familie(speler).biedingen.length > 0 },
   "Livia Castellane": { moment: "onthuld", doe: "bod-hoger", kan: (tafel, speler) => tapbaar(tafel, speler, "bod-hoger").length > 0 && liviafacties(tafel, speler).length > 0 },
+  "Gezant Mira": { moment: "rangorde", doe: "marker-hoger", kan: (tafel, speler) => tapbaar(tafel, speler, "marker-hoger").length > 0 && markerfacties(tafel, speler).length > 0 },
   "Juridisch Vetorecht": { moment: "stemmen", doe: "vetorecht", kan: (tafel, speler) => som(tafel, speler, "vetorecht") > 0 && !tafel.familie(speler).veto },
 };
 /** Waar Livia je bod kan verhogen: een factie waar je 1e, 2e of 3e staat (§7). */
 export const liviafacties = (tafel: Tafel, speler: string) => facties(tafel).filter((id) => plaatsen(bieders(tafel, id)).includes(speler));
+/** Waar Gezant Mira je marker hoger zet: een factie waar je 2e of 3e staat (§7). */
+export const markerfacties = (tafel: Tafel, speler: string) => facties(tafel).filter((id) => tafel.staat.rangorde[id]!.indexOf(speler) > 0);
 const openEffecten = (tafel: Tafel, moment: Moment, speler: string) => Object.keys(OPEN_EFFECTEN).filter((naam) => OPEN_EFFECTEN[naam]!.moment === moment && OPEN_EFFECTEN[naam]!.kan(tafel, speler));
 
 /** Vraagt op dit moment om en om wie een kaart of effect gebruikt, tot iedereen past. Wie niets kan, krijgt geen vraag; de tafel ziet de vraag niet (§14). */
@@ -752,10 +754,9 @@ export const INVLOEDSTAPPEN: { [D in Invloedstap]: Afhandeling<StapVan<D>> } = {
     },
   },
 
-  /** Zoals in de bouwstap van de statusfase, dus met gewoon onderhoud (README, vraag 56). */
   bouwvergunning: {
     voer: (tafel, { speler }) => ({ speler, tekst: "Welke tegel koop je met de Bouwvergunning?", opties: koopbareTegels(tafel, speler) }),
-    antwoord: (tafel, { speler }, keuze) => koopTussendoor(tafel, speler, keuze as string, false),
+    antwoord: (tafel, { speler }, keuze) => koopTussendoor(tafel, speler, keuze as string),
   },
   noodherstel: {
     voer: (tafel, { speler }) => ({ speler, tekst: "Welke tegel herstel je?", opties: tafel.staat.tegels.filter((t) => !t.actief).map((t) => t.id) }),

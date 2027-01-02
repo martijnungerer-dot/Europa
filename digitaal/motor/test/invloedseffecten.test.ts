@@ -162,16 +162,16 @@ test("Afluisteren: alle gesloten biedingen op één factie, alleen voor jou", ()
   assert.deepEqual(motor.zicht(na, HALDEN).families[ORSINI]!.ingezien, []);
 });
 
-test("Bouwvergunning: een tegel in de biedfase, die meetelt voor je maximum en gewoon onderhoud kost", () => {
+test("Bouwvergunning: een tegel in de biedfase, boven op je maximum en pas volgende generatie onderhoud", () => {
   const s = geef(tafel(), "bouwvergunning");
   const vraag = doe(s, speel("bouwvergunning"));
   const tegel = vraag.vraag!.opties[0] as string;
   const na = antwoord(vraag, tegel);
-  assert.deepEqual(na.tegels.at(-1), { id: tegel, actief: true, koper: ORSINI });
-  assert.equal(f(na).extraAanschaf, -1);
+  assert.deepEqual(na.tegels.at(-1), { id: tegel, actief: true, nieuw: true, koper: ORSINI });
+  assert.equal(f(na).extraAanschaf, 0);
   assert.equal(f(s).geld - f(na).geld, inhoud.tegels.get(tegel)!.aanschafGeld);
   f(s).extraAanschaf = -2;
-  assert.match(reden(s, speel("bouwvergunning"))!, /al 2 tegels/);
+  assert.equal(reden(s, speel("bouwvergunning")), null);
 });
 
 test("Noodherstel: 2 geld aan de pot en een tegel van elk level komt terug", () => {
