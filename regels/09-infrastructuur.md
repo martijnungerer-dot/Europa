@@ -1,6 +1,6 @@
 # 9. Infrastructuur
 
-Infrastructuur is de motor achter technologische en ruimtelijke ontwikkeling en is **altijd eigendom van de gemeenschap**. Aanschaf gebeurt uitsluitend in de **statusfase** (uitzonderingen: Versnelde Bouw van het Technisch Gilde en Bouwploeg op een missiekaart, Bijlage B). Gebruik gebeurt in de **biedfase**.
+Infrastructuur is de motor achter technologische en ruimtelijke ontwikkeling en is **altijd eigendom van de gemeenschap**. Aanschaf gebeurt uitsluitend in de **generatiewissel** (uitzonderingen: Versnelde Bouw van het Technisch Gilde en Bouwploeg op een missiekaart, Bijlage B). Gebruik gebeurt in de **biedfase**.
 
 **Levels, plekken en aanschaf**
 
@@ -15,7 +15,7 @@ Specifieke tegels kunnen aanvullende voorwaarden hebben (bijv. D ≥ 1) of een a
 
 **Bouwen met de pot.** GEWIJZIGD (28-12-2026, Martijn via keuzepagina) — *was: invloed bepaalt wie de ontwikkelingstokens ontvangt.*
 
-- In statusfase stap 7b kiest de winnaar van het Technisch Gilde welke tegels de pot bouwt. Hij mag doorgaan zolang de pot kan betalen en er plekken vrij zijn, en mag eerder stoppen.
+- In generatiewissel stap 7b kiest de winnaar van het Technisch Gilde welke tegels de pot bouwt. Hij mag doorgaan zolang de pot kan betalen en er plekken vrij zijn, en mag eerder stoppen.
 - De pot betaalt dezelfde prijs als een speler: 2 geld + 1 materiaal per level, zoals in de tabel hierboven. Ontbreekt er geld of materiaal, dan kan de pot de tegel niet bouwen. GEWIJZIGD (31-12-2026, Martijn via keuzekaart en chat) — was: 4 geld per level, materialen inbegrepen.
 - Minstens één familie moet aan de koopvoorwaarde van de tegel voldoen. Dat hoeft niet de winnaar te zijn.
 - Niemand ontvangt de ontwikkelingstokens van een tegel die de pot bouwt. GEWIJZIGD (31-12-2026, Martijn via de keuzepagina), was: de winnaar. Het maximum van 2 tegels per speler (§5) geldt hier niet.
@@ -37,7 +37,7 @@ Specifieke tegels kunnen aanvullende voorwaarden hebben (bijv. D ≥ 1) of een a
 
 - **Standaardregel:** elk onderdeel van een tegel (de actie, de upgrade, de enginekaart) kan **één keer per biedfase** worden gebruikt. Wie het eerst komt, sluit dat onderdeel voor de rest van de biedfase (first-come). De andere onderdelen van dezelfde tegel blijven open. GEWIJZIGD (31-12-2026, Martijn via de nalooppagina), was: de hele tegel sluit.
 
-- **Wat gebruikt is, zie je op de tegel.** TOEGEVOEGD (31-12-2026, Martijn via de nalooppagina) — TESTBASELINE. Betaal je met P, zet die P dan op het rondje bij dat onderdeel. Betaal je met geld of invloed, leg er dan een fiche in jouw kleur. Betaal je een upgrade met P en geld, dan is de P genoeg. Ligt er iets op het rondje, dan is dat onderdeel dicht. Je mag zoveel fiches leggen als je wilt. In statusfase stap 9 gaan de fiches terug naar de families en de P naar de voorraad (het moment is een uitwerking van Claude). Bij technologiefiches en de Scheepswerf leg je niets neer; die blijven open.
+- **Wat gebruikt is, zie je op de tegel.** TOEGEVOEGD (31-12-2026, Martijn via de nalooppagina) — TESTBASELINE. Betaal je met P, zet die P dan op het rondje bij dat onderdeel. Betaal je met geld of invloed, leg er dan een fiche in jouw kleur. Betaal je een upgrade met P en geld, dan is de P genoeg. Ligt er iets op het rondje, dan is dat onderdeel dicht. Je mag zoveel fiches leggen als je wilt. In generatiewissel stap 9 gaan de fiches terug naar de families en de P naar de voorraad (het moment is een uitwerking van Claude). Bij technologiefiches en de Scheepswerf leg je niets neer; die blijven open.
 
 - **Uitzondering — technologiefiches:** tech-aankopen zijn niet gebonden aan de standaardregel. Meerdere spelers kunnen dezelfde tech in dezelfde biedfase kopen; de enige grens is de fysieke voorraad fiches.
 
@@ -71,7 +71,7 @@ Op de tegels heet het systeembrede effect **Voor de kolonie** en de persoonlijke
 **Punten op tegels.** TOEGEVOEGD (31-12-2026, Martijn via de keuzepagina), TESTBASELINE — Koop je zelf een tegel van level 3, dan krijg je direct 2 VP; bij level 4 zijn dat 3 VP. Level 1 en 2 geven geen VP. Je krijgt ze één keer, bij de koop, ook als je de tegel met een kaart of Actie koopt. Bouwt de pot de tegel, of komt hij gratis op het bord, dan krijgt niemand VP.
 
 ## Het generatieschip
-TOEGEVOEGD (31-12-2026, Martijn via de keuzepagina), TESTBASELINE — De families bouwen samen aan een schip dat Europa verlaat. Een onderdeel bouwen is een hoofdactie in je eigen beurt, in elke generatie. GEWIJZIGD (2-1-2027, Martijn via de keuzepagina) — *was: in statusfase stap 7c, wie de minste VP had eerst, hooguit 2 onderdelen per generatie.*
+TOEGEVOEGD (31-12-2026, Martijn via de keuzepagina), TESTBASELINE — De families bouwen samen aan een schip dat Europa verlaat. Een onderdeel bouwen is een hoofdactie in je eigen beurt, in elke generatie. GEWIJZIGD (2-1-2027, Martijn via de keuzepagina) — *was: in generatiewissel stap 7c, wie de minste VP had eerst, hooguit 2 onderdelen per generatie.*
 
 Het schip gaat tweehonderd jaar onderweg zijn. De mensen aan boord weten niet precies waarheen, en maken zich klaar voor een wereld die niemand kent (idee van Martijn).
 

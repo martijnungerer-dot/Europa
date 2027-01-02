@@ -1,6 +1,6 @@
 # 2. Spelstructuur en winnen
 
-Het spel is een race naar 40 VP en duurt 4 tot 6 generaties, meestal 5 (zie Einde van het spel; GEWIJZIGD 31-12-2026, was: altijd 5); beoogde speelduur circa 4 uur. Elke generatie heeft een opzet, een biedfase met 5 rondes (per beurt een hoofdactie en een gridactie, §6) en een statusfase. Het eventdeck escaleert over vroeg, midden en laat. Een moeilijke specialisatie mag rond het einde van generatie 3 al macht opleveren die nog twee generaties bruikbaar is.
+Het spel is een race naar 40 VP en duurt 4 tot 6 generaties, meestal 5 (zie Einde van het spel; GEWIJZIGD 31-12-2026, was: altijd 5); beoogde speelduur circa 4 uur. Elke generatie heeft een opzet, een biedfase met 5 rondes (per beurt een hoofdactie en een gridactie, §6) en een generatiewissel. Het eventdeck escaleert over vroeg, midden en laat. Een moeilijke specialisatie mag rond het einde van generatie 3 al macht opleveren die nog twee generaties bruikbaar is.
 
 **Basisregels**
 
@@ -25,9 +25,9 @@ TESTBASELINE (15-12-2026) — De VP-bronnen en de eindtelling hieronder zijn een
 
 | Bron | VP | Wanneer |
 |---|---|---|
-| **Missiekaarten** (§8) | Linkerzijde 4/2/1 VP in volgorde van bijdrage (GEWIJZIGD 31-12-2026, was 3/2/1); barometerbonus +1 VP per gevuld linkervakje | Statusfase stap 8 |
+| **Missiekaarten** (§8) | Linkerzijde 4/2/1 VP in volgorde van bijdrage (GEWIJZIGD 31-12-2026, was 3/2/1); barometerbonus +1 VP per gevuld linkervakje | Generatiewissel stap 8 |
 | **Publieke Werken** (§9) | 1 VP per actie | Direct |
-| **Deep Space** (§11) | Hemellichaam in laag 2: 1 VP (op 11 van de 14 hemellichamen); laag 3: 3 VP (op 5 van de 6); Dokring: 0 VP | In statusfase stap 4: bij een inname (één keer per speler per kaart, ook als je haar van een ander afpakt) en daarna 1, 2 of 3 VP, per kaart verschillend, in elke volgende generatie dat je familiefiche er nog ligt (GEWIJZIGD 31-12-2026, Martijn via chat) |
+| **Deep Space** (§11) | Hemellichaam in laag 2: 1 VP (op 11 van de 14 hemellichamen); laag 3: 3 VP (op 5 van de 6); Dokring: 0 VP | In generatiewissel stap 4: bij een inname (één keer per speler per kaart, ook als je haar van een ander afpakt) en daarna 1, 2 of 3 VP, per kaart verschillend, in elke volgende generatie dat je familiefiche er nog ligt (GEWIJZIGD 31-12-2026, Martijn via chat) |
 | **Politiek** (§19) | +2 VP voor elke speler die op de aangenomen variant van een permanente-wetstemming stemde; +1 VP voor de familie met de meeste stemkracht op die variant, bij een gelijke stand geldt de basisregel (GEWIJZIGD 2-1-2027, TESTBASELINE); bij een herstemming alleen 1 VP voor de grootste steun (GEWIJZIGD 29-12-2026); +2 VP voor de winnaar van de Kolonistenraad | Direct na de stemming; de 2 VP van de Kolonistenraad direct bij de factieresolutie |
 | **Generatieschip** (§9) | Per onderdeel dat je bouwt: 3 of 2 VP, zoals op het onderdeel staat (TOEGEVOEGD 31-12-2026, TESTBASELINE) | Direct |
 | **Infrastructuur** (§9) | Koop je zelf een tegel: 2 VP op level 3, 3 VP op level 4; level 1 en 2 geven niets, en bouwt de pot de tegel, dan krijgt niemand VP (TOEGEVOEGD 31-12-2026, TESTBASELINE) | Direct bij de koop |
@@ -45,14 +45,14 @@ TESTBASELINE (15-12-2026) — De VP-bronnen en de eindtelling hieronder zijn een
 
 GEWIJZIGD (31-12-2026, Martijn via de keuzepagina), TESTBASELINE — *was: het spel eindigt na generatie 5.*
 
-- Haalt iemand **40 VP** op de VP-tracker, dan is dit de laatste generatie. Die speel je helemaal uit, dus iedereen heeft evenveel beurten. Dat geldt ook als je de 40 pas in de statusfase haalt (bevestigd 2-1-2027, Martijn via de keuzepagina).
+- Haalt iemand **40 VP** op de VP-tracker, dan is dit de laatste generatie. Die speel je helemaal uit, dus iedereen heeft evenveel beurten. Dat geldt ook als je de 40 pas in de generatiewissel haalt (bevestigd 2-1-2027, Martijn via de keuzepagina).
 - Het spel duurt minstens 4 en hooguit 6 generaties. Staat iemand al vóór generatie 4 op 40, dan is generatie 4 de laatste. Haalt niemand 40, dan is generatie 6 de laatste.
 - Spoor-VP tellen niet mee voor de grens; die komen er pas bij de eindtelling bij.
-- Ook wie de 40 pas in de statusfase haalt, tot en met de missie-uitkering (stap 8), maakt van deze generatie de laatste.
+- Ook wie de 40 pas in de generatiewissel haalt, tot en met de missie-uitkering (stap 8), maakt van deze generatie de laatste.
 
 **Eindtelling**
 
-De eindtelling volgt na stap 8 van de laatste statusfase (inclusief Noodprotocol, §13).
+De eindtelling volgt na stap 8 van de laatste generatiewissel (inclusief Noodprotocol, §13).
 
 1. Won je in deze generatie een Actie met een VP-haak (§7), dan krijg je daar nu 1 VP voor.
 2. Tel voor elke speler de spoor-VP op (per spoor het hoogste bereikte drempelniveau) en tel ze bij zijn stand op de VP-tracker.

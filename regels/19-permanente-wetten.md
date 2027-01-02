@@ -2,17 +2,17 @@
 
 Deze sectie is leidend voor permanente wetten. Bij strijdigheid gaan deze regels vóór oudere verwijzingen in historische gedeelten of kaartcatalogi.
 
-GEWIJZIGD (29-12-2026, Martijn via chat en keuzepagina): wetten liggen op de tijdlijn en de tafel kan ze terugdraaien. *Was: vijf wetten op een open rij, elke generatie een stemming in statusfase stap 7c, en een aangenomen wet bleef altijd gelden.* Rekenwerk en vervallen besluiten: `ontwerp/voorstel-wetten-op-de-tijdlijn.md`. Alles hieronder is TESTBASELINE.
+GEWIJZIGD (29-12-2026, Martijn via chat en keuzepagina): wetten liggen op de tijdlijn en de tafel kan ze terugdraaien. *Was: vijf wetten op een open rij, elke generatie een stemming in generatiewissel stap 7c, en een aangenomen wet bleef altijd gelden.* Rekenwerk en vervallen besluiten: `ontwerp/voorstel-wetten-op-de-tijdlijn.md`. Alles hieronder is TESTBASELINE.
 
 ## 19.1 Een wet op de tijdlijn
 
 **1. De stapel.** Schud bij de spelopzet alle elf wetkaarten tot een gesloten stapel.
 
-**2. Kiezen.** Wie de Kolonistenraad wint, trekt in statusfase stap 9 drie wetten en bekijkt ze geheim. Hij kiest er één en schudt de andere twee terug in de stapel. Wint niemand de Kolonistenraad, dan komt er geen wet. In de laatste generatie vervalt stap 9; de winnaar krijgt dan alleen zijn 2 VP.
+**2. Kiezen.** Wie de Kolonistenraad wint, trekt in generatiewissel stap 9 drie wetten en bekijkt ze geheim. Hij kiest er één en schudt de andere twee terug in de stapel. Wint niemand de Kolonistenraad, dan komt er geen wet. In de laatste generatie vervalt stap 9; de winnaar krijgt dan alleen zijn 2 VP.
 
 **3. Op de tijdlijn.** De gekozen wet wordt met vier eventkaarten geschud en ligt open op de tijdlijn (§14). Generatie 1 heeft geen wet. Er zijn dus hooguit vier gewone stemmingen per spel.
 
-**4. Wanneer je stemt.** Aan het einde van de ronde waarin de wet de actieve kaart is, in de stap Tijdlijn (§5). Schuift de wet voorbij ronde 5, dan stemt de tafel in statusfase stap 5, vóór het onderhoud.
+**4. Wanneer je stemt.** Aan het einde van de ronde waarin de wet de actieve kaart is, in de stap Tijdlijn (§5). Schuift de wet voorbij ronde 5, dan stemt de tafel in generatiewissel stap 5, vóór het onderhoud.
 
 **5. Stemmen.** Elke familie kiest tegelijk en gesloten één variant en legt daar meteen losse invloed en legitimiteit bij. Je stemkracht verdelen mag niet. Met de basis ability van de Corporatie mag je er ook geld bij leggen: 3 geld telt als 1 losse invloed (§7; GEWIJZIGD 29-12-2026, Martijn via de keuzepagina). Daarna gaat alles tegelijk open.
 

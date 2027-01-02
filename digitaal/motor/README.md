@@ -50,7 +50,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 | Missie links en rechts, barometer, alle 16 versnellers, en het resultaat van De Open Bouwplaats en De Nieuwe Vrijhaven | §8, Bijlage B |
 | Onderhoud en het hele Noodprotocol, met aanwijzen, om en om beschermen, herstellen, een huis dat onderloopt en leegpompen | §13 |
 | Bouwen aan het generatieschip als hoofdactie | §9 |
-| Tegels kopen in de statusfase, met VP op level 3 en 4, en bouwen met de pot door de winnaar van het Technisch Gilde | §5, §9 |
+| Tegels kopen in de generatiewissel, met VP op level 3 en 4, en bouwen met de pot door de winnaar van het Technisch Gilde | §5, §9 |
 | Deep Space: grid van 18 vakjes, laagdecks, Reach, vlootlimiet, Scheepswerf, bewegen over hyperlanes, schepen achterlaten en oppikken, ontdekken en kaarten draaien, non-kaarten | §11 |
 | Technologiefiches gesloten bewaren op het familiebord en op een schip leggen; verdedigingswerken kopen, meenemen, plaatsen en ermee vechten | §9, §10, §11 |
 | Gevechten: schade verdelen, terugtrekken, cascade, doorbraak, herstel | §11 |
@@ -83,13 +83,13 @@ Hier geven de regels geen antwoord. De motor gebruikt zolang de voorlopige keuze
 | 40 | Amara of Kaan ligt op een tegel en je krijgt via een ander personage gratis een upgrade of fiche (§9, Bijlage C). Telt dat als de tegel gebruiken? | Gratis upgrades, fiches en enginekaarten van een personage gaan altijd door, zonder geld voor Kaan. |
 | 44 | Moet je voor het gebruiken van de Academie en de Getijdencentrale ook de T-eis van de koop halen (§9, Bijlage A)? | Ja: T ≥ 6 en T ≥ 9, net als bij een upgrade van dat level |
 | 45 | De Grote Sluis kan in één generatie twee keer worden gebruikt, bijvoorbeeld via de Getijdencentrale. Hebben alle vloten dan +2 snelheid? | Nee, het blijft +1; de verplaatsing krijg je wel twee keer |
-| 53 | Telt een tegel van Bouwploeg mee als eerste tegel bij Gereguleerde aanbesteding (§19)? | Nee, alleen tegels uit de bouwstap van de statusfase |
+| 53 | Telt een tegel van Bouwploeg mee als eerste tegel bij Gereguleerde aanbesteding (§19)? | Nee, alleen tegels uit de bouwstap van de generatiewissel |
 | 62 | Leg je een kaart klaar en gebruik je hem niet: ben je hem kwijt (§14)? | Nee, hij blijft in je hand |
 | 64 | Kost het materiaal van De Markt op het IJs of De Grote Veiling je hoofdactie (§14)? | Nee |
 | 78 | De tegel naast de Tinkerwerkplaats is verplaatst met Herstructurering (§7, Bijlage C). Schuift de prijs in de werkplaats mee? | Ja, het is dezelfde actie |
 | 79 | Kun je met Herstructurering ook een ondergelopen tegel verplaatsen (§7)? | Ja; hij blijft ondergelopen |
-| 80 | Vanaf wanneer werkt de ability van de Corporatie in de statusfase (§7)? | Vanaf het moment dat je haar wint, tot de beloningen van de volgende factieresolutie |
-| 87 | Je wint een Actie met een VP-haak, maar pas later in die statusfase blijkt het de laatste generatie (§2, §7). Krijg je de 1 VP? | Ja, altijd bij de eindtelling |
+| 80 | Vanaf wanneer werkt de ability van de Corporatie in de generatiewissel (§7)? | Vanaf het moment dat je haar wint, tot de beloningen van de volgende factieresolutie |
+| 87 | Je wint een Actie met een VP-haak, maar pas later in die generatiewissel blijkt het de laatste generatie (§2, §7). Krijg je de 1 VP? | Ja, altijd bij de eindtelling |
 | 89 | Je kocht een kaart af voor "je volgende aankoop op een tegel kost 4 geld minder" en neemt daarna een upgrade van level 1, die geen geld kost (§14). Ben je de korting dan kwijt? | Nee, je bewaart haar tot een aankoop die wel geld kost, uiterlijk tot het einde van de generatie |
 | 93 | Mag je een werkplaats met Herstructurering naar een ander level verplaatsen (§7, §9)? | Nee, een werkplaats neemt geen plek in |
 | 94 | Open protocollen en Publieke certificering (§19) noemen je T, maar een technologiefiche vraagt D en twee enginekaarten vragen I. Gelden ze daar ook? | Ja: de eis van de aankoop is 1 lager, of je krijgt de korting als je spoor hoger is dan de eis, welk spoor het ook is |

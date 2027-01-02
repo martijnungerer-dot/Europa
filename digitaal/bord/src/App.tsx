@@ -301,7 +301,7 @@ function Bord({ spel, stop, weergave }: { spel: Spel; stop(): void; weergave?: W
     zetBalk,
     ...(weergave && { drie: { vast, zetVast, hand, pak: neem, wacht: wachtend, laatWachten, zweef, zetZweef, paneel: kaartpaneel, zetPaneel: zetKaartpaneel, zeg: toonMelding, kaartart: (id: string) => weergave.kaartart(blad, id), laatste } }),
   };
-  const fasenaam = { voorbereiding: "Voorbereiding", biedfase: "Biedfase", statusfase: "Statusfase", einde: "Einde" }[staat.fase];
+  const fasenaam = { voorbereiding: "Voorbereiding", biedfase: "Biedfase", statusfase: "Generatiewissel", einde: "Einde" }[staat.fase];
   const wie = spel.actief && huis(inhoud, spel.actief);
 
   if (spel.bedekt) {

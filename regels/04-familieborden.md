@@ -21,7 +21,7 @@ TESTBASELINE (15-12-2026) — De vijf familieborden staan in `data/familieborden
 GEPARKEERD — Familieschepen (een eigen schip per familie) zijn nu niet nodig; de startbonus van Huis Marek is een gewoon schip. Telgen maken geen deel uit van de huidige ontwikkelplanning: zij blijven bewaard als goed idee voor mogelijke toekomstige ontwikkeling na playtesting, zonder koppeling aan specifieke familieborden.
 
 ## Ontwikkeling en timing
-Een ontwikkelingstoken verhoogt het genoemde G-, T-, D- of I-spoor één stap, tot het maximum. Tokens tellen direct zodra ze open op het familiebord liggen; gesloten tokens vanaf onthulling in de statusfase. P-opbrengsten volgen uitsluitend de voorraadregel hieronder.
+Een ontwikkelingstoken verhoogt het genoemde G-, T-, D- of I-spoor één stap, tot het maximum. Tokens tellen direct zodra ze open op het familiebord liggen; gesloten tokens vanaf onthulling in de generatiewissel. P-opbrengsten volgen uitsluitend de voorraadregel hieronder.
 
 | **Bron**       | **Ontwikkeling**                                                                                                                                        |
 |----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -34,4 +34,4 @@ Een ontwikkelingstoken verhoogt het genoemde G-, T-, D- of I-spoor één stap, t
 ## P — vaste en beschikbare voorraad
 Standaard vaste voorraad 2 P; bijzondere effecten kunnen die verhogen tot maximaal 3. Verkregen extra P mag tijdens de generatie boven die basis komen. Besteed P voor activaties of een persoon met P als koopprijs. De vaste voorraad daalt daardoor niet. Nieuw verkregen P mag opnieuw worden besteed: er is geen apart gebruiksmaximum per generatie.
 
-Bij de generatiewisseling wordt beschikbare P precies gelijk aan de vaste voorraad: tekorten aanvullen, overschotten verwijderen. Tijdelijke P boven de basis keert niet automatisch terug. Voorbeeld: vaste voorraad 2, beschikbaar 0 of 4 aan het einde → volgende generatie 2. Overbevolkingsstraffen zijn geparkeerd. Schaling van de basis naar spelersaantal wordt later getest.
+Bij de generatiewissel wordt beschikbare P precies gelijk aan de vaste voorraad: tekorten aanvullen, overschotten verwijderen. Tijdelijke P boven de basis keert niet automatisch terug. Voorbeeld: vaste voorraad 2, beschikbaar 0 of 4 aan het einde → volgende generatie 2. Overbevolkingsstraffen zijn geparkeerd. Schaling van de basis naar spelersaantal wordt later getest.

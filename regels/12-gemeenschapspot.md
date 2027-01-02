@@ -17,7 +17,7 @@ De gemeenschapspot is de collectieve schatkist van de kolonie; de stand is altij
 
 - **Spelers** — 2 geld per gevuld linkervakje van de missiekaart en per gebruikte versneller (§8), 2 geld per afgekochte ontwikkelingskaart (§14; GEWIJZIGD 28-12-2026, Martijn via keuzepagina en keuzekaart, was: al het missie- en afkoopgeld), het verval van enkele personages (alleen als de kaart "aan de pot" zegt, §14, GEWIJZIGD 24-12-2026) en ruil (1× per biedfase; invloed die de pot ingaat, gaat verloren).
 
-**Uitgaven (onderhoud per statusfase)**
+**Uitgaven (onderhoud per generatiewissel)**
 
 | **Kostenpost**      | **Berekening**               | **Voorbeeld (4 spelers, start)** |
 |---------------------|------------------------------|----------------------------------|

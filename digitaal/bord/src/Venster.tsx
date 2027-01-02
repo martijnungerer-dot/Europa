@@ -465,7 +465,7 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
       tint: "#1e7a58",
       inhoud: (
         <>
-          <p className="zacht">{staat ? (staat.actief ? "Gebouwd en actief" : "Ondergelopen: herstellen kan") : "Nog niet gebouwd. Kopen doe je in de statusfase."}</p>
+          <p className="zacht">{staat ? (staat.actief ? "Gebouwd en actief" : "Ondergelopen: herstellen kan") : "Nog niet gebouwd. Kopen doe je in de generatiewissel."}</p>
           {((sleutel === "IN-kelpkoepel-l3" && zicht.populatieGratis) || (sleutel === "IN-de-grote-sluis-l4" && zicht.snelheid > 0)) && <p>Gebruikt: het effect voor de hele kolonie geldt tot het einde van deze generatie.</p>}
           {zicht.brownout.includes(sleutel) && <p>Dicht door een Gerichte Brownout: niemand gebruikt deze tegel in deze biedfase.</p>}
           {schuif !== 0 && <Regel kop="Verplaatst">van level {tegel.level} naar level {tafel.tegel(sleutel).level} met Herstructurering. Wat je hier met geld koopt of activeert, kost {Math.abs(schuif)} geld {schuif < 0 ? "minder" : "meer"} dan hieronder staat. De voorwaarden blijven gelijk.</Regel>}
@@ -577,7 +577,7 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
           <>
             {rij ? <>
               {kaart!.keuzes.length > 0 && <Regel kop="Kies 1 bonus"><Bonussen hemel={kaart!} gebruikt={gebruikt} /></Regel>}
-              {kaart!.balk && <Regel kop="Onderste balk">{balkOp ? <s title="Al gebruikt">{balktekst}</s> : balktekst} (één keer, in de statusfase, voor de familie met een schip hier)</Regel>}
+              {kaart!.balk && <Regel kop="Onderste balk">{balkOp ? <s title="Al gebruikt">{balktekst}</s> : balktekst} (één keer, in de generatiewissel, voor de familie met een schip hier)</Regel>}
               {kaart!.soort === "hemellichaam" && kaart!.laag > 1 && <Regel kop="VP">{kaart!.vp} bij je eerste inname, daarna {kaart!.vpBezit} per generatie</Regel>}
               <Regel kop="Voor de pot">{rij.rechts === "—" ? "" : rij.rechts}</Regel></> : <p className="zacht">Hier ligt nog niets.</p>}
             {hemel && inhoud.hemellichamen.get(hemel)!.ruil && <Regel kop="Ruilen">{inhoud.hemellichamen.get(hemel)!.ruil}</Regel>}

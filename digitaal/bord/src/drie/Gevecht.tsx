@@ -35,7 +35,7 @@ const LANES = {
 } as const;
 const WIT = "#9aa4ae";
 const VASTE_KNOP: Record<string, string> = { pas: "Passen", niet: "Niet doen", doorvechten: "Doorvechten" };
-const BALK: Record<Laagbonus, string> = { aanschaf: "een tegel kopen in de statusfase", bod: "volgende generatie een bod van 1", gridactie: "volgende generatie een gridactie extra", invloedskaart: "een invloedskaart", schip: "een schip 2-1 of 1-2" };
+const BALK: Record<Laagbonus, string> = { aanschaf: "een tegel kopen in de generatiewissel", bod: "volgende generatie een bod van 1", gridactie: "volgende generatie een gridactie extra", invloedskaart: "een invloedskaart", schip: "een schip 2-1 of 1-2" };
 const BAAT: Partial<Record<Baat["soort"], string>> = { materialen: "materiaal" };
 
 /** Upgrades die in een gevecht tellen. */
@@ -62,7 +62,7 @@ function Tewinnen({ tafel, gevecht, aanvaller }: { tafel: Tafel; gevecht: Strijd
   const inname = aanvaller && vak.bezetter !== aanvaller ? (vak.ingenomen.includes(aanvaller) ? 0 : kaart.vp) + (vak.verkend === aanvaller ? 1 : 0) : 0;
   const delen = [
     vrij.length > 0 && <div key="bonus" title="Wint de aanvaller en blijft hij, dan kiest hij meteen één bonus die nog vrij is"><small>{vrij.length > 1 ? "Kies 1" : "Bonus"}</small>{vrij.map((i) => <Bonus key={i} bonus={kaart.keuzes[i]!} />)}</div>,
-    inname > 0 && <div key="vp" title="Ligt de vloot hier nog in de statusfase, dan is het hemellichaam van dit huis"><small>Inname</small><span><b>{inname} VP</b></span></div>,
+    inname > 0 && <div key="vp" title="Ligt de vloot hier nog in de generatiewissel, dan is het hemellichaam van dit huis"><small>Inname</small><span><b>{inname} VP</b></span></div>,
     kaart.vpBezit > 0 && <div key="bezit" title="Elke generatie dat je het daarna bezet houdt"><small>Per generatie</small><span><b>{kaart.vpBezit} VP</b></span></div>,
     kaart.balk && !vak.balkOp && <div key="balk" title={BALK[kaart.balk]}><small>Onderste balk</small><span>{BALK[kaart.balk]}</span></div>,
     (kaart.potwaarde.geld > 0 || kaart.potwaarde.materialen > 0) && <div key="pot" title="Gaat bij inname naar de gemeenschapspot"><small>Naar de pot</small><span>{kaart.potwaarde.geld > 0 && <i>{kaart.potwaarde.geld}<Teken naam="geld" maat={26} /></i>}{kaart.potwaarde.materialen > 0 && <i>{kaart.potwaarde.materialen}<Teken naam="materiaal" maat={26} /></i>}</span></div>,

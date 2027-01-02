@@ -56,11 +56,11 @@ Elke betaling aan de missiekaart — links én rechts — verhoogt de **publiek 
 
 - Rechterkant-spelers trekken de pool dus omhoog zonder er zelf uit te ontvangen: het communicerend vat tussen eigenbelang en collectief.
 
-Zo ontstaan **drie posities** per generatie: **links** (nu met eerste-bijdrager-voordeel in plaats van -nadeel), **rechts** (laag risico, zeker voordeel) en **niet meedoen** (actie elders, maar zichtbaar gemis). Er is geen onderhandeling nodig; stille individuele keuzes beïnvloeden elkaar onvermijdelijk. VP worden uitgekeerd in de statusfase.
+Zo ontstaan **drie posities** per generatie: **links** (nu met eerste-bijdrager-voordeel in plaats van -nadeel), **rechts** (laag risico, zeker voordeel) en **niet meedoen** (actie elders, maar zichtbaar gemis). Er is geen onderhandeling nodig; stille individuele keuzes beïnvloeden elkaar onvermijdelijk. VP worden uitgekeerd in de generatiewissel.
 
 **Missies met een resultaat**
 
-TOEGEVOEGD (28-12-2026, Martijn via keuzepagina) — TESTBASELINE. Twee missiekaarten leggen iets op het bord als de barometer aan het einde van de generatie de drempel heeft gehaald: een tegel of een Safe Haven (Bijlage B). Dat gebeurt in statusfase stap 8, na de VP. De eerste bijdrager aan de linkerkant kiest. Heeft niemand links bijgedragen, of past er niets, dan gebeurt er niets.
+TOEGEVOEGD (28-12-2026, Martijn via keuzepagina) — TESTBASELINE. Twee missiekaarten leggen iets op het bord als de barometer aan het einde van de generatie de drempel heeft gehaald: een tegel of een Safe Haven (Bijlage B). Dat gebeurt in generatiewissel stap 8, na de VP. De eerste bijdrager aan de linkerkant kiest. Heeft niemand links bijgedragen, of past er niets, dan gebeurt er niets.
 
 **Speler-archetypes voor de rechterkant**
 

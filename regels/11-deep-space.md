@@ -2,7 +2,7 @@
 
 **GEWIJZIGD (31-10 t/m 9-11-2026):** *Deze paragraaf is herschreven voor de nieuwe beurtstructuur en het systeem van vloten (voorstel en onderbouwing: `ontwerp/voorstel-beurtstructuur-en-vloten.md` en `ontwerp/aanpassingen-kaarten-vloten.md`). Vervallen zijn: schepen met slagkracht 3 en hits, de vlootcapaciteit van 1–5 schepen op het D-spoor, Reach via D alleen, Movement 2 per schip, bewegen als hoofdactie, het vrije combatvenster en het verdwijnen van hemellichamen in laag 1. In de plaats komen: de Dokring, schepen met aanval en verdediging, vloten van maximaal 3 schepen, het aantal vloten via I + D, snelheid per vloot, de gridactie, het nieuwe gevecht en de Safe Haven.*
 
-Deep Space combineert drie strategische lagen: **vlootbeheer** (hoeveel vloten en welke schepen), **routing via hyperlanes** (waar kun je langs) en **Reach** (in welke laag je mag komen). Alle vloten staan **open zichtbaar** op het bord. Gevechten worden direct in de biedfase afgehandeld; een hemellichaam geeft een bonus zodra je er aankomt, en in de statusfase VP aan wie het bezet houdt.
+Deep Space combineert drie strategische lagen: **vlootbeheer** (hoeveel vloten en welke schepen), **routing via hyperlanes** (waar kun je langs) en **Reach** (in welke laag je mag komen). Alle vloten staan **open zichtbaar** op het bord. Gevechten worden direct in de biedfase afgehandeld; een hemellichaam geeft een bonus zodra je er aankomt, en in de generatiewissel VP aan wie het bezet houdt.
 
 ## Het grid
 
@@ -150,7 +150,7 @@ Het gevecht eindigt als een kant geen schepen meer heeft of terugtrekt. **Sneuve
 
 **Voorbeeld.** De aanvaller heeft 2-1 en 2-2 (aanval 4); de verdediger heeft twee keer 1-2 (aanval 2). De verdediger krijgt 4 schade: beide 1-2's sneuvelen (2 + 2). De aanvaller krijgt 2 schade en kiest: 1 op de 2-1 (sneuvelt) en 1 op de 2-2 (overleeft met 1 schade). De aanvaller wint met een 2-2 die 1 schade draagt.
 
-**Doorbraak:** wint de aanvaller, dan mag hij na afhandeling van een eventuele terugtochtcascade met de resterende stappen van dezelfde beweging doorreizen of blijven. Eindigt zijn beweging op een hemellichaam, dan kiest hij daar meteen een bonus; de inname volgt in de statusfase.
+**Doorbraak:** wint de aanvaller, dan mag hij na afhandeling van een eventuele terugtochtcascade met de resterende stappen van dezelfde beweging doorreizen of blijven. Eindigt zijn beweging op een hemellichaam, dan kiest hij daar meteen een bonus; de inname volgt in de generatiewissel.
 
 **Dodelijkheid.** Met alleen basisschepen is een gevecht hard en meestal na één ronde beslist. Dat is bedoeld; kaarten, techs en upgrades maken het werkbaarder.
 
@@ -172,7 +172,7 @@ De overlevende schepen van een terugtrekkende vloot blijven als vloot bijeen, te
 
 ## Schade en herstel
 
-- Schade blijft op een schip liggen tot de volgende generatie en verdwijnt in statusfase stap 9. Schade wordt bijgehouden met **schademarkers** naast of onder het beschadigde schip, zodat zichtbaar blijft welk schip schade heeft, ook bij bewegen, achterlaten en oppikken.
+- Schade blijft op een schip liggen tot de volgende generatie en verdwijnt in generatiewissel stap 9. Schade wordt bijgehouden met **schademarkers** naast of onder het beschadigde schip, zodat zichtbaar blijft welk schip schade heeft, ook bij bewegen, achterlaten en oppikken.
 - **Herstel in de Dokring:** GEWIJZIGD (2-1-2027, Martijn via chat). Al je beschadigde schepen die aan het begin van je beurt in de Dokring liggen, zijn meteen volledig hersteld. Dit kost niets. *Eerder herstelde een vloot in de basis één schip per beurt, en een schip op de Scheepswerf na één beurt.*
 - Techs en ontwikkelingskaarten kunnen ook herstel geven.
 
@@ -182,7 +182,7 @@ Een actie kan via volledig afgehandelde effecten en expliciete triggers vervolga
 
 ## Een bonus kiezen
 
-**NIEUW (31-12-2026, Martijn via chat):** *eerder kreeg je bij een inname in de statusfase alles wat links op de kaart staat, en opnieuw geld in elke generatie dat je het hemellichaam bezet hield. Nu kies je bij aankomst één bonus. De bedragen en de uitwerking zijn een voorstel van Claude, akkoord van Martijn.* TESTBASELINE.
+**NIEUW (31-12-2026, Martijn via chat):** *eerder kreeg je bij een inname in de generatiewissel alles wat links op de kaart staat, en opnieuw geld in elke generatie dat je het hemellichaam bezet hield. Nu kies je bij aankomst één bonus. De bedragen en de uitwerking zijn een voorstel van Claude, akkoord van Martijn.* TESTBASELINE.
 
 Links op een hemellichaamkaart staan **één tot drie bonussen**. Onder op de kaarten van laag 3 staat ook een **onderste balk**.
 
@@ -210,14 +210,14 @@ Links op een hemellichaamkaart staan **één tot drie bonussen**. Onder op de ka
 
 Wie na zijn keuze wordt weggejaagd, houdt de bonus.
 
-**De onderste balk** is een extra bonus die **één keer per spel** uitkeert, in statusfase stap 4. Hij gaat naar de familie die er dan met een **schip** ligt, ook als dat niet de familie is die er het eerst was. Alleen een familiefiche is niet genoeg. Leg daarna een neutraal fiche op de balk: hij is op. Staat er dat je deze statusfase 1 infrastructuurtegel mag kopen (Diepkern Sponde en Moederader Megaclite), dan komt die aankoop **boven op** het maximum van 2 tegels per generatie (§5, stap 7a). Je betaalt gewoon de prijs.
+**De onderste balk** is een extra bonus die **één keer per spel** uitkeert, in generatiewissel stap 4. Hij gaat naar de familie die er dan met een **schip** ligt, ook als dat niet de familie is die er het eerst was. Alleen een familiefiche is niet genoeg. Leg daarna een neutraal fiche op de balk: hij is op. Staat er dat je deze generatiewissel 1 infrastructuurtegel mag kopen (Diepkern Sponde en Moederader Megaclite), dan komt die aankoop **boven op** het maximum van 2 tegels per generatie (§5, stap 7a). Je betaalt gewoon de prijs.
 
 ## Claimen, bezet houden en opbrengst
 
 **GEWIJZIGD (20-12-2026, Martijn via chat):** *hemellichamen in laag 2 en 3 verdwijnen niet meer na een claim, maar blijven liggen en leveren VP op zolang je ze bezet houdt (tot 31-12-2026 ook geld). Eerder verdween een geclaimd hemellichaam, werd het vakje weer leeg en keerde de claimende vloot terug naar de basis. Onderbouwing: `ontwerp/voorstel-hemellichamen-bezet-houden.md` (keuzes K1 tot K5, alle A).* TESTBASELINE.
 
 - **Familiefiche.** GEWIJZIGD (27-12-2026, Martijn via chat): *eerder hield je een hemellichaam alleen bezet zolang je vloot er lag.* Een fiche in jouw familiekleur in het midden van een hemellichaam in laag 2 of 3 betekent dat jij het bezet houdt. Er ligt hooguit één familiefiche in het midden. Fiches aan de rand tellen niet als bezet; ze onthouden alleen wie de VP al kreeg. Waar de regels en kaarten zeggen dat je familiefiche er ligt, gaat het om het midden. Fiches zijn niet schaars. TESTBASELINE.
-- **Inname.** Ligt in statusfase stap 4 jouw vloot op een hemellichaam in laag 2 of 3 waar jouw fiche nog niet ligt, dan neem je het in. Je krijgt de VP op de kaart; de pot krijgt de potwaarde (rechts op de kaart: geld of materialen). Leg je fiche in het midden; ligt daar een fiche van een ander, dan schuift dat naar de rand van de kaart. Een inname is een **claim** voor kaarten, tegels en wetten die over een claim spreken.
+- **Inname.** Ligt in generatiewissel stap 4 jouw vloot op een hemellichaam in laag 2 of 3 waar jouw fiche nog niet ligt, dan neem je het in. Je krijgt de VP op de kaart; de pot krijgt de potwaarde (rechts op de kaart: geld of materialen). Leg je fiche in het midden; ligt daar een fiche van een ander, dan schuift dat naar de rand van de kaart. Een inname is een **claim** voor kaarten, tegels en wetten die over een claim spreken.
 - **VP bij inname, één keer per speler per kaart.** Bevestigd op 28-12-2026 (Martijn via de keuzepagina). Neem je een hemellichaam terug dat eerder van jou was, dan krijg je niet opnieuw de VP op de kaart. Houd je het daarna vast, dan krijg je wel weer elke generatie de VP voor bezit. Zo onthoud je dat: ligt jouw fiche bij je inname aan de rand, dan schuif je het terug naar het midden en krijg je geen VP. Een aparte marker is niet nodig. GEWIJZIGD (28-12-2026, Martijn via de keuzepagina): *eerder ging een verdrongen fiche terug naar de eigenaar.* TESTBASELINE.
 - **Bezet houden.** Je fiche blijft liggen tot een ander het hemellichaam inneemt of het wordt bedekt. Je vloot hoeft er niet te blijven: vertrekt of sneuvelt zij, dan houd je het hemellichaam nog steeds bezet. Een fiche blokkeert niemand en verdedigt niet; een ander kan een onbewaakt hemellichaam dus zonder gevecht innemen, tenzij er een verdedigingswerk staat (zie Verdedigingswerk).
 - **VP voor bezit.** GEWIJZIGD (31-12-2026, Martijn via chat): *eerder 2 geld in laag 2 en 4 geld in laag 3, plus de VP op de kaart.* Ligt jouw fiche er in stap 4 al en neemt niemand anders het hemellichaam in, dan krijg je de **VP per generatie die op de kaart staat: 1, 2 of 3**. Je krijgt geen geld. De pot krijgt **1 geld**. Dit is geen claim. Elk hemellichaam geeft zo per generatie aan hooguit één familie VP. Ook de vier kaarten zonder VP bij de eerste inname geven VP voor bezit. Dat het per kaart verschilt, is van Martijn; de verdeling is van Claude. TESTBASELINE.
@@ -245,7 +245,7 @@ Een verdedigingswerk is een fiche met **1 aanval en 3 verdediging**. Het is geen
 - **Kopen.** Op de Scheepswerf, voor **1 geld + 1 materiaal** per stuk (een schip kost minstens 2 geld + 1 materiaal). Dat doe je in de gridactie Schepen kopen, met of zonder nieuw schip erbij. Een gekocht verdedigingswerk leg je op een schip in de Dokring, of het ligt gesloten op je familiebord tot je dat doet, zoals een technologiefiche (§10). Het telt niet mee voor de 3 schepen per gridactie.
 - **Meenemen.** Een schip draagt het **in plaats van een technologiefiche** (§10): een schip draagt één tech óf één verdedigingswerk, en ongebruikt blijft het op het schip liggen. Onderweg doet het niets. Sneuvelt het schip, dan ben je het kwijt.
 - **Direct plaatsen.** Een wet, missie of kaart kan een verdedigingswerk ook meteen op een hemellichaam zetten, zonder schip, als dat er staat. Dat doet de wet Menselijke arbeid voorop, links (§19). De andere regels hier blijven gelden.
-- **Plaatsen.** Je zet het neer op het hemellichaam in laag 2 of 3 waar het schip ligt: bij je inname in statusfase stap 4, of later in je beurt als jouw familiefiche er al ligt. Dat is gratis. Het schip kan daarna weer een tech dragen. Hooguit één per hemellichaam en twee geplaatst per familie. Niet in de Dokring en niet op een Safe Haven.
+- **Plaatsen.** Je zet het neer op het hemellichaam in laag 2 of 3 waar het schip ligt: bij je inname in generatiewissel stap 4, of later in je beurt als jouw familiefiche er al ligt. Dat is gratis. Het schip kan daarna weer een tech dragen. Hooguit één per hemellichaam en twee geplaatst per familie. Niet in de Dokring en niet op een Safe Haven.
 - **Vechten.** Eindigt een vloot van een ander haar beweging daar, dan volgt een gevecht volgens de gewone regels (zie Gevechten), ook als jouw vloot er niet ligt. Het verdedigingswerk doet 1 schade en gaat kapot bij 3 schade. Voor de aanvaller telt het als een schip dat hij kan doden. Een ander kan het hemellichaam pas innemen als het verdedigingswerk kapot is.
 - **Samen met je vloot.** Ligt je vloot er ook, dan vechten ze samen en verdeel jij de schade over beide. Wat je vloot negeert, zoals met Verstevigde Romp, telt alleen voor haar eigen deel van de schade. Trekt je vloot terug, dan vecht het verdedigingswerk alleen door. Komt je vloot daarbij in een nieuw gevecht, dan speel je dat eerst uit.
 - **Vast.** Eenmaal geplaatst kan het niet meer weg en niet terugtrekken. Upgrades en techs voor vloten en schepen gelden er niet voor. Het telt niet mee voor de 3 schepen in een vloot en niet voor je vlootlimiet.

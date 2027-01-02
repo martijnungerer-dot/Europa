@@ -75,11 +75,11 @@ GEWIJZIGD (30-12-2026, Martijn via chat) — TESTBASELINE. *Was: 9 kaarten, waar
 
 **Deckdoorvoer**
 
-Gevallen personages, verlopen gekochte kaarten en verlopen reserveringen gaan naar de aflegstapel van het ontwikkelingsdeck. Gekochte kaarten en reserveringen verlopen in statusfase stap 9 (GEWIJZIGD 28-12-2026; was stap 3), zodat personages die in de statusfase werken er dan nog liggen. Een gevallen personage ligt eerst nog bij de familie die hij bezocht (zie hieronder). Afgekochte kaarten gaan definitief uit het spel: de dreiging is afgewend en keert niet terug. Is de trekstapel leeg op een moment dat de lijn moet worden aangevuld, dan wordt de aflegstapel geschud tot nieuwe trekstapel. Kaarten die zo opnieuw verschijnen zijn reguliere kaarten; hun verval geldt opnieuw.
+Gevallen personages, verlopen gekochte kaarten en verlopen reserveringen gaan naar de aflegstapel van het ontwikkelingsdeck. Gekochte kaarten en reserveringen verlopen in generatiewissel stap 9 (GEWIJZIGD 28-12-2026; was stap 3), zodat personages die in de generatiewissel werken er dan nog liggen. Een gevallen personage ligt eerst nog bij de familie die hij bezocht (zie hieronder). Afgekochte kaarten gaan definitief uit het spel: de dreiging is afgewend en keert niet terug. Is de trekstapel leeg op een moment dat de lijn moet worden aangevuld, dan wordt de aflegstapel geschud tot nieuwe trekstapel. Kaarten die zo opnieuw verschijnen zijn reguliere kaarten; hun verval geldt opnieuw.
 
 **Het verval**
 
-GEWIJZIGD (24-12-2026), Martijn via chat — TESTBASELINE. *Eerder had ongeveer 30% van het deck (19 van de 51 kaarten) een verval, vaak voor de hele kolonie, dat in statusfase stap 3 gebeurde voor elke kaart die nog in de rij lag (2–3 per generatie). Nu heeft elke kaart een verval, valt er elke ronde één en raakt het verval één familie.* De oude teksten staan in `ontwerp/oude-vervaleffecten.md`.
+GEWIJZIGD (24-12-2026), Martijn via chat — TESTBASELINE. *Eerder had ongeveer 30% van het deck (19 van de 51 kaarten) een verval, vaak voor de hele kolonie, dat in generatiewissel stap 3 gebeurde voor elke kaart die nog in de rij lag (2–3 per generatie). Nu heeft elke kaart een verval, valt er elke ronde één en raakt het verval één familie.* De oude teksten staan in `ontwerp/oude-vervaleffecten.md`.
 
 Elke kaart op de lijn kent drie uitkomsten: **gekocht** (de koper krijgt het effect), **afgekocht** (kaart uit het spel, soms een kleine opbrengst, dreiging afgewend) of **gevallen** (het verval gebeurt). Kopen, afkopen of reserveren voorkomt het verval van die kaart. Wat elk personage doet als hij valt, staat in Bijlage C.
 
@@ -94,11 +94,11 @@ Elke kaart op de lijn kent drie uitkomsten: **gekocht** (de koper krijgt het eff
 
 **Zo werkt het bezoek**
 
-- **De kaart ligt bij je** tot het einde van de generatie (statusfase stap 9), zodat niemand een effect voor later vergeet. Een kaart uit ronde 5 blijft de hele volgende generatie liggen. Is de kaart weg, dan vervalt een effect dat nog niet is gebruikt.
-- **Direct uitvoeren,** tenzij de kaart een later moment noemt ("je volgende …", "in de komende statusfase", "zet hem één keer in"). "Geen gridactie" op Kapitein Voss geldt alleen voor je eerstvolgende gridactie; daarna is het uitgewerkt.
+- **De kaart ligt bij je** tot het einde van de generatie (generatiewissel stap 9), zodat niemand een effect voor later vergeet. Een kaart uit ronde 5 blijft de hele volgende generatie liggen. Is de kaart weg, dan vervalt een effect dat nog niet is gebruikt.
+- **Direct uitvoeren,** tenzij de kaart een later moment noemt ("je volgende …", "in de komende generatiewissel", "zet hem één keer in"). "Geen gridactie" op Kapitein Voss geldt alleen voor je eerstvolgende gridactie; daarna is het uitgewerkt.
 - **Bij een keuze** kiest de bezochte familie. Voor betalen en te weinig hebben gelden de basisregels (§2).
 - **Intrekken.** Trekt een personage bij je in, dan betaal je vanaf het einde van de volgende ronde elke ronde 1 geld. Dat gaat vanzelf en kost geen actie. Hij blijft tot je hem met een hoofdactie wegstuurt of tot zijn kaart wordt opgeruimd. Er kunnen er meer tegelijk bij je zijn; elk personage wegsturen kost een eigen hoofdactie. Dat staat ook op de kaart.
-- **Doorsturen** (Verstekelingen en Handelsraad-lid). Je geeft de kaart door naar links (GEWIJZIGD 27-12-2026; de Verstekelingen gingen in beurtvolgorde, het Handelsraad-lid naar een familie naar keuze). Bij de Verstekelingen geldt: elke familie krijgt ze hooguit één keer aangeboden en betaalt 1 geld minder dan de vorige: 5, 4, 3, 2 (bij vijf families daarna 1). Vallen ze in ronde 5, dan komt de tijdelijke P in statusfase stap 9, na de reset. Het Handelsraad-lid gaat hooguit één keer rond: heeft iedereen hem gehad, dan houdt de laatste familie hem.
+- **Doorsturen** (Verstekelingen en Handelsraad-lid). Je geeft de kaart door naar links (GEWIJZIGD 27-12-2026; de Verstekelingen gingen in beurtvolgorde, het Handelsraad-lid naar een familie naar keuze). Bij de Verstekelingen geldt: elke familie krijgt ze hooguit één keer aangeboden en betaalt 1 geld minder dan de vorige: 5, 4, 3, 2 (bij vijf families daarna 1). Vallen ze in ronde 5, dan komt de tijdelijke P in generatiewissel stap 9, na de reset. Het Handelsraad-lid gaat hooguit één keer rond: heeft iedereen hem gehad, dan houdt de laatste familie hem.
 - **Sabotage** (Vray): het gekozen schip krijgt 2 schade en kan daardoor sneuvelen. Heb je geen schip, dan gebeurt er niets (Martijn, 30-12-2026).
 - **Premiejager Onyx** raakt de Politicus of Magnaat op de hoogste plek van de lijn. Die kaart gaat naar de aflegstapel zonder verval, daarna wordt de lijn aangevuld tot 6. Ligt er geen, dan mist Onyx.
 - **Rechter Sebe** gekocht: alle rood verval slaat jouw familie deze generatie over, ook bij doorsturen; het zoekt de volgende familie op dat spoor. Groen verval komt gewoon bij je langs. Personages die al bij je waren ingetrokken, blijven. GEWIJZIGD (27-12-2026): was "alle ratten". Consul Baret, Kesh en Baas komen dus nu wel langs, en de Pioniersfamilie, Rhea en de Ceremoniemeester niet meer. De Zwarte Kaper bezoekt geen familie en valt hier dus buiten.
@@ -168,17 +168,17 @@ TESTBASELINE (15-12-2026) — Het eventdeck groeit mee met de kolonie. De kaarte
 | 5 | — | 1 | 4 |
 | 6 | — | 2 | 3 |
 
-- **De tijdlijn vullen.** Bij de voorbereiding van elke generatie (opzet en statusfase stap 9) pak je de bovenste vijf kaarten van de stapel, schud je ze en leg je ze open op de tijdlijn.
+- **De tijdlijn vullen.** Bij de voorbereiding van elke generatie (opzet en generatiewissel stap 9) pak je de bovenste vijf kaarten van de stapel, schud je ze en leg je ze open op de tijdlijn.
 - **Met een wet.** Koos de winnaar van de Kolonistenraad een wet (§19), leg dan de bovenste van die vijf kaarten ongezien weg en schud de wet door de andere vier. De lichtste kaart valt zo weg.
 - **Naar de pot, gemiddeld.** Zonder wet: ±9, 12, 14, 16 en 17 geld in generatie 1 tot en met 5, met ±2,5 tot 3 materialen. In generatie 6 is het iets minder dan in generatie 5, omdat fase III dan op is. Met een wet erbij is het ongeveer 1 geld meer.
 
-- **Een wet is geen eventkaart.** Zij schuift wel mee op de tijdlijn, maar effecten op eventkaarten raken haar niet. Schuift zij door een extra eventkaart voorbij ronde 5, dan stemt de tafel in statusfase stap 5, op haar plek in de volgorde (§19). TESTBASELINE (29-12-2026).
+- **Een wet is geen eventkaart.** Zij schuift wel mee op de tijdlijn, maar effecten op eventkaarten raken haar niet. Schuift zij door een extra eventkaart voorbij ronde 5, dan stemt de tafel in generatiewissel stap 5, op haar plek in de volgorde (§19). TESTBASELINE (29-12-2026).
 - **Gebruikte eventkaarten** gaan uit het spel; er is geen herhaling binnen een partij.
 - **Extra eventkaart** (bijvoorbeeld Noodsignaal N3-01, §11): pak de onderste kaart van de stapel. GEWIJZIGD (2-1-2027).
-- **Restkaarten.** Liggen er aan het einde van ronde 5 nog eventkaarten op de tijdlijn (doordat er kaarten zijn toegevoegd), dan worden ze in statusfase stap 5 in volgorde alsnog afgehandeld: waarde naar de pot, effect uitvoeren. Zo staat hun geld in de pot vóór het onderhoud. Een restkaart werkt alsof hij in ronde 5 viel.
+- **Restkaarten.** Liggen er aan het einde van ronde 5 nog eventkaarten op de tijdlijn (doordat er kaarten zijn toegevoegd), dan worden ze in generatiewissel stap 5 in volgorde alsnog afgehandeld: waarde naar de pot, effect uitvoeren. Zo staat hun geld in de pot vóór het onderhoud. Een restkaart werkt alsof hij in ronde 5 viel.
 - **Na ronde 5.** GEWIJZIGD (2-1-2027, Martijn via de keuzepagina). Dit geldt voor elke kaart die in ronde 5 valt, ook voor verval en Corporatiekaarten:
   1. Wat meteen kan, doe je meteen.
-  2. Gaat de kaart over beurten die al voorbij zijn, dan geldt hij voor de volgende generatie. "De volgende ronde" is dan ronde 1. "Deze generatie" is dan de hele volgende generatie. Tijdelijke P krijg je na de reset (statusfase stap 9).
+  2. Gaat de kaart over beurten die al voorbij zijn, dan geldt hij voor de volgende generatie. "De volgende ronde" is dan ronde 1. "Deze generatie" is dan de hele volgende generatie. Tijdelijke P krijg je na de reset (generatiewissel stap 9).
   3. Is dit de laatste generatie, dan doet dat deel niets.
   - De kaart blijft open liggen tot hij is uitgewerkt.
 - **Effecten.** GEWIJZIGD (28-12-2026) — TESTBASELINE. Veertien kaarten zijn een **grote gebeurtenis** die alle families raakt: zes goede en acht slechte. Elf kaarten hebben een klein effect, een kleine prikkel om te bijdragen, te ontdekken of te herstellen. De andere negen geven alleen hun waarde. Vervallen: "effecten raken nooit het onderhoud of het Noodprotocol". De Bodem Scheurt en Het IJs Breekt laten wel tegels onderlopen.
@@ -230,12 +230,12 @@ Voor beide soorten geldt:
 
 | **Onderdeel** | **Regel** |
 |---------------|-----------|
-| Plaatsen      | Op ieder moment tijdens je eigen beurt, in elke fase; ook tijdens de statusfase. Het kost geen hoofdactie. |
+| Plaatsen      | Op ieder moment tijdens je eigen beurt, in elke fase; ook tijdens de generatiewissel. Het kost geen hoofdactie. |
 | Doel          | Eén specifieke actie op het gezamenlijke bord: infrastructuur, openbare ontwikkelingslijn, missie links/rechts, factie of Deep Space. Geen actie op een persoonlijke kaart van een andere familie. |
 | Deelnemers    | De plaatser laat minstens 2 andere families toe; zij leggen hun marker op de Incentive. Een familie zonder marker is uitgesloten. |
 | Vervullen     | De eerste toegelaten familie die de gevraagde actie uitvoert, volgens de normale kosten en voorwaarden, krijgt direct de beloning. |
 | Terugkrijgen  | Een vervulde Incentive gaat meteen terug naar de voorraad van de plaatser. Een gewone mag hij in zijn volgende beurt opnieuw plaatsen, ook in dezelfde generatie. |
-| Weghalen      | Een Incentive vervalt niet. De plaatser mag een onvervulde Incentive alleen in statusfase stap 9 weghalen. Hij krijgt zijn geld niet terug. |
+| Weghalen      | Een Incentive vervalt niet. De plaatser mag een onvervulde Incentive alleen in generatiewissel stap 9 weghalen. Hij krijgt zijn geld niet terug. |
 
 ## I-groei en drempels
 | **Drempel** | **I-spoor** | **Gewone Incentives in je voorraad** | **Beloning van een gewone** | **Ultieme Incentive** |
@@ -268,12 +268,12 @@ GEWIJZIGD (28-12-2026), Martijn via de keuzepagina — TESTBASELINE. *Eerder gol
 
 - **Eén van de drie.** Elke kaart heeft drie mogelijkheden: een middel, een effect op het bord of een effect op het grid. Je gebruikt er één.
 - **Spelen is gratis.** Het kost geen geld en geen actie, alleen wat er op de kaart staat. De kaart zegt op welk moment je hem mag spelen.
-- **Zoveel als je wilt.** Er is geen maximum per beurt, per gevechtsronde of per stap van de statusfase. Goed rijgen onderscheidt een goede speler. Je handelt elke kaart eerst helemaal af voordat je de volgende speelt (zoals bij ketens, §10; uitwerking van Claude).
+- **Zoveel als je wilt.** Er is geen maximum per beurt, per gevechtsronde of per stap van de generatiewissel. Goed rijgen onderscheidt een goede speler. Je handelt elke kaart eerst helemaal af voordat je de volgende speelt (zoals bij ketens, §10; uitwerking van Claude).
 - **Aflegstapel.** Een gespeelde kaart gaat open op de aflegstapel. Is de trekstapel leeg, dan schud je de aflegstapel tot nieuwe trekstapel. Een kaart die op het bord blijft liggen, gaat naar de aflegstapel zodra hij daar verdwijnt.
 
 - **Twee keer dezelfde kaart.** Een kaart met dezelfde naam werkt maar één keer op dezelfde aankoop of in dezelfde gevechtsronde. Verschillende kaarten mag je altijd rijgen. Bij twee kortingen op één aankoop kies je zelf de volgorde.
 - **Middelen** (3 geld, 1 invloed of 1 materiaal) neem je in je eigen beurt. GEWIJZIGD (2-1-2027, Martijn via de keuzepagina), was 2 materialen.
-- **Meer families tegelijk.** Willen in de statusfase meer families op hetzelfde moment een kaart spelen, dan gaat het om en om in beurtvolgorde, tot iedereen past (uitwerking van Claude, naar het voorbeeld van het gevecht). Gekochte effecten op dat moment doen gewoon mee: Gezant Mira, Dubbelagent, Livia Castellane en Juridisch Vetorecht. Elk effect werkt meteen (2-1-2027, Martijn via de keuzepagina).
+- **Meer families tegelijk.** Willen in de generatiewissel meer families op hetzelfde moment een kaart spelen, dan gaat het om en om in beurtvolgorde, tot iedereen past (uitwerking van Claude, naar het voorbeeld van het gevecht). Gekochte effecten op dat moment doen gewoon mee: Gezant Mira, Dubbelagent, Livia Castellane en Juridisch Vetorecht. Elk effect werkt meteen (2-1-2027, Martijn via de keuzepagina).
 - **De vraag is anoniem.** In de digitale versie krijgt alleen wie iets kan spelen een vraag. De tafel ziet dat er gewacht wordt, niet op wie en niet waarvoor (2-1-2027, Martijn via de keuzepagina).
 - **Losse kaarten.** Publieke garantie werkt ook bij een versneller: dat is ook bijdragen. De Meteorenstorm raakt alleen vloten, geen verdedigingswerken (bevestigd 2-1-2027, Martijn via de keuzepagina).
 
@@ -299,7 +299,7 @@ De andere 26 effecten zijn gewoon goed op het juiste moment.
 
 TOEGEVOEGD (29-12-2026), Martijn via de keuzepagina: **Herstemming** (gewoon, op `IK-14`) en **Nietig verklaard** (topeffect, op `IK-16`). Zij komen in de plaats van het tweede kaartontwerp met Onder vier ogen en met Ongeluk in de luchtsluis; die twee effecten staan nu elk op één kaart.
 
-**In je huis** betekent: een personage dat je deze generatie hebt gekocht. Het telt tot het in statusfase stap 9 weggaat. Bij een Politicus van 6 geld of meer telt de prijs op de kaart, zonder korting.
+**In je huis** betekent: een personage dat je deze generatie hebt gekocht. Het telt tot het in generatiewissel stap 9 weggaat. Bij een Politicus van 6 geld of meer telt de prijs op de kaart, zonder korting.
 
 Uitwerking per kaart (van Claude, TESTBASELINE):
 
@@ -329,4 +329,4 @@ Barometerimpuls (vul een linkerkant-missiepositie zonder VP toe te kennen aan de
 
 Deze vijf effectteksten zijn behouden als herontwerpvoorraad, niet als alsnog speelbare pool. Voorbeelden voor tactische effecten: snelheid, aanval, schade, routecontrole en terugtocht. Timing, kosten, afleggen, hergebruik en eventuele plaatsingslimieten moeten op de nieuwe kaartvorm worden geschreven.
 
-Handprocedure: iedere familie trekt bij de opzet 4 invloedskaarten, houdt er 2 en schudt de andere 2 terug in de stapel. In statusfase stap 9 van elke generatie trekt zij 2 kaarten, plus eventuele extra kaarten door speciale effecten (GEWIJZIGD 28-12-2026, Martijn via de keuzepagina; was: start met 2 en 1 per generatie). Kaarten mogen worden bewaard. Aan het einde van de generatie, tijdens de voorbereiding van de volgende fase, geldt een handlimiet van 5; overtollige kaarten worden afgelegd. Er is geen openbare invloedskaartenpool of markt en dus ook geen aparte verversregel. Denktank, Gilde, Koerier Renn en Koeriersdienst blijven mogelijke extra trekbronnen. Op het Diplomatiek Kantoor en de Inlichtingendienst koop je extra kaarten voor 1 losse invloed per kaart en een hoofdactie (§9, TOEGEVOEGD 28-12-2026). Incentives worden niet uit dit deck getrokken.
+Handprocedure: iedere familie trekt bij de opzet 4 invloedskaarten, houdt er 2 en schudt de andere 2 terug in de stapel. In generatiewissel stap 9 van elke generatie trekt zij 2 kaarten, plus eventuele extra kaarten door speciale effecten (GEWIJZIGD 28-12-2026, Martijn via de keuzepagina; was: start met 2 en 1 per generatie). Kaarten mogen worden bewaard. Aan het einde van de generatie, tijdens de voorbereiding van de volgende fase, geldt een handlimiet van 5; overtollige kaarten worden afgelegd. Er is geen openbare invloedskaartenpool of markt en dus ook geen aparte verversregel. Denktank, Gilde, Koerier Renn en Koeriersdienst blijven mogelijke extra trekbronnen. Op het Diplomatiek Kantoor en de Inlichtingendienst koop je extra kaarten voor 1 losse invloed per kaart en een hoofdactie (§9, TOEGEVOEGD 28-12-2026). Incentives worden niet uit dit deck getrokken.

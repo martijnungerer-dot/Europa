@@ -18,11 +18,11 @@ Factiebieden gebruikt geld: één munt van 1, 3 of 5 per hoofdactie; meerdere bi
 
 **Basis ability:** geld kan gebruikt worden als vervanging voor invloed: **3 geld = 1 invloed**. Deze conversie geldt voor kaarten, voorwaarden en andere systemen waar invloed vereist is — niet voor het bieden op facties, aangezien bieden altijd met geld gebeurt.
 
-GEWIJZIGD (29-12-2026, Martijn via de keuzepagina) — **Jij kiest zelf.** Moet je invloed betalen, dan mag je elk deel daarvan met geld betalen, ook als je nog genoeg invloed hebt. Dat geldt in de biedfase én in de statusfase: ook bij het stemmen over wetten (§19) en bij de inzet voor de beurtvolgorde (§5). Je legt het geld dan gesloten in, net als de invloed: 9 geld telt als 3 invloed. Ingelegd geld ben je altijd kwijt. Je kunt zo geen invloed inleveren bij de pot. Uitwerking van Claude: de ability werkt vanaf het moment dat je haar wint tot de beloningen van de volgende factieresolutie.
+GEWIJZIGD (29-12-2026, Martijn via de keuzepagina) — **Jij kiest zelf.** Moet je invloed betalen, dan mag je elk deel daarvan met geld betalen, ook als je nog genoeg invloed hebt. Dat geldt in de biedfase én in de generatiewissel: ook bij het stemmen over wetten (§19) en bij de inzet voor de beurtvolgorde (§5). Je legt het geld dan gesloten in, net als de invloed: 9 geld telt als 3 invloed. Ingelegd geld ben je altijd kwijt. Je kunt zo geen invloed inleveren bij de pot. Uitwerking van Claude: de ability werkt vanaf het moment dat je haar wint tot de beloningen van de volgende factieresolutie.
 
 - **1e plaats — Direct:** +4 geld, +2 invloed.
 
-- **1e plaats — Indirect:** +1 geldontwikkeling (GEWIJZIGD 31-12-2026, Martijn via de keuzepagina, was +2) — verhoogt het inkomen in de volgende statusfase.
+- **1e plaats — Indirect:** +1 geldontwikkeling (GEWIJZIGD 31-12-2026, Martijn via de keuzepagina, was +2) — verhoogt het inkomen in de volgende generatiewissel.
 
 - **1e plaats — Actie:** plaats een Corporatiekaart in de eventlijn; het effect wordt uitgevoerd en de opbrengst gaat naar de gemeenschapspot. GEWIJZIGD (20-12-2026): wie de kaart plaatst, krijgt direct 1 VP. GEWIJZIGD (31-12-2026): de vier Corporatiekaarten zijn goed voor de plaatser en slecht voor de rest (§14).
 
@@ -38,7 +38,7 @@ GEWIJZIGD (29-12-2026, Martijn via de keuzepagina) — **Jij kiest zelf.** Moet 
 
 - **1e plaats — Indirect:** +1 invloed (resource), 1 invloedskaart.
 
-- 1e plaats — Actie (kies één): Technological Prowess — gebruik een ontwikkelingskaart van de ontwikkelingslijn (GEWIJZIGD 30-12-2026) met technologievoorwaarden zonder extra resourcekosten; je moet nog steeds aan alle technologievoorwaarden voldoen. GEWIJZIGD (29-12-2026, Martijn via de keuzepagina): de kaart gaat naar je huis en telt als een aankoop voor 0 geld. Alles wat op kopen reageert, geldt dus ook, zoals een Incentive op die kaart. Óf Deep Space Integratie — tot de volgende statusfase mag je één vloot extra hebben, maar nooit meer dan vijf (tijdelijk, geen permanente verhoging van het D-spoor). Vervalt de extra vloot, dan gaan de schepen die niet meer in een toegestane vloot passen naar de Scheepswerf (§11). GEWIJZIGD 10-11-2026.
+- 1e plaats — Actie (kies één): Technological Prowess — gebruik een ontwikkelingskaart van de ontwikkelingslijn (GEWIJZIGD 30-12-2026) met technologievoorwaarden zonder extra resourcekosten; je moet nog steeds aan alle technologievoorwaarden voldoen. GEWIJZIGD (29-12-2026, Martijn via de keuzepagina): de kaart gaat naar je huis en telt als een aankoop voor 0 geld. Alles wat op kopen reageert, geldt dus ook, zoals een Incentive op die kaart. Óf Deep Space Integratie — tot de volgende generatiewissel mag je één vloot extra hebben, maar nooit meer dan vijf (tijdelijk, geen permanente verhoging van het D-spoor). Vervalt de extra vloot, dan gaan de schepen die niet meer in een toegestane vloot passen naar de Scheepswerf (§11). GEWIJZIGD 10-11-2026.
 
 - **2e plaats:** kies één — Direct, Indirect, één van de acties, of behoud van de basis ability.
 
@@ -46,7 +46,7 @@ GEWIJZIGD (29-12-2026, Martijn via de keuzepagina) — **Jij kiest zelf.** Moet 
 
 **De Kolonistenraad — As: Populatie (primair) + Invloed (secundair)**
 
-Basis ability: na het terugzetten van beschikbare P naar de vaste voorraad ontvangt de winnaar +1 tijdelijke P voor de volgende biedfase. Dit is geen structurele basisverhoging. Ongebruikte tijdelijke P verdwijnt bij de daaropvolgende generatiewisseling (§19). TESTBASELINE (14-12-2026): alle tijdelijke P uit de Kolonistenraad, ook die van de 2e en 3e plaats (Vrienden in de Vakbond), wordt pas in statusfase stap 9 na de reset bijgeschreven en geldt voor de volgende biedfase.
+Basis ability: na het terugzetten van beschikbare P naar de vaste voorraad ontvangt de winnaar +1 tijdelijke P voor de volgende biedfase. Dit is geen structurele basisverhoging. Ongebruikte tijdelijke P verdwijnt bij de daaropvolgende generatiewissel (§19). TESTBASELINE (14-12-2026): alle tijdelijke P uit de Kolonistenraad, ook die van de 2e en 3e plaats (Vrienden in de Vakbond), wordt pas in generatiewissel stap 9 na de reset bijgeschreven en geldt voor de volgende biedfase.
 
 GEWIJZIGD (20-12-2026) — De 1e plaats krijgt alleen de basis ability en de Actie; Direct en Indirect gaan samen naar de 2e plaats (`ontwerp/voorstel-factiebalans.md`, keuze A1).
 
@@ -68,7 +68,7 @@ GEWIJZIGD (20-12-2026) — De 1e plaats krijgt alleen de basis ability en de Act
 
 - **1e plaats : Indirect:** +1 Deep Space ontwikkelingstoken, +1 technologieontwikkelingstoken.
 
-- **1e plaats : Actie:** Verkenningsmissie (2). GEWIJZIGD (20-12-2026): claim je een hemellichaam met de kaart die je met deze Verkenningsmissie in je hand hield, dan krijg je bij de opbrengst (statusfase stap 4) 1 VP extra.
+- **1e plaats : Actie:** Verkenningsmissie (2). GEWIJZIGD (20-12-2026): claim je een hemellichaam met de kaart die je met deze Verkenningsmissie in je hand hield, dan krijg je bij de opbrengst (generatiewissel stap 4) 1 VP extra.
 
 - **2e plaats:** de ability (één gridactie per biedfase +1 snelheid), plus kies één: +1 Deep Space ontwikkelingstoken, of Verkenningsmissie (1).
 
@@ -86,7 +86,7 @@ Een verplaatste tegel blijft op zijn nieuwe level liggen en betaalt daar onderho
 
 Reparatie en Noodreparatie zijn elk samen **één hoofdactie**: het herstel is gratis, wat je daarna op de tegel activeert of koopt, betaal je gewoon (bevestigd 29-12-2026, Martijn via de keuzepagina).
 
-- **1e plaats:** Direct: +1 technologieontwikkelingstoken, +1 invloedontwikkelingstoken, +1 invloedkaart (§14). GEWIJZIGD (2-1-2027, Martijn via de keuzepagina): het invloedontwikkelingstoken is nieuw. Én: kies 3 van de vier Gilde-acties (GEWIJZIGD 20-12-2026, was 2). Én: de basis ability. Én: kies in statusfase stap 7b welke tegels de gemeenschapspot bouwt (§9; GEWIJZIGD 28-12-2026). Je krijgt daar geen ontwikkelingstokens voor (GEWIJZIGD 31-12-2026, Martijn via de keuzepagina).
+- **1e plaats:** Direct: +1 technologieontwikkelingstoken, +1 invloedontwikkelingstoken, +1 invloedkaart (§14). GEWIJZIGD (2-1-2027, Martijn via de keuzepagina): het invloedontwikkelingstoken is nieuw. Én: kies 3 van de vier Gilde-acties (GEWIJZIGD 20-12-2026, was 2). Én: de basis ability. Én: kies in generatiewissel stap 7b welke tegels de gemeenschapspot bouwt (§9; GEWIJZIGD 28-12-2026). Je krijgt daar geen ontwikkelingstokens voor (GEWIJZIGD 31-12-2026, Martijn via de keuzepagina).
 
 - **2e plaats:** kies 1 van de vier Gilde-acties. Én: de basis ability.
 

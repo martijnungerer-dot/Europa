@@ -109,7 +109,7 @@ const KOOP: Record<string, Koop> = {
   "+1 tijdelijke P en 2 materialen (smokkelwaar), direct.": { baten: [{ soort: "P", aantal: 1 }, { soort: "materialen", aantal: 2 }] },
   "+2 tijdelijke P, direct. Geen overbevolkingsstraf.": { baten: [{ soort: "P", aantal: 2 }] },
   "Verhoog je vaste P-voorraad met 1, tot maximaal 3.": vastePopulatie,
-  "Direct +1 tijdelijke P en +1 invloed (resource). In statusfase stap 9, na de reset, nog eens +1 tijdelijke P voor de volgende biedfase.": {
+  "Direct +1 tijdelijke P en +1 invloed (resource). In generatiewissel stap 9, na de reset, nog eens +1 tijdelijke P voor de volgende biedfase.": {
     baten: [{ soort: "P", aantal: 1 }, { soort: "invloed", aantal: 1 }],
     voer: (tafel, speler) => void (tafel.familie(speler).latereP += 1),
   },
@@ -200,7 +200,7 @@ const KOOP: Record<string, Koop> = {
     voer: (tafel, speler) => void (tafel.familie(speler).speculatie += SPECULATIE),
   },
   "Bij de komende resolutie: ontvang de basis ability van één factie naar keuze waarin je níét in de top 3 eindigde (actief in de volgende biedfase)": { tap: "basis-ability" },
-  "Legt de infrastructuur Koeriersdienst neer (Level 1, buiten de plekkenformule, permanent, factietoken). 1× per biedfase, first-come, door elke speler te gebruiken: betaal 2 geld aan de eigenaar → trek 1 invloedskaart (§14). De eigenaar betaalt niets. De handlimiet van 5 geldt pas in statusfase stap 9.":
+  "Legt de infrastructuur Koeriersdienst neer (Level 1, buiten de plekkenformule, permanent, factietoken). 1× per biedfase, first-come, door elke speler te gebruiken: betaal 2 geld aan de eigenaar → trek 1 invloedskaart (§14). De eigenaar betaalt niets. De handlimiet van 5 geldt pas in generatiewissel stap 9.":
     geefWerkplaats("koeriersdienst"),
   "Legt de Vashti Fabriek neer, een tweede Scheepswerf met het icoontje van de eigenaar (gemeenschappelijk, buiten de plekkenformule). Iedereen mag er als gridactie tot 3 schepen voor één vloot kopen, met 1 geld korting per aankoop; koopt een andere speler er, dan krijgt de eigenaar 1 geld (permanent, factietoken).":
     geefWerkplaats("vashti-fabriek"),
@@ -223,7 +223,7 @@ const VERVAL: Record<string, Verval> = {
   "Je volgende ontdekking kost 2 materialen. Heb je die niet, dan mag je niet ontdekken.": { wacht: "ontdek-tol" },
   "Bekijk de bovenste kaart van de gesloten wetsstapel. Laat hem liggen of leg hem onderop.": { voer: (tafel, speler) => tafel.eerst({ doe: "wetsstapel", speler }) },
   "Je volgende factiebod leg je open neer.": { wacht: "bod-open" },
-  "In de komende statusfase mag jij geen tegels beschermen tegen onderlopen.": { wacht: "geen-bescherming" },
+  "In de komende generatiewissel mag jij geen tegels beschermen tegen onderlopen.": { wacht: "geen-bescherming" },
   "Plaats een Richtlaser-fiche op een schip zonder tech.": { voer: (tafel, speler) => tafel.eerst({ doe: "gratis-fiche", speler, level: 0, aantal: 1, fiche: RICHTLASER }) },
   "Plaats een Noodschild-fiche op een schip zonder tech.": { voer: (tafel, speler) => tafel.eerst({ doe: "gratis-fiche", speler, level: 0, aantal: 1, fiche: NOODSCHILD }) },
   "Neem ze op voor 5 geld en krijg 1 tijdelijke populatie, of geef ze door naar links. Elke volgende familie betaalt 1 geld minder (5, 4, 3, 2). Wil niemand ze, dan vertrekken ze.": {
