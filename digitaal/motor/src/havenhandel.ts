@@ -79,13 +79,11 @@ export function weigerHandel(tafel: Tafel, zet: Handelszet): string | null {
     if (eenheden(waar) > ruil.eenheden) return `Je ruilt hier hooguit ${ruil.eenheden} eenheden per kant`;
   }
   const tol = haventol(vak);
-  for (const [id, waar] of [[speler, geef], [met, krijg]] as const) {
-    const familie = tafel.familie(id);
-    const wie = id === speler ? "Je hebt" : `${tafel.huis(id)} heeft`;
-    if (familie.geld < (waar.geld ?? 0) + tol) return `${wie} niet genoeg geld: ${waar.geld ? `${waar.geld} voor de ruil en ` : ""}${tol} voor de pot`;
-    if (familie.materialen < (waar.materialen ?? 0)) return `${wie} niet genoeg materialen`;
-    if (familie.invloed < (waar.invloed ?? 0)) return `${wie} niet genoeg losse invloed`;
-  }
+  // Wat de ander in voorraad heeft, is geheim; kan die niet betalen, dan gaat de ruil gewoon niet door.
+  const familie = tafel.familie(speler);
+  if (familie.geld < (geef.geld ?? 0) + tol) return `Je hebt niet genoeg geld: ${geef.geld ? `${geef.geld} voor de ruil en ` : ""}${tol} voor de pot`;
+  if (familie.materialen < (geef.materialen ?? 0)) return "Je hebt niet genoeg materialen";
+  if (familie.invloed < (geef.invloed ?? 0)) return "Je hebt niet genoeg losse invloed";
   if (!ruil.stuk) return isLeeg(geef) || isLeeg(krijg) ? "Jullie geven allebei iets" : null;
   const { stuk } = ruil;
   const terug = stuk === "invloedskaart" ? stuk : biedtTerug(tafel, geef);
@@ -111,7 +109,7 @@ export function weigerHandel(tafel: Tafel, zet: Handelszet): string | null {
 
 /** Eenvoudige voorstellen. Gemengde ruilen stelt het scherm zelf samen; de motor keurt ze. */
 export function handelsvoorstellen(tafel: Tafel, speler: string): Handelszet[] {
-  const vakken = [...new Set(tafel.staat.vloten.filter((v) => v.eigenaar === speler && v.vak !== null).map((v) => v.vak!))];
+  const vakken = [...new Set(tafel.staat.vloten.filter((v) => v.eigenaar === speler).map((v) => v.vak))];
   return vakken.flatMap((vak) => {
     const ruil = havenruil(tafel, vak);
     if (!ruil) return [];
@@ -152,6 +150,10 @@ export function waartekst(tafel: Tafel, waar: Handelswaar): string {
 export const HANDELSTAP: Afhandeling<StapVan<"handel">> = {
   voer(tafel, { zet: { speler, met, geef, krijg, vak } }) {
     tafel.staat.beurt!.handel = true;
+    const ander = tafel.familie(met);
+    if (ander.geld < (krijg.geld ?? 0) + haventol(vak) || ander.materialen < (krijg.materialen ?? 0) || ander.invloed < (krijg.invloed ?? 0)) {
+      return tafel.meld("handel", `${tafel.huis(met)} gaat niet in op de ruil met ${tafel.huis(speler)}`, met);
+    }
     const tol = `Jullie betalen allebei ook ${haventol(vak)} geld aan de pot`;
     const terug = biedtTerug(tafel, geef);
     if (terug && krijg[terug] === undefined) {

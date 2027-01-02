@@ -14,14 +14,14 @@ import { KORTING_VANAF, noemPotdeel, Tafel } from "../../motor/src/tafel.ts";
 import { wetkaart } from "../../motor/src/wetkaarten.ts";
 import { tegelprijs } from "../../motor/src/wetten.ts";
 import { CATEGORIE, FACTIE, HUIS, inhoud, rijen, SPOORKLEUR } from "./spel.ts";
-import { Icoon, kleur, Nat, Pionnen, Teken, useBlad } from "./Deel.tsx";
+import { Icoon, Incentivestand, kleur, Nat, Pionnen, Teken, useBlad } from "./Deel.tsx";
 import { achter, beeld, huisbeeld } from "./beelden.ts";
 import { Eenmalig, enginekaarten, Middelen, Sporen, Stapel } from "./Huisbalk.tsx";
 import { Schipvenster } from "./Generatieschip.tsx";
 import { Factieoverzicht, Infraoverzicht, voorwaarde } from "./Kolonie.tsx";
 import { Bonussen } from "./Ruimte.tsx";
 import { Werfknoppen } from "./drie/Werf.tsx";
-import { actienaam, CONVERSIE, doelplek, factienaam, fichenaam, huis, kaartactie, levering, middeltekst, openIncentive, plaatsnaam, plekken, potverwachting, schipkort, tegelnaam, vlootnaam, waartekst, WERKPLAATS, zettekst } from "./teksten.ts";
+import { actienaam, CONVERSIE, doelplek, factienaam, fichenaam, huis, kaartactie, levering, middeltekst, openIncentive, plaatsnaam, plekken, potverwachting, schipkort, techniekdelen, tegelnaam, vlootnaam, waartekst, WERKPLAATS, zettekst } from "./teksten.ts";
 
 type Kaartzet = Extract<Zet, { soort: "invloedskaart" }>;
 type Werfzet = Extract<Zet, { soort: "scheepswerf" }>;
@@ -61,7 +61,7 @@ function Scheepswerf({ zetten, waar }: { zetten: MogelijkeZet[]; waar: string })
       <div className="keuzes">
         {[...doelen].map(([sleutel, { vloot, vak }]) => (
           <button key={sleutel} className={`klein ${sleutel === nu ? "gekozen" : ""}`} onClick={() => kies(sleutel)}>
-            {vloot === "geen" ? "Alleen verdedigingswerken" : vloot === "nieuw" ? `Nieuwe vloot bij ${plaatsnaam(inhoud, zicht, vak)}` : vlootnaam(inhoud, zicht, vloot)}
+            {vloot === "geen" ? "Alleen verdedigingswerken" : vloot === "nieuw" ? `Nieuwe vloot bij ${plaatsnaam(inhoud, zicht, vak!)}` : vlootnaam(inhoud, zicht, vloot)}
           </button>
         ))}
       </div>
@@ -72,8 +72,8 @@ function Scheepswerf({ zetten, waar }: { zetten: MogelijkeZet[]; waar: string })
         </div>
       )}
       {lijst.map((z, i) => {
-        const { koop, terug, werken: erbij } = z.zet as Werfzet;
-        return <Zetknop key={i} mogelijk={z} tekst={levering(zicht, koop, terug, erbij)} />;
+        const { koop, werken: erbij } = z.zet as Werfzet;
+        return <Zetknop key={i} mogelijk={z} tekst={levering(koop, erbij)} />;
       })}
       {lijst.length === 0 && <p className="zacht">Zoveel verdedigingswerken kun je hier niet bij betalen.</p>}
       {!metWerk && los[0] && <p className="zacht">Verdedigingswerken: {los[0].reden}.</p>}
@@ -268,11 +268,11 @@ export function Familiebalk({ id }: { id: string }) {
         <small>Plaats {zicht.beurtvolgorde.indexOf(id) + 1}</small>
         <b>{huis(inhoud, id)}</b><Nat id={id} />
         <span className="rol"><Icoon naam={HUIS[id]!.symbool} maat={12} /> {rij.richting}</span>
-        <Pionnen wie={id} P={f.P} vast={f.vasteP} groot />
+        <Pionnen wie={id} P={f.P} vast={f.vasteP} groot /><Incentivestand wie={id} />
         <span className="fichevak"><Eenmalig id={id} /></span>
         <em>VP {f.vp}</em>
       </button>
-      <div className="vak vak-middelen"><Middelen id={id} zonderP /></div>
+      {f.geld !== null && <div className="vak vak-middelen"><Middelen id={id} zonderP /></div>}
       <div className="vak vak-sporen"><Sporen id={id} /></div>
       <div className="vak vak-eigen vak-engine">
         <div className="stapels"><Stapel titel="Engine" kaarten={enginekaarten(id, f, false, `familie:${id}`)} /></div>
@@ -284,7 +284,7 @@ export function Familiebalk({ id }: { id: string }) {
 /** Wat het venster van een onderdeel vertelt, zonder de acties: voor de uitschuifbladen van de linkerstrook. Met een kaart erin komt die in plaats van de tekst. */
 function Populatie({ id }: { id: string }) {
   const f = useBlad().zicht.families[id]!;
-  return <div className="populatierij"><span>Populatie</span><Pionnen wie={id} P={f.P} vast={f.vasteP} groot /></div>;
+  return <div className="populatierij"><span>Populatie</span><Pionnen wie={id} P={f.P} vast={f.vasteP} groot /><Incentivestand wie={id} /></div>;
 }
 
 export function Inzicht({ sleutel, children }: { sleutel: string; children?: ReactNode }) {
@@ -341,7 +341,7 @@ function Bezit() {
   const groepen: [string, [id: string | null, tekst: string][]][] = [
     ["Gewonnen bij de facties", [...f.acties.map((a): [string, string] => [factieVan(a), hoofdletter(actienaam(a))]), ...f.abilities.map((id): [string, string] => [id, `Basis ability van ${factienaam(inhoud, id)}`])]],
     ["Personen", [...f.kaarten, ...f.bezoek.map((b) => b.kaart)].map((k) => [k, `${inhoud.ontwikkelingskaarten.get(k)!.naam}${f.getapt.includes(k) ? " (gebruikt)" : ""}`])],
-    ["Engine", f.techniek.map((t) => [inhoud.techniek.get(t)!.tegel, `${tegelnaam(inhoud, inhoud.techniek.get(t)!.tegel, zicht)}: ${inhoud.techniek.get(t)!.tekst}`])],
+    ["Engine", f.techniek.map((t) => [inhoud.techniek.get(t)!.tegel, techniekdelen(inhoud.techniek.get(t)!.tekst).join(": ")])],
     ["Gesloten op je familiebord", f.fiches.map((x) => [null, x ? fichenaam(inhoud, x) : "Fiche"])],
     ["Geheime kaarten", f.verkenning.flatMap((v) => (v.kaart ? [[null, `${inhoud.hemellichamen.get(v.kaart)!.naam}, laag ${v.laag}`] as [null, string]] : []))],
     ["Onderschept", f.afgeluisterd ? [[f.afgeluisterd.factie, `${huis(inhoud, f.afgeluisterd.familie)} op ${factienaam(inhoud, f.afgeluisterd.factie)}: ${f.afgeluisterd.munten.join(" + ") || "niets"}`]] : []],
@@ -609,10 +609,10 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
             <Eenmalig id={id!} />
             <Regel kop="Startbonus">{rij.startbonus}</Regel>
             <Regel kop="Eenmalig">{rij.eenmalig_effect}</Regel>
-            <Regel kop="Techniek">{f.techniek.map((t) => inhoud.techniek.get(t)!.tekst).join(" · ")}</Regel>
+            <Regel kop="Techniek">{f.techniek.map((t) => techniekdelen(inhoud.techniek.get(t)!.tekst).join(": ")).join(" · ")}</Regel>
             <Regel kop="Gesloten op het familiebord">{f.fiches.length > 0 && `${f.fiches.length} ${f.fiches.length === 1 ? "fiche" : "fiches"}`}</Regel>
             <Regel kop="Kaarten">{[...f.kaarten, ...f.bezoek.map((b) => b.kaart)].map((k) => inhoud.ontwikkelingskaarten.get(k)!.naam).join(", ")}</Regel>
-            <Regel kop="Biedingen">{f.biedingen.map((b) => `${b.munt} op ${b.factie ? factienaam(inhoud, b.factie) : "een geheime factie"}`).join(", ")}</Regel>
+            <Regel kop="Biedingen">{f.biedingen.map((b) => (b.munt === null ? "blind bod" : `${b.munt} op ${factienaam(inhoud, b.factie!)}`)).join(", ")}</Regel>
           </>
         ),
       };

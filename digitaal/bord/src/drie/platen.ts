@@ -69,26 +69,30 @@ export const naamkaart = (id: string, naam: string, url: string | undefined, b: 
     rand(x, w, v, "#d3a354", 7);
   });
 
-export const factie = (id: string, naam: string, kleur: string, url: string | undefined, zegel: string | undefined, huizen: string[], b: number, h: number) =>
-  maak(`factie:${id}:${huizen.join()}`, b, h, [url, zegel], (x, w, v, [im, z]) => {
-    dek(x, im, 0, 0, w, v, 0.4);
-    sluier(x, 0, 0, w, v * 0.42, kleur, `${kleur}00`);
-    sluier(x, 0, v * 0.5, w, v, "#04080e00", "#04080ef0");
-    if (z) x.drawImage(z, 14, 12, 58, (58 * z.height) / z.width);
-    letter(x, naam, 84, 44, 43);
-    huizen.forEach((k, i) => {
-      x.beginPath();
-      x.arc(...biedplek(i, huizen.length, w, v), 34, 0, 7);
-      x.fillStyle = "#04080eb0";
-      x.fill();
-      x.strokeStyle = k;
-      x.lineWidth = 6;
-      x.stroke();
-    });
-    rand(x, w, v, "#dfc07f", 7);
-  });
 /** Waar de munten van familie `i` liggen, in dezelfde eenheid als de breedte en de hoogte. */
-export const biedplek = (i: number, n: number, b: number, h: number): [number, number] => [b / 2 + (i - (n - 1) / 2) * (b / 5.35), h * 0.76];
+export const biedplek = (i: number, n: number, b: number, h: number): [number, number] => {
+  const rijen = Math.ceil(n / 2);
+  return [n % 2 && i === n - 1 ? b / 2 : b * (i % 2 ? 0.74 : 0.26), h * ((Math.floor(i / 2) + 0.5) / rijen)];
+};
+/** Het vak naast een factietegel: een rondje per familie, in haar kleur en met haar symbool. */
+export const bodvak = (huizen: { kleur: string; symbool: string }[], b: number, h: number) =>
+  maak(`bod:${huizen.map((q) => q.kleur).join()}`, b, h, [], (x, w, v) => {
+    x.fillStyle = "#07101acc";
+    x.fillRect(0, 0, w, v);
+    huizen.forEach(({ kleur, symbool: teken }, i) => {
+      const [px, py] = biedplek(i, huizen.length, w, v);
+      x.beginPath();
+      x.arc(px, py, 46, 0, 7);
+      x.fillStyle = `${kleur}30`;
+      x.fill();
+      x.strokeStyle = kleur;
+      x.lineWidth = 5;
+      x.stroke();
+      x.globalAlpha = 0.55;
+      symbool(x, teken, px, py, 42, kleur);
+      x.globalAlpha = 1;
+    });
+  });
 
 export const leegvak = (tekst: string, b: number, h: number, kleur = "#7fc4a877") =>
   maak(`leeg:${tekst}:${b}x${h}:${kleur}`, b, h, [], (x, w, v) => {

@@ -1,21 +1,23 @@
 import { klaarstukken } from "./Klaar.tsx";
-import { useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { MogelijkeZet, Zet } from "../../../motor/src/index.ts";
 import { isWerkplaats } from "../../../motor/src/inhoud.ts";
+import { bieders, plaatsen } from "../../../motor/src/facties.ts";
 import { Tafel } from "../../../motor/src/tafel.ts";
 import { isWet } from "../../../motor/src/wetkaarten.ts";
-import { beeld, eventbeeld, kaartbeeld, tegelbeeld } from "../beelden.ts";
+import { beeld, eventbeeld, factietegel, kaartbeeld, tegelbeeld } from "../beelden.ts";
 import { Icoon, useBlad, type Hand, type Tafelblad } from "../Deel.tsx";
-import { bordtegels, Factiegroot } from "../Kolonie.tsx";
+import { bordtegels } from "../Kolonie.tsx";
 import { Missiekaart } from "../Linkerstrook.tsx";
 import { FACTIE, HUIS, inhoud } from "../spel.ts";
-import { doelplek, huis, kaartactie, invloedskaartnaam, openIncentive, plekken, zettekst } from "../teksten.ts";
+import { doelplek, factienaam, huis, kaartactie, invloedskaartnaam, keuzetekst, openIncentive, plekken, zettekst } from "../teksten.ts";
 import { Acties, Incentives } from "../Venster.tsx";
 import { scheepsvorm } from "./doelwitten.ts";
 import { Stukplaatje, useStukbeeld } from "./stukbeeld.tsx";
 import type { Soort, Toneel } from "./toneel.ts";
+import { betekenis, symboolOp, type Plek } from "../symbolen.ts";
 import { werfstap } from "./Werf.tsx";
-import { BOUWPLEK, missiezone, rondje, zonesVan, type Zone } from "./zones.ts";
+import { BOUWPLEK, factiezones, missiezone, rondje, zonesVan, type Zone } from "./zones.ts";
 
 const hemelbeelden = import.meta.glob<string>("../../../../ontwerp/digitaal-bord/kaartstijl/hemel/*.jpg", { query: "?inline", import: "default", eager: true });
 export const hemelbeeld = (id: string): string | undefined => hemelbeelden[`../../../../ontwerp/digitaal-bord/kaartstijl/hemel/${id}.jpg`];
@@ -30,14 +32,23 @@ export const isOverzicht = (id: string): boolean => /^(facties|infra|lijn|rij)(:
 
 /** Breedte gedeeld door hoogte. */
 const verhouding = (id: string): number =>
-  id.startsWith("OK-") ? 1480 / 2072 : inhoud.tegels.has(id) ? 920 / 596 : id in FACTIE ? 0.8 : inhoud.invloedskaarten.has(id) ? 680 / 1051 : id.startsWith("vak:") ? 920 / 595 : 940 / 671;
+  id.startsWith("OK-") ? 1480 / 2072 : inhoud.tegels.has(id) ? 920 / 596 : id in FACTIE ? 88 / 63 : inhoud.invloedskaarten.has(id) ? 680 / 1051 : id.startsWith("vak:") ? 920 / 595 : 940 / 671;
 
 /** Het beeld van een kaart, precies zoals hij is goedgekeurd. */
 function beeldVan(id: string, blad: Tafelblad): string | undefined {
   if (id.startsWith("vak:")) { const k = blad.zicht.grid[Number(id.slice(4))]!.kaart; return k ? hemelbeeld(k) : undefined; }
   if (id.startsWith("event:")) return eventbeeld(id.slice(6));
   if (id.startsWith("wet:")) return beeld(id.slice(4));
-  return kaartbeeld(id) ?? tegelbeeld(id) ?? invloedbeeld(id);
+  return factietegel(id) ?? kaartbeeld(id) ?? tegelbeeld(id) ?? invloedbeeld(id);
+}
+/** Waar dit beeld staat in kaartstijl/, zoals symbolen.json het noemt. */
+export function beeldnaam(id: string, blad: Tafelblad): string | undefined {
+  const [soort, wat] = id.split(":") as [string, string];
+  if (soort === "vak") return `hemel/${blad.zicht.grid[Number(wat)]!.kaart}`;
+  if (soort === "event") return `gebeurtenissen/${wat}`;
+  if (soort === "wet") return `wetten/${wat}`;
+  const map = id in FACTIE ? "factietegels" : inhoud.tegels.has(id) ? "tegels" : inhoud.invloedskaarten.has(id) ? "invloed" : inhoud.ontwikkelingskaarten.has(id) ? "heel" : null;
+  return map ? `${map}/${id}` : undefined;
 }
 const naamVan = (id: string, blad: Tafelblad): string => {
   const [soort, wat] = id.split(":") as [string, string];
@@ -54,6 +65,8 @@ const eenvoudig = (kan: MogelijkeZet[]): MogelijkeZet[] => {
 };
 
 /** Een pion of fiche op een plek van de kaart. */
+/** Een huisfiche is overal 8 mm; het plaatje ervan is 10 mm breed. `mm`: hoe breed de kaart in het echt is. */
+const FICHE = (mm: number) => 10 / mm;
 const Ligt = ({ stuk, x, y, maat }: { stuk: Soort; x: number; y: number; maat: number }) => <span className="ligt-op" style={{ left: `${x * 100}%`, top: `${y * 100}%` }}><Stukplaatje stuk={stuk} breed={maat} /></span>;
 
 function Opgebruikt({ id, breed }: { id: string; breed: number }) {
@@ -62,11 +75,11 @@ function Opgebruikt({ id, breed }: { id: string; breed: number }) {
     const koper = zicht.tegels.find((t) => t.id === id)?.koper;
     return (
       <>
-        {koper && <Ligt stuk={huisfiche(koper)} {...BOUWPLEK} maat={breed * 0.17} />}
+        {koper && <Ligt stuk={huisfiche(koper)} {...BOUWPLEK} maat={breed * FICHE(68)} />}
         {(["", ":upgrade", ":engine"] as const).flatMap((deel) => (zicht.bezet[id + deel] ?? []).map((wie, i) => {
           const p = rondje(id, deel);
           const pion = deel === ":upgrade" || (deel === "" && (inhoud.tegels.get(id)!.activering?.P ?? 0) > 0);
-          return <Ligt key={deel + i} stuk={pion ? { soort: "pion", kleur: HUIS[wie]!.kleur } : huisfiche(wie)} x={p.x - i * 0.1} y={p.y} maat={breed * 0.17} />;
+          return <Ligt key={deel + i} stuk={pion ? { soort: "pion", kleur: HUIS[wie]!.kleur } : huisfiche(wie)} x={p.x - i * 0.1} y={p.y} maat={breed * (pion ? 0.17 : FICHE(68))} />;
         }))}
       </>
     );
@@ -74,7 +87,7 @@ function Opgebruikt({ id, breed }: { id: string; breed: number }) {
   if (id.startsWith("vak:")) {
     const { kaart, gebruikt, bezetter } = zicht.grid[Number(id.slice(4))]!;
     const n = kaart ? inhoud.hemellichamen.get(kaart)!.keuzes.length : 0;
-    return <>{gebruikt.map((i) => <Ligt key={i} stuk={huisfiche(bezetter ?? spel.kijker)} x={0.102} y={n > 1 ? 0.355 + i * 0.18 : 0.355} maat={breed * 0.1} />)}</>;
+    return <>{gebruikt.map((i) => <Ligt key={i} stuk={huisfiche(bezetter ?? spel.kijker)} x={0.102} y={n > 1 ? 0.355 + i * 0.18 : 0.355} maat={breed * FICHE(88)} />)}</>;
   }
   if (id.startsWith("wet:")) {
     const keus = zicht.wetten.aangenomen.find((w) => w.wet === id.slice(4));
@@ -125,7 +138,7 @@ export function Kaartzicht({ id, breed, actief }: { id: string; breed: number; a
   const gebouwd = !tegel || isWerkplaats(id) || zicht.tegels.some((t) => t.id === id);
   let lijf: ReactNode;
   if (id === "missie") lijf = <Missiekaart {...(actief && { vakje: (zone: string) => ({ className: "", ...vakjeProps(blad, id, { sleutel: zone }, hier.filter(missiezone(zone))) }) })} />;
-  else if (id in FACTIE) lijf = <Factiekaart id={id} hier={hier} />;
+  else if (id in FACTIE) lijf = <Factiekaart id={id} hier={hier} url={url!} breed={breed} />;
   else {
     lijf = (
       <>
@@ -136,19 +149,27 @@ export function Kaartzicht({ id, breed, actief }: { id: string; breed: number; a
     );
   }
   return (
-    <div className={`kaartzicht ${gebouwd ? "" : "nog-niet"}`} style={maat} data-onderdeel={id}>
+    <div className={`kaartzicht ${gebouwd ? "" : "nog-niet"}`} style={maat} data-onderdeel={id} data-beeld={beeldnaam(id, blad)}>
       {lijf}
       {optie !== undefined && <button className="vakje gaat heel" aria-label={`Kies ${naamVan(id, blad)}`} onClick={(e) => { e.stopPropagation(); antwoord(optie); }} />}
     </div>
   );
 }
 
-/** Een factie met haar plaatsen; de munten die je nog hebt, liggen onderaan en zijn de knoppen om te bieden. */
-function Factiekaart({ id, hier }: { id: string; hier: MogelijkeZet[] }) {
+/** De factietegel: de munten die je nog hebt liggen op het beeld en zijn de knoppen om te bieden; een beloning kies je op de tegel zelf. */
+function Factiekaart({ id, hier, url, breed }: { id: string; hier: MogelijkeZet[]; url: string; breed: number }) {
+  const { zicht, spel, antwoord } = useBlad();
   const biedt = Map.groupBy(hier.filter((z) => z.zet.soort === "bied"), (z) => (z.zet as Extract<Zet, { soort: "bied" }>).munt);
+  const zones = factiezones(id);
+  const plek = (sleutel: string): CSSProperties => { const z = zones[sleutel]!; return { left: `${z.x * 100}%`, top: `${z.y * 100}%`, width: `${z.b * 100}%`, height: `${z.h * 100}%` }; };
+  const winnaars = zicht.biedingenOpen ? plaatsen(bieders(new Tafel(spel.staat, inhoud), id)) : [];
+  const stap = spel.staat.stappen[0];
+  const mag = zicht.vraag?.factie === id && zicht.vraag.soort === "factiekeuze" && stap?.doe === "factiekeuze" && !spel.automaat && !spel.bedekt ? zicht.vraag.opties.filter((o): o is string => typeof o === "string" && `${stap.plaats}:${o}` in zones) : [];
   return (
     <>
-      <Factiegroot id={id} />
+      <img src={url} alt={factienaam(inhoud, id)} draggable={false} />
+      {winnaars.map((wie, i) => wie && wie in HUIS && <Ligt key={i} stuk={huisfiche(wie)} x={zones[`plek:${i + 1}`]!.x + zones[`plek:${i + 1}`]!.b / 2} y={zones[`plek:${i + 1}`]!.y + zones[`plek:${i + 1}`]!.h / 2} maat={breed * FICHE(88)} />)}
+      {mag.map((o) => <button key={o} className="vakje gaat" style={plek(`${(stap as { plaats: number }).plaats}:${o}`)} aria-label={keuzetekst(inhoud, zicht, o)} onClick={(e) => { e.stopPropagation(); antwoord(o); }} />)}
       <span className="biedmunten">{[...biedt].sort((a, b) => a[0] - b[0]).map(([munt, lijst]) => <Vakje key={munt} id={id} zone={{ sleutel: `bied${munt}` }} hier={lijst} klasse="rondvak"><i className="munt">{munt}</i></Vakje>)}</span>
     </>
   );
@@ -254,7 +275,21 @@ export function Zweefkaart({ id, bij, breed, hoog, om }: { id: string; bij: DOMR
   const x = Math.max(8, Math.min(breed - b - 8, rechts ? bij.right + 14 - om.left : bij.left - 14 - b - om.left));
   const y = Math.max(8, Math.min(hoog - h - 8, bij.top + bij.height / 2 - h / 2 - om.top));
   const stijl = { left: x, top: y, "--vx": `${bij.left + bij.width / 2 - om.left - x - b / 2}px`, "--vy": `${bij.top + bij.height / 2 - om.top - y - h / 2}px`, "--vs": bij.width / b } as CSSProperties;
-  return <div className="zweefkaart" style={stijl}><Kaartzicht id={id} breed={b} actief={false} /></div>;
+  // Je muis ligt op de kleine kaart op tafel; het symbool daaronder licht op de grote kaart op, met wat het betekent.
+  const naam = beeldnaam(id, useBlad());
+  const [plek, zetPlek] = useState<Plek | null>(null);
+  useEffect(() => {
+    const kijk = (e: PointerEvent) => zetPlek(naam ? symboolOp(naam, (e.clientX - bij.left) / bij.width, (e.clientY - bij.top) / bij.height, 0.014) : null);
+    document.addEventListener("pointermove", kijk, { passive: true });
+    return () => document.removeEventListener("pointermove", kijk);
+  }, [naam, bij.left, bij.top, bij.width, bij.height]);
+  const tekst = plek && betekenis(plek[0]);
+  return (
+    <div className="zweefkaart" style={stijl}>
+      <Kaartzicht id={id} breed={b} actief={false} />
+      {tekst && <><i className="symboolring" style={{ left: `${plek[1] * 100}%`, top: `${plek[2] * 100}%`, width: `${plek[3] * 100}%`, height: `${plek[4] * 100}%` }} /><div className="symbooluitleg opkaart" style={plek[2] * h > 130 ? { bottom: h - plek[2] * h + 10 } : { top: (plek[2] + plek[4]) * h + 10 }}><b>{tekst[0]}</b><span>{tekst[1]}</span></div></>}
+    </div>
+  );
 }
 
 /* ---------- wat je in je hand hebt ---------- */
@@ -312,18 +347,19 @@ export function Voorraad() {
   const { zicht, spel, zetten, drie } = blad;
   const id = spel.kijker;
   const f = zicht.families[id]!;
+  const P = f.P;
   const { hand, pak } = drie!;
   const neem = (nieuw: Hand) => pak(hand?.titel === nieuw.titel ? null : nieuw);
   const pion = pionhand(blad);
   const incentive = incentivehand(blad);
   const nietIncentive = zetten.find((z) => z.zet.soort === "incentive" && z.reden)?.reden ?? "Een Incentive plaats je in je eigen beurt, vanaf I 1.";
-  const plekken = Math.max(3, f.vasteP, f.P);
+  const plekken = Math.max(3, f.vasteP, P);
   return (
     <span className="voorraad">
-      <span className="pionrij" aria-label={`Populatie: ${f.P} beschikbaar`}>
+      <span className="pionrij" aria-label={`Populatie: ${P} beschikbaar`}>
         {Array.from({ length: plekken }, (_, i) => (
-          <button key={i} data-hand className={`pionplek ${i < f.P ? "staat" : i < f.vasteP ? "leeg" : "extra"} ${pion && i < f.P ? "pak" : ""}`} disabled={i >= f.P} aria-label="Pak een populatie" onClick={() => (pion ? neem(pion) : drie!.zeg("Je kunt nu nergens populatie gebruiken."))}>
-            {i < f.P && !(hand?.vast && hand.vorm.soort === "pion" && i === f.P - 1) && <Stukplaatje stuk={{ soort: "pion", kleur: HUIS[id]!.kleur }} breed={54} />}
+          <button key={i} data-hand className={`pionplek ${i < P ? "staat" : i < f.vasteP ? "leeg" : "extra"} ${pion && i < P ? "pak" : ""}`} disabled={i >= P} aria-label="Pak een populatie" onClick={() => (pion ? neem(pion) : drie!.zeg("Je kunt nu nergens populatie gebruiken."))}>
+            {i < P && !(hand?.vast && hand.vorm.soort === "pion" && i === P - 1) && <Stukplaatje stuk={{ soort: "pion", kleur: HUIS[id]!.kleur }} breed={54} />}
           </button>
         ))}
       </span>

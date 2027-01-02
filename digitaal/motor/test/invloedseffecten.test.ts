@@ -201,11 +201,11 @@ test("Ongeluk in de luchtsluis: 3 geld aan de pot, het personage gaat zonder ver
 test("Extra vlucht: eerst de kaart, dan houd je je gewone gridactie over; niet bij een zonnevlam", () => {
   let s = geef(tafel(), "extra-vlucht");
   assert.match(reden(s, speel("extra-vlucht"))!, /geen vloot/);
-  const id = vloot(s, ORSINI, null, "2-1");
+  const id = vloot(s, ORSINI, 0, "2-1");
   assert.match(reden({ ...s, zonnevlam: "nu" }, speel("extra-vlucht"))!, /Zonnevlam/);
-  s = ga(doe(s, speel("extra-vlucht")), id, vak(1, 1));
+  s = ga(doe(s, speel("extra-vlucht")), id, vak(1, 2));
   assert.deepEqual([s.beurt!.gridacties, f(s).invloedskaarten], [1, []]);
-  s = ga(s, id, vak(1, 2));
+  s = ga(s, id, vak(1, 3));
   assert.equal(s.beurt!.gridacties, 0);
 });
 
@@ -213,10 +213,11 @@ test("Naverbrander: +1 snelheid voor één beweging", () => {
   const s = geef(tafel(), "naverbrander");
   sporen(s, ORSINI, 6, 6);
   leg(s, vak(2, 2), "H2-02");
-  const id = vloot(s, ORSINI, null, "2-1");
-  assert.match(reden(s, { soort: "beweeg", speler: ORSINI, vloot: id, doel: vak(2, 2) })!, /1 stap/);
-  const na = ga(doe(s, speel("naverbrander")), id, vak(2, 2));
-  assert.deepEqual([van(na, id)!.vak, f(na).invloedskaarten], [vak(2, 2), []]);
+  leg(s, vak(3, 2), "H2-06");
+  const id = vloot(s, ORSINI, vak(1, 2), "2-1");
+  assert.match(reden(s, { soort: "beweeg", speler: ORSINI, vloot: id, doel: vak(3, 2) })!, /1 stap/);
+  const na = ga(doe(s, speel("naverbrander")), id, vak(3, 2));
+  assert.deepEqual([van(na, id)!.vak, f(na).invloedskaarten], [vak(3, 2), []]);
 });
 
 test("Smokkelroute: door een blokkade, of over een verbinding die er niet is", () => {
@@ -252,7 +253,7 @@ test("Nieuwe Grens: 1 van 2 kaarten op een leeg vakje; twee non-kaarten is pech,
   assert.deepEqual([pech.vraag, pech.laagdecks["2"].slice(-2), pech.lijn], [null, ["N2-01", "N2-02"], s.lijn]);
 });
 
-test("Reserveschip: in een eigen vloot met plaats in de basis, de Dokring of een Safe Haven, of als nieuwe vloot", () => {
+test("Reserveschip: in een eigen vloot met plaats in de Dokring of een Safe Haven, of als nieuwe vloot", () => {
   const s = geef(tafel(), "reserveschip");
   leg(s, vak(2, 2), "S2-01");
   leg(s, vak(2, 1), "H2-02");
@@ -280,7 +281,7 @@ test("Verdedigingsplatform: een verdedigingswerk op een schip zonder tech, zonde
   leg(s, vak(2, 1), "H2-02");
   const id = vloot(s, ORSINI, vak(2, 1), "2-1");
   assert.match(reden(s, speel("verdedigingsplatform"))!, /geen schip/);
-  van(s, id)!.vak = null;
+  van(s, id)!.vak = 0;
   assert.equal(van(doe(s, speel("verdedigingsplatform")), id)!.schepen[0]!.fiche, "verdedigingswerk");
 });
 

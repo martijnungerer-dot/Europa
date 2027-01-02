@@ -17,6 +17,7 @@ import { naarCsv } from "../../logboek/src/csv.ts";
 import { logregels } from "../../logboek/src/logregels.ts";
 import { HUIS, inhoud, motor } from "./spel.ts";
 import { huis, kortPotdeel, racetekst } from "./teksten.ts";
+import { Uitleg } from "./Uitleg.tsx";
 import { Venster } from "./Venster.tsx";
 import { Online, ONLINE } from "./online/Online.tsx";
 import { OnlineVerloop } from "./online/onlineverloop.ts";
@@ -69,6 +70,8 @@ function download(spel: Verloop): void {
 export interface Weergave {
   Tafel: ComponentType<{ scherm: 0 | 1; schuif(naar: 0 | 1): void; vloot: string | null; kiesVloot(id: string | null): void; venster: string | null }>;
   Gridhuizen: ComponentType;
+  /** Het gevecht, groot in beeld. */
+  Gevecht: ComponentType;
   /** Je pionnen, fiches en Incentives, om te pakken en neer te leggen. */
   Voorraad: ComponentType;
   Begin: ComponentType<Beginkeuze>;
@@ -426,6 +429,7 @@ export function Bord({ spel, stop, weergave }: { spel: Spel; stop(): void; weerg
             <ol>{spel.nieuws.slice(-14).map((g, i) => <li key={i}>{g.tekst}</li>)}</ol>
           </aside>
         )}
+        {weergave && <weergave.Gevecht />}
         <Vraag {...(weergave && { inHand: (schip: string) => weergave.pakSchip(blad, schip), kaartart: (id: string) => weergave.kaartart(blad, id) })} />
         {venster === "links" ? <Linksoverzicht sluit={() => open(null)} /> : venster && !weergave?.isOverzicht(venster) && <Venster key={venster} sleutel={venster} sluit={() => open(null)} />}
         {paneel && (
@@ -453,6 +457,7 @@ export function Bord({ spel, stop, weergave }: { spel: Spel; stop(): void; weerg
       {wijst && <Aanwijzen zicht={blad.zicht} stop={() => zetWijst(false)} klaar={(a) => (zetWijst(false), zetMelding(nieuweMelding(a)))} />}
       {melding && <Meldingvenster key={melding.id} melding={melding} families={spel.afdekken ? [spel.kijker] : staat.beurtvolgorde} sluit={() => zetMelding(null)} bewaar={(m) => (bewaarFeedback(bewaarMelding(feedback, m)), zetMelding(null), toonMelding("Bewaard. Dank je!"))} />}
       {vragenronde}
+      <Uitleg />
     </BladAanbieder>
   );
 }

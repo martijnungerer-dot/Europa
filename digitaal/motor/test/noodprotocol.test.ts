@@ -34,7 +34,7 @@ test("§13 een ondergelopen huis doet op de kolonie niets anders, maar wel een g
   const mag = soorten(s);
   assert.ok(mag.has("leegpompen") && mag.has("scheepswerf"), [...mag].join());
   const metVloot = structuredClone(s);
-  vloot(metVloot, ORSINI, null, "1-1");
+  vloot(metVloot, ORSINI, 0, "1-1");
   assert.ok(soorten(metVloot).has("beweeg"));
   for (const soort of ["bied", "koop-kaart", "missie-links", "p-tegel", "ruil", "koop-techniek", "legitimiteit-omzetten"]) assert.ok(!mag.has(soort as Zet["soort"]), soort);
   assert.match(reden(s, { soort: "p-tegel", speler: ORSINI, tegel: POMP })!, /onder water/);

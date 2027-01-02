@@ -57,7 +57,7 @@ Deze schepen zijn niet te koop op de Scheepswerf. Ze komen via kaarten (personen
 | Vlaggenschip | 2-3 | De vloot van het Vlaggenschip negeert 1 schade per gevechtsronde. |
 | Drone-zwerm | 1-1 | Gratis; verdwijnt aan het einde van de generatie. |
 | Kaperschip | 2-1 | Wint zijn vloot een gevecht, dan steelt de eigenaar 2 geld van de verliezer. |
-| Reddingsschip | 1-2 | Eenmalig per generatie: het eerste andere eigen schip in zijn vloot dat zou sneuvelen, gaat terug naar de basis in plaats van dood. Niet het Reddingsschip zelf. |
+| Reddingsschip | 1-2 | Eenmalig per generatie: het eerste andere eigen schip in zijn vloot dat zou sneuvelen, gaat terug naar de Dokring in plaats van dood. Niet het Reddingsschip zelf. |
 | Onderschepper | 2-1 | Eerste slag: in de eerste gevechtsronde valt de schade van dit schip vóór die van de tegenstander; vijandelijke schepen die daardoor sneuvelen, doen die ronde geen schade. |
 | Stoorzender | 1-1 | In een gevecht met deze vloot mag de tegenstander geen techs gebruiken. |
 | Saboteur | 1-1 | Wint zijn vloot een gevecht, dan verliest de verliezer 1 ongebruikte tech per vloot (terug naar de voorraad). |

@@ -6,6 +6,8 @@ Het spel is een race naar 40 VP en duurt 4 tot 6 generaties, meestal 5 (zie Eind
 
 TOEGEVOEGD (2-1-2027, Martijn via de keuzepagina). Deze regels gelden in het hele spel. Een kaart mag een regel breken; dan staat dat op de kaart.
 
+**Kaart gaat voor regel, "mag niet" gaat voor "mag wel".** TOEGEVOEGD (2-1-2027, Martijn via chat). Zegt de ene kaart dat iets mag en de andere dat het niet mag, dan mag het niet.
+
 1. **Doen wat kan.** Je betaalt de hele prijs en doet wat kan. De rest vervalt (§6).
 2. **Moeten betalen.** Moet je iets betalen of inleveren en heb je te weinig, dan geef je wat je hebt. Mag je kiezen, dan kies je iets wat je helemaal kunt betalen. Kan dat niet, dan kies je waarvan je zoveel mogelijk geeft. De pot volgt dezelfde regel: moet hij meer families betalen, dan gaat dat in beurtvolgorde tot hij leeg is.
 3. **Naar de bank.** Alles wat je betaalt gaat naar de bank, behalve als er "aan de pot" of een andere ontvanger staat.

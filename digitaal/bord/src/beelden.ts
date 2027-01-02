@@ -24,3 +24,7 @@ export const eventbeeld = (id: string): string | undefined => gebeurtenissen[`..
 const zegels = import.meta.glob<string>("../../../ontwerp/digitaal-bord/kaartstijl/zegels/*.png", { query: "?inline", import: "default", eager: true });
 /** Het glimmende token zoals het op de kaarten staat: een middel (geld, materiaal) of een spoor (G, T, D, I). */
 export const zegel = (naam: string): string | undefined => zegels[`../../../ontwerp/digitaal-bord/kaartstijl/zegels/${naam}.png`];
+
+const factietegels = import.meta.glob<string>("../../../ontwerp/digitaal-bord/kaartstijl/factietegels/*.jpg", { query: "?inline", import: "default", eager: true });
+/** De hele factietegel (kaartstijl/factietegels/), goedgekeurd door Martijn op 2-1-2027. */
+export const factietegel = (id: string): string | undefined => factietegels[`../../../ontwerp/digitaal-bord/kaartstijl/factietegels/${id}.jpg`];

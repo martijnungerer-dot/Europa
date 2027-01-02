@@ -67,16 +67,22 @@ test("doe verandert de oude staat niet", () => {
   assert.equal(JSON.stringify(s), voor);
 });
 
-test("§6: het bedrag van een bod is openbaar, de factie niet", () => {
+test("§6 blind bieden: een ander ziet alleen dát er geboden is, niet waar en niet hoeveel; wat iemand in voorraad heeft, is altijd geheim", () => {
   const uit = motor.doe(begin(), { soort: "bied", speler: ORSINI, factie: "FA-denktank", munt: 5 });
   assert.equal(uit.staat.families[ORSINI]!.geld, 17);
-  const ander = motor.zicht(uit.staat, HALDEN);
-  assert.deepEqual(ander.families[ORSINI]!.biedingen, [{ factie: null, munt: 5 }]);
-  assert.deepEqual(motor.zicht(uit.staat, ORSINI).families[ORSINI]!.biedingen, [{ factie: "FA-denktank", munt: 5 }]);
+  const ander = motor.zicht(uit.staat, HALDEN).families[ORSINI]!;
+  assert.deepEqual([ander.biedingen, ander.geld], [[{ factie: null, munt: null }], null]);
+  const eigen = motor.zicht(uit.staat, ORSINI).families[ORSINI]!;
+  assert.deepEqual([eigen.biedingen, eigen.geld], [[{ factie: "FA-denktank", munt: 5 }], 17]);
   const openbaar = uit.gebeurtenissen.filter((g) => !g.alleenVoor);
-  assert.ok(openbaar.some((g) => g.tekst.includes("5")));
-  assert.ok(!JSON.stringify([ander, openbaar]).includes("FA-denktank\",\"munt"));
-  assert.ok(!openbaar.some((g) => /denktank/i.test(JSON.stringify(g))));
+  assert.ok(openbaar.some((g) => g.tekst.endsWith("doet een blind bod")));
+  assert.ok(!openbaar.some((g) => /denktank|[135] geld/i.test(JSON.stringify(g))));
+  assert.deepEqual([ander.materialen, ander.invloed, ander.legitimiteit], [null, null, null]);
+  assert.equal(ander.P, uit.staat.families[ORSINI]!.P, "de pionnetjes zijn open");
+  uit.staat.biedingenOpen = true;
+  const open = motor.zicht(uit.staat, HALDEN).families[ORSINI]!;
+  assert.deepEqual([open.biedingen[0]!.munt, open.geld], [5, null], "de biedingen gaan open, de voorraad niet");
+  assert.equal(motor.zicht({ ...uit.staat, fase: "einde" }, HALDEN).families[ORSINI]!.geld, 17, "na afloop mag alles open");
 });
 
 test("§9 generatieschip: een onderdeel bouwen is een hoofdactie, per spoor één per familie en elk onderdeel één keer", () => {

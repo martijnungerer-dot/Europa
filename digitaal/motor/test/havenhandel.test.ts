@@ -44,7 +44,8 @@ test("de grenzen: 3 eenheden per kant, alleen wat de kaart noemt, en allebei een
   assert.match(reden(s, bied({ geld: -1 }, { geld: 1 }))!, /geldige ruil/);
   assert.match(reden(s, { ...bied({ geld: 1 }, { materialen: 1 }), met: SARRA } as Zet)!, /vloot/);
   f(s, HALDEN).geld = 0;
-  assert.match(reden(s, bied({ geld: 1 }, { materialen: 1 }))!, /Huis Halden/);
+  const arm = doe(s, bied({ geld: 1 }, { materialen: 1 }));
+  assert.deepEqual([arm.vraag, f(arm).geld, arm.beurt!.handel], [null, f(s).geld, true], "kan de ander niet betalen, dan gaat de ruil niet door, zonder te zeggen waarom");
   f(s, HALDEN).geld = 1;
   assert.equal(reden(s, bied({ geld: 1 }, { materialen: 1 })), null);
   f(s).geld = 1;
