@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ComponentType } from "react";
 import { Aanwijzen } from "./Aanwijzen.tsx";
 import { maakAutomaat } from "./automaat.ts";
 import { Feedbacklijst, Meldingvenster, Vragenronde } from "./Feedbackvensters.tsx";
@@ -61,7 +61,14 @@ function download(spel: Verloop): void {
   geefBestand(naarCsv(logregels(motor, partij, naam, new Date()).acties), "text/csv", `europa-${naam}.csv`);
 }
 
-export function App() {
+/** Een andere weergave van de tafel, zoals de 3D-tafel. De rest van het scherm en alle regels blijven hetzelfde. */
+export interface Weergave {
+  Tafel: ComponentType<{ scherm: 0 | 1; schuif(naar: 0 | 1): void; vloot: string | null; kiesVloot(id: string | null): void; venster: string | null; kijkhoek: number }>;
+  Gridhuizen: ComponentType;
+}
+const KIJKHOEK = "europa-kijkhoek";
+
+export function App({ weergave }: { weergave?: Weergave }) {
   const [spel, zetSpel] = useState<Verloop | null>(null);
   // De partij die je net stopte gaat voor op wat er bij het openen bewaard was.
   const [vorige, zetVorige] = useState(lees);
@@ -69,10 +76,11 @@ export function App() {
     const start = (families: string[], afdekken: boolean, zelf: string | null) => zetSpel(Verloop.nieuw(motor, { zaad: crypto.randomUUID(), families }, afdekken, zelf));
     return <Begin start={start} verder={vorige && (() => zetSpel(vorige))} />;
   }
-  return <Bord spel={spel} stop={() => (zetVorige(spel.staat.uitslag ? null : spel), zetSpel(null))} />;
+  return <Bord {...(weergave && { weergave })} spel={spel} stop={() => (zetVorige(spel.staat.uitslag ? null : spel), zetSpel(null))} />;
 }
 
-function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
+function Bord({ spel, stop, weergave }: { spel: Verloop; stop(): void; weergave?: Weergave }) {
+  const [kijkhoek, zetKijkhoek] = useState(() => { try { return Number(localStorage.getItem(KIJKHOEK)) || 70; } catch { return 70; } });
   const [getekend, teken] = useState(0);
   const [venster, open] = useState<string | null>(null);
   const [paneel, zetPaneel] = useState<"logboek" | "hulp" | "feedback" | null>(null);
@@ -235,17 +243,8 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
     return `${n} ${n === 1 ? "vloot" : "vloten"}`;
   };
   const eigen = blad.zicht.families[spel.kijker]!;
-  return (
-    <BladAanbieder value={blad}>
-      <header className="top" data-onderdeel="SCHERM-bovenbalk">
-        <span className="stand">
-          <i className="lampje" />
-          <b>Generatie {staat.generatie} · Ronde {staat.ronde}</b>
-          <span title={`Haalt iemand ${RACEDOEL} VP op het scorespoor, dan is dat de laatste generatie. Het spel duurt ${GENERATIES.minstens} tot ${GENERATIES.hooguit} generaties.`}>{racetekst(staat)}</span>
-          <s />
-          <span className="fase">{fasenaam}{wie && (spel.automaat ? ` — ${wie} is aan zet (automatisch)` : ` — ${wie}: ${opdracht(staat)}`)}</span>
-        </span>
-        <span className="knoppen">
+  const feedbackknoppen = (
+    <>
           <button className="feedbackknop" onClick={() => zetWijst(true)} title="Tik op iets op het bord, of sleep eroverheen, en zeg wat je ervan vindt">✎ Feedback geven</button>
           <button
             onClick={() => {
@@ -257,12 +256,55 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
             Bewaar dit moment
           </button>
           <button onClick={() => zetPaneel(paneel === "feedback" ? null : "feedback")}>Mijn feedback{feedback.meldingen.length > 0 && ` (${feedback.meldingen.length})`}</button>
+    </>
+  );
+  return (
+    <BladAanbieder value={blad}>
+      <header className="top" data-onderdeel="SCHERM-bovenbalk">
+        <span className="stand">
+          <i className="lampje" />
+          <b>Generatie {staat.generatie} · Ronde {staat.ronde}</b>
+          <span title={`Haalt iemand ${RACEDOEL} VP op het scorespoor, dan is dat de laatste generatie. Het spel duurt ${GENERATIES.minstens} tot ${GENERATIES.hooguit} generaties.`}>{racetekst(staat)}</span>
+          <s />
+          <span className="fase">{fasenaam}{wie && (spel.automaat ? ` — ${wie} is aan zet (automatisch)` : ` — ${wie}: ${opdracht(staat)}`)}</span>
+        </span>
+        <span className="knoppen">
+          {!weergave && feedbackknoppen}
+          {weergave && <label className="kijkhoek">Kijkhoek<input type="range" min={42} max={88} value={kijkhoek} onPointerUp={(e) => e.currentTarget.blur()} onChange={(e) => { const k = Number(e.target.value); zetKijkhoek(k); try { localStorage.setItem(KIJKHOEK, String(k)); } catch { /* Zie lees(). */ } }} /></label>}
           <button onClick={() => zetPaneel(paneel === "logboek" ? null : "logboek")}>Logboek</button>
           <button onClick={() => zetPaneel(paneel === "hulp" ? null : "hulp")}>Speelhulp</button>
         </span>
       </header>
 
-      <main className={`kijker op-${scherm}`} onPointerDown={(e) => !(e.target as Element).closest(".nieuws") && sluitNieuws(true)}>
+      <main className={`kijker op-${scherm} ${weergave ? "drie" : ""}`} onPointerDown={(e) => !(e.target as Element).closest(".nieuws") && sluitNieuws(true)}>
+        {weergave ? (
+          <div className="driebord">
+            <div className="driemidden">
+              <weergave.Tafel scherm={scherm} schuif={schuif} vloot={vloot} kiesVloot={kiesVloot} venster={venster} kijkhoek={kijkhoek} />
+              <Linkerstrook />
+              {scherm === 0 ? (
+                <button className="strook naar-ruimte" onClick={() => schuif(1)} title="Naar Deep Space">
+                  <span className="strookkop"><i>←</i>Deep Space</span>
+                  <span className="strookvakken">
+                    <span><small>Missie</small><b>{staat.missie.barometer}/{barometerdrempel(new Tafel(staat, inhoud))}</b></span>
+                    <span><small>Laag 3</small>{vloten(3)}</span>
+                    <span><small>Laag 2</small>{vloten(2)}</span>
+                    <span><small>Dokring</small>{vloten(1)}</span>
+                  </span>
+                  <span className="strookvoet">← Grid</span>
+                </button>
+              ) : (
+                <div className="strook naar-kolonie">
+                  <button className="strookkop" onClick={() => schuif(0)} title="Terug naar de kolonie"><i>→</i>Kolonie</button>
+                  <weergave.Gridhuizen />
+                </div>
+              )}
+              {balk !== "dicht" && <Huisbalk />}
+            </div>
+            <Smallebalk />
+            <div className="feedbackrij">{feedbackknoppen}</div>
+          </div>
+        ) : (
         <div className="baan" style={{ transform: `translateX(-${scherm * 50}%)` }}>
           <section className="scherm" inert={scherm !== 0} aria-label="De kolonie">
             <div className="bodem" style={achter("hoofdbord-koepelstad")}>
@@ -298,6 +340,7 @@ function Bord({ spel, stop }: { spel: Verloop; stop(): void }) {
             <aside className="kolom rechts"><Tegenstanders /><Beurtknoppen /></aside>
           </section>
         </div>
+        )}
         {!nieuwsWeg && spel.nieuws.length > 0 && !venster && (
           <aside className="nieuws" data-onderdeel="SCHERM-nieuws">
             <header><b>Sinds je laatste actie</b><button onClick={() => sluitNieuws(true)} aria-label="Sluiten">✕</button></header>

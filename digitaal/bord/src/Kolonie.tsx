@@ -10,7 +10,7 @@ import { CATEGORIE, FACTIE, HUIS, inhoud, SPOORKLEUR } from "./spel.ts";
 import { Icoon, kanHier, Merk, kleur, Kop, useBlad, Pionnen, Teken } from "./Deel.tsx";
 import { factienaam, huis, kortPotdeel, tijdlijnnaam, voorbijeEvents, WERKPLAATS } from "./teksten.ts";
 
-const tijdlijnplek = (kaart: string) => `${isWet(kaart) ? "wet" : "event"}:${kaart}`;
+export const tijdlijnplek = (kaart: string) => `${isWet(kaart) ? "wet" : "event"}:${kaart}`;
 const kort = (wie: string) => huis(inhoud, wie).replace("Huis ", "");
 
 /** Alle andere families, in de beurtvolgorde vanaf jou. */
@@ -197,7 +197,7 @@ export function Kolonie() {
 }
 
 /** Personages en werkplaatsen die op het bord liggen, maar niet op een tegel. */
-function LosOpBord() {
+export function LosOpBord() {
   const { zicht, zetten, open } = useBlad();
   const kan = kanHier(zetten);
   const los = [
@@ -215,9 +215,9 @@ export function voorwaarde(eis: Partial<Record<string, number>>): string {
 
 type Zicht = ReturnType<typeof useBlad>["zicht"];
 /** Alle tegels die op het bord een plek hebben: de gebouwde, en de plekken waar nog een tegel kan komen. */
-const bordtegels = (zicht: Zicht, _tafel: Tafel) => [...zicht.tegels.map((t) => ({ ...t, gebouwd: true })), ...zicht.aanbod.map((id) => ({ id, actief: false, gebouwd: false }))];
+export const bordtegels = (zicht: Zicht, _tafel: Tafel) => [...zicht.tegels.map((t) => ({ ...t, gebouwd: true })), ...zicht.aanbod.map((id) => ({ id, actief: false, gebouwd: false }))];
 
-const SPOORTEKEN: Record<string, string> = { Geld: "G", Technologie: "T", "Deep Space": "D", Invloed: "I", Populatie: "populatie" };
+export const SPOORTEKEN: Record<string, string> = { Geld: "G", Technologie: "T", "Deep Space": "D", Invloed: "I", Populatie: "populatie" };
 const Factieteken = ({ id, maat }: { id: string; maat: number }) => <Teken naam={SPOORTEKEN[FACTIE[id]!.spoor]!} maat={maat} uitleg={FACTIE[id]!.spoor} />;
 
 /** De factie als grote kartonnen tegel: de art en wat de eerste, tweede en derde plaats opleveren. */

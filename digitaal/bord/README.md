@@ -13,6 +13,15 @@ npm run controle   # typecheck, tests en build
 
 Een partij wordt in de browser bewaard. Op het startscherm kun je verder spelen.
 
+## Het bord in 3D (proef)
+
+`npm run build:3d` maakt `dist-3d/drie.html`: hetzelfde spel met dezelfde regelmotor, vensters, vragen en feedback, maar met de tafel in 3D. Alles daarvoor staat in `src/drie/`; `App.tsx` krijgt alleen een andere `weergave` mee. Het gewone bord blijft bestaan tot Martijn kiest.
+
+- **Rust:** de camera staat stil. Alleen de schuif Kijkhoek verandert hem. Alleen wat echt verandert beweegt, in minder dan een halve seconde. Wie op zijn computer "minder beweging" aanzet, ziet geen beweging.
+- **Kleuren:** goud = hier kun je nu iets mee, wit = hier werk je mee, groen = hier kun je het voor gebruiken. De rest wordt donkerder.
+- **Deep Space** schuift over de kolonie. Een vloot kun je slepen, of aanklikken en dan een groen vakje kiezen.
+- Over elk onderdeel op tafel ligt een gewone knop (`Vlak`), zodat toetsenbord en feedback blijven werken.
+
 ## Terugnemen
 
 Besluit van Martijn (28-12-2026): je mag alle acties terugnemen tot je op Volgende drukt, behalve als je nieuwe informatie hebt gekregen. Wat telt als nieuwe informatie, is een uitwerking van Claude:
