@@ -93,7 +93,13 @@ Op het beginscherm kies je onder "Wie speel je zelf?" één familie. De andere f
 - Feedback blijft in de eigen browser van elke speler.
 - Adres en openbare sleutel staan in `src/online/verbinding.ts`. Met `VITE_SUPABASE_URL` en `VITE_SUPABASE_KEY` test je tegen een andere server.
 
-Als pagina op claude.ai werkt online spelen niet, omdat zo'n pagina geen andere servers mag aanroepen. Daarvoor is de eigen website nodig (GitHub Pages, besluit K1).
+Als pagina op claude.ai werkt online spelen niet, omdat zo'n pagina geen andere servers mag aanroepen. Daarvoor is er de eigen website.
+
+## De website
+
+Het bord staat op GitHub Pages (besluit K1, aangezet na akkoord van Martijn op 2-1-2027): het gewone bord op https://martijnungerer-dot.github.io/Europa/ en het bord in 3D op https://martijnungerer-dot.github.io/Europa/3d/. De website is openbaar; online meedoen kan alleen met een account.
+
+De website vernieuwt niet vanzelf, want zij moet dezelfde `MOTORVERSIE` hebben als de spelserver. Start na het vernieuwen van de spelserver de workflow `Website` (GitHub, Actions, Website, Run workflow). `npm run build:site` maakt dezelfde website lokaal in `dist-site/`.
 
 ## Wat nog niet werkt
 
