@@ -40,7 +40,14 @@ def beeld(p,m=420):
     im=Image.open(KS/p).convert('RGB'); im.thumbnail((m,m),Image.LANCZOS); o=io.BytesIO(); im.save(o,'JPEG',quality=88); return 'data:image/jpeg;base64,'+b64(o.getvalue())
 # Voorbeeld van een bord halverwege een partij; zonder voorbeeld zijn alle plekken leeg.
 VB={'geld':18,'materiaal':4,'invloed':3,'legitimiteit':1,'VP':12,'P':2,'incentives':2,'sporen':{'G':3,'T':4,'D':2,'I':5},
-'personages':['OK-commodore-rhea','OK-chef-werktuigbouw','OK-astrofysica-chen','OK-bergingskapitein'],'engine':['IN-constructiewerf-l1','IN-datacentrum-l1','IN-raffinaderij-l2'],'fiches':2,'hand':['IK-01','IK-04','IK-09','IK-14']}
+'personages':['OK-commodore-rhea','OK-chef-werktuigbouw','OK-astrofysica-chen','OK-bergingskapitein'],'engine':[('Upgrade','IN-engineering-bay-l1','Railgun-sloten'),('Enginekaart','IN-constructiewerf-l1','Efficiënte Aandrijving'),('Enginekaart','IN-datacentrum-l1','Predictive Analysis')],'fiches':2,'hand':['IK-01','IK-04','IK-09','IK-14']}
+# Infrastructuurtegels zijn gemeengoed (§9) en komen nooit op een familiebord. Wat je er koopt wel: losse upgrade- en enginekaarten (§10).
+TT={(r['id'],r['onderdeel']):r['tekst'] for r in csv.DictReader(open(R/'tegelteksten.csv',encoding='utf-8'))}
+TECH={r['id']:r for r in csv.DictReader(open(R/'infrastructuur.csv',encoding='utf-8'))}
+def techkaart(soort,tegel,naam):
+    kolom={'Upgrade':'upgrade','Enginekaart':'enginekaart'}[soort]
+    assert TECH[tegel][kolom].startswith(naam),(tegel,naam)
+    return f'<div class="tk"><small>{soort}</small><b>{naam}</b>{IC["upgrade" if soort=="Upgrade" else "engine"]}<p>{t(TT[tegel,soort])}</p></div>'
 def huis(i,eigen=True,vb=None):
     """eigen: je eigen bord, met rechts je voorraad en kaarten. Anders het bord van een tegenstander: zonder voorraad en hand.
     Op allebei staan de pionnetjes en de Incentives (Martijn, 2-1-2027)."""
@@ -52,10 +59,10 @@ def huis(i,eigen=True,vb=None):
     extra=''
     if eigen:
         vak=lambda n,im:f'<div data-z="{n}">{im}<b>{v.get(n,"")}</b></div>'
-        rij=lambda naam,kls,k,sub='':f'<section class="{kls}" data-z="{kls}"><h2>{naam}<small>{sub}</small></h2><div>'+''.join(f'<img alt="" src="{beeld(p)}">' for p in k)+'</div></section>'
+        rij=lambda naam,kls,k,sub='',los='':f'<section class="{kls}" data-z="{kls}"><h2>{naam}<small>{sub}</small></h2><div>'+''.join(f'<img alt="" src="{beeld(p)}">' for p in k)+los+'</div></section>'
         fi=''.join(f'<i class="tf">{IC["fiche"] if n<v.get("fiches",0) else ""}</i>' for n in range(3))
         extra=f'''<aside><div class="mid">{''.join(vak(n,f'<img class="ze" alt="" src="{Z[n]}">') for n in('geld','materiaal','invloed','legitimiteit'))}{vak('VP','<span class="vp"><small>VP</small></span>')}</div>
-{rij('Personages','personages',[f'heel/{k}.jpg' for k in v.get('personages',[])])}<div class="naast">{rij('Engine','engine',[f'tegels/{k}.jpg' for k in v.get('engine',[])])}<section class="tfs" data-z="fiches"><h2>Fiches</h2><div>{fi}</div></section></div>
+{rij('Personages','personages',[f'heel/{k}.jpg' for k in v.get('personages',[])])}<div class="naast">{rij('Upgrades en engine','engine',[],los=''.join(techkaart(*k) for k in v.get('engine',[])))}<section class="tfs" data-z="fiches"><h2>Fiches</h2><div>{fi}</div></section></div>
 {rij('Hand','hand',[f'invloed/{k}.jpg' for k in v.get('hand',[])],'max. 5')}</aside>'''
     sp=''.join(spoor(*q) for q in SPOOR)
     for k,n in v.get('sporen',{}).items():
