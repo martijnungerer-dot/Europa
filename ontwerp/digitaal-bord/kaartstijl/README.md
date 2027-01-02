@@ -7,6 +7,8 @@ Verkleinde art voor het speelbare bord in `digitaal/bord/`. Martijn koos op 28-1
 | `kaarten/` | De achttien portretten die Martijn koos, zonder de tekstvakken van de kaart |
 | `infra/`, `facties/`, `huizen/` | Art per tegel, factie en huis |
 | `schip/` | Het generatieschip van opzij (`schip.jpg`) en een beeld per onderdeel, verkleind uit de schermbeelden uit Flow van 31-12-2026 |
+| `invloed/` | De 24 invloedskaarten en de achterkant (`rug.jpg`), 680 pixels breed, in de gekozen kleuren koper en staalblauw |
+| `invloed-maken/` | Script, sjabloon en Flow-achtergrond waarmee de invloedskaarten uit `data/` worden gemaakt |
 | `zegels/` | De glimmende tokens van de kaarten: geld, materiaal, populatie en de vier sporen |
 | `achtergronden/` | Europa van boven voor de kolonie, en Europa met Jupiter voor het grid |
 

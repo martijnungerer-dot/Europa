@@ -98,6 +98,10 @@ Logboek van ontwerp- en werkbesluiten die Martijn heeft genomen. Nieuwste bovena
 - **Op Safe Havens ruil je alleen technologiefiches (TESTBASELINE).** Geen upgrades of enginekaarten; van schip naar schip of van familiebord naar familiebord. Besluit van Martijn via de keuzepagina. Verwerkt in §11 en `data/hemellichamen.csv`.
 - **Online spelen: inloggen met e-mail en wachtwoord.** Accounts maakt Martijn aan; wie geen account heeft, kan niet meespelen. Voorstel van Claude, gekozen door Martijn op een keuzekaart. Zie `ontwerp/digitaal-bord/online/voorstel.md`.
 
+## 2027-01-02
+
+- **Ontwerp van de invloedskaarten: klein, zonder art, in koper en staalblauw.** De kaarten zijn 44 x 68 mm (mini-Europees). Kosten en voorwaarden staan rechts in de naambalk, zoals op de andere kaarten; kolonie (koper) en Deep Space-grid (staalblauw) hebben een eigen kleur. De eisen en de kleurstelling (nummer 3 van vijf) zijn keuzes van Martijn via de chat. De indeling, de vaste tekens per soort effect en de korte kaartteksten zijn een uitwerking van Claude. Aan de regels en `data/` verandert niets. Beelden in `ontwerp/digitaal-bord/kaartstijl/invloed/`.
+
 ## 2026-12-28
 
 - **Digitaal bord: de indeling van het goedgekeurde bord blijft.** Het speelbare bord had een eigen indeling gekregen, met onder meer Deep Space als knop bovenin en zonder wetten. Martijn wil de oude indeling: Deep Space als strook met informatie rechts, en de wetten en Publieke Werken linksboven. Besluit van Martijn via chat. Publieke Werken stond eerder die dag nog naast de pot.
