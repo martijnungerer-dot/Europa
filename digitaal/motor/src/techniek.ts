@@ -1,4 +1,5 @@
 import { koopeffect } from "./personages.ts";
+import type { Spoor } from "./opbrengst.ts";
 import type { Schip, Staat } from "./staat.ts";
 import type { Tafel } from "./tafel.ts";
 
@@ -19,13 +20,15 @@ export interface Doorlopend {
   laag3Bonus?: number;
   werfkorting?: number;
   afkoopkorting?: number;
-  plek3?: number;
+  /** 1 geld korting op plek 1 t/m 3 van de ontwikkelingslijn (Bijlage A). */
+  lijnkorting?: number;
   naWinst?: number;
   mandaat?: number;
   /** Alleen van gekochte personages, dus voor één generatie (Bijlage C). */
   negeerAlsVerdediger?: number;
   reach?: number;
   gelijkspel?: number;
+  stemkracht?: number;
   ruilacties?: number;
   voorwaardekorting?: number;
   activeringskorting?: number;
@@ -48,8 +51,12 @@ export interface Techniek {
   soort: "upgrade" | "fiche" | "engine";
   tegel: string;
   level: number;
+  /** Precies één spoor: wat je moet hebben om dit te kopen (§10). */
+  eis: Partial<Record<Spoor, number>>;
   tekst: string;
+  /** De prijs in geld; een upgrade kost ook `P` (§10). */
   prijs: number;
+  P: number;
   /** null als de motor de tekst nog niet kan uitvoeren. */
   werking: Werking | null;
 }
@@ -68,10 +75,10 @@ const TEKSTEN: [RegExp, (getal: number, tweede: number, derde: number) => Werkin
   [/^Verstevigde Romp Elk van je vloten negeert (\d) (?:extra )?schade per gevechtsronde(?: \(stapelt met het Wapendepot: samen 2\))?; er komt altijd minstens 1 schade door$/, (n) => geeft({ negeer: n })],
   [/^Reactive Armor Elk van je vloten negeert in de eerste ronde van een gevecht (\d) schade$/, (n) => geeft({ negeerEersteRonde: n })],
   [/^Mijnbouwlaser Elke claim van je vloten levert (\d) materiaal extra$/, (n) => geeft({ claimMateriaal: n })],
-  [/^Fabricator Unit Elke claim van je vloten in laag 3 levert de unieke actiebonus twee keer$/, () => geeft({ laag3Bonus: 1 })],
+  [/^Fabricator Unit De onderste balk van een hemellichaam in laag 3 krijg je twee keer$/, () => geeft({ laag3Bonus: 1 })],
   [/^Efficiënte Aandrijving (\d) geld korting per aankoop op de Scheepswerf \(permanent\)$/, (n) => geeft({ werfkorting: n })],
   [/^Industriële Extractie Elke claim van je vloten levert (\d) geld extra$/, (n) => geeft({ claimGeld: n })],
-  [/^Predictive Analysis Je mag ook de kaart op plek 3 van de ontwikkelingslijn kopen$/, () => geeft({ plek3: 1 })],
+  [/^Predictive Analysis Personages op plek 1 t\/m 3 van de ontwikkelingslijn kosten jou ook 1 geld minder$/, () => geeft({ lijnkorting: 1 })],
   [/^Onderhandelingsmandaat \+(\d) invloed bij gelijke stand op 1 factie naar keuze per biedfase$/, (n) => geeft({ mandaat: n })],
   [/^Propaganda-array Betaal (\d) geld minder bij afkopen ontwikkelingskaart$/, (n) => geeft({ afkoopkorting: n })],
   [
@@ -111,19 +118,25 @@ export const LOSSE_FICHES: Techniek[] = [
   { id: RICHTLASER, tekst: "Richtlaser Eenmalig: +1 aanval in één gevechtsronde", werking: fiche("torpedo") },
   { id: NOODSCHILD, tekst: "Noodschild Eenmalig: negeer 1 schade", werking: fiche("noodschild") },
   { id: VERDEDIGINGSWERK, tekst: "Verdedigingswerk 1-3", werking: fiche("verdedigingswerk") },
-].map((x) => ({ ...x, soort: "fiche", tegel: "", level: 0, prijs: 0 }));
+].map((x) => ({ ...x, soort: "fiche", tegel: "", level: 0, eis: {}, prijs: 0, P: 0 }));
 
-export function leesTechniek(veld: string, soort: Techniek["soort"], tegel: string, level: number): Techniek[] {
+const UPGRADE_T = [1, 3, 5, 7];
+const ENGINE_T = [1, 3, 6, 9];
+/** Een fiche vraagt D gelijk aan het level, een upgrade en een enginekaart T; een enginekaart op een tegel zonder T-eis vraagt de I van die tegel (§10). */
+const eisVan = (soort: Techniek["soort"], level: number, tegel: Partial<Record<Spoor, number>>): Techniek["eis"] =>
+  soort === "fiche" ? { D: level } : soort === "upgrade" ? { T: UPGRADE_T[level - 1]! } : tegel.T === undefined ? { I: tegel.I! } : { T: ENGINE_T[level - 1]! };
+
+export function leesTechniek(veld: string, soort: Techniek["soort"], tegel: string, level: number, tegeleis: Partial<Record<Spoor, number>>): Techniek[] {
   if (veld === "" || veld === "—") return [];
-  const gelezen = /^(.+) (\d+) geld$/.exec(veld);
-  if (!gelezen) throw new Error(`Onleesbare prijs bij ${tegel}: "${veld}"`);
+  const gelezen = /^(.+?) (?:(\d+) P)?(?: \+ )?(?:(\d+) geld)?$/.exec(veld);
+  if (!gelezen || !(gelezen[2] ?? gelezen[3])) throw new Error(`Onleesbare prijs bij ${tegel}: "${veld}"`);
   const tekst = gelezen[1]!;
   let werking: Werking | null = null;
   for (const [patroon, maak] of TEKSTEN) {
     const [, een, twee, drie] = patroon.exec(tekst) ?? [null];
     if (patroon.test(tekst)) werking = maak(Number(een), Number(twee), Number(drie));
   }
-  return [{ id: `${tegel}:${soort}`, soort, tegel, level, tekst, prijs: Number(gelezen[2]), werking }];
+  return [{ id: `${tegel}:${soort}`, soort, tegel, level, eis: eisVan(soort, level, tegeleis), tekst, prijs: Number(gelezen[3] ?? 0), P: Number(gelezen[2] ?? 0), werking }];
 }
 
 /** De som van een blijvend voordeel over alle upgrades, enginekaarten en gekochte personages van deze familie. */
@@ -136,6 +149,19 @@ export function som(tafel: Tafel, speler: string | null, wat: keyof Doorlopend):
   });
   return [...vanTechniek, ...kaarten.map((id) => koopeffect(tafel, id)?.geeft?.[wat])].reduce<number>((totaal, n) => totaal + (n ?? 0), 0);
 }
+
+/**
+ * De vaste volgorde bij elke gelijke stand: de meeste invloed (I-spoor plus losse invloed, met de
+ * Ceremoniemeester), daarna de beurtvolgorde (§2). Sorteren is stabiel. De einduitslag heeft een eigen regel.
+ */
+export function voorrang(tafel: Tafel): string[] {
+  const invloed = (id: string) => tafel.familie(id).sporen.I + tafel.familie(id).invloed + som(tafel, id, "gelijkspel");
+  return [...tafel.staat.beurtvolgorde].sort((a, b) => invloed(b) - invloed(a));
+}
+
+/** De familie met de hoogste waarde; bij een gelijke stand de eerste in deze volgorde. */
+export const eerste = (volgorde: string[], waarde: (id: string) => number): string =>
+  volgorde.reduce((beste, id) => (waarde(id) > waarde(beste) ? id : beste));
 
 /** Wat het ongebruikte fiche op dit schip kan, of null. */
 export function ficheVan(tafel: Tafel, schip: Schip): Extract<Werking, { soort: "fiche" }> | null {
@@ -162,7 +188,7 @@ export function legFiche(tafel: Tafel, speler: string, fiche: string, schip: str
 /** N − level, minstens 1 (§10). */
 export function voorraad(tafel: Tafel, techniek: Techniek): number {
   const begin = Math.max(1, tafel.staat.beurtvolgorde.length - techniek.level);
-  // TESTAANNAME: het aantal fiches staat niet in §10; de motor rekent met dezelfde formule (README, vraag 16).
+  // Voorraad technologiefiches: dezelfde formule als bij upgrades (§10).
   const weg = techniek.soort === "fiche"
     ? [...alleSchepen(tafel.staat).map((x) => x.fiche), ...Object.values(tafel.staat.families).flatMap((f) => f.fiches)].filter((x) => x === techniek.id).length
     : (tafel.staat.verkocht[techniek.id] ?? 0);
@@ -174,5 +200,3 @@ export function subactierecht(T: number): { aantal: number; alleenFiches: boolea
   return { aantal: T >= 8 ? 2 : T >= 2 ? 1 : 0, alleenFiches: T < 5 };
 }
 
-/** De T-drempel die toegang geeft tot een level (§10). */
-export const LEVELDREMPEL = [1, 3, 6, 9] as const;

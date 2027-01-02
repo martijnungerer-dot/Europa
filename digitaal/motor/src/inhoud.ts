@@ -18,7 +18,9 @@ export interface Ontwikkelingskaart {
   /** Het tokenveld apart, voor kaarten met een bijzonder effect. */
   tokens: Baat[];
   afkoopprijs: number;
-  afkoopbonus: Baat[];
+  /** Wat afkopen geeft; leeg is niets, null is een bijzonder effect (`afkoop.ts`). */
+  afkoopbonus: Baat[] | null;
+  afkooptekst: string;
   /** Rood verval kost iets, groen verval geeft iets (§14). */
   kleur: "rood" | "groen";
   zoekt: string;
@@ -44,12 +46,12 @@ export interface Event {
   id: string;
   deck: string;
   naam: string;
-  waarde: number;
+  /** Wat de kaart aan de pot geeft (§12, §14). */
+  waarde: Potdeel;
   effecttekst: string;
-  plaatser: Baat[] | null;
 }
 
-export type Versnellerstap = "bouwploeg" | "havenrechten" | "loodsen" | "agendazetter" | "achterkamer" | "reserveer" | "talentscout";
+export type Versnellerstap = "bouwploeg" | "headhunter" | "talentscout" | "enginekaart" | "upgrade" | "havenrechten" | "loodsen" | "agendazetter" | "achterkamer" | "leerwerkplaats";
 
 export interface Versneller {
   naam: string;
@@ -65,7 +67,8 @@ export interface Missie {
   naam: string;
   /** VP per linkerpositie; de laatste waarde geldt voor elke volgende positie. */
   vpPerPositie: number[];
-  prijsPerVp: number;
+  /** Geld per linkerpositie; de laatste waarde geldt voor elke volgende positie. */
+  prijsPerPositie: number[];
   legitimiteit: number;
   versnellers: Versneller[];
   /** Wat er van elk gevuld linkervakje en elke versneller naar de pot gaat; de rest gaat naar de bank (§8). */
@@ -91,12 +94,25 @@ const RICHTINGEN: Richting[] = ["N", "NO", "O", "ZO", "Z", "ZW", "W", "NW"];
 /** De unieke bonus van een hemellichaam in laag 3. */
 export type Laagbonus = "aanschaf" | "bod" | "gridactie" | "invloedskaart" | "schip";
 const LAAGBONUS: Record<string, Laagbonus> = {
-  "+1 persoonlijke infrastructuuraankoop in stap 7 van deze statusfase": "aanschaf",
+  "Je mag deze statusfase 1 infrastructuurtegel kopen": "aanschaf",
   "volgende generatie één factiebod van 1 zonder hoofdactie": "bod",
   "volgende generatie één extra gridactie in ronde 1": "gridactie",
   "trek direct 1 extra invloedskaart (handlimiet 5 blijft)": "invloedskaart",
   "neem gratis 1 basisschip (2-1 of 1-2), dat de volgende generatie in de Dokring komt": "schip",
 };
+
+/** Geld en materialen die naar de pot gaan of eruit komen (§12). */
+export interface Potdeel {
+  geld: number;
+  materialen: number;
+}
+
+/** Eén bonus op een hemellichaam: baten, of een gratis technologiefiche van dit level. */
+export interface Hemelbonus {
+  tekst: string;
+  baten: Baat[];
+  fiche: number | null;
+}
 
 export interface Hemellichaam {
   id: string;
@@ -104,12 +120,15 @@ export interface Hemellichaam {
   laag: 1 | 2 | 3;
   soort: "hemellichaam" | "safe haven" | "non-kaart";
   naam: string;
-  links: Baat[];
-  /** Delen van de opbrengst die de motor nog niet kan uitvoeren. */
-  open: string[];
-  bonus: Laagbonus | null;
+  /** De bonussen links: bij aankomst of activeren kies je er één (§11). */
+  keuzes: Hemelbonus[];
+  /** De onderste balk; alleen in laag 3. */
+  balk: Laagbonus | null;
+  /** De VP bij je eerste inname. */
   vp: number;
-  potwaarde: number;
+  /** De VP voor de bezitter in elke volgende generatie. */
+  vpBezit: number;
+  potwaarde: Potdeel;
   /** Actieve hyperlanes als de kaart rechtop ligt. */
   lanes: Richting[];
   effecttekst: string;
@@ -143,6 +162,19 @@ export interface Invloedseffect {
   tekst: string;
 }
 
+/** Een onderdeel van het generatieschip; elk onderdeel is er één keer (§9). */
+export interface Schipdeel {
+  id: string;
+  naam: string;
+  spoor: Spoor;
+  niveau: number;
+  /** Wat het kost: geld of populatie. */
+  geld: number;
+  P: number;
+  vp: number;
+  sfeertekst: string;
+}
+
 export interface Inhoud {
   ontwikkelingskaarten: Map<string, Ontwikkelingskaart>;
   tegels: Map<string, Tegel>;
@@ -155,6 +187,7 @@ export interface Inhoud {
   hemellichamen: Map<string, Hemellichaam>;
   invloedskaarten: Map<string, Invloedskaart>;
   invloedseffecten: Map<string, Invloedseffect>;
+  generatieschip: Map<string, Schipdeel>;
 }
 
 export const BESTANDEN = [
@@ -168,6 +201,7 @@ export const BESTANDEN = [
   "hemellichamen.csv",
   "invloedskaarten.csv",
   "invloedseffecten.csv",
+  "generatieschip.csv",
 ] as const;
 
 export function leesVoorwaarde(tekst: string): Voorwaarde {
@@ -191,9 +225,7 @@ function lees(patroon: RegExp, tekst: string, waar: string): RegExpExecArray {
 function leesKaart(rij: Rij): Ontwikkelingskaart {
   const id = rij.id!;
   const prijs = lees(/^(\d+)(?: of (\d+) pop)?$/, rij.prijs!, id);
-  const afkoop = lees(/^(\d+) → (.+?)(?: \(.*\))?$/, rij.afkoop!, id);
-  const afkoopbonus = leesOpbrengst(afkoop[2]!);
-  if (!afkoopbonus) throw new Error(`Onleesbare afkoopbonus bij ${id}: "${rij.afkoop}"`);
+  const afkoop = lees(/^(\d+) → (.+)$/, rij.afkoop!, id);
   const kleur = ({ geeft: "groen", kost: "rood", bijzonder: "rood" } as const)[rij.verval_soort as "kost"];
   if (!kleur) throw new Error(`Onbekend verval bij ${id}: "${rij.verval_soort}"`);
   // Het effectveld en het tokenveld gelden samen; "—" betekent dat het veld leeg is.
@@ -211,7 +243,8 @@ function leesKaart(rij: Rij): Ontwikkelingskaart {
     opbrengst: effect && [...effect, ...tokens],
     tokens,
     afkoopprijs: Number(afkoop[1]),
-    afkoopbonus,
+    afkoopbonus: afkoop[2] === "niets" ? [] : leesOpbrengst(afkoop[2]!),
+    afkooptekst: afkoop[2]!,
     kleur,
     zoekt: rij.zoekt!,
     vervaltekst: rij.verval!,
@@ -219,17 +252,26 @@ function leesKaart(rij: Rij): Ontwikkelingskaart {
   };
 }
 
+/** Renn, Vashti en de Tinkerer leggen een werkplaats neer: gewone infrastructuur van level 1, buiten de plekken per level (§9, Bijlage C). */
+const WERKPLAATSEN = { koeriersdienst: "Koeriersdienst", "vashti-fabriek": "Vashti Fabriek", tinkerwerkplaats: "Tinkerwerkplaats" };
+export function werkplaatstegel(soort: keyof typeof WERKPLAATSEN): string {
+  return `WP-${soort}`;
+}
+const WERKPLAATSTEGELS = Object.entries(WERKPLAATSEN).map(([soort, naam]): Tegel => ({
+  id: werkplaatstegel(soort as keyof typeof WERKPLAATSEN), naam, level: 1, aanschafGeld: 0, aanschafMaterialen: 0, voorwaarde: {}, activering: null, gebruik: null, tokens: [],
+}));
+export const isWerkplaats = (tegel: string): boolean => WERKPLAATSTEGELS.some((t) => t.id === tegel);
+
 function leesTegel(rij: Rij): Tegel {
   const id = rij.id!;
   const level = Number(rij.level);
-  // P-tegels hebben in data/ geen aanschafprijs of koopvoorwaarde; daar geldt de tabel in §9.
-  const prijs = lees(/^(\d+) geld \+ (\d+) mat\.$/, rij.aanschaf || `${level * 2} geld + ${level} mat.`, id);
-  const drempel = [1, 3, 6, 9][level - 1]!;
+  const prijs = lees(/^(\d+) geld \+ (\d+) mat\.$/, rij.aanschaf!, id);
   const activering = rij.activeringsprijs ? lees(/^(\d+) (P|geld|invloed)$/, rij.activeringsprijs, id) : null;
-  const voorwaarde = leesVoorwaarde(rij.koopvoorwaarde || `T ≥ ${drempel}`);
+  const voorwaarde = leesVoorwaarde(rij.koopvoorwaarde!);
   const tokens = rij.ontw_token
     ? rij.ontw_token.split(" + ").map((deel): Baat => {
-        const [, aantal, naam] = lees(/^(\d+) (Tech|Deep Space|Invloed|Geld)$/, deel, id);
+        const [, aantal, naam] = lees(/^(\d+) (Tech|Deep Space|Invloed|Geld|Tech, Deep Space of Geld naar keuze)$/, deel, id);
+        if (naam!.endsWith("naar keuze")) return { soort: "keuzetoken", uit: ["T", "D", "G"], aantal: Number(aantal) };
         const spoor = ({ Tech: "T", "Deep Space": "D", Invloed: "I", Geld: "G" } as const)[naam as "Tech"];
         return { soort: "token", spoor, aantal: Number(aantal) };
       })
@@ -249,16 +291,12 @@ function leesTegel(rij: Rij): Tegel {
 }
 
 function leesEvent(rij: Rij): Event {
-  const effecttekst = rij.effect!;
-  const plaatser = /^De speler die deze kaart heeft geplaatst, ontvangt (.+) van de bank\.$/.exec(effecttekst)
-    ?? /^De speler die deze kaart heeft geplaatst, ontvangt (.+)\.$/.exec(effecttekst);
   return {
     id: rij.id!,
     deck: rij.deck!,
     naam: rij.naam!,
-    waarde: Number(rij.waarde),
-    effecttekst,
-    plaatser: plaatser ? leesOpbrengst(plaatser[1]!) : null,
+    waarde: { geld: Number(rij.waarde), materialen: Number(rij.materialen) },
+    effecttekst: rij.effect!,
   };
 }
 
@@ -274,12 +312,15 @@ const BORDEFFECT: Record<string, Bordeffect> = {
 /** Versnellers en resultaten die niet als opbrengst te lezen zijn, letterlijk uit `data/`. */
 const VERSNELLERSTAP: Record<string, Versnellerstap> = {
   "koop direct een infrastructuurtegel volgens de gewone regels": "bouwploeg",
-  "leg een marker op een Safe Haven; komt daar deze generatie een vloot van een ander aan, dan krijg jij 2 geld van de bank": "havenrechten",
-  "één van je vloten heeft deze generatie +1 snelheid": "loodsen",
-  "+1 invloedontwikkelingstoken en +1 stemkracht bij de eerstvolgende wetstemming": "agendazetter",
+  "plaats 1 schip 2-3 in de Dokring of op een Safe Haven; krijg deze beurt 1 extra gridactie": "havenrechten",
+  "bekijk 2 gridkaarten van een laag die je kunt bereiken en houd ze in je hand; speel ze als je ontdekt; krijg deze beurt 1 extra gridactie": "loodsen",
+  "laat opnieuw stemmen over een geldende wet, met 3 stemkracht extra voor jou": "agendazetter",
   "win deze generatie alle gelijke standen bij de factieresolutie": "achterkamer",
-  "reserveer 1 kaart van plek 4 t/m 9 van de ontwikkelingslijn; alleen jij mag deze kopen tot einde generatie, met 2 geld korting": "reserveer",
-  "bekijk de bovenste 3 kaarten van de ontwikkelingsstapel en leg ze terug in zelfgekozen volgorde": "talentscout",
+  "koop direct 1 kaart van de ontwikkelingslijn, met 4 geld korting": "headhunter",
+  "bekijk de bovenste 3 kaarten van de ontwikkelingsstapel; je mag er direct 1 kopen, met 2 geld korting": "talentscout",
+  "neem 1 enginekaart van level 1": "enginekaart",
+  "neem 1 upgrade van level 1": "upgrade",
+  "gebruik direct een vrije P-tegel, zonder P te betalen": "leerwerkplaats",
 };
 const MISSIERESULTAAT: Record<string, "missie-tegel" | "missie-haven"> = {
   "De eerste bijdrager legt een P-tegel naar keuze op het bord, van hooguit level 3 en niet hoger dan de generatie. Geen tokens.": "missie-tegel",
@@ -290,12 +331,12 @@ function leesMissie(rij: Rij, chassis: Map<string, Rij>): Missie {
   const id = rij.id!;
   const basis = chassis.get(rij.chassis!);
   if (!basis) throw new Error(`Onbekend chassis bij ${id}: "${rij.chassis}"`);
-  const posities = lees(/^([\d; ]+)(?: \(elke volgende positie \d+\))?$/, basis.vp_per_positie!, basis.id!);
+  const posities = (tekst: string) => lees(/^([\d; ]+)(?: \(elke volgende positie \d+\))?$/, tekst, basis.id!)[1]!.split(";").map(Number);
   return {
     id,
     naam: rij.naam!,
-    vpPerPositie: posities[1]!.split(";").map((v) => Number(v)),
-    prijsPerVp: Number(lees(/^(\d+) geld$/, basis.prijs_per_vp!, basis.id!)[1]),
+    vpPerPositie: posities(basis.vp_per_positie!),
+    prijsPerPositie: posities(basis.prijs_per_positie!),
     legitimiteit: Number(basis.legitimiteit_per_bijdrage),
     versnellers: [rij.versneller_1!, rij.versneller_2!].map((tekst) => {
       const [, naam, prijs, effect] = lees(/^(.+?) — (\d+) geld: (.+)$/, tekst, id);
@@ -307,17 +348,28 @@ function leesMissie(rij: Rij, chassis: Map<string, Rij>): Missie {
   };
 }
 
+function leesPotwaarde(tekst: string, id: string): Potdeel {
+  if (tekst === "—") return { geld: 0, materialen: 0 };
+  const [, aantal, soort] = lees(/^(\d+) (geld|materiaal|materialen)$/, tekst, id);
+  return soort === "geld" ? { geld: Number(aantal), materialen: 0 } : { geld: 0, materialen: Number(aantal) };
+}
+
+function leesHemelbonus(tekst: string, id: string): Hemelbonus {
+  const fiche = /^1 L(\d)-technologiefiche naar keuze uit de voorraad$/.exec(tekst);
+  const baten = fiche ? [] : leesOpbrengst(tekst);
+  if (!baten) throw new Error(`Onleesbare bonus bij ${id}: "${tekst}"`);
+  return { tekst, baten, fiche: fiche && Number(fiche[1]) };
+}
+
 function leesHemellichaam(rij: Rij): Hemellichaam {
   const id = rij.id!;
   const laag = ({ Dokring: 1, "Laag 2": 2, "Laag 3": 3 } as const)[rij.deck as "Dokring"];
   const wet = rij.soort === "wetkaart-extra";
   const soort = wet ? "non-kaart" : (rij.soort as Hemellichaam["soort"]);
   if (!laag || !["hemellichaam", "safe haven", "non-kaart"].includes(soort)) throw new Error(`Onbekend deck of soort bij ${id}`);
-  const [links, bonustekst] = rij.links!.split("; bonus: ");
-  const bonus = bonustekst ? LAAGBONUS[bonustekst] : null;
-  if (bonus === undefined) throw new Error(`Onleesbare bonus bij ${id}: "${bonustekst}"`);
-  // Wie een hemellichaam claimt, kiest daar niet voor per deel: wat leesbaar is krijgt hij, de rest blijft open.
-  const delen = links === "" ? [] : links!.split(" + ").map((tekst) => ({ tekst, baat: leesBaat(tekst) }));
+  const [links, balktekst] = rij.links!.split("; bonus: ");
+  const balk = balktekst ? LAAGBONUS[balktekst] : null;
+  if (balk === undefined) throw new Error(`Onleesbare onderste balk bij ${id}: "${balktekst}"`);
   const lanes = rij.hyperlanes_open === "Alle 8" ? RICHTINGEN : rij.hyperlanes_open!.split(", ").filter(Boolean);
   if (!lanes.every((r) => RICHTINGEN.includes(r as Richting))) throw new Error(`Onleesbare hyperlanes bij ${id}`);
   return {
@@ -325,12 +377,12 @@ function leesHemellichaam(rij: Rij): Hemellichaam {
     laag,
     soort,
     naam: rij.naam!,
-    links: delen.flatMap(({ baat }) => baat ?? []),
-    open: delen.filter(({ baat }) => !baat).map(({ tekst }) => tekst),
-    bonus,
+    keuzes: links === "" ? [] : links!.split(" / ").map((tekst) => leesHemelbonus(tekst, id)),
+    balk,
     ruil: rij.ruil ?? "",
     vp: Number(rij.vp),
-    potwaarde: rij.rechts === "—" ? 0 : Number(lees(/^(\d+) geld$/, rij.rechts!, id)[1]),
+    vpBezit: Number(rij.vp_bezit),
+    potwaarde: leesPotwaarde(rij.rechts!, id),
     lanes: lanes as Richting[],
     effecttekst: rij.effect!,
     wet,
@@ -370,12 +422,12 @@ export function laadInhoud(bestanden: Record<string, string>): Inhoud {
   const chassis = new Map(rijen("missiechassis.csv").map((r) => [r.id!, r]));
   return {
     ontwikkelingskaarten: opId(kaarten),
-    tegels: opId(rijen("infrastructuur.csv").map(leesTegel)),
+    tegels: opId([...rijen("infrastructuur.csv").map(leesTegel), ...WERKPLAATSTEGELS]),
     techniek: opId([
       ...rijen("infrastructuur.csv").flatMap((r) => [
-        ...leesTechniek(r.upgrade!, "upgrade", r.id!, Number(r.level)),
-        ...leesTechniek(r.technologiefiche!, "fiche", r.id!, Number(r.level)),
-        ...leesTechniek(r.enginekaart!, "engine", r.id!, Number(r.level)),
+        ...leesTechniek(r.upgrade!, "upgrade", r.id!, Number(r.level), leesVoorwaarde(r.koopvoorwaarde!)),
+        ...leesTechniek(r.technologiefiche!, "fiche", r.id!, Number(r.level), leesVoorwaarde(r.koopvoorwaarde!)),
+        ...leesTechniek(r.enginekaart!, "engine", r.id!, Number(r.level), leesVoorwaarde(r.koopvoorwaarde!)),
       ]),
       ...LOSSE_FICHES,
     ]),
@@ -392,5 +444,15 @@ export function laadInhoud(bestanden: Record<string, string>): Inhoud {
     hemellichamen: opId(rijen("hemellichamen.csv").map(leesHemellichaam)),
     invloedskaarten: opId(rijen("invloedskaarten.csv").map(leesInvloedskaart)),
     invloedseffecten: opId(rijen("invloedseffecten.csv").map(leesInvloedseffect)),
+    generatieschip: opId(rijen("generatieschip.csv").map((r) => ({
+      id: r.id!,
+      naam: r.naam!,
+      spoor: r.spoor as Spoor,
+      niveau: Number(r.spoorniveau),
+      geld: Number(r.geld),
+      P: Number(r.populatie),
+      vp: Number(r.vp),
+      sfeertekst: r.sfeertekst!,
+    }))),
   };
 }

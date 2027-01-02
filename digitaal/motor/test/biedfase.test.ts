@@ -15,7 +15,7 @@ const legLijn = (staat: Staat, plek: number, id: string) => {
   staat.lijn[plek - 1] = id;
 };
 
-test("§5 opzet: startmiddelen, startbonus van het familiebord, lijn van 9 en 5 events", () => {
+test("§5 opzet: startmiddelen, startbonus van het familiebord, lijn van 6 en 5 events", () => {
   const s = begin([ORSINI, HALDEN, LINDQVIST, SARRA]);
   assert.equal(s.families[ORSINI]!.geld, 22);
   assert.equal(s.families[HALDEN]!.materialen, 4);
@@ -23,7 +23,7 @@ test("§5 opzet: startmiddelen, startbonus van het familiebord, lijn van 9 en 5 
   assert.deepEqual([s.families[SARRA]!.invloed, motor.nieuwSpel({ zaad: "sarra", families: [ORSINI, HALDEN, SARRA] }).staat.families[SARRA]!.invloedskaarten.length], [1, 1]);
   assert.deepEqual(s.families[HALDEN]!.sporen, { G: 0, T: 1, D: 1, I: 0 });
   assert.deepEqual([s.families[HALDEN]!.P, s.families[HALDEN]!.vasteP, s.pot], [2, 2, 0]);
-  assert.equal(s.lijn.length, 9);
+  assert.equal(s.lijn.length, 6);
   assert.equal(s.tijdlijn.length, 5);
   assert.ok(s.tijdlijn.every((e) => e.kaart.startsWith("EV1-")));
   assert.deepEqual([...s.tegels].map((t) => t.id).sort(), ["IN-engineering-bay-l1", "IN-pompstation-l1", "IN-scheepswerf-l1"]);
@@ -79,39 +79,63 @@ test("§6: het bedrag van een bod is openbaar, de factie niet", () => {
   assert.ok(!openbaar.some((g) => /denktank/i.test(JSON.stringify(g))));
 });
 
+test("§9 generatieschip: een onderdeel bouwen is een hoofdactie, per spoor één per familie en elk onderdeel één keer", () => {
+  const rijk = (P = 2) => {
+    const s = begin();
+    for (const id of [ORSINI, HALDEN]) Object.assign(s.families[id]!, { geld: 40, P, sporen: { G: 6, T: 5, D: 8, I: 8 } });
+    return s;
+  };
+  const mag = (s: ReturnType<typeof begin>) => motor.zetten(s).flatMap(({ zet, reden }) => (zet.soort === "schipdeel" && !reden ? [zet.deel] : []));
+  const bouw = (s: ReturnType<typeof begin>, speler: string, deel: string) => doe(s, { soort: "schipdeel", speler, deel });
+  let s = rijk();
+  assert.deepEqual(mag(s), ["GS-motor", "GS-roboticsbay", "GS-terraformingkamer", "GS-brug", "GS-generatieraad"], "3 VP vraagt spoor 8, 2 VP spoor 6");
+  assert.deepEqual(mag(rijk(0)), ["GS-roboticsbay", "GS-terraformingkamer", "GS-generatieraad"], "zonder populatie alleen de onderdelen voor geld");
+  s = bouw(s, ORSINI, "GS-motor");
+  const { vp, P, geld } = s.families[ORSINI]!;
+  assert.deepEqual([vp, P, geld], [3, 1, 40], "3 VP kost alleen 1 P");
+  assert.throws(() => bouw(s, ORSINI, "GS-brug"), /hoofdactie/);
+  s = volgendeBeurt(s);
+  assert.throws(() => bouw(s, HALDEN, "GS-motor"), /al gebouwd/);
+  s = bouw(s, HALDEN, "GS-roboticsbay");
+  assert.deepEqual([s.families[HALDEN]!.vp, s.families[HALDEN]!.P, s.families[HALDEN]!.geld], [2, 2, 32], "2 VP kost alleen 8 geld");
+  assert.deepEqual(s.generatieschip, [{ deel: "GS-motor", familie: ORSINI }, { deel: "GS-roboticsbay", familie: HALDEN }]);
+  while (s.ronde === 1) s = volgendeBeurt(s);
+  assert.deepEqual(mag(s), ["GS-terraformingkamer", "GS-brug", "GS-generatieraad"], "Orsini heeft op Deep Space al een onderdeel");
+});
+
 test("zicht: geen zaad, toeval of volgorde van stapels", () => {
   const zicht = motor.zicht(begin(), HALDEN) as unknown as Record<string, unknown>;
   for (const veld of ["zaad", "toeval", "stappen"]) assert.ok(!(veld in zicht), veld);
-  assert.equal(zicht.ontwikkelstapel, 47);
-  assert.deepEqual(zicht.eventdecks, { "Fase I": 7, "Fase II": 12, "Fase III": 10, Corporatie: 4 });
+  assert.equal(zicht.ontwikkelstapel, 50);
+  assert.deepEqual(zicht.eventdecks, { Gebeurtenissen: 29, Corporatie: 4 });
   assert.equal(zicht.missiestapel, 7);
 });
 
 test("§14 kopen: prijs naar de bank, tokens tellen direct, de lijn schuift door", () => {
   const s = begin();
-  legLijn(s, 5, "OK-propagandist-ilva");
-  const ernaast = s.lijn[3];
+  legLijn(s, 2, "OK-propagandist-ilva");
+  const ernaast = s.lijn[0];
   const na = doe(s, { soort: "koop-kaart", speler: ORSINI, kaart: "OK-propagandist-ilva", betaal: "geld" });
   const f = na.families[ORSINI]!;
   assert.deepEqual([f.geld, f.legitimiteit, f.invloed, na.pot], [17, 1, 1, 0]);
   assert.deepEqual(f.kaarten, ["OK-propagandist-ilva"]);
-  assert.equal(na.lijn.length, 9);
-  assert.equal(na.lijn[4], ernaast);
-  assert.deepEqual(na.lijn.slice(5), s.lijn.slice(5));
+  assert.equal(na.lijn.length, 6);
+  assert.equal(na.lijn[1], ernaast);
+  assert.deepEqual(na.lijn.slice(2), s.lijn.slice(2));
 });
 
-test("§14: plek 1 t/m 3 alleen bekijken, plek 8 en 9 kosten 1 geld minder", () => {
+test("§14: alle 6 kaarten zijn te koop, plek 4 t/m 6 kosten 1 geld minder", () => {
   const s = begin();
-  legLijn(s, 3, "OK-propagandist-ilva");
-  assert.match(redenVan(s, { soort: "koop-kaart", kaart: "OK-propagandist-ilva" })!, /plek 1 t\/m 3/);
-  assert.match(redenVan(s, { soort: "koop-af", kaart: "OK-propagandist-ilva" })!, /plek 1 t\/m 3/);
-  legLijn(s, 8, "OK-propagandist-ilva");
-  assert.equal(doe(s, { soort: "koop-kaart", speler: ORSINI, kaart: "OK-propagandist-ilva", betaal: "geld" }).families[ORSINI]!.geld, 18);
+  for (const [plek, over] of [[1, 17], [3, 17], [4, 18], [6, 18]] as const) {
+    legLijn(s, plek, "OK-propagandist-ilva");
+    assert.equal(doe(s, { soort: "koop-kaart", speler: ORSINI, kaart: "OK-propagandist-ilva", betaal: "geld" }).families[ORSINI]!.geld, over, `plek ${plek}`);
+  }
+  assert.equal(redenVan(s, { soort: "koop-af", kaart: s.lijn[0]! }), null);
 });
 
 test("§14: een voorwaarde blokkeert kopen, maar niet afkopen", () => {
   const s = begin();
-  legLijn(s, 6, "OK-investeerder-solari");
+  legLijn(s, 3, "OK-investeerder-solari");
   assert.match(redenVan(s, { soort: "koop-kaart", kaart: "OK-investeerder-solari" })!, /T ≥ 3/);
   const na = doe(s, { soort: "koop-af", speler: ORSINI, kaart: "OK-investeerder-solari" });
   assert.deepEqual([na.families[ORSINI]!.geld, na.pot], [22 - 5, 2]);
@@ -120,14 +144,22 @@ test("§14: een voorwaarde blokkeert kopen, maar niet afkopen", () => {
 
 test("een kaart waarvan de motor het effect niet kent, is niet te koop maar wel af te kopen", () => {
   const s = begin();
-  legLijn(s, 6, "OK-magistraat-corwin");
-  assert.match(redenVan(s, { soort: "koop-kaart", kaart: "OK-magistraat-corwin" })!, /effect/);
-  assert.equal(redenVan(s, { soort: "koop-af", kaart: "OK-magistraat-corwin" }), null);
+  legLijn(s, 3, "OK-propagandist-ilva");
+  const kaart = inhoud.ontwikkelingskaarten.get("OK-propagandist-ilva")!;
+  const echt = { ...kaart };
+  try {
+    // Alsof deze tekst in data/ is veranderd.
+    Object.assign(kaart, { effecttekst: "Iets nieuws.", opbrengst: null });
+    assert.match(redenVan(s, { soort: "koop-kaart", kaart: kaart.id })!, /effect/);
+    assert.equal(redenVan(s, { soort: "koop-af", kaart: kaart.id }), null);
+  } finally {
+    Object.assign(kaart, echt);
+  }
 });
 
 test("§4: tokens naar keuze worden één voor één gevraagd, tot het maximum van een spoor", () => {
   const s = begin();
-  legLijn(s, 6, "OK-dr-yuen");
+  legLijn(s, 3, "OK-dr-yuen");
   s.families[ORSINI]!.sporen.T = 9;
   let na = doe(s, { soort: "koop-kaart", speler: ORSINI, kaart: "OK-dr-yuen", betaal: "geld" });
   assert.equal(na.vraag!.speler, ORSINI);
@@ -139,13 +171,13 @@ test("§4: tokens naar keuze worden één voor één gevraagd, tot het maximum v
   assert.equal(na.beurt!.speler, ORSINI);
 });
 
-test("§8 links: 12, 8 en 4 geld voor 3, 2 en 1 VP, 2 geld per vakje naar de pot, alles op de barometer, 1 legitimiteit", () => {
+test("§8 links: 7, 4 en 2 geld voor 4, 2 en 1 VP, 2 geld per vakje naar de pot, alles op de barometer, 1 legitimiteit", () => {
   let s = begin();
   s = doe(s, { soort: "missie-links", speler: ORSINI });
-  assert.deepEqual([s.families[ORSINI]!.geld, s.pot, s.missie.barometer, s.families[ORSINI]!.legitimiteit], [10, 2, 12, 1]);
+  assert.deepEqual([s.families[ORSINI]!.geld, s.pot, s.missie.barometer, s.families[ORSINI]!.legitimiteit], [15, 2, 7, 1]);
   s = doe(pas(s).staat, { soort: "missie-links", speler: HALDEN });
   s = doe(pas(s).staat, { soort: "missie-links", speler: LINDQVIST });
-  assert.deepEqual([s.families[HALDEN]!.geld, s.families[LINDQVIST]!.geld, s.pot, s.missie.barometer], [10, 14, 6, 24]);
+  assert.deepEqual([s.families[HALDEN]!.geld, s.families[LINDQVIST]!.geld, s.pot, s.missie.barometer], [14, 16, 6, 13]);
   assert.equal(s.families[ORSINI]!.vp, 0);
   assert.match(redenVan(pas(s).staat, { soort: "missie-links" })!, /vakjes/);
 });
@@ -158,10 +190,10 @@ test("§8 rechts: van een versneller gaat 2 geld naar de pot en alles op de baro
   assert.deepEqual([f.geld, f.materialen, f.legitimiteit, na.pot, na.missie.barometer], [18, 5, 0, 2, 4]);
 });
 
-test("§9 Publieke Werken: 1 P voor 1 VP, 3 materialen en 3 minder onderhoud", () => {
+test("§9 Publieke Werken: 1 P voor 1 VP, 1 materiaal en 3 minder onderhoud", () => {
   const na = doe(begin(), { soort: "publieke-werken", speler: ORSINI });
   const f = na.families[ORSINI]!;
-  assert.deepEqual([f.P, f.vasteP, f.vp, f.materialen, na.onderhoudsverlaging], [1, 2, 1, 5, 3]);
+  assert.deepEqual([f.P, f.vasteP, f.vp, f.materialen, na.onderhoudsverlaging], [1, 2, 1, 3, 3]);
 });
 
 test("§12 ruilen: koersen, hooguit 3 conversies en 1 ruilactie per biedfase", () => {
@@ -175,6 +207,18 @@ test("§12 ruilen: koersen, hooguit 3 conversies en 1 ruilactie per biedfase", (
   assert.match(redenVan(s, { soort: "ruil" })!, /één keer per biedfase/);
   assert.throws(() => doe(begin(), { soort: "ruil", speler: ORSINI, conversies: Array(4).fill("materiaal-kopen") }), /3/);
   assert.throws(() => doe(begin(), { soort: "ruil", speler: ORSINI, conversies: [] }), /1 tot en met 3/);
+});
+
+test("§12 ruilen: is de pot bijna leeg, dan krijg je wat er nog in zit en betaal je de volle prijs", () => {
+  const s = begin();
+  s.pot = 3;
+  Object.assign(s.families[ORSINI]!, { geld: 10, materialen: 3 });
+  const na = doe(s, { soort: "ruil", speler: ORSINI, conversies: ["materiaal-verkopen", "materiaal-verkopen", "materiaal-verkopen"] });
+  assert.deepEqual([na.families[ORSINI]!.geld, na.families[ORSINI]!.materialen, na.pot], [13, 0, 0]);
+  s.pot = 0;
+  assert.throws(() => doe(s, { soort: "ruil", speler: ORSINI, conversies: ["materiaal-verkopen"] }), /De pot is leeg/);
+  const samen = doe(s, { soort: "ruil", speler: ORSINI, conversies: ["materiaal-verkopen", "materiaal-kopen"] });
+  assert.deepEqual([samen.families[ORSINI]!.geld, samen.pot], [9, 1], "eerst wat je aan de pot betaalt");
 });
 
 test("§13 herstellen: level + 2 aan de pot, geen hoofdactie", () => {
@@ -197,27 +241,35 @@ const rondeUit = (s: Staat) => {
   return s;
 };
 
-test("§5 einde ronde: eventwaarde naar de pot, kaart op plek 9 valt, lijn weer 9", () => {
+test("§5 einde ronde: eventwaarde naar de pot, kaart op plek 6 valt, lijn weer 6", () => {
   const s = begin();
   s.tijdlijn[0]!.kaart = "EV1-04";
-  legLijn(s, 9, "OK-investeerder-solari"); // G achteraan, krijgt 3 geld
+  legLijn(s, 6, "OK-investeerder-solari"); // G achteraan, krijgt 3 geld
   s.families[ORSINI]!.sporen.G = 1;
   s.families[HALDEN]!.sporen.G = 1;
+  s.families[LINDQVIST]!.invloed = 9; // Sarra staat even laag
   const na = rondeUit(s);
   assert.equal(na.pot, 4);
   assert.equal(na.tijdlijn.length, 4);
-  assert.deepEqual(na.lijn.slice(1), s.lijn.slice(0, 8));
+  assert.deepEqual(na.lijn.slice(1), s.lijn.slice(0, 5));
   assert.equal(na.families[LINDQVIST]!.geld, 18 + 3);
   assert.deepEqual(na.families[LINDQVIST]!.bezoek.map((b) => b.kaart), ["OK-investeerder-solari"]);
 });
 
-test("§14 verval: vooraan op het spoor, bij gelijke stand de eerste in de beurtvolgorde; geven wat je hebt", () => {
+test("§14 verval: vooraan op het spoor, bij gelijke stand de meeste invloed en dan de beurtvolgorde; geven wat je hebt", () => {
   const s = begin();
-  legLijn(s, 9, "OK-marktspeculant"); // G vooraan, verlies 3 geld
+  legLijn(s, 6, "OK-marktspeculant"); // G vooraan, verlies 3 geld
   s.families[HALDEN]!.sporen.G = 2;
   s.families[SARRA]!.sporen.G = 2;
-  s.families[HALDEN]!.geld = 1;
-  assert.equal(rondeUit(s).families[HALDEN]!.geld, 0);
+  s.families[HALDEN]!.geld = s.families[SARRA]!.geld = 1;
+  const raakt = (halden: number, sarra: number) => {
+    Object.assign(s.families[HALDEN]!, { invloed: halden });
+    Object.assign(s.families[SARRA]!, { invloed: sarra });
+    s.families[HALDEN]!.sporen.I = s.families[SARRA]!.sporen.I = 0;
+    const na = rondeUit(s);
+    return [HALDEN, SARRA].filter((id) => na.families[id]!.geld === 0);
+  };
+  assert.deepEqual([raakt(2, 3), raakt(3, 2), raakt(2, 2)], [[SARRA], [HALDEN], [HALDEN]]);
 });
 
 test("§14 Onyx haalt de laatste Politicus of Magnaat van de lijn, zonder verval", () => {
@@ -228,11 +280,11 @@ test("§14 Onyx haalt de laatste Politicus of Magnaat van de lijn, zonder verval
       legLijn(s, i + 1, ander);
     }
   }
-  legLijn(s, 9, "OK-premiejager-onyx");
-  legLijn(s, 2, "OK-marktspeculant");
-  legLijn(s, 6, "OK-propagandist-ilva");
+  legLijn(s, 6, "OK-premiejager-onyx");
+  legLijn(s, 1, "OK-marktspeculant");
+  legLijn(s, 3, "OK-propagandist-ilva");
   const na = rondeUit(s);
-  assert.equal(na.lijn.length, 9);
+  assert.equal(na.lijn.length, 6);
   assert.ok(na.lijn.includes("OK-marktspeculant"));
   assert.ok(!na.lijn.includes("OK-propagandist-ilva"));
   assert.ok(na.aflegstapel.includes("OK-propagandist-ilva"));
@@ -240,9 +292,10 @@ test("§14 Onyx haalt de laatste Politicus of Magnaat van de lijn, zonder verval
 
 test("§14 logé: betaalt vanaf het einde van de volgende ronde, wegsturen kost een hoofdactie", () => {
   let s = begin();
-  legLijn(s, 9, "OK-raadsdelegatie"); // G vooraan
-  legLijn(s, 8, "OK-de-tinkerer");
-  legLijn(s, 7, "OK-smokkelaarsloods");
+  legLijn(s, 6, "OK-raadsdelegatie"); // G vooraan
+  s.families[ORSINI]!.invloed = 9; // iedereen staat gelijk
+  legLijn(s, 5, "OK-de-tinkerer");
+  legLijn(s, 4, "OK-smokkelaarsloods");
   s = rondeUit(s);
   assert.equal(s.families[ORSINI]!.geld, 22);
   s = rondeUit(s);
@@ -259,12 +312,12 @@ test("§7 Corporatiekaart: direct achter het actieve event, 1 VP, effect voor de
   let na = doe(s, { soort: "corporatiekaart", speler: ORSINI });
   assert.deepEqual([na.families[ORSINI]!.vp, na.tijdlijn[1]!.kaart, na.tijdlijn.length], [1, "EC-04", 6]);
   assert.deepEqual(na.families[ORSINI]!.acties, []);
-  na.lijn[8] = na.lijn[7] = "OK-smokkelaarsloods";
+  na.lijn[5] = na.lijn[4] = "OK-smokkelaarsloods";
   na = rondeUit(na);
-  const pot = na.pot;
+  na.pot = 6;
   na = rondeUit(na);
-  assert.equal(na.pot, pot + 3);
-  assert.equal(na.families[ORSINI]!.geld, 25);
+  assert.equal(na.pot, 2);
+  assert.equal(na.families[ORSINI]!.geld, 26);
   assert.equal(na.eventdecks.Corporatie!.at(-1), "EC-04");
 });
 
@@ -281,23 +334,23 @@ function bouwploeg(aanbod = ["IN-datacentrum-l1", "IN-sensorpost-l1", "IN-wapend
 }
 const BOUWPLOEG = { soort: "missie-rechts", speler: ORSINI, versneller: 0 } as const;
 
-test("Bijlage B Bouwploeg: koop direct een tegel volgens de gewone regels; hij telt mee voor je 2 tegels", () => {
+test("Bijlage B Bouwploeg: koop direct een tegel volgens de gewone regels; hij telt niet mee voor je 2 tegels", () => {
   const s = bouwploeg();
   let na = doe(s, BOUWPLOEG);
   assert.deepEqual([na.vraag!.speler, na.vraag!.opties, na.pot, na.missie.barometer], [ORSINI, ["IN-datacentrum-l1", "IN-sensorpost-l1"], 2, 3]);
   na = doe(na, { soort: "antwoord", speler: ORSINI, keuze: "IN-datacentrum-l1" });
   const [voor, f] = [s.families[ORSINI]!, na.families[ORSINI]!];
-  assert.deepEqual([f.geld, f.materialen, f.extraAanschaf], [voor.geld - 3 - 2, voor.materialen - 1, -1]);
+  assert.deepEqual([f.geld, f.materialen, f.extraAanschaf], [voor.geld - 3 - 2, voor.materialen - 1, 0]);
   assert.deepEqual(na.tegels.at(-1), { id: "IN-datacentrum-l1", actief: true, nieuw: true, koper: ORSINI });
   assert.deepEqual(na.aanbod, ["IN-sensorpost-l1", "IN-wapendepot-l2"]);
 });
 
-test("Bijlage B Bouwploeg: niet zonder tegel die je na de 3 geld kunt betalen, en niet na 2 tegels", () => {
+test("Bijlage B Bouwploeg: niet zonder tegel die je na de 3 geld kunt betalen, maar wel na 2 tegels", () => {
   assert.match(redenVan(bouwploeg(["IN-wapendepot-l2"]), BOUWPLOEG)!, /tegel/);
   const arm = bouwploeg();
   arm.families[ORSINI]!.geld = 4;
   assert.match(redenVan(arm, BOUWPLOEG)!, /tegel/);
   const klaar = bouwploeg();
   klaar.families[ORSINI]!.extraAanschaf = -2;
-  assert.match(redenVan(klaar, BOUWPLOEG)!, /2 tegels/);
+  assert.equal(redenVan(klaar, BOUWPLOEG), null);
 });

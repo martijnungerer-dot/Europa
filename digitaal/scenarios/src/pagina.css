@@ -1,9 +1,8 @@
 /* Alleen het paneel naast het bord; het bord houdt zijn eigen stijl. */
 #root { min-width: 0; min-height: 0; }
 .pagina { display: grid; grid-template-columns: 372px minmax(0, 1fr); height: 100%; min-height: 0; }
-.bordvak { position: relative; min-width: 0; min-height: 0; overflow: auto hidden; }
-/* transform: vensters met een vaste plek blijven binnen het bord. */
-.bord { position: relative; display: flex; flex-direction: column; box-sizing: border-box; transform: translateZ(0); }
+.bordvak { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.bord { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: #04070c; }
 .klap { position: absolute; z-index: 5; left: 50%; top: 0; transform: translateX(-50%); padding: 5px 16px; border: 1px solid var(--koper-rand); border-top: 0; border-radius: 0 0 10px 10px; background: #0a131b; color: var(--koper-licht); font: inherit; font-size: 14px; cursor: pointer; }
 .pagina.dicht { grid-template-columns: minmax(0, 1fr); }
 .dicht .uitleg { display: none; }
@@ -51,5 +50,5 @@
 @media (max-width: 900px) {
   .pagina { grid-template-columns: minmax(0, 1fr); height: auto; }
   .verhaal { overflow: visible; }
-  .bordvak { height: 760px; overflow: auto; }
+  .bordvak { height: 620px; }
 }

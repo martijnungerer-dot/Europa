@@ -13,6 +13,7 @@ function tafel(T: number, D: number, ...tegels: string[]): Staat {
   for (const id of tegels) if (!s.tegels.some((t) => t.id === id)) s.tegels.push({ id, actief: true });
   for (const x of Object.values(s.families)) Object.assign(x, { geld: 100, materialen: 20, P: 5 });
   sporen(s, ORSINI, T, D);
+  s.families[ORSINI]!.sporen.G = 2;
   return s;
 }
 const gebruik = (tegel: string, speler: string = ORSINI): Zet => ({ soort: "p-tegel", speler, tegel });
@@ -22,25 +23,18 @@ const opBord = (s: Staat, id: string) => s.tegels.find((t) => t.id === id)!;
 const hemel = (laag: 2 | 3) => [...inhoud.hemellichamen.values()].filter((h) => h.laag === laag && h.soort === "hemellichaam").map((h) => h.id);
 const haven = [...inhoud.hemellichamen.values()].find((h) => h.laag === 2 && h.soort === "safe haven")!.id;
 
-test("Academie: 6 geld en een hoofdactie; één spoor terug, andere sporen samen 3 vooruit, hooguit 2 per spoor", () => {
+test("Academie: 6 geld en een hoofdactie; 1 stap op T, D en G, nooit op I", () => {
   let s = tafel(5, 2, ACADEMIE);
   assert.match(reden(s, gebruik(ACADEMIE))!, /T ≥ 6/);
   f(s).sporen.T = 6;
   f(s).geld = 5;
   assert.match(reden(s, gebruik(ACADEMIE))!, /6 geld/);
   f(s).geld = 20;
+  const [G, I] = [f(s).sporen.G + 1, f(s).sporen.I];
   s = doe(s, gebruik(ACADEMIE));
   assert.deepEqual([f(s).geld, f(s).P, s.beurt!.hoofdacties], [14, 5, 0]);
-  assert.deepEqual(s.vraag!.opties, (["G", "T", "D"] as const).filter((x) => f(s).sporen[x] > 0), "een spoor op 0 kan niet terug");
-  const G = f(s).sporen.G;
-  s = antwoord(s, "T");
-  assert.deepEqual(s.vraag!.opties, ["G", "D", "I"], "niet het spoor dat terugging");
-  s = antwoord(antwoord(s, "G"), "G");
-  assert.deepEqual(s.vraag!.opties, ["D", "I"], "hooguit 2 per spoor");
-  s = antwoord(s, "I");
-  assert.deepEqual([f(s).sporen, s.vraag], [{ G: G + 2, T: 5, D: 2, I: 1 }, null]);
+  assert.deepEqual([f(s).sporen, s.vraag], [{ G, T: 7, D: 3, I }, null], "er valt niets te kiezen");
   s.beurt!.hoofdacties = 1;
-  f(s).sporen.T = 6;
   assert.match(reden(s, gebruik(ACADEMIE))!, /deze biedfase/);
 });
 
@@ -49,7 +43,7 @@ test("Academie via het Pompstation: het geld is gratis, zonder P voor de Academi
   s = antwoord(doe(s, gebruik(POMP)), ACADEMIE);
   assert.doesNotMatch(s.vraag!.tekst, /1 P/);
   s = antwoord(s, "gebruiken");
-  assert.deepEqual([f(s).geld, f(s).P, s.vraag!.tekst], [100, 4, "Welk spoor gaat 1 stap terug?"]);
+  assert.deepEqual([f(s).geld, f(s).P, f(s).sporen.T, s.vraag], [100, 4, 7, null]);
 });
 
 test("een Incentive kan om het gebruiken van de Academie vragen", () => {
@@ -126,7 +120,8 @@ test("De Grote Sluis: iedereen +1 snelheid, en je verplaatst een vloot los van s
   assert.equal(s.vraag!.opties.some((o) => typeof o === "object" && "vak" in o && o.vak === vak(2, 2)), true, "samen is dat één vloot van 2 schepen");
   assert.equal(s.vraag!.opties.length, 18);
   s = antwoord(s, { vak: vak(6, 1) });
-  assert.deepEqual([van(s, eigen)!.vak, s.beurt!.gridacties, s.vraag], [vak(6, 1), 1, null]);
+  assert.deepEqual([van(s, eigen)!.vak, s.beurt!.gridacties, s.vraag!.soort], [vak(6, 1), 1, "hemelbonus"]);
+  s = antwoord(s, s.vraag!.opties[1]!);
   // Halden komt met snelheid 2 vanuit de basis in laag 2.
   sporen(s, HALDEN, 3, 2);
   s.beurt = { speler: HALDEN, hoofdacties: 1, gridacties: 1, snelheid: 0, commando: false, klaar: [], laatsteTegel: null };
@@ -208,8 +203,8 @@ test("Getijdencentrale: een kaart op je volgende activatie telt maar één keer,
     f(s).bezoek = [{ kaart, generatie: 1, ronde: 1, loge: false, wacht: true }];
     return s;
   };
-  assert.equal(reden(start(16, "OK-contractarbeiders"), gebruik(GETIJ)), null, "10 + 6 geld");
-  assert.match(reden(start(15, "OK-contractarbeiders"), gebruik(GETIJ))!, /geen andere tegel/);
+  assert.equal(reden(start(18, "OK-contractarbeiders"), gebruik(GETIJ)), null, "12 + 6 geld");
+  assert.match(reden(start(17, "OK-contractarbeiders"), gebruik(GETIJ))!, /geen andere tegel/);
   assert.match(reden(start(10, "OK-chef-werktuigbouw"), gebruik(GETIJ))!, /geen andere tegel/);
   const s = start(12, "OK-chef-werktuigbouw");
   assert.equal(reden(s, gebruik(GETIJ)), null, "6 + 6 geld");
@@ -222,7 +217,7 @@ test("§9 acties voor invloed: Diplomatiek Kantoor 2 en Inlichtingendienst 3 kaa
     const s = begin();
     s.tegels = [{ id: "IN-pompstation-l1", actief: true }, { id: tegel, actief: true }];
     Object.assign(s.families[ORSINI]!, { invloed: aantal - 1, invloedskaarten: [s.invloedstapel.shift()!] });
-    Object.assign(s.families[ORSINI]!.sporen, { T: 9 });
+    Object.assign(s.families[ORSINI]!.sporen, { T: 9, I: 3 });
     const zet = { soort: "p-tegel", speler: ORSINI, tegel } as const;
     assert.match(reden(s, zet)!, new RegExp(`${aantal} invloed`));
     s.families[ORSINI]!.invloed = aantal;
@@ -232,8 +227,26 @@ test("§9 acties voor invloed: Diplomatiek Kantoor 2 en Inlichtingendienst 3 kaa
     later.beurt!.hoofdacties = 1;
     later.families[ORSINI]!.invloed = 9;
     assert.match(reden(later, zet)!, /al gebruikt/);
-    let pomp = antwoord(doe({ ...s, families: { ...s.families, [ORSINI]: { ...s.families[ORSINI]!, P: 1 } } }, gebruik(POMP)), tegel);
+    // De gekozen tegel is de enige die onder kan lopen en wordt dus vanzelf gekozen.
+    let pomp = doe({ ...s, families: { ...s.families, [ORSINI]: { ...s.families[ORSINI]!, P: 1 } } }, gebruik(POMP));
     if (pomp.vraag?.opties.includes("gebruiken")) pomp = antwoord(pomp, "gebruiken");
     assert.deepEqual([pomp.families[ORSINI]!.invloed, pomp.families[ORSINI]!.invloedskaarten.length], [0, 1 + aantal]);
   }
+});
+
+test("Kredietkantoor: 5 geld voor 1 stap op het geldspoor, waarvan 2 naar de pot; via het Pompstation gratis en zonder geld voor de pot", () => {
+  const KREDIET = "IN-kredietkantoor-l1";
+  const s = tafel(1, 1, KREDIET);
+  const na = doe(s, gebruik(KREDIET));
+  assert.deepEqual([f(na).geld, na.pot - s.pot, f(na).sporen.G, na.beurt!.hoofdacties], [95, 2, 3, 0]);
+  const pomp = antwoord(antwoord(doe(s, gebruik(POMP)), KREDIET), "gebruiken");
+  assert.deepEqual([f(pomp).geld, pomp.pot - s.pot, f(pomp).sporen.G], [100, 0, 3]);
+});
+
+test("Getijdencentrale: een upgrade kost geen P, wel het geld", () => {
+  const s = tafel(9, 3, GETIJ, "IN-schildfaciliteit-l2");
+  f(s).P = 0;
+  let na = antwoord(doe(s, gebruik(GETIJ)), "IN-schildfaciliteit-l2");
+  na = antwoord(na, na.vraag!.opties.find((o) => typeof o === "object" && "techniek" in o && o.techniek.endsWith(":upgrade"))!);
+  assert.deepEqual([f(na).geld, f(na).P, f(na).techniek], [100 - 8 - 7, 0, ["IN-schildfaciliteit-l2:upgrade"]]);
 });

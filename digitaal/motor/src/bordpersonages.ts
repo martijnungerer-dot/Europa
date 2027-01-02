@@ -1,7 +1,8 @@
+import { werkplaatstegel } from "./inhoud.ts";
 import type { Baat } from "./opbrengst.ts";
 import { tapbaar, vervaleffect } from "./personages.ts";
 import type { Bordpersonage } from "./staat.ts";
-import { RONDES, type Tafel } from "./tafel.ts";
+import { POMPSTATION, RONDES, type Tafel } from "./tafel.ts";
 
 /** Wat een personage doet zolang het op het bord ligt (§14, Personages die op het bord blijven liggen). */
 export interface Bordregel {
@@ -52,24 +53,30 @@ export function meebieder(tafel: Tafel, factie: string): string | null {
   return livia && teltBijFacties(livia, tafel) ? livia.kaart : null;
 }
 
-/** Waarom niemand deze tegel kan gebruiken, of null. De Tinkerwerkplaats ernaast werkt altijd (Bijlage C). */
-export function weigerTegel(tafel: Tafel, tegel: string): string | null {
-  if (tafel.werkplaats?.soort === "tinkerwerkplaats") return null;
+/** Waar je de handeling doet: op de tegel zelf, of in de werkplaats die hetzelfde kan. Alles wat op een tegel ligt of hem raakt, geldt alleen daar. */
+export const plaatsVan = (tafel: Tafel, tegel: string): string => (tafel.werkplaats ? werkplaatstegel(tafel.werkplaats.soort) : tegel);
+
+/** Waarom deze familie deze tegel niet kan gebruiken, of null. */
+export function weigerTegel(tafel: Tafel, speler: string, waar: string): string | null {
+  const tegel = plaatsVan(tafel, waar);
   if (!tafel.staat.tegels.some((t) => t.id === tegel && t.actief)) return "Deze tegel is ondergelopen";
   if (tafel.staat.brownout.includes(tegel)) return "Door een Gerichte Brownout gebruikt niemand deze tegel in deze biedfase";
+  if (tegel === POMPSTATION && Object.values(tafel.staat.families).some((f) => f.ondergelopen)) return "Er staat een huis onder water; het Pompstation is nu alleen om leeg te pompen";
+  const { exclusief } = tafel.staat;
+  if (exclusief?.tegels.includes(tegel) && exclusief.speler !== speler) return `Door Exclusieve Rechten gebruikt alleen ${tafel.huis(exclusief.speler)} deze tegel in deze generatie`;
   const amara = zoek(tafel, "dicht", tegel);
   return amara ? `${tafel.kaart(amara.kaart).naam} ligt op deze tegel; niemand kan hem gebruiken` : null;
 }
 
 /** Het extra geld per activatie of aankoop op deze tegel. */
-export const tol = (tafel: Tafel, tegel: string): number => (zoek(tafel, "duurder", `level ${tafel.tegel(tegel).level}`) ? KAANTOL : 0);
+export const tol = (tafel: Tafel, tegel: string): number => (zoek(tafel, "duurder", `level ${tafel.tegel(plaatsVan(tafel, tegel)).level}`) ? KAANTOL : 0);
 
-/** De Tinkerwerkplaats heeft een eigen gebruik per biedfase, los van de tegel ernaast (Bijlage C). */
+/** Een werkplaats heeft een eigen gebruik per biedfase, los van de tegel waar je hetzelfde doet (Bijlage C). */
 const plekje = (tafel: Tafel, id: string) => (tafel.werkplaats ? `${id}@${tafel.werkplaats.soort}` : id);
 
 /** Is deze P-tegel, upgrade of enginekaart deze biedfase al gebruikt, en sluit de tegel daardoor? */
 export const isDicht = (tafel: Tafel, id: string, tegel: string): boolean =>
-  tafel.staat.bezet[plekje(tafel, id)] !== undefined && tafel.vrijeTegel !== tegel && !zoek(tafel, "open", tegel);
+  tafel.staat.bezet[plekje(tafel, id)] !== undefined && tafel.vrijeTegel !== tegel && !zoek(tafel, "open", plaatsVan(tafel, tegel));
 
 /** De gekochte kaart waarmee deze familie toch mag gebruiken wat een ander al gebruikte. */
 export const heropener = (tafel: Tafel, speler: string, id: string): string | undefined =>

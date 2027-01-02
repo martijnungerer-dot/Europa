@@ -1,17 +1,29 @@
-import type { Bordeffect, Inhoud, Tegel, Voorwaarde } from "./inhoud.ts";
+import type { Bordeffect, Inhoud, Potdeel, Tegel, Voorwaarde } from "./inhoud.ts";
 import { SPOREN, type Baat, type Spoor } from "./opbrengst.ts";
 import type { Familie, Gebeurtenis, Staat, Stap, Vraag, Werkplaats } from "./staat.ts";
 import { Toeval } from "./toeval.ts";
 
 export const RONDES = 5;
-export const GENERATIES = 5;
-export const LIJN = 9;
+/** Het spel duurt minstens 4 en hooguit 6 generaties (§2). */
+export const GENERATIES = { minstens: 4, hooguit: 6 };
+/** Staat iemand op zoveel VP op de tracker, dan is dit de laatste generatie (§2). */
+export const RACEDOEL = 40;
+/** VP gaan nooit omlaag, dus wat hier eenmaal klopt, blijft deze generatie kloppen. */
+export const isLaatsteGeneratie = ({ generatie, families }: { generatie: number; families: Record<string, Pick<Familie, "vp">> }): boolean =>
+  generatie >= GENERATIES.hooguit || (generatie >= GENERATIES.minstens && Object.values(families).some((f) => f.vp >= RACEDOEL));
+export const LIJN = 6;
+/** Op de laatste plekken van de lijn, die het eerst vallen, is kopen 1 geld goedkoper (§14). */
+export const KORTING_VANAF = 4;
 export const HANDLIMIET = 5;
 /** Kopen en activeren met geld wordt zoveel duurder per level omhoog en goedkoper per level omlaag (§7, Herstructurering). */
 const SCHUIF_PER_LEVEL = 2;
 export const TOP: Record<Spoor, number> = { G: 9, T: 9, D: 10, I: 10 };
 
 export class Regelfout extends Error {}
+
+/** Deze tegels lopen nooit onder (§13). */
+export const POMPSTATION = "IN-pompstation-l1";
+export const NOOIT_ONDER = [POMPSTATION, "IN-scheepswerf-l1"];
 
 /** Zo staat het familiebord bij `gebruikt`, en zo heet het in een keuze. */
 export const BORD = "familiebord";
@@ -108,14 +120,21 @@ export class Tafel {
     for (const baat of baten) {
       if (baat.soort === "token") this.token(speler, baat.spoor, baat.aantal);
       else if (baat.soort === "keuzetoken") {
-        const { uit, aantal, verschillend } = baat;
-        keuzes.push({ doe: "kies-token", speler, uit, aantal, ...(verschillend && { verschillend }) });
+        const { uit, aantal } = baat;
+        keuzes.push({ doe: "kies-token", speler, uit, aantal });
       } else if (baat.soort === "schip") keuzes.push({ doe: "schip", speler });
       else if (baat.soort === "invloedskaarten") this.trekInvloedskaarten(speler, baat.aantal);
       else familie[baat.soort] += baat.aantal;
     }
     this.eerst(...keuzes);
     this.meld("ontvangst", `${this.huis(speler)} ontvangt ${beschrijf(baten)} (${waarvoor})`, speler);
+  }
+
+  /** Een eventkaart of inname vult de pot; geeft terug wat het was, voor de melding (§12). */
+  vulPot(deel: Potdeel): string {
+    this.staat.pot += deel.geld;
+    this.staat.potMaterialen += deel.materialen;
+    return noemPotdeel(deel);
   }
 
   /** Verlies door een kaart: wie niet alles heeft, geeft wat hij heeft (§14). */
@@ -193,6 +212,12 @@ export class Tafel {
     return this.staat.tegels.filter((t) => t.actief).reduce((som, t) => som + this.tegel(t.id).level, 0);
   }
 
+  /** De werkende tegels die nu kunnen onderlopen (§13). */
+  kanOnderlopen(): string[] {
+    const { tegels, beschermd } = this.staat;
+    return tegels.filter((t) => t.actief && !beschermd.includes(t.id) && !NOOIT_ONDER.includes(t.id)).map((t) => t.id);
+  }
+
   zetTegel(id: string, actief: boolean): void {
     this.staat.tegels.find((t) => t.id === id)!.actief = actief;
   }
@@ -206,6 +231,12 @@ const NAMEN = {
   invloedskaarten: "invloedskaart(en)",
   P: "tijdelijke P",
 };
+
+/** "1 geld en 2 materialen"; wat nul is, valt weg. */
+export function noemPotdeel({ geld, materialen }: Potdeel): string {
+  const delen = [geld > 0 && `${geld} geld`, materialen > 0 && `${materialen} ${materialen === 1 ? "materiaal" : "materialen"}`].filter(Boolean);
+  return delen.join(" en ") || "0 geld";
+}
 
 export function beschrijf(baten: readonly Baat[]): string {
   return baten

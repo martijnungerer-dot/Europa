@@ -1,0 +1,22 @@
+{
+  "name": "europa-spelserver",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "typecheck": "tsc && deno check src/index.ts",
+    "test": "node --test \"test/*.test.ts\"",
+    "controle": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@supabase/server": "^1.10.0",
+    "@supabase/supabase-js": "^2.0.0",
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.0.0",
+    "deno": "^2.9.10",
+    "pg": "^8.0.0",
+    "typescript": "^7.1.2"
+  }
+}

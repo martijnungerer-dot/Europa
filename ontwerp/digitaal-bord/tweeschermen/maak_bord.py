@@ -90,7 +90,7 @@ def tegel(r):
     prijs = re.match(r"(\d+) geld \+ (\d+) mat", r["aanschaf"])
     delen = [(kop, leeg(r[k])) for kop, k in [
         ("Upgrade", "upgrade"), ("Technologiefiche", "technologiefiche"), ("Enginekaart", "enginekaart"),
-        ("Actie", "actie"), ("Voor de hele kolonie", "systeembreed_effect"), ("Voor jou", "persoonlijke_winst")]]
+        ("Actie", "actie"), ("Voor de kolonie", "systeembreed_effect"), ("Voor de familie", "persoonlijke_winst")]]
     if r["activeringsprijs"]:
         delen.insert(0, ("Activeren", f"{r['activeringsprijs']} en een hoofdactie"))
     eigenaar, kleur = GEBOUWD.get(sleutel, (None, None))

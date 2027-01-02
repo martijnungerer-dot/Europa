@@ -28,7 +28,7 @@ Een ontwikkelingstoken verhoogt het genoemde G-, T-, D- of I-spoor één stap, t
 | Infrastructuur | De koper ontvangt de afgedrukte tokens. Activaties geven alleen tokens als hun tekst dit vermeldt; tegels zonder koper geven geen aanschafontwikkeling. |
 | Personen       | Vaste of vrij te kiezen ontwikkeling zoals vermeld. Non-P-ontwikkeling kan geen populatie opleveren.                                                    |
 | Facties        | Alleen expliciete ontwikkelingsbeloningen verhogen sporen; resourcebeloningen niet.                                                                     |
-| Hemellichamen  | Afgedrukte ontwikkeling bij de gerechtigde claim; geen P via deze bron.                                                                                 |
+| Hemellichamen  | Afgedrukte ontwikkeling als je die bonus kiest (§11); geen P via deze bron.                                                                             |
 | Missie/effect  | Een expliciet ontwikkelingseffect of de bestaande legitimiteitsconversie kan I verhogen; de algemene missiebetaling zelf niet.                          |
 
 ## P — vaste en beschikbare voorraad

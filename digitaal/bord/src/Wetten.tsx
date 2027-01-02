@@ -1,36 +1,36 @@
 import { PUBLIEKE_WERKEN as W } from "../../motor/src/biedfase.ts";
-import { wetkaart } from "../../motor/src/wetkaarten.ts";
+import { achter } from "./beelden.ts";
 import { kanHier, useBlad } from "./Deel.tsx";
-import { rijen } from "./spel.ts";
+import { Wetkaart } from "./Linkerstrook.tsx";
 
 /** Linksboven, boven de tegenstanders: de geldende wetten en Publieke Werken. De wet waar de tafel nog over stemt, ligt op de tijdlijn. */
 export function Wetten() {
-  const { zicht, zetten, open } = useBlad();
+  const { zicht } = useBlad();
   const { aangenomen, herstemmingen } = zicht.wetten;
-  const kan = kanHier(zetten);
   return (
     <div className="wetten">
-      {aangenomen.length > 0 && <span className="kolomkop">Geldende wetten</span>}
-      {aangenomen.map(({ wet, variant }) => {
-        const { naam } = wetkaart(wet).varianten[variant];
-        const opnieuw = herstemmingen.some((h) => h.wet === wet);
-        return (
-          <button key={wet} className={`aangenomen ${kan.has(`wet:${wet}`) ? "kan" : ""}`} title={`${rijen.wetten[naam]!.kaarttekst}${opnieuw ? " De tafel stemt aan het einde van deze ronde opnieuw." : ""}`} onClick={() => open(`wet:${wet}`)}>
-            <b>{naam}</b>
-            {opnieuw && <small>Opnieuw in stemming</small>}
-            <span>{[0, 1, 2].map((k) => <i key={k} className={k === variant ? "marker" : ""} />)}</span>
-          </button>
-        );
-      })}
-      <button
-        className={`werken ${kan.has("publieke-werken") ? "kan" : ""}`}
-        onClick={() => open("publieke-werken")}
-        title={`Publieke Werken: betaal ${W.P} P en je hoofdactie. Je krijgt ${W.vp} VP en ${W.materialen} materialen, en het onderhoud daalt ${W.onderhoud} geld.`}
-      >
-        <small>Publieke Werken</small>
-        <b>{W.P} P · {W.vp} VP · {W.materialen} mat.</b>
-        <small className="gewoon">onderhoud −{W.onderhoud}</small>
-      </button>
+      <span className="kolomkop">Geldende wetten</span>
+      {aangenomen.length === 0 && <p className="zacht">Nog geen wet aangenomen. De wet waar de tafel over stemt, ligt op de tijdlijn.</p>}
+      {aangenomen.map(({ wet, variant }) => <Wetkaart key={wet} wet={wet} variant={variant} label={herstemmingen.some((h) => h.wet === wet) ? "Opnieuw in stemming" : undefined} />)}
     </div>
+  );
+}
+
+export function PubliekeWerken() {
+  const { zetten, open } = useBlad();
+  const kan = kanHier(zetten);
+  return (
+    <button
+      data-onderdeel="publieke-werken"
+      className={`werken ${kan.has("publieke-werken") ? "kan" : ""}`}
+      onClick={() => open("publieke-werken")}
+      title={`Publieke Werken: betaal ${W.P} P en je hoofdactie. Je krijgt ${W.vp} VP en ${W.materialen} materiaal, en het onderhoud daalt ${W.onderhoud} geld.`}
+    >
+      <span className="art" style={achter("publieke-werken")} /><span className="sluier" />
+      <small>Publieke Werken</small>
+      <b>{W.P} P · {W.vp} VP · {W.materialen} mat.</b>
+      <small className="gewoon">onderhoud −{W.onderhoud}</small>
+    </button>
+
   );
 }

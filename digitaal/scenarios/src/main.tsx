@@ -1,28 +1,14 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Bord } from "../../bord/src/App.tsx";
-import { inhoud, rijen } from "../../bord/src/spel.ts";
+import { rijen } from "../../bord/src/spel.ts";
 import "../../bord/src/stijl.css";
-import { Verloop } from "../../bord/src/verloop.ts";
-import { Motor, type Gebeurtenis, type Staat } from "../../motor/src/index.ts";
 import { useAntwoorden, type Stand } from "./antwoorden.ts";
-import { naStap, SCENARIOS } from "./scenarios.ts";
+import type { Bericht, Plek } from "./plek.ts";
+import { SCENARIOS } from "./scenarios.ts";
 import "./pagina.css";
 
-/** Een motor die elk nieuw spel op een vaste stand begint, zodat het gewone bord erop kan draaien. */
-class VasteStand extends Motor {
-  #stand: { staat: Staat; gebeurtenissen: Gebeurtenis[] };
-  constructor(stand: { staat: Staat; gebeurtenissen: Gebeurtenis[] }) {
-    super(inhoud);
-    this.#stand = stand;
-  }
-  override nieuwSpel() {
-    return { ...this.#stand, onthuld: true };
-  }
-}
-const motor = new Motor(inhoud);
-/** Smaller dan dit schuiven de vakken onderin over elkaar; dan wordt het bord verkleind. */
-const BORDBREEDTE = 1400;
+/** Kleiner dan dit wordt het bord krap; dan wordt het hele kader verkleind. */
+const BORD = { breed: 1240, hoog: 700 };
 const PLEK = "europa-scenarios-plek";
 const STANDTEKST: Record<Stand, string> = {
   laden: "Antwoorden laden",
@@ -65,15 +51,20 @@ function Pagina() {
   const antwoord = antwoorden[id(nr, stap)] ?? { keus: null, tekst: "" };
   const gedaan = (s: number) => SCENARIOS[s]!.stappen.filter((_, i) => antwoorden[id(s, i)]?.keus).length;
 
-  const spel = useMemo(() => {
-    const begin = naStap(motor, scenario, na ? stap + 1 : stap);
-    return Verloop.nieuw(new VasteStand(begin), { zaad: scenario.id, families: begin.staat.beurtvolgorde }, false);
-  }, [nr, stap, na, beurt]);
-
-  // Het bord kiest zelf zijn kant met de pijltjestoetsen.
+  const kader = useRef<HTMLIFrameElement>(null);
+  const vraagt = useRef<Plek>(null!);
+  vraagt.current = { nr, stap, na, beurt };
+  const stuur = () => kader.current?.contentWindow?.postMessage(vraagt.current, "*");
+  useEffect(stuur, [nr, stap, na, beurt]);
   useEffect(() => {
-    window.dispatchEvent(new KeyboardEvent("keydown", { key: nu.scherm === 1 ? "ArrowRight" : "ArrowLeft" }));
-  }, [spel]);
+    const luister = (e: MessageEvent<Bericht>) => {
+      if (e.source !== kader.current?.contentWindow) return;
+      if (e.data === "klaar") stuur();
+      if (e.data === "stop") opnieuw((n) => n + 1);
+    };
+    window.addEventListener("message", luister);
+    return () => window.removeEventListener("message", luister);
+  }, []);
   const paneel = useRef<HTMLDivElement>(null);
   useEffect(() => {
     paneel.current?.scrollTo(0, 0);
@@ -89,8 +80,8 @@ function Pagina() {
   useEffect(() => {
     const kijk = new ResizeObserver(([vlak]) => {
       const { width, height } = vlak!.contentRect;
-      const zoom = Math.min(1, Math.max(0.55, width / BORDBREEDTE));
-      zetMaat({ zoom, width: Math.max(BORDBREEDTE, width / zoom), height: height / zoom });
+      const schaal = Math.min(1, Math.max(0.5, Math.min(width / BORD.breed, height / BORD.hoog)));
+      zetMaat({ transform: `scale(${schaal})`, width: width / schaal, height: height / schaal });
     });
     kijk.observe(vak.current!);
     return () => kijk.disconnect();
@@ -107,8 +98,7 @@ function Pagina() {
 
   return (
     <div className={dicht ? "pagina dicht" : "pagina"}>
-      {/* Toetsen in het paneel zijn niet voor het bord. */}
-      <aside className="uitleg" onKeyDown={(e) => e.stopPropagation()}>
+      <aside className="uitleg">
         <div className="keuze">
           <label htmlFor="scenario">Scenario</label>
           <select id="scenario" value={nr} onChange={(e) => ga(Number(e.target.value), 0)}>
@@ -171,9 +161,7 @@ function Pagina() {
         </div>
       </aside>
       <div className="bordvak" ref={vak}>
-        <div className="bord" style={maat}>
-          <Bord key={`${nr}-${stap}-${na}-${beurt}`} spel={spel} stop={() => opnieuw(beurt + 1)} />
-        </div>
+        <iframe className="bord" ref={kader} style={maat} src="./bord.html" title="Het bord" allow="fullscreen" />
         <button className="klap" aria-expanded={!dicht} onClick={() => klap(!dicht)}>{dicht ? "Uitleg tonen" : "Uitleg verbergen"}</button>
       </div>
       {groot && (

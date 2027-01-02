@@ -1,12 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { kentAfkoop } from "../src/afkoop.ts";
 import { leesCsv } from "../src/csv.ts";
 import { leesOpbrengst, leesVerval } from "../src/opbrengst.ts";
-import { leesVoorwaarde } from "../src/inhoud.ts";
+import { isWerkplaats, leesVoorwaarde } from "../src/inhoud.ts";
 import { laadVanSchijf } from "../src/schijf.ts";
 import { Toeval } from "../src/toeval.ts";
 
 const inhoud = laadVanSchijf();
+const tegels = [...inhoud.tegels.values()].filter((t) => !isWerkplaats(t.id));
 
 test("csv: velden met komma's, aanhalingstekens en lege velden", () => {
   assert.deepEqual(leesCsv('id,tekst,leeg\r\nA,"een, ""twee""",\nB,"regel\nover",x\n'), [
@@ -17,7 +19,7 @@ test("csv: velden met komma's, aanhalingstekens en lege velden", () => {
 
 test("data/: aantallen kaarten kloppen met data/README.md", () => {
   assert.equal(inhoud.ontwikkelingskaarten.size, 56);
-  assert.equal(inhoud.tegels.size, 27);
+  assert.equal(tegels.length, 28);
   assert.equal(inhoud.facties.length, 5);
   assert.equal(inhoud.families.length, 5);
   assert.equal(inhoud.missies.length, 8);
@@ -31,20 +33,29 @@ test("data/: een ontbrekend bestand of een onleesbare prijs geeft een duidelijke
 
 test("data/: elke ontwikkelingskaart heeft een prijs, afkoopprijs en leesbare voorwaarde", () => {
   const chef = inhoud.ontwikkelingskaarten.get("OK-chef-werktuigbouw")!;
-  assert.deepEqual([chef.prijs, chef.prijsP, chef.afkoopprijs], [9, 1, 5]);
-  assert.deepEqual(chef.afkoopbonus, [{ soort: "token", spoor: "G", aantal: 1 }]);
-  const anders: Record<string, number> = {
-    "OK-xenobioloog-petra": 3, "OK-de-zwarte-kaper": 8,
-    "OK-sluismeester-kaan": 8, "OK-noor-haddad": 9, "OK-livia-castellane": 8, "OK-amara-diallo": 8,
-  };
-  for (const kaart of inhoud.ontwikkelingskaarten.values()) {
-    assert.equal(kaart.afkoopprijs, anders[kaart.id] ?? 5, kaart.id);
-    assert.ok(kaart.afkoopbonus.length === 1 && kaart.afkoopbonus[0]!.soort === "token", kaart.id);
+  assert.deepEqual([chef.prijs, chef.prijsP, chef.afkoopprijs, chef.afkoopbonus], [9, 1, 3, null]);
+  assert.deepEqual(inhoud.ontwikkelingskaarten.get("OK-cryo-transport-aurora")!.afkoopbonus, [{ soort: "token", spoor: "D", aantal: 1 }, { soort: "invloedskaarten", aantal: 1 }]);
+  const kaarten = [...inhoud.ontwikkelingskaarten.values()];
+  const leeg = kaarten.filter((k) => k.afkoopbonus?.length === 0);
+  assert.equal(leeg.length, 12);
+  assert.ok(leeg.every((k) => k.afkoopprijs === 2), "zonder opbrengst kost afkopen 2");
+  assert.deepEqual(kaarten.filter((k) => k.afkoopbonus === null && !kentAfkoop(k.afkooptekst)).map((k) => k.id), [], "de motor kent elke afkooptekst");
+});
+
+test("§9: een tegel geeft evenveel stappen als zijn level, en één minder als je het spoor zelf kiest", () => {
+  for (const { id, level, tokens } of tegels) {
+    const stappen = tokens.reduce((som, t) => som + ("aantal" in t ? t.aantal : 0), 0);
+    assert.equal(stappen, tokens.some((t) => t.soort === "keuzetoken") ? level - 1 : level, id);
   }
 });
 
+test("§9: alleen het Mediastation geeft een stap Invloed; een vraagteken op een tegel is T, D of G", () => {
+  const metInvloed = [...inhoud.tegels.values()].filter((t) => t.tokens.some((b) => (b.soort === "token" && b.spoor === "I") || (b.soort === "keuzetoken" && b.uit.includes("I"))));
+  assert.deepEqual(metInvloed.map((t) => t.id), ["IN-mediastation-l1"]);
+});
+
 test("§9: aanschafprijzen in data/ zijn gelijk aan de tabel per level", () => {
-  for (const tegel of inhoud.tegels.values()) {
+  for (const tegel of tegels) {
     assert.deepEqual([tegel.aanschafGeld, tegel.aanschafMaterialen], [tegel.level * 2, tegel.level], tegel.id);
   }
 });

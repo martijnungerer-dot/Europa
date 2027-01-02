@@ -5,9 +5,13 @@ GEWIJZIGD (31-10-2026) — De biedfase heeft **5 rondes** (was 7). Bewegen en la
 **De beurt.** In elke ronde doet elke speler in beurtvolgorde één beurt. Een beurt bestaat uit:
 
 - **één hoofdactie** (hieronder), en
-- **één gridactie** (§11): één vloot bewegen of lanceren, of schepen kopen of terughalen bij de Scheepswerf.
+- **één gridactie** (§11): één vloot bewegen of lanceren, een hemellichaam activeren, of schepen kopen of terughalen bij de Scheepswerf.
 
 De speler kiest of hij eerst de hoofdactie of eerst de gridactie doet. De gridactie is niet verplicht. Technische subacties, Incentives en kaarttriggers volgen hun eigen expliciete rechten; zij voegen niet vanzelf extra hoofdacties of gridacties toe. Gevechten volgen de procedure in §11.
+
+**Overslaan mag.** Je mag je hoofdactie of je hele beurt overslaan; die beurt ben je dan wel kwijt (bevestigd 2-1-2027, Martijn via de keuzepagina).
+
+**Doen wat kan.** Je betaalt altijd de volle prijs en doet wat kan; wat niet kan, vervalt. Lukt het doel van een kaart of actie niet, dan ben je de kaart of actie toch kwijt (2-1-2027, Martijn via de keuzepagina). De digitale versie biedt een zet die helemaal niets doet niet aan.
 
 **Gesloten acties (verborgen tot de statusfase)**
 
@@ -19,7 +23,7 @@ GEPARKEERD — Gesloten factie-acties uitvoeren: een aparte, verborgen hoofdacti
 
 **Open acties (direct zichtbaar en direct effect)**
 
-- Ontwikkelingskaart kopen of afkopen, alleen van plek 4 t/m 9 van de ontwikkelingslijn (§14; de lijn schuift direct door en wordt aangevuld, GEWIJZIGD 24-12-2026).
+- Ontwikkelingskaart kopen of afkopen van de ontwikkelingslijn (§14; de lijn schuift direct door en wordt aangevuld, GEWIJZIGD 24-12-2026). Alle 6 kaarten zijn te koop (GEWIJZIGD (30-12-2026, Martijn via chat)).
 
 - Een personage wegsturen dat bij je is ingetrokken: één kaart gaat naar de aflegstapel (§14, GEWIJZIGD 24-12-2026).
 
@@ -37,6 +41,8 @@ GEPARKEERD — Gesloten factie-acties uitvoeren: een aparte, verborgen hoofdacti
 
 GEWIJZIGD — "Schepen lanceren of verplaatsen op de Deep Space grid; ontdekken van hemellichamen" is geen hoofdactie meer; dit is nu de gridactie (§11).
 
+Een huis leegpompen dat onder water staat, het eigen huis of dat van een ander (§13; TOEGEVOEGD 2-1-2027, Martijn via chat). Staat je eigen huis onder water, dan is dit het enige wat je op de kolonie mag doen; je gridactie mag wel.
+
 Publieke Werken — besteed 1 P en één hoofdactie voor de vaste opbrengst uit §9.
 
 Open factiebod van 5 voor een Incentive — plaats een legaal bod als hoofdactie; het contract vraagt plaatsen, niet winnen. De aansluiting op gesloten biedingen staat hieronder expliciet als uitwerking.
@@ -50,7 +56,7 @@ Zonder hoofdactie: technische subacties volgens T (§10), herstel van ondergelop
 - Een open bod van 5 (Incentive, Dubbelagent) telt volledig mee in het totaalbod.
 - Een Incentive voor een open bod betaalt uit direct nadat het bod is geplaatst.
 - Er is geen vrijwillig open bod.
-- Tiebreak bij gelijk totaalbod: eerst kaarteffecten (hebben twee families Achterkamerpolitiek, dan winnen ze allebei van de anderen en gaat het tussen hen verder met de volgende stap; TOEGEVOEGD 28-12-2026, Martijn via keuzepagina), dan de meeste invloed (I-spoor plus losse invloed), dan de hoogste positie in de beurtvolgorde.
+- Tiebreak bij gelijk totaalbod: eerst kaarteffecten (hebben twee families Achterkamerpolitiek, dan winnen ze allebei van de anderen en gaat het tussen hen verder met de volgende stap; TOEGEVOEGD 28-12-2026, Martijn via keuzepagina), dan de gewone regel voor een gelijke stand: de meeste invloed (I-spoor plus losse invloed), dan de beurtvolgorde (§2).
 
 **Dicht bieden in de digitale versie — TESTBASELINE (15-12-2026)**
 

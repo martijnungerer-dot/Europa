@@ -19,6 +19,8 @@ export interface Stand {
   stappen?: Stap[];
   pot: number;
   lijn?: string[];
+  /** Bovenop de ontwikkelingsstapel, de bovenste eerst. */
+  stapel?: string[];
   tijdlijn?: string[];
   missie?: string;
   /** Tegels naast de drie ankers. */
@@ -43,9 +45,9 @@ export function zetStand(motor: Motor, zaad: string, { overig, ...vast }: Stand)
     if (sporen) familie.sporen = { G: sporen[0], T: sporen[1], D: sporen[2], I: sporen[3] };
   }
   const inHuis = Object.values(s.families).flatMap((f) => [...f.kaarten, ...f.bezoek.map((b) => b.kaart)]);
-  if (stand.lijn || inHuis.length > 0) {
-    const alles = [...s.lijn, ...s.ontwikkelstapel];
-    s.lijn = stand.lijn ?? weg(alles, inHuis).slice(0, 9);
+  if (stand.lijn || stand.stapel || inHuis.length > 0) {
+    const alles = [...new Set([...(stand.stapel ?? []), ...s.lijn, ...s.ontwikkelstapel])];
+    s.lijn = stand.lijn ?? weg(alles, [...inHuis, ...(stand.stapel ?? [])]).slice(0, 6);
     s.ontwikkelstapel = weg(alles, [...s.lijn, ...inHuis]);
   }
   if (stand.tijdlijn) {
@@ -72,7 +74,7 @@ export function zetStand(motor: Motor, zaad: string, { overig, ...vast }: Stand)
 
 export function leg(s: Staat, plek: number, kaart: string, meer: Partial<Staat["grid"][number]> = {}): void {
   for (const laag of ["2", "3"] as const) s.laagdecks[laag] = weg(s.laagdecks[laag], [kaart]);
-  s.grid[plek] = { kaart, gedraaid: false, bezetter: null, ingenomen: [], verkend: null, werk: null, ...meer };
+  s.grid[plek] = { kaart, gedraaid: false, bezetter: null, ingenomen: [], verkend: null, werk: null, gebruikt: [], balkOp: false, ...meer };
 }
 /** Deze wetten gelden al, en deze ligt nog op de tijdlijn; de rest blijft in de stapel. */
 export function wetten(s: Staat, aangenomen: Staat["wetten"]["aangenomen"], opTijdlijn?: { kaart: string; plaatser: string }): void {
@@ -86,7 +88,7 @@ export function bovenop(s: Staat, laag: "2" | "3", ...kaarten: string[]): void {
 /** Schepen als "2-1", met een fiche erbij als ["2-1", fiche]. */
 export function vloot(s: Staat, eigenaar: string | null, plek: number | null, ...schepen: (string | [string, string])[]): Vloot {
   const nieuw: Vloot = {
-    id: `V${s.teller++}`, eigenaar, vak: plek, aankomst: s.teller++, tot: null, extra: false,
+    id: `V${s.teller++}`, eigenaar, vak: plek, tot: null, extra: false,
     schepen: schepen.map((x) => {
       const [waarden, fiche] = typeof x === "string" ? [x, null] : x;
       const [aanval, verdediging] = waarden.split("-").map(Number);

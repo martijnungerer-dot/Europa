@@ -4,7 +4,8 @@ import { DOKRING, laagVan, maakSchip, maakVloot, MAX_SCHEPEN, noem, vlootlimiet,
 import type { Boete, Spoor } from "./opbrengst.ts";
 import { SPOREN } from "./opbrengst.ts";
 import type { Afhandeling, Keuze, Scheepstype, Stap, StapVan } from "./staat.ts";
-import { GENERATIES, RONDES, type Tafel } from "./tafel.ts";
+import { isLaatsteGeneratie, RONDES, type Tafel } from "./tafel.ts";
+import { eerste, voorrang } from "./techniek.ts";
 
 const PAS = "pas";
 const NIET = "niet";
@@ -15,6 +16,9 @@ const KRACHPRIJS = 5;
 const METEOORSCHADE = 2;
 const KONVOOIKORTING = 1;
 const SCHIPMATERIAAL = 1;
+const KLUISDEEL = 2;
+const DIVIDEND = 4;
+const EXCLUSIEVE_TEGELS = 2;
 
 /** Wat een familie bij De Lange Verduistering inlevert. */
 const VERDUISTERING: Record<string, Boete["baat"]> = {
@@ -40,14 +44,23 @@ const toonBovenste = (laag: 2 | 3) => (tafel: Tafel) => {
   tafel.meld("signaal", `Bovenop het deck van laag ${laag} ligt ${tafel.inhoud.hemellichamen.get(kaart)!.naam}`);
 };
 
-/** De markt is open in de ronde hierna; na ronde 5 en als restkaart vervalt dat voordeel (§14, Restkaarten). */
-const openMarkt = (tafel: Tafel) => {
-  const { fase, ronde, beurtvolgorde } = tafel.staat;
-  if (fase === "biedfase" && ronde < RONDES) tafel.staat.markt = { ronde: ronde + 1, open: [...beurtvolgorde] };
+/** Na ronde 5 heeft niemand nog een beurt: wat over beurten gaat, geldt dan vanaf de volgende generatie (§14). Restkaarten vallen ook onder ronde 5. */
+const teLaat = (tafel: Tafel) => tafel.staat.ronde === RONDES;
+const doel = (tafel: Tafel) => (teLaat(tafel) ? tafel.staat.straks : tafel.staat);
+const wanneer = (tafel: Tafel) => (teLaat(tafel) ? "de volgende generatie" : "deze generatie");
+const meldLater = (tafel: Tafel, naam: string) => {
+  if (teLaat(tafel) && !isLaatsteGeneratie(tafel.staat)) tafel.meld("event", `${naam} geldt vanaf de volgende generatie`);
+};
+
+/** De markt is open in de ronde hierna; na ronde 5 is dat ronde 1 van de volgende generatie. */
+const openMarkt = (tafel: Tafel, naam: string) => {
+  const { ronde, beurtvolgorde } = tafel.staat;
+  doel(tafel).markt = { ronde: teLaat(tafel) ? 1 : ronde + 1, open: [...beurtvolgorde] };
+  meldLater(tafel, naam);
 };
 
 /** Eventteksten letterlijk uit `data/`; verandert een tekst, dan meldt de motor hem als `open-effect`. */
-const EFFECTEN: Record<string, (tafel: Tafel, naam: string) => void> = {
+const EFFECTEN: Record<string, (tafel: Tafel, naam: string, plaatser: string | null) => void> = {
   "Tot het einde van de volgende ronde mag iedere speler één keer 1 materiaal van de pot kopen voor 2 geld in plaats van 3. Dit telt niet als ruilactie.": openMarkt,
   "Iedere speler die deze generatie een hemellichaam in laag 2 of 3 heeft geclaimd of ontdekt, ontvangt 1 materiaal van de bank.": perFamilie((tafel, speler, naam) => {
     if (tafel.familie(speler).hemelvondst) tafel.geef(speler, [{ soort: "materialen", aantal: 1 }], naam);
@@ -57,8 +70,9 @@ const EFFECTEN: Record<string, (tafel: Tafel, naam: string) => void> = {
   "Iedere familie krijgt 1 materiaal.": perFamilie((tafel, speler, naam) => tafel.geef(speler, [{ soort: "materialen", aantal: 1 }], naam)),
   "Iedere familie betaalt 2 geld voor elke beschikbare P die zij nog heeft.": perFamilie((tafel, speler, naam) =>
     betaal(tafel, speler, ZIEKTEKOSTEN * tafel.familie(speler).P, naam)),
-  "In de volgende ronde doet niemand een gridactie.": (tafel) => {
+  "In de volgende ronde doet niemand een gridactie.": (tafel, naam) => {
     tafel.staat.zonnevlam = "komt";
+    meldLater(tafel, naam);
   },
   "In beurtvolgorde mag iedere familie 1 tijdelijke P kopen voor 5 geld.": volgorde("ark"),
   "In beurtvolgorde mag iedere familie één vloot gratis bewegen.": volgorde("jupiter-vloot"),
@@ -84,28 +98,45 @@ const EFFECTEN: Record<string, (tafel: Tafel, naam: string) => void> = {
   "Iedere speler die deze generatie al aan de missiekaart heeft bijgedragen (links of rechts), ontvangt 1 geld van de bank.": perFamilie((tafel, speler, naam) => {
     if (tafel.staat.missie.links.includes(speler) || tafel.familie(speler).versnellers > 0) tafel.geef(speler, [{ soort: "geld", aantal: 1 }], naam);
   }),
-  "Leg de kaarten op plek 8 en 9 van de ontwikkelingslijn op de aflegstapel, zonder verval. De lijn schuift door en wordt aangevuld. Daarna valt aan het einde van de ronde gewoon de kaart op plek 9.": (tafel) => {
-    // Als restkaart vervalt een effect op de ontwikkelingslijn (§14, Restkaarten).
-    if (tafel.staat.fase !== "biedfase") return;
-    tafel.staat.aflegstapel.push(...tafel.staat.lijn.splice(7, 2));
+  "Leg de kaarten op plek 5 en 6 van de ontwikkelingslijn op de aflegstapel, zonder verval. De lijn schuift door en wordt aangevuld. Daarna valt aan het einde van de ronde gewoon de kaart op plek 6.": (tafel) => {
+    tafel.staat.aflegstapel.push(...tafel.staat.lijn.splice(4, 2));
     tafel.vulLijnAan();
   },
   "Draai de bovenste kaart van het laag-2-deck open en leg hem terug bovenop het deck. Wie daar als eerste ontdekt, weet wat er ligt.": toonBovenste(2),
   "Draai de bovenste kaart van het laag-3-deck open en leg hem terug bovenop het deck. Wie daar als eerste ontdekt, weet wat er ligt.": toonBovenste(3),
-  "De speler met het hoogste D-spoor bekijkt de bovenste 2 kaarten van het laag-2-deck en legt ze in zelfgekozen volgorde terug. Bij gelijke stand: de eerste in beurtvolgorde.": (tafel) => {
-    const { beurtvolgorde } = tafel.staat;
+  "De speler met het hoogste D-spoor bekijkt de bovenste 2 kaarten van het laag-2-deck en legt ze in zelfgekozen volgorde terug.": (tafel) => {
     const D = (id: string) => tafel.familie(id).sporen.D;
-    tafel.eerst({ doe: "komeet", speler: beurtvolgorde.reduce((a, b) => (D(b) > D(a) ? b : a)) });
+    tafel.eerst({ doe: "komeet", speler: eerste(voorrang(tafel), D) });
   },
   "Herstel kosteloos één ondergelopen infrastructuurtegel met het laagste level (bij keuze: de eerste in beurtvolgorde kiest). Ligt er geen ondergelopen tegel, dan geen effect.": (tafel) =>
     tafel.eerst({ doe: "gratis-herstel", aantal: 1 }),
   "Herstel kosteloos tot twee ondergelopen infrastructuurtegels, laagste level eerst (bij keuze: de eerste in beurtvolgorde kiest).": (tafel) =>
     tafel.eerst({ doe: "gratis-herstel", aantal: 2 }),
+  "Alle materialen in de pot verdwijnen. De plaatser van deze kaart krijgt er 2 van.": (tafel, naam, plaatser) => {
+    const { potMaterialen } = tafel.staat;
+    tafel.staat.potMaterialen = 0;
+    tafel.meld("verlies", `De pot verliest ${potMaterialen} ${potMaterialen === 1 ? "materiaal" : "materialen"} (${naam})`);
+    const deel = Math.min(KLUISDEEL, potMaterialen);
+    if (plaatser && deel > 0) tafel.geef(plaatser, [{ soort: "materialen", aantal: deel }], naam);
+  },
+  "Deze generatie kost elke grens tussen twee lagen die je vloot oversteekt 2 geld. De plaatser van deze kaart betaalt niets.": (tafel, naam, plaatser) => {
+    doel(tafel).tol = { vrij: plaatser };
+    meldLater(tafel, naam);
+  },
+  "De plaatser van deze kaart kiest 2 tegels. Alleen de plaatser mag ze deze generatie nog gebruiken.": (tafel, _, plaatser) => {
+    if (plaatser && !(teLaat(tafel) && isLaatsteGeneratie(tafel.staat))) tafel.eerst({ doe: "exclusief", speler: plaatser, gekozen: [] });
+  },
+  "De plaatser van deze kaart krijgt 4 geld uit de pot.": (tafel, naam, plaatser) => {
+    const deel = Math.min(DIVIDEND, tafel.staat.pot);
+    if (!plaatser || deel === 0) return;
+    tafel.staat.pot -= deel;
+    tafel.geef(plaatser, [{ soort: "geld", aantal: deel }], naam);
+  },
 };
 
 export const eventeffect = (tekst: string) => (Object.hasOwn(EFFECTEN, tekst) ? EFFECTEN[tekst]! : null);
 
-type Eventstap = Familiestap | "jupiter-doel" | "meteoor" | "scheur" | "redden" | "komeet" | "gratis-herstel";
+type Eventstap = Familiestap | "jupiter-doel" | "meteoor" | "scheur" | "redden" | "komeet" | "gratis-herstel" | "exclusief";
 
 export const EVENTSTAPPEN: { [D in Eventstap]: Afhandeling<StapVan<D>> } = {
   /** Het Eerste Konvooi: geen gridactie, wel de gewone vlootregels, en alleen in de Dokring (§14). */
@@ -142,18 +173,17 @@ export const EVENTSTAPPEN: { [D in Eventstap]: Afhandeling<StapVan<D>> } = {
     },
     antwoord: (tafel, _, keuze, speler) => tafel.neem(speler, [VERDUISTERING[keuze as string]!], false, "De Lange Verduistering"),
   },
-  /** De Ark Arriveert. In ronde 5 komt de P pas na de reset, en in generatie 5 dus nooit (§14). */
+  /** De Ark Arriveert. In ronde 5 komt de P pas na de reset, en in de laatste generatie dus nooit (§14). */
   ark: {
     voer(tafel, { speler }) {
-      const { ronde, generatie } = tafel.staat;
-      if (ronde === RONDES && generatie === GENERATIES) return;
+      if (teLaat(tafel) && isLaatsteGeneratie(tafel.staat)) return;
       return { speler, tekst: `Koop je 1 tijdelijke P voor ${ARKPRIJS} geld?`, opties: [PAS, ...(tafel.familie(speler).geld >= ARKPRIJS ? [EXTRA_P] : [])] };
     },
     antwoord(tafel, _, keuze, speler) {
       if (keuze === PAS) return;
       const familie = tafel.familie(speler);
       familie.geld -= ARKPRIJS;
-      if (tafel.staat.ronde === RONDES) familie.latereP += 1;
+      if (teLaat(tafel)) familie.latereP += 1;
       else familie.P += 1;
       tafel.meld("ark", `${tafel.huis(speler)} koopt 1 tijdelijke P voor ${ARKPRIJS} geld`, speler);
     },
@@ -199,8 +229,8 @@ export const EVENTSTAPPEN: { [D in Eventstap]: Afhandeling<StapVan<D>> } = {
   /** Kiest de tegels met het hoogste level; bij gelijk level kiest de eerste familie in beurtvolgorde (§14). */
   scheur: {
     voer(tafel, { aantal, gekozen }) {
-      const { tegels, beschermd, beurtvolgorde } = tafel.staat;
-      const over = tegels.filter((t) => t.actief && !beschermd.includes(t.id) && !gekozen.includes(t.id)).map((t) => t.id);
+      const { beurtvolgorde } = tafel.staat;
+      const over = tafel.kanOnderlopen().filter((id) => !gekozen.includes(id));
       if (gekozen.length >= aantal || over.length === 0) {
         return tafel.eerst(...gekozen.map((tegel): Stap => ({ doe: "redden", tegel, nodig: tafel.tegel(tegel).level, wachtend: beurtvolgorde })));
       }
@@ -253,6 +283,18 @@ export const EVENTSTAPPEN: { [D in Eventstap]: Afhandeling<StapVan<D>> } = {
       tafel.zetTegel(keuze as string, true);
       tafel.meld("herstel", `${tafel.tegel(keuze as string).naam} is gratis hersteld`);
       tafel.eerst({ doe: "gratis-herstel", aantal: aantal - 1 });
+    },
+  },
+  /** Exclusieve Rechten: de plaatser kiest een voor een zijn tegels (§14). */
+  exclusief: {
+    voer(tafel, { speler, gekozen }) {
+      const opties = tafel.staat.tegels.filter((t) => t.actief && !gekozen.includes(t.id)).map((t) => t.id);
+      if (gekozen.length < EXCLUSIEVE_TEGELS && opties.length > 0) return { speler, tekst: `Welke tegel mag ${wanneer(tafel)} alleen jij gebruiken?`, opties };
+      doel(tafel).exclusief = { speler, tegels: gekozen };
+    },
+    antwoord(tafel, { speler, gekozen }, keuze) {
+      tafel.meld("exclusief", `Alleen ${tafel.huis(speler)} mag ${wanneer(tafel)} ${tafel.tegel(keuze as string).naam} gebruiken`, speler);
+      tafel.eerst({ doe: "exclusief", speler, gekozen: [...gekozen, keuze as string] });
     },
   },
 };

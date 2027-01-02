@@ -16,7 +16,7 @@ function totVraag(s: Staat, soort: string): Staat {
     if (s.fase === "einde" || s.generatie > 1) throw new Error(`${soort} wordt niet gevraagd`);
     s.tijdlijn = [];
     s.pot = 80;
-    if (s.beurt) legKaart(s, 9, "OK-senator-malbrec");
+    if (s.beurt) legKaart(s, 6, "OK-senator-malbrec");
     s = s.vraag ? antwoord(s, s.vraag.opties[0]!) : pas(s).staat;
   }
   return s;
@@ -72,7 +72,7 @@ test("Handelsraad-lid gaat één keer rond naar links; de laatste familie houdt 
     s = antwoord(s, "doorgeven");
   }
   assert.equal(s.vraag, null);
-  assert.deepEqual([f(s, SARRA).geld, f(s, SARRA).bezoek.map((b) => b.kaart)], [50 - 4 + 6, ["OK-handelsraad-lid"]]);
+  assert.deepEqual([f(s, SARRA).geld, f(s, SARRA).bezoek.map((b) => b.kaart)], [50 - 6 + 12, ["OK-handelsraad-lid"]]);
 });
 
 test("Handelsraad-lid slaat de familie met Rechter Sebe over bij het doorgeven", () => {
@@ -90,7 +90,7 @@ test("Aldric: de twee kaarten blijven in dezelfde volgorde en alleen de bezochte
   for (const id of VIER.slice(1)) f(s, id).sporen.T = 3;
   s.beurt!.speler = SARRA;
   s.stappen = s.stappen.filter((x) => x.doe !== "beurt");
-  legKaart(s, 9, "OK-kwantumfysicus-aldric");
+  legKaart(s, 6, "OK-kwantumfysicus-aldric");
   const [een, twee] = s.ontwikkelstapel;
   const uit = pas(s);
   assert.deepEqual([uit.staat.vraag, uit.staat.lijn[0], uit.staat.ontwikkelstapel[0]], [null, een, twee]);
@@ -151,12 +151,12 @@ test("Richtlaser en Noodschild zijn nergens te koop of gratis te kiezen", () => 
   }
 });
 
-test("Kolonel Reyk valt: 3 geld soldij of een schip naar keuze, ook van de Scheepswerf", () => {
-  assert.equal(f(valt("OK-kolonel-reyk")).geld, 47, "zonder schip betaal je");
+test("Kolonel Reyk valt: 4 geld soldij of een schip naar keuze, ook van de Scheepswerf", () => {
+  assert.equal(f(valt("OK-kolonel-reyk")).geld, 46, "zonder schip betaal je");
   const s = valt("OK-kolonel-reyk", (x) => vloot(x, ORSINI, 0, "2-1", "1-2"));
   const [een, twee] = s.vloten[0]!.schepen.map((x) => x.id);
-  assert.deepEqual(s.vraag!.opties, ["3 geld", een, twee]);
-  assert.equal(f(antwoord(s, "3 geld")).geld, 47);
+  assert.deepEqual(s.vraag!.opties, ["4 geld", een, twee]);
+  assert.equal(f(antwoord(s, "4 geld")).geld, 46);
   const na = antwoord(s, een!);
   assert.deepEqual([f(na).geld, na.vloten[0]!.schepen.map((x) => x.id)], [50, [twee]]);
   const werf = valt("OK-kolonel-reyk", (x) => {
@@ -376,9 +376,11 @@ test("Dubbelagent: na de onthulling verplaats je één eigen munt, ook naar een 
   let s = koop("OK-dubbelagent");
   f(s).biedingen = [{ factie: DENKTANK, munt: 5 }];
   f(s, HALDEN).biedingen = [{ factie: DENKTANK, munt: 3 }];
-  s = totVraag(s, "munt-verplaatsen");
-  assert.deepEqual([s.vraag!.speler, s.biedingenOpen, s.vraag!.opties.length], [ORSINI, true, 5]);
-  assert.equal(antwoord(s, "niet").rangorde[DENKTANK]![0], ORSINI);
+  s = totVraag(s, "kaartmoment");
+  assert.deepEqual([s.vraag!.speler, s.biedingenOpen, s.vraag!.opties], [ORSINI, true, ["pas", "Dubbelagent"]]);
+  assert.equal(antwoord(s, "pas").rangorde[DENKTANK]![0], ORSINI);
+  s = antwoord(s, "Dubbelagent");
+  assert.deepEqual([s.vraag!.soort, s.vraag!.opties.length], ["munt-verplaatsen", 4]);
   s = antwoord(s, { munt: 5, van: DENKTANK, naar: GILDE });
   assert.deepEqual([s.rangorde[DENKTANK]![0], s.rangorde[GILDE]![0]], [HALDEN, ORSINI]);
 });
@@ -391,21 +393,22 @@ function mira(biedingen: Record<string, number>): Staat {
 }
 
 test("Gezant Mira: je 2e plaats telt als 1e, je 3e als 2e", () => {
-  let s = totVraag(mira({ [HALDEN]: 5, [SARRA]: 1 }), "marker-hoger");
-  assert.deepEqual([s.vraag!.speler, s.vraag!.opties], [ORSINI, ["niet", GILDE]]);
-  assert.deepEqual(antwoord(s, "niet").rangorde[GILDE], [HALDEN, ORSINI, SARRA]);
-  s = antwoord(s, GILDE);
+  const bijMira = (biedingen: Record<string, number>) => totVraag(mira(biedingen), "kaartmoment");
+  // Er is maar één factie waar haar marker omhoog kan, dus die hoeft Orsini niet te kiezen.
+  const zet = (x: Staat) => antwoord(x, "Gezant Mira");
+  let s = bijMira({ [HALDEN]: 5, [SARRA]: 1 });
+  assert.deepEqual([s.vraag!.speler, s.vraag!.opties], [ORSINI, ["pas", "Gezant Mira"]]);
+  assert.deepEqual(antwoord(s, "pas").rangorde[GILDE], [HALDEN, ORSINI, SARRA]);
+  s = zet(s);
   assert.deepEqual([s.rangorde[GILDE], s.gildevolgorde], [[ORSINI, HALDEN, SARRA], [ORSINI, HALDEN, SARRA]]);
-  s = totVraag(mira({ [HALDEN]: 5, [SARRA]: 5 }), "marker-hoger");
-  assert.deepEqual(antwoord(s, GILDE).rangorde[GILDE], [HALDEN, ORSINI, SARRA]);
+  assert.deepEqual(zet(bijMira({ [HALDEN]: 5, [SARRA]: 5 })).rangorde[GILDE], [HALDEN, ORSINI, SARRA]);
   // Met een bod van 1 staat Orsini op 3 en is plaats 2 leeg (§7).
-  s = totVraag(mira({ [HALDEN]: 5, [ORSINI]: 1 }), "marker-hoger");
-  assert.deepEqual(antwoord(s, GILDE).rangorde[GILDE], [HALDEN, ORSINI, null]);
+  assert.deepEqual(zet(bijMira({ [HALDEN]: 5, [ORSINI]: 1 })).rangorde[GILDE], [HALDEN, ORSINI, null]);
 });
 
 test("Gezant Mira helpt niet als je 1e staat, 4e staat of niet op de factie staat (§7)", () => {
   for (const s of [mira({}), mira({ [HALDEN]: 5, [SARRA]: 5, [LINDQVIST]: 5 }), koop("OK-gezant-mira")]) {
-    assert.throws(() => totVraag(s, "marker-hoger"), /wordt niet gevraagd/);
+    assert.throws(() => totVraag(s, "kaartmoment"), /wordt niet gevraagd/);
   }
 });
 

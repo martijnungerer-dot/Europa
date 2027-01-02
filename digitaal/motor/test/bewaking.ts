@@ -74,10 +74,10 @@ function bewaakTechniek(s: Staat): void {
 
 export function bewaakt(s: Staat): void {
   bewaakTechniek(s);
-  assert.ok(s.pot >= 0);
+  assert.ok(s.pot >= 0 && s.potMaterialen >= 0);
   // Kiest iemand bij een verval, dan wordt de lijn pas daarna aangevuld (§5).
   const volgende = s.stappen.find((x) => x.doe === "lijn-aanvullen" || x.doe === "verval");
-  assert.ok(s.lijn.length === 9 || (volgende?.doe === "lijn-aanvullen" && s.lijn.length === 8), "de lijn is vol");
+  assert.ok(s.lijn.length === 6 || (volgende?.doe === "lijn-aanvullen" && s.lijn.length === 5), "de lijn is vol");
   const kaarten = [...s.lijn, ...s.ontwikkelstapel, ...s.aflegstapel, ...s.uitSpel];
   for (const stap of s.stappen) if (stap.doe === "opvang" || stap.doe === "lading" || stap.doe === "leg-personage" || (stap.doe === "bezoek" && !stap.onderweg)) kaarten.push(stap.kaart);
   kaarten.push(...s.opBord.map((p) => p.kaart));
@@ -98,8 +98,8 @@ export function bewaakt(s: Staat): void {
   assert.equal(new Set(wetten).size, wetten.length, "elke wet ligt op hooguit één plek");
   bewaakGrid(s);
   assert.deepEqual([...s.beurtvolgorde].sort(), Object.keys(s.families).sort());
-  // Er is altijd precies één ding aan de hand: een beurt, een vraag of het einde.
-  assert.ok(s.vraag ? s.vraag.opties.length > 1 || s.vraag.incentive : s.beurt !== null || s.fase === "einde");
+  // Er is altijd precies één ding aan de hand: een beurt, een vraag of het einde. Eén optie mag alleen als er ook iets mag dat er niet bij staat.
+  assert.ok(s.vraag ? s.vraag.opties.length > 1 || s.vraag.incentive || s.vraag.reis : s.beurt !== null || s.fase === "einde");
   for (const id of s.beurtvolgorde) {
     const eigen = s.incentives.filter((x) => x.eigenaar === id);
     assert.ok(eigen.filter((x) => x.beloning === "stap").length <= 1 && eigen.filter((x) => x.beloning !== "stap").length <= 3, "voorraad Incentives");
@@ -123,6 +123,7 @@ export function vloten(van: number, tot: number): void {
           f.techniek.push("IN-engineering-bay-l1:upgrade");
         }
         s.pot = 300;
+        s.potMaterialen = 100;
         // In de helft van de partijen zijn twee hemellichamen in laag 2 al bezet en bewaakt, zodat er ook tegen verdedigingswerken gevochten wordt.
         const bewaakt = s.laagdecks["2"].filter((k) => inhoud.hemellichamen.get(k)!.soort === "hemellichaam").slice(0, 2 * (i % 2));
         bewaakt.forEach((k, j) => {
@@ -132,13 +133,15 @@ export function vloten(van: number, tot: number): void {
           Object.assign(s.grid[vak(2, 1 + 2 * j)]!, { bezetter, ingenomen: [bezetter], werk });
         });
         // Elke familie begint met een paar kaarten die je omdraait, zodat ook die vaak aan bod komen.
-        const kaarten = s.ontwikkelstapel.filter((k) => TAPKAARTEN.includes(k));
+        // In een op de vijf partijen ligt De Zwarte Kaper op de lijn in plaats van bij een familie, zodat hij ook vervalt en een piratenschip brengt.
+        const kaperOpLijn = (k: string) => i % 5 === 0 && k === "OK-de-zwarte-kaper";
+        const kaarten = s.ontwikkelstapel.filter((k) => TAPKAARTEN.includes(k) && !kaperOpLijn(k));
         s.ontwikkelstapel = s.ontwikkelstapel.filter((k) => !kaarten.includes(k));
         kaarten.forEach((k, j) => s.families[s.beurtvolgorde[(i + j) % s.beurtvolgorde.length]!]!.kaarten.push(k));
         // En de personages die op het bord blijven, vallen in de eerste ronden.
-        const liggers = s.ontwikkelstapel.filter((k) => LIGGERS.includes(k));
+        const liggers = s.ontwikkelstapel.filter((k) => LIGGERS.includes(k) || kaperOpLijn(k));
         s.ontwikkelstapel = s.ontwikkelstapel.filter((k) => !liggers.includes(k));
-        liggers.forEach((k, j) => s.ontwikkelstapel.push(s.lijn.splice(8 - j, 1, k)[0]!));
+        liggers.forEach((k, j) => s.ontwikkelstapel.push(s.lijn.splice(5 - j, 1, k)[0]!));
       });
       for (const g of logboek) gezien.add(g.soort);
     }

@@ -76,7 +76,7 @@ test("middelen neem je in je eigen beurt, zonder actie; de kaart gaat open op de
   hand(s, HALDEN, "IK-05");
   const oud = f(s);
   const na = doe(s, speelzet("IK-01", "middel"), speelzet("IK-02", "middel"), speelzet("IK-03", "middel"));
-  assert.deepEqual([f(na).invloed, f(na).materialen, f(na).geld], [oud.invloed + 1, oud.materialen + 2, oud.geld + 3]);
+  assert.deepEqual([f(na).invloed, f(na).materialen, f(na).geld], [oud.invloed + 1, oud.materialen + 1, oud.geld + 3]);
   assert.deepEqual(na.invloedsafleg, ["IK-01", "IK-02", "IK-03"]);
   assert.deepEqual([f(na).invloedskaarten, na.beurt!.hoofdacties], [[], 1]);
   assert.match(reden(s, speelzet("IK-05", "middel", HALDEN))!, /niet aan de beurt/);

@@ -2,11 +2,13 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { viteSingleFile } from "vite-plugin-singlefile";
 
-// Eén HTML-bestand met de map kaarten/ ernaast.
-export default defineConfig({
+// Twee losse HTML-bestanden met de map kaarten/ ernaast: de pagina, en het 3D-bord dat ze in een kader toont.
+export default defineConfig(({ mode }) => ({
   base: "./",
+  assetsInclude: ["**/*.bin"],
+  ...(mode === "bord" && { publicDir: false as const, build: { emptyOutDir: false, rollupOptions: { input: "bord.html" } } }),
   plugins: [react(), viteSingleFile()],
-  // Het bord hiernaast gebruikt dezelfde React als deze pagina.
-  resolve: { dedupe: ["react", "react-dom"] },
+  // Het bord hiernaast gebruikt dezelfde React en three als deze pagina.
+  resolve: { dedupe: ["react", "react-dom", "three"] },
   server: { fs: { allow: ["../.."] } },
-});
+}));

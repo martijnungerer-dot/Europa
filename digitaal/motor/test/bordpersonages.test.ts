@@ -18,7 +18,7 @@ function ligt(kaart: string, plek: string, blokjes: string[] = [], vooraf: (s: S
     const i = stapel.indexOf(kaart);
     if (i >= 0) stapel.splice(i, 1);
   }
-  while (s.lijn.length < 9) s.lijn.unshift(s.ontwikkelstapel.shift()!);
+  while (s.lijn.length < 6) s.lijn.unshift(s.ontwikkelstapel.shift()!);
   s.opBord.push({ kaart, plek, blokjes, generatie: 1, ronde: 1 });
   for (const x of Object.values(s.families)) Object.assign(x, { P: 5, sporen: { G: 4, T: 4, D: 4, I: 0 } });
   vooraf(s);
@@ -40,7 +40,7 @@ function tot(s: Staat, klaar: (s: Staat) => boolean): Staat {
     assert.ok(i < 400 && s.fase !== "einde", "dit moment komt niet");
     s.tijdlijn = [];
     s.pot = 80;
-    if (s.beurt && !s.vraag) legKaart(s, 9, "OK-senator-malbrec");
+    if (s.beurt && !s.vraag) legKaart(s, 6, "OK-senator-malbrec");
     s = s.vraag ? antwoord(s, s.vraag.opties[0]!) : pas(s).staat;
   }
   return s;
@@ -67,7 +67,7 @@ test("wie bij Zoekt hoort, kiest de plek; het personage bezoekt niemand en ligt 
     let s = valt(kaart);
     assert.deepEqual([s.vraag!.speler, [...s.vraag!.opties].sort()], [ORSINI, opties], kaart);
     s = antwoord(s, opties[1]!);
-    assert.deepEqual([liggend(s), s.opBord[0]!.blokjes, s.lijn.length], [[[kaart, opties[1]]], [], 9]);
+    assert.deepEqual([liggend(s), s.opBord[0]!.blokjes, s.lijn.length], [[[kaart, opties[1]]], [], 6]);
     assert.ok(!s.aflegstapel.includes(kaart) && VIER.every((id) => f(s, id).bezoek.length === 0));
   }
 });
@@ -145,17 +145,16 @@ test("Kaan: elke activatie en aankoop op zijn level kost 1 geld extra, aan de po
     const na = doe(s, zet);
     return [f(s).geld - f(na).geld, na.pot - s.pot];
   };
-  const s = ligt(KAAN, "level 1", [], (x) => erbij(x, CORPS));
+  const s = ligt(KAAN, "level 1", [], (x) => (erbij(x, CORPS), (f(x).sporen.G = 2)));
   assert.deepEqual(verschil(s, gebruik(POMP)), [1, 1]);
   assert.deepEqual(verschil(s, gebruik(CORPS)), [0, 0], "level 2 niet");
-  assert.deepEqual(verschil(s, upgrade(BAY)), [10, 1]);
+  assert.deepEqual(verschil(s, upgrade(BAY)), [1, 1], "de P van een upgrade blijft 1");
   assert.deepEqual(verschil(s, werf(["2-1", "2-1"])), [5, 1], "één aankoop op de Scheepswerf");
-  f(s).geld = 9;
-  assert.match(reden(s, upgrade(BAY))!, /10 geld/);
   f(s).geld = 4;
   assert.match(reden(s, werf(["2-1", "2-1"]))!, /5 geld/);
   f(s).geld = 0;
   assert.match(reden(s, gebruik(POMP))!, /1 geld/);
+  assert.match(reden(s, upgrade(BAY))!, /1 geld/);
 });
 
 test("Kaan: schepen terughalen blijft gratis, en korting gaat ook van zijn geld af", () => {
@@ -262,7 +261,7 @@ test("§9 schepen kopen is één activatie: korting gaat van het hele bedrag af,
 
 test("§9 schepen kopen gebruikt een kaart op je volgende activatie op; terughalen niet", () => {
   const kaart = (tekst: RegExp) => [...motor.inhoud.ontwikkelingskaarten.values()].find((k) => tekst.test(JSON.stringify(k)))!.id;
-  for (const [tekst, prijs] of [[/volgende infrastructuuractivatie kost 2 geld extra/, 8], [/volgende infrastructuuractivatie kost 2 geld minder/, 4]] as const) {
+  for (const [tekst, prijs] of [[/volgende infrastructuuractivatie kost 4 geld extra/, 10], [/volgende infrastructuuractivatie kost 2 geld minder/, 4]] as const) {
     const s = tafel();
     f(s).bezoek = [{ kaart: kaart(tekst), wacht: true } as never];
     f(s).werf = [{ id: "S-oud", aanval: 2, verdediging: 1, schade: 0, fiche: null, drone: false }];
@@ -295,6 +294,7 @@ test("Noor: wie meer 1e plaatsen heeft, kiest er één; bij de andere krijgt zij
   const voor = s;
   s = antwoord(s, CORPORATIE);
   assert.deepEqual([s.rangorde[CORPORATIE], s.rangorde[GILDE], s.rangorde[RAAD]], [[ORSINI, null, null], [null, HALDEN, SARRA], [HALDEN, null, null]]);
+  assert.deepEqual(s.gildevolgorde, [HALDEN, ORSINI, SARRA], "ook in het Noodprotocol zakt Orsini naar de 2e plaats");
   assert.equal(f(s).geld, geld + 4, "de hele 1e beloning van de Corporatie");
   // In het Gilde kiest de 1e drie acties en de 2e één; Orsini en Halden kiezen er nu allebei één.
   const keuzes: [string, number][] = [];
@@ -323,7 +323,7 @@ test("Noor kijkt naar de rangorde na Gezant Mira", () => {
   s.ontwikkelstapel = s.ontwikkelstapel.filter((k) => k !== "OK-gezant-mira");
   bied(s, ORSINI, [CORPORATIE, 5], [GILDE, 3]);
   bied(s, HALDEN, [GILDE, 5]);
-  const na = antwoord(totVraag(s, "marker-hoger"), GILDE);
+  const na = antwoord(totVraag(s, "kaartmoment"), "Gezant Mira");
   assert.deepEqual([na.vraag!.soort, na.vraag!.opties], ["een-winst", [CORPORATIE, GILDE]]);
 });
 
@@ -397,17 +397,33 @@ test("Livia kopen: één keer +2 op je totaalbod bij een factie waar je 1e, 2e o
     VIER.forEach((id, i) => biedingen[i] && bied(s, id, [GILDE, biedingen[i]!]));
     return s;
   };
-  let s = totVraag(start(3, 3, 1), "bod-hoger");
+  let s = totVraag(start(3, 3, 1), "kaartmoment");
   f(s, HALDEN).invloed = 9;
   bied(s, HALDEN, [GILDE, 3], [GILDE, 1]);
-  assert.deepEqual([s.vraag!.speler, s.vraag!.opties, s.biedingenOpen], [ORSINI, ["niet", GILDE], true]);
-  assert.deepEqual(antwoord(s, "niet").rangorde[GILDE], [HALDEN, ORSINI, SARRA].map((x) => (x === SARRA ? LINDQVIST : x)));
-  s = antwoord(s, GILDE);
+  assert.deepEqual([s.vraag!.speler, s.vraag!.opties, s.biedingenOpen], [ORSINI, ["pas", "Livia Castellane"], true]);
+  assert.deepEqual(antwoord(s, "pas").rangorde[GILDE], [HALDEN, ORSINI, SARRA].map((x) => (x === SARRA ? LINDQVIST : x)));
+  s = antwoord(s, "Livia Castellane");
   assert.deepEqual([s.rangorde[GILDE], f(s).getapt], [[ORSINI, HALDEN, LINDQVIST], [LIVIA]]);
   s = generatie(s, 2);
   assert.equal(f(s).bodbonus, null);
   // 4e, of nergens: geen vraag.
-  for (const x of [start(1, 3, 3, 3), start()]) assert.throws(() => tot(x, (y) => (assert.notEqual(y.vraag?.soort, "aanschaf"), y.vraag?.soort === "bod-hoger")));
+  for (const x of [start(1, 3, 3, 3), start()]) assert.throws(() => tot(x, (y) => (assert.notEqual(y.vraag?.soort, "aanschaf"), y.vraag?.soort === "kaartmoment")));
+});
+
+test("Dubbelagent en Livia: wie eerder aan de beurt is, gaat eerst, en de ander mag daarna nog reageren", () => {
+  const start = (agent: string, livia: string) => {
+    const s = tafel();
+    f(s, agent).kaarten = ["OK-dubbelagent"];
+    f(s, livia).kaarten = [LIVIA];
+    s.ontwikkelstapel = s.ontwikkelstapel.filter((k) => k !== "OK-dubbelagent" && k !== LIVIA);
+    for (const id of [ORSINI, HALDEN]) bied(s, id, [GILDE, 3]);
+    return totVraag(s, "kaartmoment");
+  };
+  assert.deepEqual(start(ORSINI, HALDEN).vraag!.opties, ["pas", "Dubbelagent"]);
+  const s = start(HALDEN, ORSINI);
+  assert.deepEqual(s.vraag!.opties, ["pas", "Livia Castellane"]);
+  const na = antwoord(s, "Livia Castellane");
+  assert.deepEqual([na.vraag!.speler, na.vraag!.opties], [HALDEN, ["pas", "Dubbelagent"]]);
 });
 
 test("Amara kopen: één keer een tegel gebruiken die een ander deze biedfase al gebruikte", () => {

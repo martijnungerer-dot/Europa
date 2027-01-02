@@ -1,7 +1,7 @@
 import { LIVIABOD, meebieder } from "./bordpersonages.ts";
 import { betaalInvloed, weigerInvloed } from "./invloedskaarten.ts";
 import type { Baat } from "./opbrengst.ts";
-import { GENERATIES, type Tafel } from "./tafel.ts";
+import type { Tafel } from "./tafel.ts";
 import { som } from "./techniek.ts";
 
 /** Eén onderdeel van een factiebeloning (§7). */
@@ -32,11 +32,11 @@ const actie = (id: string, tekst: string): Onderdeel => ({ tekst, actie: id });
 
 const CORPORATIE = {
   direct: { tekst: "4 geld en 2 invloed", baten: [middel("geld", 4), middel("invloed", 2)] },
-  indirect: { tekst: "2 geldontwikkeling", baten: [token("G", 2)] },
+  indirect: { tekst: "1 geldontwikkeling", baten: [token("G", 1)] },
   actie: actie("corporatiekaart", "een Corporatiekaart plaatsen"),
 };
 const DENKTANK = {
-  direct: { tekst: "2 technologie- en 1 invloedontwikkeling", baten: [token("T", 2), token("I", 1)] },
+  direct: { tekst: "1 technologie- en 1 invloedontwikkeling", baten: [token("T", 1), token("I", 1)] },
   indirect: { tekst: "1 invloed en 1 invloedskaart", baten: [middel("invloed", 1), middel("invloedskaarten", 1)] },
 };
 const DENKTANKACTIES = {
@@ -48,7 +48,7 @@ const PROSPECTEERDERS = {
   indirect: { tekst: "1 Deep Space- en 1 technologieontwikkeling", baten: [token("D", 1), token("T", 1)] },
   actie: actie("verkenningsmissie-2", "Verkenningsmissie (2)"),
 };
-const GILDE = { direct: { tekst: "1 technologieontwikkeling en 1 invloedskaart", baten: [token("T", 1), middel("invloedskaarten", 1)] } };
+const GILDE = { direct: { tekst: "1 technologie- en 1 invloedontwikkeling en 1 invloedskaart", baten: [token("T", 1), token("I", 1), middel("invloedskaarten", 1)] } };
 const VAKBOND: Onderdeel = { tekst: "Vrienden in de Vakbond: 3 invloed voor 1 tijdelijke P", invloed: 3, latereP: 1 };
 const GILDEACTIES = {
   reparatie: actie("reparatie", "Reparatie"),
@@ -112,7 +112,7 @@ export const BELONINGEN: Record<string, [Beloning, Beloning, Beloning]> = {
   ],
 };
 
-/** Deze acties geven 1 VP; in generatie 5 is er geen biedfase meer en komt die direct (§7). */
+/** Deze acties geven 1 VP; na de laatste generatie komt die bij de eindtelling (§7). */
 const VP_ACTIES = ["corporatiekaart", "verkenningsmissie-2"];
 
 const BODBONUS = 2;
@@ -176,7 +176,7 @@ export function schuifMarkerOp(tafel: Tafel, speler: string, factie: string): vo
   const ander = rangorde[plaats - 1]!;
   rangorde[plaats - 1] = speler;
   rangorde[plaats] = ander;
-  // TESTAANNAME: ook in het Noodprotocol telt de nieuwe plaats in het Technisch Gilde (README, vraag 34).
+  // Ook in het Noodprotocol telt de nieuwe plaats in het Technisch Gilde (§7).
   if (factie === "FA-technisch-gilde" && ander) {
     s.gildevolgorde = s.gildevolgorde.map((id) => (id === speler ? ander : id === ander ? speler : id));
   }
@@ -197,10 +197,17 @@ function keerUit(tafel: Tafel, speler: string, factie: string, onderdeel: Onderd
     familie.vpPolitiek += RAAD_VP;
     return tafel.meld("vp", `${tafel.huis(speler)} krijgt ${RAAD_VP} VP als winnaar van de Kolonistenraad`, speler);
   }
-  if (tafel.staat.generatie < GENERATIES) familie.acties.push(onderdeel.actie);
-  else if (VP_ACTIES.includes(onderdeel.actie)) {
-    familie.vp += 1;
-    tafel.meld("vp", `${tafel.huis(speler)} krijgt 1 VP voor ${onderdeel.tekst}`, speler);
+  familie.acties.push(onderdeel.actie);
+}
+
+/** Na de laatste generatie komt er geen biedfase meer: een Actie met een VP-haak geeft dan bij de eindtelling haar VP (§7). */
+export function verzilverActies(tafel: Tafel): void {
+  for (const speler of tafel.staat.beurtvolgorde) {
+    const familie = tafel.familie(speler);
+    const aantal = familie.acties.filter((actie) => VP_ACTIES.includes(actie)).length;
+    if (aantal === 0) continue;
+    familie.vp += aantal;
+    tafel.meld("vp", `${tafel.huis(speler)} krijgt ${aantal} VP voor gewonnen Acties die niet meer gebruikt worden`, speler);
   }
 }
 

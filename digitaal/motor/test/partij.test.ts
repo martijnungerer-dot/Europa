@@ -5,16 +5,12 @@ import { ALLE, bewaakt, speelUit } from "./bewaking.ts";
 import { motor, willekeurig } from "./hulp.ts";
 
 test("150 willekeurige partijen lopen van opzet tot einde, met geldige standen na elke zet", () => {
-  let uitgespeeld = 0;
   for (let i = 0; i < 150; i++) {
     const { staat } = speelUit(`partij-${i}`, ALLE.slice(0, 3 + (i % 3)), bewaakt);
-    if (!staat.uitslag!.verloren) {
-      uitgespeeld++;
-      assert.equal(staat.generatie, 5);
-      assert.equal(staat.uitslag!.stand.length, 3 + (i % 3));
-    }
+    const hoogste = Math.max(...Object.values(staat.families).map((f) => f.vp));
+    assert.ok(staat.generatie === 6 || (staat.generatie >= 4 && hoogste >= 40), "het spel eindigt bij de grens of na generatie 6");
+    assert.equal(staat.uitslag!.stand.length, 3 + (i % 3));
   }
-  assert.ok(uitgespeeld > 0, "minstens één partij haalt de eindtelling");
 });
 
 test("elke zet die de motor aanbiedt, lukt ook echt; elke geweigerde zet niet", () => {
@@ -58,7 +54,7 @@ test("ongedaan maken: binnen de beurt, niet voorbij nieuwe informatie of het ein
   partij.maakOngedaan();
   assert.deepEqual(partij.staat, voor);
   assert.equal(partij.logboek.length, regels);
-  const kaart = partij.staat.lijn[8]!;
+  const kaart = partij.staat.lijn[5]!;
   partij.doe({ soort: "koop-af", speler, kaart }); // trekt een nieuwe kaart
   assert.equal(partij.kanOngedaan, false);
   assert.throws(() => partij.maakOngedaan(), /ongedaan/);

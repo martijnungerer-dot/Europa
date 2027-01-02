@@ -23,9 +23,25 @@ Infrastructuur is de toegangspoort tot onderstaande drie aanschafsoorten. Normaa
 
 | **Type**             | **Vorm**                          | **Werking**                                                                                                                                                                                                     | **Schaarste en limieten**                                                                                                                                         | **Prijsbaseline**                                                                       |
 |----------------------|-----------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------|
-| **Upgrade**          | Losse kaart naast het familiebord | Permanent en vlootbreed                                                                                                                                                                                         | Voorraad: N − level (min. 1). Geen maximum per speler (GEWIJZIGD 3-11-2026). Zelfde upgrade op hetzelfde level niet twee keer per speler. First-come: max 1 verkoop per upgrade per biedfase. | L1 ≈ 9 geldwaarde (9 geld, 1 populatie of equivalent); richtwaarden L2–L4: 16 / 20 / 28 |
+| **Upgrade**          | Losse kaart naast het familiebord | Permanent en vlootbreed                                                                                                                                                                                         | Voorraad: N − level (min. 1). Geen maximum per speler (GEWIJZIGD 3-11-2026). Zelfde upgrade op hetzelfde level niet twee keer per speler. First-come: max 1 verkoop per upgrade per biedfase. | 1 P, en vanaf level 2 ook geld: L2 7 geld, L3 11 geld, L4 19 geld (GEWIJZIGD 31-12-2026) |
 | **Technologiefiche** | Rond fiche op een schip of gesloten op je familiebord | Eenmalig gebruik. Je legt het op een schip of bewaart het gesloten op je familiebord; keert na gebruik terug naar de algemene voorraad. Ongebruikt blijft het fiche op het schip bij terugkeer naar de basis. | Onbeperkte activaties; alleen begrensd door de fysieke voorraad. Max 1 per schip, dus max 3 per vloot (GEWIJZIGD 3-11-2026; de uitzondering "3 met upgrade" vervalt). Een schip met een ongebruikte tech kan geen tweede krijgen.                        | ≈ 4 geld (L1); richtwaarden L2–L4: 8 / 12 / 16                                          |
-| **Enginekaart**      | Losse kaart naast het familiebord | Permanent en globaal — niet scheepsgebonden (economie, kaarten, facties)                                                                                                                                        | Zelfde regels als upgrades: voorraad N − level (min. 1), first-come per biedfase.                                                                                 | Richtwaarden: 8 / 16 / 20 / 28                                                          |
+| **Enginekaart**      | Losse kaart naast het familiebord | Permanent en globaal — niet scheepsgebonden (economie, kaarten, facties)                                                                                                                                        | Zelfde voorraad en first-come als upgrades: N − level (min. 1), één verkoop per biedfase. Een enginekaart kost alleen geld.                                                                                 | Richtwaarden: 8 / 16 / 20 / 28; Deep Space Raffinage 12                                                          |
+
+- **Een upgrade kost altijd 1 P.** GEWIJZIGD (31-12-2026, Martijn via chat en de nalooppagina) — TESTBASELINE. *Was: 9 / 16 / 20 / 28 geld, met op level 1 de keuze voor 1 P.* Die P telt als 9 geld en maakt upgrades schaars; de rest betaal je in geld. De verdeling op level 2 tot en met 4 (7, 11 en 19 geld) is een uitwerking van Claude.
+  - Een korting of een toeslag verandert alleen het geld, tot minstens 0. De P blijft 1. Dat geldt ook voor invloedskaarten zoals Doorbraak en Vriendenprijs (uitwerking van Claude).
+  - Koop je een upgrade via de Getijdencentrale, dan betaal je geen P (Bijlage A).
+  - Krijg je een upgrade gratis van een kaart, dan betaal je ook geen P.
+
+- **Eén eis per aankoop.** GEWIJZIGD (2-1-2027, Martijn via de keuzepagina), TESTBASELINE — Elk fiche, elke upgrade en elke enginekaart heeft precies één eis. Die staat op de tegel bij de prijs. De eis om de tegel te bouwen telt bij een aankoop niet mee. *Was: T 1, 3, 6 of 9 voor alles.*
+
+| **Level van de tegel** | **Technologiefiche** | **Upgrade** | **Enginekaart** |
+|---|---|---|---|
+| 1 | D 1 | T 1 | T 1 |
+| 2 | D 2 | T 3 | T 3, maar I 3 voor Signaalonderschepping |
+| 3 | D 3 | T 5 | I 5 voor Juridisch Vetorecht |
+| 4 | D 4 | T 7 | T 9 |
+
+- **Voorraad technologiefiches.** TOEGEVOEGD (2-1-2027, Martijn via de keuzepagina): van elk technologiefiche zijn er N − level, minstens 1, net als bij upgrades. Een gekocht fiche mag op elk eigen schip zonder tech, waar het ook ligt.
 
 - **Progressief principe:** verschijnt hetzelfde infrastructuurtype op meerdere levels, dan blijft de upgrade gelijk maar wordt het technologiefiche per level sterker (bijv. Phase Navigator: 1 → 2 → 3).
 
@@ -45,4 +61,4 @@ Infrastructuur is de toegangspoort tot onderstaande drie aanschafsoorten. Normaa
 
 - **Productienotitie:** de doos bevat per upgrade 1 reserve-exemplaar bovenop de voorraadformule, uitsluitend bereikbaar via kaarteffecten die 'buiten de voorraad om' leveren.
 
-TESTBASELINE — Prijzen L3/L4 van 20/28 voor upgrades en engines komen uit het eerdere koopkrachtmodel. Ze zijn nog niet gevalideerd tegen T1–T9, ketens, I-Incentives en de nieuwe P-bestedingen (§15).
+TESTBASELINE — De geldwaarde van L3/L4-upgrades en -engines (20/28) komt uit het eerdere koopkrachtmodel. Ze zijn nog niet gevalideerd tegen T1–T9, ketens, I-Incentives en de nieuwe P-bestedingen (§15).

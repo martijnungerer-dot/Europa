@@ -91,3 +91,9 @@ h3{margin:0;font:600 19px "Barlow Semi Condensed",sans-serif;color:#14202c;white
 .munt{background:radial-gradient(circle at 35% 28%,#ffeaa6,#f0bf45 48%,#cf911c);border-color:#96640a;color:#3d2a02}
 .regel .munt{display:inline-grid;width:21px;height:21px;border-width:1.5px;font-size:14px;vertical-align:middle;margin:-3px 0 -1px}
 .lot .regel .munt{width:19px;height:19px;font-size:13px}.lot .rij .munt{width:28px;height:28px;font-size:17px}
+/* Afkopen met een korte tekst (31-12-2026): een breder vak, met de tekst onder de prijs. */
+.onder:has(.afkoop .rij){grid-template-columns:142px 1fr}
+.afkoop:has(.rij){flex-direction:column;gap:2px;padding:4px 6px}
+.afkoop .rij{font-size:18px;gap:5px}.afkoop .rij:has(>:nth-child(3)){gap:4px}.afkoop .kaal{width:26px;height:26px}
+.afkoop .regel{margin:0;font-size:13px;line-height:1.18;white-space:normal}.afkoop .regel .munt{width:18px;height:18px;font-size:12px}
+.afkoop .regel .rond,.afkoop .regel .kaal{width:17px;height:17px;padding:2px}.afkoop .regel .kaal{padding:0}

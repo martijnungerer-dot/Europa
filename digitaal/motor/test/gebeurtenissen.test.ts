@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Keuze, Staat } from "../src/staat.ts";
 import { eventeffect } from "../src/gebeurtenissen.ts";
-import { antwoord, begin, doe, HALDEN, inhoud, LINDQVIST, motor, naarStatusfase, ORSINI, pas, reden, SARRA, volgendeBeurt } from "./hulp.ts";
+import { antwoord, begin, doe, HALDEN, inhoud, leg, LINDQVIST, motor, naarStatusfase, ORSINI, pas, reden, SARRA, volgendeBeurt } from "./hulp.ts";
 
 const RIJ = [ORSINI, HALDEN, LINDQVIST, SARRA];
 
@@ -11,7 +11,7 @@ function valt(kaart: string, pasAan: (s: Staat) => void = () => {}): Staat {
   const s = begin();
   s.stappen = s.stappen.filter((x) => x.doe !== "beurt");
   s.tijdlijn = [{ kaart, plaatser: null }];
-  s.lijn[8] = "OK-smokkelaarsloods";
+  s.lijn[5] = "OK-smokkelaarsloods";
   for (const f of Object.values(s.families)) Object.assign(f, { geld: 20, materialen: 3, invloed: 0, bonussen: [] });
   s.vloten = [];
   pasAan(s);
@@ -25,10 +25,10 @@ const alle = (s: Staat, keuze: (s: Staat) => Keuze): Staat => {
 };
 const schip = (id: string, waarden = [2, 2]) => ({ id, aanval: waarden[0]!, verdediging: waarden[1]!, schade: 0, fiche: null, drone: false });
 const legVloot = (s: Staat, id: string, eigenaar: string | null, vak: number | null, ...schepen: ReturnType<typeof schip>[]) =>
-  s.vloten.push({ id, eigenaar, vak, aankomst: 0, tot: null, extra: false, schepen });
+  s.vloten.push({ id, eigenaar, vak, tot: null, extra: false, schepen });
 
 test("§14: de motor kent alle eventteksten", () => {
-  const open = [...inhoud.events.values()].filter((e) => e.effecttekst && !e.plaatser && !eventeffect(e.effecttekst)).map((e) => e.naam);
+  const open = [...inhoud.events.values()].filter((e) => e.effecttekst && !eventeffect(e.effecttekst)).map((e) => e.naam);
   assert.deepEqual(open, []);
 });
 
@@ -74,18 +74,18 @@ test("§14 De Grote Zonnevlam: de volgende ronde heeft niemand een gridactie, da
       assert.deepEqual([s.ronde, s.beurt!.gridacties], [ronde, ronde === 2 ? 0 : 1]);
       if (ronde === 2) assert.match(motor.zetten(s).find((z) => z.zet.soort === "scheepswerf")!.reden!, /Zonnevlam/);
       s.tijdlijn = [];
-      s.lijn[8] = "OK-smokkelaarsloods";
+      s.lijn[5] = "OK-smokkelaarsloods";
       s = pas(s).staat;
     }
   }
 });
 
-test("§14 De Ark Arriveert: 1 P voor 5 geld; in ronde 5 pas na de reset, in generatie 5 helemaal niet", () => {
+test("§14 De Ark Arriveert: 1 P voor 5 geld; in ronde 5 pas na de reset, in de laatste generatie helemaal niet", () => {
   let s = alle(valt("EV2-03", (x) => (x.families[HALDEN]!.geld = 4)), () => "1 tijdelijke P");
   assert.deepEqual([van(s, "geld"), van(s, "P")], [[15, 4, 15, 15], [3, 2, 3, 3]]);
   s = antwoord(valt("EV2-03", (x) => (x.ronde = 5)), "1 tijdelijke P");
   assert.deepEqual([s.families[ORSINI]!.P, s.families[ORSINI]!.latereP], [2, 1]);
-  assert.notEqual(valt("EV2-03", (x) => Object.assign(x, { ronde: 5, generatie: 5 })).vraag?.soort, "ark");
+  assert.notEqual(valt("EV2-03", (x) => Object.assign(x, { ronde: 5, generatie: 6 })).vraag?.soort, "ark");
 });
 
 test("§14 In de Greep van Jupiter: iedere familie beweegt één vloot gratis", () => {
@@ -126,7 +126,7 @@ test("§14 Iets Leeft onder het IJs: 2 tokens op het laagste spoor, bij gelijke 
   assert.deepEqual(s.families[HALDEN]!.sporen, { G: 3, T: 1, D: 4, I: 3 });
 });
 
-const TEGELS = ["IN-pompstation-l1", "IN-scheepswerf-l1", "IN-wapendepot-l2", "IN-academie-l3"];
+const TEGELS = ["IN-datacentrum-l1", "IN-sensorpost-l1", "IN-wapendepot-l2", "IN-academie-l3"];
 const scheur = (kaart: string, pasAan: (s: Staat) => void = () => {}) => valt(kaart, (x) => {
   x.tegels = TEGELS.map((id) => ({ id, actief: true }));
   pasAan(x);
@@ -148,13 +148,21 @@ test("§14 Het IJs Breekt: bij gelijk level kiest de eerste familie; een bescher
   };
   let s = scheur("EV3-06", arm);
   assert.deepEqual([s.vraag!.soort, s.vraag!.speler, s.vraag!.opties], ["scheur", ORSINI, TEGELS.slice(0, 2)]);
-  s = antwoord(s, "IN-pompstation-l1");
-  assert.deepEqual(dicht(s), ["IN-pompstation-l1", "IN-wapendepot-l2", "IN-academie-l3"]);
+  s = antwoord(s, "IN-datacentrum-l1");
+  assert.deepEqual(dicht(s), ["IN-datacentrum-l1", "IN-wapendepot-l2", "IN-academie-l3"]);
   s = scheur("EV2-02", (x) => {
     arm(x);
-    x.beschermd = ["IN-academie-l3", "IN-pompstation-l1"];
+    x.beschermd = ["IN-academie-l3", "IN-datacentrum-l1"];
   });
-  assert.deepEqual(dicht(s), ["IN-scheepswerf-l1", "IN-wapendepot-l2"]);
+  assert.deepEqual(dicht(s), ["IN-sensorpost-l1", "IN-wapendepot-l2"]);
+});
+
+test("§13 ook een event laat het Pompstation en de Scheepswerf droog", () => {
+  const s = scheur("EV2-02", (x) => {
+    for (const f of Object.values(x.families)) f.materialen = 0;
+    x.tegels = ["IN-pompstation-l1", "IN-scheepswerf-l1", "IN-datacentrum-l1"].map((id) => ({ id, actief: true }));
+  });
+  assert.deepEqual(dicht(s), ["IN-datacentrum-l1"]);
 });
 
 test("§14 De Dag van Vrijheid: P aangevuld tot de vaste voorraad, en 2 invloed", () => {
@@ -165,13 +173,13 @@ test("§14 De Dag van Vrijheid: P aangevuld tot de vaste voorraad, en 2 invloed"
   assert.deepEqual([van(s, "P"), van(s, "invloed")], [[2, 4, 2, 2], [2, 2, 2, 2]]);
 });
 
-test("§14 kleine effecten: Hulpzending, Vrachtcontract, Wervingsgolf, Nieuwe signalen, Komeetsignaal en de herstelploegen", () => {
+test("§14 kleine effecten: Hulp uit het Donker, Het Feest van het IJs, Roep om Pioniers, Iets Antwoordt, De Komeet en de herstelploegen", () => {
   assert.deepEqual(van(valt("EV1-10", (x) => (x.families[HALDEN]!.materialen = 0)), "materialen"), [3, 1, 3, 3]);
   assert.deepEqual(van(valt("EV2-08", (x) => {
     x.families[ORSINI]!.versnellers = 1;
     x.missie.links = [SARRA];
   }), "geld"), [21, 20, 20, 21]);
-  const weg = begin().lijn[7]!;
+  const weg = begin().lijn[4]!;
   assert.ok(valt("EV1-09").aflegstapel.includes(weg));
   let s = valt("EV2-09", (x) => (x.families[HALDEN]!.sporen.D = 5));
   assert.deepEqual([s.vraag!.speler, s.vraag!.geheim], [HALDEN, true]);
@@ -179,7 +187,7 @@ test("§14 kleine effecten: Hulpzending, Vrachtcontract, Wervingsgolf, Nieuwe si
   s = antwoord(s, b!);
   assert.deepEqual(s.laagdecks["2"].slice(0, 2), [b, a]);
   s = scheur("EV3-09", (x) => x.tegels.forEach((t) => (t.actief = false)));
-  s = antwoord(s, "IN-scheepswerf-l1");
+  s = antwoord(s, "IN-sensorpost-l1");
   assert.deepEqual(dicht(s), ["IN-wapendepot-l2", "IN-academie-l3"]);
 });
 
@@ -191,7 +199,7 @@ test("§14 restkaart: alle overgebleven events werken in stap 5, na elkaar en v�
     s.tijdlijn = [];
   }
   s.pot = 100;
-  s.lijn[8] = "OK-smokkelaarsloods";
+  s.lijn[5] = "OK-smokkelaarsloods";
   s.tegels = TEGELS.map((id) => ({ id, actief: true }));
   s.vloten = [];
   for (const f of Object.values(s.families)) Object.assign(f, { geld: 20, materialen: 0, biedingen: [], bezoek: [] });
@@ -201,26 +209,26 @@ test("§14 restkaart: alle overgebleven events werken in stap 5, na elkaar en v�
   // De Academie en het Wapendepot liepen in stap 5 onder: geen onderhoud, daarna herstelt de pot ze voor level + 2.
   const onderhoud = 5 + Object.values(s.families).reduce((n, f) => n + f.vasteP, 0) + 1 + 1;
   assert.deepEqual([van(s, "materialen"), dicht(s)], [[1, 1, 1, 1], []]);
-  assert.equal(s.pot, 100 + 3 + 4 + 4 - onderhoud - (2 + 2) - (3 + 2));
+  assert.deepEqual([s.pot, s.potMaterialen], [100 + 3 + 4 - onderhoud - (2 + 2) - (3 + 2), 2]);
 });
 
-test("§14 restkaart: Wervingsgolf laat de ontwikkelingslijn dan liggen", () => {
+test("§14 restkaart: Roep om Pioniers legt ook dan twee kaarten van de lijn af (§2)", () => {
   let s = begin();
   while (s.ronde < 5 || s.beurt!.speler !== s.beurtvolgorde.at(-1)) {
     s = pas(s).staat;
     while (s.vraag) s = antwoord(s, s.vraag.opties[0]!);
     s.tijdlijn = [];
   }
-  s.lijn[8] = "OK-smokkelaarsloods";
-  const plek8 = s.lijn[7];
+  s.lijn[5] = "OK-smokkelaarsloods";
+  const plek5 = s.lijn[4];
   s.tijdlijn = ["EV1-02", "EV1-09"].map((kaart) => ({ kaart, plaatser: null }));
   s = naarStatusfase(s);
   while (s.vraag && s.vraag.soort !== "aanschaf") s = antwoord(s, s.vraag.opties[0]!);
-  assert.ok(s.lijn.includes(plek8!), "de kaart op plek 8 schuift alleen door");
+  assert.ok(!s.lijn.includes(plek5!) && s.aflegstapel.includes(plek5!));
 });
 
 const markt = (speler: string) => ({ soort: "markt", speler }) as const;
-test("§14 Handelskonvooi en Handelsdag: iedere familie koopt in de volgende ronde één keer 1 materiaal voor 2 geld, zonder hoofdactie", () => {
+test("§14 De Markt op het IJs en De Grote Veiling: iedere familie koopt in de volgende ronde één keer 1 materiaal voor 2 geld, zonder hoofdactie", () => {
   let s = valt("EV1-08");
   assert.equal(s.ronde, 2);
   const [pot, wie] = [s.pot, s.beurt!.speler];
@@ -233,6 +241,116 @@ test("§14 Handelskonvooi en Handelsdag: iedere familie koopt in de volgende ron
   assert.match(reden(s, markt(s.beurt!.speler))!, /geen/);
 });
 
-test("§14 Rijke ader: 1 materiaal voor wie deze generatie een hemellichaam in laag 2 of 3 innam of ontdekte", () => {
+test("§14 Schatten uit de Wilde Grens: 1 materiaal voor wie deze generatie een hemellichaam in laag 2 of 3 innam of ontdekte", () => {
   assert.deepEqual(van(valt("EV3-07", (x) => (x.families[SARRA]!.hemelvondst = true)), "materialen"), [3, 3, 3, 4]);
+});
+
+/** Een Corporatiekaart van Orsini valt; daarna is Orsini aan de beurt. */
+const corporatie = (kaart: string, pasAan: (s: Staat) => void = () => {}) => valt(kaart, (s) => {
+  s.tijdlijn = [{ kaart, plaatser: ORSINI }];
+  pasAan(s);
+});
+const aanZet = (s: Staat, speler: string): Staat => {
+  Object.assign(s.beurt!, { speler, hoofdacties: 1, gridacties: 1 });
+  return s;
+};
+
+test("§14 De Lege Kluis: alle materialen uit de pot, de plaatser krijgt er hooguit 2 van", () => {
+  let s = corporatie("EC-01", (x) => Object.assign(x, { pot: 5, potMaterialen: 6 }));
+  assert.deepEqual([s.pot, s.potMaterialen, van(s, "materialen")], [8, 0, [5, 3, 3, 3]]);
+  s = corporatie("EC-01", (x) => (x.potMaterialen = 1));
+  assert.deepEqual([s.potMaterialen, van(s, "materialen")], [0, [4, 3, 3, 3]]);
+  assert.deepEqual(van(corporatie("EC-01"), "materialen"), [3, 3, 3, 3]);
+});
+
+test("§14 Het Dividend: 4 geld uit de pot voor de plaatser, of wat er ligt", () => {
+  let s = corporatie("EC-04", (x) => (x.pot = 9));
+  assert.deepEqual([s.pot, van(s, "geld")], [5, [24, 20, 20, 20]]);
+  s = corporatie("EC-04", (x) => (x.pot = 3));
+  assert.deepEqual([s.pot, van(s, "geld")], [0, [23, 20, 20, 20]]);
+});
+
+const metTol = (geld = 20) => {
+  const s = corporatie("EC-02", (x) => {
+    for (const id of [ORSINI, HALDEN]) Object.assign(x.families[id]!.sporen, { T: 6, D: 4 });
+    legVloot(x, "V90", ORSINI, 0, schip("S90"));
+    legVloot(x, "V91", HALDEN, 1, schip("S91"));
+    x.families[HALDEN]!.geld = geld;
+  });
+  // H2-02 heeft alle hyperlanes open.
+  for (const plek of [0, 1, 3, 4, 5]) leg(s, plek, "H2-02");
+  return s;
+};
+const reis = (s: Staat, speler: string, vloot: string, doel: number | "basis") => doe(aanZet(s, speler), { soort: "beweeg", speler, vloot, doel });
+
+test("§14 Tol op de Hyperlanes: 2 geld aan de bank per laaggrens, omhoog en omlaag; de plaatser betaalt niets", () => {
+  let s = metTol();
+  const { pot } = s;
+  s = reis(s, HALDEN, "V91", 4);
+  assert.deepEqual([s.families[HALDEN]!.geld, s.pot], [18, pot]);
+  s = metTol();
+  s.vloten.find((v) => v.id === "V91")!.vak = 4;
+  assert.equal(reis(s, HALDEN, "V91", 1).families[HALDEN]!.geld, 18);
+  assert.equal(reis(metTol(), ORSINI, "V90", 3).families[ORSINI]!.geld, 20);
+});
+
+test("§14 Tol op de Hyperlanes: binnen een laag gratis, en wie te weinig heeft betaalt wat er is", () => {
+  const s = metTol();
+  s.vloten.find((v) => v.id === "V91")!.vak = 4;
+  assert.equal(reis(s, HALDEN, "V91", 5).families[HALDEN]!.geld, 20);
+  assert.equal(reis(metTol(1), HALDEN, "V91", 4).families[HALDEN]!.geld, 0);
+});
+
+const KANTOOR = "IN-diplomatiek-kantoor-l1";
+const WERF = "IN-scheepswerf-l1";
+
+test("§14 Exclusieve Rechten: de plaatser kiest 2 verschillende tegels en alleen hij gebruikt ze nog", () => {
+  let s = corporatie("EC-03", (x) => x.tegels.push({ id: KANTOOR, actief: true }));
+  assert.equal(s.vraag!.speler, ORSINI);
+  s = antwoord(s, KANTOOR);
+  assert.ok(!s.vraag!.opties.includes(KANTOOR));
+  s = antwoord(s, WERF);
+  assert.equal(s.vraag, null);
+  assert.match(reden(aanZet(s, HALDEN), { soort: "p-tegel", speler: HALDEN, tegel: KANTOOR })!, /Exclusieve Rechten/);
+  assert.doesNotMatch(reden(aanZet(s, ORSINI), { soort: "p-tegel", speler: ORSINI, tegel: KANTOOR }) ?? "", /Exclusieve Rechten/);
+});
+
+test("§14 Tol op de Hyperlanes en Exclusieve Rechten gelden één generatie", () => {
+  let s = metTol();
+  s.exclusief = { speler: ORSINI, tegels: [KANTOOR] };
+  s.pot = 90;
+  s = naarStatusfase(s);
+  while (s.vraag && s.generatie === 1) s = antwoord(s, s.vraag.opties[0]!);
+  assert.deepEqual([s.generatie, s.tol, s.exclusief], [2, null, null]);
+});
+
+/** Van een kaart die in ronde 5 valt tot de eerste beurt van de volgende generatie. */
+const naarVolgende = (s: Staat): Staat => {
+  s.pot = 90;
+  while (s.generatie === 1 || s.fase !== "biedfase" || s.vraag) s = s.vraag ? antwoord(s, s.vraag.opties[0]!) : volgendeBeurt(s);
+  return s;
+};
+const inRonde5 = (x: Staat) => void (x.ronde = 5);
+
+test("§2, §14 na ronde 5: Tol, Exclusieve Rechten en De Markt gelden de volgende generatie", () => {
+  let s = corporatie("EC-02", inRonde5);
+  assert.deepEqual([s.tol, s.straks.tol], [null, { vrij: ORSINI }]);
+  s = naarVolgende(s);
+  assert.deepEqual([s.generatie, s.ronde, s.tol, s.straks.tol], [2, 1, { vrij: ORSINI }, null]);
+
+  s = corporatie("EC-03", (x) => {
+    inRonde5(x);
+    x.tegels.push({ id: KANTOOR, actief: true });
+  });
+  s = antwoord(antwoord(s, KANTOOR), WERF);
+  assert.equal(s.exclusief, null);
+  assert.deepEqual(naarVolgende(s).exclusief, { speler: ORSINI, tegels: [KANTOOR, WERF] });
+
+  s = naarVolgende(valt("EV1-08", inRonde5));
+  assert.equal(reden(s, markt(s.beurt!.speler)), null);
+});
+
+test("§2, §14 na ronde 5 in de laatste generatie doet Exclusieve Rechten niets", () => {
+  const s = corporatie("EC-03", (x) => Object.assign(x, { ronde: 5, generatie: 6 }));
+  assert.ok(!/alleen jij/.test(s.vraag?.tekst ?? ""));
 });

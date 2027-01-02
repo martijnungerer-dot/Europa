@@ -8,7 +8,7 @@ GEWIJZIGD (29-12-2026, Martijn via chat en keuzepagina): wetten liggen op de tij
 
 **1. De stapel.** Schud bij de spelopzet alle elf wetkaarten tot een gesloten stapel.
 
-**2. Kiezen.** Wie de Kolonistenraad wint, trekt in statusfase stap 9 drie wetten en bekijkt ze geheim. Hij kiest er één en schudt de andere twee terug in de stapel. Wint niemand de Kolonistenraad, dan komt er geen wet. In generatie 5 vervalt stap 9; de winnaar krijgt dan alleen zijn 2 VP.
+**2. Kiezen.** Wie de Kolonistenraad wint, trekt in statusfase stap 9 drie wetten en bekijkt ze geheim. Hij kiest er één en schudt de andere twee terug in de stapel. Wint niemand de Kolonistenraad, dan komt er geen wet. In de laatste generatie vervalt stap 9; de winnaar krijgt dan alleen zijn 2 VP.
 
 **3. Op de tijdlijn.** De gekozen wet wordt met vier eventkaarten geschud en ligt open op de tijdlijn (§14). Generatie 1 heeft geen wet. Er zijn dus hooguit vier gewone stemmingen per spel.
 
@@ -25,27 +25,27 @@ GEWIJZIGD (29-12-2026, Martijn via chat en keuzepagina): wetten liggen op de tij
 
 Een effect dat je zelf mag inzetten, kies je gesloten bij je stem. Hooggerechtshof werkt na het onthullen.
 
-**7. Uitslag.** De variant met de meeste stemkracht is aangenomen. Een meerderheid is niet nodig en de wet afwijzen kan niet. Bij gelijkspel beslist de familie die de wet op de tijdlijn bracht.
+**7. Uitslag.** De variant met de meeste stemkracht is aangenomen. Een meerderheid is niet nodig en de wet afwijzen kan niet. Ook een variant waar niemand op stemt, kan winnen door de stembonus. Extra stemkracht van Motie van orde telt voor de variant, niet voor de steun van een familie (2-1-2027, Martijn via de keuzepagina). Bij gelijkspel kiest de familie met de meeste invloed op dat moment, daarna de beurtvolgorde (§2; GEWIJZIGD 2-1-2027, Martijn via de keuzepagina; was: wie de wet bracht).
 
 **8. Geld en ingang.** De pot krijgt eenmalig het bedrag bij de aangenomen variant (§19.3). De wet geldt direct, naast alle andere wetten, tot het einde van het spel of tot iemand haar weghaalt. Staat er "in een generatie" of "deze generatie" in een wet, dan telt de hele generatie mee, ook de rondes vóór de stemming.
 
 **9. Inzet is weg.** Alle ingezette losse invloed en legitimiteit is uitgegeven, ook als je variant verliest.
 
-**10. Punten.** Elke familie die op de aangenomen variant stemde, krijgt 2 VP. De familie die daar de meeste stemkracht op legde, krijgt 1 VP extra; bij een gelijke stand krijgt niemand die (testregel). Wie de Kolonistenraad wint, krijgt daar bij de factieresolutie altijd 2 VP voor.
+**10. Punten.** Elke familie die op de aangenomen variant stemde, krijgt 2 VP. De familie die daar de meeste stemkracht op legde, krijgt 1 VP extra; bij een gelijke stand geldt de basisregel (§2; GEWIJZIGD 2-1-2027, was: niemand). Wie de Kolonistenraad wint, krijgt daar bij de factieresolutie altijd 2 VP voor.
 
-**11. Niet genoeg geld.** Kun je een betaling uit een wet niet helemaal doen, dan betaal je wat je hebt.
+**11. Niet genoeg geld.** Hier geldt de basisregel: je betaalt wat je hebt (§2).
 
 ## 19.2 Opnieuw stemmen en weghalen
 
 TOEGEVOEGD (29-12-2026, Martijn via keuzepagina; uitwerking van Claude).
 
-**Herstemming.** Sommige kaarten en één familiebord laten de tafel opnieuw stemmen. Wie dat begint, wijst meteen een geldende wet aan.
+**Herstemming.** Sommige kaarten, één familiebord en de versneller Agendazetter (Bijlage B, TOEGEVOEGD 31-12-2026) laten de tafel opnieuw stemmen. Wie dat begint, wijst meteen een geldende wet aan.
 
 - De tafel stemt aan het einde van deze ronde, na de tijdlijn, over de drie varianten van die wet. Stemmen en tellen gaat zoals in §19.1.
-- Wie de herstemming begon, beslist bij gelijkspel. De +1 stemkracht voor het brengen van de wet geldt niet.
+- Bij gelijkspel geldt dezelfde regel als in §19.1. De +1 stemkracht voor het brengen van de wet geldt niet. Wie met Agendazetter begon, heeft bij deze stemming 3 stemkracht extra.
 - De nieuwe uitslag vervangt de oude en geldt direct. Dezelfde variant mag weer winnen.
 - De pot krijgt niets.
-- Alleen de familie met de meeste stemkracht op de aangenomen variant krijgt VP: 1. Bij een gelijke stand krijgt niemand die.
+- Alleen de familie met de meeste stemkracht op de aangenomen variant krijgt VP: 1. Bij een gelijke stand geldt de basisregel (§2).
 - Over dezelfde wet is er hooguit één herstemming per generatie. Zijn er in één ronde meer herstemmingen, over verschillende wetten, doe ze dan in de volgorde waarin ze begonnen.
 - Is de wet weggehaald voordat er is gestemd, dan vervalt de herstemming.
 
@@ -73,6 +73,8 @@ TOEGEVOEGD (29-12-2026, Martijn via keuzepagina; uitwerking van Claude).
 
 ## 19.4 De elf wetkaarten
 
+Open protocollen telt alleen bij het kopen van een upgrade, fiche of enginekaart, niet voor het aantal technische subacties (bevestigd 2-1-2027, Martijn via de keuzepagina).
+
 De kolom "Herkenbaar als" is uitleg en komt niet op de kaart. De stembonus telt mee bij de stemkracht van die variant. De stembonussen zijn nog die van vóór 28-12-2026; bedragen en stembonussen blijven testwaarden. "Naar de pot" is het geld dat de pot eenmalig krijgt als de variant bij een gewone stemming wint.
 
 ### 1. Verdeling van de koloniale welvaart
@@ -83,7 +85,7 @@ De kolom "Herkenbaar als" is uitleg en komt niet op de kaart. De stembonus telt 
 |---|---|---|---|---|---|
 | Links | **Progressieve herverdeling** | Herverdelen: de rijkste deelt met de armste | Heeft één familie de hoogste G en één de laagste, dan geeft de hoogste bij de inkomensstap 4 geld aan de laagste. | −1 | 4 |
 | Midden | **Koloniale reservebijdrage** | Iedereen dezelfde belasting, voor een buffer | Elke familie betaalt 1 geld van haar inkomen aan de pot. | +1 | 2 |
-| Rechts | **Burgerdividend** | Kleinere overheid: geld terug naar de burger | Na het onderhoud krijgt elke familie 1 geld uit de pot, als er genoeg is voor iedereen. | +2 | 6 |
+| Rechts | **Burgerdividend** | Kleinere overheid: geld terug naar de burger | Na het onderhoud krijgt elke familie 1 geld uit de pot. | +2 | 6 |
 
 ### 2. Handvest voor infrastructuur
 
@@ -103,7 +105,7 @@ De kolom "Herkenbaar als" is uitleg en komt niet op de kaart. De stembonus telt 
 |---|---|---|---|---|---|
 | Links | **Gemeenschappelijk erfgoed** | Grondstoffen zijn van iedereen | Bij elke claim in laag 2 of 3 betaal je 1 geld aan de pot. | 0 | 3 |
 | Midden | **Exploratievergunningen** | Vergunningen: wie veel wint, betaalt mee | Vanaf je tweede claim in een generatie betaal je per claim 1 geld aan de pot. | +1 | 3 |
-| Rechts | **Eerste claimdoctrine** | Wie het eerst komt, wordt eigenaar | Bij elke claim in laag 2 of 3 krijg jij 1 van de 2 geld die naar de pot gaan. | +2 | 5 |
+| Rechts | **Eerste claimdoctrine** | Wie het eerst komt, wordt eigenaar | Bij elke claim in laag 2 of 3 krijg jij 1 geld uit de pot. | +2 | 5 |
 
 ### 4. Het kennisstatuut
 
@@ -171,7 +173,7 @@ De kolom "Herkenbaar als" is uitleg en komt niet op de kaart. De stembonus telt 
 
 | | Variant | Herkenbaar als | Wet | Stembonus | Naar de pot |
 |---|---|---|---|---|---|
-| Links | **Gemeenschappelijke productie** | De staat bouwt | Infrastructuur die de pot betaalt, kost 2 geld minder. | 0 | 3 |
+| Links | **Gemeenschappelijke productie** | De staat bouwt | Infrastructuur die de pot betaalt, kost 2 geld minder; materialen betaalt zij gewoon. | 0 | 3 |
 | Midden | **Gereguleerde aanbesteding** | Een markt met een rem op de grootste | Wie in één bouwstap een tweede tegel koopt, betaalt 2 geld aan de pot. | +2 | 3 |
 | Rechts | **Beschermde concessies** | Privébezit: de eigenaar int huur | Wie een tegel activeert die een andere familie kocht, betaalt die familie 1 geld. | +1 | 4 |
 
@@ -188,14 +190,15 @@ De kolom "Herkenbaar als" is uitleg en komt niet op de kaart. De stembonus telt 
 **Uitleg bij de kaarten**
 
 - **Technische aankoop** (wet 4): een upgrade, technologiefiche of enginekaart.
-- **Patentrechten** (wet 4): hebben twee families samen de hoogste T, dan betaalt niemand. De hoogste T betaalt zelf niets.
-- **Gelijke G** (wet 1): hebben twee families samen de hoogste of samen de laagste G, dan gebeurt er bij Progressieve herverdeling niets.
-- **Burgerdividend** (wet 1): is er niet genoeg geld voor elke familie, dan krijgt niemand iets.
+- **Patentrechten** (wet 4): hebben twee families samen de hoogste T, dan krijgt één familie het geld, volgens de basisregel voor een gelijke stand (§2; GEWIJZIGD 2-1-2027). De hoogste T betaalt zelf niets.
+- **Gelijke G** (wet 1): hebben twee families samen de hoogste of samen de laagste G, dan wijst de basisregel voor een gelijke stand er één aan (§2; GEWIJZIGD 2-1-2027). Staat iedereen gelijk, dan gebeurt er niets.
+- **Burgerdividend** (wet 1): is er niet genoeg geld voor elke familie, dan betaalt de pot in beurtvolgorde tot hij leeg is (§2; GEWIJZIGD 2-1-2027, was: niemand iets).
 - **Deregulering van de bouw** (wet 2): de prijs in geld daalt nooit onder 0. Materiaal betaal je gewoon. Het geldt niet voor tegels die de pot betaalt.
 - **Demilitarisering** (wet 6): de aanval daalt nooit onder 0.
 - **Bestuursstatuut** (wet 8): geldt per factie. Is er geen 2e plaats, dan gebeurt er bij Coalitiebestuur en Consultatierecht niets.
 - **Coalitiebestuur** (wet 8): de winnaar kiest welke beloning hij weggeeft en krijgt die zelf niet. De 2e plaats krijgt haar naast zijn eigen keuze. De winnaar kiest eerst. Uitwerking van Claude: een Actie die hij mag kiezen, is één beloning. Bij de Denktank geeft hij dus een van de twee Acties weg en krijgt hij er zelf geen; bij het Technisch Gilde geeft hij één Gilde-actie weg en kiest hij er zelf nog twee uit de andere drie. Bij de Kolonistenraad verandert er niets, want daar krijgt de 2e plaats Direct en Indirect al. De basis ability geef je nooit weg.
 - **Betalingen aan "de pot"** gaan naar de gemeenschapspot. Staat er geen ontvanger bij, dan gaat het geld naar de bank (wet 4 links, wet 9).
+- **Eerste claimdoctrine** (wet 3): de pot betaalt de 1 geld uit haar geld, ook als het hemellichaam materialen geeft. Heeft de pot geen geld, dan krijg je niets. GEWIJZIGD (31-12-2026), omdat de potwaarde niet meer altijd geld is.
 - **Beschermde concessies** (wet 10): een fiche in de kleur van de koper ligt op de tegel (§9). Ankertegels en tegels die de pot bouwt, hebben geen koper; daar betaal je niets extra.
 - **Quotum** (wet 9): telt voor de hele tafel samen, niet per familie.
 - **Gemeenschappelijke productie** (wet 10): de winnaar van het Technisch Gilde kiest wat de pot bouwt, zoveel tegels als de pot kan betalen (§9).

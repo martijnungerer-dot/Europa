@@ -28,7 +28,7 @@ export function valt(kaart: string, vooraf: (s: Staat) => void = () => {}): Staa
   vooraf(s);
   while (s.beurt) {
     const laatste = s.beurt.speler === SARRA;
-    if (laatste) legKaart(s, 9, kaart);
+    if (laatste) legKaart(s, 6, kaart);
     s = pas(s).staat;
     if (laatste) return s;
   }
@@ -40,14 +40,14 @@ export function koop(kaart: string, vooraf: (s: Staat) => void = () => {}): Staa
   f(s).legitimiteit = 3;
   f(s).sporen = { G: 4, T: 4, D: 4, I: 0 };
   vooraf(s);
-  legKaart(s, 6, kaart);
+  legKaart(s, 3, kaart);
   return doe(s, { soort: "koop-kaart", speler: ORSINI, kaart, betaal: "geld" });
 }
 /** Volgende beurt van Orsini, zonder dat er iets anders gebeurt. */
 export function verder(s: Staat): Staat {
   do {
     s.tijdlijn = [];
-    legKaart(s, 9, "OK-magistraat-corwin");
+    legKaart(s, 6, "OK-magistraat-corwin");
     s = beantwoord(pas(s).staat);
   } while (s.beurt && s.beurt.speler !== ORSINI);
   return s;

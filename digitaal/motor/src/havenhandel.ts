@@ -1,6 +1,7 @@
 import { isSafeHaven, laagVan } from "./grid.ts";
 import type { Handelswaar, Handelszet, Schip, StapVan, Vloot, Afhandeling } from "./staat.ts";
 import type { Tafel } from "./tafel.ts";
+import { losseKaarten } from "./invloedskaarten.ts";
 import { VERDEDIGINGSWERK } from "./techniek.ts";
 
 const NIET = "niet";
@@ -39,12 +40,6 @@ const schepenHier = (tafel: Tafel, speler: string, vak: number): Schip[] => vlot
 export const handelaars = (tafel: Tafel, speler: string, vak: number): string[] =>
   vlotenHier(tafel, speler, vak).length === 0 ? [] : tafel.staat.beurtvolgorde.filter((id) => id !== speler && vlotenHier(tafel, id, vak).length > 0);
 
-/** Een invloedskaart die klaarligt voor je volgende actie, ruil je niet. */
-const losseKaarten = (tafel: Tafel, speler: string): string[] => {
-  const hand = [...tafel.familie(speler).invloedskaarten];
-  if (tafel.staat.beurt?.speler === speler) for (const { kaart } of tafel.staat.beurt.klaar) hand.splice(hand.indexOf(kaart), 1);
-  return hand;
-};
 /** Een verdedigingswerk ligt op dezelfde plek, maar is geen technologiefiche (§11). */
 const isTechfiche = (fiche: string | null): fiche is string => fiche !== null && fiche !== VERDEDIGINGSWERK;
 /** Alles van deze soort wat deze familie hier kan ruilen; bij fiches eerst de schepen, dan het familiebord. */

@@ -42,7 +42,7 @@ test("§7 Noodreparatie, de basis ability van het Gilde: hetzelfde, één keer p
   assert.deepEqual([f(geleend).gebruikt, f(geleend).invloedskaarten], [[], []]);
 });
 
-test("§7 Versnelde Bouw: koop een tegel volgens de gewone regels en gebruik hem meteen; hij telt mee voor je 2 tegels", () => {
+test("§7 Versnelde Bouw: koop een tegel volgens de gewone regels en gebruik hem meteen; hij komt boven op je 2 tegels", () => {
   const s = met(["versnelde-bouw"], (x) => {
     x.tegels = x.tegels.filter((t) => t.id !== KANTOOR);
     x.aanbod = [KANTOOR, "IN-academie-l3"];
@@ -51,8 +51,11 @@ test("§7 Versnelde Bouw: koop een tegel volgens de gewone regels en gebruik hem
   const zet = (tegel: string): Zet => ({ soort: "versnelde-bouw", speler: ORSINI, tegel });
   assert.match(reden(s, zet("IN-academie-l3"))!, /T ≥ 6/);
   const na = doe(s, zet(KANTOOR));
-  assert.deepEqual([50 - f(na).geld, 9 - f(na).materialen, f(na).extraAanschaf, f(na).sporen.I, na.vraag!.soort], [2, 1, -1, 1, "tegelgebruik"]);
-  assert.deepEqual(na.tegels.find((t) => t.id === KANTOOR), { id: KANTOOR, actief: true, koper: ORSINI });
+  assert.deepEqual([50 - f(na).geld, 9 - f(na).materialen, f(na).extraAanschaf, f(na).sporen.G, na.vraag!.soort], [2, 1, 0, 1, "tegelgebruik"]);
+  assert.deepEqual(na.tegels.find((t) => t.id === KANTOOR), { id: KANTOOR, actief: true, nieuw: true, koper: ORSINI });
+  const vol = structuredClone(s);
+  f(vol).extraAanschaf = -2;
+  assert.equal(reden(vol, zet(KANTOOR)), null, "ook als je er al 2 kocht");
   assert.equal(motor.zetten(met([])).some((z) => z.zet.soort === "versnelde-bouw"), false);
 });
 
@@ -69,7 +72,7 @@ test("§7 Gerichte Brownout: niemand gebruikt de tegel nog in deze biedfase, daa
 
 test("§7 Technological Prowess: het effect van een kaart met een T-eis, zonder te betalen", () => {
   const met6 = (kaart: string, T: number) => met(["technological-prowess"], (x) => {
-    legKaart(x, 6, kaart);
+    legKaart(x, 3, kaart);
     f(x).sporen.T = T;
   });
   const metEis = [...inhoud.ontwikkelingskaarten.values()].find((k) => k.voorwaarde.T && k.opbrengst)!;
@@ -158,16 +161,16 @@ test("§7 Herstructurering: kopen op de tegel en activeren met geld schuift 2 ge
     s.beurt!.hoofdacties = 1;
     return f(s).geld - f(doe(s, zet)).geld;
   };
-  const s = metHof((x) => (f(x).geld = 60));
-  assert.equal(kost(structuredClone(s), koop), 20);
+  const s = metHof((x) => (Object.assign(f(x), { geld: 60 }), (f(x).sporen.G = 0)));
+  assert.equal(kost(structuredClone(s), koop), 20, "de enginekaart vraagt alleen I 5");
   const laag = doe(s, verplaats(HOF, 2));
   assert.equal(kost(structuredClone(laag), koop), 18);
   assert.equal(new Tafel(s, inhoud).actieveLevels() - new Tafel(laag, inhoud).actieveLevels(), 1);
   assert.equal(kost(doe(s, verplaats(HOF, 4)), koop), 22);
-  // De voorwaarde blijft die van level 3.
-  sporen(laag, ORSINI, 3, 9, 9);
+  // De voorwaarde van de tegel zelf blijft gelijk.
+  sporen(laag, ORSINI, 9, 9, 4);
   laag.beurt!.hoofdacties = 1;
-  assert.match(reden(laag, koop)!, /T ≥ 6/);
+  assert.match(reden(laag, koop)!, /I ≥ 5/);
   const ACADEMIE = "IN-academie-l3";
   const a = metHof((x) => {
     x.aanbod = x.aanbod.filter((id) => id !== ACADEMIE);

@@ -1,15 +1,19 @@
 import { vervul } from "./incentives.ts";
+import { isWerkplaats } from "./inhoud.ts";
 import type { Tafel } from "./tafel.ts";
 import { tegelprijs } from "./wetten.ts";
 
-/** Per beurtvolgorde in stap 7a, plus wat Bouwploeg al gebruikte of een laagbonus erbij gaf (§5). */
+/** Per beurtvolgorde in stap 7a, plus wat een laagbonus erbij gaf (§5). */
 export const MAX_AANSCHAF = 2;
+
+/** Zoveel VP krijgt wie zelf een tegel van level 1, 2, 3 of 4 koopt; de pot geeft niemand VP (§9). */
+export const TEGEL_VP = [0, 0, 2, 3];
 
 /** De plekken voor tegels per level bij n spelers (§9). */
 export const tegelplekken = (n: number): number[] => [n + 4, n + 1, n - 1, n - 2];
 
 export const plekVrij = (tafel: Tafel, level: number): boolean =>
-  tafel.staat.tegels.filter((t) => tafel.tegel(t.id).level === level).length < tegelplekken(Object.keys(tafel.staat.families).length)[level - 1]!;
+  tafel.staat.tegels.filter((t) => tafel.tegel(t.id).level === level && !isWerkplaats(t.id)).length < tegelplekken(Object.keys(tafel.staat.families).length)[level - 1]!;
 
 /** Het bord van Huis Halden: één keer per spel 2 geld korting in stap 7a (§4). */
 export const BORDKORTING = 2;
@@ -41,13 +45,16 @@ export function koopTegel(tafel: Tafel, speler: string, id: string, nieuw = fals
   familie.materialen -= aanschafMaterialen;
   bouw(tafel, id, { nieuw, koper: speler });
   tafel.meld("aanschaf", `${tafel.huis(speler)} koopt ${naam} (level ${level})`, speler);
+  const vp = TEGEL_VP[level - 1]!;
+  if (vp === 0) return;
+  familie.vp += vp;
+  tafel.meld("vp", `${tafel.huis(speler)} krijgt ${vp} VP voor ${naam}`, speler);
 }
 
-/** Een tegel buiten de bouwstap van de statusfase; hij telt mee voor het maximum per generatie (§14, Bijlage B). */
-export function koopTussendoor(tafel: Tafel, speler: string, id: string, nieuw: boolean): void {
+/** Een tegel buiten de bouwstap van de statusfase; hij telt niet mee voor het maximum en kost pas de volgende generatie onderhoud (§5). */
+export function koopTussendoor(tafel: Tafel, speler: string, id: string): void {
   const { naam, tokens } = tafel.tegel(id);
-  koopTegel(tafel, speler, id, nieuw);
-  tafel.familie(speler).extraAanschaf -= 1;
+  koopTegel(tafel, speler, id, true);
   if (tokens.length > 0) tafel.geef(speler, tokens, naam);
   vervul(tafel, speler, { soort: "tegel", actie: "kopen", tegel: id });
 }

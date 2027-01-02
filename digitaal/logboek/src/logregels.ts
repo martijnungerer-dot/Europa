@@ -11,6 +11,8 @@ export const SOORTNAAM: Record<Zet["soort"], string> = {
   "missie-rechts": "Missie",
   herstemming: "Wet gebruiken",
   "publieke-werken": "Publieke Werken",
+  leegpompen: "Huis leegpompen",
+  schipdeel: "Generatieschip",
   afluisteren: "Afluisteren",
   ruil: "Ruilen met de pot",
   corporatiekaart: "Corporatiekaart",
@@ -19,6 +21,7 @@ export const SOORTNAAM: Record<Zet["soort"], string> = {
   herstel: "Tegel herstellen",
   "legitimiteit-omzetten": "Legitimiteit omzetten",
   beweeg: "Vloot bewegen",
+  activeer: "Hemellichaam activeren",
   dronehangar: "Schepen",
   scheepswerf: "Schepen",
   "koop-techniek": "Techniek kopen",
@@ -73,7 +76,7 @@ export interface Partijrij {
   Partij: string;
   Gespeeld: string;
   Families: string[];
-  Status: "Uitgespeeld" | "Verloren" | "Gestopt";
+  Status: "Uitgespeeld" | "Gestopt";
   Winnaar: string;
   Uitslag: string;
   Acties: number;
@@ -115,8 +118,8 @@ export function logregels(motor: Motor, opslag: OpgeslagenPartij, naam: string, 
       Partij: naam,
       Gespeeld: gespeeld.toISOString(),
       Families: opslag.opties.families.map(familienaam),
-      Status: !uitslag ? "Gestopt" : uitslag.verloren ? "Verloren" : "Uitgespeeld",
-      Winnaar: uitslag && !uitslag.verloren ? familienaam(uitslag.stand[0]!.speler) : "",
+      Status: !uitslag ? "Gestopt" : "Uitgespeeld",
+      Winnaar: uitslag ? uitslag.winnaars.map(familienaam).join(" en ") : "",
       Uitslag: (uitslag?.stand ?? Object.values(partij.staat.families).map(({ id, vp }) => ({ speler: id, vp })))
         .map(({ speler, vp }) => `${familienaam(speler)} ${vp}`)
         .join(", "),
