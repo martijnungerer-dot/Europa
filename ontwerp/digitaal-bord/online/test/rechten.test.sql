@@ -50,6 +50,14 @@ select proef.als('anna');
 select (public.maak_partij('Eerste test', 3, 'FB-01')).id as partij \gset
 select code from public.partijen where id = :'partij' \gset
 select proef.weigert('wie de partij maakte, kan er niet uit stappen', format($$select public.verlaat_partij(%L)$$, :'partij'), 'stop de partij');
+select proef.weigert('een speler die uitnodigingen probeert', $$select hulp.alleen_met_uitnodiging('{}')$$, 'permission denied');
+reset role;
+set role supabase_auth_admin;
+select proef.klopt('inschrijven met de code van een open partij', (select hulp.alleen_met_uitnodiging(jsonb_build_object('user', jsonb_build_object('user_metadata', jsonb_build_object('uitnodiging', ' ' || lower(:'code'))))) = '{}'));
+select proef.klopt('inschrijven met een verkeerde code', (select hulp.alleen_met_uitnodiging('{"user":{"user_metadata":{"uitnodiging":"NEE"}}}') -> 'error' ->> 'http_code' = '403'));
+select proef.klopt('inschrijven zonder code', (select hulp.alleen_met_uitnodiging('{"user":{}}') ? 'error'));
+reset role;
+set role authenticated;
 select proef.als('bram');
 select proef.klopt('een vreemde ziet de partij niet', (select count(*) = 0 from public.partijen));
 select proef.klopt('met de code zie je welke familie bezet is', (select bezet = '{FB-01}' from public.bekijk_code(:'code')));
@@ -67,6 +75,11 @@ reset role;
 set role authenticated;
 select proef.als('cleo');
 select public.neem_plaats(:'code', 'FB-04');
+reset role;
+set role supabase_auth_admin;
+select proef.klopt('inschrijven voor een volle partij', (select hulp.alleen_met_uitnodiging(jsonb_build_object('user', jsonb_build_object('user_metadata', jsonb_build_object('uitnodiging', :'code')))) ? 'error'));
+reset role;
+set role authenticated;
 select proef.als('dirk');
 select proef.weigert('een volle partij', format($$select public.neem_plaats(%L, 'FB-05')$$, :'code'), 'vol');
 select proef.weigert('zelf een stoel erbij schrijven', format($$insert into public.stoelen values (%L, 3, 'FB-05', 'mens', auth.uid())$$, :'partij'), 'permission denied');

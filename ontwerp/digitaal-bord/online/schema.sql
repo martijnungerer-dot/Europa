@@ -218,6 +218,20 @@ begin
 end $$;
 create trigger nieuwe_speler after insert on auth.users for each row execute function hulp.nieuwe_speler();
 
+-- Zelf inschrijven kan alleen met de code van een partij waar nog plaats is (keuze Martijn, 2-1-2027).
+-- Supabase roept dit aan voor het een account maakt: in het dashboard onder Authentication, Hooks, "Before User Created".
+create function hulp.alleen_met_uitnodiging(event jsonb) returns jsonb
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  if exists (
+    select 1 from public.partijen p
+    where p.code = upper(btrim(event -> 'user' -> 'user_metadata' ->> 'uitnodiging')) and p.status = 'open'
+      and (select count(*) from public.stoelen s where s.partij = p.id) < p.aantal
+  ) then return '{}'; end if;
+  return jsonb_build_object('error', jsonb_build_object('http_code', 403,
+    'message', 'Deze uitnodiging klopt niet, of de partij is vol of al begonnen'));
+end $$;
+
 -- ---------------------------------------------------------------- wat een speler zelf kan (tot de partij begint)
 
 create function public.maak_partij(p_naam text, p_aantal integer, p_familie text) returns public.partijen
@@ -406,5 +420,8 @@ grant execute on function public.server_begin(uuid, uuid, integer, text, jsonb, 
   public.server_zet(uuid, integer, uuid, jsonb, jsonb, jsonb, jsonb, jsonb, text, boolean),
   public.server_terug(uuid, integer, uuid, text, jsonb, jsonb, jsonb, text),
   public.server_opslag(uuid), public.server_logboek(uuid, text) to service_role;
+
+grant usage on schema hulp to supabase_auth_admin;
+grant execute on function hulp.alleen_met_uitnodiging(jsonb) to supabase_auth_admin;
 
 commit;

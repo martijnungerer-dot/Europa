@@ -47,10 +47,18 @@ De database dwingt dit af, niet het scherm. Een foutje in het bord kan dus geen 
 
 ## Login
 
-**E-mail en wachtwoord** (keuze van Martijn, 29-12-2026), en alleen op uitnodiging. Zelf aanmelden moet daarvoor nog uit, in het dashboard van Supabase. Martijn maakt de accounts aan in Supabase en geeft iedereen een eerste wachtwoord, dat de speler daarna wijzigt.
+**E-mail en wachtwoord** (keuze van Martijn, 29-12-2026). Sinds 2-1-2027 schrijven spelers zichzelf in, maar **alleen met een uitnodiging** (keuze van Martijn): de code van een open partij waar nog plaats is. Dit vervangt het plan dat Martijn de accounts maakt.
+
+Zo staat het in Supabase, onder Authentication, in deze volgorde:
+
+1. **Hooks:** "Before User Created" aan, type Postgres, functie `hulp.alleen_met_uitnodiging`. Zonder deze stap kan iedereen zich inschrijven.
+2. **Sign In / Providers, Email:** "Confirm email" uit, want er is geen maildienst.
+3. **Sign In / Providers:** "Allow new users to sign up" aan.
+
+Omdat een adres niet wordt bevestigd, kan iemand een verkeerd adres invullen. Dat geeft hem nergens extra toegang toe.
 
 - Er is geen maildienst nodig. De ingebouwde mail van Supabase stuurt alleen naar leden van je eigen Supabase-team, hooguit 2 berichten per uur ([documentatie](https://supabase.com/docs/guides/auth/auth-smtp)). Een inloglink per mail vraagt dus een eigen maildienst met een domeinnaam.
-- Wachtwoord vergeten: Martijn stelt een nieuw in. Dat is te doen voor een testgroep.
+- Wachtwoord vergeten: er gaat geen mail uit, dus een nieuw wachtwoord wordt met de hand ingesteld. Dat is te doen voor een testgroep.
 - Inloggen met Google kan er later naast, zonder de tabellen te veranderen.
 - We bewaren alleen een e-mailadres en een zelfgekozen naam. De database komt in de EU (Frankfurt).
 
@@ -102,9 +110,9 @@ Op het echte Supabase gecontroleerd op 29-12-2026, met vier proefaccounts: inlog
 | 2 | Project in Frankfurt (gedaan), `schema.sql` erin (gedaan), zelf aanmelden uit, openbare seintjes uit | Martijn, in het dashboard |
 | 3 | Spelserver op Supabase (gedaan); opnieuw zetten bij elke nieuwe motorversie | Claude |
 | 4 | Inlogscherm en wachtkamer op het bord (gebouwd en live getest op 2-1-2027) | Claude |
-| 5 | Accounts voor de medespelers | Martijn |
+| 5 | Accounts: spelers schrijven zichzelf in met een uitnodiging | Martijn zet het aan in het dashboard |
 | 6 | Eigen website op GitHub Pages (akkoord Martijn 2-1-2027; workflow `Website`) | Claude; Martijn zet Pages aan |
-| Later | Bij uitrol naar betalende spelers: zelf aanmelden, betalen, passkeys, CAPTCHA en controle op gelekte wachtwoorden | Martijn beslist |
+| Later | Bij uitrol naar betalende spelers: inschrijven zonder uitnodiging, betalen, passkeys, een maildienst, CAPTCHA en controle op gelekte wachtwoorden | Martijn beslist |
 
 ## Gekozen
 
