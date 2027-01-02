@@ -2,7 +2,7 @@
 
 Laat meerdere mensen online aan één partij spelen, ieder op een eigen apparaat. De server draait de regelmotor, controleert elke zet en geeft elke familie alleen haar eigen zicht. Opzet en keuzes: `ontwerp/digitaal-bord/online/voorstel.md`.
 
-**Status:** staat op Supabase sinds 29-12-2026, en sinds 2-1-2027 met commit `ee6f030` (motorversie 36). Het bord gebruikt hem via `Online spelen`. Zet hem opnieuw neer zodra de motor op `main` een nieuwere versie heeft; tot die tijd opent het bord geen online partijen. Een hele partij is alleen nog op een nagebootste Supabase gespeeld.
+**Status:** staat op Supabase, sinds 2-1-2027 met commit `54e69ca` (motorversie 40). Het bord gebruikt hem via `Online spelen`. Die dag is er op de echte server een hele partij van 317 zetten gespeeld, en een deel van een partij met drie spelers in de browser. Een zet kost daar ongeveer een kwart seconde, ook aan het eind. Zet hem opnieuw neer zodra de motor op `main` een nieuwere versie heeft; tot die tijd opent een nieuwer bord geen online partijen.
 
 ## Wat het bord stuurt
 
