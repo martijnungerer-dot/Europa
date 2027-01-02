@@ -24,7 +24,7 @@ export default {
   stappen: [
     {
       kop: "Huis Marek legt zijn startschip neer",
-      tekst: "De startbonus van Huis Marek is een schip 2-1 of 1-2 in de Dokring. Hij kiest 2-1 bij Meetstation Metis. Wie daar het eerst ligt, mag het straks claimen.",
+      tekst: "De startbonus van Huis Marek is een schip 2-1 of 1-2 in de Dokring. Marek kiest 2-1 bij Meetstation Metis. Wie daar het eerst ligt, mag het straks claimen.",
       regels: ["§4 Familieborden", "§11 De Dokring"],
       bord: "Het schip verschijnt op het grid, met een teken dat Marek hier als eerste is.",
       let: "Dat een schip dat je hier neerlegt al als aangekomen telt, is een keuze van Claude (regelvraag 12).",
