@@ -45,7 +45,7 @@ def tegel(fid):
     naam,beeld,(y,x,g),ab,een,twee,drie=F[fid]
     rijen=[(1,een,''),(2,[twee],f'<span>{t("[3]")}+</span>'),(3,[drie],'')]
     return f'''<div class="ft" id="{fid}"><div class="art" style="background-image:url({art(beeld)});--y:{y};--x:{x};--g:{g}"></div>
-<header><b class="nm">{naam}</b></header><div class="bied" data-z="bied"></div>
+<header><b class="nm">{naam}</b></header><div class="bied" data-z="bied"></div><div class="plekken">{''.join(f'<i data-z="plek:{i}">{i}e</i>' for i in (1,2,3))}</div>
 <div class="lijf"><div class="rij ab"><div class="kk"><img class="ze" alt="" src="{Z[fid]}"></div><div class="kr" data-z="uitleg"><p><b>Ability</b> {t(ab)}</p></div></div>
 {''.join(f'<div class="rij p{n}"><div class="kk"><strong>{n}e</strong>{extra}</div><div class="kr" data-z="{n}">{"".join(regel(fid,n,g) for g in r)}</div></div>' for n,r,extra in rijen)}</div></div>'''
 UIT.mkdir(parents=True,exist_ok=True)

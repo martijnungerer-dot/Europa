@@ -32,3 +32,5 @@ header{position:relative;height:calc(18*var(--u));flex:none;background:linear-gr
 .regel:has(.groep>.vak:nth-of-type(4) ~ em),.regel:has(.groep>.naam~.naam){gap:calc(1.2*var(--u))}.groep:has(>.naam~.naam){gap:calc(.7*var(--u))}.groep>.naam:has(~.naam),.groep>.naam~.naam{width:min-content;flex:none}.groep:has(>.naam~.naam) .vak{padding-inline:calc(.7*var(--u))}
 .groep:has(>.naam~.naam) .los .ze{height:1.6em}.groep:has(>.naam~.naam) .los p,.groep:has(>.naam~.naam) .los b{gap:.15em}
 .kr>p>b{margin-right:.35em}
+/* Hier leggen de huizen die 1e, 2e en 3e zijn hun fiche neer. */
+.plekken{position:absolute;left:calc(2.2*var(--u));top:calc(8.4*var(--u));display:flex;gap:calc(1.2*var(--u))}.plekken i{width:calc(8.2*var(--u));height:calc(8.2*var(--u));border:calc(.32*var(--u)) dashed #e8c483;border-radius:50%;background:#0b151ba6;display:grid;place-items:center;font-weight:700;font-size:calc(3.3*var(--u));line-height:1}
