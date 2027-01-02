@@ -3,13 +3,13 @@ import { Aanwijzen } from "./Aanwijzen.tsx";
 import { maakAutomaat } from "./automaat.ts";
 import { Feedbacklijst, Meldingvenster, Vragenronde } from "./Feedbackvensters.tsx";
 import { bewaarMelding, bewaarWaardering, isOpen, nieuweFeedback, rondeVoorbij, teWaarderen, uitvoer, wisMelding, type Feedback, type Melding } from "./feedback.ts";
-import { NOG_NIET, Begin } from "./Begin.tsx";
+import { NOG_NIET, Begin, type Beginkeuze } from "./Begin.tsx";
 import { barometerdrempel } from "../../motor/src/biedfase.ts";
 import { laagVan } from "../../motor/src/grid.ts";
-import type { Staat } from "../../motor/src/index.ts";
+import type { Staat, Zet } from "../../motor/src/index.ts";
 import { GENERATIES, RACEDOEL, Tafel } from "../../motor/src/tafel.ts";
 import { achter } from "./beelden.ts";
-import { type Balkstand, BladAanbieder, kleur, type Tafelblad } from "./Deel.tsx";
+import { type Balkstand, BladAanbieder, kleur, type Drieblad, type Hand, type Tafelblad } from "./Deel.tsx";
 import { Beurtknoppen, Huisbalk, INKLAPBAAR, Smallebalk } from "./Huisbalk.tsx";
 import { Kolonie, Tegenstanders } from "./Kolonie.tsx";
 import { Ruimte } from "./Ruimte.tsx";
@@ -63,10 +63,20 @@ function download(spel: Verloop): void {
 
 /** Een andere weergave van de tafel, zoals de 3D-tafel. De rest van het scherm en alle regels blijven hetzelfde. */
 export interface Weergave {
-  Tafel: ComponentType<{ scherm: 0 | 1; schuif(naar: 0 | 1): void; vloot: string | null; kiesVloot(id: string | null): void; venster: string | null; kijkhoek: number }>;
+  Tafel: ComponentType<{ scherm: 0 | 1; schuif(naar: 0 | 1): void; vloot: string | null; kiesVloot(id: string | null): void; venster: string | null }>;
   Gridhuizen: ComponentType;
+  /** Je pionnen, fiches en Incentives, om te pakken en neer te leggen. */
+  Voorraad: ComponentType;
+  Begin: ComponentType<Beginkeuze>;
+  /** Wordt dit onderdeel groot vastgezet in plaats van in een venster geopend? */
+  isKaart(id: string): boolean;
+  /** Laat de tafel dit venster zelf zien? */
+  isOverzicht(id: string): boolean;
+  /** Een schip uit een vraag in de hand nemen. */
+  pakSchip(blad: Tafelblad, schip: string): void;
+  /** Het beeld van een kaart waar een vraag over gaat en die niet op tafel ligt. */
+  kaartart(blad: Tafelblad, id: string): string | undefined;
 }
-const KIJKHOEK = "europa-kijkhoek";
 
 export function App({ weergave }: { weergave?: Weergave }) {
   const [spel, zetSpel] = useState<Verloop | null>(null);
@@ -74,15 +84,32 @@ export function App({ weergave }: { weergave?: Weergave }) {
   const [vorige, zetVorige] = useState(lees);
   if (!spel) {
     const start = (families: string[], afdekken: boolean, zelf: string | null) => zetSpel(Verloop.nieuw(motor, { zaad: crypto.randomUUID(), families }, afdekken, zelf));
-    return <Begin start={start} verder={vorige && (() => zetSpel(vorige))} />;
+    const Kies = weergave?.Begin ?? Begin;
+    return <Kies start={start} verder={vorige && (() => zetSpel(vorige))} />;
   }
   return <Bord {...(weergave && { weergave })} spel={spel} stop={() => (zetVorige(spel.staat.uitslag ? null : spel), zetSpel(null))} />;
 }
 
 function Bord({ spel, stop, weergave }: { spel: Verloop; stop(): void; weergave?: Weergave }) {
-  const [kijkhoek, zetKijkhoek] = useState(() => { try { return Number(localStorage.getItem(KIJKHOEK)) || 70; } catch { return 70; } });
   const [getekend, teken] = useState(0);
-  const [venster, open] = useState<string | null>(null);
+  const [venster, zetVenster] = useState<string | null>(null);
+  // Op de 3D-tafel staan kaarten groot vast, met hooguit drie naast elkaar; al het andere opent in een venster.
+  const [vast, zetVast] = useState<string[]>([]);
+  const [hand, pak] = useState<Hand | null>(null);
+  const [zweef, zetZweef] = useState<Zet[] | null>(null);
+  const [kaartpaneel, zetKaartpaneel] = useState<Drieblad["paneel"]>(null);
+  const laatste = useRef(0);
+  const open = (id: string | null) => {
+    zetZweef(null);
+    zetKaartpaneel(null);
+    if (id && weergave?.isKaart(id)) {
+      zetVenster(null);
+      zetVast((nu) => (nu.includes(id) ? nu : [...nu, id].slice(-3)));
+    } else {
+      zetVenster(id);
+      if (id) zetVast([]);
+    }
+  };
   const [paneel, zetPaneel] = useState<"logboek" | "hulp" | "feedback" | null>(null);
   const [feedback, zetFeedback] = useState(() => leesFeedback(spel.opslaan().partij.opties.zaad));
   const [wijst, zetWijst] = useState(false);
@@ -108,6 +135,9 @@ function Bord({ spel, stop, weergave }: { spel: Verloop; stop(): void; weergave?
     }
     // Alleen als de vraag verandert, niet als je zelf schuift.
   }, [ruimtevraag]);
+  // Een nieuwe vraag of een andere familie: wat groot stond, maakt plaats.
+  const moment = `${spel.kijker}|${staat.vraag ? `${staat.vraag.speler}${staat.vraag.soort}${staat.vraag.tekst}` : ""}`;
+  useEffect(() => { zetVast([]); pak(null); zetZweef(null); }, [moment]);
   useEffect(() => {
     const toets = (e: KeyboardEvent) => {
       if (e.target instanceof Element && e.target.closest("input, textarea")) return;
@@ -120,6 +150,8 @@ function Bord({ spel, stop, weergave }: { spel: Verloop; stop(): void; weergave?
       if (e.key === "ArrowLeft") schuif(0);
       if (e.key !== "Escape") return;
       open(null);
+      zetVast([]);
+      pak(null);
       zetPaneel(null);
       kiesVloot(null);
     };
@@ -137,13 +169,14 @@ function Bord({ spel, stop, weergave }: { spel: Verloop; stop(): void; weergave?
     const speler = spel.actief;
     const { generatie, ronde, fase } = staat;
     if (!stil) meld(null);
+    if (!stil) laatste.current = performance.now();
     try {
       actie();
       bewaar(spel);
       if (feedback.vragenrondes && rondeVoorbij({ generatie, ronde, fase }, spel.staat)) {
         bewaarFeedback({ ...feedback, nogVragen: spel.zelf ? [spel.zelf] : [...spel.staat.beurtvolgorde], over: { generatie, ronde } });
       }
-      if (!stil) open(null);
+      if (!stil) { open(null); pak(null); }
       if (!stil) kiesVloot(null);
       if (spel.nieuweInformatie && speler === spel.actief) toonMelding("Er is nieuwe informatie: wat je hiervoor deed, staat nu vast.");
       if (speler !== spel.actief) sluitNieuws(false);
@@ -211,13 +244,18 @@ function Bord({ spel, stop, weergave }: { spel: Verloop; stop(): void; weergave?
     spel,
     zicht: spel.zicht,
     zetten: spel.bedekt || spel.automaat ? [] : spel.mogelijk().filter((z) => z.zet.soort !== "antwoord"),
-    doe: (zet) => voer(() => spel.kies(zet)),
+    doe: (zet) => voer(() => {
+      spel.kies(zet);
+      // De kaart die je kocht of gebruikte, ligt niet meer waar hij lag.
+      if ("kaart" in zet) zetVast((nu) => nu.filter((id) => id !== zet.kaart));
+    }),
     antwoord: (keuze) => voer(() => spel.kies({ soort: "antwoord", speler: staat.vraag!.speler, keuze })),
     open,
-    volgende: () => voer(() => spel.volgende()),
-    terug: () => voer(() => spel.terug()),
+    volgende: () => voer(() => { spel.volgende(); zetVast([]); }),
+    terug: () => (hand ? pak(null) : voer(() => spel.terug())),
     balk,
     zetBalk,
+    ...(weergave && { drie: { vast, zetVast, hand, pak, zweef, zetZweef, paneel: kaartpaneel, zetPaneel: zetKaartpaneel, zeg: toonMelding, laatste } }),
   };
   const fasenaam = { voorbereiding: "Voorbereiding", biedfase: "Biedfase", statusfase: "Statusfase", einde: "Einde" }[staat.fase];
   const wie = spel.actief && huis(inhoud, spel.actief);
@@ -270,7 +308,7 @@ function Bord({ spel, stop, weergave }: { spel: Verloop; stop(): void; weergave?
         </span>
         <span className="knoppen">
           {!weergave && feedbackknoppen}
-          {weergave && <label className="kijkhoek">Kijkhoek<input type="range" min={42} max={88} value={kijkhoek} onPointerUp={(e) => e.currentTarget.blur()} onChange={(e) => { const k = Number(e.target.value); zetKijkhoek(k); try { localStorage.setItem(KIJKHOEK, String(k)); } catch { /* Zie lees(). */ } }} /></label>}
+          {weergave && document.fullscreenEnabled && <button onClick={() => void (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => toonMelding("Je browser laat volledig scherm hier niet toe."))}>Volledig scherm</button>}
           <button onClick={() => zetPaneel(paneel === "logboek" ? null : "logboek")}>Logboek</button>
           <button onClick={() => zetPaneel(paneel === "hulp" ? null : "hulp")}>Speelhulp</button>
         </span>
@@ -280,7 +318,7 @@ function Bord({ spel, stop, weergave }: { spel: Verloop; stop(): void; weergave?
         {weergave ? (
           <div className="driebord">
             <div className="driemidden">
-              <weergave.Tafel scherm={scherm} schuif={schuif} vloot={vloot} kiesVloot={kiesVloot} venster={venster} kijkhoek={kijkhoek} />
+              <weergave.Tafel scherm={scherm} schuif={schuif} vloot={vloot} kiesVloot={kiesVloot} venster={venster} />
               <Linkerstrook />
               {scherm === 0 ? (
                 <button className="strook naar-ruimte" onClick={() => schuif(1)} title="Naar Deep Space">
@@ -301,7 +339,7 @@ function Bord({ spel, stop, weergave }: { spel: Verloop; stop(): void; weergave?
               )}
               {balk !== "dicht" && <Huisbalk />}
             </div>
-            <Smallebalk />
+            <Smallebalk voorraad={<weergave.Voorraad />} />
             <div className="feedbackrij">{feedbackknoppen}</div>
           </div>
         ) : (
@@ -347,8 +385,8 @@ function Bord({ spel, stop, weergave }: { spel: Verloop; stop(): void; weergave?
             <ol>{spel.nieuws.slice(-14).map((g, i) => <li key={i}>{g.tekst}</li>)}</ol>
           </aside>
         )}
-        <Vraag />
-        {venster === "links" ? <Linksoverzicht sluit={() => open(null)} /> : venster && <Venster key={venster} sleutel={venster} sluit={() => open(null)} />}
+        <Vraag {...(weergave && { inHand: (schip: string) => weergave.pakSchip(blad, schip), kaartart: (id: string) => weergave.kaartart(blad, id) })} />
+        {venster === "links" ? <Linksoverzicht sluit={() => open(null)} /> : venster && !weergave?.isOverzicht(venster) && <Venster key={venster} sleutel={venster} sluit={() => open(null)} />}
         {paneel && (
           <aside className="paneel" data-onderdeel={`SCHERM-${paneel}`}>
             <header><b>{{ logboek: "Logboek", hulp: "Speelhulp", feedback: "Mijn feedback" }[paneel]}</b><button onClick={() => zetPaneel(null)} aria-label="Sluiten">✕</button></header>
@@ -365,7 +403,7 @@ function Bord({ spel, stop, weergave }: { spel: Verloop; stop(): void; weergave?
                 />
                 {!spel.allesOpen && <p className="hulp zacht">In de download staan ook de geheime biedingen.</p>}
               </>
-            ) : <Hulp alles={() => (zetPaneel(null), open("alles"))} stop={stop} />}
+            ) : <Hulp opTafel={weergave !== undefined} alles={() => (zetPaneel(null), open("alles"))} stop={stop} />}
           </aside>
         )}
         {staat.uitslag && <Uitslag spel={spel} stop={stop} />}
@@ -388,16 +426,24 @@ function opdracht({ beurt, vraag }: Staat): string {
   return over.length > 0 ? `kies ${over.join(" of ")}` : "je acties zijn op, beëindig je beurt";
 }
 
-function Hulp({ alles, stop }: { alles(): void; stop(): void }) {
+function Hulp({ alles, stop, opTafel }: { alles(): void; stop(): void; opTafel: boolean }) {
   return (
     <div className="hulp">
       <p className="knoppen"><button className="klein" onClick={alles}>Alles wat je nu kunt doen</button><button className="klein" onClick={stop}>Partij stoppen</button></p>
+      {opTafel && (
+        <>
+          <h4>De muis</h4>
+          <p>Zweef over een kaart en hij komt omhoog. Houd je muis stil op een kader en je ziet alles wat erin ligt. Links klikken zet een kaart groot vast, hooguit drie naast elkaar. Rechts klikken haalt weg of legt terug. Met het muiswiel schuif je langs de tafel.</p>
+          <p>De vakjes op een grote kaart zijn de knoppen. Zweef erover en op het bord wordt groen waar ze voor zijn. Eén klik doet de actie, een dubbelklik bevestigt hem meteen.</p>
+          <p>Pionnen, technologiefiches en Incentives pak je onderaan. Een gekocht schip ligt rechts klaar: klik erop, en daarna op een groene plek.</p>
+        </>
+      )}
       <h4>Je beurt</h4>
       <p>Je hebt één hoofdactie en één gridactie. Wat nu kan, heeft een gouden rand. Klik erop om te zien wat je kunt doen en wat het kost.</p>
       <h4>Vloten</h4>
       <p>Klik rechts op de strook Deep Space, of druk op de pijltjestoets. Klik daar op je vloot en daarna op een oplichtend vakje. Het cijfer bij een vloot is het aantal schepen. Kom je op een hemellichaam aan, dan kies je meteen een bonus; met een gridactie kies je er later nog een. Nieuwe schepen koop je bij de Scheepswerf in de kolonie.</p>
       <h4>Incentives</h4>
-      <p>Vanaf I 1 kun je geld bieden voor een actie van een ander. Plaatsen kost 2 geld, een ultieme 8. Klik op het onderdeel van het bord en kies Incentive plaatsen. Waar er een ligt, staat een roze label met de beloning.</p>
+      <p>Vanaf I 1 kun je geld bieden voor een actie van een ander. Plaatsen kost 2 geld, een ultieme 8. {opTafel ? "Pak de Incentive onderaan en klik op een groene plek." : "Klik op het onderdeel van het bord en kies Incentive plaatsen."} Waar er een ligt, staat een roze label met de beloning.</p>
       <h4>Feedback</h4>
       <p>Met Feedback geven tik je op een onderdeel, of sleep je over een stuk van het scherm. Geen tijd? Bewaar dit moment, en vertel het na de ronde. Na elke ronde is er een korte vragenronde voor iedereen.</p>
       <h4>Terugnemen</h4>

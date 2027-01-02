@@ -1,0 +1,400 @@
+import { useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import type { MogelijkeZet, Zet } from "../../../motor/src/index.ts";
+import { isWerkplaats } from "../../../motor/src/inhoud.ts";
+import { Tafel } from "../../../motor/src/tafel.ts";
+import { isWet } from "../../../motor/src/wetkaarten.ts";
+import { beeld, eventbeeld, kaartbeeld, tegelbeeld } from "../beelden.ts";
+import { Icoon, useBlad, type Hand, type Tafelblad } from "../Deel.tsx";
+import { bordtegels, Factiegroot } from "../Kolonie.tsx";
+import { Missiekaart } from "../Linkerstrook.tsx";
+import { FACTIE, HUIS, inhoud } from "../spel.ts";
+import { doelplek, huis, kaartactie, middeltekst, openIncentive, plekken, zettekst } from "../teksten.ts";
+import { Acties, Incentives } from "../Venster.tsx";
+import { scheepsvorm } from "./doelwitten.ts";
+import { Stukplaatje, useStukbeeld } from "./stukbeeld.tsx";
+import type { Soort, Toneel } from "./toneel.ts";
+import { werfstap } from "./Werf.tsx";
+import { BOUWPLEK, missiezone, rondje, zonesVan, type Zone } from "./zones.ts";
+
+const hemelbeelden = import.meta.glob<string>("../../../../ontwerp/digitaal-bord/kaartstijl/hemel/*.jpg", { query: "?inline", import: "default", eager: true });
+export const hemelbeeld = (id: string): string | undefined => hemelbeelden[`../../../../ontwerp/digitaal-bord/kaartstijl/hemel/${id}.jpg`];
+export const huisfiche = (id: string): Soort => ({ soort: "familiefiche", huis: { id, kleur: HUIS[id]!.kleur, symbool: HUIS[id]!.symbool } });
+
+/** Alles wat als kaart of tegel bestaat, zet je groot vast. De rest (de pot, een familiebord, een vloot) houdt zijn venster. */
+export const isKaart = (id: string): boolean =>
+  inhoud.ontwikkelingskaarten.has(id) || inhoud.tegels.has(id) || inhoud.invloedskaarten.has(id) || id in FACTIE || id === "missie" || /^(event|wet|vak):/.test(id);
+export const isOverzicht = (id: string): boolean => /^(facties|infra|lijn|rij)(:|$)/.test(id);
+
+/** Breedte gedeeld door hoogte. */
+const verhouding = (id: string): number =>
+  id.startsWith("OK-") ? 1480 / 2072 : inhoud.tegels.has(id) ? 920 / 596 : id in FACTIE ? 0.8 : inhoud.invloedskaarten.has(id) ? 0.78 : id.startsWith("vak:") ? 920 / 595 : 940 / 671;
+
+/** Het beeld van een kaart, precies zoals hij is goedgekeurd. */
+function beeldVan(id: string, blad: Tafelblad): string | undefined {
+  if (id.startsWith("vak:")) { const k = blad.zicht.grid[Number(id.slice(4))]!.kaart; return k ? hemelbeeld(k) : undefined; }
+  if (id.startsWith("event:")) return eventbeeld(id.slice(6));
+  if (id.startsWith("wet:")) return beeld(id.slice(4));
+  return kaartbeeld(id) ?? tegelbeeld(id);
+}
+const naamVan = (id: string, blad: Tafelblad): string => {
+  const [soort, wat] = id.split(":") as [string, string];
+  const hemel = soort === "vak" ? blad.zicht.grid[Number(wat)]!.kaart : null;
+  return inhoud.ontwikkelingskaarten.get(id)?.naam ?? inhoud.tegels.get(id)?.naam ?? inhoud.events.get(wat)?.naam ?? (hemel ? inhoud.hemellichamen.get(hemel)!.naam : soort === "vak" ? "Nog niet ontdekt" : inhoud.facties.find((f) => f.id === id)?.naam ?? "Kaart");
+};
+
+/** De zetten die bij een kaart horen. */
+export const hierbij = (id: string, blad: Tafelblad): MogelijkeZet[] => blad.zetten.filter(({ zet }) => plekken(inhoud, zet).includes(id) || (id.startsWith("vak:") && zet.soort === "plaats-werk" && blad.zicht.vloten.some((v) => `vak:${v.vak}` === id && v.schepen.some((s) => s.id === zet.schip))));
+/** Kun je een fiche meteen op een schip leggen of eerst op je familiebord, dan gaat het eerst naar je familiebord; daarna pak je het op. */
+const eenvoudig = (kan: MogelijkeZet[]): MogelijkeZet[] => {
+  const opBord = kan.filter(({ zet }) => zet.soort === "koop-techniek" && zet.schip === null);
+  return opBord.length > 0 ? opBord : kan;
+};
+
+/** Een pion of fiche op een plek van de kaart. */
+const Ligt = ({ stuk, x, y, maat }: { stuk: Soort; x: number; y: number; maat: number }) => <span className="ligt-op" style={{ left: `${x * 100}%`, top: `${y * 100}%` }}><Stukplaatje stuk={stuk} breed={maat} /></span>;
+
+function Opgebruikt({ id, breed }: { id: string; breed: number }) {
+  const { zicht, spel } = useBlad();
+  if (inhoud.tegels.has(id)) {
+    const koper = zicht.tegels.find((t) => t.id === id)?.koper;
+    return (
+      <>
+        {koper && <Ligt stuk={huisfiche(koper)} {...BOUWPLEK} maat={breed * 0.17} />}
+        {(["", ":upgrade", ":engine"] as const).flatMap((deel) => (zicht.bezet[id + deel] ?? []).map((wie, i) => {
+          const p = rondje(id, deel);
+          const pion = deel === ":upgrade" || (deel === "" && (inhoud.tegels.get(id)!.activering?.P ?? 0) > 0);
+          return <Ligt key={deel + i} stuk={pion ? { soort: "pion", kleur: HUIS[wie]!.kleur } : huisfiche(wie)} x={p.x - i * 0.1} y={p.y} maat={breed * 0.17} />;
+        }))}
+      </>
+    );
+  }
+  if (id.startsWith("vak:")) {
+    const { kaart, gebruikt, bezetter } = zicht.grid[Number(id.slice(4))]!;
+    const n = kaart ? inhoud.hemellichamen.get(kaart)!.keuzes.length : 0;
+    return <>{gebruikt.map((i) => <Ligt key={i} stuk={huisfiche(bezetter ?? spel.kijker)} x={0.102} y={n > 1 ? 0.355 + i * 0.18 : 0.355} maat={breed * 0.1} />)}</>;
+  }
+  if (id.startsWith("wet:")) {
+    const keus = zicht.wetten.aangenomen.find((w) => w.wet === id.slice(4));
+    return keus ? <span className="wetgekozen" style={{ left: `${5 + keus.variant * 30.2}%` }} /> : null;
+  }
+  return null;
+}
+
+/** Een vakje op een kaart dat een knop is. */
+function Vakje({ id, zone, hier, stijl, children, klasse = "" }: { id: string; zone: { sleutel: string; werf?: Zone["werf"] }; hier: MogelijkeZet[]; stijl?: CSSProperties; children?: ReactNode; klasse?: string }) {
+  const p = vakjeProps(useBlad(), id, zone, hier);
+  return p && <button {...p} className={`${p.className} ${klasse}`} style={stijl}>{children}</button>;
+}
+function vakjeProps(blad: Tafelblad, id: string, zone: { sleutel: string; werf?: Zone["werf"] }, hier: MogelijkeZet[]) {
+  const drie = blad.drie!;
+  if (hier.length === 0) return null;
+  const hand = zone.werf ? werfstap(blad, "", zone.werf) : null;
+  const kan = zone.werf ? [] : eenvoudig(hier.filter((z) => !z.reden));
+  const gaat = zone.werf ? hand !== null : kan.length > 0;
+  const waarvoor: Zet[] = zone.werf ? (hand ? hier.filter((z) => !z.reden).map((z) => z.zet) : []) : kan.map((z) => z.zet);
+  return {
+    className: `vakje ${gaat ? "gaat" : "nee"} ${drie.paneel?.id === id && drie.paneel.zone === zone.sleutel ? "open" : ""}`,
+    "aria-label": gaat ? (kan.length === 1 ? [zettekst(inhoud, blad.zicht, kan[0]!.zet), blad.spel.gevolg(kan[0]!.zet)].filter(Boolean).join(": ") : hand?.titel ?? "Kies") : `Kan nu niet: ${hier.find((z) => z.reden)?.reden ?? "niet genoeg middelen"}`,
+    "data-zone": zone.sleutel,
+    onMouseEnter: () => gaat && drie.zetZweef(waarvoor),
+    onMouseLeave: () => drie.zetZweef(null),
+    onClick: (e: React.MouseEvent) => {
+      e.stopPropagation();
+      if (hand) return drie.pak(hand);
+      if (!gaat) return drie.zeg(hier.find((z) => z.reden)?.reden ?? "Daar heb je nu niet genoeg voor.");
+      if (kan.length === 1 && kan[0]!.zet.soort !== "handel") return blad.doe(kan[0]!.zet);
+      if (!drie.vast.includes(id)) blad.open(id);
+      drie.zetPaneel(drie.paneel?.id === id && drie.paneel.zone === zone.sleutel ? null : { id, zone: zone.sleutel });
+    },
+  };
+}
+
+/** Eén kaart groot. `actief`: met de vakjes als knoppen. */
+export function Kaartzicht({ id, breed, actief }: { id: string; breed: number; actief: boolean }) {
+  const blad = useBlad();
+  const url = beeldVan(id, blad);
+  const hier = actief ? hierbij(id, blad).filter((z) => z.zet.soort !== "incentive") : [];
+  const maat = { width: breed, height: breed / verhouding(id), ...(inhoud.tegels.has(id) && { borderRadius: "3.8% / 5.9%" }) };
+  const { antwoord, zicht, spel } = blad;
+  // Is deze kaart zelf een antwoord op de vraag, dan is de hele kaart de knop.
+  const optie = actief && !spel.bedekt && !spel.automaat ? zicht.vraag?.opties.find((o) => o === id || (id.startsWith("wet:") && o === id.slice(4))) : undefined;
+  const tegel = inhoud.tegels.has(id);
+  const gebouwd = !tegel || isWerkplaats(id) || zicht.tegels.some((t) => t.id === id);
+  let lijf: ReactNode;
+  if (id === "missie") lijf = <Missiekaart {...(actief && { vakje: (zone: string) => ({ className: "", ...vakjeProps(blad, id, { sleutel: zone }, hier.filter(missiezone(zone))) }) })} />;
+  else if (id in FACTIE) lijf = <Factiekaart id={id} hier={hier} />;
+  else if (inhoud.invloedskaarten.has(id)) lijf = <Invloedkaart id={id} hier={hier} />;
+  else {
+    lijf = (
+      <>
+        {url ? <img src={url} alt={naamVan(id, blad)} draggable={false} /> : <span className="naamkaart"><b>{naamVan(id, blad)}</b></span>}
+        <Opgebruikt id={id} breed={breed} />
+        {actief && zonesVan(id).map((z) => <Vakje key={z.sleutel} id={id} zone={z} hier={hier.filter(z.hoort)} stijl={{ left: `${z.x * 100}%`, top: `${z.y * 100}%`, width: `${z.b * 100}%`, height: `${z.h * 100}%` }} />)}
+      </>
+    );
+  }
+  return (
+    <div className={`kaartzicht ${gebouwd ? "" : "nog-niet"}`} style={maat} data-onderdeel={id}>
+      {lijf}
+      {optie !== undefined && <button className="vakje gaat heel" aria-label={`Kies ${naamVan(id, blad)}`} onClick={(e) => { e.stopPropagation(); antwoord(optie); }} />}
+    </div>
+  );
+}
+
+/** Een factie met haar plaatsen; de munten die je nog hebt, liggen onderaan en zijn de knoppen om te bieden. */
+function Factiekaart({ id, hier }: { id: string; hier: MogelijkeZet[] }) {
+  const biedt = Map.groupBy(hier.filter((z) => z.zet.soort === "bied"), (z) => (z.zet as Extract<Zet, { soort: "bied" }>).munt);
+  return (
+    <>
+      <Factiegroot id={id} />
+      <span className="biedmunten">{[...biedt].sort((a, b) => a[0] - b[0]).map(([munt, lijst]) => <Vakje key={munt} id={id} zone={{ sleutel: `bied${munt}` }} hier={lijst} klasse="rondvak"><i className="munt">{munt}</i></Vakje>)}</span>
+    </>
+  );
+}
+
+/** Een invloedskaart in het huidige ontwerp, met alleen de vastgestelde tekst: het middel, het bord en het grid, elk als vakje. */
+function Invloedkaart({ id, hier }: { id: string; hier: MogelijkeZet[] }) {
+  const kaart = inhoud.invloedskaarten.get(id)!;
+  const deel = (gebruik: "middel" | "bord" | "grid", binnen: ReactNode) => {
+    const lijst = hier.filter(({ zet }) => zet.soort === "invloedskaart" && zet.gebruik === gebruik);
+    return <span className={`ikdeel ik-${gebruik}`}><Vakje id={id} zone={{ sleutel: gebruik }} hier={lijst} klasse="heel" />{binnen}</span>;
+  };
+  return (
+    <span className="invloedkaart">
+      {deel("middel", <b><Icoon naam="invloed" maat={22} /> {middeltekst(inhoud, id)}</b>)}
+      {(["bord", "grid"] as const).map((plek) => {
+        const e = inhoud.invloedseffecten.get(kaart[plek])!;
+        return <span key={plek} className="ikom">{deel(plek, <><b>{e.naam}</b><span>{e.tekst}</span>{e.voorwaarde && <small>{e.voorwaarde}</small>}</>)}</span>;
+      })}
+    </span>
+  );
+}
+
+/* ---------- groot vastgezet ---------- */
+
+const PANEEL = 300;
+/** Ligt het grid open, dan staan alleen de kaarten van het grid groot; de andere wachten tot je terug bent. */
+export function Vastgezet({ breed, hoog, opGrid }: { breed: number; hoog: number; opGrid: boolean }) {
+  const blad = useBlad();
+  const { vast: alle, zetVast, paneel } = blad.drie!;
+  const vast = alle.filter((x) => x.startsWith("vak:") === opGrid);
+  if (vast.length === 0) return null;
+  const ruimte = (breed * 0.86 - (paneel ? PANEEL : 0) - 16 * vast.length) / vast.length;
+  return (
+    <div className="vastgezet">
+      {vast.map((id) => {
+        const v = verhouding(id);
+        return <Vastekaart key={id} id={id} breed={Math.min(ruimte, v < 1 ? 440 : 620, hoog * 0.9 * v)} weg={() => zetVast(alle.filter((x) => x !== id))} />;
+      })}
+    </div>
+  );
+}
+
+function Vastekaart({ id, breed, weg }: { id: string; breed: number; weg(): void }) {
+  const blad = useBlad();
+  const { zicht, drie } = blad;
+  const { paneel, zetPaneel } = drie!;
+  const hier = hierbij(id, blad);
+  const gewoon = hier.filter((z) => z.zet.soort !== "incentive");
+  const incentives = hier.filter((z) => z.zet.soort === "incentive" && !z.reden);
+  const ligt = zicht.incentives.filter((i) => doelplek(i.doel) === id);
+  const zones = zonesVan(id);
+  const inVak = (z: MogelijkeZet) => z.zet.soort === "bied" || z.zet.soort === "invloedskaart" || /^missie-/.test(z.zet.soort) || zones.some((q) => q.hoort(z));
+  const rest = gewoon.filter((z) => !z.reden && !inVak(z));
+  const open = paneel?.id === id ? paneel.zone : null;
+  const lijst = open === "rest" ? rest : open === "incentive" ? incentives : gewoon.filter((z) => (open?.startsWith("bied") ? z.zet.soort === "bied" && `bied${z.zet.munt}` === open : id === "missie" ? missiezone(open ?? "")(z) : inhoud.invloedskaarten.has(id) ? z.zet.soort === "invloedskaart" && z.zet.gebruik === open : zones.some((q) => q.sleutel === open && q.hoort(z))));
+  const wissel = (zone: string) => zetPaneel(open === zone ? null : { id, zone });
+  return (
+    <div className="vastekaart" data-vast={id}>
+      <div className="vastlijf">
+        <Kaartzicht id={id} breed={breed} actief />
+        <span className="naastkaart">
+          <button className="rondknop" aria-label="Weghalen" onClick={weg}>✕</button>
+          {(incentives.length > 0 || ligt.length > 0) && <button className={`rondknop incentive ${open === "incentive" ? "aan" : ""}`} aria-label={ligt.length > 0 ? "Hier ligt een Incentive" : "Incentive plaatsen"} title="Incentive" onClick={() => wissel("incentive")}>{ligt.length > 0 ? ligt.map((i) => (i.beloning === "stap" ? "+" : i.beloning)).join(" ") : <Icoon naam="geschenk" maat={20} />}</button>}
+          {rest.length > 0 && <button className={`rondknop ${open === "rest" ? "aan" : ""}`} aria-label="Wat je hier nog meer kunt doen" onClick={() => wissel("rest")}>···</button>}
+        </span>
+      </div>
+      {open && (open === "incentive" || lijst.length > 0) && (
+        <div className="kaartpaneel" style={{ width: PANEEL }}>
+          {open === "incentive" ? <>{ligt.map((i) => <p key={i.id}><b>{huis(inhoud, i.eigenaar)}:</b> {openIncentive(inhoud, zicht, i)}</p>)}{incentives.length > 0 && <div className="acties"><Incentives zetten={incentives} /></div>}</> : inhoud.invloedskaarten.has(id) ? (
+            <div className="acties">{lijst.filter((z) => !z.reden).map((z, i) => <button key={i} className="zet" onClick={() => blad.doe(z.zet)}>{kaartactie(inhoud, zicht, z.zet as Extract<Zet, { soort: "invloedskaart" }>)}</button>)}</div>
+          ) : <Acties zetten={lijst.filter((z) => !z.reden || z.zet.soort === "handel")} />}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ---------- een heel kader groot ---------- */
+
+/** Zo groot als kan: `n` kaarten naast en onder elkaar in het vlak. */
+function pasIn(n: number, v: number, b: number, h: number, gat: number): number {
+  let beste = 0;
+  for (let k = 1; k <= n; k++) {
+    const r = Math.ceil(n / k);
+    beste = Math.max(beste, Math.min((b - gat * (k - 1)) / k, ((h - gat * (r - 1)) / r) * v));
+  }
+  return beste;
+}
+export function Overzicht({ id, breed, hoog, vast }: { id: string; breed: number; hoog: number; vast: boolean }) {
+  const blad = useBlad();
+  const { zicht, spel, open } = blad;
+  const [soort, level] = id.split(":");
+  const tafel = new Tafel(spel.staat, inhoud);
+  const ids = soort === "facties" ? inhoud.facties.map((f) => f.id)
+    : soort === "lijn" ? zicht.lijn
+    : soort === "rij" ? zicht.tijdlijn.map((k) => `${inhoud.events.has(k.kaart) ? "event" : "wet"}:${k.kaart}`).reverse()
+    : bordtegels(zicht, tafel).map((t) => t.id).filter((t) => !level || tafel.tegel(t).level === Number(level));
+  if (ids.length === 0) return null;
+  const v = Math.min(...ids.map(verhouding));
+  const maat = Math.min(v < 1 ? 440 : 620, pasIn(ids.length, v, breed * 0.95, hoog * 0.95, 14));
+  return (
+    <div className={`overzicht ${vast ? "vast" : ""}`} data-onderdeel={`SCHERM-${soort}`}>
+      <div className="overzichtrij" style={{ maxWidth: breed * 0.96 }}>
+        {ids.map((k) => <div key={k} className="overzichtkaart" onClick={() => open(k)}><Kaartzicht id={k} breed={maat} actief={vast} /></div>)}
+      </div>
+    </div>
+  );
+}
+
+/* ---------- aanwijzen: één kaart groeit vanaf zijn plek ---------- */
+
+export function Zweefkaart({ id, bij, breed, hoog, om }: { id: string; bij: DOMRect; breed: number; hoog: number; om: DOMRect }) {
+  const v = verhouding(id);
+  const b = Math.min(v < 1 ? 400 : 560, hoog * 0.9 * v);
+  const h = b / v;
+  const rechts = bij.right + 14 + b < om.left + breed;
+  const x = Math.max(8, Math.min(breed - b - 8, rechts ? bij.right + 14 - om.left : bij.left - 14 - b - om.left));
+  const y = Math.max(8, Math.min(hoog - h - 8, bij.top + bij.height / 2 - h / 2 - om.top));
+  const stijl = { left: x, top: y, "--vx": `${bij.left + bij.width / 2 - om.left - x - b / 2}px`, "--vy": `${bij.top + bij.height / 2 - om.top - y - h / 2}px`, "--vs": bij.width / b } as CSSProperties;
+  return <div className="zweefkaart" style={stijl}><Kaartzicht id={id} breed={b} actief={false} /></div>;
+}
+
+/* ---------- wat je in je hand hebt ---------- */
+
+export function Inhand({ toneel, naarGrid, opGrid }: { toneel: Toneel; naarGrid(open: boolean): void; opGrid: boolean }) {
+  const { drie, zetten } = useBlad();
+  const { hand, pak } = drie!;
+  const ref = useRef<HTMLDivElement>(null);
+  const b = useStukbeeld(hand?.vorm ?? { soort: "blok" });
+  // Een schip dat al aan de cursor hangt, hoort op het grid; een gekocht schip wacht rechts tot je het pakt.
+  useEffect(() => {
+    if (!hand?.vast) return;
+    if (hand.opGrid && !opGrid) naarGrid(true);
+  }, [hand?.vast]);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || !hand?.vast) return;
+    el.style.transform = `translate(${muis.x}px, ${muis.y}px)`;
+    const volg = (e: PointerEvent) => { el.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`; };
+    window.addEventListener("pointermove", volg);
+    return () => window.removeEventListener("pointermove", volg);
+  }, [hand?.vast, b?.url]);
+  // Wat je nu kunt pakken, mag ook groen worden buiten de tafel: de tabjes links.
+  useEffect(() => {
+    const groen = [...document.querySelectorAll<HTMLElement>(".drie .kolom.links [data-onderdeel]")].filter((el) => hand?.vast && hand.opties.has(el.dataset.onderdeel!));
+    for (const el of groen) el.classList.add("doelwit");
+    return () => { for (const el of groen) el.classList.remove("doelwit"); };
+  }, [hand, zetten]);
+  if (!hand || !b) return null;
+  if (hand.vast) {
+    const px = b.mm * (opGrid ? toneel.gridppmm * 1.3 : toneel.ppmm * 1.25);
+    return <div ref={ref} className="aancursor"><img src={b.url} alt="" style={{ width: px, height: px, margin: `${-px / 2}px` }} /></div>;
+  }
+  return (
+    <button className="klaarliggend" aria-label={`${hand.titel}. Pak het op om het neer te leggen`} onClick={() => (hand.klaar ? hand.klaar() : pak({ ...hand, vast: true }))} data-hand>
+      <img src={b.url} alt="" draggable={false} />
+    </button>
+  );
+}
+export const muis = { x: 0, y: 0 };
+
+/** Je pionnen, technologiefiches en Incentives onderaan: pak er een, en het bord laat zien waar hij heen kan. */
+export function Voorraad() {
+  const blad = useBlad();
+  const { zicht, spel, zetten, drie } = blad;
+  const id = spel.kijker;
+  const f = zicht.families[id]!;
+  const { hand, pak } = drie!;
+  const neem = (nieuw: Hand) => pak(hand?.titel === nieuw.titel ? null : nieuw);
+  const pion = pionhand(blad);
+  const incentive = incentivehand(blad);
+  const nietIncentive = zetten.find((z) => z.zet.soort === "incentive" && z.reden)?.reden ?? "Een Incentive plaats je in je eigen beurt, vanaf I 1.";
+  const plekken = Math.max(3, f.vasteP, f.P);
+  return (
+    <span className="voorraad">
+      <span className="pionrij" aria-label={`Populatie: ${f.P} beschikbaar`}>
+        {Array.from({ length: plekken }, (_, i) => (
+          <button key={i} data-hand className={`pionplek ${i < f.P ? "staat" : i < f.vasteP ? "leeg" : "extra"} ${pion && i < f.P ? "pak" : ""}`} disabled={i >= f.P} aria-label="Pak een populatie" onClick={() => (pion ? neem(pion) : drie!.zeg("Je kunt nu nergens populatie gebruiken."))}>
+            {i < f.P && !(hand?.vast && hand.vorm.soort === "pion" && i === f.P - 1) && <Stukplaatje stuk={{ soort: "pion", kleur: HUIS[id]!.kleur }} breed={54} />}
+          </button>
+        ))}
+      </span>
+      {f.fiches.map((fiche, i) => {
+        if (!fiche) return null;
+        const h = fichehand(blad, fiche);
+        return <button key={`${fiche}${i}`} data-hand className={`fichepak ${h ? "pak" : ""}`} aria-label={`Technologiefiche: ${inhoud.techniek.get(fiche)!.tekst}`} title={inhoud.techniek.get(fiche)!.tekst} onClick={() => (h ? neem(h) : drie!.zeg("Dit fiche kan nu op geen schip."))}><Stukplaatje stuk={{ soort: "techfiche", level: inhoud.techniek.get(fiche)!.level }} breed={54} /></button>;
+      })}
+      <button data-hand className={`incentivepak ${incentive ? "pak" : ""}`} title={incentive ? "Incentive plaatsen" : `Incentive: ${nietIncentive}`} aria-label={incentive ? "Pak een Incentive" : `Incentive plaatsen kan nu niet: ${nietIncentive}`} onClick={() => (incentive ? neem(incentive) : drie!.zeg(nietIncentive))}><Icoon naam="geschenk" maat={20} /><span>Incentive</span></button>
+    </span>
+  );
+}
+
+/** Alles waar je nu een pion voor kunt gebruiken. */
+function pionhand(blad: Tafelblad): Hand | null {
+  const { zetten, doe, open, spel, drie } = blad;
+  const metP = ({ zet }: MogelijkeZet) =>
+    zet.soort === "publieke-werken" || (zet.soort === "p-tegel" && (inhoud.tegels.get(zet.tegel)!.activering?.P ?? 0) > 0) || (zet.soort === "koop-techniek" && inhoud.techniek.get(zet.techniek)!.P > 0) ||
+    (zet.soort === "koop-kaart" && zet.betaal === "P") || (zet.soort === "schipdeel" && inhoud.generatieschip.get(zet.deel)!.P > 0);
+  const groepen = Map.groupBy(zetten.filter((z) => !z.reden && metP(z)), (z) => plekken(inhoud, z.zet).at(-1)!);
+  if (groepen.size === 0) return null;
+  const opties = new Map<string, () => void>([...groepen].map(([plek, lijst]) => [plek, () => {
+    if (lijst.length === 1) return doe(lijst[0]!.zet);
+    drie!.pak(null);
+    open(plek);
+  }]));
+  return { vorm: { soort: "pion", kleur: HUIS[spel.kijker]!.kleur }, titel: "populatie", opties, vast: true, moet: false, opGrid: false };
+}
+
+/** Een fiche van je familiebord, met de schepen waar het op mag. */
+export function fichehand({ zetten, zicht, doe, open, drie }: Tafelblad, fiche: string): Hand | null {
+  const opties = new Map<string, () => void>();
+  for (const v of zicht.vloten) {
+    const kan = zetten.filter(({ zet, reden }) => !reden && zet.soort === "laad-fiche" && zet.fiche === fiche && v.schepen.some((s) => s.id === zet.schip));
+    if (kan.length === 0) continue;
+    const gelijk = new Set(v.schepen.filter((s) => kan.some((z) => z.zet.soort === "laad-fiche" && z.zet.schip === s.id)).map((s) => `${s.aanval}-${s.verdediging}-${s.schade}`)).size === 1;
+    opties.set(`vloot:${v.id}`, () => {
+      if (gelijk) return doe(kan[0]!.zet);
+      drie!.pak(null);
+      open(`vloot:${v.id}`);
+    });
+  }
+  return opties.size === 0 ? null : { vorm: { soort: "techfiche", level: inhoud.techniek.get(fiche)!.level }, titel: `fiche ${fiche}`, opties, vast: true, moet: false, opGrid: true };
+}
+
+/** Een Incentive: waar hij kan, en daarna kies je wie er mee mag doen. */
+function incentivehand({ zetten, spel, open, drie }: Tafelblad): Hand | null {
+  const plaatsen = new Set(zetten.flatMap(({ zet, reden }) => (zet.soort === "incentive" && !reden ? [doelplek(zet.doel)] : [])));
+  if (plaatsen.size === 0) return null;
+  const opties = new Map([...plaatsen].map((plek) => [plek, () => {
+    drie!.pak(null);
+    open(plek);
+    drie!.zetPaneel({ id: plek, zone: "incentive" });
+  }]));
+  return { vorm: huisfiche(spel.kijker), titel: "Incentive", opties, vast: true, moet: false, opGrid: false };
+}
+
+/** Een schip dat je van een vraag krijgt: eerst kies je het schip, dan leg je het op het grid. */
+export function vraaghand({ zicht, antwoord, spel }: Tafelblad, schip: string): Hand {
+  const opties = new Map<string, () => void>();
+  for (const o of zicht.vraag!.opties) if (typeof o === "object" && "schip" in o && "vloot" in o && o.schip === schip) opties.set(o.vloot === "nieuw" ? `vak:${o.vak}` : `vloot:${o.vloot}`, () => antwoord(o));
+  const gevonden = zicht.vloten.flatMap((v) => v.schepen).find((s) => s.id === schip);
+  const [a, v] = gevonden ? [gevonden.aanval, gevonden.verdediging] : schip.split("-").map(Number);
+  return { vorm: { soort: "vloot", kleur: HUIS[spel.kijker]!.kleur, schepen: [{ t: scheepsvorm(a!, v!) }] }, titel: `schip ${schip}`, opties, vast: false, moet: true, opGrid: true };
+}
+
+/** Ligt een kaart waar je uit kiest niet op tafel, dan zie je hem in de vraag zelf. */
+export function kaartart({ zicht }: Tafelblad, id: string): string | undefined {
+  if (zicht.lijn.includes(id) || zicht.tijdlijn.some((k) => k.kaart === id)) return undefined;
+  return inhoud.hemellichamen.has(id) ? hemelbeeld(id) : inhoud.events.has(id) ? eventbeeld(id) : inhoud.ontwikkelingskaarten.has(id) ? kaartbeeld(id) : isWet(id) ? beeld(id) : undefined;
+}

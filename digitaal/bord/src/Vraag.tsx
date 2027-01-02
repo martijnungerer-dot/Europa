@@ -44,7 +44,7 @@ const kaarttekst = (id: string) => {
 };
 
 /** De vraag die de motor stelt, met alle geldige antwoorden. */
-export function Vraag() {
+export function Vraag({ inHand, kaartart }: { inHand?(schip: string): void; kaartart?(id: string): string | undefined }) {
   const { spel, zicht, antwoord, open } = useBlad();
   const { vraag, gevecht } = zicht;
   if (!vraag || spel.automaat) return null;
@@ -53,7 +53,9 @@ export function Vraag() {
   const opGrid = !gevecht && vraag.opties.every((o) => typeof o === "object" && Object.keys(o).join() === "vak");
   const gekozenRoute = spel.concept?.soort === "antwoord" && typeof spel.concept.keuze === "object" && ("route" in spel.concept.keuze) ? spel.concept.keuze : null;
   // Een reis stel je op het grid samen; hier blijven dan alleen de andere antwoorden over.
-  const keuzes = vraag.reis ? vraag.opties.filter((o) => typeof o === "string" && o !== "basis") : vraag.opties;
+  // Op de 3D-tafel kies je alleen het schip; waar het komt, wijs je op het grid aan.
+  const schepen = inHand ? [...new Set(vraag.opties.flatMap((o) => (typeof o === "object" && "schip" in o && "vloot" in o ? [o.schip] : [])))] : [];
+  const keuzes = vraag.reis || schepen.length > 0 ? vraag.opties.filter((o) => typeof o === "string" && o !== "basis") : vraag.opties;
   const tafel = new Tafel(spel.staat, inhoud);
   // Invloedskaarten ruil je open (§11): wat er geboden is, staat er helemaal bij.
   const stap = spel.staat.stappen[0];
@@ -94,9 +96,13 @@ export function Vraag() {
         </p>
       )}
       {bod.map((id) => <p key={id}><b>{invloedskaartnaam(inhoud, id)}.</b> {kaarttekst(id)}</p>)}
+      {vraag.soort === "stem" && kaartart && <img className="stemkaart" src={kaartart(zicht.wetten.stemming!.wet)} alt="" />}
       {opGrid ? <p>Klik een oplichtend vakje aan.</p> : vraag.soort === "startkaarten" || vraag.soort === "handlimiet" ? <Kaartkeus key={vraag.speler + JSON.stringify(vraag.opties)} opties={vraag.opties} gekozen={gekozen} antwoord={antwoord} /> : <div className="antwoorden">
+        {schepen.map((id) => <button key={id} onClick={() => inHand!(id)}>{/^\d-\d$/.test(id) ? `Een ${id}` : keuzetekst(inhoud, zicht, id)}</button>)}
         {keuzes.map((keuze) => {
           const sleutel = JSON.stringify(keuze);
+          const art = typeof keuze === "string" ? kaartart?.(keuze) : undefined;
+          if (art) return <button key={sleutel} className={`metkaart ${sleutel === gekozen ? "gekozen" : ""}`} aria-label={keuzetekst(inhoud, zicht, keuze)} onClick={() => antwoord(keuze)}><img src={art} alt="" /></button>;
           return (
             <button key={sleutel} className={sleutel === gekozen ? "gekozen" : ""} onClick={() => antwoord(keuze)}>
               {keuzetekst(inhoud, zicht, keuze)}

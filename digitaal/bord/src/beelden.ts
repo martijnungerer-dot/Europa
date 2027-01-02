@@ -17,6 +17,10 @@ const tegelkaarten = import.meta.glob<string>("../../../ontwerp/digitaal-bord/ka
 /** De hele infrastructuurtegel zoals hij van karton wordt (kaartstijl/tegels/), als die er is. */
 export const tegelbeeld = (id: string): string | undefined => tegelkaarten[`../../../ontwerp/digitaal-bord/kaartstijl/tegels/${id}.jpg`];
 
+const gebeurtenissen = import.meta.glob<string>("../../../ontwerp/digitaal-bord/kaartstijl/gebeurtenissen/*.jpg", { query: "?inline", import: "default", eager: true });
+/** De hele gebeurteniskaart zoals hij gedrukt wordt (kaartstijl/gebeurtenissen/). In events/ staat alleen de art. */
+export const eventbeeld = (id: string): string | undefined => gebeurtenissen[`../../../ontwerp/digitaal-bord/kaartstijl/gebeurtenissen/${id}.jpg`];
+
 const zegels = import.meta.glob<string>("../../../ontwerp/digitaal-bord/kaartstijl/zegels/*.png", { query: "?inline", import: "default", eager: true });
 /** Het glimmende token zoals het op de kaarten staat: een middel (geld, materiaal) of een spoor (G, T, D, I). */
 export const zegel = (naam: string): string | undefined => zegels[`../../../ontwerp/digitaal-bord/kaartstijl/zegels/${naam}.png`];

@@ -53,19 +53,13 @@ const rand = (x: X, b: number, h: number, kleur: string, dik: number) => {
   x.stroke();
 };
 const maak = (sleutel: string, b: number, h: number, beelden: (string | undefined)[], teken: Plaatje["teken"]): Plaatje => ({ sleutel, b: Math.round(b * SCHAAL), h: Math.round(h * SCHAAL), beelden, teken });
-const munt = (x: X, n: number | string, a: number, c: number, r: number) => {
-  x.beginPath();
-  x.arc(a, c, r, 0, 7);
-  x.fillStyle = "#e0b04a";
-  x.fill();
-  x.strokeStyle = "#7a4f0c";
-  x.lineWidth = r * 0.12;
-  x.stroke();
-  letter(x, n, a, c + r * 0.06, r * 1.3, "#3b2703", 800, "center");
-};
-
 /** Een kaart die al af is: het hele beeld. */
-export const heel = (id: string, url: string, b: number, h: number) => maak(`heel:${id}:${b}`, b, h, [url], (x, w, v, [im]) => dek(x, im, 0, 0, w, v));
+export const heel = (id: string, url: string, b: number, h: number, donker = false) => maak(`heel:${id}:${b}:${donker}`, b, h, [url], (x, w, v, [im]) => {
+  dek(x, im, 0, 0, w, v);
+  if (!donker) return;
+  x.fillStyle = "#03070c8a";
+  x.fillRect(0, 0, w, v);
+});
 
 export const naamkaart = (id: string, naam: string, url: string | undefined, b: number, h: number) =>
   maak(`naam:${id}:${naam}`, b, h, [url], (x, w, v, [im]) => {
@@ -73,31 +67,6 @@ export const naamkaart = (id: string, naam: string, url: string | undefined, b: 
     sluier(x, 0, v * 0.45, w, v, "#03070c00", "#03070cf0");
     regels(x, naam, 18, v - 70, w - 36, 28, "#fff", 700, 2);
     rand(x, w, v, "#d3a354", 7);
-  });
-
-export const gebeurtenis = (id: string, naam: string, doet: string, waarde: string, url: string | undefined, b: number, h: number, nu: boolean, wet: boolean, stip: string | null) =>
-  maak(`event:${id}:${nu}:${stip}`, b, h, [url], (x, w, v, [im]) => {
-    x.fillStyle = wet ? "#21173a" : "#2a1408";
-    x.fillRect(0, 0, w, v);
-    dek(x, im, 0, 0, w, v * 0.52, 0.35);
-    sluier(x, 0, v * 0.3, w, v * 0.53, "#0000", wet ? "#21173a" : "#2a1408");
-    const na = regels(x, naam, 17, v * 0.42, w - 34, 33, "#ffffff", 700, 2);
-    regels(x, doet, 17, na + 7, w - 34, 26, "#f5e4d8", 600, Math.floor((v - na - 14) / 30));
-    if (waarde) {
-      x.font = "800 30px Barlow, sans-serif";
-      const br = x.measureText(waarde).width + 26;
-      vak(x, w - br - 12, 12, br, 42, 12);
-      x.fillStyle = "#0a0f14d8";
-      x.fill();
-      letter(x, waarde, w - 12 - br / 2, 34, 30, "#f6dc9a", 800, "center");
-    }
-    if (stip) {
-      x.beginPath();
-      x.arc(34, 34, 17, 0, 7);
-      x.fillStyle = stip;
-      x.fill();
-    }
-    rand(x, w, v, nu ? "#f6dc9a" : wet ? "#9d83d6" : "#b5683c", nu ? 11 : 6);
   });
 
 export const factie = (id: string, naam: string, kleur: string, url: string | undefined, zegel: string | undefined, huizen: string[], b: number, h: number) =>
@@ -121,50 +90,6 @@ export const factie = (id: string, naam: string, kleur: string, url: string | un
 /** Waar de munten van familie `i` liggen, in dezelfde eenheid als de breedte en de hoogte. */
 export const biedplek = (i: number, n: number, b: number, h: number): [number, number] => [b / 2 + (i - (n - 1) / 2) * (b / 5.35), h * 0.76];
 
-export interface Tegelstand {
-  id: string;
-  naam: string;
-  url: string | undefined;
-  gebouwd: boolean;
-  geld: number;
-  materialen: number;
-  regels: string[];
-}
-export const tegel = (t: Tegelstand, materiaal: string | undefined, b: number, h: number) =>
-  maak(`tegel:${JSON.stringify([t.id, t.naam, t.gebouwd, t.geld, t.materialen, t.regels])}`, b, h, [t.url, materiaal], (x, w, v, [im, mat]) => {
-    x.fillStyle = "#07160f";
-    x.fillRect(0, 0, w, v);
-    if (t.gebouwd) {
-      dek(x, im, 0, 0, w, v);
-      sluier(x, 0, 0, w, v * 0.55, "#04090fe8", "#04090f00");
-    } else {
-      x.globalAlpha = 0.2;
-      dek(x, im, 0, 0, w, v);
-      x.globalAlpha = 1;
-    }
-    regels(x, t.naam, 15, 11, w - 30, 37, t.gebouwd ? "#fff" : "#d5e6dd", 700, 2);
-    if (!t.gebouwd) {
-      munt(x, t.geld, 42, v - 42, 27);
-      if (t.materialen > 0) {
-        if (mat) x.drawImage(mat, 86, v - 68, 52, (52 * mat.height) / mat.width);
-        letter(x, t.materialen, 148, v - 40, 40, "#fff", 800);
-      }
-    }
-    t.regels.forEach((r, i) => {
-      x.font = "700 25px Barlow, sans-serif";
-      const br = Math.min(w - 20, x.measureText(r).width + 20);
-      vak(x, w - br - 10, v - 42 - i * 38, br, 33, 8);
-      x.fillStyle = "#05090de0";
-      x.fill();
-      letter(x, r, w - br, v - 25 - i * 38, 25, "#f6dc9a", 700);
-    });
-    if (t.gebouwd) rand(x, w, v, "#d3a354", 8);
-    else {
-      x.setLineDash([14, 10]);
-      rand(x, w, v, "#7fc4a8", 5);
-      x.setLineDash([]);
-    }
-  });
 export const leegvak = (tekst: string, b: number, h: number, kleur = "#7fc4a877") =>
   maak(`leeg:${tekst}:${b}x${h}:${kleur}`, b, h, [], (x, w, v) => {
     x.fillStyle = "#07120fcc";

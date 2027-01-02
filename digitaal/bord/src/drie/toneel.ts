@@ -1,11 +1,11 @@
 /**
- * De 3D-tafel: één stilstaande camera, platen (kaarten, tegels, borden) en losse stukken. Kent geen spelregels en geen
- * React; je geeft per bord een lijst met wat er ligt, en het toneel zet, schuift of verwijdert wat veranderd is.
+ * De 3D-tafel: één camera met een vaste stand die alleen langs de tafel schuift, platen (kaarten, tegels, borden) en losse
+ * stukken. Kent geen spelregels en geen React; je geeft per bord een lijst met wat er ligt, en het toneel zet, schuift of verwijdert wat veranderd is.
  * Maten in mm; x naar rechts, z naar de speler toe.
  */
 import * as T from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { blok, bouwVloot, familiefiche, leesSchip, munt, pion, textuur, type Huisfiche, type Schipvorm } from "./stukken.js";
+import { blok, bouwVloot, familiefiche, fiche, leesSchip, munt, pion, textuur, type Huisfiche, type Schipvorm } from "./stukken.js";
 
 export type Bord = "kolonie" | "grid";
 export type Gloed = "kan" | "doel" | "gekozen";
@@ -38,6 +38,7 @@ export type Soort =
   | { soort: "munt"; waarde: number | string }
   | { soort: "pion"; kleur: string }
   | { soort: "blok" }
+  | { soort: "techfiche"; level: number }
   | { soort: "familiefiche"; huis: Huisfiche }
   | { soort: "vloot"; kleur: string; schepen: Schipvorm[] };
 export type Stuk = Soort & { id: string; x: number; z: number; y?: number; maat?: number; gloed?: Gloed | undefined; dof?: boolean };
@@ -45,6 +46,10 @@ export type Stuk = Soort & { id: string; x: number; z: number; y?: number; maat?
 const GLOED: Record<Gloed, string> = { kan: "#f6cf7a", doel: "#6ff0b4", gekozen: "#ffffff" };
 const DUUR = 420;
 const TEGELHOOGTE = 30;
+/** De stand van de camera in graden, door Martijn gekozen (2-1-2027). */
+const KIJKHOEK = (76 * Math.PI) / 180;
+/** Hoe ver een kaart omhoogkomt als je eroverheen zweeft, in mm. */
+const TIL = 9;
 /** Het hele kolonieblad, waar de camera op past. */
 export const VLAK = { b: 792, h: 486 };
 
@@ -73,6 +78,8 @@ interface Ding {
   gloed: T.Mesh | null;
   mat?: T.MeshStandardMaterial;
   beeld?: string;
+  /** Hoe ver hij nu is opgetild, van 0 tot 1. */
+  til: number;
 }
 
 const beeldcache = new Map<string, Promise<ImageBitmap | null>>();
@@ -103,10 +110,17 @@ export class Toneel {
   };
   readonly #water = new T.MeshPhysicalMaterial({ color: "#2f9fd0", transparent: true, opacity: 0.45, roughness: 0.08, clearcoat: 1, depthWrite: false });
   readonly #sluier = new T.Mesh(new T.PlaneGeometry(4000, 4000), new T.MeshBasicMaterial({ color: "#02060b", transparent: true, opacity: 0, depthWrite: false }));
-  readonly #veranderd: () => void;
+  readonly #luisteraars = new Set<() => void>();
   #b = 1;
   #h = 1;
-  #kijkhoek = 68;
+  /** De camera schuift alleen langs de tafel: waar hij is, waar hij heen gaat en hoe ver hij mag. */
+  #z = 0;
+  #zdoel = 0;
+  #zbereik: [number, number] = [0, 0];
+  #afstand = 1000;
+  #traag = 70;
+  #getekend = 0;
+  #opgetild: string | null = null;
   #open = 0;
   #doelOpen = 0;
   #openBegin = 0;
@@ -114,15 +128,13 @@ export class Toneel {
   #lus = 0;
   #gesleept: string | null = null;
   readonly #stil = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  /** Grid: schaal en waar het midden ligt als het open is; het komt van rechts binnen. */
-  readonly gridschaal = 1.13;
-  #gridx = 0;
+  /** Grid: het ligt in het midden van het beeld, zo groot als past, en komt van rechts binnen. */
+  #gridschaal = 1;
+  #gridz = 0;
 
-  /** `veranderd` wordt geroepen als alles op een andere plek in beeld staat (venstermaat of kijkhoek). */
-  constructor(canvas: HTMLCanvasElement, schip: ArrayBuffer, veranderd: () => void) {
-    this.#veranderd = veranderd;
+  constructor(canvas: HTMLCanvasElement, schip: ArrayBuffer) {
     leesSchip(schip);
-    this.#r = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+    this.#r = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
     this.#r.shadowMap.enabled = true;
     this.#r.shadowMap.type = T.PCFShadowMap;
     this.#r.shadowMap.autoUpdate = false;
@@ -168,37 +180,78 @@ export class Toneel {
     this.#pas();
   }
 
-  hoek(k: number): void {
-    this.#kijkhoek = k;
-    this.#pas();
+  /** `f` wordt geroepen als alles op een andere plek in beeld staat: een andere venstermaat, of de camera schuift. */
+  luister(f: () => void): () => void {
+    this.#luisteraars.add(f);
+    return () => void this.#luisteraars.delete(f);
   }
 
-  /** Zet de camera zo dat het hele blad precies in beeld past. Daarna staat hij stil. */
+  #richt(z: number): void {
+    const c = this.#cam;
+    c.position.set(0, this.#afstand * Math.sin(KIJKHOEK), z + this.#afstand * Math.cos(KIJKHOEK));
+    c.lookAt(0, 0, z);
+    c.updateMatrixWorld();
+  }
+
+  /** Zet de camera zo dichtbij dat de tafel de breedte van het beeld vult. Is de tafel dan hoger dan het beeld, dan kun je schuiven. */
   #pas(): void {
     const c = this.#cam;
     c.aspect = this.#b / this.#h;
     c.updateProjectionMatrix();
-    const k = (this.#kijkhoek * Math.PI) / 180;
-    let [d, z] = [1000, 0];
-    const v = new T.Vector3();
-    for (let n = 0; n < 30; n++) {
-      c.position.set(0, d * Math.sin(k), z + d * Math.cos(k));
-      c.lookAt(0, 0, z);
-      c.updateMatrixWorld();
-      let [x1, y0, y1] = [0, 9, -9];
-      for (const x of [-1, 1]) for (const q of [-1, 1]) {
-        v.set((x * VLAK.b) / 2, 0, (q * VLAK.h) / 2).project(c);
-        x1 = Math.max(x1, Math.abs(v.x)); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y);
-      }
-      d *= Math.max(x1 / 0.985, (y1 - y0) / 1.96) * 0.9 + 0.1;
-      z -= ((y0 + y1) / 2) * d * 0.22;
+    for (let n = 0; n < 12; n++) {
+      this.#richt(0);
+      const voor = this.#straal(1, -1, 0)!;
+      this.#afstand *= (VLAK.b / 2 + 5) / voor.x;
     }
-    // Het grid komt tegen de rechterkant te liggen.
-    const voor = new T.Vector3(0, TEGELHOOGTE, (GRIDBORD.h / 2) * this.gridschaal).project(c);
-    const rechts = this.#straal(0.975, voor.y, TEGELHOOGTE);
-    this.#gridx = (rechts?.x ?? VLAK.b / 2) - (GRIDBORD.b / 2) * this.gridschaal;
-    this.#veranderd();
+    this.#richt(0);
+    const boven = -VLAK.h / 2 - 7 - this.#straal(0, 1, 0)!.z;
+    const onder = VLAK.h / 2 + 7 - this.#straal(0, -1, 0)!.z;
+    this.#zbereik = onder > boven ? [boven, onder] : [(boven + onder) / 2, (boven + onder) / 2];
+    const [achter, voor] = [this.#straal(0, 1, TEGELHOOGTE)!.z, this.#straal(0, -1, TEGELHOOGTE)!.z];
+    this.#gridschaal = ((voor - achter) * 0.965) / GRIDBORD.h;
+    this.#gridz = (voor + achter) / 2;
+    this.#zdoel = this.#z = Math.min(this.#zbereik[1], Math.max(this.#zbereik[0], this.#zdoel));
+    this.#richt(this.#z);
+    this.#meld();
     this.#wek(true);
+  }
+  #meld(): void {
+    for (const f of this.#luisteraars) f();
+  }
+
+  /** Waar je bent op de tafel: 0 is bovenaan, 1 is onderaan. `deel` is hoeveel van de tafel je ziet. */
+  get rol(): { plek: number; deel: number } {
+    const [a, b] = this.#zbereik;
+    return { plek: b === a ? 0 : (this.#z - a) / (b - a), deel: VLAK.h / (VLAK.h + b - a) };
+  }
+  #naar(z: number, traag: number): void {
+    const nieuw = Math.min(this.#zbereik[1], Math.max(this.#zbereik[0], z));
+    if (nieuw === this.#zdoel) return;
+    this.#zdoel = nieuw;
+    this.#traag = traag;
+    this.#wek();
+  }
+  /** Schuif langs de tafel, met een afstand in punten op het scherm. */
+  rolPunten(dy: number): void {
+    this.#naar(this.#zdoel + dy / this.ppmm, 60);
+  }
+  /** Schuif naar een plek van 0 (boven) tot 1 (onder). */
+  rolNaar(plek: number): void {
+    this.#naar(this.#zbereik[0] + plek * (this.#zbereik[1] - this.#zbereik[0]), 40);
+  }
+  /** Ligt dit niet helemaal in beeld, dan schuift de camera net genoeg om het te laten zien. */
+  inBeeld(z: number, h: number): void {
+    const boven = this.#straal(0, 1, 0)!.z - this.#z + this.#zdoel;
+    const onder = this.#straal(0, -1, 0)!.z - this.#z + this.#zdoel;
+    if (z - h / 2 - 8 < boven) this.#naar(this.#zdoel + z - h / 2 - 8 - boven, 110);
+    else if (z + h / 2 + 8 > onder) this.#naar(this.#zdoel + z + h / 2 + 8 - onder, 110);
+  }
+  /** Punten op het scherm per mm, in het midden van het beeld. */
+  get ppmm(): number {
+    return this.#h / (2 * Math.tan((this.#cam.fov * Math.PI) / 360) * this.#afstand);
+  }
+  get gridppmm(): number {
+    return this.ppmm * this.#gridschaal * 1.04;
   }
 
   #straal(nx: number, ny: number, y: number): T.Vector3 | null {
@@ -209,7 +262,7 @@ export class Toneel {
 
   /** Waar een punt van een bord op het scherm staat, in punten vanaf linksboven. */
   scherm(bord: Bord, x: number, y: number, z: number): [number, number] {
-    const v = bord === "grid" ? new T.Vector3(this.#gridx + x * this.gridschaal, TEGELHOOGTE + y * this.gridschaal, z * this.gridschaal) : new T.Vector3(x, y, z);
+    const v = bord === "grid" ? new T.Vector3(x * this.#gridschaal, TEGELHOOGTE + y * this.#gridschaal, this.#z + this.#gridz + z * this.#gridschaal) : new T.Vector3(x, y, z);
     v.project(this.#cam);
     return [((v.x + 1) / 2) * this.#b, ((1 - v.y) / 2) * this.#h];
   }
@@ -273,7 +326,7 @@ export class Toneel {
         o.position.copy(plek);
         if (!eerste) o.position.y += val;
         groep.add(o);
-        ding = { o, van: o.position.clone(), naar: plek, begin: eerste || val === 0 ? 0 : nu, boog: 0, vorm, gloed: null };
+        ding = { o, van: o.position.clone(), naar: plek, begin: eerste || val === 0 ? 0 : nu, boog: 0, vorm, gloed: null, til: 0 };
         er.set(sleutel, ding);
       } else if (!ding.naar.equals(plek) || (this.#gesleept === sleutel)) {
         Object.assign(ding, { van: ding.o.position.clone(), naar: plek, begin: nu, boog: this.#gesleept === sleutel ? 0 : boog });
@@ -312,10 +365,10 @@ export class Toneel {
       const plek = new T.Vector3(q.x, q.y ?? 0, q.z);
       const { soort } = q;
       const maat = q.maat ?? 1;
-      const vorm = JSON.stringify([soort, maat, "waarde" in q && q.waarde, "kleur" in q && q.kleur, "huis" in q && q.huis.id, "schepen" in q && q.schepen]);
+      const vorm = JSON.stringify([soort, maat, "waarde" in q && q.waarde, "kleur" in q && q.kleur, "level" in q && q.level, "huis" in q && q.huis.id, "schepen" in q && q.schepen]);
       const ding = plaats(`s:${q.id}`, vorm, plek, () => {
         const o = new T.Group();
-        const g = soort === "munt" ? munt(q.waarde) : soort === "pion" ? pion(q.kleur) : soort === "blok" ? blok("#9aa9b8") : soort === "familiefiche" ? familiefiche(q.huis) : new T.Group();
+        const g = soort === "munt" ? munt(q.waarde) : soort === "pion" ? pion(q.kleur) : soort === "blok" ? blok("#9aa9b8") : soort === "techfiche" ? fiche(q.level) : soort === "familiefiche" ? familiefiche(q.huis) : new T.Group();
         if (soort === "vloot") bouwVloot(g, { kleur: q.kleur, schepen: q.schepen });
         g.scale.setScalar(maat);
         o.add(g);
@@ -338,7 +391,10 @@ export class Toneel {
       ding.gloed = null;
       return;
     }
-    if (!ding.gloed) ding.o.add((ding.gloed = new T.Mesh(vorm(), this.#gloedstof[gloed])));
+    if (!ding.gloed) {
+      ding.o.add((ding.gloed = new T.Mesh(vorm(), this.#gloedstof[gloed])));
+      ding.gloed.position.y = ding.til * TIL;
+    }
     ding.gloed.material = this.#gloedstof[gloed];
   }
 
@@ -349,7 +405,7 @@ export class Toneel {
     if (!ding || !p) return;
     this.#gesleept = `s:vloot:${vloot}`;
     ding.begin = 0;
-    ding.o.position.set((p.x - this.#gridx) / this.gridschaal, 16, p.z / this.gridschaal);
+    ding.o.position.set(p.x / this.#gridschaal, 16, (p.z - this.#z - this.#gridz) / this.#gridschaal);
     this.#wek(true);
   }
   loslaten(): void {
@@ -360,19 +416,79 @@ export class Toneel {
     this.#wek(true);
   }
 
+  /** Kom je met de muis boven een kaart of tegel, dan komt hij met alles wat erop ligt iets omhoog. */
+  til(id: string | null): void {
+    if (this.#opgetild === id) return;
+    this.#opgetild = id;
+    this.#wek(true);
+  }
+
+  /** Eén los stuk als plaatje, iets schuiner bekeken dan op tafel zodat je de vorm herkent: voor een stuk aan de cursor. `mm` is hoeveel het plaatje breed is. */
+  plaatje(stuk: Soort): { url: string; mm: number } {
+    const g = new T.Group();
+    if (stuk.soort === "vloot") bouwVloot(g, { kleur: stuk.kleur, schepen: stuk.schepen });
+    else g.add(stuk.soort === "pion" ? pion(stuk.kleur) : stuk.soort === "munt" ? munt(stuk.waarde) : stuk.soort === "familiefiche" ? familiefiche(stuk.huis) : stuk.soort === "techfiche" ? fiche(stuk.level) : blok("#9aa9b8"));
+    const mm = stuk.soort === "vloot" ? (stuk.schepen.length > 1 ? 52 : 34) : 24;
+    const s = new T.Scene();
+    s.environment = this.#s.environment;
+    s.environmentIntensity = 0.5;
+    const zon = new T.DirectionalLight("#fff0da", 3);
+    zon.position.set(-26, 62, 33);
+    s.add(g, zon);
+    const c = new T.OrthographicCamera(-mm / 2, mm / 2, mm / 2, -mm / 2, 1, 400);
+    const hoek = ((stuk.soort === "pion" ? 28 : stuk.soort === "vloot" ? 38 : 60) * Math.PI) / 180;
+    if (stuk.soort === "vloot") g.rotation.y = -0.6;
+    c.position.set(0, 200 * Math.sin(hoek), 200 * Math.cos(hoek));
+    c.lookAt(0, mm * 0.2, 0);
+    const schaduw = this.#r.shadowMap.enabled;
+    this.#r.setPixelRatio(1);
+    this.#r.setSize(256, 256, false);
+    this.#r.setClearColor(0, 0);
+    this.#r.shadowMap.enabled = false;
+    this.#r.render(s, c);
+    const url = this.#r.domElement.toDataURL();
+    this.#r.shadowMap.enabled = schaduw;
+    this.#r.setPixelRatio(Math.min(devicePixelRatio, 2));
+    this.#r.setSize(this.#b, this.#h, false);
+    this.#r.render(this.#s, this.#cam);
+    return { url, mm };
+  }
+
   #schaduw = true;
   #wek(schaduw = false): void {
     this.#schaduw ||= schaduw;
-    if (this.#lus === 0) this.#lus = requestAnimationFrame((t) => this.#teken(t));
+    if (this.#lus !== 0) return;
+    this.#getekend = Math.max(this.#getekend, performance.now() - 16);
+    this.#lus = requestAnimationFrame((t) => this.#teken(t));
   }
 
   #teken(_t: number): void {
     this.#lus = 0;
     const nu = performance.now();
+    const dt = Math.min(50, nu - this.#getekend);
+    this.#getekend = nu;
+    /** Zacht naar een doel toe, even snel op elk scherm. */
+    const nader = (van: number, doel: number, traag: number, klaar: number) => (this.#stil || Math.abs(doel - van) < klaar ? doel : van + (doel - van) * (1 - Math.exp(-dt / traag)));
     const deel = (begin: number) => (this.#stil ? 1 : Math.min(1, Math.max(0, (nu - begin) / DUUR)));
     const zacht = (t: number) => 1 - (1 - t) ** 3;
     let bezig = false;
+    let schuift = false;
+    if (this.#z !== this.#zdoel) {
+      this.#z = nader(this.#z, this.#zdoel, this.#traag, 0.15);
+      this.#richt(this.#z);
+      this.#meld();
+      schuift = this.#z !== this.#zdoel;
+      if (this.#open > 0) this.#schaduw = true;
+    }
+    const op = this.#opgetild;
     for (const bord of ["kolonie", "grid"] as const) for (const [sleutel, ding] of this.#dingen[bord]) {
+      const til = op !== null && (sleutel === `p:${op}` || sleutel.startsWith(`s:op:${op}:`) || sleutel.startsWith(`p:op:${op}:`) || sleutel.startsWith(`s:bod:${op}:`)) ? 1 : 0;
+      if (ding.til !== til) {
+        ding.til = nader(ding.til, til, 45, 0.02);
+        for (const k of ding.o.children) k.position.y = ding.til * TIL;
+        if (ding.til !== til) bezig = true;
+        this.#schaduw = true;
+      }
       if (sleutel === this.#gesleept || (ding.begin === 0 && ding.o.position.equals(ding.naar))) continue;
       const t = ding.begin === 0 ? 1 : deel(ding.begin);
       ding.o.position.lerpVectors(ding.van, ding.naar, zacht(t));
@@ -392,14 +508,14 @@ export class Toneel {
     }
     const g = this.#borden.grid;
     g.visible = this.#open > 0;
-    g.scale.setScalar(this.gridschaal);
-    g.position.set(this.#gridx + (1 - this.#open) * 620, TEGELHOOGTE, 0);
+    g.scale.setScalar(this.#gridschaal);
+    g.position.set((1 - this.#open) * 700, TEGELHOOGTE, this.#z + this.#gridz);
     this.#sluier.visible = this.#open > 0;
-    (this.#sluier.material as T.MeshBasicMaterial).opacity = 0.62 * this.#open;
+    (this.#sluier.material as T.MeshBasicMaterial).opacity = 0.72 * this.#open;
     this.#r.shadowMap.needsUpdate = this.#schaduw;
     this.#schaduw = false;
     this.#r.render(this.#s, this.#cam);
-    if (bezig) this.#wek(true);
+    if (bezig || schuift) this.#wek(bezig);
   }
 }
 
