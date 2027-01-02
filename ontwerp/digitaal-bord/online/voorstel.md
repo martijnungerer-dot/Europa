@@ -103,7 +103,7 @@ Op het echte Supabase gecontroleerd op 29-12-2026, met vier proefaccounts: inlog
 | 3 | Spelserver op Supabase (gedaan); opnieuw zetten bij elke nieuwe motorversie | Claude |
 | 4 | Inlogscherm en wachtkamer op het bord (gebouwd; nog live te testen) | Claude |
 | 5 | Accounts voor de medespelers | Martijn |
-| 6 | Eigen website op GitHub Pages | Claude, na akkoord van Martijn |
+| 6 | Eigen website op GitHub Pages (akkoord Martijn 2-1-2027; workflow `Website`) | Claude; Martijn zet Pages aan |
 | Later | Bij uitrol naar betalende spelers: zelf aanmelden, betalen, passkeys, CAPTCHA en controle op gelekte wachtwoorden | Martijn beslist |
 
 ## Gekozen
