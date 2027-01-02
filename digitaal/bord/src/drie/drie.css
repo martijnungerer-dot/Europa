@@ -141,3 +141,6 @@ body:has(.begin3d) #root { min-width: 0; min-height: 0; }
 .balkweg { flex: none; width: 34px; height: 34px; margin-right: 8px; border: 0; border-radius: 50%; background: none; color: #c3ced3; font: 700 15px/1 Barlow, sans-serif; cursor: pointer; } .balkweg:hover { background: #ffffff1f; color: #fff; }
 .hd > header > * { white-space: nowrap; } .hd-sporen .fb-greep { display: none; } .hd .hd-fiche.kan, .fb-fiches button.kan { border: 0; outline: 0; box-shadow: none; }
 .balk.bord .balkdicht { left: auto; right: 6px; top: -18px; transform: none; width: 38px; height: 38px; padding: 0; display: grid; place-items: center; border: 1.5px solid #c9964c; border-radius: 50%; background: #08131bf5; color: #f3ecdd; font: 700 16px/1 Barlow, sans-serif; }
+/* Hoeveel er nog te koop is van een upgrade, technologiefiche of enginekaart. */
+.nogtekoop { position: absolute; z-index: 2; left: 15.4%; transform: translate(-50%, -50%); min-width: 1.5em; padding: 0 .25em; border-radius: .75em; background: #f3e6c4; color: #10202c; font-family: Barlow, sans-serif; font-style: normal; font-weight: 800; line-height: 1.5; text-align: center; pointer-events: none; box-shadow: 0 1px 3px rgba(0, 0, 0, .7); }
+.nogtekoop.op { background: #7c2a22; color: #fff; }

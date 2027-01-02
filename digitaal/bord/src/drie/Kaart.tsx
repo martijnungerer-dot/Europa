@@ -19,7 +19,7 @@ import type { Soort, Toneel } from "./toneel.ts";
 import { betekenis, symboolOp, type Plek } from "../symbolen.ts";
 import { werfstap } from "./Werf.tsx";
 import { techteken } from "../techtekens.ts";
-import { BOUWPLEK, factiezones, missiezone, rondje, zonesVan, type Zone } from "./zones.ts";
+import { balkplek, bonusplek, BOUWPLEK, factiezones, missiezone, rondje, techdelen, zonesVan, type Zone } from "./zones.ts";
 
 const hemelbeelden = import.meta.glob<string>("../../../../ontwerp/digitaal-bord/kaartstijl/hemel/*.jpg", { query: "?inline", import: "default", eager: true });
 export const hemelbeeld = (id: string): string | undefined => hemelbeelden[`../../../../ontwerp/digitaal-bord/kaartstijl/hemel/${id}.jpg`];
@@ -71,12 +71,22 @@ const eenvoudig = (kan: MogelijkeZet[]): MogelijkeZet[] => {
 const FICHE = (mm: number) => 10 / mm;
 const Ligt = ({ stuk, x, y, maat }: { stuk: Soort; x: number; y: number; maat: number }) => <span className="ligt-op" style={{ left: `${x * 100}%`, top: `${y * 100}%` }}><Stukplaatje stuk={stuk} breed={maat} /></span>;
 
+/** Hoeveel er van een upgrade, technologiefiche of enginekaart nog ligt: een getal bij het rondje. */
+export function Nogtekoop({ id, letter }: { id: string; letter: number }) {
+  const { zicht } = useBlad();
+  return <>{techdelen(id).map(({ id: deel, y }) => {
+    const n = zicht.voorraad?.[deel];
+    return n !== undefined && <i key={deel} className={`nogtekoop ${n > 0 ? "" : "op"}`} style={{ top: `${y * 100}%`, fontSize: letter }} title={n > 0 ? `Nog ${n} te koop` : "Uitverkocht"}>{n}</i>;
+  })}</>;
+}
+
 function Opgebruikt({ id, breed }: { id: string; breed: number }) {
-  const { zicht, spel } = useBlad();
+  const { zicht } = useBlad();
   if (inhoud.tegels.has(id)) {
     const koper = zicht.tegels.find((t) => t.id === id)?.koper;
     return (
       <>
+        {zicht.tegels.some((t) => t.id === id) && <Nogtekoop id={id} letter={breed * 0.034} />}
         {koper && <Ligt stuk={huisfiche(koper)} {...BOUWPLEK} maat={breed * FICHE(68)} />}
         {(["", ":upgrade", ":engine"] as const).flatMap((deel) => (zicht.bezet[id + deel] ?? []).map((wie, i) => {
           const p = rondje(id, deel);
@@ -87,9 +97,14 @@ function Opgebruikt({ id, breed }: { id: string; breed: number }) {
     );
   }
   if (id.startsWith("vak:")) {
-    const { kaart, gebruikt, bezetter } = zicht.grid[Number(id.slice(4))]!;
+    const { kaart, gebruikt, gebruiktDoor, balkDoor } = zicht.grid[Number(id.slice(4))]!;
     const n = kaart ? inhoud.hemellichamen.get(kaart)!.keuzes.length : 0;
-    return <>{gebruikt.map((i) => <Ligt key={i} stuk={huisfiche(bezetter ?? spel.kijker)} x={0.102} y={n > 1 ? 0.355 + i * 0.18 : 0.355} maat={breed * FICHE(88)} />)}</>;
+    return (
+      <>
+        {gebruikt.map((i) => gebruiktDoor?.[i] && <Ligt key={i} stuk={huisfiche(gebruiktDoor[i]!)} {...bonusplek(i, n)} maat={breed * FICHE(88)} />)}
+        {balkDoor && <Ligt stuk={huisfiche(balkDoor)} {...balkplek(kaart!)} maat={breed * FICHE(88)} />}
+      </>
+    );
   }
   if (id.startsWith("wet:")) {
     const keus = zicht.wetten.aangenomen.find((w) => w.wet === id.slice(4));

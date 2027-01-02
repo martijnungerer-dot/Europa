@@ -56,6 +56,12 @@ export function rondje(tegel: string, deel: "" | ":upgrade" | ":engine"): { x: n
   const i = t?.delen.indexOf(deel === "" ? "actie" : deel === ":upgrade" ? "upgrade" : "engine") ?? -1;
   return { x: 0.918, y: t && i >= 0 ? t.rond[i]! : 0.65 };
 }
+/** De plek van een bonus en van de onderste balk op een hemellichaam: daar legt een huis zijn fiche op. */
+export const bonusplek = (i: number, aantal: number) => ({ x: 0.102, y: aantal > 1 ? 0.355 + i * 0.18 : 0.355 });
+export const BALKPLEK: Record<string, number> = { "H3-06": 0.25 };
+export const balkplek = (kaart: string) => ({ x: BALKPLEK[kaart] ?? 0.133, y: 0.85 });
+/** De upgrade, het technologiefiche en de enginekaart van een tegel, met de hoogte waarop ze staan. */
+export const techdelen = (tegel: string) => (TEGEL[tegel]?.delen ?? []).flatMap((deel, i) => (deel === "actie" ? [] : [{ id: `${tegel}:${deel}`, y: TEGEL[tegel]!.rond[i]! }]));
 /** Waar het fiche van de familie ligt die de tegel bouwde. */
 export const BOUWPLEK = { x: 0.082, y: 0.66 };
 

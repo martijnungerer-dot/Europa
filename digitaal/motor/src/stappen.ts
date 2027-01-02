@@ -760,7 +760,7 @@ const AFHANDELING: { [D in Stap["doe"]]: Afhandeling<StapVan<D>> } = {
       s.biedingenOpen = false;
       s.beschermd = [];
       s.tegels = s.tegels.map(({ nieuw: _, ...tegel }) => tegel);
-      for (const vak of DOKRING) s.grid[vak]!.gebruikt = [];
+      for (const vak of DOKRING) Object.assign(s.grid[vak]!, { gebruikt: [], gebruiktDoor: {} });
       s.bezet = {};
       s.brownout = [];
       Object.assign(s, s.straks);

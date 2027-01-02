@@ -7,6 +7,7 @@ import type { Keuze, MogelijkeZet, Staat, Uitkomst, Vraag, Zet, Zicht, Middel } 
 import { MIDDELEN } from "./staat.ts";
 import { beantwoordVraag, gaVerder } from "./stappen.ts";
 import { Regelfout, Tafel } from "./tafel.ts";
+import { voorraad } from "./techniek.ts";
 import { Toeval } from "./toeval.ts";
 
 /** De spelregels van Europa, zonder scherm. Elke functie laat de staat die je meegeeft ongemoeid. */
@@ -75,6 +76,7 @@ export class Motor {
       eventdecks: Object.fromEntries(Object.entries(eventdecks).map(([deck, kaarten]) => [deck, kaarten.length])),
       missiestapel: missiestapel.length,
       invloedstapel: invloedstapel.length,
+      voorraad: Object.fromEntries([...this.inhoud.techniek.values()].map((t) => [t.id, voorraad(new Tafel(staat, this.inhoud), t)])),
       wetten: { ...wetten, stapel: wetten.stapel.length },
       laagdecks: { "2": laagdecks["2"].length, "3": laagdecks["3"].length },
       vraag: vraagVoor(vraag, kijker),
