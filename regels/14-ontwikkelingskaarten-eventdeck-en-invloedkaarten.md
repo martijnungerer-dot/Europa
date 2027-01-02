@@ -153,22 +153,28 @@ GEWIJZIGD (22-12-2026) — Alle acht categorieën hebben kaartontwerpen, en de o
 
 TESTBASELINE (15-12-2026) — Het eventdeck groeit mee met de kolonie. De kaarten staan in `data/eventkaarten.csv`. Aanleiding: het potmodel van het Noodprotocol (`ontwerp/noodprotocol/voorstel.md`) laat zien dat een vast deck van ±14 geld vanaf generatie 3 ver achterblijft bij het onderhoud. Dit is een werkbaar skelet; de bedragen worden in playtest en simulatie bijgesteld.
 
-- **Drie fasedecks**, elk apart geschud: Fase I (12 kaarten, waarde 1–4, gemiddeld 2,8), Fase II (12 kaarten, waarde 2–5, gemiddeld 3,8) en Fase III (10 kaarten, waarde 3–6, gemiddeld 4,8). Die waarde is in geldwaarde. In elk deck geven vijf kaarten ook materialen, of alleen materialen. Daarnaast 4 Corporatiekaarten (zie hieronder).
-- **Samenstelling van de tijdlijn.** Bij de voorbereiding van elke generatie (opzet en statusfase stap 9) trek je kaarten volgens deze tabel, schudt ze samen en legt ze open op de tijdlijn. Koos de winnaar van de Kolonistenraad een wet (§19), gebruik dan de kolommen "met wet" en schud de wet mee. Won niemand de Kolonistenraad, gebruik dan de kolommen "zonder wet". GEWIJZIGD (29-12-2026, Martijn via keuzepagina):
+- **Drie fasen:** Fase I (12 kaarten, waarde 1–4, gemiddeld 2,8), Fase II (12 kaarten, waarde 2–5, gemiddeld 3,8) en Fase III (10 kaarten, waarde 3–6, gemiddeld 4,8). Die waarde is in geldwaarde. In elke fase geven vijf kaarten ook materialen, of alleen materialen. Daarnaast 4 Corporatiekaarten (zie hieronder).
+- **Eén stapel gebeurtenissen.** GEWIJZIGD (2-1-2027, Martijn via chat; vervangt drie losse fasedecks). Je bouwt de stapel één keer, bij de voorbereiding van het spel:
+  1. Schud fase I, II en III apart.
+  2. Maak voor elke generatie een stapeltje van vijf kaarten volgens de tabel. Leg de laagste fase steeds bovenop.
+  3. Leg de stapeltjes op elkaar, met generatie 1 bovenop. Schud de vier kaarten die overblijven en leg ze onderop.
 
-| **Generatie** | **Zonder wet: fase I / II / III** | **Naar de pot** | **Met wet: fase I / II / III** | **Naar de pot, met de wet erbij** |
-|---|---|---|---|---|
-| 1 | 5 / — / — | ±9 geld, ±2,5 mat. | — | — |
-| 2 | 3 / 2 / — | ±12 geld, ±2,5 mat. | 2 / 2 / — | ±13 geld, ±2 mat. |
-| 3 | 1 / 3 / 1 | ±14 geld, ±2,5 mat. | — / 3 / 1 | ±16 geld, ±2 mat. |
-| 4 | — / 3 / 2 | ±16 geld, ±2,5 mat. | — / 2 / 2 | ±17 geld, ±2 mat. |
-| 5 | — / 1 / 4 | ±17 geld, ±3 mat. | — / — / 4 | ±17 geld, ±3 mat. |
-| 6 (TOEGEVOEGD 31-12-2026) | — / 1 / 4 | ±17 geld, ±3 mat. | — / — / 4 | ±17 geld, ±3 mat. |
+| **Generatie** | **Fase I** | **Fase II** | **Fase III** |
+|---|---|---|---|
+| 1 | 5 | — | — |
+| 2 | 3 | 2 | — |
+| 3 | 1 | 3 | 1 |
+| 4 | — | 3 | 2 |
+| 5 | — | 1 | 4 |
+| 6 | — | 2 | 3 |
+
+- **De tijdlijn vullen.** Bij de voorbereiding van elke generatie (opzet en statusfase stap 9) pak je de bovenste vijf kaarten van de stapel, schud je ze en leg je ze open op de tijdlijn.
+- **Met een wet.** Koos de winnaar van de Kolonistenraad een wet (§19), leg dan de bovenste van die vijf kaarten ongezien weg en schud de wet door de andere vier. De lichtste kaart valt zo weg.
+- **Naar de pot, gemiddeld.** Zonder wet: ±9, 12, 14, 16 en 17 geld in generatie 1 tot en met 5, met ±2,5 tot 3 materialen. In generatie 6 is het iets minder dan in generatie 5, omdat fase III dan op is. Met een wet erbij is het ongeveer 1 geld meer.
 
 - **Een wet is geen eventkaart.** Zij schuift wel mee op de tijdlijn, maar effecten op eventkaarten raken haar niet. Schuift zij door een extra eventkaart voorbij ronde 5, dan stemt de tafel in statusfase stap 5, op haar plek in de volgorde (§19). TESTBASELINE (29-12-2026).
 - **Gebruikte eventkaarten** gaan uit het spel; er is geen herhaling binnen een partij.
-- **Extra eventkaart** (bijvoorbeeld Noodsignaal N3-01, §11): trek de bovenste kaart van het hoogste fasedeck dat deze generatie op de tijdlijn ligt. Is dat deck leeg, neem dan het eerstvolgende lagere deck.
-- **Leeg fasedeck bij de voorbereiding:** trek de ontbrekende kaarten uit het eerstvolgende hogere deck, of als dat er niet is, uit het eerstvolgende lagere deck.
+- **Extra eventkaart** (bijvoorbeeld Noodsignaal N3-01, §11): pak de onderste kaart van de stapel. GEWIJZIGD (2-1-2027).
 - **Restkaarten.** Liggen er aan het einde van ronde 5 nog eventkaarten op de tijdlijn (doordat er kaarten zijn toegevoegd), dan worden ze in statusfase stap 5 in volgorde alsnog afgehandeld: waarde naar de pot, effect uitvoeren. Zo staat hun geld in de pot vóór het onderhoud. Een restkaart werkt alsof hij in ronde 5 viel.
 - **Na ronde 5.** GEWIJZIGD (2-1-2027, Martijn via de keuzepagina). Dit geldt voor elke kaart die in ronde 5 valt, ook voor verval en Corporatiekaarten:
   1. Wat meteen kan, doe je meteen.

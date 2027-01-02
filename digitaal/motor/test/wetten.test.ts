@@ -110,10 +110,11 @@ test("§14, §19.1: de winnaar van de Kolonistenraad trekt geheim drie wetten en
   assert.ok(zonder.tijdlijn.every((k) => k.kaart.startsWith("EV")));
 });
 
-test("§14: met een wet op de tijdlijn vervalt één eventkaart, volgens de tabel", () => {
+test("§14: met een wet op de tijdlijn gaat de bovenste van de vijf kaarten weg", () => {
   const fasen = (generatie: number) => {
     let s = naarStatusfase(laatste((x) => {
       x.generatie = generatie - 1;
+      x.eventdecks.Gebeurtenissen!.splice(0, (generatie - 2) * 5);
       x.wetten.stapel = ["WK-01"];
       bied(x, HALDEN, RAAD, 3);
     }));

@@ -185,7 +185,11 @@ export function verberg(echt: Staat, wie: string, toeval: Toeval): Staat {
   s.missiestapel = toeval.schud(s.missiestapel);
   // Wie drie wetten trok en er één kiest, ziet die bovenste kaarten wel.
   if (s.stappen[0]?.doe !== "wet-kiezen") s.wetten.stapel = toeval.schud(s.wetten.stapel);
-  for (const deck of Object.keys(s.eventdecks)) s.eventdecks[deck] = toeval.schud(s.eventdecks[deck]!);
+  // Uit welke fase elke kaart van de stapel komt, weet iedereen; welke kaart het is niet.
+  for (const deck of Object.keys(s.eventdecks)) {
+    const perFase = Map.groupBy(toeval.schud(s.eventdecks[deck]!), (id) => id.slice(0, 3));
+    s.eventdecks[deck] = s.eventdecks[deck]!.map((id) => perFase.get(id.slice(0, 3))!.pop()!);
+  }
   // Wie kaarten uit een laagdeck bekijkt, kent de bovenste.
   if (!["kies-hemel", "laagvolgorde"].includes(s.vraag?.soort ?? "")) for (const laag of ["2", "3"] as const) s.laagdecks[laag] = toeval.schud(s.laagdecks[laag]);
   const anderen = Object.values(s.families).filter((f) => f.id !== wie);

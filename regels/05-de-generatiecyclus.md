@@ -2,7 +2,7 @@
 
 **Opzet**
 
-- 5 kaarten worden open op de tijdlijn geplaatst: 5 eventkaarten, of 4 eventkaarten en 1 wetkaart als iemand vorige generatie de Kolonistenraad won (§14, §19; GEWIJZIGD 29-12-2026); de volgorde ligt vast voor de hele generatie. GEWIJZIGD (2-11-2026) — was 7. GEWIJZIGD (15-12-2026) — De kaarten komen uit drie fasedecks volgens de tabel in §14; de opbrengst voor de pot groeit van ±14 geldwaarde in generatie 1 naar ±23 in generatie 5 en 6, de wet meegerekend. Een deel daarvan komt in materialen (GEWIJZIGD 31-12-2026, Martijn via keuzekaart en chat, §14).
+- 5 kaarten worden open op de tijdlijn geplaatst: 5 eventkaarten, of 4 eventkaarten en 1 wetkaart als iemand vorige generatie de Kolonistenraad won (§14, §19; GEWIJZIGD 29-12-2026); de volgorde ligt vast voor de hele generatie. GEWIJZIGD (2-11-2026) — was 7. GEWIJZIGD (15-12-2026) — De kaarten komen van de ene stapel gebeurtenissen die je bij de voorbereiding bouwt (§14; GEWIJZIGD 2-1-2027); de opbrengst voor de pot groeit van ±14 geldwaarde in generatie 1 naar ±23 in generatie 5 en 6, de wet meegerekend. Een deel daarvan komt in materialen (GEWIJZIGD 31-12-2026, Martijn via keuzekaart en chat, §14).
 
 - Alleen bij de spelopzet worden 6 ontwikkelingskaarten open op de ontwikkelingslijn gelegd, op plek 1 t/m 6 (§14; GEWIJZIGD (30-12-2026, Martijn via chat), was 9). GEWIJZIGD (24-12-2026): daarna blijft de lijn het hele spel liggen; er komt geen nieuwe rij meer per generatie.
 

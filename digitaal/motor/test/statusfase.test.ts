@@ -405,15 +405,16 @@ test("§13 beschermen: beschermt de winnaar van het Gilde zelf, dan gaat zijn ex
   assert.ok(na.tegels.every((t) => t.actief));
 });
 
-test("§14 tijdlijn: samenstelling per generatie volgens de tabel, en een leeg deck wordt vervangen door het hogere", () => {
-  const decks = (generatie: number, pas: (s: Staat) => void = () => {}) =>
-    tot(naarStatusfase(laatsteBeurt((x) => { x.generatie = generatie - 1; x.pot = 60; pas(x); })), "beurtvolgorde")
-      .tijdlijn.map((e) => inhoud.events.get(e.kaart)!.deck.replace("Fase ", "")).sort();
-  assert.deepEqual(decks(3), ["I", "II", "II", "II", "III"]);
-  assert.deepEqual(decks(4), ["II", "II", "II", "III", "III"]);
-  assert.deepEqual(decks(5), ["II", "III", "III", "III", "III"]);
-  assert.deepEqual(decks(6), ["II", "III", "III", "III", "III"]);
-  assert.deepEqual(decks(3, (x) => { x.eventdecks["Fase I"] = []; }), ["II", "II", "II", "II", "III"]);
+test("§14 tijdlijn: elke generatie de bovenste vijf van de ene stapel, met de laagste fase bovenop", () => {
+  const fase = (kaart: string) => inhoud.events.get(kaart)!.deck.replace("Fase ", "");
+  const begin = laatsteBeurt();
+  const stapel = begin.eventdecks.Gebeurtenissen!;
+  // De vijf van generatie 1 liggen al op de tijdlijn; onderop liggen de vier die overblijven.
+  assert.deepEqual([0, 5, 10, 15, 20].map((i) => stapel.slice(i, i + 5).map(fase).join()), ["I,I,I,II,II", "I,II,II,II,III", "II,II,II,III,III", "II,III,III,III,III", "II,II,III,III,III"]);
+  assert.deepEqual(stapel.slice(25).map(fase).sort(), ["I", "I", "I", "II"]);
+  const na = tot(naarStatusfase(laatsteBeurt((x) => { x.pot = 60; })), "beurtvolgorde");
+  assert.deepEqual(na.tijdlijn.map((e) => e.kaart).sort(), stapel.slice(0, 5).sort());
+  assert.deepEqual(na.eventdecks.Gebeurtenissen, stapel.slice(5));
 });
 
 test("§5 beurtvolgorde: losse invloed gesloten, plus het I-spoor; bij gelijke stand kiest het hoogste spoor later", () => {
