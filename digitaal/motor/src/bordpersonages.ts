@@ -2,7 +2,7 @@ import { werkplaatstegel } from "./inhoud.ts";
 import type { Baat } from "./opbrengst.ts";
 import { tapbaar, vervaleffect } from "./personages.ts";
 import type { Bordpersonage } from "./staat.ts";
-import { RONDES, type Tafel } from "./tafel.ts";
+import { POMPSTATION, RONDES, type Tafel } from "./tafel.ts";
 
 /** Wat een personage doet zolang het op het bord ligt (§14, Personages die op het bord blijven liggen). */
 export interface Bordregel {
@@ -61,6 +61,7 @@ export function weigerTegel(tafel: Tafel, speler: string, waar: string): string 
   const tegel = plaatsVan(tafel, waar);
   if (!tafel.staat.tegels.some((t) => t.id === tegel && t.actief)) return "Deze tegel is ondergelopen";
   if (tafel.staat.brownout.includes(tegel)) return "Door een Gerichte Brownout gebruikt niemand deze tegel in deze biedfase";
+  if (tegel === POMPSTATION && Object.values(tafel.staat.families).some((f) => f.ondergelopen)) return "Er staat een huis onder water; het Pompstation is nu alleen om leeg te pompen";
   const { exclusief } = tafel.staat;
   if (exclusief?.tegels.includes(tegel) && exclusief.speler !== speler) return `Door Exclusieve Rechten gebruikt alleen ${tafel.huis(exclusief.speler)} deze tegel in deze generatie`;
   const amara = zoek(tafel, "dicht", tegel);

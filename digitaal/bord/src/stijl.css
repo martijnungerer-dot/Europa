@@ -543,3 +543,8 @@ details { margin-top: 8px; } details .zet { margin-top: 5px; } summary { cursor:
 .zelfkeus { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
 .zelfkeus button { padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .04); opacity: .7; }
 .zelfkeus .gekozen { opacity: 1; border: 2px solid var(--k, var(--koper-licht)); background: color-mix(in srgb, var(--k, var(--koper-licht)) 28%, transparent); }
+
+/* Noodprotocol (2-1-2027): een huis onder water, en het verwachte tekort bij de pot. */
+.nat { padding: 1px 7px; border-radius: 5px; background: #0f5f8c; color: #e4f6ff; font: 700 12px/17px Barlow, sans-serif; white-space: nowrap; box-shadow: 0 0 0 1px rgba(143, 220, 247, .6); }
+.links:not(.breed) .tab.familie .nat { position: absolute; right: 2px; bottom: 2px; padding: 0 5px; font-size: 14px; line-height: 15px; }
+.pot em { display: block; font-style: normal; font-size: 12px; font-weight: 800; line-height: 13px; color: #8a2b12; } .pot em.erg { padding: 1px 5px; border-radius: 4px; background: #8a2b12; color: #fff; }

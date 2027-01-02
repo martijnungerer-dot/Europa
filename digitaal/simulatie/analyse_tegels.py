@@ -10,9 +10,9 @@ plekken = lambda n: [n + 4, n + 1, n - 1, n - 2]
 
 for n in (3, 4, 5):
     alle = [p for p in P if p["n"] == n]
-    X = [p for p in alle if not p["verloren"]]
+    X = alle
     if not X: continue
-    print(f"\n## {n} spelers: {len(X)} partijen, {len(alle) - len(X)} verloren door een Catastrofe")
+    print(f"\n## {n} spelers: {len(X)} partijen")
     print("generaties:", dict(sorted(collections.Counter(len(p["bezetting"]) for p in X).items())))
     print("| Level | Plekken | Bij de opzet | Aan het einde | Leeg | Minst - meest | Partijen vol |\n|---|---|---|---|---|---|---|")
     tot = [0, 0, 0]

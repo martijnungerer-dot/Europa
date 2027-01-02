@@ -227,7 +227,8 @@ test("§9 acties voor invloed: Diplomatiek Kantoor 2 en Inlichtingendienst 3 kaa
     later.beurt!.hoofdacties = 1;
     later.families[ORSINI]!.invloed = 9;
     assert.match(reden(later, zet)!, /al gebruikt/);
-    let pomp = antwoord(doe({ ...s, families: { ...s.families, [ORSINI]: { ...s.families[ORSINI]!, P: 1 } } }, gebruik(POMP)), tegel);
+    // De gekozen tegel is de enige die onder kan lopen en wordt dus vanzelf gekozen.
+    let pomp = doe({ ...s, families: { ...s.families, [ORSINI]: { ...s.families[ORSINI]!, P: 1 } } }, gebruik(POMP));
     if (pomp.vraag?.opties.includes("gebruiken")) pomp = antwoord(pomp, "gebruiken");
     assert.deepEqual([pomp.families[ORSINI]!.invloed, pomp.families[ORSINI]!.invloedskaarten.length], [0, 1 + aantal]);
   }

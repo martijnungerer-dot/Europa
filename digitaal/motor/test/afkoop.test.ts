@@ -82,9 +82,9 @@ test("§14 afkopen: herstel een tegel of krijg 1 materiaal, en bescherm een tege
   assert.deepEqual(s.vraag!.opties, ["1 materiaal", BAY]);
   assert.equal(f(antwoord(s, "1 materiaal")).materialen, 10);
   assert.equal(antwoord(s, BAY).tegels.find((t) => t.id === BAY)!.actief, true);
-  const dahl = af("OK-crisismanager-dahl");
-  assert.ok(dahl.vraag!.opties.includes("IN-scheepswerf-l1"));
-  assert.deepEqual(antwoord(dahl, "IN-scheepswerf-l1").beschermd, ["IN-scheepswerf-l1"]);
+  const dahl = af("OK-crisismanager-dahl", (x) => x.tegels.push({ id: "IN-wapendepot-l2", actief: true }));
+  assert.deepEqual(dahl.vraag!.opties, [BAY, "IN-wapendepot-l2"], "Pompstation en Scheepswerf lopen nooit onder");
+  assert.deepEqual(antwoord(dahl, BAY).beschermd, [BAY]);
 });
 
 test("§14 Aldric afkopen: de bovenste kaart is gereserveerd met 2 geld korting", () => {

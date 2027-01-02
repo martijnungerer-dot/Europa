@@ -41,6 +41,8 @@ GEPARKEERD — Gesloten factie-acties uitvoeren: een aparte, verborgen hoofdacti
 
 GEWIJZIGD — "Schepen lanceren of verplaatsen op de Deep Space grid; ontdekken van hemellichamen" is geen hoofdactie meer; dit is nu de gridactie (§11).
 
+Een huis leegpompen dat onder water staat, het eigen huis of dat van een ander (§13; TOEGEVOEGD 2-1-2027, Martijn via chat). Staat je eigen huis onder water, dan is dit het enige wat je op de kolonie mag doen; je gridactie mag wel.
+
 Publieke Werken — besteed 1 P en één hoofdactie voor de vaste opbrengst uit §9.
 
 Open factiebod van 5 voor een Incentive — plaats een legaal bod als hoofdactie; het contract vraagt plaatsen, niet winnen. De aansluiting op gesloten biedingen staat hieronder expliciet als uitwerking.

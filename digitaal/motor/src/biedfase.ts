@@ -1021,6 +1021,21 @@ const HANDELINGEN: { [S in Beurtzet["soort"]]: Handeling<ZetVan<S>> } = {
     },
   },
 
+  /** Kost alleen de hoofdactie en kan altijd, ook als het Pompstation gebruikt of dicht is (§13). */
+  leegpompen: {
+    paragraaf: "§13",
+    kost: () => "hoofdactie",
+    kandidaten: (tafel, speler) => tafel.staat.beurtvolgorde.filter((id) => tafel.familie(id).ondergelopen).map((huis) => ({ soort: "leegpompen", speler, huis })),
+    weiger(tafel, { speler, huis }) {
+      if (!tafel.staat.families[huis]?.ondergelopen) return "Dit huis staat niet onder water";
+      return tafel.familie(speler).ondergelopen && huis !== speler ? "Pomp eerst je eigen huis leeg" : null;
+    },
+    voer(tafel, { speler, huis }) {
+      tafel.familie(huis).ondergelopen = false;
+      tafel.meld("leegpompen", `${tafel.huis(speler)} pompt ${huis === speler ? "het eigen huis" : tafel.huis(huis)} leeg`, speler);
+    },
+  },
+
   "legitimiteit-omzetten": {
     paragraaf: "§8",
     kost: () => null,
@@ -1339,12 +1354,17 @@ function vind(soort: string): Handeling<Beurtzet> {
   return HANDELINGEN[soort as Beurtzet["soort"]] as unknown as Handeling<Beurtzet>;
 }
 
+/** Wat een ondergelopen huis nog mag: leegpompen, de gridactie met alles wat erbij hoort, en een invloedskaart als middel of op het grid (§13). */
+const ONDER_WATER: Beurtzet["soort"][] = ["leegpompen", "beweeg", "activeer", "scheepswerf", "snelheid", "laad-fiche", "plaats-werk", "dronehangar", "handel", "beeindig-beurt"];
+const magOnderWater = (zet: Beurtzet) => (zet.soort === "invloedskaart" ? zet.gebruik !== "bord" : ONDER_WATER.includes(zet.soort));
+
 function reden(tafel: Tafel, handeling: Handeling<Beurtzet>, zet: Beurtzet): string | null {
   const kost = handeling.kost(zet, tafel);
   if (kost === "hoofdactie" && tafel.staat.beurt!.hoofdacties < 1) return "Je hoofdactie van deze beurt is al gebruikt";
   if (kost === "gridactie" && !(zet.soort === "beweeg" ? kanBewegen(tafel) : tafel.staat.beurt!.gridacties > 0)) {
     return tafel.staat.zonnevlam === "nu" ? "Door De Grote Zonnevlam doet niemand deze ronde een gridactie" : "Je gridactie van deze beurt is al gebruikt";
   }
+  if (tafel.familie(zet.speler).ondergelopen && !magOnderWater(zet)) return "Je huis staat onder water: op de kolonie kun je alleen leegpompen";
   return handeling.weiger(tafel, zet);
 }
 

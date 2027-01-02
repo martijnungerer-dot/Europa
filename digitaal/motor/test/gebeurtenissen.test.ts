@@ -126,7 +126,7 @@ test("§14 Iets Leeft onder het IJs: 2 tokens op het laagste spoor, bij gelijke 
   assert.deepEqual(s.families[HALDEN]!.sporen, { G: 3, T: 1, D: 4, I: 3 });
 });
 
-const TEGELS = ["IN-pompstation-l1", "IN-scheepswerf-l1", "IN-wapendepot-l2", "IN-academie-l3"];
+const TEGELS = ["IN-datacentrum-l1", "IN-sensorpost-l1", "IN-wapendepot-l2", "IN-academie-l3"];
 const scheur = (kaart: string, pasAan: (s: Staat) => void = () => {}) => valt(kaart, (x) => {
   x.tegels = TEGELS.map((id) => ({ id, actief: true }));
   pasAan(x);
@@ -148,13 +148,21 @@ test("§14 Het IJs Breekt: bij gelijk level kiest de eerste familie; een bescher
   };
   let s = scheur("EV3-06", arm);
   assert.deepEqual([s.vraag!.soort, s.vraag!.speler, s.vraag!.opties], ["scheur", ORSINI, TEGELS.slice(0, 2)]);
-  s = antwoord(s, "IN-pompstation-l1");
-  assert.deepEqual(dicht(s), ["IN-pompstation-l1", "IN-wapendepot-l2", "IN-academie-l3"]);
+  s = antwoord(s, "IN-datacentrum-l1");
+  assert.deepEqual(dicht(s), ["IN-datacentrum-l1", "IN-wapendepot-l2", "IN-academie-l3"]);
   s = scheur("EV2-02", (x) => {
     arm(x);
-    x.beschermd = ["IN-academie-l3", "IN-pompstation-l1"];
+    x.beschermd = ["IN-academie-l3", "IN-datacentrum-l1"];
   });
-  assert.deepEqual(dicht(s), ["IN-scheepswerf-l1", "IN-wapendepot-l2"]);
+  assert.deepEqual(dicht(s), ["IN-sensorpost-l1", "IN-wapendepot-l2"]);
+});
+
+test("§13 ook een event laat het Pompstation en de Scheepswerf droog", () => {
+  const s = scheur("EV2-02", (x) => {
+    for (const f of Object.values(x.families)) f.materialen = 0;
+    x.tegels = ["IN-pompstation-l1", "IN-scheepswerf-l1", "IN-datacentrum-l1"].map((id) => ({ id, actief: true }));
+  });
+  assert.deepEqual(dicht(s), ["IN-datacentrum-l1"]);
 });
 
 test("§14 De Dag van Vrijheid: P aangevuld tot de vaste voorraad, en 2 invloed", () => {
@@ -179,7 +187,7 @@ test("§14 kleine effecten: Hulp uit het Donker, Het Feest van het IJs, Roep om 
   s = antwoord(s, b!);
   assert.deepEqual(s.laagdecks["2"].slice(0, 2), [b, a]);
   s = scheur("EV3-09", (x) => x.tegels.forEach((t) => (t.actief = false)));
-  s = antwoord(s, "IN-scheepswerf-l1");
+  s = antwoord(s, "IN-sensorpost-l1");
   assert.deepEqual(dicht(s), ["IN-wapendepot-l2", "IN-academie-l3"]);
 });
 

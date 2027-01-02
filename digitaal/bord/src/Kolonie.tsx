@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import { koopprijs } from "../../motor/src/biedfase.ts";
+import { HUISTEKORT } from "../../motor/src/stappen.ts";
 import { Tafel } from "../../motor/src/tafel.ts";
 import { isWet } from "../../motor/src/wetkaarten.ts";
 import { tegelprijs } from "../../motor/src/wetten.ts";
@@ -8,7 +9,7 @@ import { BELONINGEN } from "../../motor/src/facties.ts";
 import { tegelplekken } from "../../motor/src/aanschaf.ts";
 import { CATEGORIE, FACTIE, HUIS, inhoud, SPOORKLEUR } from "./spel.ts";
 import { Icoon, kanHier, Merk, kleur, Kop, useBlad, Pionnen, Teken } from "./Deel.tsx";
-import { factienaam, huis, kortPotdeel, tijdlijnnaam, voorbijeEvents } from "./teksten.ts";
+import { factienaam, huis, kortPotdeel, potverwachting, tijdlijnnaam, voorbijeEvents } from "./teksten.ts";
 import { isWerkplaats } from "../../motor/src/inhoud.ts";
 
 const tijdlijnplek = (kaart: string) => `${isWet(kaart) ? "wet" : "event"}:${kaart}`;
@@ -42,6 +43,7 @@ export function Kolonie() {
   const kan = kanHier(zetten);
   const tafel = new Tafel(spel.staat, inhoud);
   const voorbij = voorbijeEvents(inhoud, spel.logboek);
+  const tekort = -potverwachting(inhoud, spel.staat).over;
   return (
     <div className="kolonie">
 
@@ -66,7 +68,7 @@ export function Kolonie() {
           <small>Voorbij{voorbij.length > 0 && ` · ${voorbij.length}`}</small>
           {voorbij.length > 0 && <span>{tijdlijnnaam(inhoud, voorbij.at(-1)!)}</span>}
         </button>
-        <button data-onderdeel="pot" className={`pot ${kan.has("pot") ? "kan" : ""}`} onClick={() => open("pot")}><small>Pot</small> <b>{kortPotdeel({ geld: zicht.pot, materialen: zicht.potMaterialen })}</b></button>
+        <button data-onderdeel="pot" className={`pot ${kan.has("pot") ? "kan" : ""}`} onClick={() => open("pot")}><small>Pot</small> <b>{kortPotdeel({ geld: zicht.pot, materialen: zicht.potMaterialen })}</b>{tekort > 0 && <em className={tekort >= HUISTEKORT ? "erg" : ""} title={`Verwacht tekort aan het einde van deze generatie: ${tekort} geld${tekort >= HUISTEKORT ? ". Dan loopt er ook een huis onder" : ""}`}>tekort {tekort}</em>}</button>
       </div>
 
       <section className="markt" data-onderdeel="SCHERM-ontwikkelingslijn">

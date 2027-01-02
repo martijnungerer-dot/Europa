@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Partij, type Staat, type Zet } from "../../motor/src/index.ts";
-import { actienaam, keuzetekst, plekken, versnellerkopers, voorbijeEvents, zettekst } from "../src/teksten.ts";
+import { actienaam, keuzetekst, plekken, potverwachting, versnellerkopers, voorbijeEvents, zettekst } from "../src/teksten.ts";
 import { dobbel, motor } from "./hulp.ts";
 
 const { inhoud } = motor;
@@ -67,7 +67,7 @@ test("elke zet en elke keuze heeft een eigen, leesbare tekst en een plek op het 
   }
   assert.deepEqual([...fouten].slice(0, 25), []);
   for (const soort of ["vuist", "pot-bouwt", "snelle-vloot", "tegel-beschermen", "kijk-laag", "laagvolgorde", "herstel-of-materialen", "sluisvloot", "sluisdoel", "andere-tegels", "tegelgebruik", "wet-kiezen", "stem", "vetorecht", "stemuitslag", "werk-plaatsen", "werk-door-wet", "startkaarten", "kaartmoment", "bezoek", "bouwvergunning", "luchtsluis", "inzien", "bordkorting", "gelijke-stand", "talentscout", "basis-ability", "tinkerplek", "kies-herstemming", "wetsstapel"]) assert.ok(vragen.has(soort), `${soort} komt voor`);
-  for (const soort of ["laad-fiche", "plaats-werk", "invloedskaart", "schipdeel"]) assert.ok(soorten.has(soort), `${soort} komt voor`);
+  for (const soort of ["laad-fiche", "plaats-werk", "invloedskaart", "schipdeel", "leegpompen"]) assert.ok(soorten.has(soort), `${soort} komt voor`);
   assert.ok(soorten.has("afluisteren"), "Signaalonderschepping komt voor");
   for (const soort of ["koeriersdienst", "speculeer", "gilde-herstel", "versnelde-bouw", "brownout", "prowess"]) assert.ok(soorten.has(soort), soort);
   assert.ok(soorten.size > 18, [...soorten].join());
@@ -175,4 +175,25 @@ test("op de missiekaart liggen de fiches van wie een versneller kocht", () => {
     assert.deepEqual(versnellerkopers(partij.logboek, inhoud.missies.find((m) => m.id === missie)!.versnellers), gekocht);
   }
   assert.ok(partij.logboek.some((g) => / geld voor /.test(g.tekst)), "er is een versneller gekocht");
+});
+
+test("§13 de pot toont het tekort dat eraan komt, en dat is het tekort waarmee de motor rekent", () => {
+  let vergeleken = 0;
+  for (let zaad = 1; zaad <= 4; zaad++) {
+    const partij = Partij.nieuw(motor, { zaad: `tekort-${zaad}`, families: ["FB-01", "FB-02", "FB-03", "FB-04"] });
+    const kies = dobbel(zaad);
+    while (partij.staat.fase !== "einde") {
+      const { staat } = partij;
+      const kan = motor.zetten(staat).filter((z) => !z.reden);
+      const begin = partij.logboek.length;
+      partij.doe(kan[kies(kan.length)]!.zet);
+      // Alleen als er tussen deze stand en het onderhoud niets anders aan de pot verandert.
+      const nieuw = partij.logboek.slice(begin);
+      const nood = nieuw.findIndex((g) => g.soort === "noodprotocol");
+      if (nood < 0 || staat.tijdlijn.length > 0 || nieuw.slice(0, nood).some((g) => /pot|onderhoud/i.test(g.tekst))) continue;
+      assert.equal(-potverwachting(inhoud, staat).over, Number(/(\d+) geld tekort/.exec(nieuw[nood]!.tekst)![1]));
+      vergeleken++;
+    }
+  }
+  assert.ok(vergeleken > 0, "minstens één tekort vergeleken");
 });

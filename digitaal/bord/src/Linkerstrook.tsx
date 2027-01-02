@@ -4,7 +4,7 @@ import { barometerdrempel } from "../../motor/src/biedfase.ts";
 import { Tafel } from "../../motor/src/tafel.ts";
 import { wetkaart } from "../../motor/src/wetkaarten.ts";
 import { achter, huisbeeld } from "./beelden.ts";
-import { Icoon, kanHier, kleur, Merk, Pionnen, Teken, useBlad } from "./Deel.tsx";
+import { Icoon, kanHier, kleur, Merk, Nat, Pionnen, Teken, useBlad } from "./Deel.tsx";
 import { HUIS, inhoud } from "./spel.ts";
 import { huis, versnellerkopers } from "./teksten.ts";
 import { Familiebalk, Inzicht } from "./Venster.tsx";
@@ -269,11 +269,11 @@ function Huistab({ id, breed }: { id: string; breed: boolean }) {
       <span className="art" style={achter(huisbeeld(huis(inhoud, id)))} /><span className="sluier" />
       {breed ? (
         <>
-          <span className="familiekop"><i className="zegel"><Icoon naam={HUIS[id]!.symbool} maat={11} /></i><b>{huis(inhoud, id).replace("Huis ", "")}</b></span>
+          <span className="familiekop"><i className="zegel"><Icoon naam={HUIS[id]!.symbool} maat={11} /></i><b>{huis(inhoud, id).replace("Huis ", "")}</b><Nat id={id} /></span>
           <span className="familievoet"><em>{f.vp} VP</em><Pionnen wie={id} P={f.P} vast={f.vasteP} /></span>
           <span className="familievoet"><span className="bezit"><i className="munt">{f.geld}</i><Teken naam="materiaal" maat={18} />{f.materialen}</span></span>
         </>
-      ) : <i className="zegel"><Icoon naam={HUIS[id]!.symbool} maat={22} /></i>}
+      ) : <><i className="zegel"><Icoon naam={HUIS[id]!.symbool} maat={22} /></i><Nat id={id} kort /></>}
     </>
   );
 }

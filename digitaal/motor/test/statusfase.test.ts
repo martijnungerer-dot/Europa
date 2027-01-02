@@ -108,13 +108,13 @@ test("§13 geen tekort: 5 + vaste P + levels wordt betaald, verlaging telt mee",
     x.onderhoudsverlaging = 3;
   })), "aanschaf");
   assert.equal(na.pot, 21 - (5 + 8 + 3 - 3));
-  assert.equal(na.noodtoestand, false);
 });
 
-test("§13 crisis: hoogste bijdrage, Gilde en I-spoor wijzen om beurten aan; beschermen kost level + 1", () => {
+test("§13 tekort: hoogste bijdrage, Gilde en I-spoor wijzen om beurten aan; beschermen kost level + 1", () => {
   let na = naarStatusfase(laatsteBeurt((x) => {
     x.tegels.push({ id: "IN-wapendepot-l2", actief: true }, { id: "IN-datacentrum-l1", actief: true });
-    x.pot = 13; // verschuldigd 5+8+6 = 19, beschikbaar 14, tekort 5
+    x.tegels.push({ id: "IN-sensorpost-l1", actief: true });
+    x.pot = 14; // verschuldigd 5+8+7 = 20, beschikbaar 15, tekort 5
     x.missie.links = [SARRA];
     x.families[SARRA]!.bijdrage = 12;
     bied(x, HALDEN, "technisch-gilde", 1);
@@ -126,17 +126,15 @@ test("§13 crisis: hoogste bijdrage, Gilde en I-spoor wijzen om beurten aan; bes
   assert.equal(na.vraag!.speler, HALDEN);
   na = antwoord(na, "IN-datacentrum-l1");
   assert.equal(na.vraag!.speler, ORSINI);
-  na = antwoord(na, "IN-pompstation-l1");
-  assert.equal(na.vraag!.speler, SARRA);
-  na = antwoord(na, "IN-scheepswerf-l1");
+  na = antwoord(na, "IN-sensorpost-l1");
+  // Alleen de Engineering Bay is nog over en loopt dus vanzelf onder.
   assert.deepEqual([na.vraag!.soort, na.vraag!.speler, na.pot], ["beschermen", ORSINI, 0]);
   const gilde = na.families[HALDEN]!.geld;
   na = antwoord(na, "IN-wapendepot-l2");
   assert.equal(na.families[ORSINI]!.geld, 10 - 3);
   assert.deepEqual([na.families[HALDEN]!.geld, na.pot], [gilde, 1], "de 1 geld gaat naar de pot");
   na = tot(na, "aanschaf");
-  assert.deepEqual(na.tegels.filter((t) => !t.actief).map((t) => t.id).sort(), ["IN-datacentrum-l1", "IN-pompstation-l1", "IN-scheepswerf-l1"]);
-  assert.equal(na.noodtoestand, false);
+  assert.deepEqual(na.tegels.filter((t) => !t.actief).map((t) => t.id).sort(), ["IN-datacentrum-l1", "IN-engineering-bay-l1", "IN-sensorpost-l1"]);
 });
 
 test("§13 aanwijzen: niet hoger dan het resterende tekort, anders het laagste level", () => {
@@ -147,23 +145,58 @@ test("§13 aanwijzen: niet hoger dan het resterende tekort, anders het laagste l
   assert.deepEqual(na.vraag!.opties, ["pas", "IN-wapendepot-l2"]);
 });
 
-test("§13 catastrofe: alles loopt onder en de marker ligt; een tweede keer is collectief verlies", () => {
-  const eerste = tot(naarStatusfase(laatsteBeurt()), "aanschaf");
-  assert.equal(eerste.noodtoestand, true);
-  assert.ok(eerste.tegels.every((t) => !t.actief));
-  const tweede = tot(naarStatusfase(laatsteBeurt((x) => { x.noodtoestand = true; })), "aanschaf");
-  assert.equal(tweede.fase, "einde");
-  assert.deepEqual(tweede.uitslag, { verloren: true, winnaars: [], stand: [] });
-  assert.deepEqual(motor.zetten(tweede), []);
+/** Zes geld tekort: verschuldigd 5 + 8 + 3, beschikbaar 10. */
+const grootTekort = (pas: (x: Staat) => void = () => {}) => naarStatusfase(laatsteBeurt((x) => { x.pot = 9; pas(x); }));
+const onderWater = (s: Staat) => Object.values(s.families).filter((f) => f.ondergelopen).map((f) => f.id);
+
+test("§13 het Pompstation en de Scheepswerf lopen nooit onder; wat dan nog ontbreekt, vervalt", () => {
+  const na = tot(grootTekort(), "aanschaf");
+  assert.deepEqual(na.tegels.filter((t) => !t.actief).map((t) => t.id), ["IN-engineering-bay-l1"]);
 });
 
-test("§13 overschot: marker weg en de pot herstelt voor level + 2, tegels kosten dan geen onderhoud", () => {
+test("§13 vanaf 6 tekort loopt het huis met de minste legitimiteit onder; bij 5 niet", () => {
+  const tokens = (x: Staat) => { for (const id of [ORSINI, LINDQVIST, SARRA]) x.families[id]!.legitimiteit = 1; };
+  assert.deepEqual(onderWater(tot(grootTekort(tokens), "aanschaf")), [HALDEN]);
+  assert.deepEqual(onderWater(tot(grootTekort((x) => { tokens(x); x.pot = 10; }), "aanschaf")), []);
+});
+
+test("§13 gelijke legitimiteit: de winnaar van het Technisch Gilde kiest, en anders telt de meeste invloed", () => {
+  const gelijk = (x: Staat) => { x.families[SARRA]!.legitimiteit = 1; x.families[LINDQVIST]!.invloed = 3; };
+  const gilde = tot(grootTekort((x) => { gelijk(x); bied(x, ORSINI, "technisch-gilde", 1); }), "huis-onder");
+  assert.equal(gilde.vraag!.speler, ORSINI);
+  assert.deepEqual([...gilde.vraag!.opties].sort(), [ORSINI, HALDEN, LINDQVIST].sort());
+  assert.deepEqual(onderWater(antwoord(gilde, HALDEN)), [HALDEN]);
+  assert.deepEqual(onderWater(tot(grootTekort(gelijk), "aanschaf")), [LINDQVIST]);
+});
+
+test("§13 een huis dat al onder water staat, telt niet mee; het koopt in stap 7a niets", () => {
+  const na = tot(grootTekort((x) => {
+    x.families[ORSINI]!.ondergelopen = true;
+    for (const id of [LINDQVIST, SARRA]) x.families[id]!.legitimiteit = 1;
+  }), "aanschaf");
+  assert.deepEqual(onderWater(na).sort(), [ORSINI, HALDEN].sort());
+  assert.equal(na.vraag!.speler, LINDQVIST);
+});
+
+test("§13 beschermen gaat om en om: wie eerst past, mag later toch nog", () => {
+  let na = tot(naarStatusfase(laatsteBeurt((x) => {
+    x.tegels.push({ id: "IN-datacentrum-l1", actief: true }, { id: "IN-wapendepot-l2", actief: true });
+    x.pot = 14; // verschuldigd 19, beschikbaar 15, tekort 4
+  })), "beschermen");
+  assert.equal(na.vraag!.speler, ORSINI);
+  na = antwoord(na, "pas");
+  assert.equal(na.vraag!.speler, HALDEN);
+  na = antwoord(na, "IN-wapendepot-l2");
+  na = antwoord(antwoord(na, "pas"), "pas");
+  assert.deepEqual([na.vraag!.soort, na.vraag!.speler], ["beschermen", ORSINI]);
+});
+
+test("§13 overschot: de pot herstelt voor level + 2, tegels kosten dan geen onderhoud", () => {
   const na = tot(naarStatusfase(laatsteBeurt((x) => {
-    x.noodtoestand = true;
     x.tegels[0]!.actief = false;
     x.pot = 5 + 8 + 2 + 3 - 1;
   })), "aanschaf");
-  assert.deepEqual([na.noodtoestand, na.pot, na.tegels.every((t) => t.actief)], [false, 0, true]);
+  assert.deepEqual([na.pot, na.tegels.every((t) => t.actief)], [0, true]);
 });
 
 test("§5 stap 7a: voorwaarde, prijs, tokens tellen direct en hooguit 2 tegels per familie", () => {

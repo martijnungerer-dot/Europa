@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { HANDLIMIET, TOP } from "../../motor/src/tafel.ts";
 import { achter, huisbeeld } from "./beelden.ts";
 import { CATEGORIE, HUIS, inhoud, rijen, SPOORKLEUR, TEKENS } from "./spel.ts";
-import { Icoon, kanHier, kleur, Pionnen, Teken, useBlad } from "./Deel.tsx";
+import { Icoon, kanHier, kleur, Nat, Pionnen, Teken, useBlad } from "./Deel.tsx";
 import { fichenaam, huis, invloedskaartnaam, middeltekst, SPOORNAAM } from "./teksten.ts";
 
 const SPOREN = ["G", "T", "D", "I"] as const;
@@ -136,7 +136,7 @@ export function Smallebalk() {
   return (
     <footer className="balk smal" style={kleur(HUIS[id]!.kleur)} onClick={() => zetBalk("vast")} title="Klik om je familiebord te openen">
       <button data-onderdeel="SCHERM-huisbalk" className={hier ? "balkopen kan" : "balkopen"} onClick={() => zetBalk("vast")} title={hier ? "Je familiebord openen: daar kun je nu iets doen" : "Je familiebord openen"}>
-        <i className="zegel"><Icoon naam={HUIS[id]!.symbool} maat={13} /></i><b>{huis(inhoud, id)}</b><span>{f.invloedskaarten.filter((x) => x !== null).length} kaarten in de hand</span><em>familiebord openen ▴</em>
+        <i className="zegel"><Icoon naam={HUIS[id]!.symbool} maat={13} /></i><b>{huis(inhoud, id)}</b><Nat id={id} /><span>{f.invloedskaarten.filter((x) => x !== null).length} kaarten in de hand</span><em>familiebord openen ▴</em>
       </button>
       <span className="knopwrap" onClick={(e) => e.stopPropagation()}><Beurtknoppen /></span>
     </footer>
@@ -170,7 +170,7 @@ export function Huisbalk() {
       <div data-onderdeel={`familie:${id}`} className="balkhuis" role="button" tabIndex={0} onClick={() => open(`familie:${id}`)} onKeyDown={(e) => e.key === "Enter" && open(`familie:${id}`)} title="Open je familiebord">
         <span className="art" style={achter(huisbeeld(huis(inhoud, id)))} /><span className="tint" />
         <small>Eigen homestead</small>
-        <b>{huis(inhoud, id)}</b>
+        <b>{huis(inhoud, id)}</b><Nat id={id} />
         <span className="rol"><Icoon naam={symbool} maat={12} /> {rijen.families[id]!.richting}</span>
         <Pionnen wie={id} P={f.P} vast={f.vasteP} groot />
         <span className="fichevak" onClick={(e) => e.stopPropagation()}><Eenmalig id={id} kan={extra} tekst={extra && !eenmaligKan ? "Extra's van je huis" : undefined} onClick={() => open(extra ? "huis" : `familie:${id}`)} /></span>
