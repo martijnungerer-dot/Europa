@@ -81,7 +81,7 @@ export function zonesVan(id: string): Zone[] {
   if (t) {
     const grenzen = [0.2, ...(t.grens ?? []), 0.985];
     return [
-      ...t.delen.map((deel, i): Zone => ({ sleutel: deel, x: L, y: grenzen[i]!, b: 0.985 - L, h: grenzen[i + 1]! - grenzen[i]!, hoort: deel === "actie" ? opSoort("p-tegel") : techniek(deel) })),
+      ...t.delen.map((deel, i): Zone => ({ sleutel: deel, x: L, y: grenzen[i]!, b: 0.985 - L, h: grenzen[i + 1]! - grenzen[i]!, hoort: deel === "actie" ? opSoort("p-tegel", "leegpompen") : techniek(deel) })),
       { sleutel: "bouw", x: 0.01, y: 0.44, b: 0.145, h: 0.35, hoort: opSoort(...TEGELZELF) },
     ];
   }

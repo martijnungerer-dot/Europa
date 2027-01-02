@@ -20,7 +20,7 @@ Elke generatie kent **één missiekaart** — de collectieve opgave van die gene
 
 - Bij N = 4 zijn er 3 vakjes (N − 1): 4 / 2 / 1 VP. Bij grotere spelersaantallen taper je door: elke bijdrager na de tweede krijgt vlak 1 VP voor 2 geld.
 
-- Linkerkant-bijdragen geven daarnaast **bijdragepositie** (bepaalt o.a. de beslissingsvolgorde bij het Noodprotocol) en **1 legitimiteitstoken** per bijdrage.
+- Linkerkant-bijdragen geven daarnaast **bijdragepositie** (bepaalt o.a. de beslissingsvolgorde bij het Noodprotocol) en **1 legitimiteitstoken** per bijdrage. Je **bijdragescore** is het geld dat je deze generatie aan de linkerkant betaalde. Wie de minste tokens heeft liggen, loopt bij een groot tekort als eerste onder (§13).
 
 **Legitimiteitstokens (vastgesteld 6-7-2026)**
 

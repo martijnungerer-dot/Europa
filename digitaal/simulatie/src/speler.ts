@@ -119,6 +119,10 @@ export class Denker implements Speler {
     if (eind && ++this.#gedaan > MAX_ZETTEN_PER_BEURT) return eind;
     if (this.#opties.dwaal > 0 && t.getal(1000) < this.#opties.dwaal * 1000) return willekeurig(t).kies(s, alle);
 
+    // Met een huis onder water kan zij op de kolonie niets anders; de waarde van een stand laat dat niet zien.
+    const pomp = alle.find((z) => z.soort === "leegpompen" && z.huis === wie);
+    if (pomp) return pomp;
+
     const zetten = this.#dun(s, alle);
     const gok = verberg(s, wie, t);
     let beste: Zet | null = null;

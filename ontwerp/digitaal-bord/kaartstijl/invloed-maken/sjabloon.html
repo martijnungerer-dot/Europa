@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Invloedskaarten van Europa</title>
+<style>/*LETTERS*/
+*{box-sizing:border-box;margin:0}body{background:#060d14;color:#e9e4d6;font:500 17px/1.45 B,system-ui,sans-serif;padding:0 20px 60px}
+main{max-width:1240px;margin:auto}h1{font-size:34px;line-height:1.1;padding-top:30px}h2{font-size:22px;margin:38px 0 12px;color:#f0c977}.intro{max-width:68ch;margin-top:8px;color:#c9cfd2}
+.balk{position:sticky;top:0;z-index:5;background:#060d14ee;padding:12px 0;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:14px;border-bottom:1px solid #c6934544}
+.kn{display:inline-flex;border:1px solid #c69345;border-radius:8px;overflow:hidden}.kn button{all:unset;cursor:pointer;padding:9px 14px;font-weight:600}.kn button[aria-pressed=true]{background:#e0b04a;color:#241703}.kn button:focus-visible,.kk:focus-visible,#dicht:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* kaart: 440 x 680 eenheden = 44 x 68 mm; achtergrond uit Flow */
+.vat{width:calc(440px*var(--z));height:calc(680px*var(--z));flex:none}.kaart{width:440px;height:680px;transform:scale(var(--z));transform-origin:0 0;position:relative;border-radius:16px;overflow:hidden;font:600 27px/30px B;text-align:left;background:var(--bg) 0 0/100% 100%;color:#fff}
+.nb{position:absolute;left:24px;width:392px;height:42px;display:flex;align-items:center;gap:8px;padding:0 7px 0 9px;font:700 28px/1 B;white-space:nowrap;overflow:hidden}.ko .nb{top:25px;color:var(--ia)}.gr_ .nb{top:313px;color:var(--ib)}.nb>svg{width:33px;height:33px;flex:none}.nb>span{flex:1}
+.tx,.wm{position:absolute}.tx{left:36px;width:372px}.ko .tx{top:80px}.gr_ .tx{top:368px}.tx,.mid,.of{text-shadow:0 1px 3px #0009}
+.wm{right:34px;width:120px;height:120px;opacity:.16;color:#fff}.ko .wm{top:158px}.gr_ .wm{top:442px}.wm svg{width:100%;height:100%;stroke-width:1.3}
+.of{position:absolute;left:190px;width:60px;height:24px;border-radius:12px;display:grid;place-items:center;font:700 20px/1 B;color:#ffe6ac;background:#14171c;box-shadow:0 0 0 2px #c69345}.o1{top:287px}.o2{top:569px}
+.mid{position:absolute;left:24px;width:392px;top:595px;height:60px;display:flex;align-items:center;justify-content:center;gap:9px;font:700 35px/1 B;color:#331c02;text-shadow:0 1px 0 #fff4c899}.mid img{height:53px;filter:drop-shadow(0 2px 3px #0008)}.mid .mu{font-size:35px}
+.ek{display:flex;align-items:center;gap:3px;font:700 25px/1 B;flex:none}.ek img{height:36px;filter:drop-shadow(0 2px 2px #0007)}.ek .mu{width:36px;height:36px;font-size:26px}.ek .ca{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;color:#fff;box-shadow:0 2px 3px #0007}.ek .ca svg{width:26px;height:26px}.ek u{width:6px}[data-e=nietig-verklaard] .nb{gap:5px;font-size:26px}[data-e=nietig-verklaard] .ek{gap:2px;font-size:23px;letter-spacing:-.5px}[data-e=nietig-verklaard] .ek img{height:31px}[data-e=nietig-verklaard] .ek .ca{width:31px;height:31px}
+.mo{color:#fff0bd;font-weight:600;font-size:23px;line-height:27px}.ef{margin-top:3px;text-wrap:pretty}
+.tx img{height:35px;vertical-align:-4px;margin:-5px 1px -5px 0}.tx svg{width:29px;height:29px;vertical-align:-2px;margin:-3px 0;filter:drop-shadow(0 1px 2px #0009)}.tx .mo svg{width:25px;height:25px;vertical-align:-1px}.nw{white-space:nowrap}
+.mu{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;font-weight:700;line-height:1;color:#331c02;background:radial-gradient(circle at 34% 24%,#fff0b8,#dda03c 46%,#8a5612);box-shadow:inset 0 0 0 .06em #f6d58c,0 .06em .1em #000a;text-shadow:0 1px 0 #fff5c8bb}.tx .mu{width:34px;height:34px;font-size:25px;margin:-5px 0}
+.viz{display:inline-grid;place-items:center;position:relative;width:58px;height:58px;margin:-18px 0;font:700 24px/1 B}.tx .viz svg{position:absolute;inset:0;width:100%;height:100%;stroke-width:1.3;margin:0}
+.rug{background:linear-gradient(145deg,#f6d58c,#8a5a22 60%,#d3a354);padding:8px}.rug .bin{height:100%;border-radius:12px;display:flex;flex-direction:column}
+.rug .bin{align-items:center;justify-content:center;gap:26px;background:radial-gradient(circle at 50% 42%,#4a1838,#0d1f2c 58%,#07121b)}.rug img{width:210px}.rug b{font:700 46px/1 B;letter-spacing:6px;color:#f0c977}
+.rij{display:flex;flex-wrap:wrap;gap:22px}.kk{all:unset;cursor:pointer}.naast{align-items:flex-end}figure{text-align:center}figcaption{font-size:15px;color:#aeb8bd;margin-top:8px}.naast figure>img{display:block;max-width:100%;border-radius:6px}
+dialog{border:1px solid #c69345;border-radius:14px;background:#0a1620;color:#e9e4d6;padding:22px;max-width:min(960px,94vw);margin:auto;max-height:92vh;overflow:auto}dialog::backdrop{background:#000b}.dl{display:flex;gap:28px;flex-wrap:wrap}.dl>div:last-child{flex:1;min-width:260px}.dl h3{color:#f0c977;font-size:20px;margin:14px 0 2px}.dl h3:first-child{margin-top:0}#dicht{all:unset;cursor:pointer;margin-top:20px;border:1px solid #c69345;padding:9px 16px;border-radius:8px;font-weight:600}.gr{color:#aeb8bd;font-size:15px}
+@media(max-width:600px){body{padding:0 12px 40px}.rij{gap:14px;justify-content:center}}
+</style></head><body><main>
+<h1>Invloedskaarten van Europa</h1><p class="intro">Alle 24 kaarten in koper en staalblauw, 44 x 68 mm. Koper is voor de kolonie, blauw voor het Deep Space-grid. Klik op een kaart voor de hele regeltekst.</p>
+<div class="balk"><div class="kn" id="maat"><button data-v=".52" aria-pressed="true">Groot</button><button data-v=".378" aria-pressed="false">Ware grootte</button></div></div>
+<div class="rij" id="alle" style="margin-top:24px"></div>
+<h2>Achterkant</h2><div class="rij" id="achter"></div>
+</main><dialog id="dia"><div class="dl"><div id="dk"></div><div id="dt"></div></div><button id="dicht">Sluiten</button></dialog>
+<script>/*DATA*/
+const W={vloot:1,schip:1};
+const om=s=>s.replace(/(\S+ )?(?:\[(\d)\]|\{([^}]+)\})([.,:]?)/g,(_,v,g,n,p)=>{const k=v&&/^[+\d]+ $/.test(v)?v:'';const x=g?`<i class="mu" style="font-style:normal">${g}</i>`:n[0]=='v'&&n.includes('+')?`<span class="viz">${D.I.vizier}<b>${n.slice(6)}</b></span>`:D.Z[n]?`<img alt="${n}" src="${D.Z[n]}">`:D.I[n];return (k?'':v||'')+`<span class="nw">${k}${x}${p}</span>`});
+const ek=s=>{const[a,b]=s.split('|'),f=x=>x.replace(/\{c:(\w+)\}|\{(\w+)\}|\[(\d)\]|(\d)(?=\{)/g,(m,c,z,g)=>c?`<i class="ca" title="${c}" style="background:${D.C[c].k}">${D.C[c].i}</i>`:z?`<img alt="${z}" src="${D.Z[z]}">`:g?`<i class="mu" style="font-style:normal">${g}</i>`:m);return s&&s!='|'?`<div class="ek">${f(a)}${a&&b?'<u></u>':''}${f(b)}</div>`:''};
+const vak=id=>{const e=D.T[id],s=D.S[e.s];return `<div class="vak ${s.g?'gr_':'ko'}" data-e="${id}"><div class="wm">${s.i}</div><div class="nb">${s.i}<span>${e.n}</span>${ek(e.e)}</div><div class="tx"><div class="mo">${om(e.m)}</div><div class="ef">${om(e.t)}</div></div></div>`};
+const mid=([n,w])=>w=='geld'?`<i class="mu" style="font-style:normal">${n}</i>`:`${n}<img alt="${w}" src="${D.Z[w]}">`;
+const kaart=k=>`<div class="vat"><div class="kaart" id="${k.id}">${vak(k.b)}<div class="of o1">of</div>${vak(k.g)}<div class="of o2">of</div><div class="mid"><span>Krijg</span>${mid(k.m)}</div></div></div>`;
+const rug='<div class="vat"><div class="kaart rug" id="rug"><div class="bin"><img alt="" src="'+D.Z.invloed+'"><b>EUROPA</b></div></div></div>';
+const q=x=>document.querySelector(x);
+q('#alle').innerHTML=D.K.map((k,i)=>`<button class="kk" data-i="${i}" aria-label="${D.T[k.b].n}, ${D.T[k.g].n}">${kaart(k)}</button>`).join('');
+q('#achter').innerHTML=rug;
+for(const[n,w]of[['--bg',`url(${V.f})`],['--ia',V.a],['--ib',V.b]])document.body.style.setProperty(n,w);
+const zet=z=>document.body.style.setProperty('--z',z);
+const knop=(id,f)=>q(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;q(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));f(b.dataset.v)};
+knop('#maat',zet);zet(.52);
+q('#alle').onclick=e=>{const b=e.target.closest('.kk');if(!b)return;const k=D.K[b.dataset.i];q('#dk').innerHTML=kaart(k).replace(/id="IK-\d+"/,'');q('#dk').style.setProperty('--z',innerWidth<600?.64:.9);q('#dt').innerHTML=[k.b,k.g].map(i=>{const t=D.T[i];return `<h3>${t.n}</h3><p class="gr">${t.vm}${t.ve!='—'?'. Voorwaarde: '+t.ve:''}</p><p>${t.v}</p>`}).join('')+`<p class="gr" style="margin-top:14px">${k.id}, zit 2 keer in de stapel</p>`;q('#dia').showModal()};
+q('#dicht').onclick=()=>q('#dia').close();q('#dia').onclick=e=>{if(e.target==q('#dia'))q('#dia').close()};
+</script></body></html>

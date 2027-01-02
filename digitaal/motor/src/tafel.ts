@@ -21,6 +21,10 @@ export const TOP: Record<Spoor, number> = { G: 9, T: 9, D: 10, I: 10 };
 
 export class Regelfout extends Error {}
 
+/** Deze tegels lopen nooit onder (§13). */
+export const POMPSTATION = "IN-pompstation-l1";
+export const NOOIT_ONDER = [POMPSTATION, "IN-scheepswerf-l1"];
+
 /** Zo staat het familiebord bij `gebruikt`, en zo heet het in een keuze. */
 export const BORD = "familiebord";
 
@@ -206,6 +210,12 @@ export class Tafel {
 
   actieveLevels(): number {
     return this.staat.tegels.filter((t) => t.actief).reduce((som, t) => som + this.tegel(t.id).level, 0);
+  }
+
+  /** De werkende tegels die nu kunnen onderlopen (§13). */
+  kanOnderlopen(): string[] {
+    const { tegels, beschermd } = this.staat;
+    return tegels.filter((t) => t.actief && !beschermd.includes(t.id) && !NOOIT_ONDER.includes(t.id)).map((t) => t.id);
   }
 
   zetTegel(id: string, actief: boolean): void {

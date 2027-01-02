@@ -9,18 +9,19 @@ import { biedtTerug, handelaars, havenruil, haventol, ruilbaar } from "../../mot
 import { incentivebeloning } from "../../motor/src/incentives.ts";
 import type { Conversie, Handelswaar, MogelijkeZet, Vloot, Zet } from "../../motor/src/index.ts";
 import { werkplaatstegel } from "../../motor/src/inhoud.ts";
+import { HUISTEKORT } from "../../motor/src/stappen.ts";
 import { KORTING_VANAF, noemPotdeel, Tafel } from "../../motor/src/tafel.ts";
 import { wetkaart } from "../../motor/src/wetkaarten.ts";
 import { tegelprijs } from "../../motor/src/wetten.ts";
 import { CATEGORIE, FACTIE, HUIS, inhoud, rijen, SPOORKLEUR } from "./spel.ts";
-import { Icoon, kleur, Pionnen, Teken, useBlad } from "./Deel.tsx";
+import { Icoon, kleur, Nat, Pionnen, Teken, useBlad } from "./Deel.tsx";
 import { achter, beeld, huisbeeld } from "./beelden.ts";
 import { Eenmalig, enginekaarten, Middelen, Sporen, Stapel } from "./Huisbalk.tsx";
 import { Schipvenster } from "./Generatieschip.tsx";
 import { Factieoverzicht, Infraoverzicht, voorwaarde } from "./Kolonie.tsx";
 import { Bonussen } from "./Ruimte.tsx";
 import { Werfknoppen } from "./drie/Werf.tsx";
-import { actienaam, CONVERSIE, doelplek, factienaam, fichenaam, huis, kaartactie, levering, middeltekst, openIncentive, plaatsnaam, plekken, schipkort, tegelnaam, vlootnaam, waartekst, WERKPLAATS, zettekst } from "./teksten.ts";
+import { actienaam, CONVERSIE, doelplek, factienaam, fichenaam, huis, kaartactie, levering, middeltekst, openIncentive, plaatsnaam, plekken, potverwachting, schipkort, tegelnaam, vlootnaam, waartekst, WERKPLAATS, zettekst } from "./teksten.ts";
 
 type Kaartzet = Extract<Zet, { soort: "invloedskaart" }>;
 type Werfzet = Extract<Zet, { soort: "scheepswerf" }>;
@@ -265,7 +266,7 @@ export function Familiebalk({ id }: { id: string }) {
       <button className="balkhuis" onClick={() => open(`familie:${id}`)} title="Open dit familiebord">
         <span className="art" style={achter(huisbeeld(huis(inhoud, id)))} /><span className="tint" />
         <small>Plaats {zicht.beurtvolgorde.indexOf(id) + 1}</small>
-        <b>{huis(inhoud, id)}</b>
+        <b>{huis(inhoud, id)}</b><Nat id={id} />
         <span className="rol"><Icoon naam={HUIS[id]!.symbool} maat={12} /> {rij.richting}</span>
         <Pionnen wie={id} P={f.P} vast={f.vasteP} groot />
         <span className="fichevak"><Eenmalig id={id} /></span>
@@ -366,9 +367,21 @@ function Bereik({ id }: { id: string }) {
   return <p className="zacht">Reach {reach(tafel, id)} · vloten {zicht.vloten.filter((v) => v.eigenaar === id).length} van {vlootlimiet(tafel, id)} · plaats {zicht.beurtvolgorde.indexOf(id) + 1} in de beurtvolgorde</p>;
 }
 
+/** Zo ziet iedereen een tekort aankomen, voordat het water er is (§13). */
+function Potverwachting() {
+  const { spel } = useBlad();
+  const { onderhoud, events, over } = potverwachting(inhoud, spel.staat);
+  return (
+    <>
+      <Regel kop="Aan het einde van deze generatie">{spel.staat.pot} in de pot + {events} uit de gebeurtenissen die nog komen − {onderhoud} onderhoud</Regel>
+      <Regel kop={over < 0 ? "Verwacht tekort" : "Verwacht over"}>{Math.abs(over)} geld{over < 0 && `; zoveel levels aan tegels lopen dan onder${-over >= HUISTEKORT ? ", en ook één huis: dat met de minste legitimiteit" : ` (vanaf ${HUISTEKORT} ook één huis)`}`}</Regel>
+    </>
+  );
+}
+
 const GROEPEN: Record<string, string> = {
   bied: "Bieden", "bied-dubbel": "Bieden", "koop-kaart": "Kaarten kopen", "koop-af": "Kaarten afkopen", "missie-links": "Missie", "missie-rechts": "Missie",
-  "koop-techniek": "Techniek", handel: "Ruilen op een Safe Haven", prowess: "Factieacties", brownout: "Factieacties", herstructurering: "Factieacties", "gilde-herstel": "Factieacties", "versnelde-bouw": "Factieacties", corporatiekaart: "Factieacties", speculeer: "Ruilen met de pot", markt: "Ruilen met de pot", afluisteren: "Signaalonderschepping", "publieke-werken": "Publieke Werken", schipdeel: "Generatieschip", scheepswerf: "Scheepswerf", invloedskaart: "Invloedskaarten", beweeg: "Vloten bewegen", ruil: "Ruilen met de pot",
+  "koop-techniek": "Techniek", handel: "Ruilen op een Safe Haven", prowess: "Factieacties", brownout: "Factieacties", herstructurering: "Factieacties", "gilde-herstel": "Factieacties", "versnelde-bouw": "Factieacties", corporatiekaart: "Factieacties", speculeer: "Ruilen met de pot", markt: "Ruilen met de pot", afluisteren: "Signaalonderschepping", "publieke-werken": "Publieke Werken", leegpompen: "Leegpompen", schipdeel: "Generatieschip", scheepswerf: "Scheepswerf", invloedskaart: "Invloedskaarten", beweeg: "Vloten bewegen", ruil: "Ruilen met de pot",
 };
 
 /** Voor wie iets niet op het bord kan vinden: alles wat nu mag, per soort. */
@@ -490,7 +503,7 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
     case "tijdlijn":
       return { titel: "Tijdlijn", tint: "#8a651a", inhoud: null };
     case "pot":
-      return { titel: `De pot: ${noemPotdeel({ geld: zicht.pot, materialen: zicht.potMaterialen })}`, tint: "#a87a22", inhoud: <><p className="zacht">Het geld betaalt het onderhoud. Een nieuwe tegel kost de pot 2 geld en 1 materiaal per level. Je kunt ook met de pot ruilen.</p><Ruilhulp /></> };
+      return { titel: `De pot: ${noemPotdeel({ geld: zicht.pot, materialen: zicht.potMaterialen })}`, tint: "#a87a22", inhoud: <><Potverwachting /><p className="zacht">Het geld betaalt het onderhoud. Een nieuwe tegel kost de pot 2 geld en 1 materiaal per level. Je kunt ook met de pot ruilen.</p><Ruilhulp /></> };
     case "incentive": {
       const plek = sleutel.slice(10);
       return { titel: "Incentive plaatsen", tint: "#b03a7a", inhoud: null, eigen: ({ zet, reden }) => !reden && zet.soort === "incentive" && doelplek(zet.doel) === plek };
@@ -590,6 +603,7 @@ function beschrijf(sleutel: string, zicht: ReturnType<typeof useBlad>["zicht"], 
         tint: HUIS[id!]!.kleur,
         inhoud: (
           <>
+            {f.ondergelopen && <Regel kop="Onder water">Op de kolonie kan dit huis alleen leegpompen; een gridactie mag wel. Een ander huis mag het ook leegpompen. Het kost een hoofdactie.</Regel>}
             <Middelen id={id!} zonderP />
             <Sporen id={id!} />
             <Eenmalig id={id!} />

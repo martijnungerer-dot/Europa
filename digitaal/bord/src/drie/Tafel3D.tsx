@@ -4,6 +4,7 @@ import { koopprijs } from "../../../motor/src/biedfase.ts";
 import { vlootsnelheid } from "../../../motor/src/deepspace.ts";
 import { laagVan, reach, vlootlimiet } from "../../../motor/src/grid.ts";
 import type { Vloot, Zicht } from "../../../motor/src/index.ts";
+import { HUISTEKORT } from "../../../motor/src/stappen.ts";
 import { Tafel } from "../../../motor/src/tafel.ts";
 import { isWet } from "../../../motor/src/wetkaarten.ts";
 import { tegelprijs } from "../../../motor/src/wetten.ts";
@@ -14,7 +15,7 @@ import { zetMaker } from "./stukbeeld.tsx";
 import { bordtegels, SPOORTEKEN, tijdlijnplek, voorwaarde } from "../Kolonie.tsx";
 import { Ruimte, type Gridbeeld } from "../Ruimte.tsx";
 import { FACTIE, HUIS, inhoud } from "../spel.ts";
-import { doelplek, factienaam, huis, schipkort, tijdlijnnaam, voorbijeEvents, WERKPLAATS } from "../teksten.ts";
+import { doelplek, factienaam, huis, potverwachting, schipkort, tijdlijnnaam, voorbijeEvents, WERKPLAATS } from "../teksten.ts";
 import { doelwitten, munten, plekVan, scheepsvorm } from "./doelwitten.ts";
 import * as P from "./platen.ts";
 import { BOUWPLEK, rondje } from "./zones.ts";
@@ -453,7 +454,8 @@ function Koloniedeel() {
 
   // De pot: munten en blokjes liggen er echt.
   const pot = { b: 96, h: EVENT.h, x: LINKS + BREED - RAND - 48, z: R1.midden };
-  leg("pot", "pot", P.potvlak(zicht.pot, zicht.potMaterialen, pot.b, pot.h), pot, `Pot: ${zicht.pot} geld en ${zicht.potMaterialen} materialen`, { d: 1.4 });
+  const tekort = Math.max(0, -potverwachting(inhoud, spel.staat).over);
+  leg("pot", "pot", P.potvlak(zicht.pot, zicht.potMaterialen, tekort, tekort >= HUISTEKORT, pot.b, pot.h), pot, `Pot: ${zicht.pot} geld en ${zicht.potMaterialen} materialen${tekort > 0 ? `, verwacht tekort ${tekort}` : ""}`, { d: 1.4 });
   munten(zicht.pot, 9).forEach((w, i) => stukken.push({ id: `pot${i}`, soort: "munt", waarde: w, x: pot.x - 32 + Math.floor(i / 3) * 17, z: pot.z - 4 - (i % 3) * 1.2, y: 1.4 + (i % 3) * 1.9 }));
   for (let i = 0; i < Math.min(8, zicht.potMaterialen); i++) stukken.push({ id: `mat${i}`, soort: "blok", x: pot.x - 36 + (i % 4) * 11, z: pot.z + 20, y: 1.4 + (i > 3 ? 8 : 0), maat: 0.95 });
 

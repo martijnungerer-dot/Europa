@@ -229,8 +229,8 @@ export const EVENTSTAPPEN: { [D in Eventstap]: Afhandeling<StapVan<D>> } = {
   /** Kiest de tegels met het hoogste level; bij gelijk level kiest de eerste familie in beurtvolgorde (§14). */
   scheur: {
     voer(tafel, { aantal, gekozen }) {
-      const { tegels, beschermd, beurtvolgorde } = tafel.staat;
-      const over = tegels.filter((t) => t.actief && !beschermd.includes(t.id) && !gekozen.includes(t.id)).map((t) => t.id);
+      const { beurtvolgorde } = tafel.staat;
+      const over = tafel.kanOnderlopen().filter((id) => !gekozen.includes(id));
       if (gekozen.length >= aantal || over.length === 0) {
         return tafel.eerst(...gekozen.map((tegel): Stap => ({ doe: "redden", tegel, nodig: tafel.tegel(tegel).level, wachtend: beurtvolgorde })));
       }

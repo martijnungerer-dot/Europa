@@ -134,6 +134,8 @@ export type Zet =
   /** Een blokje op een personage dat op het bord ligt. */
   | { soort: "blokje"; speler: string; kaart: string }
   | { soort: "herstel"; speler: string; tegel: string }
+  /** Een ondergelopen huis leegpompen met het Pompstation: je eigen huis of dat van een ander (§13). */
+  | { soort: "leegpompen"; speler: string; huis: string }
   | { soort: "legitimiteit-omzetten"; speler: string }
   /**
    * `fiches`: vertrekkende schepen die hun technologiefiche voor deze beweging gebruiken.
@@ -369,6 +371,8 @@ export interface Familie {
   /** Claims in deze generatie: in de Dokring en door een inname (§11). */
   claims: number;
   publiekeWerken: boolean;
+  /** Dit huis staat onder water: op de kolonie kan het alleen leegpompen (§13). */
+  ondergelopen: boolean;
   /** De tijdelijke P van wet 5 is deze generatie al gebruikt. */
   arbeid: boolean;
   /** Juridisch Vetorecht is deze generatie al gebruikt. */
@@ -439,7 +443,9 @@ export type Stap =
   | { doe: "factiekeuze"; speler: string; factie: string; plaats: number; opties: string[] }
   | { doe: "kies-token"; speler: string; uit: Spoor[]; aantal: number; hooguit?: number; gekozen?: Spoor[] }
   | { doe: "aanwijzen"; posities: string[]; beurt: number; rest: number; aangewezen: string[] }
-  | { doe: "beschermen"; wachtend: string[]; aangewezen: string[] }
+  | { doe: "beschermen"; beurt: number; passen: number; aangewezen: string[] }
+  /** Bij een groot tekort loopt er ook een huis onder (§13). */
+  | { doe: "huis-onder" }
   | { doe: "pot-herstel"; posities: string[]; beurt: number }
   | { doe: "aanschaf"; beurt: number; passen: number; gekocht: Record<string, number> }
   /** Huis Halden kiest of haar bord de prijs van deze tegel 2 geld lager maakt. */
@@ -549,8 +555,7 @@ export interface Vraag {
 }
 
 export interface Uitslag {
-  verloren: boolean;
-  /** Meer dan één bij een volledig gelijke stand (§2); leeg als de kolonie verloren is. */
+  /** Meer dan één bij een volledig gelijke stand (§2). */
   winnaars: string[];
   /** `delen`: onderdelen van het generatieschip; `stappen`: alle vier de sporen samen. Samen beslissen ze een gelijke stand. */
   stand: { speler: string; vp: number; spoorVp: number; delen: number; stappen: number }[];
@@ -605,7 +610,6 @@ export interface Staat {
   kolonisten: number;
   /** De Grote Zonnevlam: `komt` tot de volgende ronde begint, dan `nu`. */
   zonnevlam: "komt" | "nu" | null;
-  noodtoestand: boolean;
   /** Eventkaarten en hooguit één wet; `plaatser` is wie de kaart op de tijdlijn bracht. */
   tijdlijn: { kaart: string; plaatser: string | null }[];
   eventdecks: Record<string, string[]>;

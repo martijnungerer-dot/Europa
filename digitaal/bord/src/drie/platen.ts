@@ -99,14 +99,16 @@ export const leegvak = (tekst: string, b: number, h: number, kleur = "#7fc4a877"
     x.setLineDash([]);
     regels(x, tekst, 16, v / 2 - 34, w - 32, 27, "#a9bdb4", 600, 3);
   });
-export const potvlak = (geld: number, materialen: number, b: number, h: number) =>
-  maak(`pot:${geld}:${materialen}:${b}`, b, h, [], (x, w, v) => {
+/** `tekort`: wat de pot volgens de verwachting tekortkomt; `erg` als er dan ook een huis onderloopt (§13). */
+export const potvlak = (geld: number, materialen: number, tekort: number, erg: boolean, b: number, h: number) =>
+  maak(`pot:${geld}:${materialen}:${tekort}:${erg}:${b}`, b, h, [], (x, w, v) => {
     const g = x.createRadialGradient(w / 2, v / 2, 10, w / 2, v / 2, w * 0.6);
     g.addColorStop(0, "#3a2c10");
     g.addColorStop(1, "#120d05");
     x.fillStyle = g;
     x.fillRect(0, 0, w, v);
     letter(x, "Pot", 18, 32, 32, "#f6dc9a");
+    if (tekort > 0) letter(x, `tekort ${tekort}`, w - 18, 32, 29, erg ? "#ff8a73" : "#f2c14e", 800, "right");
     letter(x, `${geld} geld`, w - 18, v - 64, 29, "#fff", 700, "right");
     letter(x, `${materialen} mat.`, w - 18, v - 30, 29, "#dfe6ec", 700, "right");
     rand(x, w, v, "#d3a354", 7);

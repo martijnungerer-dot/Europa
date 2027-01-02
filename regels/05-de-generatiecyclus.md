@@ -41,11 +41,11 @@ Kernprincipe: **oogsten → betalen → bouwen → opruimen.**
 
 - 5\. **Inkomen** — geldspoor-inkomen aan spelers; rendabele infrastructuur aan de pot; eventkaarten die na ronde 5 nog op de tijdlijn liggen, worden in volgorde afgehandeld (§14); ligt er nog een wet, dan stemt de tafel op dat moment (§19).
 
-- 6\. **Onderhoud & Noodprotocol** — de pot betaalt het onderhoud over de actieve infrastructuur die aan het begin van de statusfase stond (ondergelopen tegels kosten geen onderhoud, ook niet als ze pas in stap 5 door een restkaart onderlopen); bij tekort activeert het Noodprotocol (§13). Is er geen tekort, dan herstelt de pot daarna ondergelopen tegels zolang het geld reikt (level + 2 per tegel, §13).
+- 6\. **Onderhoud & Noodprotocol** — de pot betaalt het onderhoud over de actieve infrastructuur, behalve de tegels die deze generatie zijn gekocht, ook in de biedfase (ondergelopen tegels kosten geen onderhoud, ook niet als ze pas in stap 5 door een restkaart onderlopen); bij tekort activeert het Noodprotocol: er lopen tegels onder, en vanaf 6 geld tekort ook een huis (§13, GEWIJZIGD 2-1-2027, Martijn via chat). Is er geen tekort, dan herstelt de pot daarna ondergelopen tegels zolang het geld reikt (level + 2 per tegel, §13).
 
 - 7\. Bouw — infrastructuuraanschaf.
 
-> **a) Persoonlijke aanschaf:** in beurtvolgorde koopt elke speler desgewenst één infrastructuurtegel per beurt (voorwaarden, plekken en kosten volgens §9; betaling met persoonlijk geld; de koper ontvangt de ontwikkelingstokens van de tegel en deze tellen direct). Dit herhaalt in rondes tot alle spelers direct na elkaar passen. **Baseline: maximaal 2 tegels persoonlijke aanschaf per speler per generatie.** Dit maximum geldt alleen in deze stap: een tegel die je in de biedfase koopt, telt nooit mee (2-1-2027, Martijn via de keuzepagina).
+> **a) Persoonlijke aanschaf:** in beurtvolgorde koopt elke speler desgewenst één infrastructuurtegel per beurt (een huis onder water koopt niets, §13; voorwaarden, plekken en kosten volgens §9; betaling met persoonlijk geld; de koper ontvangt de ontwikkelingstokens van de tegel en deze tellen direct). Dit herhaalt in rondes tot alle spelers direct na elkaar passen. **Baseline: maximaal 2 tegels persoonlijke aanschaf per speler per generatie.** Dit maximum geldt alleen in deze stap: een tegel die je in de biedfase koopt, telt nooit mee (2-1-2027, Martijn via de keuzepagina).
 >
 > **OPEN:** *Deze cap voorkomt dat infrastructuuraanschaf, sinds v19 actieloos, de vermogende speler onbeperkt laat uitbreiden binnen één generatie. Het maximum van 2 is een baseline; specifieke ontwikkelingskaarten, infrastructuurtegels of factie-effecten mogen dit expliciet oprekken (bijv. "+1 persoonlijke aanschaf deze generatie"). Te bevestigen tijdens playtesting.*
 >
@@ -67,4 +67,4 @@ Kernprincipe: **oogsten → betalen → bouwen → opruimen.**
 
 - Tokens tellen direct (§4): wie in een bouwbeurt een drempel haalt, kan die gebruiken bij een volgende legale handeling in dezelfde statusfase. De resterende kosten, beurtvolgorde en aanschaflimiet blijven gelden.
 
-- VP-uitkering ná het onderhoud: eerst blijkt of de kolonie overleeft, dan wordt de eer verdeeld.
+- VP-uitkering ná het onderhoud: eerst blijkt wat er onderloopt, dan wordt de eer verdeeld.

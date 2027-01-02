@@ -48,7 +48,7 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 | Tijdlijn, Corporatiekaart, pot, inkomen, ruilen, Publieke Werken | §7, §9, §12, §14, §15 |
 | Alle 38 eventkaarten, met de veertien grote gebeurtenissen, ook als restkaart in stap 5 | §14 |
 | Missie links en rechts, barometer, alle 16 versnellers, en het resultaat van De Open Bouwplaats en De Nieuwe Vrijhaven | §8, Bijlage B |
-| Onderhoud en het hele Noodprotocol, met aanwijzen, beschermen en herstellen | §13 |
+| Onderhoud en het hele Noodprotocol, met aanwijzen, om en om beschermen, herstellen, een huis dat onderloopt en leegpompen | §13 |
 | Bouwen aan het generatieschip als hoofdactie | §9 |
 | Tegels kopen in de statusfase, met VP op level 3 en 4, en bouwen met de pot door de winnaar van het Technisch Gilde | §5, §9 |
 | Deep Space: grid van 18 vakjes, laagdecks, Reach, vlootlimiet, Scheepswerf, bewegen over hyperlanes, schepen achterlaten en oppikken, ontdekken en kaarten draaien, non-kaarten | §11 |
@@ -59,6 +59,9 @@ De volgorde van `families` is ook de plaats aan tafel: wie na jou in de lijst st
 | Wetten: een van drie kiezen uit de gesloten stapel, de wet op de tijdlijn, de gesloten stemming aan het einde van de ronde met VP en geld voor de pot, en het effect van alle 33 varianten; opnieuw stemmen en een wet weghalen; Juridisch Vetorecht, Agendazetter en het familiebord van Huis Sarra | §14, §19, Bijlage A en B |
 | Eindtelling en gelijkspel | §2 |
 | Ongedaan maken binnen de beurt, opslaan en terugspelen | besluit K3b |
+
+| 95 | Wat is "op de kolonie" voor een huis onder water (§13)? | Alles in je beurt behalve de gridactie en wat daarbij hoort. Een invloedskaart inleveren als middel of spelen op het grid mag ook; herstellen, Incentives en legitimiteit omzetten niet. Vragen aan iedereen, zoals stemmen en beschermen, beantwoordt het huis gewoon |
+| 96 | Staan er twee huizen onder water, mag je dan eerst het andere leegpompen (§13)? | Nee, eerst je eigen huis |
 
 ## Wat nog niet werkt
 

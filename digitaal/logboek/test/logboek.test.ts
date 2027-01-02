@@ -43,7 +43,7 @@ test("de uitslag klopt met de eindstand, en een gestopte partij heeft geen winna
   const partij = speel("a");
   const { partij: rij, acties } = boek(partij);
   const { uitslag } = partij.staat;
-  assert.equal(rij.Status, uitslag!.verloren ? "Verloren" : "Uitgespeeld");
+  assert.equal(rij.Status, "Uitgespeeld");
   assert.equal(rij.Uitslag.split(", ")[0], `${motor.inhoud.families.find((f) => f.id === uitslag!.stand[0]!.speler)!.naam} ${uitslag!.stand[0]!.vp}`);
   assert.equal(rij.Acties, acties.length);
   const gestopt = boek(speel("a", undefined, 30)).partij;

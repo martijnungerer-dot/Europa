@@ -10,6 +10,8 @@ Verkleinde art voor het speelbare bord in `digitaal/bord/`. Martijn koos op 28-1
 | `heel/`, `tegels/` | De 56 ontwikkelingskaarten en 28 tegels, precies zoals goedgekeurd |
 | `gebeurtenissen/`, `missies/`, `wetten/` | De hele event-, Corporatie-, missie- en wetkaarten; `gebeurtenissen/` is alleen voor het 3D-bord |
 | `hemel/` | De 41 kaarten van de hemellichamen, op hun ID, 920 pixels breed; alleen voor het 3D-bord |
+| `invloed/` | De 24 invloedskaarten en de achterkant (`rug.jpg`), 680 pixels breed, in de gekozen kleuren koper en staalblauw |
+| `invloed-maken/` | Script, sjabloon en Flow-achtergrond waarmee de invloedskaarten uit `data/` worden gemaakt |
 | `zegels/` | De glimmende tokens van de kaarten: geld, materiaal, populatie en de vier sporen |
 | `achtergronden/` | Europa van boven voor de kolonie, en Europa met Jupiter voor het grid |
 

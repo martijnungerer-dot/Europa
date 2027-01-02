@@ -39,6 +39,7 @@ test("§12: een ander huis ruilt één keer per biedfase", () => {
 const prijs = (s: Staat, id: string) => tegelprijs(new Tafel(s, inhoud), id);
 function aanschaf(geld: number): { s: Staat; tegel: string } {
   const start = tafel();
+  start.pot = 50; // geen tekort, dus ook geen huis onder water
   let s = tot(naarStatusfase(start), "aanschaf");
   const tegel = s.aanbod.find((id) => inhoud.tegels.get(id)!.level === 1 && inhoud.tegels.get(id)!.aanschafGeld >= 2 && !inhoud.tegels.get(id)!.voorwaarde.D)!;
   Object.assign(f(s, HALDEN), { sporen: { G: 3, T: 3, D: 3, I: 3 }, materialen: 20, geld: prijs(s, tegel) + geld });

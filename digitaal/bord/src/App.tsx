@@ -455,12 +455,12 @@ function Hulp({ alles, stop, opTafel }: { alles(): void; stop(): void; opTafel: 
 }
 
 function Uitslag({ spel, stop }: { spel: Verloop; stop(): void }) {
-  const { verloren, winnaars, stand } = spel.staat.uitslag!;
+  const { winnaars, stand } = spel.staat.uitslag!;
   const gelijk = stand.filter((x) => x.vp === stand[0]!.vp).length > 1;
   return (
     <div className="achter">
       <div className="venster" role="dialog" aria-label="Uitslag" style={kleur("#a87a22")}>
-        <header><b>{verloren ? "De kolonie is verloren" : `${winnaars.map((id) => huis(inhoud, id)).join(" en ")} ${winnaars.length > 1 ? "winnen samen" : "wint"}`}</b></header>
+        <header><b>{winnaars.map((id) => huis(inhoud, id)).join(" en ")} {winnaars.length > 1 ? "winnen samen" : "wint"}</b></header>
         <div className="vensterlijf">
           {gelijk && <p>Gelijk in VP: eerst tellen de onderdelen van het generatieschip, daarna alle stappen op de sporen. Is dat ook gelijk, dan winnen jullie samen.</p>}
           <ol>{stand.map(({ speler, vp, spoorVp, delen, stappen }) => (

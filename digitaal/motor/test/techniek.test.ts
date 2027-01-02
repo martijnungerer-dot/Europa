@@ -387,9 +387,9 @@ test("§9 Pompstation: de gekozen tegel kan niet onderlopen en zijn actie is gra
   assert.deepEqual([f(s).P, s.onderhoudsverlaging, Object.keys(s.bezet)], [3, 4, ["IN-pompstation-l1", "IN-onderhoudscorps-l2"]]);
 });
 
-test("§9 Pompstation: de Scheepswerf kun je niet kiezen, de andere tegels wel", () => {
-  const s = doe(tafel(), gebruik("IN-pompstation-l1"));
-  assert.deepEqual([...s.vraag!.opties].sort(), [BAY, "IN-pompstation-l1"].sort());
+test("§9 Pompstation: zichzelf en de Scheepswerf kun je niet kiezen, want die lopen nooit onder; de andere tegels wel", () => {
+  const s = doe(tafel("IN-onderhoudscorps-l2"), gebruik("IN-pompstation-l1"));
+  assert.deepEqual([...s.vraag!.opties].sort(), [BAY, "IN-onderhoudscorps-l2"].sort());
 });
 
 const SIGNAAL = "IN-inlichtingendienst-l2:engine";
@@ -444,7 +444,7 @@ test("§10 Signaalonderschepping: één keer per generatie, alleen bij een tegen
   assert.equal(f(na).afgeluisterd, null, "in de nieuwe generatie weer beschikbaar");
 });
 
-test("§13: een beschermde tegel kan niet worden aangewezen en blijft droog in een Catastrofe", () => {
+test("§13: een beschermde tegel kan niet worden aangewezen en blijft droog bij een groot tekort", () => {
   const s = tafel();
   s.beschermd = [BAY];
   let na = s;
@@ -456,7 +456,7 @@ test("§13: een beschermde tegel kan niet worden aangewezen en blijft droog in e
   }
   na.pot = 0;
   na = beantwoord(na, (x) => (x.vraag!.opties.includes("pas") ? "pas" : x.vraag!.opties[0]!));
-  assert.deepEqual(na.tegels.map((t) => [t.id, t.actief]).sort(), [[BAY, true], ["IN-pompstation-l1", false], [WERF, false]]);
+  assert.deepEqual(na.tegels.map((t) => [t.id, t.actief]).sort(), [[BAY, true], ["IN-pompstation-l1", true], [WERF, true]]);
   assert.deepEqual(na.beschermd, []);
 });
 

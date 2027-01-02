@@ -45,7 +45,7 @@ def duel(partijen):
     for p in partijen:
         for x in p["spelers"]:
             anderen = [y["vp"] for y in p["spelers"] if y is not x]
-            winst[x["speler"]].append(0 if p["verloren"] else int(x["eind"] == 1))
+            winst[x["speler"]].append(int(x["eind"] == 1))
             kans[x["speler"]].append(1 / p["n"])
             vp[x["speler"]].append(x["vp"])
             marge[x["speler"]].append(x["vp"] - gem(anderen))
@@ -61,14 +61,13 @@ def boven(xs):
 
 
 def hele_reeks(partijen):
-    goed = [p for p in partijen if not p["verloren"]]
-    print(f"partijen {len(partijen)}, samen verloren {len(partijen) - len(goed)}\n")
+    print(f"partijen {len(partijen)}\n")
     print("## Scores")
-    tabel(["spelers", "partijen", "verloren", "winnaar VP", "gemiddeld VP", "laatste VP", "zetten"], [
-        [n, len(ps), sum(p["verloren"] for p in ps), gem(max(x["vp"] for x in p["spelers"]) for p in ps if not p["verloren"]),
+    tabel(["spelers", "partijen", "winnaar VP", "gemiddeld VP", "laatste VP", "zetten"], [
+        [n, len(ps), gem(max(x["vp"] for x in p["spelers"]) for p in ps),
          gem(x["vp"] for p in ps for x in p["spelers"]), gem(min(x["vp"] for x in p["spelers"]) for p in ps), gem(p["zetten"] for p in ps)]
         for n in (3, 4, 5) if (ps := [p for p in partijen if p["n"] == n])])
-    alle = [(p, x) for p in goed for x in p["spelers"]]
+    alle = [(p, x) for p in partijen for x in p["spelers"]]
     win = [(p, x) for p, x in alle if x["eind"] == 1]
     print("## VP per bron (alle spelers, winnaars)")
     bronnen = sorted({b for _, x in alle for b in x["bronnen"]})
@@ -83,18 +82,18 @@ def hele_reeks(partijen):
         [100 * gem(max(x["perGeneratie"][-1]["vp"] for x in p["spelers"]) >= 40 for p in ps)] +
         [100 * gem(max(p["spelers"], key=lambda x: x["perGeneratie"][g]["vp"])["eind"] == 1 for p in ps) for g in (2, 3)] +
         [gem(len(p["schip"]) for p in ps), 100 * gem(int(x["eind"] == 1) - 1 / n for p in ps for x in p["spelers"] if any(d[2] == x["id"] for d in p["schip"]))]
-        for n in (3, 4, 5) if (ps := [p for p in goed if p["n"] == n])])
+        for n in (3, 4, 5) if (ps := [p for p in partijen if p["n"] == n])])
     delen = {r["id"]: r for r in rijen("generatieschip.csv")}
-    bouw = [(d, g) for p in goed for g, d, _ in p["schip"]]
+    bouw = [(d, g) for p in partijen for g, d, _ in p["schip"]]
     tabel(["onderdeel", "spoor", "VP", "gebouwd %"] + [f"gen {g} %" for g in range(1, 7)], [
-        [r["naam"], f"{r['spoor']} {r['spoorniveau']}", r["vp"], 100 * sum(d == i for d, _ in bouw) / len(goed)] + [100 * bouw.count((i, g)) / len(goed) for g in range(1, 7)] for i, r in delen.items()])
+        [r["naam"], f"{r['spoor']} {r['spoorniveau']}", r["vp"], 100 * sum(d == i for d, _ in bouw) / len(partijen)] + [100 * bouw.count((i, g)) / len(partijen) for g in range(1, 7)] for i, r in delen.items()])
     print("## Kolonie per generatie")
     regels = []
     for g in range(1, 7):
         ks = [k for p in partijen for k in p["kolonie"] if k["g"] == g]
         c = Counter(k["nood"] for k in ks)
-        if ks: regels.append([g, len(ks)] + [100 * c[n] / len(ks) for n in ("Spanning", "Crisis", "Catastrofe")] + [gem(k["pot"] for k in ks), gem(k["tegels"] for k in ks), gem(k["onder"] for k in ks)])
-    tabel(["generatie", "partijen", "Spanning %", "Crisis %", "Catastrofe %", "pot over", "tegels", "ondergelopen"], regels)
+        if ks: regels.append([g, len(ks)] + [100 * c[n] / len(ks) for n in ("tegels", "huis")] + [gem(k["pot"] for k in ks), gem(k["tegels"] for k in ks), gem(k["onder"] for k in ks)])
+    tabel(["generatie", "partijen", "alleen tegels onder %", "ook een huis onder %", "pot over", "tegels", "ondergelopen"], regels)
     print(f"gevechten per partij {gem(p['gevechten'] for p in partijen):.1f}\n")
 
     print("## Huizen")
@@ -115,7 +114,7 @@ def hele_reeks(partijen):
     for f in fnaam:
         rs = [(p, x, r) for p, x in alle for r in x["facties"] if r["factie"] == f]
         eerste = [r for _, _, r in rs if r["plaats"] == 1]
-        n = sum(len(p["bezetting"]) for p in goed)
+        n = sum(len(p["bezetting"]) for p in partijen)
         w = [int(x["eind"] == 1) - 1 / p["n"] for p, x, r in rs if r["plaats"] == 1]
         regels.append([fnaam[f], 100 * len(eerste) / n, sum(r["bod"] for _, _, r in rs) / n, gem(r["bod"] for r in eerste)] +
                       [gem(r["bod"] for r in eerste if r["g"] == g) for g in range(1, 6)] + [100 * gem(w)])
@@ -134,9 +133,9 @@ def hele_reeks(partijen):
     for p, x in alle:
         for g, k, prijs in x["gekocht"]: koop[k].append((g, prijs, int(x["eind"] == 1) - 1 / p["n"]))
         for g, k in x["afgekocht"]: af[k] += 1
-    print(f"per partij gekocht {sum(map(len, koop.values())) / len(goed):.1f}, afgekocht {sum(af.values()) / len(goed):.1f}\n")
+    print(f"per partij gekocht {sum(map(len, koop.values())) / len(partijen):.1f}, afgekocht {sum(af.values()) / len(partijen):.1f}\n")
     tabel(["personage", "categorie", "prijs", "gekocht per 100 partijen", "afgekocht per 100", "gem. generatie", "kopers winnen % vaker"], sorted([
-        [k["naam"], k["categorie"], k["prijs"], 100 * len(koop[k["id"]]) / len(goed), 100 * af[k["id"]] / len(goed), gem(g for g, _, _ in koop[k["id"]]), 100 * gem(w for _, _, w in koop[k["id"]])]
+        [k["naam"], k["categorie"], k["prijs"], 100 * len(koop[k["id"]]) / len(partijen), 100 * af[k["id"]] / len(partijen), gem(g for g, _, _ in koop[k["id"]]), 100 * gem(w for _, _, w in koop[k["id"]])]
         for k in kaarten], key=lambda r: -r[3]))
 
     print("## Tegels")
@@ -147,15 +146,15 @@ def hele_reeks(partijen):
         for g, t in x["tegelacties"]: acties[t] += 1
         for g, t in x["techniek"]: tech[t] += 1
     tabel(["tegel", "level", "door spelers gekocht per 100", "eigen actie per 100", "upgrade per 100", "fiche per 100", "enginekaart per 100"], [
-        [t["naam"], t["level"], 100 * gekocht[t["id"]] / len(goed), 100 * acties[t["id"]] / len(goed)] + [100 * tech[f"{t['id']}:{s}"] / len(goed) if t[v] not in ("", "—") else "–" for s, v in (("upgrade", "upgrade"), ("fiche", "technologiefiche"), ("engine", "enginekaart"))]
+        [t["naam"], t["level"], 100 * gekocht[t["id"]] / len(partijen), 100 * acties[t["id"]] / len(partijen)] + [100 * tech[f"{t['id']}:{s}"] / len(partijen) if t[v] not in ("", "—") else "–" for s, v in (("upgrade", "upgrade"), ("fiche", "technologiefiche"), ("engine", "enginekaart"))]
         for t in tegels])
     print("## Versnellers")
     v = Counter(n for _, x in alle for _, n, _ in x["versnellers"])
-    tabel(["versneller", "per 100 partijen"], [[n, 100 * a / len(goed)] for n, a in v.most_common()])
+    tabel(["versneller", "per 100 partijen"], [[n, 100 * a / len(partijen)] for n, a in v.most_common()])
     print("## Invloedskaarten als effect")
     ik = Counter(n for _, x in alle for _, n in x["invloedskaarten"])
     alles = [r["naam"] for r in rijen("invloedseffecten.csv")]
-    tabel(["effect", "per 100 partijen"], [[n, 100 * ik[n] / len(goed)] for n in sorted(alles, key=lambda n: -ik[n])])
+    tabel(["effect", "per 100 partijen"], [[n, 100 * ik[n] / len(partijen)] for n in sorted(alles, key=lambda n: -ik[n])])
     c = Counter(w for p in partijen for w in set(p["waarschuwingen"]))
     print("## Waarschuwingen")
     for w, a in c.most_common(20): print(f"- {a}x {w}")
