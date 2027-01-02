@@ -69,11 +69,11 @@ export default {
     },
     {
       kop: "Huis Marek: schip kopen en geheim bieden",
-      tekst: "Een beurt is één hoofdactie en één gridactie, in elke volgorde. Marek koopt een 1-2 bij zijn vloot (gridactie: 2 geld en 1 materiaal) en biedt daarna 3 geld op de Prospecteerders (hoofdactie).",
+      tekst: "Een beurt is één hoofdactie en één gridactie, in elke volgorde. Marek koopt een 1-2 bij de vloot (gridactie: 2 geld en 1 materiaal) en biedt daarna 3 geld op de Prospecteerders (hoofdactie).",
       regels: ["§6 De beurt", "§9 Scheepswerf", "§7 Bieden"],
-      bord: "Marek ziet zijn eigen munt bij de factie liggen. De tafel ziet alleen: Marek bood 3.",
+      bord: "Marek ziet de eigen munt bij de factie liggen. De tafel ziet alleen dat Marek een blind bod deed, niet hoeveel en niet waar.",
       scherm: 0,
-      doe: (l) => l.zet({ soort: "scheepswerf", vloot: vlootOp(l.staat, MAREK, 1).id, vak: null, koop: ["1-2"], terug: [] }).zet({ soort: "bied", factie: PROS, munt: 3 }),
+      doe: (l) => l.zet({ soort: "scheepswerf", vloot: vlootOp(l.staat, MAREK, 1).id, vak: null, koop: ["1-2"] }).zet({ soort: "bied", factie: PROS, munt: 3 }),
     },
     {
       kop: "Huis Sarra: Publieke Werken",
@@ -81,7 +81,7 @@ export default {
       regels: ["§9 Publieke Werken", "§12 Gemeenschapspot"],
       bord: "Publieke Werken heeft een vaste plek links. De VP-stand en het verwachte onderhoud veranderen zichtbaar.",
       scherm: 0,
-      doe: (l) => l.volgende().zet({ soort: "publieke-werken" }).zet({ soort: "scheepswerf", vloot: "nieuw", vak: 0, koop: ["2-1"], terug: [] }),
+      doe: (l) => l.volgende().zet({ soort: "publieke-werken" }).zet({ soort: "scheepswerf", vloot: "nieuw", vak: 0, koop: ["2-1"] }),
     },
     {
       kop: "Huis Halden koopt een upgrade",

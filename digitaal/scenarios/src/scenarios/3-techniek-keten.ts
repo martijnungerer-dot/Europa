@@ -68,7 +68,7 @@ export default {
       bord: "Het gekochte werk ligt eerst gesloten op je familiebord. Slepen of klikken legt het op een schip. Anderen zien alleen dat er iets ligt.",
       scherm: 1,
       doe(l) {
-        l.zet({ soort: "scheepswerf", vloot: vlootOp(l.staat, HALDEN, 0).id, vak: null, koop: ["2-2"], terug: [], werken: 1 });
+        l.zet({ soort: "scheepswerf", vloot: vlootOp(l.staat, HALDEN, 0).id, vak: null, koop: ["2-2"], werken: 1 });
         l.zet({ soort: "laad-fiche", fiche: l.staat.families[HALDEN]!.fiches[0]!, schip: vlootOp(l.staat, HALDEN, 0).schepen[1]!.id });
       },
     },
@@ -101,7 +101,7 @@ export default {
       bord: "De halve prijs staat op de kaart voordat je betaalt. De enginekaart schuift onder je familiebord en blijft daar leesbaar.",
       kaarten: ["IK-02"],
       scherm: 0,
-      doe: (l) => l.volgende().kaart("IK-02", "bord").zet({ soort: "koop-techniek", techniek: "IN-raffinaderij-l2:engine", schip: null, subactie: false }).zet({ soort: "scheepswerf", vloot: vlootOp(l.staat, LINDQVIST, 2).id, vak: null, koop: ["2-1"], terug: [], werken: 0, werkplaats: "vashti-fabriek" }),
+      doe: (l) => l.volgende().kaart("IK-02", "bord").zet({ soort: "koop-techniek", techniek: "IN-raffinaderij-l2:engine", schip: null, subactie: false }).zet({ soort: "scheepswerf", vloot: vlootOp(l.staat, LINDQVIST, 2).id, vak: null, koop: ["2-1"], werken: 0, werkplaats: "vashti-fabriek" }),
     },
     {
       kop: "Lindqvist bouwt midden in de beurt",

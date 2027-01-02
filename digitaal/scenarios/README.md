@@ -14,7 +14,7 @@ Tien uitgewerkte speelsituaties om samen het digitale bord op te zetten. Links s
 - `bord.html`, `src/bord.tsx`: het 3D-bord in een eigen kader op de pagina. `src/plek.ts`: wat de pagina en het bord aan elkaar doorgeven.
 - `public/kaarten/`: beelden van de kaarten die in beeld komen, gekopieerd uit `ontwerp/digitaal-bord/kaartstijl/`. De test meldt het als een beeld daar is veranderd.
 
-De bouw geeft twee bestanden: `dist/index.html` en `dist/bord.html`. Het bord is bijna 31 MB; de grens voor een bestand op de online pagina is 32 MB.
+De bouw geeft twee bestanden: `dist/index.html` en `dist/bord.html`. Het bord is 32,7 MB; de grens voor een bestand op de online pagina is 33,5 MB. `vite.config.ts` laat daarom de beelden weg die alleen het gewone bord gebruikt.
 
 De regelmotor speelt elke stap echt, ook de invloedskaarten. Alleen de beginstand van elk scenario is met de hand gezet.
 

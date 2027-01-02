@@ -86,7 +86,7 @@ export function bovenop(s: Staat, laag: "2" | "3", ...kaarten: string[]): void {
   s.laagdecks[laag] = [...kaarten, ...weg(s.laagdecks[laag], kaarten)];
 }
 /** Schepen als "2-1", met een fiche erbij als ["2-1", fiche]. */
-export function vloot(s: Staat, eigenaar: string | null, plek: number | null, ...schepen: (string | [string, string])[]): Vloot {
+export function vloot(s: Staat, eigenaar: string | null, plek: number, ...schepen: (string | [string, string])[]): Vloot {
   const nieuw: Vloot = {
     id: `V${s.teller++}`, eigenaar, vak: plek, tot: null, extra: false,
     schepen: schepen.map((x) => {

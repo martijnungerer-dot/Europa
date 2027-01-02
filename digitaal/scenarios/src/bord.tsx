@@ -2,11 +2,13 @@ import { useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Bord } from "../../bord/src/App.tsx";
 import { Begin3D } from "../../bord/src/drie/Begin3D.tsx";
+import { Gevecht } from "../../bord/src/drie/Gevecht.tsx";
 import { isKaart, isOverzicht, kaartart, vraaghand, Voorraad } from "../../bord/src/drie/Kaart.tsx";
 import { Gridhuizen, Tafel3D } from "../../bord/src/drie/Tafel3D.tsx";
 import { inhoud } from "../../bord/src/spel.ts";
 import "../../bord/src/stijl.css";
 import "../../bord/src/drie/drie.css";
+import "../../bord/src/drie/gevecht.css";
 import { Verloop } from "../../bord/src/verloop.ts";
 import { Motor, type Gebeurtenis, type Staat } from "../../motor/src/index.ts";
 import type { Bericht, Plek } from "./plek.ts";
@@ -53,7 +55,7 @@ function Kader() {
       key={JSON.stringify(plek)}
       spel={spel}
       stop={() => meld("stop")}
-      weergave={{ Tafel: Tafel3D, Gridhuizen, Voorraad, Begin: Begin3D, isKaart, isOverzicht, kaartart, pakSchip: (blad, schip) => blad.drie!.pak(vraaghand(blad, schip)) }}
+      weergave={{ Tafel: Tafel3D, Gridhuizen, Gevecht, Voorraad, Begin: Begin3D, isKaart, isOverzicht, kaartart, pakSchip: (blad, schip) => blad.drie!.pak(vraaghand(blad, schip)) }}
     />
   );
 }

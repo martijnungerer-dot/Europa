@@ -5,7 +5,7 @@ export default {
   id: "6-bezet-houden",
   titel: "Splitsen, bewaken en oogsten",
   doel: "Een sterke Deep Space-speler aan het einde van een generatie. Zie je wat van wie is en wat het oplevert?",
-  raakt: ["Verdedigingswerk plaatsen", "Vloot splitsen", "Laag 3", "Topeffect", "Grote gebeurtenis", "Inname", "Bezet houden", "Piratenschip"],
+  raakt: ["Verdedigingswerk plaatsen", "Schepen achterlaten", "Schepen oppikken", "Laag 3", "Topeffect", "Grote gebeurtenis", "Inname", "Bezet houden", "Piratenschip"],
   scherm: 1,
   begin: {
     generatie: 4, ronde: 5, beurt: MAREK, pot: 20,
@@ -23,7 +23,8 @@ export default {
       leg(s, vak(4, 2), "H3-05");
       leg(s, vak(3, 3), "H2-14", { bezetter: MAREK, ingenomen: [MAREK] });
       leg(s, vak(2, 1), "H2-13", { bezetter: HALDEN, ingenomen: [HALDEN] });
-      vloot(s, MAREK, vak(2, 2), ["2-1", "verdedigingswerk"], "3-4", "1-2", );
+      vloot(s, MAREK, vak(2, 2), ["2-1", "verdedigingswerk"], "3-4");
+      vloot(s, MAREK, vak(3, 2), "1-2");
       vloot(s, HALDEN, vak(2, 1), "2-2", "2-2");
       vloot(s, ORSINI, 0, "2-1");
       vloot(s, null, vak(3, 3), "4-3");
@@ -39,14 +40,15 @@ export default {
       doe: (l) => l.zet({ soort: "plaats-werk", schip: vlootOp(l.staat, MAREK, vak(2, 2)).schepen[0]!.id }),
     },
     {
-      kop: "Eén beweging, twee vloten",
-      tekst: "Met snelheid 2 vliegt de vloot via Himalia naar Stormoog Autonoe in laag 3. Onderweg blijft de zware 3-4 bij Himalia achter. Dat mag, want Marek mag 3 vloten hebben (I 6 en D 4). Bij aankomst kiest Marek één bonus: een stap op D of 5 geld. Marek neemt het geld.",
+      kop: "Onderweg schepen wisselen",
+      tekst: "Met snelheid 2 vliegt de vloot via Himalia naar Stormoog Autonoe in laag 3. Bij Himalia ligt al een 1-2 van Marek. Die pikt Marek op, en de zware 3-4 blijft achter. Dat kost geen extra actie, en Marek houdt 2 vloten; 3 mag (I 6 en D 4). Bij aankomst kiest Marek één bonus: een stap op D of 5 geld. Marek neemt het geld.",
       regels: ["§11 Schepen achterlaten en oppikken", "§11 Aantal vloten", "§11 Reach"],
-      bord: "Je bouwt de route stap voor stap op: vakje kiezen, schepen aanvinken die blijven, verder. Een stippellijn toont de route voor je bevestigt. De twee bonussen staan op de kaart zelf en zijn daar te kiezen.",
+      bord: "Je bouwt de route stap voor stap op: vakje kiezen, aanvinken welke schepen meevliegen en welke blijven, verder. Een stippellijn toont de route voor je bevestigt. De twee bonussen staan op de kaart zelf en zijn daar te kiezen.",
       scherm: 1,
       doe(l) {
         const v = vlootOp(l.staat, MAREK, vak(2, 2));
-        l.zet({ soort: "beweeg", vloot: v.id, doel: vak(4, 2), route: [{ vak: vak(3, 2), mee: [v.schepen[0]!.id, v.schepen[2]!.id] }] }).antwoord("5 geld");
+        const licht = vlootOp(l.staat, MAREK, vak(3, 2)).schepen[0]!;
+        l.zet({ soort: "beweeg", vloot: v.id, doel: vak(4, 2), route: [{ vak: vak(3, 2), mee: [v.schepen[0]!.id, licht.id] }] }).antwoord("5 geld");
       },
     },
     {
@@ -77,7 +79,7 @@ export default {
     {
       kop: "Statusfase: oogsten in Deep Space",
       tekst: "Halden verdeelt de schade zelf en de statusfase begint. Marek neemt Himalia in (1 VP) en Autonoe (3 VP en de onderste balk van de kaart), en legt er een fiche neer. Voor Carme, dat Marek al bezet hield, komen er 2 VP bij. Kometenstaart Iocaste levert niets op, want daar ligt een piratenschip.",
-      regels: ["§5 Statusfase stap 4", "§11 Inname en bezettingsopbrengst", "§11 Piratenschip"],
+      regels: ["§5 Statusfase stap 4", "§11 Claimen, bezet houden en opbrengst", "§11 Piratenschip"],
       bord: "Per hemellichaam één regel: nieuw, bezet of geblokkeerd, met geld, tokens, VP en wat naar de pot gaat. Aan het einde een totaal per familie.",
       scherm: 1,
       doe(l) {
