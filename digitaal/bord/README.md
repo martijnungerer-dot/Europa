@@ -17,9 +17,12 @@ Een partij wordt in de browser bewaard. Op het startscherm kun je verder spelen.
 
 `npm run build:3d` maakt `dist-3d/drie.html`: hetzelfde spel met dezelfde regelmotor, vensters, vragen en feedback, maar met de tafel in 3D. Alles daarvoor staat in `src/drie/`; `App.tsx` krijgt alleen een andere `weergave` mee. Het gewone bord blijft bestaan tot Martijn kiest.
 
-- **Rust:** de camera staat stil. Alleen de schuif Kijkhoek verandert hem. Alleen wat echt verandert beweegt, in minder dan een halve seconde. Wie op zijn computer "minder beweging" aanzet, ziet geen beweging.
+- **Camera:** vaste stand van 76 graden, door Martijn gekozen. Hij beweegt alleen als je schuift (muiswiel, pijltjes, Page Up en Down, de koperen balk) of als je iets aanklikt dat half buiten beeld ligt. Wie op zijn computer "minder beweging" aanzet, ziet geen beweging.
+- **Muis:** zweven tilt een kaart op en toont hem groot, stilstaan op een kader toont alles wat erin ligt. Links klikken zet vast (hooguit drie), rechts klikken haalt weg. Eén klik op een vakje doet de actie, een dubbelklik bevestigt alleen die actie.
+- **Kaarten:** de goedgekeurde beelden zonder extra tekst. De vakjes op de kaart zijn de knoppen; waar ze zitten staat in `drie/zones.ts`. Invloedskaarten en facties hebben nog geen goedgekeurd kaartontwerp en tonen het huidige ontwerp.
+- **In je hand:** pionnen, technologiefiches, Incentives en gekochte schepen hangen aan de cursor en gaan naar een groene plek (`Hand` in `Deel.tsx`). Slepen kan ook.
 - **Kleuren:** goud = hier kun je nu iets mee, wit = hier werk je mee, groen = hier kun je het voor gebruiken. De rest wordt donkerder.
-- **Deep Space** schuift over de kolonie. Een vloot kun je slepen, of aanklikken en dan een groen vakje kiezen.
+- **Deep Space** schuift naar het midden, met de kolonie donker aan beide kanten. Klik ernaast om terug te gaan. Een vloot kun je slepen, of aanklikken en dan een groen vakje kiezen.
 - Over elk onderdeel op tafel ligt een gewone knop (`Vlak`), zodat toetsenbord en feedback blijven werken.
 
 ## Terugnemen

@@ -7,8 +7,10 @@ Verkleinde art voor het speelbare bord in `digitaal/bord/`. Martijn koos op 28-1
 | `kaarten/` | De achttien portretten die Martijn koos, zonder de tekstvakken van de kaart |
 | `infra/`, `facties/`, `huizen/` | Art per tegel, factie en huis |
 | `schip/` | Het generatieschip van opzij (`schip.jpg`) en een beeld per onderdeel, verkleind uit de schermbeelden uit Flow van 31-12-2026 |
-| `hemel/` | De 41 kaarten van de hemellichamen, op hun ID, 720 pixels breed; alleen voor het 3D-bord |
+| `heel/`, `tegels/` | De 56 ontwikkelingskaarten en 28 tegels, precies zoals goedgekeurd |
+| `gebeurtenissen/`, `missies/`, `wetten/` | De hele event-, Corporatie-, missie- en wetkaarten; `gebeurtenissen/` is alleen voor het 3D-bord |
+| `hemel/` | De 41 kaarten van de hemellichamen, op hun ID, 920 pixels breed; alleen voor het 3D-bord |
 | `zegels/` | De glimmende tokens van de kaarten: geld, materiaal, populatie en de vier sporen |
 | `achtergronden/` | Europa van boven voor de kolonie, en Europa met Jupiter voor het grid |
 
-De bestandsnaam is het ID uit `data/`; huizen hebben hun naam. Mist er een beeld, dan toont het bord een kleurverloop. `verklein.py` maakt de beelden uit de grote originelen; de achtergronden zijn schermbeelden uit Flow van 1280 bij 720.
+De bestandsnaam is het ID uit `data/`; huizen hebben hun naam. Mist er een beeld, dan toont het bord een kleurverloop. `kaartbeelden.py` zet de hele kaarten klaar vanaf de goedgekeurde bestanden. `verklein.py` maakt de beelden uit de grote originelen; de achtergronden zijn schermbeelden uit Flow van 1280 bij 720.
