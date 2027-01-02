@@ -334,7 +334,7 @@ const prijsVan = (tafel: Tafel, speler: string, { prijs, eis, tegel }: Techniek)
 /** Een upgrade kost ook P, maar niet via de Getijdencentrale; een korting of toeslag verandert de P niet (§10). */
 const populatieVoor = (tafel: Tafel, { P }: Techniek) => (tafel.zonderP ? 0 : P);
 
-/** De korting geldt per aankoop, dus één keer per gridactie (README, vraag 22). */
+/** De korting geldt per aankoop, dus één keer per gridactie (§11). */
 const scheepsprijs = (tafel: Tafel, speler: string, koop: Scheepstype[], werken: number) =>
   som(koop.map((type) => SCHEEPSPRIJS[type])) + werken * WERKPRIJS - voordeel(tafel, speler, "werfkorting");
 /** Schepen en verdedigingswerken kopen is een activatie (§9). */

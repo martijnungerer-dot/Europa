@@ -169,7 +169,7 @@ export function beweeg(tafel: Tafel, vloot: Vloot, doel: number, stappen: number
   const via = viaVan(vloot, route);
   let afstand = bereik(tafel, vloot, stappen, hulp, via).get(doel);
   if (afstand === undefined) {
-    // TESTAANNAME (README, vraag 30): de Smokkelaarsloods draait alleen om als deze vloot er anders niet kan komen.
+    // §11: de Smokkelaarsloods draait alleen om als deze vloot er anders niet kan komen.
     draaiOm(tafel, vloot.eigenaar!, tapbaar(tafel, vloot.eigenaar!, "blokkade")[0]!);
     afstand = bereik(tafel, vloot, stappen, metLoods(hulp), via).get(doel)!;
   }
@@ -327,7 +327,7 @@ function doorgelaten(tafel: Tafel, gevecht: Gevecht, kant: Kant, schade: number)
   return Math.max(0, Math.max(Math.min(schade, 1), schade - som(tafel, eigenaar, "negeer")) - rest);
 }
 
-/** Buiten het gevecht telt een Decoy Suite niet meer; wat het schip daardoor te veel droeg, vervalt (README, vraag 19). */
+/** Buiten het gevecht telt een Decoy Suite niet meer; wat het schip daardoor te veel droeg, vervalt (§11). */
 function zonderDecoy(schip: Schip): void {
   schip.schade = Math.min(schip.schade, schip.verdediging - 1);
 }
@@ -443,7 +443,7 @@ const dragers = (schepen: Schip[]) => schepen.filter((x) => x.fiche === VERDEDIG
 /** Komt een vloot aan op een Safe Haven waar nog geen eigen vloot lag (`samen` bij de aankomst), dan krijgt de speler een extra hoofdactie (§11). */
 function safeHavenActie(tafel: Tafel, vloot: Vloot): void {
   const { beurt } = tafel.staat;
-  // TESTAANNAME: een gratis beweging buiten een beurt geeft geen extra hoofdactie (README, vraag 47).
+  // een gratis beweging buiten een beurt geeft geen extra hoofdactie (§11).
   if (!beurt) return;
   beurt.hoofdacties += 1;
   tafel.meld("safe-haven", `${wie(tafel, vloot)} krijgt een extra hoofdactie van ${kaartOp(tafel, vloot.vak)!.naam}`, vloot.eigenaar!);

@@ -120,7 +120,7 @@ export function arbeid(tafel: Tafel): { hoofdactie: boolean; geld: number; invlo
   return geldt(tafel, "Vrije arbeidsmarkt") ? { hoofdactie: false, geld: 4, invloed: 1 } : null;
 }
 
-/** Wet 6. TESTAANNAME: een piratenschip is ook een vloot (README, vraag 49). */
+/** Wet 6. een piratenschip is ook een vloot (§11). */
 export const aanvalDoorWet = (tafel: Tafel, aanvaller: boolean): number =>
   (geldt(tafel, "Gemilitariseerde grens") ? 1 : 0) - (aanvaller && geldt(tafel, "Demilitarisering") ? 1 : 0);
 

@@ -66,7 +66,7 @@ const ander = (kant: Kant): Kant => (kant === "aanvaller" ? "verdediger" : "aanv
 const kantVan = (tafel: Tafel, speler: string): Kant => (wieVecht(tafel, "aanvaller") === speler ? "aanvaller" : "verdediger");
 const eigenVlootInGevecht = (tafel: Tafel, speler: string) => vlootAan(tafel, tafel.staat.gevecht!, kantVan(tafel, speler));
 
-/** De hoogste aanval van twee eigen vloten die via een hyperlane aan dit gevecht grenzen. De motor rekent met wat op de schepen staat (README, vraag 58). */
+/** De hoogste aanval van twee eigen vloten die via een hyperlane aan dit gevecht grenzen. De motor rekent met wat op de schepen staat (§11). */
 function slagorde(tafel: Tafel, speler: string): number {
   const gevecht = tafel.staat.gevecht!;
   const naast = buren(gevecht.vak).filter(({ vak, richting }) => verbonden(tafel, gevecht.vak, vak, richting)).map((b) => b.vak);

@@ -148,7 +148,7 @@ const KOOP: Record<string, Koop> = {
     },
   },
   "Schip: 4-3. Rhea brengt een 4-3 mee, in een vloot naar keuze in de Dokring": { voer: (tafel, speler) => tafel.eerst({ doe: "schip", speler, waarden: "4-3" }) },
-  // TESTAANNAME: het effect geldt de hele ronde waarin je tapt en tappen kost niets, dus het geldt altijd (README, vraag 30).
+  // het effect geldt de hele ronde waarin je tapt en tappen kost niets, dus het geldt altijd (§11).
   "Deze generatie, 1× per ronde: één van je vloten passeert één blokkade zonder te vechten.": { tap: "blokkade", perRonde: true },
   "Deze generatie, 1× per ronde, na een gevecht: krijg 1 materiaal per schip dat daarin is gesneuveld (van elke speler).": { tap: "berging", perRonde: true },
   "1×: +2 aanval voor één schip in één gevechtsronde.": { tap: "aanval" },
@@ -277,7 +277,7 @@ const VERVAL: Record<string, Verval> = {
       if (deck.length === 0 || hemelplekken(tafel, 2, "leeg").length === 0) return tafel.eerst({ doe: "piraat-plek", speler, leeg: false });
       const kaart = trekBovenste(tafel, speler, 2);
       if (kaart.soort !== "non-kaart") return tafel.eerst({ doe: "plaats-hemel", speler, laag: 2, kaart: kaart.id, wijze: "leeg", schip: "piraat" });
-      // TESTAANNAME: na een non-kaart komt het piratenschip op een leeg vakje zonder hemellichaam (README, vraag 32).
+      // na een non-kaart komt het piratenschip op een leeg vakje zonder hemellichaam (§11).
       tafel.eerst({ doe: "piraat-plek", speler, leeg: true });
       voerNonKaart(tafel, speler, kaart);
     },

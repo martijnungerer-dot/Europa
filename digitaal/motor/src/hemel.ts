@@ -66,7 +66,7 @@ type Meevlieger = Exclude<Meekomer, string>;
 /** Voss en Solveig: hun schip start in de Dokring en vliegt er meteen heen (§11). */
 const vliegt = (schip: Meekomer | null): schip is Meevlieger => typeof schip === "object" && schip !== null;
 
-/** TESTAANNAME: is het fiche op, dan komt het schip zonder (README, vraag 28). */
+/** is het fiche op, dan komt het schip zonder (§11). */
 const meegekomen = (tafel: Tafel, { waarden, fiche }: Meevlieger): Schip => ({
   ...maakSchip(tafel, waarden),
   fiche: fiche && voorraad(tafel, tafel.inhoud.techniek.get(fiche)!) > 0 ? fiche : null,

@@ -20,7 +20,7 @@ Een partij wordt in de browser bewaard. Op het startscherm kun je verder spelen.
 - **Camera:** vaste stand van 76 graden, door Martijn gekozen. Hij beweegt alleen als je schuift (muiswiel, pijltjes, Page Up en Down, de koperen balk) of als je iets aanklikt dat half buiten beeld ligt. Wie op zijn computer "minder beweging" aanzet, ziet geen beweging.
 - **Muis:** zweven tilt een kaart op en toont hem groot, stilstaan op een kader toont alles wat erin ligt. Links klikken zet vast (hooguit drie), rechts klikken haalt weg. Eén klik op een vakje doet de actie, een dubbelklik bevestigt alleen die actie.
 - **Kaarten:** de goedgekeurde beelden zonder extra tekst. De vakjes op de kaart zijn de knoppen; waar ze zitten staat in `drie/zones.ts`. Ook de 24 invloedskaarten tonen hun goedgekeurde beeld (`kaartstijl/invloed/`), in je hand, bij een keuze en groot. Facties hebben nog geen goedgekeurd kaartontwerp en tonen het huidige ontwerp.
-- **Klaarplek:** alles wat je kocht of kreeg en wat nog op het grid moet, ligt op één vaste plek onder de Dokring: schepen, technologiefiches, verdedigingswerken en vloten die nog in hun basis liggen. Wat nu ergens heen kan, licht op. Klik aan wat je wilt neerleggen; rechts klikken legt het terug. Bij de kolonie licht een aankoop rechts in beeld op (`drie/Klaar.tsx`).
+- **Klaarplek:** alles wat je kocht of kreeg en wat nog op het grid moet, ligt op één vaste plek onder de Dokring: schepen, technologiefiches en verdedigingswerken. Wat nu ergens heen kan, licht op. Klik aan wat je wilt neerleggen; rechts klikken legt het terug. Bij de kolonie licht een aankoop rechts in beeld op (`drie/Klaar.tsx`).
 - **Beginscherm:** zweef over een familie of tik haar aan en je ziet haar familiebord, met de startbonus en de eenmalige actie uit `data/familieborden.csv`.
 - **In je hand:** pionnen, technologiefiches, Incentives en gekochte schepen hangen aan de cursor en gaan naar een groene plek (`Hand` in `Deel.tsx`). Slepen kan ook.
 - **Kleuren:** goud = hier kun je nu iets mee, wit = hier werk je mee, groen = hier kun je het voor gebruiken. De rest wordt donkerder.
@@ -48,7 +48,7 @@ De indeling is die van het goedgekeurde bord: plekken en maten komen uit `ontwer
 - klik je op je vloot, dan kies je in de groene balk welke schepen meevliegen en met `Tussenstop` waar je onderweg schepen achterlaat of oppikt;
 - een schildje in een vakje is een verdedigingswerk; klik het vakje aan om er een te plaatsen. Fiches en werken die je bewaart, liggen in de stapel Engine, en van een ander zie je alleen het aantal;
 - een doorgestreepte bonus op een hemellichaam is al gekozen; licht het vakje op waar je ligt, dan kun je er met je gridactie nog een bonus kiezen;
-- een cijfer bij een vloot is het aantal schepen; vloten in de basis liggen naast de Dokring;
+- een cijfer bij een vloot is het aantal schepen;
 - ligt je vloot met die van een ander op een Safe Haven, klik dan het vakje aan om een ruil voor te stellen; de ander beslist daarna zelf;
 - een gouden rand laat zien wat je nu kunt doen, ook op de smalle regel van je dichte familiebord;
 - op een onderdeel van een tegel dat deze biedfase al gebruikt is (de actie, de upgrade of de enginekaart), ligt het fiche van de familie die het gebruikte (§9).
