@@ -4,7 +4,8 @@ import { plaatsVan } from "./bordpersonages.ts";
 import { maakTijdlijn } from "./opzet.ts";
 import type { Afhandeling, StapVan, Stem, Variant } from "./staat.ts";
 import { type Tafel } from "./tafel.ts";
-import { eerste, som, voorrang } from "./techniek.ts";
+import { SPOREN } from "./opbrengst.ts";
+import { eerste, som, voorrang, type Techniek } from "./techniek.ts";
 import { WETTEN, wetkaart, type Variantnaam } from "./wetkaarten.ts";
 
 const RAAD = "FA-kolonistenraad";
@@ -99,13 +100,13 @@ export function wetNaClaim(tafel: Tafel, speler: string, vak: number): void {
   if (familie.claims > 1 && geldt(tafel, "Exploratievergunningen")) betaalWet(tafel, speler, 1, "pot", "Exploratievergunningen");
 }
 
-/** Wet 4 links: je T telt 1 hoger voor de voorwaarde. */
-export const technischeT = (tafel: Tafel): number => (geldt(tafel, "Open protocollen") ? 1 : 0);
+/** Wet 4 links: de eis van een technische aankoop is 1 lager. TESTAANNAME: dat geldt voor elk spoor dat de aankoop vraagt (README, vraag 94). */
+export const technischeKorting = (tafel: Tafel): number => (geldt(tafel, "Open protocollen") ? 1 : 0);
 
 /** Wet 4: de prijs van een upgrade, technologiefiche of enginekaart. */
-export function techniekprijs(tafel: Tafel, speler: string, prijs: number, drempel: number): number {
+export function techniekprijs(tafel: Tafel, speler: string, prijs: number, eis: Techniek["eis"]): number {
   if (geldt(tafel, "Open protocollen")) return prijs + 1;
-  return prijs - (geldt(tafel, "Publieke certificering") && tafel.familie(speler).sporen.T > drempel ? 1 : 0);
+  return prijs - (geldt(tafel, "Publieke certificering") && SPOREN.some((sp) => eis[sp] !== undefined && tafel.familie(speler).sporen[sp] > eis[sp]) ? 1 : 0);
 }
 
 export function wetNaTechniek(tafel: Tafel, speler: string): void {

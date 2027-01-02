@@ -425,9 +425,9 @@ export function laadInhoud(bestanden: Record<string, string>): Inhoud {
     tegels: opId([...rijen("infrastructuur.csv").map(leesTegel), ...WERKPLAATSTEGELS]),
     techniek: opId([
       ...rijen("infrastructuur.csv").flatMap((r) => [
-        ...leesTechniek(r.upgrade!, "upgrade", r.id!, Number(r.level)),
-        ...leesTechniek(r.technologiefiche!, "fiche", r.id!, Number(r.level)),
-        ...leesTechniek(r.enginekaart!, "engine", r.id!, Number(r.level)),
+        ...leesTechniek(r.upgrade!, "upgrade", r.id!, Number(r.level), leesVoorwaarde(r.koopvoorwaarde!)),
+        ...leesTechniek(r.technologiefiche!, "fiche", r.id!, Number(r.level), leesVoorwaarde(r.koopvoorwaarde!)),
+        ...leesTechniek(r.enginekaart!, "engine", r.id!, Number(r.level), leesVoorwaarde(r.koopvoorwaarde!)),
       ]),
       ...LOSSE_FICHES,
     ]),

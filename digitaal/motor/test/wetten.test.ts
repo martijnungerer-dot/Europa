@@ -445,20 +445,20 @@ test("wet 3 en 11: een claim in de Dokring telt meteen, een inname in laag 2 in 
   assert.deepEqual(effect("Volledige robotisering"), [[3, 0], [3, 0]]);
 });
 
-test("wet 4: T telt 1 hoger maar 1 geld duurder, korting bij een hogere T, of betalen aan de hoogste T", () => {
+test("wet 4: de eis 1 lager maar 1 geld duurder, korting als je boven de eis staat, ook bij de D van een fiche, of betalen aan de hoogste T", () => {
   const fiche = [...inhoud.techniek.values()].find((t) => t.tegel === "IN-engineering-bay-l1" && t.soort === "fiche")!;
   const zet: Zet = { soort: "koop-techniek", speler: ORSINI, techniek: fiche.id, schip: null, subactie: false };
   const kost = (naam: Variantnaam, T: number, haldenT = 1) => {
     const s = beurt(naam);
-    f(s, ORSINI).sporen.T = T;
+    Object.assign(f(s, ORSINI).sporen, { T, D: T });
     f(s, HALDEN).sporen.T = haldenT;
     const na = doe(s, zet);
     return [f(s, ORSINI).geld - f(na, ORSINI).geld - fiche.prijs, f(na, HALDEN).geld - f(s, HALDEN).geld];
   };
   assert.deepEqual(kost("Open protocollen", 0), [1, 0]);
   const zonder = beurt();
-  f(zonder, ORSINI).sporen.T = 0;
-  assert.match(reden(zonder, zet)!, /T ≥ 1/);
+  f(zonder, ORSINI).sporen.D = 0;
+  assert.match(reden(zonder, zet)!, /D ≥ 1/);
   assert.deepEqual([kost("Publieke certificering", 1), kost("Publieke certificering", 2)], [[0, 0], [-1, 0]]);
   assert.deepEqual(kost("Patentrechten", 1, 3), [1, 1]);
   assert.deepEqual(kost("Patentrechten", 3, 1), [0, 0], "de hoogste T betaalt niets");
