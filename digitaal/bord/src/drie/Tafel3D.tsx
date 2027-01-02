@@ -17,6 +17,8 @@ import { Ruimte, type Gridbeeld } from "../Ruimte.tsx";
 import { FACTIE, HUIS, inhoud } from "../spel.ts";
 import { doelplek, factienaam, huis, potverwachting, schipkort, tijdlijnnaam, voorbijeEvents, WERKPLAATS } from "../teksten.ts";
 import { doelwitten, munten, plekVan, scheepsvorm } from "./doelwitten.ts";
+import { klaarstukken } from "./Klaar.tsx";
+import { werfhand } from "./Werf.tsx";
 import * as P from "./platen.ts";
 import { BOUWPLEK, rondje } from "./zones.ts";
 import { isWerkplaats } from "../../../motor/src/inhoud.ts";
@@ -159,7 +161,9 @@ export function Tafel3D({ scherm, schuif, vloot, kiesVloot, venster }: Tafelstan
       e.preventDefault();
       const kaart = (e.target as Element).closest<HTMLElement>("[data-vast]")?.dataset.vast;
       if (kaart) d.zetVast(d.vast.filter((x) => x !== kaart));
-      else if (d.hand) {
+      // Wat op het grid moet, leg je terug op zijn plek; pas daarna ga je terug naar de kolonie.
+      else if (d.hand?.vast && d.hand.moet) d.pak({ ...d.hand, vast: false });
+      else if (d.hand && !(d.hand.moet && s === 1)) {
         d.pak(null);
         if (viaHand.current && s === 1) nu.current.schuif(0);
         viaHand.current = false;
@@ -210,6 +214,13 @@ export function Tafel3D({ scherm, schuif, vloot, kiesVloot, venster }: Tafelstan
     const h = fiches.at(-1) && fichehand(blad, fiches.at(-1)!);
     if (h) drie.pak({ ...h, vast: false });
   }, [spel.kijker, fiches.length]);
+  // Legde je eerst iets anders neer, dan ligt het gekochte schip daarna weer klaar.
+  useEffect(() => {
+    if (!drie.wacht || hand || spel.concept || zicht.vraag) return;
+    const h = werfhand(blad, drie.wacht);
+    if (h) drie.pak(h);
+    else { drie.laatWachten(null); drie.zeg("Je aankoop kan nu niet meer. Koop het schip opnieuw."); }
+  });
   // Is er maar één schip om te plaatsen, dan ligt het meteen klaar.
   const vraag = spel.bedekt || spel.automaat ? null : zicht.vraag;
   useEffect(() => {
@@ -536,14 +547,17 @@ function Koloniedeel() {
 
 /* ---------- Deep Space ---------- */
 
-const celplek = (vak: number) => ({ x: -144 + (vak % 3) * 97, z: 163 - Math.floor(vak / 3) * 65 });
+const celplek = (vak: number) => ({ x: -144 + (vak % 3) * 97, z: 137 - Math.floor(vak / 3) * 65 });
 const ZIJ = 150;
+/** De vaste plek onder de Dokring voor alles wat nog op het grid moet komen. */
+const KLAARPLEK = { x: -47, z: 200, b: 284.6, h: 46 };
 
 /** Waar de vloten op een vakje staan: naast elkaar, en kleiner als het er veel zijn. */
 const vlootplek = (i: number, n: number) => ({ dx: (i - (n - 1) / 2) * Math.min(38, 78 / n) + (n === 1 ? 4 : 0), maat: n > 2 ? 0.7 : n === 2 ? 0.98 : 1.3 });
 
 function Griddeel({ klik, isDoel, kanHier: kanVak, gekozenVak, gekozen, kanVliegen, klikVloot, naarBasis }: Gridbeeld) {
-  const { zicht, open, spel } = useBlad();
+  const blad = useBlad();
+  const { zicht, open, spel } = blad;
   const { toneel, licht } = useTafel();
   // Het schip dat je net neerlegde, staat er meteen; Volgende maakt het definitief.
   const neer = spel.concept?.soort === "antwoord" && typeof spel.concept.keuze === "object" && "schip" in spel.concept.keuze && "vloot" in spel.concept.keuze ? spel.concept.keuze : null;
@@ -628,13 +642,33 @@ function Griddeel({ klik, isDoel, kanHier: kanVak, gekozenVak, gekozen, kanVlieg
     platen.push({ id, x: ZIJ, z, b: 68, h: 44, d: 1 + zicht.laagdecks[laag] * 0.5, beeld: P.achterkant(`Laag ${laag}`, `${zicht.laagdecks[laag]} kaarten`, 68, 44), ...licht(id) });
     vlakken.push(<Vlak key={id} bord="grid" id={id} wijst={null} maat={{ x: ZIJ, z, b: 68, h: 44, y: 1 + zicht.laagdecks[laag] * 0.5 }} titel={`Stapel van laag ${laag}`} onClick={() => open(id)} />);
   }
+  // Onder de Dokring: eerst de vloten die nog in hun basis liggen, dan alles wat je nog moet neerleggen.
   const basis = zicht.vloten.filter((v) => v.vak === null && v.schepen.length > 0);
-  const bp = { x: ZIJ, z: 163, b: 76, h: 58.6 };
-  if (basis.length > 0 || naarBasis) {
-    platen.push({ id: "basis", ...bp, d: 0.4, beeld: P.leegvak(basis.length > 0 ? "" : "Basis", bp.b, bp.h, "#f6cf7a99"), gloed: naarBasis ? "doel" : undefined });
-    vlakken.push(<Vlak key="basis" bord="grid" id="SCHERM-basis" wijst={null} maat={bp} titel="De basis" onClick={() => naarBasis?.()} />);
-    basis.forEach((v, i) => { const { dx, maat } = vlootplek(i, basis.length); zetVloot(v, bp.x + dx * 0.8, bp.z, maat * 0.85); });
-  }
+  const klaar = klaarstukken(blad);
+  const kp = KLAARPLEK;
+  platen.push({ id: "basis", ...kp, d: 0.4, beeld: P.leegvak("", kp.b, kp.h, "#f6cf7a66"), gloed: naarBasis ? "doel" : undefined });
+  vlakken.push(<Vlak key="basis" bord="grid" id="SCHERM-basis" wijst={null} maat={kp} titel={naarBasis ? "Terug naar de basis" : "Hier ligt wat nog op het grid moet"} onClick={() => naarBasis?.()} />);
+  const ruimte = Math.min(56, (kp.b - 12) / (basis.length + klaar.length));
+  const klaarplek = (i: number) => kp.x - kp.b / 2 + 6 + ruimte * (i + 0.5);
+  const klein = Math.min(1, ruimte / 40);
+  basis.forEach((v, i) => zetVloot(v, klaarplek(i), kp.z, klein));
+  klaar.forEach(({ sleutel, vorm, titel, hand, weg }, i) => {
+    const x = klaarplek(basis.length + i);
+    const maat = (vorm.soort === "techfiche" ? 1.9 : vorm.soort === "vloot" && vorm.schepen.length > 1 ? 1 : 1.35) * klein;
+    if (!weg) stukken.push({ id: `klaar:${sleutel}`, ...vorm, x, z: kp.z, y: 1.1, maat, gloed: hand ? "kan" : undefined });
+    const d = Math.min(ruimte, 40);
+    vlakken.push(
+      <Vlak key={`klaar:${sleutel}`} bord="grid" id={`klaar:${sleutel}`} wijst={null} klasse={`klaarstuk ${hand && !weg ? "ligt" : ""}`} maat={{ x, z: kp.z, b: d, h: d, y: 1, hoog: 4 }} data-hand
+        titel={weg ? `${titel}. Leg terug` : hand ? `${titel}. Pak het op om het neer te leggen` : `${titel}. Kan nu nergens heen`}
+        onClick={() => {
+          if (weg) blad.drie!.pak(hand?.moet ? { ...hand, vast: false } : null);
+          else if (!hand) blad.drie!.zeg("Dit kan nu nergens heen.");
+          else if (hand.klaar) hand.klaar();
+          else blad.drie!.pak({ ...hand, vast: true });
+        }}
+      />,
+    );
+  });
   useLayoutEffect(() => toneel.zet("grid", platen, stukken));
   return <>{vlakken}</>;
 }

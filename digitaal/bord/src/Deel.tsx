@@ -28,6 +28,9 @@ export interface Drieblad {
   zetVast(ids: string[]): void;
   hand: Hand | null;
   pak(hand: Hand | null): void;
+  /** Een aankoop op de Scheepswerf die wacht terwijl je eerst iets anders neerlegt. */
+  wacht: Hand["werf"] | null;
+  laatWachten(werf: Hand["werf"] | null): void;
   /** De zetten van het vakje waar je boven zweeft: daarvoor licht het bord groen op. */
   zweef: Zet[] | null;
   zetZweef(zetten: Zet[] | null): void;
