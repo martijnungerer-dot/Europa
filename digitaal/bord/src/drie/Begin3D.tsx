@@ -36,7 +36,7 @@ function Startbord({ id }: { id: string }) {
 }
 
 /** Het beginscherm in de stijl van de tafel: je familieborden liggen klaar en je pakt er een paar. */
-export function Begin3D({ start, verder }: Beginkeuze) {
+export function Begin3D({ start, verder, online }: Beginkeuze) {
   const [gekozen, kies] = useState(["FB-02", "FB-01", "FB-03"]);
   const [afdekken, dek] = useState(false);
   const [alleen, zetAlleen] = useState<string | null>(null);
@@ -77,6 +77,7 @@ export function Begin3D({ start, verder }: Beginkeuze) {
         <div className="knoppen">
           <button className="goud" disabled={!goed} onClick={() => start(gekozen, afdekken, zelf)}>{goed ? "Nieuw spel" : "Kies minstens 3 families"}</button>
           {verder && <button className="stil" onClick={verder}>Verder met de vorige partij</button>}
+          <button className="stil" onClick={online}>Online spelen</button>
         </div>
         
       </div>
