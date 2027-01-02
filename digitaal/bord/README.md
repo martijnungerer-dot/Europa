@@ -19,12 +19,14 @@ Een partij wordt in de browser bewaard. Op het startscherm kun je verder spelen.
 
 - **Camera:** vaste stand van 76 graden, door Martijn gekozen. Hij beweegt alleen als je schuift (muiswiel, pijltjes, Page Up en Down, de koperen balk) of als je iets aanklikt dat half buiten beeld ligt. Wie op zijn computer "minder beweging" aanzet, ziet geen beweging.
 - **Muis:** zweven tilt een kaart op en toont hem groot, stilstaan op een kader toont alles wat erin ligt. Links klikken zet vast (hooguit drie), rechts klikken haalt weg. Eén klik op een vakje doet de actie, een dubbelklik bevestigt alleen die actie.
-- **Kaarten:** de goedgekeurde beelden zonder extra tekst. De vakjes op de kaart zijn de knoppen; waar ze zitten staat in `drie/zones.ts`. Ook de 24 invloedskaarten tonen hun goedgekeurde beeld (`kaartstijl/invloed/`), in je hand, bij een keuze en groot. Facties hebben nog geen goedgekeurd kaartontwerp en tonen het huidige ontwerp.
+- **Kaarten:** de goedgekeurde beelden zonder extra tekst. De vakjes op de kaart zijn de knoppen; waar ze zitten staat in `drie/zones.ts`. Ook de 24 invloedskaarten tonen hun goedgekeurde beeld (`kaartstijl/invloed/`), in je hand, bij een keuze en groot. De factietegels komen uit `kaartstijl/factietegels/`; ernaast liggen de biedmunten, in een vak per familie.
+- **Gevecht:** een uitvergroting met het hemellichaam, de hyperlanes, beide vloten, wat er te winnen is en de kaarten die je kunt inzetten (`drie/Gevecht.tsx`). Met Bord bekijken leg je het even weg.
 - **Klaarplek:** alles wat je kocht of kreeg en wat nog op het grid moet, ligt op één vaste plek onder de Dokring: schepen, technologiefiches en verdedigingswerken. Wat nu ergens heen kan, licht op. Klik aan wat je wilt neerleggen; rechts klikken legt het terug. Bij de kolonie licht een aankoop rechts in beeld op (`drie/Klaar.tsx`).
 - **Beginscherm:** zweef over een familie of tik haar aan en je ziet haar familiebord, met de startbonus en de eenmalige actie uit `data/familieborden.csv`.
 - **In je hand:** pionnen, technologiefiches, Incentives en gekochte schepen hangen aan de cursor en gaan naar een groene plek (`Hand` in `Deel.tsx`). Slepen kan ook.
 - **Kleuren:** goud = hier kun je nu iets mee, wit = hier werk je mee, groen = hier kun je het voor gebruiken. De rest wordt donkerder.
 - **Deep Space** schuift naar het midden, met de kolonie donker aan beide kanten. Klik ernaast om terug te gaan. Een vloot kun je slepen, of aanklikken en dan een groen vakje kiezen.
+- **Uitleg bij symbolen:** zweef over een symbool op een kaart, een tegel of het scherm en je ziet wat het betekent. Elk symbool heeft één vaste betekenis, in `symbolen.ts`. Waar ze op de kaartbeelden staan, staat in `kaartstijl/symbolen.json`.
 - Over elk onderdeel op tafel ligt een gewone knop (`Vlak`), zodat toetsenbord en feedback blijven werken.
 
 ## Terugnemen
@@ -84,7 +86,7 @@ Op het beginscherm kies je onder "Wie speel je zelf?" één familie. De andere f
 
 ## Online spelen
 
-`Online spelen` op het beginscherm werkt op het gewone bord en op het bord in 3D. Je logt in met e-mail en wachtwoord, maakt een partij of doet mee met een code of uitnodigingslink (`#online/CODE`), en wacht in de wachtkamer tot alle plaatsen bezet zijn. Wie de partij maakte, begint. Onder `Account` wijzig je je naam en wachtwoord (minstens 12 tekens, keuze van Claude). Zelf een account maken kan niet: dat doet Martijn in Supabase.
+`Online spelen` op het beginscherm werkt op het gewone bord en op het bord in 3D. Je logt in met e-mail en wachtwoord, maakt een partij of doet mee met een code of uitnodigingslink (`#online/CODE`), en wacht in de wachtkamer tot alle plaatsen bezet zijn. Bij het kiezen en in de wachtkamer zie je de art van elk huis; wijs een huis aan en je ziet zijn startbonus en actie (`src/Startbord.tsx`, hetzelfde als op het beginscherm in 3D). Wie de partij maakte, begint. Onder `Account` wijzig je je naam en wachtwoord (minstens 12 tekens, keuze van Claude). Zelf een account maken kan niet: dat doet Martijn in Supabase.
 
 - De spelregels draaien op de server ([`../server/`](../server/README.md)). Het bord krijgt alleen wat jouw familie mag zien. Waar het bord een volledige stand verwacht, vult `vulAan` het verborgen deel met vaste opvulling; daar valt niets uit af te leiden.
 - Terugnemen werkt zoals aan één scherm. Hangt het gevolg van een zet af van iets wat je niet mag weten, dan toont het bord dat gevolg niet.
@@ -93,7 +95,13 @@ Op het beginscherm kies je onder "Wie speel je zelf?" één familie. De andere f
 - Feedback blijft in de eigen browser van elke speler.
 - Adres en openbare sleutel staan in `src/online/verbinding.ts`. Met `VITE_SUPABASE_URL` en `VITE_SUPABASE_KEY` test je tegen een andere server.
 
-Als pagina op claude.ai werkt online spelen niet, omdat zo'n pagina geen andere servers mag aanroepen. Daarvoor is de eigen website nodig (GitHub Pages, besluit K1).
+Als pagina op claude.ai werkt online spelen niet, omdat zo'n pagina geen andere servers mag aanroepen. Daarvoor is er de eigen website.
+
+## De website
+
+Het bord staat op GitHub Pages (besluit K1, aangezet na akkoord van Martijn op 2-1-2027): het gewone bord op https://martijnungerer-dot.github.io/Europa/ en het bord in 3D op https://martijnungerer-dot.github.io/Europa/3d/. De website is openbaar; online meedoen kan alleen met een account.
+
+De website vernieuwt niet vanzelf, want zij moet dezelfde `MOTORVERSIE` hebben als de spelserver. Start na het vernieuwen van de spelserver de workflow `Website` (GitHub, Actions, Website, Run workflow). `npm run build:site` maakt dezelfde website lokaal in `dist-site/`.
 
 ## Wat nog niet werkt
 

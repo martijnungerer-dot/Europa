@@ -1,0 +1,46 @@
+# Zet het speelbare bord op GitHub Pages: het gewone bord op het hoofdadres en het bord in 3D onder 3d/.
+# Bewust niet bij elke wijziging: de website en de spelserver moeten dezelfde motorversie hebben (zie digitaal/server/README.md).
+name: Website
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/website.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website
+
+jobs:
+  bouwen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: digitaal/bord
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build:site
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: digitaal/bord/dist-site
+  publiceren:
+    needs: bouwen
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pagina.outputs.page_url }}
+    steps:
+      - id: pagina
+        uses: actions/deploy-pages@v5

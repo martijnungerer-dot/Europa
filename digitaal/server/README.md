@@ -33,4 +33,4 @@ De Edge Function heet `spelserver`, met `verify_jwt` aan, en bestaat uit één r
 export { default } from "https://raw.githubusercontent.com/martijnungerer-dot/Europa/<commit>/digitaal/server/src/index.ts";
 ```
 
-Zo horen de code en de bestanden uit `data/` altijd bij elkaar. Een nieuwe commit kan lopende partijen blokkeren; speel die eerst uit.
+Zo horen de code en de bestanden uit `data/` altijd bij elkaar. Een nieuwe commit kan lopende partijen blokkeren; speel die eerst uit. Start daarna de workflow `Website`, zodat het bord op de website dezelfde motorversie heeft.
